@@ -1,0 +1,3683 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "curriculum_nodes_box",
+  "hive_document_key": "N5-NODE-02",
+  "batch_number": 1,
+  "node_id": "N5-NODE-02",
+  "slug": "interrogative-particle-ka-elliptical",
+  "title": "Interrogative Particle Ka & Elliptical Questions",
+  "jlpt_level": "N5",
+  "tier_level": 1,
+  "display_order": 2,
+  "is_conversation_milestone_lab": false,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "latin_subtext_config": {
+    "supports_romaji_ruby_overlay": true,
+    "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
+    "default_enabled": true
+  },
+  "prerequisites": [
+    "N5-NODE-01"
+  ],
+  "pacing": {
+    "pedagogical_focus": "Sentence-final interrogative particle か and binary replies.",
+    "estimated_completion_minutes": 15,
+    "base_xp_reward": 120,
+    "mastery_threshold_reps": 12,
+    "review_intervals_hours": [
+      4,
+      12,
+      24,
+      72,
+      168
+    ]
+  },
+  "grammar_summary": {
+    "rule_id": "N5-R01-02",
+    "name": "Interrogative Particle Ka",
+    "syntax_pattern": "[Sentence] ですか",
+    "explanation": "Appended to formulate questions.",
+    "particle_mechanics": "Maintains non-inverted word order with sentence-final particle."
+  },
+  "core_vocabulary": [
+    {
+      "vocab_id": "VOCAB-N5-006",
+      "surface_text": "たなか",
+      "kanji": "田中",
+      "romaji": "tanaka",
+      "english": "Tanaka (surname)",
+      "part_of_speech": "noun",
+      "pitch_accent": "0 (heiban)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-007",
+      "surface_text": "すみす",
+      "kanji": "スミス",
+      "romaji": "sumisu",
+      "english": "Smith (surname)",
+      "part_of_speech": "noun",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-008",
+      "surface_text": "はい",
+      "kanji": null,
+      "romaji": "hai",
+      "english": "yes",
+      "part_of_speech": "interjection",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-009",
+      "surface_text": "いいえ",
+      "kanji": null,
+      "romaji": "iie",
+      "english": "no",
+      "part_of_speech": "interjection",
+      "pitch_accent": "3 (nakadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-010",
+      "surface_text": "そう",
+      "kanji": null,
+      "romaji": "sou",
+      "english": "so / that way",
+      "part_of_speech": "adverb",
+      "pitch_accent": "1 (atamadaka)"
+    }
+  ],
+  "unlocked_kanji_variants": [
+    {
+      "kanji_id": "KANJI-N5-008",
+      "kanji_char": "田",
+      "stroke_count": 5,
+      "radical": "田",
+      "unlock_node_id": "N5-NODE-02",
+      "variant_id": "KANJI-N5-008-V1",
+      "reading_type": "kunyomi",
+      "reading_kana": "た",
+      "reading_romaji": "ta",
+      "variant_meaning": "rice field / surname root (田中)",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-006",
+          "kanji": "田中",
+          "kana": "たなか",
+          "romaji": "tanaka",
+          "english": "Tanaka (surname)"
+        }
+      ],
+      "locked_future_variants": [
+        {
+          "variant_id": "KANJI-N5-008-V2",
+          "reading_kana": "だ (山田)",
+          "reading_romaji": "da",
+          "reading_type": "kunyomi_rendaku",
+          "unlocks_at_node": "N5-NODE-06"
+        }
+      ],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-009",
+      "kanji_char": "中",
+      "stroke_count": 4,
+      "radical": "丨",
+      "unlock_node_id": "N5-NODE-02",
+      "variant_id": "KANJI-N5-009-V1",
+      "reading_type": "kunyomi",
+      "reading_kana": "なか",
+      "reading_romaji": "naka",
+      "variant_meaning": "middle / inside (田中)",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-006",
+          "kanji": "田中",
+          "kana": "たなか",
+          "romaji": "tanaka",
+          "english": "Tanaka (surname)"
+        }
+      ],
+      "locked_future_variants": [
+        {
+          "variant_id": "KANJI-N5-009-V2",
+          "reading_kana": "なか (Spatial Noun)",
+          "reading_romaji": "naka",
+          "reading_type": "kunyomi_spatial",
+          "unlocks_at_node": "N5-NODE-13"
+        },
+        {
+          "variant_id": "KANJI-N5-009-V3",
+          "reading_kana": "ちゅう (中国/中)",
+          "reading_romaji": "chuu",
+          "reading_type": "onyomi",
+          "unlocks_at_node": "N5-NODE-28"
+        }
+      ],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    }
+  ],
+  "mistake_loop_config": {
+    "requeue_on_error": true,
+    "show_diagnostic_explanation_on_strike_1_and_2": true,
+    "show_hint_on_strike_1_and_2": true,
+    "solution_reveal_strike_threshold": 3,
+    "requeue_after_solution_reveal": true,
+    "increment_word_accuracy_if_solution_revealed": false
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "title": "Interrogative Particle Ka & Inquiries",
+      "xp_reward": 20,
+      "new_vocabulary": [
+        {
+          "vocab_id": "VOCAB-N5-006",
+          "surface_text": "たなか",
+          "kanji": "田中",
+          "romaji": "tanaka",
+          "english": "Tanaka (surname)",
+          "part_of_speech": "noun",
+          "pitch_accent": "0 (heiban)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-007",
+          "surface_text": "すみす",
+          "kanji": "スミス",
+          "romaji": "sumisu",
+          "english": "Smith (surname)",
+          "part_of_speech": "noun",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-008",
+          "surface_text": "はい",
+          "kanji": null,
+          "romaji": "hai",
+          "english": "yes",
+          "part_of_speech": "interjection",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-009",
+          "surface_text": "いいえ",
+          "kanji": null,
+          "romaji": "iie",
+          "english": "no",
+          "part_of_speech": "interjection",
+          "pitch_accent": "3 (nakadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-010",
+          "surface_text": "そう",
+          "kanji": null,
+          "romaji": "sou",
+          "english": "so / that way",
+          "part_of_speech": "adverb",
+          "pitch_accent": "1 (atamadaka)"
+        }
+      ],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-02-L1-01",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-006",
+          "vocab_refs": [
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "headline": "New Word: 田中 (たなか)",
+          "explanation": "Common Japanese surname 'Tanaka' (田中).",
+          "grammar_explanation": "Common Japanese surname 'Tanaka' (田中).",
+          "target_sentence_ja": "田中",
+          "target_sentence_kana": "たなか",
+          "target_sentence_romaji": "tanaka",
+          "target_sentence_en": "Tanaka (surname)"
+        },
+        {
+          "screen_id": "SCR-N5-02-L1-02",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-007",
+          "vocab_refs": [
+            "VOCAB-N5-007"
+          ],
+          "kanji_variant_refs": [],
+          "headline": "New Word: スミス (すみす)",
+          "explanation": "Foreign surname 'Smith' written in Katakana (スミス).",
+          "grammar_explanation": "Foreign surname 'Smith' written in Katakana (スミス).",
+          "target_sentence_ja": "スミス",
+          "target_sentence_kana": "すみす",
+          "target_sentence_romaji": "sumisu",
+          "target_sentence_en": "Smith (surname)"
+        },
+        {
+          "screen_id": "SCR-N5-02-L1-03",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-008",
+          "vocab_refs": [
+            "VOCAB-N5-008"
+          ],
+          "kanji_variant_refs": [],
+          "headline": "New Word: はい",
+          "explanation": "Polite affirmative interjection meaning 'yes'.",
+          "grammar_explanation": "Polite affirmative interjection meaning 'yes'.",
+          "target_sentence_ja": "はい",
+          "target_sentence_kana": "はい",
+          "target_sentence_romaji": "hai",
+          "target_sentence_en": "yes"
+        },
+        {
+          "screen_id": "SCR-N5-02-L1-04",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-009",
+          "vocab_refs": [
+            "VOCAB-N5-009"
+          ],
+          "kanji_variant_refs": [],
+          "headline": "New Word: いいえ",
+          "explanation": "Polite negative interjection meaning 'no'.",
+          "grammar_explanation": "Polite negative interjection meaning 'no'.",
+          "target_sentence_ja": "いいえ",
+          "target_sentence_kana": "いいえ",
+          "target_sentence_romaji": "iie",
+          "target_sentence_en": "no"
+        },
+        {
+          "screen_id": "SCR-N5-02-L1-05",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-010",
+          "vocab_refs": [
+            "VOCAB-N5-010"
+          ],
+          "kanji_variant_refs": [],
+          "headline": "New Word: そう",
+          "explanation": "Adverb meaning 'so / that way' (used in そうです, 'that is correct').",
+          "grammar_explanation": "Adverb meaning 'so / that way' (used in そうです, 'that is correct').",
+          "target_sentence_ja": "そう",
+          "target_sentence_kana": "そう",
+          "target_sentence_romaji": "sou",
+          "target_sentence_en": "so / that way"
+        },
+        {
+          "screen_id": "SCR-N5-02-L1-06",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Grammar Pattern: [Sentence] ですか",
+          "explanation": "Append sentence-final particle か to any polite statement to form a yes/no question without inverting word order.",
+          "grammar_explanation": "Append sentence-final particle か to any polite statement to form a yes/no question without inverting word order.",
+          "default_diagnostic": "Append sentence-final particle か to any polite statement to form a yes/no question without inverting word order.",
+          "target_sentence_ja": "田中さんは学生ですか。",
+          "target_sentence_kana": "たなかさんはがくせいですか。",
+          "target_sentence_romaji": "tanaka-san wa gakusei desu ka.",
+          "target_sentence_en": "Is Mr. Tanaka a student?",
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "hint": "Keep standard SOV word order and append か directly after です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L1-07",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match each conversational response with its meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "はい",
+              "romaji": "hai",
+              "english": "yes"
+            },
+            {
+              "id": "p2",
+              "japanese": "いいえ",
+              "romaji": "iie",
+              "english": "no"
+            },
+            {
+              "id": "p3",
+              "japanese": "そうです",
+              "romaji": "sou desu",
+              "english": "that is so / correct"
+            },
+            {
+              "id": "p4",
+              "japanese": "そうではありません",
+              "romaji": "sou dewa arimasen",
+              "english": "that is not so"
+            }
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-008",
+            "VOCAB-N5-009",
+            "VOCAB-N5-010"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Match each Japanese expression with its corresponding English translation.",
+          "default_diagnostic": "One or more pairs did not match. Review the phonetic reading and meaning of each item.",
+          "hint": "Match each response expression with its English equivalent.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L1-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Is Mr. Smith a teacher?'",
+          "target_sentence_ja": "スミスさんは先生ですか。",
+          "target_sentence_kana": "すみすさんはせんせいですか。",
+          "target_sentence_romaji": "sumisu-san wa sensei desu ka.",
+          "target_sentence_en": "Is Mr. Smith a teacher?",
+          "correct_answer": "スミスさんは先生ですか。",
+          "options": [
+            "スミスさんは先生ですか。",
+            "スミスさんは先生です。",
+            "田中さんは先生ですか。",
+            "スミスさんは学生ですか。"
+          ],
+          "distractor_notes": {
+            "スミスさんは先生です。": "Declarative statement lacking interrogative particle か.",
+            "田中さんは先生ですか。": "Asks about Tanaka-san instead of Smith-san.",
+            "スミスさんは学生ですか。": "Asks if Smith-san is a student instead of a teacher."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-007"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1"
+          ],
+          "grammar_explanation": "'スミスさんは先生ですか。' (sumisu-san wa sensei desu ka.) means 'Is Mr. Smith a teacher?'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'Is Mr. Smith a teacher?'.",
+          "hint": "Append sentence-final particle か to スミスさんは先生です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L1-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Yes, that is correct.'",
+          "target_sentence_ja": "はい、そうです。",
+          "target_sentence_kana": "はい、そうです。",
+          "target_sentence_romaji": "hai, sou desu.",
+          "target_sentence_en": "Yes, that is correct.",
+          "correct_answer": "はい、そうです。",
+          "options": [
+            "はい、そうです。",
+            "いいえ、そうです。",
+            "はい、そうではありません。",
+            "いいえ、そうではありません。"
+          ],
+          "distractor_notes": {
+            "いいえ、そうです。": "Contradicts negative いいえ with affirmative そうです.",
+            "はい、そうではありません。": "Contradicts affirmative はい with negative そうではありません.",
+            "いいえ、そうではありません。": "Means 'No, that is not so'."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-008",
+            "VOCAB-N5-010"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "'はい、そうです。' (hai, sou desu.) means 'Yes, that is correct.'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'Yes, that is correct.'.",
+          "hint": "Combine affirmative interjection はい with そうです.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L1-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Is Mr. Tanaka Japanese?'",
+          "target_sentence_ja": "田中さんは日本人ですか。",
+          "target_sentence_kana": "たなかさんはにほんじんですか。",
+          "target_sentence_romaji": "tanaka-san wa nihonjin desu ka.",
+          "target_sentence_en": "Is Mr. Tanaka Japanese?",
+          "correct_answer": "田中さんは日本人ですか。",
+          "options": [
+            "田中さんは日本人ですか。",
+            "田中さんは日本人です。",
+            "田中さんはアメリカ人ですか。",
+            "スミスさんは日本人ですか。"
+          ],
+          "distractor_notes": {
+            "田中さんは日本人です。": "Declarative statement lacking か.",
+            "田中さんはアメリカ人ですか。": "Asks if Tanaka-san is American.",
+            "スミスさんは日本人ですか。": "Asks about Smith-san instead of Tanaka-san."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-004",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1",
+            "KANJI-N5-007-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "'田中さんは日本人ですか。' (tanaka-san wa nihonjin desu ka.) means 'Is Mr. Tanaka Japanese?'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'Is Mr. Tanaka Japanese?'.",
+          "hint": "Use topic 田中さんは, predicate 日本人, and question ending ですか.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L1-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Is Mr. Smith American?'",
+          "target_sentence_ja": "スミスさんはアメリカ人ですか。",
+          "target_sentence_kana": "すみすさんはあめりかじんですか。",
+          "target_sentence_romaji": "sumisu-san wa amerikajin desu ka.",
+          "target_sentence_en": "Is Mr. Smith American?",
+          "correct_answer": "スミスさんはアメリカ人ですか。",
+          "options": [
+            "スミスさんはアメリカ人ですか。",
+            "スミスさんはアメリカ人です。",
+            "田中さんはアメリカ人ですか。",
+            "スミスさんは学生ですか。"
+          ],
+          "distractor_notes": {
+            "スミスさんはアメリカ人です。": "Statement lacking question particle か.",
+            "田中さんはアメリカ人ですか。": "Asks about Tanaka-san instead of Smith-san.",
+            "スミスさんは学生ですか。": "Asks if Smith-san is a student."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-005",
+            "VOCAB-N5-007"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "'スミスさんはアメリカ人ですか。' (sumisu-san wa amerikajin desu ka.) means 'Is Mr. Smith American?'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'Is Mr. Smith American?'.",
+          "hint": "Use topic スミスさんは, predicate アメリカ人, and question ending ですか.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L1-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Is the teacher Japanese?'",
+          "target_sentence_ja": "先生は日本人ですか。",
+          "target_sentence_kana": "せんせいはにほんじんですか。",
+          "target_sentence_romaji": "sensei wa nihonjin desu ka.",
+          "target_sentence_en": "Is the teacher Japanese?",
+          "correct_answer": "先生は日本人ですか。",
+          "options": [
+            "先生は日本人ですか。",
+            "先生は日本人です。",
+            "学生は日本人ですか。",
+            "先生はアメリカ人ですか。"
+          ],
+          "distractor_notes": {
+            "先生は日本人です。": "Statement lacking question particle か.",
+            "学生は日本人ですか。": "Asks about the student instead of the teacher.",
+            "先生はアメリカ人ですか。": "Asks if the teacher is American."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-004"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1",
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "'先生は日本人ですか。' (sensei wa nihonjin desu ka.) means 'Is the teacher Japanese?'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'Is the teacher Japanese?'.",
+          "hint": "Place 先生は first and end with 日本人ですか.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L1-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Is Mr. Tanaka a teacher?'",
+          "target_sentence_ja": "田中さんは先生ですか。",
+          "target_sentence_kana": "たなかさんはせんせいですか。",
+          "target_sentence_romaji": "tanaka-san wa sensei desu ka.",
+          "target_sentence_en": "Is Mr. Tanaka a teacher?",
+          "correct_answer": "田中さんは先生ですか。",
+          "options": [
+            "田中さんは先生ですか。",
+            "田中さんは先生です。",
+            "田中さんは学生ですか。",
+            "スミスさんは先生ですか。"
+          ],
+          "distractor_notes": {
+            "田中さんは先生です。": "Statement lacking question particle か.",
+            "田中さんは学生ですか。": "Asks if Tanaka-san is a student.",
+            "スミスさんは先生ですか。": "Asks about Smith-san instead of Tanaka-san."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "'田中さんは先生ですか。' (tanaka-san wa sensei desu ka.) means 'Is Mr. Tanaka a teacher?'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'Is Mr. Tanaka a teacher?'.",
+          "hint": "Pair topic 田中さんは with predicate 先生ですか.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L1-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Yes, Mr. Smith is American.'",
+          "target_sentence_ja": "はい、スミスさんはアメリカ人です。",
+          "target_sentence_kana": "はい、すみすさんはあめりかじんです。",
+          "target_sentence_romaji": "hai, sumisu-san wa amerikajin desu.",
+          "target_sentence_en": "Yes, Mr. Smith is American.",
+          "correct_answer": "はい、スミスさんはアメリカ人です。",
+          "options": [
+            "はい、スミスさんはアメリカ人です。",
+            "いいえ、スミスさんはアメリカ人です。",
+            "はい、スミスさんは日本人です。",
+            "はい、田中さんはアメリカ人です。"
+          ],
+          "distractor_notes": {
+            "いいえ、スミスさんはアメリカ人です。": "Uses いいえ ('no') with an affirmative confirmation.",
+            "はい、スミスさんは日本人です。": "Says Smith-san is Japanese instead of American.",
+            "はい、田中さんはアメリカ人です。": "Names Tanaka-san instead of Smith-san."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-005",
+            "VOCAB-N5-007",
+            "VOCAB-N5-008"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "'はい、スミスさんはアメリカ人です。' (hai, sumisu-san wa amerikajin desu.) means 'Yes, Mr. Smith is American.'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'Yes, Mr. Smith is American.'.",
+          "hint": "Lead with はい and follow with スミスさんはアメリカ人です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L1-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Is Mr. Smith a student?'",
+          "target_sentence_ja": "スミスさんは学生ですか。",
+          "target_sentence_kana": "すみすさんはがくせいですか。",
+          "target_sentence_romaji": "sumisu-san wa gakusei desu ka.",
+          "target_sentence_en": "Is Mr. Smith a student?",
+          "correct_answer": "スミスさんは学生ですか。",
+          "options": [
+            "スミスさんは学生ですか。",
+            "スミスさんは学生です。",
+            "田中さんは学生ですか。",
+            "スミスさんは先生ですか。"
+          ],
+          "distractor_notes": {
+            "スミスさんは学生です。": "Statement without question particle か.",
+            "田中さんは学生ですか。": "Asks about Tanaka-san instead of Smith-san.",
+            "スミスさんは先生ですか。": "Asks if Smith-san is a teacher."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-007"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1"
+          ],
+          "grammar_explanation": "'スミスさんは学生ですか。' (sumisu-san wa gakusei desu ka.) means 'Is Mr. Smith a student?'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'Is Mr. Smith a student?'.",
+          "hint": "Use topic スミスさんは and question predicate 学生ですか.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        }
+      ],
+      "lesson_id": "N5-NODE-02-L1",
+      "modality": "INTRO_RAW_SYNTAX",
+      "total_screens": 15
+    },
+    {
+      "lesson_number": 2,
+      "title": "Negative Responses & Polar Variations",
+      "xp_reward": 20,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-02-L2-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Negative Inquiry & Rejection Patterns",
+          "explanation": "To answer a question negatively, start with いいえ followed by ではありません, じゃありません, or ちがいます ('that is incorrect').",
+          "grammar_explanation": "To answer a question negatively, start with いいえ followed by ではありません, じゃありません, or ちがいます ('that is incorrect').",
+          "default_diagnostic": "To answer a question negatively, start with いいえ followed by ではありません, じゃありません, or ちがいます ('that is incorrect').",
+          "target_sentence_ja": "いいえ、田中さんは日本人ではありません。",
+          "target_sentence_kana": "いいえ、たなかさんはにほんじんではありません。",
+          "target_sentence_romaji": "iie, tanaka-san wa nihonjin dewa arimasen.",
+          "target_sentence_en": "No, Mr. Tanaka is not Japanese.",
+          "vocab_refs": [
+            "VOCAB-N5-004",
+            "VOCAB-N5-006",
+            "VOCAB-N5-009"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1",
+            "KANJI-N5-007-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "hint": "Negative Polarity Check: Combine いいえ with a negative predicate.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L2-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match negative responses with their English meanings:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "いいえ、そうではありません。",
+              "romaji": "iie, sou dewa arimasen.",
+              "english": "No, that is not so (formal)"
+            },
+            {
+              "id": "p2",
+              "japanese": "いいえ、そうじゃありません。",
+              "romaji": "iie, sou ja arimasen.",
+              "english": "No, that is not so (spoken)"
+            },
+            {
+              "id": "p3",
+              "japanese": "いいえ、ちがいます。",
+              "romaji": "iie, chigaimasu.",
+              "english": "No, that is incorrect"
+            },
+            {
+              "id": "p4",
+              "japanese": "学生ではありません。",
+              "romaji": "gakusei dewa arimasen.",
+              "english": "I am not a student"
+            }
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-009",
+            "VOCAB-N5-010"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1"
+          ],
+          "grammar_explanation": "Match each Japanese expression with its corresponding English translation.",
+          "default_diagnostic": "One or more pairs did not match. Review the phonetic reading and meaning of each item.",
+          "hint": "Match each negative response expression with its exact English gloss.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L2-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the negative response: 'No, that is not so.' (Formal)",
+          "target_sentence_ja": "いいえ、そうではありません。",
+          "target_sentence_kana": "いいえ、そうではありません。",
+          "target_sentence_romaji": "iie, sou dewa arimasen.",
+          "target_sentence_en": "No, that is not so.",
+          "correct_answer": "いいえ、そうではありません。",
+          "options": [
+            "いいえ、そうではありません。",
+            "はい、そうです。",
+            "いいえ、そうです。",
+            "はい、そうではありません。"
+          ],
+          "distractor_notes": {
+            "はい、そうです。": "Affirmative agreement ('Yes, that is so').",
+            "いいえ、そうです。": "Contradictory pairing of いいえ and そうです.",
+            "はい、そうではありません。": "Contradictory pairing of はい and そうではありません."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-010"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "'いいえ、そうではありません。' (iie, sou dewa arimasen.) means 'No, that is not so.'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'No, that is not so.'.",
+          "hint": "Negative Polarity Check: Pair いいえ with formal negative そうではありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L2-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the negative response: 'No, that is incorrect.'",
+          "target_sentence_ja": "いいえ、ちがいます。",
+          "target_sentence_kana": "いいえ、ちがいます。",
+          "target_sentence_romaji": "iie, chigaimasu.",
+          "target_sentence_en": "No, that is incorrect.",
+          "correct_answer": "いいえ、ちがいます。",
+          "options": [
+            "いいえ、ちがいます。",
+            "はい、ちがいます。",
+            "いいえ、そうです。",
+            "はい、そうです。"
+          ],
+          "distractor_notes": {
+            "はい、ちがいます。": "Contradicts affirmative はい with ちがいます.",
+            "いいえ、そうです。": "Contradicts negative いいえ with そうです.",
+            "はい、そうです。": "Affirmative confirmation."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "'いいえ、ちがいます。' (iie, chigaimasu.) means 'No, that is incorrect.'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'No, that is incorrect.'.",
+          "hint": "Negative Polarity Check: Use いいえ、ちがいます to politely correct a mistaken assumption.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L2-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'No, Tanaka-san is not a student.'",
+          "target_sentence_ja": "いいえ、田中さんは学生ではありません。",
+          "target_sentence_kana": "いいえ、たなかさんはがくせいではありません。",
+          "target_sentence_romaji": "iie, tanaka-san wa gakusei dewa arimasen.",
+          "target_sentence_en": "No, Tanaka-san is not a student.",
+          "correct_answer": "いいえ、田中さんは学生ではありません。",
+          "options": [
+            "いいえ、田中さんは学生ではありません。",
+            "はい、田中さんは学生です。",
+            "いいえ、田中さんは先生ではありません。",
+            "いいえ、田中さんは学生です。"
+          ],
+          "distractor_notes": {
+            "はい、田中さんは学生です。": "Affirmative response.",
+            "いいえ、田中さんは先生ではありません。": "Negates 先生 ('teacher') instead of 学生 ('student').",
+            "いいえ、田中さんは学生です。": "Contradicts いいえ with affirmative です."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-006",
+            "VOCAB-N5-009"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "'いいえ、田中さんは学生ではありません。' (iie, tanaka-san wa gakusei dewa arimasen.) means 'No, Tanaka-san is not a student.'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'No, Tanaka-san is not a student.'.",
+          "hint": "Negative Polarity Check: Combine いいえ with 田中さんは学生ではありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L2-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the spoken negative reply: 'No, that is not so.'",
+          "sentence_with_blank": "いいえ、そう [___] 。",
+          "target_sentence_ja": "いいえ、そうじゃありません。",
+          "target_sentence_kana": "いいえ、そうじゃありません。",
+          "target_sentence_romaji": "iie, sou ja arimasen.",
+          "target_sentence_en": "No, that is not so.",
+          "correct_answer": "じゃありません",
+          "options": [
+            "じゃありません",
+            "です",
+            "ます",
+            "ありません"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative copula.",
+            "ます": "Polite verb suffix.",
+            "ありません": "Omits じゃ or では before ありません."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-010"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "In 'いいえ、そうじゃありません。' (iie, sou ja arimasen.), 'じゃありません' is required to express 'No, that is not so.'.",
+          "default_diagnostic": "Review the grammatical role of 'じゃありません' in 'いいえ、そうじゃありません。'.",
+          "hint": "Negative Polarity Check: Complete the spoken negative reply with じゃありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L2-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the formal negative reply: 'No, Smith-san is not Japanese.'",
+          "sentence_with_blank": "いいえ、スミスさんは日本人 [___] 。",
+          "target_sentence_ja": "いいえ、スミスさんは日本人ではありません。",
+          "target_sentence_kana": "いいえ、すみすさんはにほんじんではありません。",
+          "target_sentence_romaji": "iie, sumisu-san wa nihonjin dewa arimasen.",
+          "target_sentence_en": "No, Smith-san is not Japanese.",
+          "correct_answer": "ではありません",
+          "options": [
+            "ではありません",
+            "です",
+            "ます",
+            "ありません"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative copula.",
+            "ます": "Verb suffix.",
+            "ありません": "Omits では before ありません."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-004",
+            "VOCAB-N5-007",
+            "VOCAB-N5-009"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1",
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "In 'いいえ、スミスさんは日本人ではありません。' (iie, sumisu-san wa nihonjin dewa arimasen.), 'ではありません' is required to express 'No, Smith-san is not Japanese.'.",
+          "default_diagnostic": "Review the grammatical role of 'ではありません' in 'いいえ、スミスさんは日本人ではありません。'.",
+          "hint": "Negative Polarity Check: Use formal negative ではありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L2-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the spoken negative response: 'No, the teacher is not American.'",
+          "sentence_with_blank": "いいえ、先生はアメリカ人 [___] 。",
+          "target_sentence_ja": "いいえ、先生はアメリカ人じゃありません。",
+          "target_sentence_kana": "いいえ、せんせいはあめりかじんじゃありません。",
+          "target_sentence_romaji": "iie, sensei wa amerikajin ja arimasen.",
+          "target_sentence_en": "No, the teacher is not American.",
+          "correct_answer": "じゃありません",
+          "options": [
+            "じゃありません",
+            "です",
+            "ます",
+            "ありません"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative copula.",
+            "ます": "Verb suffix.",
+            "ありません": "Omits じゃ before ありません."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-005",
+            "VOCAB-N5-009"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "In 'いいえ、先生はアメリカ人じゃありません。' (iie, sensei wa amerikajin ja arimasen.), 'じゃありません' is required to express 'No, the teacher is not American.'.",
+          "default_diagnostic": "Review the grammatical role of 'じゃありません' in 'いいえ、先生はアメリカ人じゃありません。'.",
+          "hint": "Negative Polarity Check: Use spoken negative copula じゃありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L2-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the negative response interjection: 'No, I am not a teacher.'",
+          "sentence_with_blank": "[___]、先生ではありません。",
+          "target_sentence_ja": "いいえ、先生ではありません。",
+          "target_sentence_kana": "いいえ、せんせいではありません。",
+          "target_sentence_romaji": "iie, sensei dewa arimasen.",
+          "target_sentence_en": "No, I am not a teacher.",
+          "correct_answer": "いいえ",
+          "options": [
+            "いいえ",
+            "はい",
+            "そう",
+            "か"
+          ],
+          "distractor_notes": {
+            "はい": "Affirmative 'yes'; conflicts with 先生ではありません.",
+            "そう": "Adverb 'so'; cannot replace 'no' before a comma.",
+            "か": "Sentence-final question particle."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-009"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1"
+          ],
+          "grammar_explanation": "In 'いいえ、先生ではありません。' (iie, sensei dewa arimasen.), 'いいえ' is required to express 'No, I am not a teacher.'.",
+          "default_diagnostic": "Review the grammatical role of 'いいえ' in 'いいえ、先生ではありません。'.",
+          "hint": "Negative Polarity Check: Begin the negative reply with いいえ ('No').",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L2-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the formal negative copula: 'Mr. Tanaka is not American.'",
+          "sentence_with_blank": "田中さんはアメリカ人 [___] 。",
+          "target_sentence_ja": "田中さんはアメリカ人ではありません。",
+          "target_sentence_kana": "たなかさんはあめりかじんではありません。",
+          "target_sentence_romaji": "tanaka-san wa amerikajin dewa arimasen.",
+          "target_sentence_en": "Mr. Tanaka is not American.",
+          "correct_answer": "ではありません",
+          "options": [
+            "ではありません",
+            "です",
+            "ます",
+            "ません"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative copula.",
+            "ます": "Affirmative verb ending.",
+            "ません": "Negative verb ending; nouns require ではありません."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-005",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-007-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "In '田中さんはアメリカ人ではありません。' (tanaka-san wa amerikajin dewa arimasen.), 'ではありません' is required to express 'Mr. Tanaka is not American.'.",
+          "default_diagnostic": "Review the grammatical role of 'ではありません' in '田中さんはアメリカ人ではありません。'.",
+          "hint": "Negative Polarity Check: Complete the sentence with ではありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L2-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the negative reply to 'スミスさんは学生ですか': 'No, Smith-san is not a student.'",
+          "target_sentence_ja": "いいえ、スミスさんは学生ではありません。",
+          "target_sentence_kana": "いいえ、すみすさんはがくせいではありません。",
+          "target_sentence_romaji": "iie, sumisu-san wa gakusei dewa arimasen.",
+          "target_sentence_en": "No, Smith-san is not a student.",
+          "correct_answer": "いいえ、スミスさんは学生ではありません。",
+          "options": [
+            "いいえ、スミスさんは学生ではありません。",
+            "はい、スミスさんは学生です。",
+            "いいえ、スミスさんは学生です。",
+            "はい、スミスさんは学生ではありません。"
+          ],
+          "distractor_notes": {
+            "はい、スミスさんは学生です。": "Affirmative response.",
+            "いいえ、スミスさんは学生です。": "Contradicts いいえ with affirmative です.",
+            "はい、スミスさんは学生ではありません。": "Contradicts はい with negative ではありません."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-007",
+            "VOCAB-N5-009"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1"
+          ],
+          "grammar_explanation": "'いいえ、スミスさんは学生ではありません。' (iie, sumisu-san wa gakusei dewa arimasen.) means 'No, Smith-san is not a student.'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'No, Smith-san is not a student.'.",
+          "hint": "Negative Polarity Check: Match いいえ with negative ではありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L2-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative reply: 'No, I am not a student.'",
+          "target_sentence_ja": "いいえ、私は学生ではありません。",
+          "target_sentence_kana": "いいえ、わたしはがくせいではありません。",
+          "target_sentence_romaji": "iie, watashi wa gakusei dewa arimasen.",
+          "target_sentence_en": "No, I am not a student.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "いいえ"
+            },
+            {
+              "id": "t2",
+              "text": "私"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "学生"
+            },
+            {
+              "id": "t5",
+              "text": "ではありません"
+            },
+            {
+              "id": "t6",
+              "text": "僕"
+            },
+            {
+              "id": "t7",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t6",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t7",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "いいえ 私 は 学生 ではありません",
+            "いいえ 私 は 学生 ではありません。",
+            "いいえ私は学生ではありません。",
+            "いいえ 僕 は 学生 ではありません",
+            "いいえ 僕 は 学生 ではありません。",
+            "いいえ僕は学生ではありません。",
+            "いいえ 俺 は 学生 ではありません",
+            "いいえ 俺 は 学生 ではありません。",
+            "いいえ俺は学生ではありません。",
+            "いいえ 学生 ではありません",
+            "いいえ 学生 ではありません。",
+            "いいえ学生ではありません。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-002",
+            "VOCAB-N5-009"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'No, I am not a student.': 'いいえ、私は学生ではありません。' (iie, watashi wa gakusei dewa arimasen.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'No, I am not a student.'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (iie, watashi wa gakusei dewa arimasen.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L2-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative reply: 'No, I am not a teacher.' (Spoken)",
+          "target_sentence_ja": "いいえ、私は先生じゃありません。",
+          "target_sentence_kana": "いいえ、わたしはせんせいじゃありません。",
+          "target_sentence_romaji": "iie, watashi wa sensei ja arimasen.",
+          "target_sentence_en": "No, I am not a teacher.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "いいえ"
+            },
+            {
+              "id": "t2",
+              "text": "私"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "先生"
+            },
+            {
+              "id": "t5",
+              "text": "じゃありません"
+            },
+            {
+              "id": "t6",
+              "text": "僕"
+            },
+            {
+              "id": "t7",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t6",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t7",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "いいえ 私 は 先生 じゃありません",
+            "いいえ 私 は 先生 じゃありません。",
+            "いいえ私は先生じゃありません。",
+            "いいえ 僕 は 先生 じゃありません",
+            "いいえ 僕 は 先生 じゃありません。",
+            "いいえ僕は先生じゃありません。",
+            "いいえ 俺 は 先生 じゃありません",
+            "いいえ 俺 は 先生 じゃありません。",
+            "いいえ俺は先生じゃありません。",
+            "いいえ 先生 じゃありません",
+            "いいえ 先生 じゃありません。",
+            "いいえ先生じゃありません。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-003",
+            "VOCAB-N5-009"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'No, I am not a teacher.': 'いいえ、私は先生じゃありません。' (iie, watashi wa sensei ja arimasen.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'No, I am not a teacher.'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (iie, watashi wa sensei ja arimasen.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L2-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative response: 'No, Tanaka-san is not a teacher.'",
+          "target_sentence_ja": "いいえ、田中さんは先生ではありません。",
+          "target_sentence_kana": "いいえ、たなかさんはせんせいではありません。",
+          "target_sentence_romaji": "iie, tanaka-san wa sensei dewa arimasen.",
+          "target_sentence_en": "No, Tanaka-san is not a teacher.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "いいえ"
+            },
+            {
+              "id": "t2",
+              "text": "田中"
+            },
+            {
+              "id": "t2_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "先生"
+            },
+            {
+              "id": "t5",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t2_hon",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "いいえ 田中 さん は 先生 ではありません",
+            "いいえ 田中 さん は 先生 ではありません。",
+            "いいえ田中さんは先生ではありません。",
+            "いいえ 先生 ではありません",
+            "いいえ 先生 ではありません。",
+            "いいえ先生ではありません。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-006",
+            "VOCAB-N5-009"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'No, Tanaka-san is not a teacher.': 'いいえ、田中さんは先生ではありません。' (iie, tanaka-san wa sensei dewa arimasen.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'No, Tanaka-san is not a teacher.'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (iie, tanaka-san wa sensei dewa arimasen.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L2-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative response: 'No, Smith-san is not Japanese.'",
+          "target_sentence_ja": "いいえ、スミスさんは日本人じゃありません。",
+          "target_sentence_kana": "いいえ、すみすさんはにほんじんじゃありません。",
+          "target_sentence_romaji": "iie, sumisu-san wa nihonjin ja arimasen.",
+          "target_sentence_en": "No, Smith-san is not Japanese.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "いいえ"
+            },
+            {
+              "id": "t2",
+              "text": "スミス"
+            },
+            {
+              "id": "t2_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "日本人"
+            },
+            {
+              "id": "t5",
+              "text": "じゃありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t2_hon",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "いいえ スミス さん は 日本人 じゃありません",
+            "いいえ スミス さん は 日本人 じゃありません。",
+            "いいえスミスさんは日本人じゃありません。",
+            "いいえ 日本人 じゃありません",
+            "いいえ 日本人 じゃありません。",
+            "いいえ日本人じゃありません。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-004",
+            "VOCAB-N5-007",
+            "VOCAB-N5-009"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1",
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'No, Smith-san is not Japanese.': 'いいえ、スミスさんは日本人じゃありません。' (iie, sumisu-san wa nihonjin ja arimasen.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'No, Smith-san is not Japanese.'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (iie, sumisu-san wa nihonjin ja arimasen.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        }
+      ],
+      "lesson_id": "N5-NODE-02-L2",
+      "modality": "POLARITY_VARIATION",
+      "total_screens": 15
+    },
+    {
+      "lesson_number": 3,
+      "title": "SOV Interrogative & Responsive Assembly",
+      "xp_reward": 25,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-02-L3-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Interrogative & Responsive SOV Word Order",
+          "explanation": "Questions keep SOV order ([Topic] は [Noun] です) and place か at the very end. Elliptical questions use [Topic] は？ to ask 'How about [Topic]?'",
+          "grammar_explanation": "Questions keep SOV order ([Topic] は [Noun] です) and place か at the very end. Elliptical questions use [Topic] は？ to ask 'How about [Topic]?'",
+          "default_diagnostic": "Questions keep SOV order ([Topic] は [Noun] です) and place か at the very end. Elliptical questions use [Topic] は？ to ask 'How about [Topic]?'",
+          "target_sentence_ja": "私は学生です。田中さんは学生ですか。",
+          "target_sentence_kana": "わたしはがくせいです。たなかさんはがくせいですか。",
+          "target_sentence_romaji": "watashi wa gakusei desu. tanaka-san wa gakusei desu ka.",
+          "target_sentence_en": "I am a student. Is Mr. Tanaka a student?",
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-002",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "hint": "Keep SOV order and place か after です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L3-02",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble question: 'Is Mr. Tanaka a student?'",
+          "target_sentence_ja": "田中さんは学生ですか。",
+          "target_sentence_kana": "たなかさんはがくせいですか。",
+          "target_sentence_romaji": "tanaka-san wa gakusei desu ka.",
+          "target_sentence_en": "Is Mr. Tanaka a student?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "田中"
+            },
+            {
+              "id": "t1_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "学生"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t1_hon",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "田中 さん は 学生 です か",
+            "田中 さん は 学生 です か。",
+            "田中さんは学生ですか。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'Is Mr. Tanaka a student?': '田中さんは学生ですか。' (tanaka-san wa gakusei desu ka.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'Is Mr. Tanaka a student?'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (tanaka-san wa gakusei desu ka.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L3-03",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble question: 'Is Mr. Tanaka Japanese?'",
+          "target_sentence_ja": "田中さんは日本人ですか。",
+          "target_sentence_kana": "たなかさんはにほんじんですか。",
+          "target_sentence_romaji": "tanaka-san wa nihonjin desu ka.",
+          "target_sentence_en": "Is Mr. Tanaka Japanese?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "田中"
+            },
+            {
+              "id": "t1_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "日本人"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t1_hon",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "田中 さん は 日本人 です か",
+            "田中 さん は 日本人 です か。",
+            "田中さんは日本人ですか。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-004",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1",
+            "KANJI-N5-007-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'Is Mr. Tanaka Japanese?': '田中さんは日本人ですか。' (tanaka-san wa nihonjin desu ka.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'Is Mr. Tanaka Japanese?'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (tanaka-san wa nihonjin desu ka.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L3-04",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble question: 'Is Mr. Tanaka American?'",
+          "target_sentence_ja": "田中さんはアメリカ人ですか。",
+          "target_sentence_kana": "たなかさんはあめりかじんですか。",
+          "target_sentence_romaji": "tanaka-san wa amerikajin desu ka.",
+          "target_sentence_en": "Is Mr. Tanaka American?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "田中"
+            },
+            {
+              "id": "t1_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "アメリカ人"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t1_hon",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "田中 さん は アメリカ人 です か",
+            "田中 さん は アメリカ人 です か。",
+            "田中さんはアメリカ人ですか。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-005",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-007-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'Is Mr. Tanaka American?': '田中さんはアメリカ人ですか。' (tanaka-san wa amerikajin desu ka.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'Is Mr. Tanaka American?'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (tanaka-san wa amerikajin desu ka.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L3-05",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble question: 'Is Smith-san a student?'",
+          "target_sentence_ja": "スミスさんは学生ですか。",
+          "target_sentence_kana": "すみすさんはがくせいですか。",
+          "target_sentence_romaji": "sumisu-san wa gakusei desu ka.",
+          "target_sentence_en": "Is Smith-san a student?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "スミス"
+            },
+            {
+              "id": "t1_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "学生"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t1_hon",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "スミス さん は 学生 です か",
+            "スミス さん は 学生 です か。",
+            "スミスさんは学生ですか。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-007"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'Is Smith-san a student?': 'スミスさんは学生ですか。' (sumisu-san wa gakusei desu ka.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'Is Smith-san a student?'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (sumisu-san wa gakusei desu ka.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L3-06",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble question: 'Is Smith-san a teacher?'",
+          "target_sentence_ja": "スミスさんは先生ですか。",
+          "target_sentence_kana": "すみすさんはせんせいですか。",
+          "target_sentence_romaji": "sumisu-san wa sensei desu ka.",
+          "target_sentence_en": "Is Smith-san a teacher?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "スミス"
+            },
+            {
+              "id": "t1_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "先生"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t1_hon",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "スミス さん は 先生 です か",
+            "スミス さん は 先生 です か。",
+            "スミスさんは先生ですか。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-007"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'Is Smith-san a teacher?': 'スミスさんは先生ですか。' (sumisu-san wa sensei desu ka.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'Is Smith-san a teacher?'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (sumisu-san wa sensei desu ka.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L3-07",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble question: 'Is Smith-san American?'",
+          "target_sentence_ja": "スミスさんはアメリカ人ですか。",
+          "target_sentence_kana": "すみすさんはあめりかじんですか。",
+          "target_sentence_romaji": "sumisu-san wa amerikajin desu ka.",
+          "target_sentence_en": "Is Smith-san American?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "スミス"
+            },
+            {
+              "id": "t1_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "アメリカ人"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t1_hon",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "スミス さん は アメリカ人 です か",
+            "スミス さん は アメリカ人 です か。",
+            "スミスさんはアメリカ人ですか。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-005",
+            "VOCAB-N5-007"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'Is Smith-san American?': 'スミスさんはアメリカ人ですか。' (sumisu-san wa amerikajin desu ka.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'Is Smith-san American?'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (sumisu-san wa amerikajin desu ka.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L3-08",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble question: 'Is the teacher Japanese?'",
+          "target_sentence_ja": "先生は日本人ですか。",
+          "target_sentence_kana": "せんせいはにほんじんですか。",
+          "target_sentence_romaji": "sensei wa nihonjin desu ka.",
+          "target_sentence_en": "Is the teacher Japanese?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "先生"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "日本人"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "先生 は 日本人 です か",
+            "先生 は 日本人 です か。",
+            "先生は日本人ですか。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-004"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1",
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'Is the teacher Japanese?': '先生は日本人ですか。' (sensei wa nihonjin desu ka.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'Is the teacher Japanese?'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (sensei wa nihonjin desu ka.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L3-09",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble question: 'Is the student American?'",
+          "target_sentence_ja": "学生はアメリカ人ですか。",
+          "target_sentence_kana": "がくせいはあめりかじんですか。",
+          "target_sentence_romaji": "gakusei wa amerikajin desu ka.",
+          "target_sentence_en": "Is the student American?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "学生"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "アメリカ人"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "学生 は アメリカ人 です か",
+            "学生 は アメリカ人 です か。",
+            "学生はアメリカ人ですか。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-005"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1",
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'Is the student American?': '学生はアメリカ人ですか。' (gakusei wa amerikajin desu ka.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'Is the student American?'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (gakusei wa amerikajin desu ka.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L3-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble elliptical question: 'How about Tanaka-san?'",
+          "target_sentence_ja": "田中さんは？",
+          "target_sentence_kana": "たなかさんは？",
+          "target_sentence_romaji": "tanaka-san wa?",
+          "target_sentence_en": "How about Tanaka-san?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "田中"
+            },
+            {
+              "id": "t1_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t1_hon",
+              "t2"
+            ]
+          ],
+          "acceptable_answers": [
+            "田中 さん は",
+            "田中 さん は？",
+            "田中さんは？"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'How about Tanaka-san?': '田中さんは？' (tanaka-san wa?).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'How about Tanaka-san?'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (tanaka-san wa?). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L3-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble elliptical question: 'How about Smith-san?'",
+          "target_sentence_ja": "スミスさんは？",
+          "target_sentence_kana": "すみすさんは？",
+          "target_sentence_romaji": "sumisu-san wa?",
+          "target_sentence_en": "How about Smith-san?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "スミス"
+            },
+            {
+              "id": "t1_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t1_hon",
+              "t2"
+            ]
+          ],
+          "acceptable_answers": [
+            "スミス さん は",
+            "スミス さん は？",
+            "スミスさんは？"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-007"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "SOV assembly for 'How about Smith-san?': 'スミスさんは？' (sumisu-san wa?).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'How about Smith-san?'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (sumisu-san wa?). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L3-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble elliptical question: 'How about the teacher?'",
+          "target_sentence_ja": "先生は？",
+          "target_sentence_kana": "せんせいは？",
+          "target_sentence_romaji": "sensei wa?",
+          "target_sentence_en": "How about the teacher?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "先生"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2"
+            ]
+          ],
+          "acceptable_answers": [
+            "先生 は",
+            "先生 は？",
+            "先生は？"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-003"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'How about the teacher?': '先生は？' (sensei wa?).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'How about the teacher?'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (sensei wa?). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L3-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble affirmative response: 'Yes, I am a student.'",
+          "target_sentence_ja": "はい、私は学生です。",
+          "target_sentence_kana": "はい、わたしはがくせいです。",
+          "target_sentence_romaji": "hai, watashi wa gakusei desu.",
+          "target_sentence_en": "Yes, I am a student.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "はい"
+            },
+            {
+              "id": "t2",
+              "text": "私"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "学生"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            },
+            {
+              "id": "t6",
+              "text": "僕"
+            },
+            {
+              "id": "t7",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t6",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t7",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "はい 私 は 学生 です",
+            "はい 私 は 学生 です。",
+            "はい私は学生です。",
+            "はい 僕 は 学生 です",
+            "はい 僕 は 学生 です。",
+            "はい僕は学生です。",
+            "はい 俺 は 学生 です",
+            "はい 俺 は 学生 です。",
+            "はい俺は学生です。",
+            "はい 学生 です",
+            "はい 学生 です。",
+            "はい学生です。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-002",
+            "VOCAB-N5-008"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'Yes, I am a student.': 'はい、私は学生です。' (hai, watashi wa gakusei desu.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'Yes, I am a student.'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (hai, watashi wa gakusei desu.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L3-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble confirmation: 'Yes, Tanaka-san is Japanese.'",
+          "target_sentence_ja": "はい、田中さんは日本人です。",
+          "target_sentence_kana": "はい、たなかさんはにほんじんです。",
+          "target_sentence_romaji": "hai, tanaka-san wa nihonjin desu.",
+          "target_sentence_en": "Yes, Tanaka-san is Japanese.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "はい"
+            },
+            {
+              "id": "t2",
+              "text": "田中"
+            },
+            {
+              "id": "t2_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "日本人"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t2_hon",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "はい 田中 さん は 日本人 です",
+            "はい 田中 さん は 日本人 です。",
+            "はい田中さんは日本人です。",
+            "はい 日本人 です",
+            "はい 日本人 です。",
+            "はい日本人です。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-004",
+            "VOCAB-N5-006",
+            "VOCAB-N5-008"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1",
+            "KANJI-N5-007-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'Yes, Tanaka-san is Japanese.': 'はい、田中さんは日本人です。' (hai, tanaka-san wa nihonjin desu.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'Yes, Tanaka-san is Japanese.'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (hai, tanaka-san wa nihonjin desu.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L3-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble confirmation: 'Yes, Tanaka-san is a teacher.'",
+          "target_sentence_ja": "はい、田中さんは先生です。",
+          "target_sentence_kana": "はい、たなかさんはせんせいです。",
+          "target_sentence_romaji": "hai, tanaka-san wa sensei desu.",
+          "target_sentence_en": "Yes, Tanaka-san is a teacher.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "はい"
+            },
+            {
+              "id": "t2",
+              "text": "田中"
+            },
+            {
+              "id": "t2_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "先生"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t2_hon",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "はい 田中 さん は 先生 です",
+            "はい 田中 さん は 先生 です。",
+            "はい田中さんは先生です。",
+            "はい 先生 です",
+            "はい 先生 です。",
+            "はい先生です。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-006",
+            "VOCAB-N5-008"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'Yes, Tanaka-san is a teacher.': 'はい、田中さんは先生です。' (hai, tanaka-san wa sensei desu.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'Yes, Tanaka-san is a teacher.'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (hai, tanaka-san wa sensei desu.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        }
+      ],
+      "lesson_id": "N5-NODE-02-L3",
+      "modality": "SYNTACTIC_ASSEMBLY",
+      "total_screens": 15
+    },
+    {
+      "lesson_number": 4,
+      "title": "Question & Topic Particle Cloze",
+      "xp_reward": 25,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-02-L4-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Particle Discrimination: Interrogative か vs. Topic は",
+          "explanation": "Interrogative particle か attaches after です at the end of a question, while topic particle は attaches to the subject noun phrase.",
+          "grammar_explanation": "Interrogative particle か attaches after です at the end of a question, while topic particle は attaches to the subject noun phrase.",
+          "default_diagnostic": "Interrogative particle か attaches after です at the end of a question, while topic particle は attaches to the subject noun phrase.",
+          "target_sentence_ja": "スミスさんは日本人ですか。",
+          "target_sentence_kana": "すみすさんはにほんじんですか。",
+          "target_sentence_romaji": "sumisu-san wa nihonjin desu ka.",
+          "target_sentence_en": "Is Mr. Smith Japanese?",
+          "vocab_refs": [
+            "VOCAB-N5-004",
+            "VOCAB-N5-007"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1",
+            "KANJI-N5-007-V1"
+          ],
+          "hint": "Use は after the topic noun and か after the final copula です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L4-02",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 1: Select the sentence-final interrogative particle for 'Is Mr. Tanaka a student?':",
+          "sentence_with_blank": "田中さんは学生です [___] 。",
+          "target_sentence_ja": "田中さんは学生ですか。",
+          "target_sentence_kana": "たなかさんはがくせいですか。",
+          "target_sentence_romaji": "tanaka-san wa gakusei desu ka.",
+          "target_sentence_en": "Is Mr. Tanaka a student?",
+          "correct_answer": "か",
+          "options": [
+            "か",
+            "は",
+            "の",
+            "を"
+          ],
+          "distractor_notes": {
+            "は": "Topic marker; cannot be appended after です to form a question.",
+            "の": "Possessive particle; polite N5 questions require か after です.",
+            "を": "Direct object marker; never follows the polite copula です."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "In '田中さんは学生ですか。' (tanaka-san wa gakusei desu ka.), 'か' is required to express 'Is Mr. Tanaka a student?'.",
+          "default_diagnostic": "Review the grammatical role of 'か' in '田中さんは学生ですか。'.",
+          "hint": "Append the interrogative particle か immediately after です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L4-03",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 2: Select the question particle for 'Is Mr. Smith American?':",
+          "sentence_with_blank": "スミスさんはアメリカ人です [___] 。",
+          "target_sentence_ja": "スミスさんはアメリカ人ですか。",
+          "target_sentence_kana": "すみすさんはあめりかじんですか。",
+          "target_sentence_romaji": "sumisu-san wa amerikajin desu ka.",
+          "target_sentence_en": "Is Mr. Smith American?",
+          "correct_answer": "か",
+          "options": [
+            "か",
+            "は",
+            "が",
+            "を"
+          ],
+          "distractor_notes": {
+            "は": "Topic marker.",
+            "が": "Subject focus marker.",
+            "を": "Direct object marker."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-005",
+            "VOCAB-N5-007"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "In 'スミスさんはアメリカ人ですか。' (sumisu-san wa amerikajin desu ka.), 'か' is required to express 'Is Mr. Smith American?'.",
+          "default_diagnostic": "Review the grammatical role of 'か' in 'スミスさんはアメリカ人ですか。'.",
+          "hint": "Use sentence-final particle か to turn the statement into a question.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L4-04",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 3: Select the topic particle for 'Is Tanaka-san Japanese?':",
+          "sentence_with_blank": "田中さん [___] 日本人ですか。",
+          "target_sentence_ja": "田中さんは日本人ですか。",
+          "target_sentence_kana": "たなかさんはにほんじんですか。",
+          "target_sentence_romaji": "tanaka-san wa nihonjin desu ka.",
+          "target_sentence_en": "Is Tanaka-san Japanese?",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "が",
+            "を",
+            "に"
+          ],
+          "distractor_notes": {
+            "が": "Focus marker; neutral topic questions use は.",
+            "を": "Direct object marker.",
+            "に": "Direction/location marker."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-004",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1",
+            "KANJI-N5-007-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "In '田中さんは日本人ですか。' (tanaka-san wa nihonjin desu ka.), 'は' is required to express 'Is Tanaka-san Japanese?'.",
+          "default_diagnostic": "Review the grammatical role of 'は' in '田中さんは日本人ですか。'.",
+          "hint": "Mark 田中さん as the question topic with particle は.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L4-05",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 4: Select the topic particle in 'Mr. Tanaka is a teacher':",
+          "sentence_with_blank": "田中さん [___] 先生です。",
+          "target_sentence_ja": "田中さんは先生です。",
+          "target_sentence_kana": "たなかさんはせんせいです。",
+          "target_sentence_romaji": "tanaka-san wa sensei desu.",
+          "target_sentence_en": "Mr. Tanaka is a teacher.",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "を",
+            "に",
+            "で"
+          ],
+          "distractor_notes": {
+            "を": "Direct object marker.",
+            "に": "Target/location marker.",
+            "で": "Action location marker."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "In '田中さんは先生です。' (tanaka-san wa sensei desu.), 'は' is required to express 'Mr. Tanaka is a teacher.'.",
+          "default_diagnostic": "Review the grammatical role of 'は' in '田中さんは先生です。'.",
+          "hint": "Mark 田中さん as the sentence topic with particle は.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L4-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 5: Select the sentence-final question particle for 'Is Tanaka-san a teacher?':",
+          "sentence_with_blank": "田中さんは先生です [___] 。",
+          "target_sentence_ja": "田中さんは先生ですか。",
+          "target_sentence_kana": "たなかさんはせんせいですか。",
+          "target_sentence_romaji": "tanaka-san wa sensei desu ka.",
+          "target_sentence_en": "Is Mr. Tanaka a teacher?",
+          "correct_answer": "か",
+          "options": [
+            "か",
+            "は",
+            "を",
+            "に"
+          ],
+          "distractor_notes": {
+            "は": "Topic marker.",
+            "を": "Direct object marker.",
+            "に": "Location/direction marker."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "In '田中さんは先生ですか。' (tanaka-san wa sensei desu ka.), 'か' is required to express 'Is Mr. Tanaka a teacher?'.",
+          "default_diagnostic": "Review the grammatical role of 'か' in '田中さんは先生ですか。'.",
+          "hint": "Place interrogative particle か after です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L4-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 6: Select the topic particle in 'Mr. Smith is a student':",
+          "sentence_with_blank": "スミスさん [___] 学生です。",
+          "target_sentence_ja": "スミスさんは学生です。",
+          "target_sentence_kana": "すみすさんはがくせいです。",
+          "target_sentence_romaji": "sumisu-san wa gakusei desu.",
+          "target_sentence_en": "Mr. Smith is a student.",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "を",
+            "に",
+            "へ"
+          ],
+          "distractor_notes": {
+            "を": "Direct object marker.",
+            "に": "Location/target marker.",
+            "へ": "Directional vector marker."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-007"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1"
+          ],
+          "grammar_explanation": "In 'スミスさんは学生です。' (sumisu-san wa gakusei desu.), 'は' is required to express 'Mr. Smith is a student.'.",
+          "default_diagnostic": "Review the grammatical role of 'は' in 'スミスさんは学生です。'.",
+          "hint": "Mark スミスさん as the topic with particle は.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L4-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 7: Select the contracted particle component 'ja' in spoken negation:",
+          "sentence_with_blank": "いいえ、そう [___] ありません。",
+          "target_sentence_ja": "いいえ、そうじゃありません。",
+          "target_sentence_kana": "いいえ、そうじゃありません。",
+          "target_sentence_romaji": "iie, sou ja arimasen.",
+          "target_sentence_en": "No, that is not so.",
+          "correct_answer": "じゃ",
+          "options": [
+            "じゃ",
+            "は",
+            "に",
+            "を"
+          ],
+          "distractor_notes": {
+            "は": "Topic marker alone cannot negate そう before ありません.",
+            "に": "Location particle.",
+            "を": "Direct object particle."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-010"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "In 'いいえ、そうじゃありません。' (iie, sou ja arimasen.), 'じゃ' is required to express 'No, that is not so.'.",
+          "default_diagnostic": "Review the grammatical role of 'じゃ' in 'いいえ、そうじゃありません。'.",
+          "hint": "Use spoken negative component じゃ before ありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L4-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 8: Select the question particle for 'Is the teacher Japanese?':",
+          "sentence_with_blank": "先生は日本人です [___] 。",
+          "target_sentence_ja": "先生は日本人ですか。",
+          "target_sentence_kana": "せんせいはにほんじんですか。",
+          "target_sentence_romaji": "sensei wa nihonjin desu ka.",
+          "target_sentence_en": "Is the teacher Japanese?",
+          "correct_answer": "か",
+          "options": [
+            "か",
+            "は",
+            "を",
+            "に"
+          ],
+          "distractor_notes": {
+            "は": "Topic marker.",
+            "を": "Direct object marker.",
+            "に": "Location/direction marker."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-004"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1",
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "In '先生は日本人ですか。' (sensei wa nihonjin desu ka.), 'か' is required to express 'Is the teacher Japanese?'.",
+          "default_diagnostic": "Review the grammatical role of 'か' in '先生は日本人ですか。'.",
+          "hint": "Append sentence-final particle か after です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L4-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 9: Select the topic particle in 'Is the student American?':",
+          "sentence_with_blank": "学生 [___] アメリカ人ですか。",
+          "target_sentence_ja": "学生はアメリカ人ですか。",
+          "target_sentence_kana": "がくせいはあめりかじんですか。",
+          "target_sentence_romaji": "gakusei wa amerikajin desu ka.",
+          "target_sentence_en": "Is the student American?",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "を",
+            "に",
+            "で"
+          ],
+          "distractor_notes": {
+            "を": "Direct object marker.",
+            "に": "Direction/location marker.",
+            "で": "Action location marker."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-005"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1",
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "In '学生はアメリカ人ですか。' (gakusei wa amerikajin desu ka.), 'は' is required to express 'Is the student American?'.",
+          "default_diagnostic": "Review the grammatical role of 'は' in '学生はアメリカ人ですか。'.",
+          "hint": "Mark 学生 as the question topic with particle は.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L4-11",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 10: Select the particle for the elliptical question 'How about Tanaka-san?':",
+          "sentence_with_blank": "田中さん [___] ？",
+          "target_sentence_ja": "田中さんは？",
+          "target_sentence_kana": "たなかさんは？",
+          "target_sentence_romaji": "tanaka-san wa?",
+          "target_sentence_en": "How about Tanaka-san?",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "か",
+            "を",
+            "に"
+          ],
+          "distractor_notes": {
+            "か": "Cannot attach directly to a noun without です in polite speech.",
+            "を": "Direct object marker.",
+            "に": "Direction/location marker."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "In '田中さんは？' (tanaka-san wa?), 'は' is required to express 'How about Tanaka-san?'.",
+          "default_diagnostic": "Review the grammatical role of 'は' in '田中さんは？'.",
+          "hint": "Elliptical topic questions use particle は with rising intonation.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L4-12",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 11: Select the particle for the elliptical question 'How about Smith-san?':",
+          "sentence_with_blank": "スミスさん [___] ？",
+          "target_sentence_ja": "スミスさんは？",
+          "target_sentence_kana": "すみすさんは？",
+          "target_sentence_romaji": "sumisu-san wa?",
+          "target_sentence_en": "How about Smith-san?",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "か",
+            "が",
+            "を"
+          ],
+          "distractor_notes": {
+            "か": "Requires です before か in polite questions.",
+            "が": "Subject focus marker; does not mean 'How about X?'",
+            "を": "Direct object marker."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-007"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "In 'スミスさんは？' (sumisu-san wa?), 'は' is required to express 'How about Smith-san?'.",
+          "default_diagnostic": "Review the grammatical role of 'は' in 'スミスさんは？'.",
+          "hint": "Use topic marker は for elliptical follow-up questions.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L4-13",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 12: Select the particle for the elliptical question 'How about the student?':",
+          "sentence_with_blank": "学生 [___] ？",
+          "target_sentence_ja": "学生は？",
+          "target_sentence_kana": "がくせいは？",
+          "target_sentence_romaji": "gakusei wa?",
+          "target_sentence_en": "How about the student?",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "か",
+            "が",
+            "を"
+          ],
+          "distractor_notes": {
+            "か": "Lacks polite copula です.",
+            "が": "Focus particle.",
+            "を": "Direct object particle."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-002"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1"
+          ],
+          "grammar_explanation": "In '学生は？' (gakusei wa?), 'は' is required to express 'How about the student?'.",
+          "default_diagnostic": "Review the grammatical role of 'は' in '学生は？'.",
+          "hint": "Use topic particle は to ask 'How about the student?'",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L4-14",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 13: Select the particle for the elliptical question 'How about the teacher?':",
+          "sentence_with_blank": "先生 [___] ？",
+          "target_sentence_ja": "先生は？",
+          "target_sentence_kana": "せんせいは？",
+          "target_sentence_romaji": "sensei wa?",
+          "target_sentence_en": "How about the teacher?",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "か",
+            "が",
+            "を"
+          ],
+          "distractor_notes": {
+            "か": "Lacks polite copula です.",
+            "が": "Focus particle.",
+            "を": "Direct object particle."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1"
+          ],
+          "grammar_explanation": "In '先生は？' (sensei wa?), 'は' is required to express 'How about the teacher?'.",
+          "default_diagnostic": "Review the grammatical role of 'は' in '先生は？'.",
+          "hint": "Use topic particle は to ask 'How about the teacher?'",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L4-15",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 14: Select the question particle for 'Is Tanaka-san American?':",
+          "sentence_with_blank": "田中さんはアメリカ人です [___] 。",
+          "target_sentence_ja": "田中さんはアメリカ人ですか。",
+          "target_sentence_kana": "たなかさんはあめりかじんですか。",
+          "target_sentence_romaji": "tanaka-san wa amerikajin desu ka.",
+          "target_sentence_en": "Is Tanaka-san American?",
+          "correct_answer": "か",
+          "options": [
+            "か",
+            "は",
+            "を",
+            "に"
+          ],
+          "distractor_notes": {
+            "は": "Topic marker.",
+            "を": "Direct object marker.",
+            "に": "Direction/location marker."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-005",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-007-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "In '田中さんはアメリカ人ですか。' (tanaka-san wa amerikajin desu ka.), 'か' is required to express 'Is Tanaka-san American?'.",
+          "default_diagnostic": "Review the grammatical role of 'か' in '田中さんはアメリカ人ですか。'.",
+          "hint": "Append sentence-final particle か after です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        }
+      ],
+      "lesson_id": "N5-NODE-02-L4",
+      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
+      "total_screens": 15
+    },
+    {
+      "lesson_number": 5,
+      "title": "Node 02 Capstone Mastery Challenge",
+      "xp_reward": 30,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-02-L5-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Node 02 Mastery Synthesis: Questions, Ellipsis & Binary Replies",
+          "explanation": "Synthesize ですか questions, elliptical は？ prompts, and はい / いいえ responses across full Kanji and Kana sentences.",
+          "grammar_explanation": "Synthesize ですか questions, elliptical は？ prompts, and はい / いいえ responses across full Kanji and Kana sentences.",
+          "default_diagnostic": "Synthesize ですか questions, elliptical は？ prompts, and はい / いいえ responses across full Kanji and Kana sentences.",
+          "target_sentence_ja": "スミスさんは学生ですか。はい、そうです。",
+          "target_sentence_kana": "すみすさんはがくせいですか。はい、そうです。",
+          "target_sentence_romaji": "sumisu-san wa gakusei desu ka. hai, sou desu.",
+          "target_sentence_en": "Is Mr. Smith a student? Yes, that is so.",
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-007",
+            "VOCAB-N5-008",
+            "VOCAB-N5-010"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1"
+          ],
+          "hint": "Check both the sentence-final question particle か and the polarity of the reply.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L5-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Mastery Match: Connect questions and responses:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "田中さんは学生ですか。",
+              "romaji": "tanaka-san wa gakusei desu ka.",
+              "english": "Is Tanaka-san a student?"
+            },
+            {
+              "id": "p2",
+              "japanese": "はい、そうです。",
+              "romaji": "hai, sou desu.",
+              "english": "Yes, that is so."
+            },
+            {
+              "id": "p3",
+              "japanese": "いいえ、そうではありません。",
+              "romaji": "iie, sou dewa arimasen.",
+              "english": "No, that is not so."
+            },
+            {
+              "id": "p4",
+              "japanese": "スミスさんは？",
+              "romaji": "sumisu-san wa?",
+              "english": "How about Smith-san?"
+            }
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-006",
+            "VOCAB-N5-007",
+            "VOCAB-N5-008",
+            "VOCAB-N5-009",
+            "VOCAB-N5-010"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "Match each Japanese expression with its corresponding English translation.",
+          "default_diagnostic": "One or more pairs did not match. Review the phonetic reading and meaning of each item.",
+          "hint": "Match each Japanese question or reply with its English translation.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L5-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Mastery Q1: Translate 'Is Mr. Tanaka a teacher?'",
+          "target_sentence_ja": "田中さんは先生ですか。",
+          "target_sentence_kana": "たなかさんはせんせいですか。",
+          "target_sentence_romaji": "tanaka-san wa sensei desu ka.",
+          "target_sentence_en": "Is Mr. Tanaka a teacher?",
+          "correct_answer": "田中さんは先生ですか。",
+          "options": [
+            "田中さんは先生ですか。",
+            "田中さんは先生です。",
+            "スミスさんは先生ですか。",
+            "田中さんは学生ですか。"
+          ],
+          "distractor_notes": {
+            "田中さんは先生です。": "Declarative statement lacking か.",
+            "スミスさんは先生ですか。": "Asks about Smith-san instead of Tanaka-san.",
+            "田中さんは学生ですか。": "Asks if Tanaka-san is a student."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "'田中さんは先生ですか。' (tanaka-san wa sensei desu ka.) means 'Is Mr. Tanaka a teacher?'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'Is Mr. Tanaka a teacher?'.",
+          "hint": "Select the question with topic 田中さんは and predicate 先生ですか.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L5-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Mastery Q2: Translate 'Yes, that is correct.'",
+          "target_sentence_ja": "はい、そうです。",
+          "target_sentence_kana": "はい、そうです。",
+          "target_sentence_romaji": "hai, sou desu.",
+          "target_sentence_en": "Yes, that is so.",
+          "correct_answer": "はい、そうです。",
+          "options": [
+            "はい、そうです。",
+            "いいえ、ちがいます。",
+            "はい、ちがいます。",
+            "いいえ、そうです。"
+          ],
+          "distractor_notes": {
+            "いいえ、ちがいます。": "Means 'No, that is incorrect'.",
+            "はい、ちがいます。": "Contradictory pairing.",
+            "いいえ、そうです。": "Contradictory pairing."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-008",
+            "VOCAB-N5-010"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "'はい、そうです。' (hai, sou desu.) means 'Yes, that is so.'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'Yes, that is so.'.",
+          "hint": "Select the affirmative confirmation はい、そうです.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L5-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Mastery Q3: Which response naturally answers '学生ですか。' ('Are you a student?')?",
+          "target_sentence_ja": "はい、私は学生です。",
+          "target_sentence_kana": "はい、わたしはがくせいです。",
+          "target_sentence_romaji": "hai, watashi wa gakusei desu.",
+          "target_sentence_en": "Yes, I am a student.",
+          "correct_answer": "はい、私は学生です。",
+          "options": [
+            "はい、私は学生です。",
+            "いいえ、学生ですか。",
+            "はい、学生ではありません。",
+            "いいえ、そうです。"
+          ],
+          "distractor_notes": {
+            "いいえ、学生ですか。": "Combines 'No' with a question.",
+            "はい、学生ではありません。": "Contradicts 'Yes' with a negative predicate.",
+            "いいえ、そうです。": "Contradicts 'No' with 'that is so'."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-002",
+            "VOCAB-N5-008"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1"
+          ],
+          "grammar_explanation": "'はい、私は学生です。' (hai, watashi wa gakusei desu.) means 'Yes, I am a student.'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'Yes, I am a student.'.",
+          "hint": "Match affirmative はい with the affirmative predicate 私は学生です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L5-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Mastery Q4: Translate 'Is the student American?'",
+          "target_sentence_ja": "学生はアメリカ人ですか。",
+          "target_sentence_kana": "がくせいはあめりかじんですか。",
+          "target_sentence_romaji": "gakusei wa amerikajin desu ka.",
+          "target_sentence_en": "Is the student American?",
+          "correct_answer": "学生はアメリカ人ですか。",
+          "options": [
+            "学生はアメリカ人ですか。",
+            "学生はアメリカ人です。",
+            "先生はアメリカ人ですか。",
+            "学生は日本人ですか。"
+          ],
+          "distractor_notes": {
+            "学生はアメリカ人です。": "Statement lacking question particle か.",
+            "先生はアメリカ人ですか。": "Asks about the teacher instead of the student.",
+            "学生は日本人ですか。": "Asks if the student is Japanese."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-005"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1",
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "'学生はアメリカ人ですか。' (gakusei wa amerikajin desu ka.) means 'Is the student American?'.",
+          "default_diagnostic": "Check the topic marker, nominal predicate, and final copula for 'Is the student American?'.",
+          "hint": "Select the question with topic 学生は and predicate アメリカ人ですか.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L5-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Mastery Cloze 1: Fill in the question particle for 'Is the teacher American?':",
+          "sentence_with_blank": "先生はアメリカ人です [___] 。",
+          "target_sentence_ja": "先生はアメリカ人ですか。",
+          "target_sentence_kana": "せんせいはあめりかじんですか。",
+          "target_sentence_romaji": "sensei wa amerikajin desu ka.",
+          "target_sentence_en": "Is the teacher American?",
+          "correct_answer": "か",
+          "options": [
+            "か",
+            "は",
+            "を",
+            "に"
+          ],
+          "distractor_notes": {
+            "は": "Topic marker.",
+            "を": "Direct object marker.",
+            "に": "Direction/location marker."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-005"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "In '先生はアメリカ人ですか。' (sensei wa amerikajin desu ka.), 'か' is required to express 'Is the teacher American?'.",
+          "default_diagnostic": "Review the grammatical role of 'か' in '先生はアメリカ人ですか。'.",
+          "hint": "Append sentence-final particle か after です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L5-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Mastery Cloze 2: Complete the elliptical inquiry 'How about Tanaka-san?':",
+          "sentence_with_blank": "田中さん [___] ？",
+          "target_sentence_ja": "田中さんは？",
+          "target_sentence_kana": "たなかさんは？",
+          "target_sentence_romaji": "tanaka-san wa?",
+          "target_sentence_en": "How about Tanaka-san?",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "が",
+            "を",
+            "に"
+          ],
+          "distractor_notes": {
+            "が": "Subject focus marker.",
+            "を": "Direct object marker.",
+            "に": "Direction/location marker."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "In '田中さんは？' (tanaka-san wa?), 'は' is required to express 'How about Tanaka-san?'.",
+          "default_diagnostic": "Review the grammatical role of 'は' in '田中さんは？'.",
+          "hint": "Use topic marker は for elliptical follow-up questions.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L5-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Mastery Cloze 3: Fill in the spoken negative copula:",
+          "sentence_with_blank": "いいえ、そう [___] 。",
+          "target_sentence_ja": "いいえ、そうじゃありません。",
+          "target_sentence_kana": "いいえ、そうじゃありません。",
+          "target_sentence_romaji": "iie, sou ja arimasen.",
+          "target_sentence_en": "No, that is not so.",
+          "correct_answer": "じゃありません",
+          "options": [
+            "じゃありません",
+            "です",
+            "ます",
+            "ありません"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative copula.",
+            "ます": "Verb suffix.",
+            "ありません": "Omits じゃ before ありません."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-010"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "In 'いいえ、そうじゃありません。' (iie, sou ja arimasen.), 'じゃありません' is required to express 'No, that is not so.'.",
+          "default_diagnostic": "Review the grammatical role of 'じゃありません' in 'いいえ、そうじゃありません。'.",
+          "hint": "Use spoken negative じゃありません after いいえ、そう.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L5-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Mastery Cloze 4: Fill in the topic marker for 'Is the teacher Japanese?':",
+          "sentence_with_blank": "先生 [___] 日本人ですか。",
+          "target_sentence_ja": "先生は日本人ですか。",
+          "target_sentence_kana": "せんせいはにほんじんですか。",
+          "target_sentence_romaji": "sensei wa nihonjin desu ka.",
+          "target_sentence_en": "Is the teacher Japanese?",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "が",
+            "を",
+            "に"
+          ],
+          "distractor_notes": {
+            "が": "Focus marker.",
+            "を": "Direct object marker.",
+            "に": "Direction/location marker."
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-004"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1",
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "In '先生は日本人ですか。' (sensei wa nihonjin desu ka.), 'は' is required to express 'Is the teacher Japanese?'.",
+          "default_diagnostic": "Review the grammatical role of 'は' in '先生は日本人ですか。'.",
+          "hint": "Mark 先生 as the topic with particle は.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L5-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 1: Assemble 'Is Smith-san American?'",
+          "target_sentence_ja": "スミスさんはアメリカ人ですか。",
+          "target_sentence_kana": "すみすさんはあめりかじんですか。",
+          "target_sentence_romaji": "sumisu-san wa amerikajin desu ka.",
+          "target_sentence_en": "Is Smith-san American?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "スミス"
+            },
+            {
+              "id": "t1_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "アメリカ人"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t1_hon",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "スミス さん は アメリカ人 です か",
+            "スミス さん は アメリカ人 です か。",
+            "スミスさんはアメリカ人ですか。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-005",
+            "VOCAB-N5-007"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-007-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'Is Smith-san American?': 'スミスさんはアメリカ人ですか。' (sumisu-san wa amerikajin desu ka.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'Is Smith-san American?'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (sumisu-san wa amerikajin desu ka.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L5-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 2: Assemble 'No, that is not correct.' (Formal)",
+          "target_sentence_ja": "いいえ、そうではありません。",
+          "target_sentence_kana": "いいえ、そうではありません。",
+          "target_sentence_romaji": "iie, sou dewa arimasen.",
+          "target_sentence_en": "No, that is not so.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "いいえ"
+            },
+            {
+              "id": "t2",
+              "text": "そう"
+            },
+            {
+              "id": "t3",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "いいえ そう ではありません",
+            "いいえ そう ではありません。",
+            "いいえそうではありません。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-010"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "SOV assembly for 'No, that is not so.': 'いいえ、そうではありません。' (iie, sou dewa arimasen.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'No, that is not so.'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (iie, sou dewa arimasen.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L5-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 3: Assemble 'Is Tanaka-san Japanese?'",
+          "target_sentence_ja": "田中さんは日本人ですか。",
+          "target_sentence_kana": "たなかさんはにほんじんですか。",
+          "target_sentence_romaji": "tanaka-san wa nihonjin desu ka.",
+          "target_sentence_en": "Is Tanaka-san Japanese?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "田中"
+            },
+            {
+              "id": "t1_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "日本人"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t1_hon",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "田中 さん は 日本人 です か",
+            "田中 さん は 日本人 です か。",
+            "田中さんは日本人ですか。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-004",
+            "VOCAB-N5-006"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1",
+            "KANJI-N5-007-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'Is Tanaka-san Japanese?': '田中さんは日本人ですか。' (tanaka-san wa nihonjin desu ka.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'Is Tanaka-san Japanese?'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (tanaka-san wa nihonjin desu ka.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L5-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 4: Assemble 'No, Tanaka-san is not a teacher.'",
+          "target_sentence_ja": "いいえ、田中さんは先生ではありません。",
+          "target_sentence_kana": "いいえ、たなかさんはせんせいではありません。",
+          "target_sentence_romaji": "iie, tanaka-san wa sensei dewa arimasen.",
+          "target_sentence_en": "No, Tanaka-san is not a teacher.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "いいえ"
+            },
+            {
+              "id": "t2",
+              "text": "田中"
+            },
+            {
+              "id": "t2_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "先生"
+            },
+            {
+              "id": "t5",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t2_hon",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "いいえ 田中 さん は 先生 ではありません",
+            "いいえ 田中 さん は 先生 ではありません。",
+            "いいえ田中さんは先生ではありません。",
+            "いいえ 先生 ではありません",
+            "いいえ 先生 ではありません。",
+            "いいえ先生ではありません。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-006",
+            "VOCAB-N5-009"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'No, Tanaka-san is not a teacher.': 'いいえ、田中さんは先生ではありません。' (iie, tanaka-san wa sensei dewa arimasen.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'No, Tanaka-san is not a teacher.'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (iie, tanaka-san wa sensei dewa arimasen.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        },
+        {
+          "screen_id": "SCR-N5-02-L5-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 5: Assemble 'Yes, Tanaka-san is a teacher.'",
+          "target_sentence_ja": "はい、田中さんは先生です。",
+          "target_sentence_kana": "はい、たなかさんはせんせいです。",
+          "target_sentence_romaji": "hai, tanaka-san wa sensei desu.",
+          "target_sentence_en": "Yes, Tanaka-san is a teacher.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "はい"
+            },
+            {
+              "id": "t2",
+              "text": "田中"
+            },
+            {
+              "id": "t2_hon",
+              "text": "さん"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "先生"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t2_hon",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t1",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "はい 田中 さん は 先生 です",
+            "はい 田中 さん は 先生 です。",
+            "はい田中さんは先生です。",
+            "はい 先生 です",
+            "はい 先生 です。",
+            "はい先生です。"
+          ],
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-006",
+            "VOCAB-N5-008"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "SOV assembly for 'Yes, Tanaka-san is a teacher.': 'はい、田中さんは先生です。' (hai, tanaka-san wa sensei desu.).",
+          "default_diagnostic": "Check the Japanese SOV morpheme order for 'Yes, Tanaka-san is a teacher.'.",
+          "hint": "Follow Japanese SOV order: place the topic first, then the predicate noun phrase, and finish with the copula (hai, tanaka-san wa sensei desu.). Conversational topic omission and first-person pronoun variants (私/僕/俺) are also accepted where natural.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
+        }
+      ],
+      "lesson_id": "N5-NODE-02-L5",
+      "modality": "MASTERY_CHALLENGE",
+      "total_screens": 15
+    }
+  ]
+}
