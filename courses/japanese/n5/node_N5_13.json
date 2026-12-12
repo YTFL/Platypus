@@ -1,0 +1,3840 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "curriculum_nodes_box",
+  "hive_document_key": "N5-NODE-13",
+  "batch_number": 3,
+  "node_id": "N5-NODE-13",
+  "slug": "time-ranges-and-schedules",
+  "title": "Time Ranges & Schedules (午後・〜から・〜まで・休み)",
+  "jlpt_level": "N5",
+  "tier_level": 1,
+  "display_order": 13,
+  "is_conversation_milestone_lab": false,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "latin_subtext_config": {
+    "supports_romaji_ruby_overlay": true,
+    "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
+    "default_enabled": true
+  },
+  "prerequisites": [
+    "N5-NODE-12"
+  ],
+  "pacing": {
+    "pedagogical_focus": "Expressing time spans with 〜から〜まで, 午後, 休み, and 毎日",
+    "estimated_completion_minutes": 14,
+    "base_xp_reward": 60,
+    "mastery_threshold_reps": 12,
+    "review_intervals_hours": [
+      4,
+      12,
+      24,
+      72,
+      168
+    ]
+  },
+  "grammar_summary": {
+    "rule_id": "N5-R03-03",
+    "name": "Time Ranges & Schedules",
+    "syntax_pattern": "[Topic] は [Start] から [End] まで です",
+    "explanation": "Attach から to the starting time and まで to the ending time. Use 午前 for a.m. and 午後 for p.m.",
+    "particle_mechanics": "から marks starting point and まで marks ending point; either can appear alone before です."
+  },
+  "core_vocabulary": [
+    {
+      "vocab_id": "VOCAB-N5-050",
+      "surface_text": "ごご",
+      "kanji": "午後",
+      "romaji": "gogo",
+      "english": "p.m. / afternoon",
+      "part_of_speech": "noun",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-051",
+      "surface_text": "から",
+      "kanji": null,
+      "romaji": "kara",
+      "english": "from (starting point)",
+      "part_of_speech": "particle",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-052",
+      "surface_text": "まで",
+      "kanji": null,
+      "romaji": "made",
+      "english": "until / to (ending point)",
+      "part_of_speech": "particle",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-053",
+      "surface_text": "やすみ",
+      "kanji": "休み",
+      "romaji": "yasumi",
+      "english": "rest / day off / holiday",
+      "part_of_speech": "noun",
+      "pitch_accent": "3 (odaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-054",
+      "surface_text": "まいにち",
+      "kanji": "毎日",
+      "romaji": "mainichi",
+      "english": "every day",
+      "part_of_speech": "noun / adverb",
+      "pitch_accent": "1 (atamadaka)"
+    }
+  ],
+  "unlocked_kanji_variants": [
+    {
+      "kanji_id": "KANJI-N5-028",
+      "kanji_char": "午",
+      "stroke_count": 4,
+      "radical": "十",
+      "unlock_node_id": "N5-NODE-13",
+      "variant_id": "KANJI-N5-028-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "ご",
+      "reading_romaji": "go",
+      "variant_meaning": "noon prefix in 午前 (a.m.) and 午後 (p.m.)",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-049",
+          "kanji": "午前",
+          "kana": "ごぜん",
+          "romaji": "gozen",
+          "english": "a.m. / morning"
+        },
+        {
+          "vocab_id": "VOCAB-N5-050",
+          "kanji": "午後",
+          "kana": "ごご",
+          "romaji": "gogo",
+          "english": "p.m. / afternoon"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-029",
+      "kanji_char": "前",
+      "stroke_count": 9,
+      "radical": "刀",
+      "unlock_node_id": "N5-NODE-13",
+      "variant_id": "KANJI-N5-029-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "ぜん (午前)",
+      "reading_romaji": "zen",
+      "variant_meaning": "before / a.m. suffix (午前)",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-049",
+          "kanji": "午前",
+          "kana": "ごぜん",
+          "romaji": "gozen",
+          "english": "a.m. / morning"
+        }
+      ],
+      "locked_future_variants": [
+        {
+          "variant_id": "KANJI-N5-029-V2",
+          "reading_kana": "まえ",
+          "reading_romaji": "mae",
+          "reading_type": "kunyomi_spatial",
+          "unlocks_at_node": "N5-NODE-16"
+        }
+      ],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-030",
+      "kanji_char": "後",
+      "stroke_count": 9,
+      "radical": "彳",
+      "unlock_node_id": "N5-NODE-13",
+      "variant_id": "KANJI-N5-030-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "ご (午後)",
+      "reading_romaji": "go",
+      "variant_meaning": "after / p.m. suffix (午後)",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-050",
+          "kanji": "午後",
+          "kana": "ごご",
+          "romaji": "gogo",
+          "english": "p.m. / afternoon"
+        }
+      ],
+      "locked_future_variants": [
+        {
+          "variant_id": "KANJI-N5-030-V2",
+          "reading_kana": "うし.ろ",
+          "reading_romaji": "ushiro",
+          "reading_type": "kunyomi_spatial",
+          "unlocks_at_node": "N5-NODE-16"
+        }
+      ],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-031",
+      "kanji_char": "休",
+      "stroke_count": 6,
+      "radical": "人",
+      "unlock_node_id": "N5-NODE-13",
+      "variant_id": "KANJI-N5-031-V1",
+      "reading_type": "kunyomi",
+      "reading_kana": "やす.み",
+      "reading_romaji": "yasumi",
+      "variant_meaning": "rest / day off / holiday",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-053",
+          "kanji": "休み",
+          "kana": "やすみ",
+          "romaji": "yasumi",
+          "english": "rest / day off"
+        }
+      ],
+      "locked_future_variants": [
+        {
+          "variant_id": "KANJI-N5-031-V2",
+          "reading_kana": "やす.む",
+          "reading_romaji": "yasumu",
+          "reading_type": "kunyomi",
+          "unlocks_at_node": "N5-NODE-24"
+        }
+      ],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-032",
+      "kanji_char": "毎",
+      "stroke_count": 6,
+      "radical": "毋",
+      "unlock_node_id": "N5-NODE-13",
+      "variant_id": "KANJI-N5-032-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "まい (毎日)",
+      "reading_romaji": "mai",
+      "variant_meaning": "every (毎日)",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-054",
+          "kanji": "毎日",
+          "kana": "まいにち",
+          "romaji": "mainichi",
+          "english": "every day"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    }
+  ],
+  "mistake_loop_config": {
+    "requeue_on_error": true,
+    "show_diagnostic_explanation_on_strike_1_and_2": true,
+    "show_hint_on_strike_1_and_2": true,
+    "solution_reveal_strike_threshold": 3,
+    "requeue_after_solution_reveal": true,
+    "increment_word_accuracy_if_solution_revealed": false
+  },
+  "lessons": [
+    {
+      "lesson_id": "N5-NODE-13-L1",
+      "lesson_number": 1,
+      "modality": "INTRO_RAW_SYNTAX",
+      "title": "Time Ranges (〜から 〜まで) & p.m. (午後)",
+      "xp_reward": 20,
+      "total_screens": 15,
+      "new_vocabulary": [
+        {
+          "vocab_id": "VOCAB-N5-050",
+          "surface_text": "ごご",
+          "kanji": "午後",
+          "romaji": "gogo",
+          "english": "p.m. / afternoon",
+          "part_of_speech": "noun",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-051",
+          "surface_text": "から",
+          "kanji": null,
+          "romaji": "kara",
+          "english": "from (starting point)",
+          "part_of_speech": "particle",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-052",
+          "surface_text": "まで",
+          "kanji": null,
+          "romaji": "made",
+          "english": "until / to (ending point)",
+          "part_of_speech": "particle",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-053",
+          "surface_text": "やすみ",
+          "kanji": "休み",
+          "romaji": "yasumi",
+          "english": "rest / day off / holiday",
+          "part_of_speech": "noun",
+          "pitch_accent": "3 (odaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-054",
+          "surface_text": "まいにち",
+          "kanji": "毎日",
+          "romaji": "mainichi",
+          "english": "every day",
+          "part_of_speech": "noun / adverb",
+          "pitch_accent": "1 (atamadaka)"
+        }
+      ],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-13-L1-01",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-050",
+          "headline": "New Word: ごご (午後)",
+          "explanation": "Core N5 vocabulary: 'p.m. / afternoon' (gogo).",
+          "target_sentence_ja": "午後",
+          "target_sentence_kana": "ごご",
+          "target_sentence_romaji": "gogo",
+          "target_sentence_en": "p.m. / afternoon",
+          "vocab_refs": [
+            "VOCAB-N5-050"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Core N5 vocabulary: 'p.m. / afternoon' (gogo).",
+          "default_diagnostic": "Core N5 vocabulary: 'p.m. / afternoon' (gogo)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L1-02",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-051",
+          "headline": "New Word: から",
+          "explanation": "Core N5 vocabulary: 'from (starting point)' (kara).",
+          "target_sentence_ja": "から",
+          "target_sentence_kana": "から",
+          "target_sentence_romaji": "kara",
+          "target_sentence_en": "from (starting point)",
+          "vocab_refs": [
+            "VOCAB-N5-051"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Core N5 vocabulary: 'from (starting point)' (kara).",
+          "default_diagnostic": "Core N5 vocabulary: 'from (starting point)' (kara)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L1-03",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-052",
+          "headline": "New Word: まで",
+          "explanation": "Core N5 vocabulary: 'until / to (ending point)' (made).",
+          "target_sentence_ja": "まで",
+          "target_sentence_kana": "まで",
+          "target_sentence_romaji": "made",
+          "target_sentence_en": "until / to (ending point)",
+          "vocab_refs": [
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Core N5 vocabulary: 'until / to (ending point)' (made).",
+          "default_diagnostic": "Core N5 vocabulary: 'until / to (ending point)' (made)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L1-04",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-053",
+          "headline": "New Word: やすみ (休み)",
+          "explanation": "Core N5 vocabulary: 'rest / day off / holiday' (yasumi).",
+          "target_sentence_ja": "休み",
+          "target_sentence_kana": "やすみ",
+          "target_sentence_romaji": "yasumi",
+          "target_sentence_en": "rest / day off / holiday",
+          "vocab_refs": [
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Core N5 vocabulary: 'rest / day off / holiday' (yasumi).",
+          "default_diagnostic": "Core N5 vocabulary: 'rest / day off / holiday' (yasumi)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L1-05",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-054",
+          "headline": "New Word: まいにち (毎日)",
+          "explanation": "Core N5 vocabulary: 'every day' (mainichi).",
+          "target_sentence_ja": "毎日",
+          "target_sentence_kana": "まいにち",
+          "target_sentence_romaji": "mainichi",
+          "target_sentence_en": "every day",
+          "vocab_refs": [
+            "VOCAB-N5-054"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-032-V1"
+          ],
+          "grammar_explanation": "Core N5 vocabulary: 'every day' (mainichi).",
+          "default_diagnostic": "Core N5 vocabulary: 'every day' (mainichi)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L1-06",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Time Ranges (〜から 〜まで) & p.m. (午後)",
+          "explanation": "Use '[Start] から [End] まで です' to express time spans. Place 午前 (a.m.) or 午後 (p.m.) before the hour.",
+          "target_sentence_ja": "大学は午前八時から午後六時までです。",
+          "target_sentence_kana": "だいがくはごぜんはちじからごごろくじまでです。",
+          "target_sentence_romaji": "daigaku wa gozen hachiji kara gogo rokuji made desu.",
+          "target_sentence_en": "The university is open from 8:00 a.m. to 6:00 p.m.",
+          "hint": "Review the core grammar pattern for 'The university is open from 8:00 a.m. to 6:00 p.m.' (daigaku wa gozen hachiji kara gogo rokuji made desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-022",
+            "VOCAB-N5-046",
+            "VOCAB-N5-049",
+            "VOCAB-N5-050",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-029-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Use '[Start] から [End] まで です' to express time spans. Place 午前 (a.m.) or 午後 (p.m.) before the hour.",
+          "default_diagnostic": "Review the core grammar pattern for 'The university is open from 8:00 a.m. to 6:00 p.m.' (daigaku wa gozen hachiji kara gogo rokuji made desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L1-07",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match each Japanese term with its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "午後",
+              "romaji": "gogo",
+              "english": "p.m. / afternoon"
+            },
+            {
+              "id": "p2",
+              "japanese": "〜から",
+              "romaji": "~kara",
+              "english": "from"
+            },
+            {
+              "id": "p3",
+              "japanese": "〜まで",
+              "romaji": "~made",
+              "english": "until"
+            },
+            {
+              "id": "p4",
+              "japanese": "休み",
+              "romaji": "yasumi",
+              "english": "rest / holiday"
+            },
+            {
+              "id": "p5",
+              "japanese": "毎日",
+              "romaji": "mainichi",
+              "english": "every day"
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-050",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052",
+            "VOCAB-N5-053",
+            "VOCAB-N5-054"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1",
+            "KANJI-N5-031-V1",
+            "KANJI-N5-032-V1"
+          ],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-13-L1-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'The library is open from 9:00 to 5:00.'",
+          "target_sentence_ja": "図書館は九時から五時までです。",
+          "target_sentence_kana": "としょかんはくじからごじまでです。",
+          "target_sentence_romaji": "toshokan wa kuji kara goji made desu.",
+          "target_sentence_en": "The library is from 9:00 to 5:00.",
+          "correct_answer": "図書館は九時から五時までです。",
+          "options": [
+            "図書館は九時から五時までです。",
+            "図書館は九時から五時です。",
+            "図書館は九時まで五時からです。",
+            "学校は九時から五時までです。"
+          ],
+          "distractor_notes": {
+            "図書館は九時から五時です。": "Missing まで.",
+            "図書館は九時まで五時からです。": "Reversed.",
+            "学校は九時から五時までです。": "School."
+          },
+          "hint": "Attach 'から' to the start time and 'まで' to the end time.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-032",
+            "VOCAB-N5-046",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Attach 'から' to the start time and 'まで' to the end time.",
+          "default_diagnostic": "Attach 'から' to the start time and 'まで' to the end time."
+        },
+        {
+          "screen_id": "SCR-N5-13-L1-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'The bank is open from 9:00 a.m. to 3:00 p.m.'",
+          "target_sentence_ja": "銀行は午前九時から午後三時までです。",
+          "target_sentence_kana": "ぎんこうはごぜんくじからごごさんじまでです。",
+          "target_sentence_romaji": "ginkou wa gozen kuji kara gogo sanji made desu.",
+          "target_sentence_en": "The bank is from 9:00 a.m. to 3:00 p.m.",
+          "correct_answer": "銀行は午前九時から午後三時までです。",
+          "options": [
+            "銀行は午前九時から午後三時までです。",
+            "銀行は午後九時から午前三時までです。",
+            "銀行は九時から三時までです。",
+            "会社は午前九時から午後三時までです。"
+          ],
+          "distractor_notes": {
+            "銀行は午後九時から午前三時までです。": "Swapped a.m./p.m.",
+            "銀行は九時から三時までです。": "Omits a.m./p.m.",
+            "会社は午前九時から午後三時までです。": "Company."
+          },
+          "hint": "午前 = a.m., 午後 = p.m.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-049",
+            "VOCAB-N5-050",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-029-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "午前 = a.m., 午後 = p.m.",
+          "default_diagnostic": "午前 = a.m., 午後 = p.m."
+        },
+        {
+          "screen_id": "SCR-N5-13-L1-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'The library is closed (on holiday).'",
+          "target_sentence_ja": "図書館は休みです。",
+          "target_sentence_kana": "としょかんはやすみです。",
+          "target_sentence_romaji": "toshokan wa yasumi desu.",
+          "target_sentence_en": "The library is closed (on holiday).",
+          "correct_answer": "図書館は休みです。",
+          "options": [
+            "図書館は休みです。",
+            "図書館は毎日です。",
+            "学校は休みです。",
+            "銀行は休みです。"
+          ],
+          "distractor_notes": {
+            "図書館は毎日です。": "Every day.",
+            "学校は休みです。": "School.",
+            "銀行は休みです。": "Bank."
+          },
+          "hint": "Use '休みです' to mean 'is closed / on holiday'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-032",
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Use '休みです' to mean 'is closed / on holiday'.",
+          "default_diagnostic": "Use '休みです' to mean 'is closed / on holiday'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L1-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'What time is the bank open from and until?'",
+          "target_sentence_ja": "銀行は何時から何時までですか。",
+          "target_sentence_kana": "ぎんこうはなんじからなんじまでですか。",
+          "target_sentence_romaji": "ginkou wa nanji kara nanji made desu ka.",
+          "target_sentence_en": "What time is the bank from and until?",
+          "correct_answer": "銀行は何時から何時までですか。",
+          "options": [
+            "銀行は何時から何時までですか。",
+            "銀行は何時ですか。",
+            "銀行はどこですか。",
+            "図書館は何時から何時までですか。"
+          ],
+          "distractor_notes": {
+            "銀行は何時ですか。": "What time is it?",
+            "銀行はどこですか。": "Where is the bank?",
+            "図書館は何時から何時までですか。": "Library."
+          },
+          "hint": "Combine '何時から' and '何時までですか'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Combine '何時から' and '何時までですか'.",
+          "default_diagnostic": "Combine '何時から' and '何時までですか'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L1-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'It is 2:30 p.m. now.'",
+          "target_sentence_ja": "今午後二時半です。",
+          "target_sentence_kana": "いまごごにじはんです。",
+          "target_sentence_romaji": "ima gogo niji han desu.",
+          "target_sentence_en": "It is 2:30 p.m. now.",
+          "correct_answer": "今午後二時半です。",
+          "options": [
+            "今午後二時半です。",
+            "今午前二時半です。",
+            "今午後二時です。",
+            "今午後三時半です。"
+          ],
+          "distractor_notes": {
+            "今午前二時半です。": "2:30 a.m.",
+            "今午後二時です。": "2:00 p.m.",
+            "今午後三時半です。": "3:30 p.m."
+          },
+          "hint": "Use '午後' for p.m.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048",
+            "VOCAB-N5-050"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Use '午後' for p.m.",
+          "default_diagnostic": "Use '午後' for p.m."
+        },
+        {
+          "screen_id": "SCR-N5-13-L1-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'The class is from 10:00 to 11:30.'",
+          "target_sentence_ja": "教室は十時から十一時半までです。",
+          "target_sentence_kana": "きょうしつはじゅうじからじゅういちじはんまでです。",
+          "target_sentence_romaji": "kyoushitsu wa juuji kara juuichiji han made desu.",
+          "target_sentence_en": "The classroom/class is from 10:00 to 11:30.",
+          "correct_answer": "教室は十時から十一時半までです。",
+          "options": [
+            "教室は十時から十一時半までです。",
+            "教室は十時から十一時までです。",
+            "教室は十時まで十一時半からです。",
+            "図書館は十時から十一時半までです。"
+          ],
+          "distractor_notes": {
+            "教室は十時から十一時までです。": "11:00.",
+            "教室は十時まで十一時半からです。": "Reversed.",
+            "図書館は十時から十一時半までです。": "Library."
+          },
+          "hint": "Link start and end times with '〜から〜まで'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-031",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Link start and end times with '〜から〜まで'.",
+          "default_diagnostic": "Link start and end times with '〜から〜まで'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L1-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'The shop is open every day.'",
+          "target_sentence_ja": "店は毎日です。",
+          "target_sentence_kana": "みせはまいにちです。",
+          "target_sentence_romaji": "mise wa mainichi desu.",
+          "target_sentence_en": "The shop is open every day.",
+          "correct_answer": "店は毎日です。",
+          "options": [
+            "店は毎日です。",
+            "店は休みです。",
+            "店は午後です。",
+            "駅は毎日です。"
+          ],
+          "distractor_notes": {
+            "店は休みです。": "Closed.",
+            "店は午後です。": "Afternoon.",
+            "駅は毎日です。": "Station."
+          },
+          "hint": "'毎日' means 'every day'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-054"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-032-V1"
+          ],
+          "grammar_explanation": "'毎日' means 'every day'.",
+          "default_diagnostic": "'毎日' means 'every day'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L1-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Break time is from 12:00 to 1:00 p.m.'",
+          "target_sentence_ja": "休みは十二時から午後一時までです。",
+          "target_sentence_kana": "やすみはじゅうにじからごごいちじまでです。",
+          "target_sentence_romaji": "yasumi wa juuniji kara gogo ichiji made desu.",
+          "target_sentence_en": "Break is from 12:00 to 1:00 p.m.",
+          "correct_answer": "休みは十二時から午後一時までです。",
+          "options": [
+            "休みは十二時から午後一時までです。",
+            "休みは十二時から午前一時までです。",
+            "休みは十二時からです。",
+            "会社は十二時から午後一時までです。"
+          ],
+          "distractor_notes": {
+            "休みは十二時から午前一時までです。": "1:00 a.m.",
+            "休みは十二時からです。": "No end time.",
+            "会社は十二時から午後一時までです。": "Company."
+          },
+          "hint": "Use '午後一時' for 1:00 p.m.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-050",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052",
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1",
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Use '午後一時' for 1:00 p.m.",
+          "default_diagnostic": "Use '午後一時' for 1:00 p.m."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-13-L2",
+      "lesson_number": 2,
+      "modality": "POLARITY_VARIATION",
+      "title": "Negating Schedules & Holidays",
+      "xp_reward": 20,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-13-L2-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Negating Schedules & Holidays",
+          "explanation": "Use 'ではありません' or 'じゃありません' after '休み', '毎日', or '〜から / 〜まで' to deny a schedule.",
+          "target_sentence_ja": "銀行は休みではありません。",
+          "target_sentence_kana": "ぎんこうはやすみではありません。",
+          "target_sentence_romaji": "ginkou wa yasumi dewa arimasen.",
+          "target_sentence_en": "The bank is not closed.",
+          "hint": "Review the core grammar pattern for 'The bank is not closed.' (ginkou wa yasumi dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V1",
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Use 'ではありません' or 'じゃありません' after '休み', '毎日', or '〜から / 〜まで' to deny a schedule.",
+          "default_diagnostic": "Review the core grammar pattern for 'The bank is not closed.' (ginkou wa yasumi dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L2-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match each negative or contrastive phrase with its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "休みではありません",
+              "romaji": "yasumi dewa arimasen",
+              "english": "is not closed"
+            },
+            {
+              "id": "p2",
+              "japanese": "五時までじゃありません",
+              "romaji": "goji made ja arimasen",
+              "english": "is not until 5:00"
+            },
+            {
+              "id": "p3",
+              "japanese": "毎日ではありません",
+              "romaji": "mainichi dewa arimasen",
+              "english": "is not every day"
+            },
+            {
+              "id": "p4",
+              "japanese": "九時からじゃありません",
+              "romaji": "kuji kara ja arimasen",
+              "english": "is not from 9:00"
+            },
+            {
+              "id": "p5",
+              "japanese": "いいえ、十時からです",
+              "romaji": "iie, juuji kara desu",
+              "english": "no, it is from 10:00"
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-046",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052",
+            "VOCAB-N5-053",
+            "VOCAB-N5-054"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-031-V1",
+            "KANJI-N5-032-V1"
+          ],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-13-L2-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate: 'The library is not closed (not a holiday).'",
+          "target_sentence_ja": "図書館は休みではありません。",
+          "target_sentence_kana": "としょかんはやすみではありません。",
+          "target_sentence_romaji": "toshokan wa yasumi dewa arimasen.",
+          "target_sentence_en": "The library is not closed.",
+          "correct_answer": "図書館は休みではありません。",
+          "options": [
+            "図書館は休みではありません。",
+            "図書館は休みです。",
+            "学校は休みではありません。",
+            "図書館は毎日ではありません。"
+          ],
+          "distractor_notes": {
+            "図書館は休みです。": "Affirmative.",
+            "学校は休みではありません。": "School.",
+            "図書館は毎日ではありません。": "Every day."
+          },
+          "hint": "Negate '休み' with 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-032",
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Negate '休み' with 'ではありません'.",
+          "default_diagnostic": "Negate '休み' with 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L2-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate: 'The bank is not open until 5:00.' (Spoken)",
+          "target_sentence_ja": "銀行は五時までじゃありません。",
+          "target_sentence_kana": "ぎんこうはごじまでじゃありません。",
+          "target_sentence_romaji": "ginkou wa goji made ja arimasen.",
+          "target_sentence_en": "The bank is not until 5:00.",
+          "correct_answer": "銀行は五時までじゃありません。",
+          "options": [
+            "銀行は五時までじゃありません。",
+            "銀行は五時までです。",
+            "銀行は五時からじゃありません。",
+            "会社は五時までじゃありません。"
+          ],
+          "distractor_notes": {
+            "銀行は五時までです。": "Affirmative.",
+            "銀行は五時からじゃありません。": "From 5:00.",
+            "会社は五時までじゃありません。": "Company."
+          },
+          "hint": "Attach 'じゃありません' after 'まで'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Attach 'じゃありません' after 'まで'.",
+          "default_diagnostic": "Attach 'じゃありません' after 'まで'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L2-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Correct: 'No, it is not 3:00 p.m.'",
+          "target_sentence_ja": "いいえ、午後三時ではありません。",
+          "target_sentence_kana": "いいえ、ごごさんじではありません。",
+          "target_sentence_romaji": "iie, gogo sanji dewa arimasen.",
+          "target_sentence_en": "No, it is not 3:00 p.m.",
+          "correct_answer": "いいえ、午後三時ではありません。",
+          "options": [
+            "いいえ、午後三時ではありません。",
+            "はい、午後三時ではありません。",
+            "いいえ、午後三時です。",
+            "いいえ、午前三時ではありません。"
+          ],
+          "distractor_notes": {
+            "はい、午後三時ではありません。": "Contradictory.",
+            "いいえ、午後三時です。": "Contradictory.",
+            "いいえ、午前三時ではありません。": "3:00 a.m."
+          },
+          "hint": "Use 'いいえ' + 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-046",
+            "VOCAB-N5-050"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Use 'いいえ' + 'ではありません'.",
+          "default_diagnostic": "Use 'いいえ' + 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L2-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in formal negative copula: 'The company is not on holiday.'",
+          "sentence_with_blank": "会社は休み [___] 。",
+          "target_sentence_ja": "会社は休みではありません。",
+          "target_sentence_kana": "かいしゃはやすみではありません。",
+          "target_sentence_romaji": "kaisha wa yasumi dewa arimasen.",
+          "target_sentence_en": "The company is not on holiday.",
+          "correct_answer": "ではありません",
+          "options": [
+            "ではありません",
+            "です",
+            "ですか",
+            "から"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative.",
+            "ですか": "Question.",
+            "から": "From."
+          },
+          "hint": "Formal negative copula is 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-017-V1",
+            "KANJI-N5-018-V1",
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Formal negative copula is 'ではありません'.",
+          "default_diagnostic": "Formal negative copula is 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L2-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in spoken negative copula: 'The school is not from 8:00.'",
+          "sentence_with_blank": "学校は八時から [___] 。",
+          "target_sentence_ja": "学校は八時からじゃありません。",
+          "target_sentence_kana": "がっこうははちじからじゃありません。",
+          "target_sentence_romaji": "gakkou wa hachiji kara ja arimasen.",
+          "target_sentence_en": "The school is not from 8:00.",
+          "correct_answer": "じゃありません",
+          "options": [
+            "じゃありません",
+            "です",
+            "でした",
+            "まで"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative.",
+            "でした": "Past.",
+            "まで": "Until."
+          },
+          "hint": "Spoken negative copula is 'じゃありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-051"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V2",
+            "KANJI-N5-016-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Spoken negative copula is 'じゃありません'.",
+          "default_diagnostic": "Spoken negative copula is 'じゃありません'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L2-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'dewa': 'It is not every day.'",
+          "sentence_with_blank": "毎日 [___] ありません。",
+          "target_sentence_ja": "毎日ではありません。",
+          "target_sentence_kana": "まいにちではありません。",
+          "target_sentence_romaji": "mainichi dewa arimasen.",
+          "target_sentence_en": "It is not every day.",
+          "correct_answer": "では",
+          "options": [
+            "では",
+            "には",
+            "とは",
+            "へは"
+          ],
+          "distractor_notes": {
+            "には": "Location.",
+            "とは": "With.",
+            "へは": "Direction."
+          },
+          "hint": "Combine 'では' + 'ありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-054"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-032-V1"
+          ],
+          "grammar_explanation": "Combine 'では' + 'ありません'.",
+          "default_diagnostic": "Combine 'では' + 'ありません'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L2-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'ja': 'It is not until 6:00 p.m.'",
+          "sentence_with_blank": "午後六時まで [___] ありません。",
+          "target_sentence_ja": "午後六時までじゃありません。",
+          "target_sentence_kana": "ごごろくじまでじゃありません。",
+          "target_sentence_romaji": "gogo rokuji made ja arimasen.",
+          "target_sentence_en": "It is not until 6:00 p.m.",
+          "correct_answer": "じゃ",
+          "options": [
+            "じゃ",
+            "では",
+            "は",
+            "の"
+          ],
+          "distractor_notes": {
+            "では": "Formal.",
+            "は": "Topic.",
+            "の": "Possessive."
+          },
+          "hint": "Spoken contraction is 'じゃ'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-050",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Spoken contraction is 'じゃ'.",
+          "default_diagnostic": "Spoken contraction is 'じゃ'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L2-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in denial interjection: 'No, it is from 10:00.'",
+          "sentence_with_blank": "[___]、十時からです。",
+          "target_sentence_ja": "いいえ、十時からです。",
+          "target_sentence_kana": "いいえ、じゅうじからです。",
+          "target_sentence_romaji": "iie, juuji kara desu.",
+          "target_sentence_en": "No, it is from 10:00.",
+          "correct_answer": "いいえ",
+          "options": [
+            "いいえ",
+            "はい",
+            "毎日",
+            "休み"
+          ],
+          "distractor_notes": {
+            "はい": "Yes.",
+            "毎日": "Every day.",
+            "休み": "Holiday."
+          },
+          "hint": "Use 'いいえ' to correct a schedule.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-046",
+            "VOCAB-N5-051"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Use 'いいえ' to correct a schedule.",
+          "default_diagnostic": "Use 'いいえ' to correct a schedule."
+        },
+        {
+          "screen_id": "SCR-N5-13-L2-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the correct negative reply to '大学は休みですか':",
+          "target_sentence_ja": "いいえ、休みじゃありません。",
+          "target_sentence_kana": "いいえ、やすみじゃありません。",
+          "target_sentence_romaji": "iie, yasumi ja arimasen.",
+          "target_sentence_en": "No, it is not a holiday.",
+          "correct_answer": "いいえ、休みじゃありません。",
+          "options": [
+            "いいえ、休みじゃありません。",
+            "はい、休みじゃありません。",
+            "いいえ、休みです。",
+            "はい、毎日です。"
+          ],
+          "distractor_notes": {
+            "はい、休みじゃありません。": "Contradictory.",
+            "いいえ、休みです。": "Contradictory.",
+            "はい、毎日です。": "Unrelated."
+          },
+          "hint": "Match 'いいえ' with 'じゃありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Match 'いいえ' with 'じゃありません'.",
+          "default_diagnostic": "Match 'いいえ' with 'じゃありません'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L2-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'The shop is not closed.'",
+          "target_sentence_ja": "店は休みではありません。",
+          "target_sentence_kana": "みせはやすみではありません。",
+          "target_sentence_romaji": "mise wa yasumi dewa arimasen.",
+          "target_sentence_en": "The shop is not closed.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "店"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "休み"
+            },
+            {
+              "id": "t4",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "店 は 休み ではありません",
+            "店 は 休み ではありません。",
+            "店は休みではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (mise wa yasumi dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (mise wa yasumi dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (mise wa yasumi dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L2-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'The office is not from 9:00.'",
+          "target_sentence_ja": "事務所は九時からじゃありません。",
+          "target_sentence_kana": "じむしょはくじからじゃありません。",
+          "target_sentence_romaji": "jimusho wa kuji kara ja arimasen.",
+          "target_sentence_en": "The office is not from 9:00.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "事務所"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "九時"
+            },
+            {
+              "id": "t4",
+              "text": "から"
+            },
+            {
+              "id": "t5",
+              "text": "じゃありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "事務所 は 九時 から じゃありません",
+            "事務所 は 九時 から じゃありません。",
+            "事務所は九時からじゃありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (jimusho wa kuji kara ja arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-051"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (jimusho wa kuji kara ja arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (jimusho wa kuji kara ja arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L2-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'It is not 4:00 p.m. now.'",
+          "target_sentence_ja": "今午後四時ではありません。",
+          "target_sentence_kana": "いまごごよじではありません。",
+          "target_sentence_romaji": "ima gogo yoji dewa arimasen.",
+          "target_sentence_en": "It is not 4:00 p.m. now.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "今"
+            },
+            {
+              "id": "t2",
+              "text": "午後"
+            },
+            {
+              "id": "t3",
+              "text": "四時"
+            },
+            {
+              "id": "t4",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "今 午後 四時 ではありません",
+            "今 午後 四時 ではありません。",
+            "今午後四時ではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima gogo yoji dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-050"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima gogo yoji dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima gogo yoji dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L2-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'The library is not until 8:00 p.m.'",
+          "target_sentence_ja": "図書館は午後八時までじゃありません。",
+          "target_sentence_kana": "としょかんはごごはちじまでじゃありません。",
+          "target_sentence_romaji": "toshokan wa gogo hachiji made ja arimasen.",
+          "target_sentence_en": "The library is not until 8:00 p.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "図書館"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "午後"
+            },
+            {
+              "id": "t4",
+              "text": "八時"
+            },
+            {
+              "id": "t5",
+              "text": "まで"
+            },
+            {
+              "id": "t6",
+              "text": "じゃありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "図書館 は 午後 八時 まで じゃありません",
+            "図書館 は 午後 八時 まで じゃありません。",
+            "図書館は午後八時までじゃありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (toshokan wa gogo hachiji made ja arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-032",
+            "VOCAB-N5-046",
+            "VOCAB-N5-050",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (toshokan wa gogo hachiji made ja arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (toshokan wa gogo hachiji made ja arimasen.)."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-13-L3",
+      "lesson_number": 3,
+      "modality": "SYNTACTIC_ASSEMBLY",
+      "title": "SOV Time Range Assembly",
+      "xp_reward": 25,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-13-L3-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "SOV Time Range Assembly",
+          "explanation": "Assemble Topic + は + Start + から + End + まで + です (+ か) in strict order.",
+          "target_sentence_ja": "店は十時から七時までです。",
+          "target_sentence_kana": "みせはじゅうじからしちじまでです。",
+          "target_sentence_romaji": "mise wa juuji kara shichiji made desu.",
+          "target_sentence_en": "The shop is from 10:00 to 7:00.",
+          "hint": "Review the core grammar pattern for 'The shop is from 10:00 to 7:00.' (mise wa juuji kara shichiji made desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Assemble Topic + は + Start + から + End + まで + です (+ か) in strict order.",
+          "default_diagnostic": "Review the core grammar pattern for 'The shop is from 10:00 to 7:00.' (mise wa juuji kara shichiji made desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L3-02",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'The library is from 9:00 to 5:00.'",
+          "target_sentence_ja": "図書館は九時から五時までです。",
+          "target_sentence_kana": "としょかんはくじからごじまでです。",
+          "target_sentence_romaji": "toshokan wa kuji kara goji made desu.",
+          "target_sentence_en": "The library is from 9:00 to 5:00.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "図書館"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "九時"
+            },
+            {
+              "id": "t4",
+              "text": "から"
+            },
+            {
+              "id": "t5",
+              "text": "五時"
+            },
+            {
+              "id": "t6",
+              "text": "まで"
+            },
+            {
+              "id": "t7",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "図書館 は 九時 から 五時 まで です",
+            "図書館 は 九時 から 五時 まで です。",
+            "図書館は九時から五時までです。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (toshokan wa kuji kara goji made desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-032",
+            "VOCAB-N5-046",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (toshokan wa kuji kara goji made desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (toshokan wa kuji kara goji made desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L3-03",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'The bank is from 9:00 a.m. to 3:00 p.m.'",
+          "target_sentence_ja": "銀行は午前九時から午後三時までです。",
+          "target_sentence_kana": "ぎんこうはごぜんくじからごごさんじまでです。",
+          "target_sentence_romaji": "ginkou wa gozen kuji kara gogo sanji made desu.",
+          "target_sentence_en": "The bank is from 9:00 a.m. to 3:00 p.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "銀行"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "午前"
+            },
+            {
+              "id": "t4",
+              "text": "九時"
+            },
+            {
+              "id": "t5",
+              "text": "から"
+            },
+            {
+              "id": "t6",
+              "text": "午後"
+            },
+            {
+              "id": "t7",
+              "text": "三時"
+            },
+            {
+              "id": "t8",
+              "text": "まで"
+            },
+            {
+              "id": "t9",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8",
+              "t9"
+            ]
+          ],
+          "acceptable_answers": [
+            "銀行 は 午前 九時 から 午後 三時 まで です",
+            "銀行 は 午前 九時 から 午後 三時 まで です。",
+            "銀行は午前九時から午後三時までです。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ginkou wa gozen kuji kara gogo sanji made desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-049",
+            "VOCAB-N5-050",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-029-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ginkou wa gozen kuji kara gogo sanji made desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ginkou wa gozen kuji kara gogo sanji made desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L3-04",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'What time is the shop from and until?'",
+          "target_sentence_ja": "店は何時から何時までですか。",
+          "target_sentence_kana": "みせはなんじからなんじまでですか。",
+          "target_sentence_romaji": "mise wa nanji kara nanji made desu ka.",
+          "target_sentence_en": "What time is the shop from and until?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "店"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "何時"
+            },
+            {
+              "id": "t4",
+              "text": "から"
+            },
+            {
+              "id": "t5",
+              "text": "何時"
+            },
+            {
+              "id": "t6",
+              "text": "まで"
+            },
+            {
+              "id": "t7",
+              "text": "です"
+            },
+            {
+              "id": "t8",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ]
+          ],
+          "acceptable_answers": [
+            "店 は 何時 から 何時 まで です か",
+            "店 は 何時 から 何時 まで です か。",
+            "店は何時から何時までですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (mise wa nanji kara nanji made desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (mise wa nanji kara nanji made desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (mise wa nanji kara nanji made desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L3-05",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'The school is closed (on holiday).'",
+          "target_sentence_ja": "学校は休みです。",
+          "target_sentence_kana": "がっこうはやすみです。",
+          "target_sentence_romaji": "gakkou wa yasumi desu.",
+          "target_sentence_en": "The school is closed.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "学校"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "休み"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "学校 は 休み です",
+            "学校 は 休み です。",
+            "学校は休みです。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gakkou wa yasumi desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V2",
+            "KANJI-N5-016-V1",
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gakkou wa yasumi desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gakkou wa yasumi desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L3-06",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'The company is from 8:30 to 5:30.'",
+          "target_sentence_ja": "会社は八時半から五時半までです。",
+          "target_sentence_kana": "かいしゃははちじはんからごじはんまでです。",
+          "target_sentence_romaji": "kaisha wa hachiji han kara goji han made desu.",
+          "target_sentence_en": "The company is from 8:30 to 5:30.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "会社"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "八時"
+            },
+            {
+              "id": "t4",
+              "text": "半"
+            },
+            {
+              "id": "t5",
+              "text": "から"
+            },
+            {
+              "id": "t6",
+              "text": "五時"
+            },
+            {
+              "id": "t7",
+              "text": "半"
+            },
+            {
+              "id": "t8",
+              "text": "まで"
+            },
+            {
+              "id": "t9",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8",
+              "t9"
+            ]
+          ],
+          "acceptable_answers": [
+            "会社 は 八時 半 から 五時 半 まで です",
+            "会社 は 八時 半 から 五時 半 まで です。",
+            "会社は八時半から五時半までです。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kaisha wa hachiji han kara goji han made desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-048",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-017-V1",
+            "KANJI-N5-018-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kaisha wa hachiji han kara goji han made desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kaisha wa hachiji han kara goji han made desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L3-07",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'It is 1:15 p.m. now.'",
+          "target_sentence_ja": "今午後一時十五分です。",
+          "target_sentence_kana": "いまごごいちじじゅうごふんです。",
+          "target_sentence_romaji": "ima gogo ichiji juugofun desu.",
+          "target_sentence_en": "It is 1:15 p.m. now.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "今"
+            },
+            {
+              "id": "t2",
+              "text": "午後"
+            },
+            {
+              "id": "t3",
+              "text": "一時"
+            },
+            {
+              "id": "t4",
+              "text": "十五分"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "今 午後 一時 十五分 です",
+            "今 午後 一時 十五分 です。",
+            "今午後一時十五分です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima gogo ichiji juugofun desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-050"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima gogo ichiji juugofun desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima gogo ichiji juugofun desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L3-08",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'The office is open every day.'",
+          "target_sentence_ja": "事務所は毎日です。",
+          "target_sentence_kana": "じむしょはまいにちです。",
+          "target_sentence_romaji": "jimusho wa mainichi desu.",
+          "target_sentence_en": "The office is open every day.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "事務所"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "毎日"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "事務所 は 毎日 です",
+            "事務所 は 毎日 です。",
+            "事務所は毎日です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (jimusho wa mainichi desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-054"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-032-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (jimusho wa mainichi desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (jimusho wa mainichi desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L3-09",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Break is from 12:00 to 1:00 p.m.'",
+          "target_sentence_ja": "休みは十二時から午後一時までです。",
+          "target_sentence_kana": "やすみはじゅうにじからごごいちじまでです。",
+          "target_sentence_romaji": "yasumi wa juuniji kara gogo ichiji made desu.",
+          "target_sentence_en": "Break is from 12:00 to 1:00 p.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "休み"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "十二時"
+            },
+            {
+              "id": "t4",
+              "text": "から"
+            },
+            {
+              "id": "t5",
+              "text": "午後"
+            },
+            {
+              "id": "t6",
+              "text": "一時"
+            },
+            {
+              "id": "t7",
+              "text": "まで"
+            },
+            {
+              "id": "t8",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ]
+          ],
+          "acceptable_answers": [
+            "休み は 十二時 から 午後 一時 まで です",
+            "休み は 十二時 から 午後 一時 まで です。",
+            "休みは十二時から午後一時までです。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (yasumi wa juuniji kara gogo ichiji made desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-050",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052",
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1",
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (yasumi wa juuniji kara gogo ichiji made desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (yasumi wa juuniji kara gogo ichiji made desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L3-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'The university is from 9:00 a.m.'",
+          "target_sentence_ja": "大学は午前九時からです。",
+          "target_sentence_kana": "だいがくはごぜんくじからです。",
+          "target_sentence_romaji": "daigaku wa gozen kuji kara desu.",
+          "target_sentence_en": "The university is from 9:00 a.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "大学"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "午前"
+            },
+            {
+              "id": "t4",
+              "text": "九時"
+            },
+            {
+              "id": "t5",
+              "text": "から"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "大学 は 午前 九時 から です",
+            "大学 は 午前 九時 から です。",
+            "大学は午前九時からです。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (daigaku wa gozen kuji kara desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-022",
+            "VOCAB-N5-046",
+            "VOCAB-N5-049",
+            "VOCAB-N5-051"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-029-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (daigaku wa gozen kuji kara desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (daigaku wa gozen kuji kara desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L3-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'The reception desk is until 6:00 p.m.'",
+          "target_sentence_ja": "受付は午後六時までです。",
+          "target_sentence_kana": "うけつけはごごろくじまでです。",
+          "target_sentence_romaji": "uketsuke wa gogo rokuji made desu.",
+          "target_sentence_en": "The reception desk is until 6:00 p.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "受付"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "午後"
+            },
+            {
+              "id": "t4",
+              "text": "六時"
+            },
+            {
+              "id": "t5",
+              "text": "まで"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "受付 は 午後 六時 まで です",
+            "受付 は 午後 六時 まで です。",
+            "受付は午後六時までです。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (uketsuke wa gogo rokuji made desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-050",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (uketsuke wa gogo rokuji made desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (uketsuke wa gogo rokuji made desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L3-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Is the library open every day?'",
+          "target_sentence_ja": "図書館は毎日ですか。",
+          "target_sentence_kana": "としょかんはまいにちですか。",
+          "target_sentence_romaji": "toshokan wa mainichi desu ka.",
+          "target_sentence_en": "Is the library open every day?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "図書館"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "毎日"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "図書館 は 毎日 です か",
+            "図書館 は 毎日 です か。",
+            "図書館は毎日ですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (toshokan wa mainichi desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-032",
+            "VOCAB-N5-054"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-032-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (toshokan wa mainichi desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (toshokan wa mainichi desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L3-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'It is 4:30 p.m.'",
+          "target_sentence_ja": "午後四時半です。",
+          "target_sentence_kana": "ごごよじはんです。",
+          "target_sentence_romaji": "gogo yoji han desu.",
+          "target_sentence_en": "It is 4:30 p.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "午後"
+            },
+            {
+              "id": "t2",
+              "text": "四時"
+            },
+            {
+              "id": "t3",
+              "text": "半"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "午後 四時 半 です",
+            "午後 四時 半 です。",
+            "午後四時半です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gogo yoji han desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-048",
+            "VOCAB-N5-050"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gogo yoji han desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gogo yoji han desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L3-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Is the bank closed?'",
+          "target_sentence_ja": "銀行は休みですか。",
+          "target_sentence_kana": "ぎんこうはやすみですか。",
+          "target_sentence_romaji": "ginkou wa yasumi desu ka.",
+          "target_sentence_en": "Is the bank closed?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "銀行"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "休み"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "銀行 は 休み です か",
+            "銀行 は 休み です か。",
+            "銀行は休みですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ginkou wa yasumi desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V1",
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ginkou wa yasumi desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ginkou wa yasumi desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L3-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'My break is from 3:00 p.m. to 3:15 p.m.'",
+          "target_sentence_ja": "私の休みは午後三時から三時十五分までです。",
+          "target_sentence_kana": "わたしのやすみはごごさんじからさんじじゅうごふんまでです。",
+          "target_sentence_romaji": "watashi no yasumi wa gogo sanji kara sanji juugofun made desu.",
+          "target_sentence_en": "My break is from 3:00 p.m. to 3:15 p.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "の"
+            },
+            {
+              "id": "t3",
+              "text": "休み"
+            },
+            {
+              "id": "t4",
+              "text": "は"
+            },
+            {
+              "id": "t5",
+              "text": "午後"
+            },
+            {
+              "id": "t6",
+              "text": "三時"
+            },
+            {
+              "id": "t7",
+              "text": "から"
+            },
+            {
+              "id": "t8",
+              "text": "三時"
+            },
+            {
+              "id": "t9",
+              "text": "十五分"
+            },
+            {
+              "id": "t10",
+              "text": "まで"
+            },
+            {
+              "id": "t11",
+              "text": "です"
+            },
+            {
+              "id": "t12",
+              "text": "僕"
+            },
+            {
+              "id": "t13",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8",
+              "t9",
+              "t10",
+              "t11"
+            ],
+            [
+              "t12",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8",
+              "t9",
+              "t10",
+              "t11"
+            ],
+            [
+              "t13",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8",
+              "t9",
+              "t10",
+              "t11"
+            ]
+          ],
+          "acceptable_answers": [
+            "私 の 休み は 午後 三時 から 三時 十五分 まで です",
+            "私 の 休み は 午後 三時 から 三時 十五分 まで です。",
+            "私の休みは午後三時から三時十五分までです。",
+            "僕 の 休み は 午後 三時 から 三時 十五分 まで です",
+            "僕 の 休み は 午後 三時 から 三時 十五分 まで です。",
+            "僕の休みは午後三時から三時十五分までです。",
+            "俺 の 休み は 午後 三時 から 三時 十五分 まで です",
+            "俺 の 休み は 午後 三時 から 三時 十五分 まで です。",
+            "俺の休みは午後三時から三時十五分までです。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (watashi no yasumi wa gogo sanji kara sanji juugofun made desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-025",
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-050",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052",
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1",
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (watashi no yasumi wa gogo sanji kara sanji juugofun made desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (watashi no yasumi wa gogo sanji kara sanji juugofun made desu.)."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-13-L4",
+      "lesson_number": 4,
+      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
+      "title": "Time Range Particle Cloze Discrimination",
+      "xp_reward": 25,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-13-L4-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Time Range Particle Cloze Discrimination",
+          "explanation": "Discriminate between から (from), まで (until), 午前 (a.m.), and 午後 (p.m.).",
+          "target_sentence_ja": "学校は毎日八時からです。",
+          "target_sentence_kana": "がっこうはまいにちはちじからです。",
+          "target_sentence_romaji": "gakkou wa mainichi hachiji kara desu.",
+          "target_sentence_en": "The school is from 8:00 every day.",
+          "hint": "Review the core grammar pattern for 'The school is from 8:00 every day.' (gakkou wa mainichi hachiji kara desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-051",
+            "VOCAB-N5-054"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V2",
+            "KANJI-N5-016-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-032-V1"
+          ],
+          "grammar_explanation": "Discriminate between から (from), まで (until), 午前 (a.m.), and 午後 (p.m.).",
+          "default_diagnostic": "Review the core grammar pattern for 'The school is from 8:00 every day.' (gakkou wa mainichi hachiji kara desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L4-02",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 1: Starting time particle 'from':",
+          "sentence_with_blank": "図書館は九時 [___] 五時までです。",
+          "target_sentence_ja": "図書館は九時から五時までです。",
+          "target_sentence_kana": "としょかんはくじからごじまでです。",
+          "target_sentence_romaji": "toshokan wa kuji kara goji made desu.",
+          "target_sentence_en": "The library is from 9:00 to 5:00.",
+          "correct_answer": "から",
+          "options": [
+            "から",
+            "まで",
+            "は",
+            "の"
+          ],
+          "distractor_notes": {
+            "まで": "Until.",
+            "は": "Topic.",
+            "の": "Possessive."
+          },
+          "hint": "Use 'から' for the starting time.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-032",
+            "VOCAB-N5-046",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Use 'から' for the starting time.",
+          "default_diagnostic": "Use 'から' for the starting time."
+        },
+        {
+          "screen_id": "SCR-N5-13-L4-03",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 2: Ending time particle 'until':",
+          "sentence_with_blank": "銀行は九時から三時 [___] です。",
+          "target_sentence_ja": "銀行は九時から三時までです。",
+          "target_sentence_kana": "ぎんこうはくじからさんじまでです。",
+          "target_sentence_romaji": "ginkou wa kuji kara sanji made desu.",
+          "target_sentence_en": "The bank is from 9:00 to 3:00.",
+          "correct_answer": "まで",
+          "options": [
+            "まで",
+            "から",
+            "に",
+            "で"
+          ],
+          "distractor_notes": {
+            "から": "From.",
+            "に": "At.",
+            "で": "By."
+          },
+          "hint": "Use 'まで' for the ending time.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Use 'まで' for the ending time.",
+          "default_diagnostic": "Use 'まで' for the ending time."
+        },
+        {
+          "screen_id": "SCR-N5-13-L4-04",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 3: Afternoon prefix 'p.m.':",
+          "sentence_with_blank": "今 [___] 二時です。",
+          "target_sentence_ja": "今午後二時です。",
+          "target_sentence_kana": "いまごごにじです。",
+          "target_sentence_romaji": "ima gogo niji desu.",
+          "target_sentence_en": "It is 2:00 p.m. now.",
+          "correct_answer": "午後",
+          "options": [
+            "午後",
+            "午前",
+            "毎日",
+            "休み"
+          ],
+          "distractor_notes": {
+            "午前": "a.m.",
+            "毎日": "Every day.",
+            "休み": "Holiday."
+          },
+          "hint": "Use '午後' for p.m.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-050"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Use '午後' for p.m.",
+          "default_diagnostic": "Use '午後' for p.m."
+        },
+        {
+          "screen_id": "SCR-N5-13-L4-05",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 4: Noun 'holiday / closed':",
+          "sentence_with_blank": "学校は [___] です。",
+          "target_sentence_ja": "学校は休みです。",
+          "target_sentence_kana": "がっこうはやすみです。",
+          "target_sentence_romaji": "gakkou wa yasumi desu.",
+          "target_sentence_en": "The school is closed.",
+          "correct_answer": "休み",
+          "options": [
+            "休み",
+            "毎日",
+            "午後",
+            "午前"
+          ],
+          "distractor_notes": {
+            "毎日": "Every day.",
+            "午後": "p.m.",
+            "午前": "a.m."
+          },
+          "hint": "Use '休み' for closed / holiday.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V2",
+            "KANJI-N5-016-V1",
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Use '休み' for closed / holiday.",
+          "default_diagnostic": "Use '休み' for closed / holiday."
+        },
+        {
+          "screen_id": "SCR-N5-13-L4-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 5: Adverb 'every day':",
+          "sentence_with_blank": "店は [___] 九時からです。",
+          "target_sentence_ja": "店は毎日九時からです。",
+          "target_sentence_kana": "みせはまいにちくじからです。",
+          "target_sentence_romaji": "mise wa mainichi kuji kara desu.",
+          "target_sentence_en": "The shop is from 9:00 every day.",
+          "correct_answer": "毎日",
+          "options": [
+            "毎日",
+            "休み",
+            "午後",
+            "どこ"
+          ],
+          "distractor_notes": {
+            "休み": "Holiday.",
+            "午後": "p.m.",
+            "どこ": "Where."
+          },
+          "hint": "Use '毎日' for 'every day'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-051",
+            "VOCAB-N5-054"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-032-V1"
+          ],
+          "grammar_explanation": "Use '毎日' for 'every day'.",
+          "default_diagnostic": "Use '毎日' for 'every day'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L4-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 6: Topic particle before schedule:",
+          "sentence_with_blank": "会社 [___] 九時から五時までです。",
+          "target_sentence_ja": "会社は九時から五時までです。",
+          "target_sentence_kana": "かいしゃはくじからごじまでです。",
+          "target_sentence_romaji": "kaisha wa kuji kara goji made desu.",
+          "target_sentence_en": "The company is from 9:00 to 5:00.",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "の",
+            "を",
+            "に"
+          ],
+          "distractor_notes": {
+            "の": "Possessive.",
+            "を": "Object.",
+            "に": "At."
+          },
+          "hint": "Mark the facility with topic particle 'は'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-017-V1",
+            "KANJI-N5-018-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Mark the facility with topic particle 'は'.",
+          "default_diagnostic": "Mark the facility with topic particle 'は'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L4-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 7: Ask starting time:",
+          "sentence_with_blank": "大学は [___] からですか。",
+          "target_sentence_ja": "大学は何時からですか。",
+          "target_sentence_kana": "だいがくはなんじからですか。",
+          "target_sentence_romaji": "daigaku wa nanji kara desu ka.",
+          "target_sentence_en": "What time is the university from?",
+          "correct_answer": "何時",
+          "options": [
+            "何時",
+            "いくら",
+            "どこ",
+            "誰"
+          ],
+          "distractor_notes": {
+            "いくら": "How much.",
+            "どこ": "Where.",
+            "誰": "Who."
+          },
+          "hint": "Use '何時から' to ask 'from what time?'",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-022",
+            "VOCAB-N5-046",
+            "VOCAB-N5-051"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Use '何時から' to ask 'from what time?'",
+          "default_diagnostic": "Use '何時から' to ask 'from what time?'"
+        },
+        {
+          "screen_id": "SCR-N5-13-L4-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 8: Ask ending time:",
+          "sentence_with_blank": "受付は何時 [___] ですか。",
+          "target_sentence_ja": "受付は何時までですか。",
+          "target_sentence_kana": "うけつけはなんじまでですか。",
+          "target_sentence_romaji": "uketsuke wa nanji made desu ka.",
+          "target_sentence_en": "Until what time is the reception desk open?",
+          "correct_answer": "まで",
+          "options": [
+            "まで",
+            "から",
+            "の",
+            "も"
+          ],
+          "distractor_notes": {
+            "から": "From.",
+            "の": "Possessive.",
+            "も": "Also."
+          },
+          "hint": "Use 'まで' for 'until'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Use 'まで' for 'until'.",
+          "default_diagnostic": "Use 'まで' for 'until'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L4-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 9: Starting particle after 8:30:",
+          "sentence_with_blank": "教室は八時半 [___] です。",
+          "target_sentence_ja": "教室は八時半からです。",
+          "target_sentence_kana": "きょうしつははちじはんからです。",
+          "target_sentence_romaji": "kyoushitsu wa hachiji han kara desu.",
+          "target_sentence_en": "Class is from 8:30.",
+          "correct_answer": "から",
+          "options": [
+            "から",
+            "まで",
+            "に",
+            "を"
+          ],
+          "distractor_notes": {
+            "まで": "Until.",
+            "に": "At.",
+            "を": "Object."
+          },
+          "hint": "Attach 'から' after the start time.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-031",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048",
+            "VOCAB-N5-051"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Attach 'から' after the start time.",
+          "default_diagnostic": "Attach 'から' after the start time."
+        },
+        {
+          "screen_id": "SCR-N5-13-L4-11",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 10: Ending particle after 6:00 p.m.:",
+          "sentence_with_blank": "事務所は午後六時 [___] です。",
+          "target_sentence_ja": "事務所は午後六時までです。",
+          "target_sentence_kana": "じむしょはごごろくじまでです。",
+          "target_sentence_romaji": "jimusho wa gogo rokuji made desu.",
+          "target_sentence_en": "The office is until 6:00 p.m.",
+          "correct_answer": "まで",
+          "options": [
+            "まで",
+            "から",
+            "は",
+            "の"
+          ],
+          "distractor_notes": {
+            "から": "From.",
+            "は": "Topic.",
+            "の": "Possessive."
+          },
+          "hint": "Attach 'まで' after the end time.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-050",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Attach 'まで' after the end time.",
+          "default_diagnostic": "Attach 'まで' after the end time."
+        },
+        {
+          "screen_id": "SCR-N5-13-L4-12",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 11: Morning prefix before 10:00:",
+          "sentence_with_blank": "図書館は [___] 十時からです。",
+          "target_sentence_ja": "図書館は午前十時からです。",
+          "target_sentence_kana": "としょかんはごぜんじゅうじからです。",
+          "target_sentence_romaji": "toshokan wa gozen juuji kara desu.",
+          "target_sentence_en": "The library is from 10:00 a.m.",
+          "correct_answer": "午前",
+          "options": [
+            "午前",
+            "午後",
+            "毎日",
+            "休み"
+          ],
+          "distractor_notes": {
+            "午後": "p.m.",
+            "毎日": "Every day.",
+            "休み": "Holiday."
+          },
+          "hint": "Use '午前' for a.m.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-032",
+            "VOCAB-N5-046",
+            "VOCAB-N5-049",
+            "VOCAB-N5-051"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-029-V1"
+          ],
+          "grammar_explanation": "Use '午前' for a.m.",
+          "default_diagnostic": "Use '午前' for a.m."
+        },
+        {
+          "screen_id": "SCR-N5-13-L4-13",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 12: Additive particle 'also':",
+          "sentence_with_blank": "銀行 [___] 休みです。",
+          "target_sentence_ja": "銀行も休みです。",
+          "target_sentence_kana": "ぎんこうもやすみです。",
+          "target_sentence_romaji": "ginkou mo yasumi desu.",
+          "target_sentence_en": "The bank is also closed.",
+          "correct_answer": "も",
+          "options": [
+            "も",
+            "は",
+            "の",
+            "から"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "の": "Possessive.",
+            "から": "From."
+          },
+          "hint": "Use 'も' for 'also'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-033",
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V1",
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Use 'も' for 'also'.",
+          "default_diagnostic": "Use 'も' for 'also'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L4-14",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 13: Question particle on schedule:",
+          "sentence_with_blank": "店は毎日午後八時までです [___] 。",
+          "target_sentence_ja": "店は毎日午後八時までですか。",
+          "target_sentence_kana": "みせはまいにちごごはちじまでですか。",
+          "target_sentence_romaji": "mise wa mainichi gogo hachiji made desu ka.",
+          "target_sentence_en": "Is the shop open until 8:00 p.m. every day?",
+          "correct_answer": "か",
+          "options": [
+            "か",
+            "よ",
+            "ね",
+            "の"
+          ],
+          "distractor_notes": {
+            "よ": "Assertion.",
+            "ね": "Confirmation.",
+            "の": "Possessive."
+          },
+          "hint": "Close yes/no questions with 'か'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-050",
+            "VOCAB-N5-052",
+            "VOCAB-N5-054"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1",
+            "KANJI-N5-032-V1"
+          ],
+          "grammar_explanation": "Close yes/no questions with 'か'.",
+          "default_diagnostic": "Close yes/no questions with 'か'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L4-15",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 14: Copula ending a schedule:",
+          "sentence_with_blank": "休みは十二時から一時まで [___] 。",
+          "target_sentence_ja": "休みは十二時から一時までです。",
+          "target_sentence_kana": "やすみはじゅうにじからいちじまでです。",
+          "target_sentence_romaji": "yasumi wa juuniji kara ichiji made desu.",
+          "target_sentence_en": "The break is from 12:00 to 1:00.",
+          "correct_answer": "です",
+          "options": [
+            "です",
+            "か",
+            "は",
+            "から"
+          ],
+          "distractor_notes": {
+            "か": "Question.",
+            "は": "Topic.",
+            "から": "From."
+          },
+          "hint": "End polite schedule statements with 'です'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052",
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "End polite schedule statements with 'です'.",
+          "default_diagnostic": "End polite schedule statements with 'です'."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-13-L5",
+      "lesson_number": 5,
+      "modality": "MASTERY_CHALLENGE",
+      "title": "Node 13 Capstone Mastery Challenge",
+      "xp_reward": 30,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-13-L5-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Node 13 Mastery Synthesis",
+          "explanation": "Synthesize all Cluster 03 patterns from Node 13 across affirmative, negative, and interrogative frames.",
+          "target_sentence_ja": "すみません、図書館は何時から何時までですか。",
+          "target_sentence_kana": "すみません、としょかんはなんじからなんじまでですか。",
+          "target_sentence_romaji": "sumimasen, toshokan wa nanji kara nanji made desu ka.",
+          "target_sentence_en": "Excuse me, what are the library hours?",
+          "hint": "Review the core grammar pattern for 'Excuse me, what are the library hours?' (sumimasen, toshokan wa nanji kara nanji made desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-032",
+            "VOCAB-N5-046",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Synthesize all Cluster 03 patterns from Node 13 across affirmative, negative, and interrogative frames.",
+          "default_diagnostic": "Review the core grammar pattern for 'Excuse me, what are the library hours?' (sumimasen, toshokan wa nanji kara nanji made desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L5-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Node 13 Mastery Match: Connect each Japanese sentence to its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "九時から五時までです。",
+              "romaji": "kuji kara goji made desu.",
+              "english": "It is from 9:00 to 5:00."
+            },
+            {
+              "id": "p2",
+              "japanese": "何時から何時までですか。",
+              "romaji": "nanji kara nanji made desu ka.",
+              "english": "From what time until what time?"
+            },
+            {
+              "id": "p3",
+              "japanese": "午後一時半です。",
+              "romaji": "gogo ichiji han desu.",
+              "english": "It is 1:30 p.m."
+            },
+            {
+              "id": "p4",
+              "japanese": "図書館は休みです。",
+              "romaji": "toshokan wa yasumi desu.",
+              "english": "The library is closed."
+            },
+            {
+              "id": "p5",
+              "japanese": "店は毎日です。",
+              "romaji": "mise wa mainichi desu.",
+              "english": "The shop is open every day."
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-032",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048",
+            "VOCAB-N5-050",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052",
+            "VOCAB-N5-053",
+            "VOCAB-N5-054"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1",
+            "KANJI-N5-031-V1",
+            "KANJI-N5-032-V1"
+          ],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-13-L5-03",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Reply that it is from 9:00 a.m. to 8:00 p.m.:",
+          "conversational_dialogue": {
+            "scenario": "At the campus library entrance",
+            "partner_name": "Student",
+            "partner_speech_surface": "すみません、としょかんはなんじからなんじまでですか。",
+            "partner_speech_kanji": "すみません、図書館は何時から何時までですか。",
+            "partner_translation": "Excuse me, what are the library hours?",
+            "user_role_prompt": "Reply that it is from 9:00 a.m. to 8:00 p.m.:"
+          },
+          "target_sentence_ja": "午前九時から午後八時までです。",
+          "target_sentence_kana": "ごぜんくじからごごはちじまでです。",
+          "target_sentence_romaji": "gozen kuji kara gogo hachiji made desu.",
+          "target_sentence_en": "It is from 9:00 a.m. to 8:00 p.m.",
+          "correct_answer": "午前九時から午後八時までです。",
+          "options": [
+            "午前九時から午後八時までです。",
+            "午後九時から午前八時までです。",
+            "午前九時まで午後八時からです。",
+            "図書館は休みです。"
+          ],
+          "distractor_notes": {
+            "午後九時から午前八時までです。": "Swapped a.m./p.m.",
+            "午前九時まで午後八時からです。": "Swapped から/まで.",
+            "図書館は休みです。": "Closed."
+          },
+          "hint": "Pair '午前九時から' with '午後八時までです'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-032",
+            "VOCAB-N5-046",
+            "VOCAB-N5-049",
+            "VOCAB-N5-050",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-029-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Pair '午前九時から' with '午後八時までです'.",
+          "default_diagnostic": "Pair '午前九時から' with '午後八時までです'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L5-04",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Reply that it is open until 3:00 p.m.:",
+          "conversational_dialogue": {
+            "scenario": "Checking bank hours",
+            "partner_name": "Visitor",
+            "partner_speech_surface": "ぎんこうはなんじまでですか。",
+            "partner_speech_kanji": "銀行は何時までですか。",
+            "partner_translation": "Until what time is the bank open?",
+            "user_role_prompt": "Reply that it is open until 3:00 p.m.:"
+          },
+          "target_sentence_ja": "午後三時までです。",
+          "target_sentence_kana": "ごごさんじまでです。",
+          "target_sentence_romaji": "gogo sanji made desu.",
+          "target_sentence_en": "It is until 3:00 p.m.",
+          "correct_answer": "午後三時までです。",
+          "options": [
+            "午後三時までです。",
+            "午後三時からです。",
+            "午前三時までです。",
+            "銀行は休みです。"
+          ],
+          "distractor_notes": {
+            "午後三時からです。": "From 3:00 p.m.",
+            "午前三時までです。": "3:00 a.m.",
+            "銀行は休みです。": "Closed."
+          },
+          "hint": "Use '午後三時までです'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-050",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Use '午後三時までです'.",
+          "default_diagnostic": "Use '午後三時までです'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L5-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which sentence means 'Break time is from 12:00 to 1:00 p.m.'?",
+          "target_sentence_ja": "休みは十二時から午後一時までです。",
+          "target_sentence_kana": "やすみはじゅうにじからごごいちじまでです。",
+          "target_sentence_romaji": "yasumi wa juuniji kara gogo ichiji made desu.",
+          "target_sentence_en": "Break is from 12:00 to 1:00 p.m.",
+          "correct_answer": "休みは十二時から午後一時までです。",
+          "options": [
+            "休みは十二時から午後一時までです。",
+            "休みは十二時から午前一時までです。",
+            "休みは十二時まで一時からです。",
+            "毎日十二時から一時までです。"
+          ],
+          "distractor_notes": {
+            "休みは十二時から午前一時までです。": "1:00 a.m.",
+            "休みは十二時まで一時からです。": "Reversed.",
+            "毎日十二時から一時までです。": "Every day."
+          },
+          "hint": "午後一時 = 1:00 p.m.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-050",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052",
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1",
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "午後一時 = 1:00 p.m.",
+          "default_diagnostic": "午後一時 = 1:00 p.m."
+        },
+        {
+          "screen_id": "SCR-N5-13-L5-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which sentence means 'The office is not closed'?",
+          "target_sentence_ja": "事務所は休みではありません。",
+          "target_sentence_kana": "じむしょはやすみではありません。",
+          "target_sentence_romaji": "jimusho wa yasumi dewa arimasen.",
+          "target_sentence_en": "The office is not closed.",
+          "correct_answer": "事務所は休みではありません。",
+          "options": [
+            "事務所は休みではありません。",
+            "事務所は休みです。",
+            "事務所は毎日ではありません。",
+            "会社は休みではありません。"
+          ],
+          "distractor_notes": {
+            "事務所は休みです。": "Affirmative.",
+            "事務所は毎日ではありません。": "Every day.",
+            "会社は休みではありません。": "Company."
+          },
+          "hint": "Use 'ではありません' after '休み'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Use 'ではありません' after '休み'.",
+          "default_diagnostic": "Use 'ではありません' after '休み'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L5-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete: 'The shop is from 10:00 a.m. to 7:00 p.m.'",
+          "sentence_with_blank": "店は午前十時 [___] 午後七時までです。",
+          "target_sentence_ja": "店は午前十時から午後七時までです。",
+          "target_sentence_kana": "みせはごぜんじゅうじからごごしちじまでです。",
+          "target_sentence_romaji": "mise wa gozen juuji kara gogo shichiji made desu.",
+          "target_sentence_en": "The shop is from 10:00 a.m. to 7:00 p.m.",
+          "correct_answer": "から",
+          "options": [
+            "から",
+            "まで",
+            "は",
+            "の"
+          ],
+          "distractor_notes": {
+            "まで": "Until.",
+            "は": "Topic.",
+            "の": "Possessive."
+          },
+          "hint": "Start time takes 'から'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-049",
+            "VOCAB-N5-050",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-029-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Start time takes 'から'.",
+          "default_diagnostic": "Start time takes 'から'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L5-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete: 'Is the school open every day?'",
+          "sentence_with_blank": "学校は [___] ですか。",
+          "target_sentence_ja": "学校は毎日ですか。",
+          "target_sentence_kana": "がっこうはまいにちですか。",
+          "target_sentence_romaji": "gakkou wa mainichi desu ka.",
+          "target_sentence_en": "Is the school open every day?",
+          "correct_answer": "毎日",
+          "options": [
+            "毎日",
+            "休み",
+            "午後",
+            "午前"
+          ],
+          "distractor_notes": {
+            "休み": "Holiday.",
+            "午後": "p.m.",
+            "午前": "a.m."
+          },
+          "hint": "Use '毎日' for 'every day'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-054"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V2",
+            "KANJI-N5-016-V1",
+            "KANJI-N5-032-V1"
+          ],
+          "grammar_explanation": "Use '毎日' for 'every day'.",
+          "default_diagnostic": "Use '毎日' for 'every day'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L5-09",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery Assembly: 'What time is the bank from?'",
+          "target_sentence_ja": "銀行は何時からですか。",
+          "target_sentence_kana": "ぎんこうはなんじからですか。",
+          "target_sentence_romaji": "ginkou wa nanji kara desu ka.",
+          "target_sentence_en": "What time is the bank from?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "銀行"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "何時"
+            },
+            {
+              "id": "t4",
+              "text": "から"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            },
+            {
+              "id": "t6",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "銀行 は 何時 から です か",
+            "銀行 は 何時 から です か。",
+            "銀行は何時からですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ginkou wa nanji kara desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-051"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ginkou wa nanji kara desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ginkou wa nanji kara desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L5-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery Assembly: 'The reception desk is from 8:30 a.m. to 5:00 p.m.'",
+          "target_sentence_ja": "受付は午前八時半から午後五時までです。",
+          "target_sentence_kana": "うけつけはごぜんはちじはんからごごごじまでです。",
+          "target_sentence_romaji": "uketsuke wa gozen hachiji han kara gogo goji made desu.",
+          "target_sentence_en": "The reception desk is from 8:30 a.m. to 5:00 p.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "受付"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "午前"
+            },
+            {
+              "id": "t4",
+              "text": "八時"
+            },
+            {
+              "id": "t5",
+              "text": "半"
+            },
+            {
+              "id": "t6",
+              "text": "から"
+            },
+            {
+              "id": "t7",
+              "text": "午後"
+            },
+            {
+              "id": "t8",
+              "text": "五時"
+            },
+            {
+              "id": "t9",
+              "text": "まで"
+            },
+            {
+              "id": "t10",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8",
+              "t9",
+              "t10"
+            ]
+          ],
+          "acceptable_answers": [
+            "受付 は 午前 八時 半 から 午後 五時 まで です",
+            "受付 は 午前 八時 半 から 午後 五時 まで です。",
+            "受付は午前八時半から午後五時までです。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (uketsuke wa gozen hachiji han kara gogo goji made desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-048",
+            "VOCAB-N5-049",
+            "VOCAB-N5-050",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-029-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (uketsuke wa gozen hachiji han kara gogo goji made desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (uketsuke wa gozen hachiji han kara gogo goji made desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-13-L5-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Is it 4:15 p.m. now?'",
+          "target_sentence_ja": "今午後四時十五分ですか。",
+          "target_sentence_kana": "いまごごよじじゅうごふんですか。",
+          "target_sentence_romaji": "ima gogo yoji juugofun desu ka.",
+          "target_sentence_en": "Is it 4:15 p.m. now?",
+          "correct_answer": "今午後四時十五分ですか。",
+          "options": [
+            "今午後四時十五分ですか。",
+            "今午前四時十五分ですか。",
+            "今午後四時半ですか。",
+            "今午後四時十五分です。"
+          ],
+          "distractor_notes": {
+            "今午前四時十五分ですか。": "4:15 a.m.",
+            "今午後四時半ですか。": "4:30 p.m.",
+            "今午後四時十五分です。": "Statement."
+          },
+          "hint": "Use '午後四時十五分ですか'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-050"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Use '午後四時十五分ですか'.",
+          "default_diagnostic": "Use '午後四時十五分ですか'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L5-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'The university is not from 8:00 a.m.'",
+          "target_sentence_ja": "大学は午前八時からではありません。",
+          "target_sentence_kana": "だいがくはごぜんはちじからではありません。",
+          "target_sentence_romaji": "daigaku wa gozen hachiji kara dewa arimasen.",
+          "target_sentence_en": "The university is not from 8:00 a.m.",
+          "correct_answer": "大学は午前八時からではありません。",
+          "options": [
+            "大学は午前八時からではありません。",
+            "大学は午前八時からです。",
+            "大学は午前八時までではありません。",
+            "学校は午前八時からではありません。"
+          ],
+          "distractor_notes": {
+            "大学は午前八時からです。": "Affirmative.",
+            "大学は午前八時までではありません。": "Until 8:00.",
+            "学校は午前八時からではありません。": "School."
+          },
+          "hint": "Negate 'から' with 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-022",
+            "VOCAB-N5-046",
+            "VOCAB-N5-049",
+            "VOCAB-N5-051"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-029-V1"
+          ],
+          "grammar_explanation": "Negate 'から' with 'ではありません'.",
+          "default_diagnostic": "Negate 'から' with 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L5-13",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say yes, it is open every day:",
+          "conversational_dialogue": {
+            "scenario": "Checking daily schedule",
+            "partner_name": "Friend",
+            "partner_speech_surface": "としょかんはまいにちですか。",
+            "partner_speech_kanji": "図書館は毎日ですか。",
+            "partner_translation": "Is the library open every day?",
+            "user_role_prompt": "Say yes, it is open every day:"
+          },
+          "target_sentence_ja": "はい、毎日です。",
+          "target_sentence_kana": "はい、まいにちです。",
+          "target_sentence_romaji": "hai, mainichi desu.",
+          "target_sentence_en": "Yes, it is open every day.",
+          "correct_answer": "はい、毎日です。",
+          "options": [
+            "はい、毎日です。",
+            "いいえ、毎日です。",
+            "はい、休みです。",
+            "はい、毎日じゃありません。"
+          ],
+          "distractor_notes": {
+            "いいえ、毎日です。": "Contradictory.",
+            "はい、休みです。": "Closed.",
+            "はい、毎日じゃありません。": "Negative."
+          },
+          "hint": "Confirm with 'はい、毎日です。'",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-008",
+            "VOCAB-N5-032",
+            "VOCAB-N5-054"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-032-V1"
+          ],
+          "grammar_explanation": "Confirm with 'はい、毎日です。'",
+          "default_diagnostic": "Confirm with 'はい、毎日です。'"
+        },
+        {
+          "screen_id": "SCR-N5-13-L5-14",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Ask: 'Until what time is the shop open?'",
+          "conversational_dialogue": {
+            "scenario": "Asking about afternoon hours",
+            "partner_name": "Clerk",
+            "partner_speech_surface": "やすみはじゅうにじからいちじまでです。",
+            "partner_speech_kanji": "休みは十二時から一時までです。",
+            "partner_translation": "Break is from 12:00 to 1:00.",
+            "user_role_prompt": "Ask: 'Until what time is the shop open?'"
+          },
+          "target_sentence_ja": "店は何時までですか。",
+          "target_sentence_kana": "みせはなんじまでですか。",
+          "target_sentence_romaji": "mise wa nanji made desu ka.",
+          "target_sentence_en": "Until what time is the shop open?",
+          "correct_answer": "店は何時までですか。",
+          "options": [
+            "店は何時までですか。",
+            "店は何時からですか。",
+            "店はいくらですか。",
+            "店は休みですか。"
+          ],
+          "distractor_notes": {
+            "店は何時からですか。": "From what time.",
+            "店はいくらですか。": "How much.",
+            "店は休みですか。": "Is it closed?"
+          },
+          "hint": "Use '何時までですか'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-051",
+            "VOCAB-N5-052",
+            "VOCAB-N5-053"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-031-V1"
+          ],
+          "grammar_explanation": "Use '何時までですか'.",
+          "default_diagnostic": "Use '何時までですか'."
+        },
+        {
+          "screen_id": "SCR-N5-13-L5-15",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Confirm: 'Until 9:00 p.m., thank you.'",
+          "conversational_dialogue": {
+            "scenario": "Confirming closing time",
+            "partner_name": "Clerk",
+            "partner_speech_surface": "みせはごごくじまでです。",
+            "partner_speech_kanji": "店は午後九時までです。",
+            "partner_translation": "The shop is open until 9:00 p.m.",
+            "user_role_prompt": "Confirm: 'Until 9:00 p.m., thank you.'"
+          },
+          "target_sentence_ja": "午後九時までですね。ありがとうございます。",
+          "target_sentence_kana": "ごごくじまでですね。ありがとうございます。",
+          "target_sentence_romaji": "gogo kuji made desu ne. arigatou gozaimasu.",
+          "target_sentence_en": "Until 9:00 p.m., thank you.",
+          "correct_answer": "午後九時までですね。ありがとうございます。",
+          "options": [
+            "午後九時までですね。ありがとうございます。",
+            "午前九時までですね。",
+            "午後九時からですね。",
+            "休みですね。"
+          ],
+          "distractor_notes": {
+            "午前九時までですね。": "9:00 a.m.",
+            "午後九時からですね。": "From 9:00 p.m.",
+            "休みですね。": "Closed."
+          },
+          "hint": "Echo '午後九時までですね'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-050",
+            "VOCAB-N5-052"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-028-V1",
+            "KANJI-N5-030-V1"
+          ],
+          "grammar_explanation": "Echo '午後九時までですね'.",
+          "default_diagnostic": "Echo '午後九時までですね'."
+        }
+      ]
+    }
+  ]
+}

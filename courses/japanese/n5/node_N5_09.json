@@ -1,0 +1,3605 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "curriculum_nodes_box",
+  "hive_document_key": "N5-NODE-09",
+  "batch_number": 2,
+  "node_id": "N5-NODE-09",
+  "slug": "negative-demonstratives-polar-discrimination",
+  "title": "Negative Demonstratives & Polar Discrimination",
+  "jlpt_level": "N5",
+  "tier_level": 1,
+  "display_order": 9,
+  "is_conversation_milestone_lab": false,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "latin_subtext_config": {
+    "supports_romaji_ruby_overlay": true,
+    "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
+    "default_enabled": true
+  },
+  "prerequisites": [
+    "N5-NODE-08"
+  ],
+  "pacing": {
+    "pedagogical_focus": "Idiomatic denial with いいえ、違います, truth/error verification (本当/間違い), and contrastive negative deixis.",
+    "estimated_completion_minutes": 15,
+    "base_xp_reward": 120,
+    "mastery_threshold_reps": 12,
+    "review_intervals_hours": [
+      4,
+      12,
+      24,
+      72,
+      168
+    ]
+  },
+  "grammar_summary": {
+    "rule_id": "N5-R02-04",
+    "name": "Negative Deictic Assertion & Idiomatic Correction",
+    "syntax_pattern": "いいえ、違います。[X] は [Y] ではありません。",
+    "explanation": "Politely rejects an interlocutor's mistaken assumption and states the correct owner, role, or location.",
+    "particle_mechanics": "Combines deictic topics (これ/ここ), genitive の, and negative copula では/じゃありません."
+  },
+  "core_vocabulary": [
+    {
+      "vocab_id": "VOCAB-N5-037",
+      "surface_text": "まちがい",
+      "kanji": "間違い",
+      "romaji": "machigai",
+      "english": "mistake / error",
+      "part_of_speech": "noun",
+      "pitch_accent": "0 (heiban)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-038",
+      "surface_text": "ほんとう",
+      "kanji": "本当",
+      "romaji": "hontou",
+      "english": "truth / reality",
+      "part_of_speech": "noun",
+      "pitch_accent": "0 (heiban)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-039",
+      "surface_text": "ちがいます",
+      "kanji": "違います",
+      "romaji": "chigaimasu",
+      "english": "to be different / incorrect / No, it isn't",
+      "part_of_speech": "verb phrase",
+      "pitch_accent": "4 (nakadaka)"
+    }
+  ],
+  "unlocked_kanji_variants": [
+    {
+      "kanji_id": "KANJI-N5-020",
+      "kanji_char": "間",
+      "stroke_count": 12,
+      "radical": "門",
+      "unlock_node_id": "N5-NODE-09",
+      "variant_id": "KANJI-N5-020-V1",
+      "reading_type": "kunyomi",
+      "reading_kana": "ま (間違い)",
+      "reading_romaji": "ma (machigai)",
+      "variant_meaning": "interval / space / mistake compound prefix (間違い)",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-037",
+          "kanji": "間違い",
+          "kana": "まちがい",
+          "romaji": "machigai",
+          "english": "mistake / error"
+        }
+      ],
+      "locked_future_variants": [
+        {
+          "variant_id": "KANJI-N5-020-V2",
+          "reading_kana": "あいだ",
+          "reading_romaji": "aida",
+          "reading_type": "kunyomi_spatial",
+          "unlocks_at_node": "N5-NODE-14"
+        },
+        {
+          "variant_id": "KANJI-N5-020-V3",
+          "reading_kana": "かん (時間)",
+          "reading_romaji": "kan",
+          "reading_type": "onyomi",
+          "unlocks_at_node": "N5-NODE-34"
+        }
+      ],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    }
+  ],
+  "mistake_loop_config": {
+    "requeue_on_error": true,
+    "show_diagnostic_explanation_on_strike_1_and_2": true,
+    "show_hint_on_strike_1_and_2": true,
+    "solution_reveal_strike_threshold": 3,
+    "requeue_after_solution_reveal": true,
+    "increment_word_accuracy_if_solution_revealed": false
+  },
+  "lessons": [
+    {
+      "lesson_id": "N5-NODE-09-L1",
+      "lesson_number": 1,
+      "modality": "INTRO_RAW_SYNTAX",
+      "title": "Polar Correction & Verification: 違います / 本当 / 間違い",
+      "xp_reward": 20,
+      "total_screens": 15,
+      "new_vocabulary": [
+        {
+          "vocab_id": "VOCAB-N5-037",
+          "surface_text": "まちがい",
+          "kanji": "間違い",
+          "romaji": "machigai",
+          "english": "mistake / error",
+          "part_of_speech": "noun",
+          "pitch_accent": "0 (heiban)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-038",
+          "surface_text": "ほんとう",
+          "kanji": "本当",
+          "romaji": "hontou",
+          "english": "truth / reality",
+          "part_of_speech": "noun",
+          "pitch_accent": "0 (heiban)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-039",
+          "surface_text": "ちがいます",
+          "kanji": "違います",
+          "romaji": "chigaimasu",
+          "english": "to be different / incorrect / No, it isn't",
+          "part_of_speech": "verb phrase",
+          "pitch_accent": "4 (nakadaka)"
+        }
+      ],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-09-L1-01",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-037",
+          "headline": "New Word: まちがい (間違い)",
+          "explanation": "Core N5 vocabulary: 'mistake / error' (machigai).",
+          "target_sentence_ja": "間違い",
+          "target_sentence_kana": "まちがい",
+          "target_sentence_romaji": "machigai",
+          "target_sentence_en": "mistake / error",
+          "vocab_refs": [
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Core N5 vocabulary: 'mistake / error' (machigai).",
+          "default_diagnostic": "Core N5 vocabulary: 'mistake / error' (machigai)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L1-02",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-038",
+          "headline": "New Word: ほんとう (本当)",
+          "explanation": "Core N5 vocabulary: 'truth / reality' (hontou).",
+          "target_sentence_ja": "本当",
+          "target_sentence_kana": "ほんとう",
+          "target_sentence_romaji": "hontou",
+          "target_sentence_en": "truth / reality",
+          "vocab_refs": [
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Core N5 vocabulary: 'truth / reality' (hontou).",
+          "default_diagnostic": "Core N5 vocabulary: 'truth / reality' (hontou)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L1-03",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-039",
+          "headline": "New Word: ちがいます (違います)",
+          "explanation": "Core N5 vocabulary: 'to be different / incorrect / No, it isn't' (chigaimasu).",
+          "target_sentence_ja": "違います",
+          "target_sentence_kana": "ちがいます",
+          "target_sentence_romaji": "chigaimasu",
+          "target_sentence_en": "to be different / incorrect / No, it isn't",
+          "vocab_refs": [
+            "VOCAB-N5-039"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Core N5 vocabulary: 'to be different / incorrect / No, it isn't' (chigaimasu).",
+          "default_diagnostic": "Core N5 vocabulary: 'to be different / incorrect / No, it isn't' (chigaimasu)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L1-04",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Polar Correction & Verification: 違います / 本当 / 間違い",
+          "explanation": "Use いいえ、違います ('No, that's wrong') to reject a mistaken assumption, and 本当 / 間違い to verify truth vs. error.",
+          "target_sentence_ja": "いいえ、違います。",
+          "target_sentence_kana": "いいえ、ちがいます。",
+          "target_sentence_romaji": "iie, chigaimasu.",
+          "target_sentence_en": "No, that is incorrect.",
+          "hint": "Review the core grammar pattern for 'No, that is incorrect.' (iie, chigaimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-039"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use いいえ、違います ('No, that's wrong') to reject a mistaken assumption, and 本当 / 間違い to verify truth vs. error.",
+          "default_diagnostic": "Review the core grammar pattern for 'No, that is incorrect.' (iie, chigaimasu.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L1-05",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match each Japanese term with its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "間違い",
+              "romaji": "machigai",
+              "english": "mistake / error"
+            },
+            {
+              "id": "p2",
+              "japanese": "本当",
+              "romaji": "hontou",
+              "english": "truth / reality"
+            },
+            {
+              "id": "p3",
+              "japanese": "違います",
+              "romaji": "chigaimasu",
+              "english": "to be different / wrong"
+            },
+            {
+              "id": "p4",
+              "japanese": "そうです",
+              "romaji": "sou desu",
+              "english": "that is right / so"
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-010",
+            "VOCAB-N5-037",
+            "VOCAB-N5-038",
+            "VOCAB-N5-039"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-09-L1-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you politely say 'No, that is not my car'?",
+          "target_sentence_ja": "いいえ、違います。私の車ではありません。",
+          "target_sentence_kana": "いいえ、ちがいます。わたしのくるまではありません。",
+          "target_sentence_romaji": "iie, chigaimasu. watashi no kuruma dewa arimasen.",
+          "target_sentence_en": "No, that is wrong. It is not my car.",
+          "correct_answer": "いいえ、違います。私の車ではありません。",
+          "options": [
+            "いいえ、違います。私の車ではありません。",
+            "はい、違います。",
+            "いいえ、私の車です。",
+            "はい、私の車ではありません。"
+          ],
+          "distractor_notes": {
+            "はい、違います。": "Contradictory.",
+            "いいえ、私の車です。": "Affirmative.",
+            "はい、私の車ではありません。": "Contradictory."
+          },
+          "hint": "Start with 'いいえ、違います' before clarifying.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-009",
+            "VOCAB-N5-023",
+            "VOCAB-N5-025",
+            "VOCAB-N5-039"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-014-V1"
+          ],
+          "grammar_explanation": "Start with 'いいえ、違います' before clarifying.",
+          "default_diagnostic": "Start with 'いいえ、違います' before clarifying."
+        },
+        {
+          "screen_id": "SCR-N5-09-L1-07",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Is this true?'",
+          "target_sentence_ja": "これは本当ですか。",
+          "target_sentence_kana": "これはほんとうですか。",
+          "target_sentence_romaji": "kore wa hontou desu ka.",
+          "target_sentence_en": "Is this true?",
+          "correct_answer": "これは本当ですか。",
+          "options": [
+            "これは本当ですか。",
+            "これは間違いですか。",
+            "これは本当です。",
+            "それは本当ですか。"
+          ],
+          "distractor_notes": {
+            "これは間違いですか。": "Mistake.",
+            "これは本当です。": "Statement.",
+            "それは本当ですか。": "That."
+          },
+          "hint": "'本当' (hontou) means 'truth / true'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "'本当' (hontou) means 'truth / true'.",
+          "default_diagnostic": "'本当' (hontou) means 'truth / true'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L1-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'This is a mistake.'",
+          "target_sentence_ja": "これは間違いです。",
+          "target_sentence_kana": "これはまちがいです。",
+          "target_sentence_romaji": "kore wa machigai desu.",
+          "target_sentence_en": "This is a mistake.",
+          "correct_answer": "これは間違いです。",
+          "options": [
+            "これは間違いです。",
+            "これは本当です。",
+            "それは間違いです。",
+            "これは間違いですか。"
+          ],
+          "distractor_notes": {
+            "これは本当です。": "Truth.",
+            "それは間違いです。": "That.",
+            "これは間違いですか。": "Question."
+          },
+          "hint": "'間違い' (machigai) means 'mistake / error'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "'間違い' (machigai) means 'mistake / error'.",
+          "default_diagnostic": "'間違い' (machigai) means 'mistake / error'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L1-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Is that true?'",
+          "target_sentence_ja": "それは本当ですか。",
+          "target_sentence_kana": "それはほんとうですか。",
+          "target_sentence_romaji": "sore wa hontou desu ka.",
+          "target_sentence_en": "Is that true?",
+          "correct_answer": "それは本当ですか。",
+          "options": [
+            "それは本当ですか。",
+            "これは間違いですか。",
+            "それは本当です。",
+            "あれは誰ですか。"
+          ],
+          "distractor_notes": {
+            "これは間違いですか。": "Is this a mistake?",
+            "それは本当です。": "Statement.",
+            "あれは誰ですか。": "Who is that?"
+          },
+          "hint": "Use 'それは本当ですか'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-012",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use 'それは本当ですか'.",
+          "default_diagnostic": "Use 'それは本当ですか'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L1-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Yes, that is true.'",
+          "target_sentence_ja": "はい、本当です。",
+          "target_sentence_kana": "はい、ほんとうです。",
+          "target_sentence_romaji": "hai, hontou desu.",
+          "target_sentence_en": "Yes, that is true.",
+          "correct_answer": "はい、本当です。",
+          "options": [
+            "はい、本当です。",
+            "いいえ、違います。",
+            "はい、間違いです。",
+            "いいえ、本当です。"
+          ],
+          "distractor_notes": {
+            "いいえ、違います。": "No, it is wrong.",
+            "はい、間違いです。": "Yes, it is a mistake.",
+            "いいえ、本当です。": "Contradictory."
+          },
+          "hint": "Match 'はい' with '本当です'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-008",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Match 'はい' with '本当です'.",
+          "default_diagnostic": "Match 'はい' with '本当です'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L1-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'No, that is a mistake.'",
+          "target_sentence_ja": "いいえ、それは間違いです。",
+          "target_sentence_kana": "いいえ、それはまちがいです。",
+          "target_sentence_romaji": "iie, sore wa machigai desu.",
+          "target_sentence_en": "No, that is a mistake.",
+          "correct_answer": "いいえ、それは間違いです。",
+          "options": [
+            "いいえ、それは間違いです。",
+            "はい、それは間違いです。",
+            "いいえ、それは本当です。",
+            "いいえ、これは辞書です。"
+          ],
+          "distractor_notes": {
+            "はい、それは間違いです。": "Yes.",
+            "いいえ、それは本当です。": "Truth.",
+            "いいえ、これは辞書です。": "Dictionary."
+          },
+          "hint": "Combine 'いいえ' with 'それは間違いです'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-012",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Combine 'いいえ' with 'それは間違いです'.",
+          "default_diagnostic": "Combine 'いいえ' with 'それは間違いです'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L1-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Is this a mistake?'",
+          "target_sentence_ja": "これは間違いですか。",
+          "target_sentence_kana": "これはまちがいですか。",
+          "target_sentence_romaji": "kore wa machigai desu ka.",
+          "target_sentence_en": "Is this a mistake?",
+          "correct_answer": "これは間違いですか。",
+          "options": [
+            "これは間違いですか。",
+            "これは間違いです。",
+            "それは間違いですか。",
+            "これは本当ですか。"
+          ],
+          "distractor_notes": {
+            "これは間違いです。": "Statement.",
+            "それは間違いですか。": "That.",
+            "これは本当ですか。": "Truth."
+          },
+          "hint": "Append 'か' after 'です' for a question.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Append 'か' after 'です' for a question.",
+          "default_diagnostic": "Append 'か' after 'です' for a question."
+        },
+        {
+          "screen_id": "SCR-N5-09-L1-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'No, that is wrong. It is Mr. Tanaka's.'",
+          "target_sentence_ja": "いいえ、違います。田中さんのです。",
+          "target_sentence_kana": "いいえ、ちがいます。たなかさんのです。",
+          "target_sentence_romaji": "iie, chigaimasu. tanaka san no desu.",
+          "target_sentence_en": "No, that is wrong. It is Mr. Tanaka's.",
+          "correct_answer": "いいえ、違います。田中さんのです。",
+          "options": [
+            "いいえ、違います。田中さんのです。",
+            "はい、田中さんのです。",
+            "いいえ、田中さんのじゃありません。",
+            "いいえ、私のです。"
+          ],
+          "distractor_notes": {
+            "はい、田中さんのです。": "Yes.",
+            "いいえ、田中さんのじゃありません。": "Not Tanaka's.",
+            "いいえ、私のです。": "Mine."
+          },
+          "hint": "Use 'いいえ、違います' followed by '田中さんのです'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-006",
+            "VOCAB-N5-009",
+            "VOCAB-N5-039"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "Use 'いいえ、違います' followed by '田中さんのです'.",
+          "default_diagnostic": "Use 'いいえ、違います' followed by '田中さんのです'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L1-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'That is true.'",
+          "target_sentence_ja": "それは本当です。",
+          "target_sentence_kana": "それはほんとうです。",
+          "target_sentence_romaji": "sore wa hontou desu.",
+          "target_sentence_en": "That is true.",
+          "correct_answer": "それは本当です。",
+          "options": [
+            "それは本当です。",
+            "それは本当ですか。",
+            "それは間違いです。",
+            "これは本当です。"
+          ],
+          "distractor_notes": {
+            "それは本当ですか。": "Question.",
+            "それは間違いです。": "Mistake.",
+            "これは本当です。": "This."
+          },
+          "hint": "Mark 'それ' as topic with 'は'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-012",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Mark 'それ' as topic with 'は'.",
+          "default_diagnostic": "Mark 'それ' as topic with 'は'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L1-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Partner asks: 'これはあなたの傘ですか。' Which reply politely says 'No, it isn't (you have the wrong one)'?",
+          "target_sentence_ja": "いいえ、違います。私のではありません。",
+          "target_sentence_kana": "いいえ、ちがいます。わたしのではありません。",
+          "target_sentence_romaji": "iie, chigaimasu. watashi no dewa arimasen.",
+          "target_sentence_en": "No, that's not right. It's not mine.",
+          "correct_answer": "いいえ、違います。私のではありません。",
+          "options": [
+            "いいえ、違います。私のではありません。",
+            "はい、そうです。",
+            "はい、違います。",
+            "いいえ、そうです。"
+          ],
+          "distractor_notes": {
+            "はい、そうです。": "Yes, it is.",
+            "はい、違います。": "Contradictory.",
+            "いいえ、そうです。": "Contradictory."
+          },
+          "hint": "'いいえ、違います' is the natural idiomatic denial.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-009",
+            "VOCAB-N5-025",
+            "VOCAB-N5-039"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1"
+          ],
+          "grammar_explanation": "'いいえ、違います' is the natural idiomatic denial.",
+          "default_diagnostic": "'いいえ、違います' is the natural idiomatic denial."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-09-L2",
+      "lesson_number": 2,
+      "modality": "POLARITY_VARIATION",
+      "title": "Contrastive Denial: X ではありません。Y です。",
+      "xp_reward": 20,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-09-L2-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Contrastive Denial: X ではありません。Y です。",
+          "explanation": "Deny a mistaken identity or owner with ではありません / じゃありません, then supply the true predicate.",
+          "target_sentence_ja": "これは私の車ではありません。友達の車です。",
+          "target_sentence_kana": "これはわたしのくるまではありません。ともだちのくるまです。",
+          "target_sentence_romaji": "kore wa watashi no kuruma dewa arimasen. tomodachi no kuruma desu.",
+          "target_sentence_en": "This is not my car. It is my friend's car.",
+          "hint": "Review the core grammar pattern for 'This is not my car. It is my friend's car.' (kore wa watashi no kuruma dewa arimasen. tomodachi no kuruma desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-011",
+            "VOCAB-N5-023",
+            "VOCAB-N5-024",
+            "VOCAB-N5-025"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-014-V1",
+            "KANJI-N5-015-V1"
+          ],
+          "grammar_explanation": "Deny a mistaken identity or owner with ではありません / じゃありません, then supply the true predicate.",
+          "default_diagnostic": "Review the core grammar pattern for 'This is not my car. It is my friend's car.' (kore wa watashi no kuruma dewa arimasen. tomodachi no kuruma desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L2-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match each negative or contrastive phrase with its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "本当ではありません",
+              "romaji": "hontou dewa arimasen",
+              "english": "is not true (formal)"
+            },
+            {
+              "id": "p2",
+              "japanese": "間違いじゃありません",
+              "romaji": "machigai ja arimasen",
+              "english": "is not a mistake (spoken)"
+            },
+            {
+              "id": "p3",
+              "japanese": "いいえ、違います",
+              "romaji": "iie, chigaimasu",
+              "english": "No, that's wrong"
+            },
+            {
+              "id": "p4",
+              "japanese": "私のではありません",
+              "romaji": "watashi no dewa arimasen",
+              "english": "is not mine"
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-009",
+            "VOCAB-N5-025",
+            "VOCAB-N5-037",
+            "VOCAB-N5-038",
+            "VOCAB-N5-039"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-09-L2-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate: 'That is not true.' (Formal)",
+          "target_sentence_ja": "それは本当ではありません。",
+          "target_sentence_kana": "それはほんとうではありません。",
+          "target_sentence_romaji": "sore wa hontou dewa arimasen.",
+          "target_sentence_en": "That is not true.",
+          "correct_answer": "それは本当ではありません。",
+          "options": [
+            "それは本当ではありません。",
+            "それは本当です。",
+            "それは間違いではありません。",
+            "これは本当ではありません。"
+          ],
+          "distractor_notes": {
+            "それは本当です。": "Affirmative.",
+            "それは間違いではありません。": "Not a mistake.",
+            "これは本当ではありません。": "This."
+          },
+          "hint": "Negate '本当' with 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-012",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Negate '本当' with 'ではありません'.",
+          "default_diagnostic": "Negate '本当' with 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L2-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate: 'This is not a mistake.' (Spoken)",
+          "target_sentence_ja": "これは間違いじゃありません。",
+          "target_sentence_kana": "これはまちがいじゃありません。",
+          "target_sentence_romaji": "kore wa machigai ja arimasen.",
+          "target_sentence_en": "This is not a mistake.",
+          "correct_answer": "これは間違いじゃありません。",
+          "options": [
+            "これは間違いじゃありません。",
+            "これは間違いです。",
+            "それは間違いじゃありません。",
+            "これは本当じゃありません。"
+          ],
+          "distractor_notes": {
+            "これは間違いです。": "Affirmative.",
+            "それは間違いじゃありません。": "That.",
+            "これは本当じゃありません。": "Not true."
+          },
+          "hint": "Use spoken negative 'じゃありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Use spoken negative 'じゃありません'.",
+          "default_diagnostic": "Use spoken negative 'じゃありません'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L2-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate: 'No, that is not Mr. Smith's car.'",
+          "target_sentence_ja": "いいえ、あれはスミスさんの車ではありません。",
+          "target_sentence_kana": "いいえ、あれはすみすさんのくるまではありません。",
+          "target_sentence_romaji": "iie, are wa sumisu san no kuruma dewa arimasen.",
+          "target_sentence_en": "No, that over there is not Mr. Smith's car.",
+          "correct_answer": "いいえ、あれはスミスさんの車ではありません。",
+          "options": [
+            "いいえ、あれはスミスさんの車ではありません。",
+            "はい、あれはスミスさんの車です。",
+            "いいえ、これはスミスさんの車ではありません。",
+            "いいえ、あれは田中さんの車ではありません。"
+          ],
+          "distractor_notes": {
+            "はい、あれはスミスさんの車です。": "Affirmative.",
+            "いいえ、これはスミスさんの車ではありません。": "This.",
+            "いいえ、あれは田中さんの車ではありません。": "Tanaka's."
+          },
+          "hint": "Match 'あれは' with 'スミスさんの車ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-007",
+            "VOCAB-N5-009",
+            "VOCAB-N5-013",
+            "VOCAB-N5-023"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-014-V1"
+          ],
+          "grammar_explanation": "Match 'あれは' with 'スミスさんの車ではありません'.",
+          "default_diagnostic": "Match 'あれは' with 'スミスさんの車ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L2-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in formal negative copula: 'This is not a mistake.'",
+          "sentence_with_blank": "これは間違い [___] 。",
+          "target_sentence_ja": "これは間違いではありません。",
+          "target_sentence_kana": "これはまちがいではありません。",
+          "target_sentence_romaji": "kore wa machigai dewa arimasen.",
+          "target_sentence_en": "This is not a mistake.",
+          "correct_answer": "ではありません",
+          "options": [
+            "ではありません",
+            "です",
+            "でした",
+            "ます"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative.",
+            "でした": "Past.",
+            "ます": "Verb."
+          },
+          "hint": "Formal negative copula is 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Formal negative copula is 'ではありません'.",
+          "default_diagnostic": "Formal negative copula is 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L2-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in spoken negative copula: 'That is not true.'",
+          "sentence_with_blank": "それは本当 [___] 。",
+          "target_sentence_ja": "それは本当じゃありません。",
+          "target_sentence_kana": "それはほんとうじゃありません。",
+          "target_sentence_romaji": "sore wa hontou ja arimasen.",
+          "target_sentence_en": "That is not true.",
+          "correct_answer": "じゃありません",
+          "options": [
+            "じゃありません",
+            "です",
+            "でした",
+            "ありません"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative.",
+            "でした": "Past.",
+            "ありません": "Verb."
+          },
+          "hint": "Spoken negative copula is 'じゃありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-012",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Spoken negative copula is 'じゃありません'.",
+          "default_diagnostic": "Spoken negative copula is 'じゃありません'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L2-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in negative component 'dewa':",
+          "sentence_with_blank": "あれは大学の図書館 [___] ありません。",
+          "target_sentence_ja": "あれは大学の図書館ではありません。",
+          "target_sentence_kana": "あれはだいがくのとしょかんではありません。",
+          "target_sentence_romaji": "are wa daigaku no toshokan dewa arimasen.",
+          "target_sentence_en": "That over there is not the university library.",
+          "correct_answer": "では",
+          "options": [
+            "では",
+            "には",
+            "へは",
+            "とは"
+          ],
+          "distractor_notes": {
+            "には": "Location.",
+            "へは": "Direction.",
+            "とは": "With."
+          },
+          "hint": "Formal negative uses 'では' + 'ありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-013",
+            "VOCAB-N5-022",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1"
+          ],
+          "grammar_explanation": "Formal negative uses 'では' + 'ありません'.",
+          "default_diagnostic": "Formal negative uses 'では' + 'ありません'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L2-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in spoken negative component 'ja':",
+          "sentence_with_blank": "この時計は友達の [___] ありません。",
+          "target_sentence_ja": "この時計は友達のじゃありません。",
+          "target_sentence_kana": "このとけいはともだちのじゃありません。",
+          "target_sentence_romaji": "kono tokei wa tomodachi no ja arimasen.",
+          "target_sentence_en": "This watch is not my friend's.",
+          "correct_answer": "じゃ",
+          "options": [
+            "じゃ",
+            "では",
+            "は",
+            "の"
+          ],
+          "distractor_notes": {
+            "では": "Formal.",
+            "は": "Topic.",
+            "の": "Possessive."
+          },
+          "hint": "Spoken negative uses 'じゃ'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-019",
+            "VOCAB-N5-024"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-011-V1",
+            "KANJI-N5-012-V1",
+            "KANJI-N5-015-V1"
+          ],
+          "grammar_explanation": "Spoken negative uses 'じゃ'.",
+          "default_diagnostic": "Spoken negative uses 'じゃ'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L2-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in corrective verb phrase: 'No, you are mistaken. I am a student.'",
+          "sentence_with_blank": "いいえ、[___] 。私は学生です。",
+          "target_sentence_ja": "いいえ、違います。私は学生です。",
+          "target_sentence_kana": "いいえ、ちがいます。わたしはがくせいです。",
+          "target_sentence_romaji": "iie, chigaimasu. watashi wa gakusei desu.",
+          "target_sentence_en": "No, that's wrong. I am a student.",
+          "correct_answer": "違います",
+          "options": [
+            "違います",
+            "そうです",
+            "本当です",
+            "学生です"
+          ],
+          "distractor_notes": {
+            "そうです": "That is so.",
+            "本当です": "It is true.",
+            "学生です": "Redundant."
+          },
+          "hint": "Use '違います' to correct a mistaken assumption.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-002",
+            "VOCAB-N5-009",
+            "VOCAB-N5-039"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1"
+          ],
+          "grammar_explanation": "Use '違います' to correct a mistaken assumption.",
+          "default_diagnostic": "Use '違います' to correct a mistaken assumption."
+        },
+        {
+          "screen_id": "SCR-N5-09-L2-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the contrastive correction: 'This is not a dictionary. It is a book.'",
+          "target_sentence_ja": "これは辞書ではありません。本です。",
+          "target_sentence_kana": "これはじしょではありません。ほんです。",
+          "target_sentence_romaji": "kore wa jisho dewa arimasen. hon desu.",
+          "target_sentence_en": "This is not a dictionary. It is a book.",
+          "correct_answer": "これは辞書ではありません。本です。",
+          "options": [
+            "これは辞書ではありません。本です。",
+            "これは本ではありません。辞書です。",
+            "これは辞書です。本です。",
+            "それは辞書ではありません。車です。"
+          ],
+          "distractor_notes": {
+            "これは本ではありません。辞書です。": "Reversed.",
+            "これは辞書です。本です。": "Both affirmative.",
+            "それは辞書ではありません。車です。": "Car."
+          },
+          "hint": "First deny '辞書ではありません', then state '本です'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-015",
+            "VOCAB-N5-017"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-006-V1"
+          ],
+          "grammar_explanation": "First deny '辞書ではありません', then state '本です'.",
+          "default_diagnostic": "First deny '辞書ではありません', then state '本です'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L2-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'This is not true.'",
+          "target_sentence_ja": "これは本当ではありません。",
+          "target_sentence_kana": "これはほんとうではありません。",
+          "target_sentence_romaji": "kore wa hontou dewa arimasen.",
+          "target_sentence_en": "This is not true.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "これ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "本当"
+            },
+            {
+              "id": "t4",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "これ は 本当 ではありません",
+            "これ は 本当 ではありません。",
+            "これは本当ではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa hontou dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa hontou dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa hontou dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L2-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'That is not a mistake.'",
+          "target_sentence_ja": "それは間違いじゃありません。",
+          "target_sentence_kana": "それはまちがいじゃありません。",
+          "target_sentence_romaji": "sore wa machigai ja arimasen.",
+          "target_sentence_en": "That is not a mistake.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "それ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "間違い"
+            },
+            {
+              "id": "t4",
+              "text": "じゃありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "それ は 間違い じゃありません",
+            "それ は 間違い じゃありません。",
+            "それは間違いじゃありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sore wa machigai ja arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-012",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sore wa machigai ja arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sore wa machigai ja arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L2-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'No, that is not my umbrella.'",
+          "target_sentence_ja": "いいえ、それは私の傘ではありません。",
+          "target_sentence_kana": "いいえ、それはわたしのかさではありません。",
+          "target_sentence_romaji": "iie, sore wa watashi no kasa dewa arimasen.",
+          "target_sentence_en": "No, that is not my umbrella.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "いいえ"
+            },
+            {
+              "id": "t2",
+              "text": "それ"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "私"
+            },
+            {
+              "id": "t5",
+              "text": "の"
+            },
+            {
+              "id": "t6",
+              "text": "傘"
+            },
+            {
+              "id": "t7",
+              "text": "ではありません"
+            },
+            {
+              "id": "t8",
+              "text": "僕"
+            },
+            {
+              "id": "t9",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t1",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t8",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t9",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t1",
+              "t8",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t1",
+              "t9",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "いいえ それ は 私 の 傘 ではありません",
+            "いいえ それ は 私 の 傘 ではありません。",
+            "いいえそれは私の傘ではありません。",
+            "いいえ 私 の 傘 ではありません",
+            "いいえ 私 の 傘 ではありません。",
+            "いいえ私の傘ではありません。",
+            "いいえ それ は 僕 の 傘 ではありません",
+            "いいえ それ は 僕 の 傘 ではありません。",
+            "いいえそれは僕の傘ではありません。",
+            "いいえ それ は 俺 の 傘 ではありません",
+            "いいえ それ は 俺 の 傘 ではありません。",
+            "いいえそれは俺の傘ではありません。",
+            "いいえ 僕 の 傘 ではありません",
+            "いいえ 僕 の 傘 ではありません。",
+            "いいえ僕の傘ではありません。",
+            "いいえ 俺 の 傘 ではありません",
+            "いいえ 俺 の 傘 ではありません。",
+            "いいえ俺の傘ではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, sore wa watashi no kasa dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-009",
+            "VOCAB-N5-012",
+            "VOCAB-N5-018",
+            "VOCAB-N5-025"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, sore wa watashi no kasa dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, sore wa watashi no kasa dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L2-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'That person is not a bank employee.'",
+          "target_sentence_ja": "あの方は銀行員じゃありません。",
+          "target_sentence_kana": "あのかたはぎんこういんじゃありません。",
+          "target_sentence_romaji": "ano kata wa ginkouin ja arimasen.",
+          "target_sentence_en": "That person is not a bank employee.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "あの"
+            },
+            {
+              "id": "t2",
+              "text": "方"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "銀行員"
+            },
+            {
+              "id": "t5",
+              "text": "じゃありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "あの 方 は 銀行員 じゃありません",
+            "あの 方 は 銀行員 じゃありません。",
+            "あの方は銀行員じゃありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (ano kata wa ginkouin ja arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-021",
+            "VOCAB-N5-035"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V1",
+            "KANJI-N5-019-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (ano kata wa ginkouin ja arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (ano kata wa ginkouin ja arimasen.)."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-09-L3",
+      "lesson_number": 3,
+      "modality": "SYNTACTIC_ASSEMBLY",
+      "title": "SOV Corrective & Multi-Clause Assembly",
+      "xp_reward": 25,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-09-L3-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "SOV Corrective & Multi-Clause Assembly",
+          "explanation": "Assemble denial and correction clauses in natural SOV order.",
+          "target_sentence_ja": "それは私の時計ではありません。",
+          "target_sentence_kana": "それはわたしのとけいではありません。",
+          "target_sentence_romaji": "sore wa watashi no tokei dewa arimasen.",
+          "target_sentence_en": "That is not my watch.",
+          "hint": "Review the core grammar pattern for 'That is not my watch.' (sore wa watashi no tokei dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-012",
+            "VOCAB-N5-019",
+            "VOCAB-N5-025"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-011-V1",
+            "KANJI-N5-012-V1"
+          ],
+          "grammar_explanation": "Assemble denial and correction clauses in natural SOV order.",
+          "default_diagnostic": "Review the core grammar pattern for 'That is not my watch.' (sore wa watashi no tokei dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L3-02",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'No, that is incorrect.'",
+          "target_sentence_ja": "いいえ、違います。",
+          "target_sentence_kana": "いいえ、ちがいます。",
+          "target_sentence_romaji": "iie, chigaimasu.",
+          "target_sentence_en": "No, that is incorrect.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "いいえ"
+            },
+            {
+              "id": "t2",
+              "text": "違います"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2"
+            ]
+          ],
+          "acceptable_answers": [
+            "いいえ 違います",
+            "いいえ 違います。",
+            "いいえ違います。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, chigaimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-039"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, chigaimasu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, chigaimasu.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L3-03",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Is that true?'",
+          "target_sentence_ja": "それは本当ですか。",
+          "target_sentence_kana": "それはほんとうですか。",
+          "target_sentence_romaji": "sore wa hontou desu ka.",
+          "target_sentence_en": "Is that true?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "それ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "本当"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "それ は 本当 です か",
+            "それ は 本当 です か。",
+            "それは本当ですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sore wa hontou desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-012",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sore wa hontou desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sore wa hontou desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L3-04",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'This is a mistake.'",
+          "target_sentence_ja": "これは間違いです。",
+          "target_sentence_kana": "これはまちがいです。",
+          "target_sentence_romaji": "kore wa machigai desu.",
+          "target_sentence_en": "This is a mistake.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "これ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "間違い"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "これ は 間違い です",
+            "これ は 間違い です。",
+            "これは間違いです。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa machigai desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa machigai desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa machigai desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L3-05",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'This is not a mistake.'",
+          "target_sentence_ja": "これは間違いではありません。",
+          "target_sentence_kana": "これはまちがいではありません。",
+          "target_sentence_romaji": "kore wa machigai dewa arimasen.",
+          "target_sentence_en": "This is not a mistake.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "これ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "間違い"
+            },
+            {
+              "id": "t4",
+              "text": "では"
+            },
+            {
+              "id": "t5",
+              "text": "ありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "これ は 間違い では ありません",
+            "これ は 間違い では ありません。",
+            "これは間違いではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa machigai dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa machigai dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa machigai dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L3-06",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'That is not true.'",
+          "target_sentence_ja": "それは本当じゃありません。",
+          "target_sentence_kana": "それはほんとうじゃありません。",
+          "target_sentence_romaji": "sore wa hontou ja arimasen.",
+          "target_sentence_en": "That is not true.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "それ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "本当"
+            },
+            {
+              "id": "t4",
+              "text": "じゃ"
+            },
+            {
+              "id": "t5",
+              "text": "ありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "それ は 本当 じゃ ありません",
+            "それ は 本当 じゃ ありません。",
+            "それは本当じゃありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sore wa hontou ja arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-012",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sore wa hontou ja arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sore wa hontou ja arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L3-07",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'This is not my car. It is my friend's car.'",
+          "target_sentence_ja": "これは私の車ではありません。友達の車です。",
+          "target_sentence_kana": "これはわたしのくるまではありません。ともだちのくるまです。",
+          "target_sentence_romaji": "kore wa watashi no kuruma dewa arimasen. tomodachi no kuruma desu.",
+          "target_sentence_en": "This is not my car. It is my friend's car.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "これ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "私"
+            },
+            {
+              "id": "t4",
+              "text": "の"
+            },
+            {
+              "id": "t5",
+              "text": "車"
+            },
+            {
+              "id": "t6",
+              "text": "ではありません"
+            },
+            {
+              "id": "t7",
+              "text": "友達"
+            },
+            {
+              "id": "t8",
+              "text": "の"
+            },
+            {
+              "id": "t9",
+              "text": "車"
+            },
+            {
+              "id": "t10",
+              "text": "です"
+            },
+            {
+              "id": "t11",
+              "text": "僕"
+            },
+            {
+              "id": "t12",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8",
+              "t9",
+              "t10"
+            ],
+            [
+              "t1",
+              "t2",
+              "t11",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8",
+              "t9",
+              "t10"
+            ],
+            [
+              "t1",
+              "t2",
+              "t12",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8",
+              "t9",
+              "t10"
+            ]
+          ],
+          "acceptable_answers": [
+            "これ は 私 の 車 ではありません 友達 の 車 です",
+            "これ は 私 の 車 ではありません 友達 の 車 です。",
+            "これは私の車ではありません友達の車です。",
+            "これ は 僕 の 車 ではありません 友達 の 車 です",
+            "これ は 僕 の 車 ではありません 友達 の 車 です。",
+            "これは僕の車ではありません友達の車です。",
+            "これ は 俺 の 車 ではありません 友達 の 車 です",
+            "これ は 俺 の 車 ではありません 友達 の 車 です。",
+            "これは俺の車ではありません友達の車です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa watashi no kuruma dewa arimasen. tomodachi no kuruma desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-011",
+            "VOCAB-N5-023",
+            "VOCAB-N5-024",
+            "VOCAB-N5-025"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-014-V1",
+            "KANJI-N5-015-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa watashi no kuruma dewa arimasen. tomodachi no kuruma desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa watashi no kuruma dewa arimasen. tomodachi no kuruma desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L3-08",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'No, I am not a teacher. I am a student.'",
+          "target_sentence_ja": "いいえ、先生ではありません。学生です。",
+          "target_sentence_kana": "いいえ、せんせいではありません。がくせいです。",
+          "target_sentence_romaji": "iie, sensei dewa arimasen. gakusei desu.",
+          "target_sentence_en": "No, I am not a teacher. I am a student.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "いいえ"
+            },
+            {
+              "id": "t2",
+              "text": "先生"
+            },
+            {
+              "id": "t3",
+              "text": "ではありません"
+            },
+            {
+              "id": "t4",
+              "text": "学生"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "いいえ 先生 ではありません 学生 です",
+            "いいえ 先生 ではありません 学生 です。",
+            "いいえ先生ではありません学生です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, sensei dewa arimasen. gakusei desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-003",
+            "VOCAB-N5-009"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, sensei dewa arimasen. gakusei desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, sensei dewa arimasen. gakusei desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L3-09",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Here is not the library. It is the classroom.'",
+          "target_sentence_ja": "ここは図書館ではありません。教室です。",
+          "target_sentence_kana": "ここはとしょかんではありません。きょうしつです。",
+          "target_sentence_romaji": "koko wa toshokan dewa arimasen. kyoushitsu desu.",
+          "target_sentence_en": "Here is not the library. It is the classroom.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "ここ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "図書館"
+            },
+            {
+              "id": "t4",
+              "text": "ではありません"
+            },
+            {
+              "id": "t5",
+              "text": "教室"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "ここ は 図書館 ではありません 教室 です",
+            "ここ は 図書館 ではありません 教室 です。",
+            "ここは図書館ではありません教室です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa toshokan dewa arimasen. kyoushitsu desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-031",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa toshokan dewa arimasen. kyoushitsu desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa toshokan dewa arimasen. kyoushitsu desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L3-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'That umbrella is not mine either.'",
+          "target_sentence_ja": "その傘も私のではありません。",
+          "target_sentence_kana": "そのかさもわたしのではありません。",
+          "target_sentence_romaji": "sono kasa mo watashi no dewa arimasen.",
+          "target_sentence_en": "That umbrella is not mine either.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "その"
+            },
+            {
+              "id": "t2",
+              "text": "傘"
+            },
+            {
+              "id": "t3",
+              "text": "も"
+            },
+            {
+              "id": "t4",
+              "text": "私"
+            },
+            {
+              "id": "t5",
+              "text": "の"
+            },
+            {
+              "id": "t6",
+              "text": "ではありません"
+            },
+            {
+              "id": "t7",
+              "text": "僕"
+            },
+            {
+              "id": "t8",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t7",
+              "t5",
+              "t6"
+            ],
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t8",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "その 傘 も 私 の ではありません",
+            "その 傘 も 私 の ではありません。",
+            "その傘も私のではありません。",
+            "その 傘 も 僕 の ではありません",
+            "その 傘 も 僕 の ではありません。",
+            "その傘も僕のではありません。",
+            "その 傘 も 俺 の ではありません",
+            "その 傘 も 俺 の ではありません。",
+            "その傘も俺のではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sono kasa mo watashi no dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-018",
+            "VOCAB-N5-025",
+            "VOCAB-N5-033"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sono kasa mo watashi no dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sono kasa mo watashi no dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L3-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Is this Mr. Tanaka's dictionary?'",
+          "target_sentence_ja": "これは田中さんの辞書ですか。",
+          "target_sentence_kana": "これはたなかさんのじしょですか。",
+          "target_sentence_romaji": "kore wa tanaka san no jisho desu ka.",
+          "target_sentence_en": "Is this Mr. Tanaka's dictionary?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "これ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "田中"
+            },
+            {
+              "id": "t4",
+              "text": "さん"
+            },
+            {
+              "id": "t5",
+              "text": "の"
+            },
+            {
+              "id": "t6",
+              "text": "辞書"
+            },
+            {
+              "id": "t7",
+              "text": "です"
+            },
+            {
+              "id": "t8",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ]
+          ],
+          "acceptable_answers": [
+            "これ は 田中 さん の 辞書 です か",
+            "これ は 田中 さん の 辞書 です か。",
+            "これは田中さんの辞書ですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa tanaka san no jisho desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-006",
+            "VOCAB-N5-011",
+            "VOCAB-N5-017"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa tanaka san no jisho desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa tanaka san no jisho desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L3-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'No, that is wrong. That is Professor Smith's.'",
+          "target_sentence_ja": "いいえ、違います。それはスミス先生のです。",
+          "target_sentence_kana": "いいえ、ちがいます。それはすみすせんせいのです。",
+          "target_sentence_romaji": "iie, chigaimasu. sore wa sumisu sensei no desu.",
+          "target_sentence_en": "No, that is wrong. That is Professor Smith's.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "いいえ"
+            },
+            {
+              "id": "t2",
+              "text": "違います"
+            },
+            {
+              "id": "t3",
+              "text": "それ"
+            },
+            {
+              "id": "t4",
+              "text": "は"
+            },
+            {
+              "id": "t5",
+              "text": "スミス"
+            },
+            {
+              "id": "t6",
+              "text": "先生"
+            },
+            {
+              "id": "t7",
+              "text": "の"
+            },
+            {
+              "id": "t8",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ],
+            [
+              "t1",
+              "t2",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ]
+          ],
+          "acceptable_answers": [
+            "いいえ 違います それ は スミス 先生 の です",
+            "いいえ 違います それ は スミス 先生 の です。",
+            "いいえ違いますそれはスミス先生のです。",
+            "いいえ 違います スミス 先生 の です",
+            "いいえ 違います スミス 先生 の です。",
+            "いいえ違いますスミス先生のです。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, chigaimasu. sore wa sumisu sensei no desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-007",
+            "VOCAB-N5-009",
+            "VOCAB-N5-012",
+            "VOCAB-N5-039"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, chigaimasu. sore wa sumisu sensei no desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, chigaimasu. sore wa sumisu sensei no desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L3-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'That over there is not a company employee.'",
+          "target_sentence_ja": "あの方は会社員ではありません。",
+          "target_sentence_kana": "あのかたはかいしゃいんではありません。",
+          "target_sentence_romaji": "ano kata wa kaishain dewa arimasen.",
+          "target_sentence_en": "That person over there is not a company employee.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "あの"
+            },
+            {
+              "id": "t2",
+              "text": "方"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "会社員"
+            },
+            {
+              "id": "t5",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "あの 方 は 会社員 ではありません",
+            "あの 方 は 会社員 ではありません。",
+            "あの方は会社員ではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (ano kata wa kaishain dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-021",
+            "VOCAB-N5-034"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V1",
+            "KANJI-N5-017-V1",
+            "KANJI-N5-018-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (ano kata wa kaishain dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (ano kata wa kaishain dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L3-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'This watch is not a mistake.'",
+          "target_sentence_ja": "この時計は間違いではありません。",
+          "target_sentence_kana": "このとけいはまちがいではありません。",
+          "target_sentence_romaji": "kono tokei wa machigai dewa arimasen.",
+          "target_sentence_en": "This watch is not a mistake.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "この"
+            },
+            {
+              "id": "t2",
+              "text": "時計"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "間違い"
+            },
+            {
+              "id": "t5",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "この 時計 は 間違い ではありません",
+            "この 時計 は 間違い ではありません。",
+            "この時計は間違いではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kono tokei wa machigai dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-019",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-011-V1",
+            "KANJI-N5-012-V1",
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kono tokei wa machigai dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kono tokei wa machigai dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L3-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Mr. Yamada is not a student either.'",
+          "target_sentence_ja": "山田さんも学生じゃありません。",
+          "target_sentence_kana": "やまださんもがくせいじゃありません。",
+          "target_sentence_romaji": "yamada san mo gakusei ja arimasen.",
+          "target_sentence_en": "Mr. Yamada is not a student either.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "山田"
+            },
+            {
+              "id": "t2",
+              "text": "さん"
+            },
+            {
+              "id": "t3",
+              "text": "も"
+            },
+            {
+              "id": "t4",
+              "text": "学生"
+            },
+            {
+              "id": "t5",
+              "text": "じゃありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "山田 さん も 学生 じゃありません",
+            "山田 さん も 学生 じゃありません。",
+            "山田さんも学生じゃありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (yamada san mo gakusei ja arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-002",
+            "VOCAB-N5-033"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (yamada san mo gakusei ja arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (yamada san mo gakusei ja arimasen.)."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-09-L4",
+      "lesson_number": 4,
+      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
+      "title": "Particle Discrimination Across Cluster 02",
+      "xp_reward": 25,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-09-L4-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Particle Discrimination Across Cluster 02",
+          "explanation": "Discriminate between は (topic), も (additive), の (genitive/nominalizer), が (wh-focus), and か (question).",
+          "target_sentence_ja": "これは本当ではありませんか。",
+          "target_sentence_kana": "これはほんとうではありませんか。",
+          "target_sentence_romaji": "kore wa hontou dewa arimasen ka.",
+          "target_sentence_en": "Isn't this true?",
+          "hint": "Review the core grammar pattern for 'Isn't this true?' (kore wa hontou dewa arimasen ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Discriminate between は (topic), も (additive), の (genitive/nominalizer), が (wh-focus), and か (question).",
+          "default_diagnostic": "Review the core grammar pattern for 'Isn't this true?' (kore wa hontou dewa arimasen ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L4-02",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 1: Topic particle in 'This is a mistake':",
+          "sentence_with_blank": "これ [___] 間違いです。",
+          "target_sentence_ja": "これは間違いです。",
+          "target_sentence_kana": "これはまちがいです。",
+          "target_sentence_romaji": "kore wa machigai desu.",
+          "target_sentence_en": "This is a mistake.",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "を",
+            "に",
+            "へ"
+          ],
+          "distractor_notes": {
+            "を": "Object.",
+            "に": "Location.",
+            "へ": "Direction."
+          },
+          "hint": "Mark 'これ' as topic with 'は'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Mark 'これ' as topic with 'は'.",
+          "default_diagnostic": "Mark 'これ' as topic with 'は'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L4-03",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 2: Question particle in 'Is that true?':",
+          "sentence_with_blank": "それは本当です [___] 。",
+          "target_sentence_ja": "それは本当ですか。",
+          "target_sentence_kana": "それはほんとうですか。",
+          "target_sentence_romaji": "sore wa hontou desu ka.",
+          "target_sentence_en": "Is that true?",
+          "correct_answer": "か",
+          "options": [
+            "か",
+            "は",
+            "の",
+            "が"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "の": "Possessive.",
+            "が": "Focus."
+          },
+          "hint": "Append 'か' after 'です'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-012",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Append 'か' after 'です'.",
+          "default_diagnostic": "Append 'か' after 'です'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L4-04",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 3: Negative copula component 'dewa' in 'This is not a mistake':",
+          "sentence_with_blank": "これは間違い [___] ありません。",
+          "target_sentence_ja": "これは間違いではありません。",
+          "target_sentence_kana": "これはまちがいではありません。",
+          "target_sentence_romaji": "kore wa machigai dewa arimasen.",
+          "target_sentence_en": "This is not a mistake.",
+          "correct_answer": "では",
+          "options": [
+            "では",
+            "には",
+            "へは",
+            "とは"
+          ],
+          "distractor_notes": {
+            "には": "Location.",
+            "へは": "Direction.",
+            "とは": "With."
+          },
+          "hint": "Formal copula negation uses 'では' + 'ありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Formal copula negation uses 'では' + 'ありません'.",
+          "default_diagnostic": "Formal copula negation uses 'では' + 'ありません'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L4-05",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 4: Spoken negative component 'ja' in 'That is not true':",
+          "sentence_with_blank": "それは本当 [___] ありません。",
+          "target_sentence_ja": "それは本当じゃありません。",
+          "target_sentence_kana": "それはほんとうじゃありません。",
+          "target_sentence_romaji": "sore wa hontou ja arimasen.",
+          "target_sentence_en": "That is not true.",
+          "correct_answer": "じゃ",
+          "options": [
+            "じゃ",
+            "では",
+            "は",
+            "の"
+          ],
+          "distractor_notes": {
+            "では": "Formal.",
+            "は": "Topic.",
+            "の": "Possessive."
+          },
+          "hint": "Spoken copula negation uses 'じゃ'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-012",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Spoken copula negation uses 'じゃ'.",
+          "default_diagnostic": "Spoken copula negation uses 'じゃ'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L4-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 5: Possessive particle in 'not my friend's car':",
+          "sentence_with_blank": "あれは友達 [___] 車ではありません。",
+          "target_sentence_ja": "あれは友達の車ではありません。",
+          "target_sentence_kana": "あれはともだちのくるまではありません。",
+          "target_sentence_romaji": "are wa tomodachi no kuruma dewa arimasen.",
+          "target_sentence_en": "That over there is not my friend's car.",
+          "correct_answer": "の",
+          "options": [
+            "の",
+            "は",
+            "が",
+            "を"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "が": "Focus.",
+            "を": "Object."
+          },
+          "hint": "Link '友達' and '車' with 'の'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-013",
+            "VOCAB-N5-023",
+            "VOCAB-N5-024"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-014-V1",
+            "KANJI-N5-015-V1"
+          ],
+          "grammar_explanation": "Link '友達' and '車' with 'の'.",
+          "default_diagnostic": "Link '友達' and '車' with 'の'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L4-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 6: Additive particle in 'This is not mine either':",
+          "sentence_with_blank": "これ [___] 私のではありません。",
+          "target_sentence_ja": "これも私のではありません。",
+          "target_sentence_kana": "これもわたしのではありません。",
+          "target_sentence_romaji": "kore mo watashi no dewa arimasen.",
+          "target_sentence_en": "This is not mine either.",
+          "correct_answer": "も",
+          "options": [
+            "も",
+            "を",
+            "の",
+            "に"
+          ],
+          "distractor_notes": {
+            "を": "Object.",
+            "の": "Possessive.",
+            "に": "Location."
+          },
+          "hint": "Use 'も' for 'not ... either'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-011",
+            "VOCAB-N5-025",
+            "VOCAB-N5-033"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1"
+          ],
+          "grammar_explanation": "Use 'も' for 'not ... either'.",
+          "default_diagnostic": "Use 'も' for 'not ... either'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L4-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 7: Topic particle on 'this umbrella':",
+          "sentence_with_blank": "この傘 [___] 田中さんのじゃありません。",
+          "target_sentence_ja": "この傘は田中さんのじゃありません。",
+          "target_sentence_kana": "このかさはたなかさんのじゃありません。",
+          "target_sentence_romaji": "kono kasa wa tanaka san no ja arimasen.",
+          "target_sentence_en": "This umbrella is not Mr. Tanaka's.",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "の",
+            "を",
+            "に"
+          ],
+          "distractor_notes": {
+            "の": "Possessive.",
+            "を": "Object.",
+            "に": "Location."
+          },
+          "hint": "Mark 'この傘' as topic with 'は'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-006",
+            "VOCAB-N5-018"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "Mark 'この傘' as topic with 'は'.",
+          "default_diagnostic": "Mark 'この傘' as topic with 'は'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L4-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 8: Possessive nominalizer before 'ではありません':",
+          "sentence_with_blank": "その辞書は先生 [___] ではありません。",
+          "target_sentence_ja": "その辞書は先生のではありません。",
+          "target_sentence_kana": "そのじしょはせんせいのではありません。",
+          "target_sentence_romaji": "sono jisho wa sensei no dewa arimasen.",
+          "target_sentence_en": "That dictionary is not the teacher's.",
+          "correct_answer": "の",
+          "options": [
+            "の",
+            "は",
+            "が",
+            "を"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "が": "Focus.",
+            "を": "Object."
+          },
+          "hint": "'先生の' means 'the teacher's (one)'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-017"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1"
+          ],
+          "grammar_explanation": "'先生の' means 'the teacher's (one)'.",
+          "default_diagnostic": "'先生の' means 'the teacher's (one)'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L4-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 9: Focus particle in 'Which one is the mistake?':",
+          "sentence_with_blank": "どれ [___] 間違いですか。",
+          "target_sentence_ja": "どれが間違いですか。",
+          "target_sentence_kana": "どれがまちがいですか。",
+          "target_sentence_romaji": "dore ga machigai desu ka.",
+          "target_sentence_en": "Which one is the mistake?",
+          "correct_answer": "が",
+          "options": [
+            "が",
+            "は",
+            "の",
+            "を"
+          ],
+          "distractor_notes": {
+            "は": "Cannot follow wh-word.",
+            "の": "Possessive.",
+            "を": "Object."
+          },
+          "hint": "Interrogative 'どれ' requires 'が'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-014",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Interrogative 'どれ' requires 'が'.",
+          "default_diagnostic": "Interrogative 'どれ' requires 'が'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L4-11",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 10: Topic marker in location denial:",
+          "sentence_with_blank": "ここ [___] 図書館ではありません。",
+          "target_sentence_ja": "ここは図書館ではありません。",
+          "target_sentence_kana": "ここはとしょかんではありません。",
+          "target_sentence_romaji": "koko wa toshokan dewa arimasen.",
+          "target_sentence_en": "Here is not the library.",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "を",
+            "に",
+            "へ"
+          ],
+          "distractor_notes": {
+            "を": "Object.",
+            "に": "Location.",
+            "へ": "Direction."
+          },
+          "hint": "Mark 'ここ' as topic with 'は'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Mark 'ここ' as topic with 'は'.",
+          "default_diagnostic": "Mark 'ここ' as topic with 'は'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L4-12",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 11: Genitive particle in 'university professor':",
+          "sentence_with_blank": "あの方は大学 [___] 先生ではありません。",
+          "target_sentence_ja": "あの方は大学の先生ではありません。",
+          "target_sentence_kana": "あのかたはだいがくのせんせいではありません。",
+          "target_sentence_romaji": "ano kata wa daigaku no sensei dewa arimasen.",
+          "target_sentence_en": "That person is not a university professor.",
+          "correct_answer": "の",
+          "options": [
+            "の",
+            "は",
+            "が",
+            "を"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "が": "Focus.",
+            "を": "Object."
+          },
+          "hint": "Connect '大学' and '先生' with 'の'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-021",
+            "VOCAB-N5-022"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-010-V1",
+            "KANJI-N5-013-V1"
+          ],
+          "grammar_explanation": "Connect '大学' and '先生' with 'の'.",
+          "default_diagnostic": "Connect '大学' and '先生' with 'の'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L4-13",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 12: Question particle in negative verification 'Isn't this yours?':",
+          "sentence_with_blank": "これはあなたのではありません [___] 。",
+          "target_sentence_ja": "これはあなたのではありませんか。",
+          "target_sentence_kana": "これはあなたのではありませんか。",
+          "target_sentence_romaji": "kore wa anata no dewa arimasen ka.",
+          "target_sentence_en": "Isn't this yours?",
+          "correct_answer": "か",
+          "options": [
+            "か",
+            "は",
+            "が",
+            "の"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "が": "Focus.",
+            "の": "Possessive."
+          },
+          "hint": "Add 'か' after 'ではありません' to form a negative question.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Add 'か' after 'ではありません' to form a negative question.",
+          "default_diagnostic": "Add 'か' after 'ではありません' to form a negative question."
+        },
+        {
+          "screen_id": "SCR-N5-09-L4-14",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 13: Additive particle in 'Mr. Smith is not a bank employee either':",
+          "sentence_with_blank": "スミスさん [___] 銀行員ではありません。",
+          "target_sentence_ja": "スミスさんも銀行員ではありません。",
+          "target_sentence_kana": "すみすさんもぎんこういんではありません。",
+          "target_sentence_romaji": "sumisu san mo ginkouin dewa arimasen.",
+          "target_sentence_en": "Mr. Smith is not a bank employee either.",
+          "correct_answer": "も",
+          "options": [
+            "も",
+            "を",
+            "の",
+            "へ"
+          ],
+          "distractor_notes": {
+            "を": "Object.",
+            "の": "Possessive.",
+            "へ": "Direction."
+          },
+          "hint": "Use 'も' for 'not ... either'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-007",
+            "VOCAB-N5-033",
+            "VOCAB-N5-035"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V1"
+          ],
+          "grammar_explanation": "Use 'も' for 'not ... either'.",
+          "default_diagnostic": "Use 'も' for 'not ... either'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L4-15",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 14: Focus particle with 'どの車' (which car):",
+          "sentence_with_blank": "どの車 [___] 田中さんのですか。",
+          "target_sentence_ja": "どの車が田中さんのですか。",
+          "target_sentence_kana": "どのくるまがたなかさんのですか。",
+          "target_sentence_romaji": "dono kuruma ga tanaka san no desu ka.",
+          "target_sentence_en": "Which car is Mr. Tanaka's?",
+          "correct_answer": "が",
+          "options": [
+            "が",
+            "は",
+            "の",
+            "を"
+          ],
+          "distractor_notes": {
+            "は": "Cannot follow wh-phrase.",
+            "の": "Possessive.",
+            "を": "Object."
+          },
+          "hint": "Wh-determiner phrase 'どの車' takes 'が'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-006",
+            "VOCAB-N5-023"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1",
+            "KANJI-N5-014-V1"
+          ],
+          "grammar_explanation": "Wh-determiner phrase 'どの車' takes 'が'.",
+          "default_diagnostic": "Wh-determiner phrase 'どの車' takes 'が'."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-09-L5",
+      "lesson_number": 5,
+      "modality": "MASTERY_CHALLENGE",
+      "title": "Node 09 Capstone Mastery Challenge",
+      "xp_reward": 30,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-09-L5-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Node 09 Mastery Synthesis",
+          "explanation": "Synthesize all Cluster 02 patterns from Node 09 across affirmative, negative, and interrogative frames.",
+          "target_sentence_ja": "いいえ、それは私の時計ではありません。",
+          "target_sentence_kana": "いいえ、それはわたしのとけいではありません。",
+          "target_sentence_romaji": "iie, sore wa watashi no tokei dewa arimasen.",
+          "target_sentence_en": "No, that is not my watch.",
+          "hint": "Review the core grammar pattern for 'No, that is not my watch.' (iie, sore wa watashi no tokei dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-009",
+            "VOCAB-N5-012",
+            "VOCAB-N5-019",
+            "VOCAB-N5-025"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-011-V1",
+            "KANJI-N5-012-V1"
+          ],
+          "grammar_explanation": "Synthesize all Cluster 02 patterns from Node 09 across affirmative, negative, and interrogative frames.",
+          "default_diagnostic": "Review the core grammar pattern for 'No, that is not my watch.' (iie, sore wa watashi no tokei dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L5-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Node 09 Mastery Match: Connect each Japanese sentence to its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "いいえ、違います。",
+              "romaji": "iie, chigaimasu.",
+              "english": "No, that is incorrect."
+            },
+            {
+              "id": "p2",
+              "japanese": "それは本当ですか。",
+              "romaji": "sore wa hontou desu ka.",
+              "english": "Is that true?"
+            },
+            {
+              "id": "p3",
+              "japanese": "これは間違いではありません。",
+              "romaji": "kore wa machigai dewa arimasen.",
+              "english": "This is not a mistake."
+            },
+            {
+              "id": "p4",
+              "japanese": "その傘も私のではありません。",
+              "romaji": "sono kasa mo watashi no dewa arimasen.",
+              "english": "That umbrella is not mine either."
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-009",
+            "VOCAB-N5-011",
+            "VOCAB-N5-012",
+            "VOCAB-N5-018",
+            "VOCAB-N5-025",
+            "VOCAB-N5-033",
+            "VOCAB-N5-037",
+            "VOCAB-N5-038",
+            "VOCAB-N5-039"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-09-L5-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Mastery Q1: Translate 'No, that is incorrect.'",
+          "target_sentence_ja": "いいえ、違います。",
+          "target_sentence_kana": "いいえ、ちがいます。",
+          "target_sentence_romaji": "iie, chigaimasu.",
+          "target_sentence_en": "No, that is incorrect.",
+          "correct_answer": "いいえ、違います。",
+          "options": [
+            "いいえ、違います。",
+            "はい、そうです。",
+            "いいえ、そうです。",
+            "はい、違います。"
+          ],
+          "distractor_notes": {
+            "はい、そうです。": "Yes, that is so.",
+            "いいえ、そうです。": "Contradictory.",
+            "はい、違います。": "Contradictory."
+          },
+          "hint": "'いいえ、違います' is the standard polite denial.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-039"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "'いいえ、違います' is the standard polite denial.",
+          "default_diagnostic": "'いいえ、違います' is the standard polite denial."
+        },
+        {
+          "screen_id": "SCR-N5-09-L5-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Mastery Q2: Translate 'Is that true?'",
+          "target_sentence_ja": "それは本当ですか。",
+          "target_sentence_kana": "それはほんとうですか。",
+          "target_sentence_romaji": "sore wa hontou desu ka.",
+          "target_sentence_en": "Is that true?",
+          "correct_answer": "それは本当ですか。",
+          "options": [
+            "それは本当ですか。",
+            "それは間違いですか。",
+            "それは本当です。",
+            "これは本当ですか。"
+          ],
+          "distractor_notes": {
+            "それは間違いですか。": "Mistake.",
+            "それは本当です。": "Statement.",
+            "これは本当ですか。": "This."
+          },
+          "hint": "Use 'それは本当ですか'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-012",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use 'それは本当ですか'.",
+          "default_diagnostic": "Use 'それは本当ですか'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L5-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Mastery Q3: Translate 'This is not a mistake.'",
+          "target_sentence_ja": "これは間違いではありません。",
+          "target_sentence_kana": "これはまちがいではありません。",
+          "target_sentence_romaji": "kore wa machigai dewa arimasen.",
+          "target_sentence_en": "This is not a mistake.",
+          "correct_answer": "これは間違いではありません。",
+          "options": [
+            "これは間違いではありません。",
+            "これは間違いです。",
+            "それは間違いではありません。",
+            "これは本当ではありません。"
+          ],
+          "distractor_notes": {
+            "これは間違いです。": "Affirmative.",
+            "それは間違いではありません。": "That.",
+            "これは本当ではありません。": "Not true."
+          },
+          "hint": "Negate '間違い' with 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Negate '間違い' with 'ではありません'.",
+          "default_diagnostic": "Negate '間違い' with 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L5-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Mastery Q4: Translate 'No, that is not my umbrella. It is my friend's.'",
+          "target_sentence_ja": "いいえ、私の傘ではありません。友達のです。",
+          "target_sentence_kana": "いいえ、わたしのかさではありません。ともだちのです。",
+          "target_sentence_romaji": "iie, watashi no kasa dewa arimasen. tomodachi no desu.",
+          "target_sentence_en": "No, it is not my umbrella. It is my friend's.",
+          "correct_answer": "いいえ、私の傘ではありません。友達のです。",
+          "options": [
+            "いいえ、私の傘ではありません。友達のです。",
+            "はい、私の傘です。友達のです。",
+            "いいえ、友達の傘ではありません。私のです。",
+            "いいえ、先生の傘です。"
+          ],
+          "distractor_notes": {
+            "はい、私の傘です。友達のです。": "Contradictory.",
+            "いいえ、友達の傘ではありません。私のです。": "Reversed.",
+            "いいえ、先生の傘です。": "Teacher's."
+          },
+          "hint": "First deny '私の傘ではありません', then state '友達のです'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-009",
+            "VOCAB-N5-018",
+            "VOCAB-N5-024",
+            "VOCAB-N5-025"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-015-V1"
+          ],
+          "grammar_explanation": "First deny '私の傘ではありません', then state '友達のです'.",
+          "default_diagnostic": "First deny '私の傘ではありません', then state '友達のです'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L5-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Mastery Cloze 1: Fill in corrective verb phrase:",
+          "sentence_with_blank": "いいえ、[___] 。私のです。",
+          "target_sentence_ja": "いいえ、違います。私のです。",
+          "target_sentence_kana": "いいえ、ちがいます。わたしのです。",
+          "target_sentence_romaji": "iie, chigaimasu. watashi no desu.",
+          "target_sentence_en": "No, it isn't. It's mine.",
+          "correct_answer": "違います",
+          "options": [
+            "違います",
+            "そうです",
+            "本当です",
+            "本です"
+          ],
+          "distractor_notes": {
+            "そうです": "Yes, it is.",
+            "本当です": "It is true.",
+            "本です": "It is a book."
+          },
+          "hint": "Use '違います' followed by the correction.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-009",
+            "VOCAB-N5-025",
+            "VOCAB-N5-039"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1"
+          ],
+          "grammar_explanation": "Use '違います' followed by the correction.",
+          "default_diagnostic": "Use '違います' followed by the correction."
+        },
+        {
+          "screen_id": "SCR-N5-09-L5-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Mastery Cloze 2: Fill in noun for 'mistake':",
+          "sentence_with_blank": "それは [___] じゃありません。",
+          "target_sentence_ja": "それは間違いじゃありません。",
+          "target_sentence_kana": "それはまちがいじゃありません。",
+          "target_sentence_romaji": "sore wa machigai ja arimasen.",
+          "target_sentence_en": "That is not a mistake.",
+          "correct_answer": "間違い",
+          "options": [
+            "間違い",
+            "本当",
+            "友達",
+            "専門"
+          ],
+          "distractor_notes": {
+            "本当": "Truth.",
+            "友達": "Friend.",
+            "専門": "Major."
+          },
+          "hint": "'間違い' means 'mistake'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-012",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "'間違い' means 'mistake'.",
+          "default_diagnostic": "'間違い' means 'mistake'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L5-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Mastery Cloze 3: Fill in formal negative copula:",
+          "sentence_with_blank": "それは本当 [___] 。",
+          "target_sentence_ja": "それは本当ではありません。",
+          "target_sentence_kana": "それはほんとうではありません。",
+          "target_sentence_romaji": "sore wa hontou dewa arimasen.",
+          "target_sentence_en": "That is not true.",
+          "correct_answer": "ではありません",
+          "options": [
+            "ではありません",
+            "です",
+            "でした",
+            "ます"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative.",
+            "でした": "Past.",
+            "ます": "Verb."
+          },
+          "hint": "Use 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-012",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use 'ではありません'.",
+          "default_diagnostic": "Use 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L5-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Mastery Cloze 4: Fill in focus particle:",
+          "sentence_with_blank": "どれ [___] 間違いですか。",
+          "target_sentence_ja": "どれが間違いですか。",
+          "target_sentence_kana": "どれがまちがいですか。",
+          "target_sentence_romaji": "dore ga machigai desu ka.",
+          "target_sentence_en": "Which one is the mistake?",
+          "correct_answer": "が",
+          "options": [
+            "が",
+            "は",
+            "の",
+            "を"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "の": "Possessive.",
+            "を": "Object."
+          },
+          "hint": "Use 'が' after 'どれ'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-014",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Use 'が' after 'どれ'.",
+          "default_diagnostic": "Use 'が' after 'どれ'."
+        },
+        {
+          "screen_id": "SCR-N5-09-L5-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 1: Assemble 'Is this true?'",
+          "target_sentence_ja": "これは本当ですか。",
+          "target_sentence_kana": "これはほんとうですか。",
+          "target_sentence_romaji": "kore wa hontou desu ka.",
+          "target_sentence_en": "Is this true?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "これ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "本当"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "これ は 本当 です か",
+            "これ は 本当 です か。",
+            "これは本当ですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa hontou desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-038"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa hontou desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kore wa hontou desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L5-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 2: Assemble 'That is not a mistake.'",
+          "target_sentence_ja": "それは間違いではありません。",
+          "target_sentence_kana": "それはまちがいではありません。",
+          "target_sentence_romaji": "sore wa machigai dewa arimasen.",
+          "target_sentence_en": "That is not a mistake.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "それ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "間違い"
+            },
+            {
+              "id": "t4",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "それ は 間違い ではありません",
+            "それ は 間違い ではありません。",
+            "それは間違いではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sore wa machigai dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-012",
+            "VOCAB-N5-037"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-020-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sore wa machigai dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sore wa machigai dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L5-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 3: Assemble 'No, that is wrong. It is the teacher's.'",
+          "target_sentence_ja": "いいえ、違います。先生のです。",
+          "target_sentence_kana": "いいえ、ちがいます。せんせいのです。",
+          "target_sentence_romaji": "iie, chigaimasu. sensei no desu.",
+          "target_sentence_en": "No, that is wrong. It is the teacher's.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "いいえ"
+            },
+            {
+              "id": "t2",
+              "text": "違います"
+            },
+            {
+              "id": "t3",
+              "text": "先生"
+            },
+            {
+              "id": "t4",
+              "text": "の"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "いいえ 違います 先生 の です",
+            "いいえ 違います 先生 の です。",
+            "いいえ違います先生のです。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, chigaimasu. sensei no desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-009",
+            "VOCAB-N5-039"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, chigaimasu. sensei no desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (iie, chigaimasu. sensei no desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L5-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 4: Assemble 'That over there is not the library.'",
+          "target_sentence_ja": "あそこは図書館ではありません。",
+          "target_sentence_kana": "あそこはとしょかんではありません。",
+          "target_sentence_romaji": "asoko wa toshokan dewa arimasen.",
+          "target_sentence_en": "Over there is not the library.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "あそこ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "図書館"
+            },
+            {
+              "id": "t4",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "あそこ は 図書館 ではありません",
+            "あそこ は 図書館 ではありません。",
+            "あそこは図書館ではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (asoko wa toshokan dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-029",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (asoko wa toshokan dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (asoko wa toshokan dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-09-L5-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 5: Assemble 'That watch is not mine either.'",
+          "target_sentence_ja": "その時計も私のではありません。",
+          "target_sentence_kana": "そのとけいもわたしのではありません。",
+          "target_sentence_romaji": "sono tokei mo watashi no dewa arimasen.",
+          "target_sentence_en": "That watch is not mine either.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "その"
+            },
+            {
+              "id": "t2",
+              "text": "時計"
+            },
+            {
+              "id": "t3",
+              "text": "も"
+            },
+            {
+              "id": "t4",
+              "text": "私"
+            },
+            {
+              "id": "t5",
+              "text": "の"
+            },
+            {
+              "id": "t6",
+              "text": "ではありません"
+            },
+            {
+              "id": "t7",
+              "text": "僕"
+            },
+            {
+              "id": "t8",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t7",
+              "t5",
+              "t6"
+            ],
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t8",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "その 時計 も 私 の ではありません",
+            "その 時計 も 私 の ではありません。",
+            "その時計も私のではありません。",
+            "その 時計 も 僕 の ではありません",
+            "その 時計 も 僕 の ではありません。",
+            "その時計も僕のではありません。",
+            "その 時計 も 俺 の ではありません",
+            "その 時計 も 俺 の ではありません。",
+            "その時計も俺のではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sono tokei mo watashi no dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-019",
+            "VOCAB-N5-025",
+            "VOCAB-N5-033"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-011-V1",
+            "KANJI-N5-012-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sono tokei mo watashi no dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sono tokei mo watashi no dewa arimasen.)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3402 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "curriculum_nodes_box",
+  "hive_document_key": "N5-NODE-12",
+  "batch_number": 3,
+  "node_id": "N5-NODE-12",
+  "slug": "telling-time-hours-and-minutes",
+  "title": "Telling Time: Hours & Minutes (今・〜時・〜分・半)",
+  "jlpt_level": "N5",
+  "tier_level": 1,
+  "display_order": 12,
+  "is_conversation_milestone_lab": false,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "latin_subtext_config": {
+    "supports_romaji_ruby_overlay": true,
+    "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
+    "default_enabled": true
+  },
+  "prerequisites": [
+    "N5-NODE-11"
+  ],
+  "pacing": {
+    "pedagogical_focus": "Asking and telling time with irregular hour/minute readings and 午前",
+    "estimated_completion_minutes": 14,
+    "base_xp_reward": 60,
+    "mastery_threshold_reps": 12,
+    "review_intervals_hours": [
+      4,
+      12,
+      24,
+      72,
+      168
+    ]
+  },
+  "grammar_summary": {
+    "rule_id": "N5-R03-02",
+    "name": "Telling Time: Hours & Minutes",
+    "syntax_pattern": "今 [午前] [X] 時 [Y 分 / 半] です",
+    "explanation": "Use 今何時ですか to ask the time, and watch irregular readings 四時 (yoji), 七時 (shichiji), 九時 (kuji), and geminated minutes like 十分 (juppun).",
+    "particle_mechanics": "Time expressions take です directly; topic particle は after 今 is optional."
+  },
+  "core_vocabulary": [
+    {
+      "vocab_id": "VOCAB-N5-045",
+      "surface_text": "いま",
+      "kanji": "今",
+      "romaji": "ima",
+      "english": "now",
+      "part_of_speech": "noun / adverb",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-046",
+      "surface_text": "じ",
+      "kanji": "時",
+      "romaji": "ji",
+      "english": "o'clock (hour counter)",
+      "part_of_speech": "counter",
+      "pitch_accent": "variable"
+    },
+    {
+      "vocab_id": "VOCAB-N5-047",
+      "surface_text": "ふん",
+      "kanji": "分",
+      "romaji": "fun / pun",
+      "english": "minute(s) counter",
+      "part_of_speech": "counter",
+      "pitch_accent": "variable"
+    },
+    {
+      "vocab_id": "VOCAB-N5-048",
+      "surface_text": "はん",
+      "kanji": "半",
+      "romaji": "han",
+      "english": "half past / half",
+      "part_of_speech": "noun / suffix",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-049",
+      "surface_text": "ごぜん",
+      "kanji": "午前",
+      "romaji": "gozen",
+      "english": "a.m. / morning",
+      "part_of_speech": "noun",
+      "pitch_accent": "1 (atamadaka)"
+    }
+  ],
+  "unlocked_kanji_variants": [
+    {
+      "kanji_id": "KANJI-N5-024",
+      "kanji_char": "今",
+      "stroke_count": 4,
+      "radical": "人",
+      "unlock_node_id": "N5-NODE-12",
+      "variant_id": "KANJI-N5-024-V1",
+      "reading_type": "kunyomi",
+      "reading_kana": "いま",
+      "reading_romaji": "ima",
+      "variant_meaning": "now / present moment",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-045",
+          "kanji": "今",
+          "kana": "いま",
+          "romaji": "ima",
+          "english": "now"
+        }
+      ],
+      "locked_future_variants": [
+        {
+          "variant_id": "KANJI-N5-024-V2",
+          "reading_kana": "こん (今日/今週)",
+          "reading_romaji": "kon",
+          "reading_type": "onyomi",
+          "unlocks_at_node": "N5-NODE-31"
+        }
+      ],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-025",
+      "kanji_char": "時",
+      "stroke_count": 10,
+      "radical": "日",
+      "unlock_node_id": "N5-NODE-12",
+      "variant_id": "KANJI-N5-025-V1",
+      "reading_type": "counter",
+      "reading_kana": "じ",
+      "reading_romaji": "ji",
+      "variant_meaning": "o'clock / hour counter",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-046",
+          "kanji": "時",
+          "kana": "じ",
+          "romaji": "ji",
+          "english": "o'clock (hour)"
+        }
+      ],
+      "locked_future_variants": [
+        {
+          "variant_id": "KANJI-N5-025-V2",
+          "reading_kana": "とき",
+          "reading_romaji": "toki",
+          "reading_type": "kunyomi",
+          "unlocks_at_node": "N5-NODE-52"
+        }
+      ],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-026",
+      "kanji_char": "分",
+      "stroke_count": 4,
+      "radical": "刀",
+      "unlock_node_id": "N5-NODE-12",
+      "variant_id": "KANJI-N5-026-V1",
+      "reading_type": "counter",
+      "reading_kana": "ふん / ぷん",
+      "reading_romaji": "fun / pun",
+      "variant_meaning": "minute(s) counter",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-047",
+          "kanji": "分",
+          "kana": "ふん",
+          "romaji": "fun",
+          "english": "minute(s)"
+        }
+      ],
+      "locked_future_variants": [
+        {
+          "variant_id": "KANJI-N5-026-V2",
+          "reading_kana": "わ.かる",
+          "reading_romaji": "wakaru",
+          "reading_type": "kunyomi",
+          "unlocks_at_node": "N5-NODE-36"
+        }
+      ],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-027",
+      "kanji_char": "半",
+      "stroke_count": 5,
+      "radical": "十",
+      "unlock_node_id": "N5-NODE-12",
+      "variant_id": "KANJI-N5-027-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "はん",
+      "reading_romaji": "han",
+      "variant_meaning": "half / half past",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-048",
+          "kanji": "半",
+          "kana": "はん",
+          "romaji": "han",
+          "english": "half past"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    }
+  ],
+  "mistake_loop_config": {
+    "requeue_on_error": true,
+    "show_diagnostic_explanation_on_strike_1_and_2": true,
+    "show_hint_on_strike_1_and_2": true,
+    "solution_reveal_strike_threshold": 3,
+    "requeue_after_solution_reveal": true,
+    "increment_word_accuracy_if_solution_revealed": false
+  },
+  "lessons": [
+    {
+      "lesson_id": "N5-NODE-12-L1",
+      "lesson_number": 1,
+      "modality": "INTRO_RAW_SYNTAX",
+      "title": "Telling Time (今・〜時・〜分・半)",
+      "xp_reward": 20,
+      "total_screens": 15,
+      "new_vocabulary": [
+        {
+          "vocab_id": "VOCAB-N5-045",
+          "surface_text": "いま",
+          "kanji": "今",
+          "romaji": "ima",
+          "english": "now",
+          "part_of_speech": "noun / adverb",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-046",
+          "surface_text": "じ",
+          "kanji": "時",
+          "romaji": "ji",
+          "english": "o'clock (hour counter)",
+          "part_of_speech": "counter",
+          "pitch_accent": "variable"
+        },
+        {
+          "vocab_id": "VOCAB-N5-047",
+          "surface_text": "ふん",
+          "kanji": "分",
+          "romaji": "fun / pun",
+          "english": "minute(s) counter",
+          "part_of_speech": "counter",
+          "pitch_accent": "variable"
+        },
+        {
+          "vocab_id": "VOCAB-N5-048",
+          "surface_text": "はん",
+          "kanji": "半",
+          "romaji": "han",
+          "english": "half past / half",
+          "part_of_speech": "noun / suffix",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-049",
+          "surface_text": "ごぜん",
+          "kanji": "午前",
+          "romaji": "gozen",
+          "english": "a.m. / morning",
+          "part_of_speech": "noun",
+          "pitch_accent": "1 (atamadaka)"
+        }
+      ],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-12-L1-01",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-045",
+          "headline": "New Word: いま (今)",
+          "explanation": "Core N5 vocabulary: 'now' (ima).",
+          "target_sentence_ja": "今",
+          "target_sentence_kana": "いま",
+          "target_sentence_romaji": "ima",
+          "target_sentence_en": "now",
+          "vocab_refs": [
+            "VOCAB-N5-045"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1"
+          ],
+          "grammar_explanation": "Core N5 vocabulary: 'now' (ima).",
+          "default_diagnostic": "Core N5 vocabulary: 'now' (ima)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L1-02",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-046",
+          "headline": "New Word: じ (時)",
+          "explanation": "Core N5 vocabulary: 'o'clock (hour counter)' (ji).",
+          "target_sentence_ja": "時",
+          "target_sentence_kana": "じ",
+          "target_sentence_romaji": "ji",
+          "target_sentence_en": "o'clock (hour counter)",
+          "vocab_refs": [
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Core N5 vocabulary: 'o'clock (hour counter)' (ji).",
+          "default_diagnostic": "Core N5 vocabulary: 'o'clock (hour counter)' (ji)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L1-03",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-047",
+          "headline": "New Word: ふん (分)",
+          "explanation": "Core N5 vocabulary: 'minute(s) counter' (fun / pun).",
+          "target_sentence_ja": "分",
+          "target_sentence_kana": "ふん",
+          "target_sentence_romaji": "fun / pun",
+          "target_sentence_en": "minute(s) counter",
+          "vocab_refs": [
+            "VOCAB-N5-047"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Core N5 vocabulary: 'minute(s) counter' (fun / pun).",
+          "default_diagnostic": "Core N5 vocabulary: 'minute(s) counter' (fun / pun)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L1-04",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-048",
+          "headline": "New Word: はん (半)",
+          "explanation": "Core N5 vocabulary: 'half past / half' (han).",
+          "target_sentence_ja": "半",
+          "target_sentence_kana": "はん",
+          "target_sentence_romaji": "han",
+          "target_sentence_en": "half past / half",
+          "vocab_refs": [
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Core N5 vocabulary: 'half past / half' (han).",
+          "default_diagnostic": "Core N5 vocabulary: 'half past / half' (han)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L1-05",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-049",
+          "headline": "New Word: ごぜん (午前)",
+          "explanation": "Core N5 vocabulary: 'a.m. / morning' (gozen).",
+          "target_sentence_ja": "午前",
+          "target_sentence_kana": "ごぜん",
+          "target_sentence_romaji": "gozen",
+          "target_sentence_en": "a.m. / morning",
+          "vocab_refs": [
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Core N5 vocabulary: 'a.m. / morning' (gozen).",
+          "default_diagnostic": "Core N5 vocabulary: 'a.m. / morning' (gozen)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L1-06",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Telling Time (今・〜時・〜分・半)",
+          "explanation": "Ask the time with '今 何時 ですか'. Answer with '[午前] + [Number] 時 + [Number 分 / 半] + です'. Note irregulars: 四時 (yoji), 七時 (shichiji), 九時 (kuji).",
+          "target_sentence_ja": "今九時半です。",
+          "target_sentence_kana": "いまくじはんです。",
+          "target_sentence_romaji": "ima kuji han desu.",
+          "target_sentence_en": "It is 9:30 now.",
+          "hint": "Review the core grammar pattern for 'It is 9:30 now.' (ima kuji han desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Ask the time with '今 何時 ですか'. Answer with '[午前] + [Number] 時 + [Number 分 / 半] + です'. Note irregulars: 四時 (yoji), 七時 (shichiji), 九時 (kuji).",
+          "default_diagnostic": "Review the core grammar pattern for 'It is 9:30 now.' (ima kuji han desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L1-07",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match each Japanese term with its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "今",
+              "romaji": "ima",
+              "english": "now"
+            },
+            {
+              "id": "p2",
+              "japanese": "何時",
+              "romaji": "nanji",
+              "english": "what time"
+            },
+            {
+              "id": "p3",
+              "japanese": "四時",
+              "romaji": "yoji",
+              "english": "4 o'clock"
+            },
+            {
+              "id": "p4",
+              "japanese": "九時",
+              "romaji": "kuji",
+              "english": "9 o'clock"
+            },
+            {
+              "id": "p5",
+              "japanese": "半",
+              "romaji": "han",
+              "english": "half past"
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-12-L1-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'What time is it now?'",
+          "target_sentence_ja": "今何時ですか。",
+          "target_sentence_kana": "いまなんじですか。",
+          "target_sentence_romaji": "ima nanji desu ka.",
+          "target_sentence_en": "What time is it now?",
+          "correct_answer": "今何時ですか。",
+          "options": [
+            "今何時ですか。",
+            "今いくらですか。",
+            "今どこですか。",
+            "今誰ですか。"
+          ],
+          "distractor_notes": {
+            "今いくらですか。": "How much.",
+            "今どこですか。": "Where.",
+            "今誰ですか。": "Who."
+          },
+          "hint": "Use '今何時ですか' to ask the current time.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Use '今何時ですか' to ask the current time.",
+          "default_diagnostic": "Use '今何時ですか' to ask the current time."
+        },
+        {
+          "screen_id": "SCR-N5-12-L1-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'It is 4 o'clock now.'",
+          "target_sentence_ja": "今四時です。",
+          "target_sentence_kana": "いまよじです。",
+          "target_sentence_romaji": "ima yoji desu.",
+          "target_sentence_en": "It is 4 o'clock now.",
+          "correct_answer": "今四時です。",
+          "options": [
+            "今四時です。",
+            "今よんじです。",
+            "今九時です。",
+            "今七時です。"
+          ],
+          "distractor_notes": {
+            "今よんじです。": "4 o'clock is yoji, not yonji.",
+            "今九時です。": "9 o'clock.",
+            "今七時です。": "7 o'clock."
+          },
+          "hint": "4 o'clock is always 四時 (yoji).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "4 o'clock is always 四時 (yoji).",
+          "default_diagnostic": "4 o'clock is always 四時 (yoji)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L1-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'It is 9 o'clock now.'",
+          "target_sentence_ja": "今九時です。",
+          "target_sentence_kana": "いまくじです。",
+          "target_sentence_romaji": "ima kuji desu.",
+          "target_sentence_en": "It is 9 o'clock now.",
+          "correct_answer": "今九時です。",
+          "options": [
+            "今九時です。",
+            "今きゅうじです。",
+            "今四時です。",
+            "今八時です。"
+          ],
+          "distractor_notes": {
+            "今きゅうじです。": "9 o'clock is kuji, not kyuuji.",
+            "今四時です。": "4 o'clock.",
+            "今八時です。": "8 o'clock."
+          },
+          "hint": "9 o'clock is always 九時 (kuji).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "9 o'clock is always 九時 (kuji).",
+          "default_diagnostic": "9 o'clock is always 九時 (kuji)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L1-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'It is 7:30 now.'",
+          "target_sentence_ja": "今七時半です。",
+          "target_sentence_kana": "いましちじはんです。",
+          "target_sentence_romaji": "ima shichiji han desu.",
+          "target_sentence_en": "It is 7:30 now.",
+          "correct_answer": "今七時半です。",
+          "options": [
+            "今七時半です。",
+            "今七時です。",
+            "今八時半です。",
+            "今六時半です。"
+          ],
+          "distractor_notes": {
+            "今七時です。": "7:00.",
+            "今八時半です。": "8:30.",
+            "今六時半です。": "6:30."
+          },
+          "hint": "Attach '半' (han) after the hour for ':30'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Attach '半' (han) after the hour for ':30'.",
+          "default_diagnostic": "Attach '半' (han) after the hour for ':30'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L1-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'It is 10:15 a.m.'",
+          "target_sentence_ja": "午前十時十五分です。",
+          "target_sentence_kana": "ごぜんじゅうじじゅうごふんです。",
+          "target_sentence_romaji": "gozen juuji juugofun desu.",
+          "target_sentence_en": "It is 10:15 a.m.",
+          "correct_answer": "午前十時十五分です。",
+          "options": [
+            "午前十時十五分です。",
+            "午前十時十分です。",
+            "午前九時十五分です。",
+            "午前十一時十五分です。"
+          ],
+          "distractor_notes": {
+            "午前十時十分です。": "10:10.",
+            "午前九時十五分です。": "9:15.",
+            "午前十一時十五分です。": "11:15."
+          },
+          "hint": "Place '午前' (a.m.) before the hour.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Place '午前' (a.m.) before the hour.",
+          "default_diagnostic": "Place '午前' (a.m.) before the hour."
+        },
+        {
+          "screen_id": "SCR-N5-12-L1-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'It is 8:05.'",
+          "target_sentence_ja": "八時五分です。",
+          "target_sentence_kana": "はちじごふんです。",
+          "target_sentence_romaji": "hachiji gofun desu.",
+          "target_sentence_en": "It is 8:05.",
+          "correct_answer": "八時五分です。",
+          "options": [
+            "八時五分です。",
+            "八時十分です。",
+            "八時半です。",
+            "七時五分です。"
+          ],
+          "distractor_notes": {
+            "八時十分です。": "8:10.",
+            "八時半です。": "8:30.",
+            "七時五分です。": "7:05."
+          },
+          "hint": "5 minutes is 五分 (gofun).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "5 minutes is 五分 (gofun).",
+          "default_diagnostic": "5 minutes is 五分 (gofun)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L1-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'It is 3:10.'",
+          "target_sentence_ja": "三時十分です。",
+          "target_sentence_kana": "さんじじゅっぷんです。",
+          "target_sentence_romaji": "sanji juppun desu.",
+          "target_sentence_en": "It is 3:10.",
+          "correct_answer": "三時十分です。",
+          "options": [
+            "三時十分です。",
+            "三時五分です。",
+            "三時十五分です。",
+            "二時十分です。"
+          ],
+          "distractor_notes": {
+            "三時五分です。": "3:05.",
+            "三時十五分です。": "3:15.",
+            "二時十分です。": "2:10."
+          },
+          "hint": "10 minutes uses gemination: 十分 (juppun).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "10 minutes uses gemination: 十分 (juppun).",
+          "default_diagnostic": "10 minutes uses gemination: 十分 (juppun)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L1-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'It is 1:45 a.m.'",
+          "target_sentence_ja": "午前一時四十五分です。",
+          "target_sentence_kana": "ごぜんいちじよんじゅうごふんです。",
+          "target_sentence_romaji": "gozen ichiji yonjuugofun desu.",
+          "target_sentence_en": "It is 1:45 a.m.",
+          "correct_answer": "午前一時四十五分です。",
+          "options": [
+            "午前一時四十五分です。",
+            "午前一時十五分です。",
+            "午前二時四十五分です。",
+            "午前一時半です。"
+          ],
+          "distractor_notes": {
+            "午前一時十五分です。": "1:15.",
+            "午前二時四十五分です。": "2:45.",
+            "午前一時半です。": "1:30."
+          },
+          "hint": "Combine 午前 + 一時 + 四十五分.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Combine 午前 + 一時 + 四十五分.",
+          "default_diagnostic": "Combine 午前 + 一時 + 四十五分."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-12-L2",
+      "lesson_number": 2,
+      "modality": "POLARITY_VARIATION",
+      "title": "Negating Time Statements",
+      "xp_reward": 20,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-12-L2-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Negating Time Statements",
+          "explanation": "Place 'ではありません' or 'じゃありません' after the time expression to state what time it is not.",
+          "target_sentence_ja": "今二時ではありません。",
+          "target_sentence_kana": "いまにじではありません。",
+          "target_sentence_romaji": "ima niji dewa arimasen.",
+          "target_sentence_en": "It is not 2 o'clock now.",
+          "hint": "Review the core grammar pattern for 'It is not 2 o'clock now.' (ima niji dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Place 'ではありません' or 'じゃありません' after the time expression to state what time it is not.",
+          "default_diagnostic": "Review the core grammar pattern for 'It is not 2 o'clock now.' (ima niji dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L2-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match each negative or contrastive phrase with its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "四時ではありません",
+              "romaji": "yoji dewa arimasen",
+              "english": "is not 4 o'clock"
+            },
+            {
+              "id": "p2",
+              "japanese": "九時じゃありません",
+              "romaji": "kuji ja arimasen",
+              "english": "is not 9 o'clock"
+            },
+            {
+              "id": "p3",
+              "japanese": "七時半ではありません",
+              "romaji": "shichiji han dewa arimasen",
+              "english": "is not 7:30"
+            },
+            {
+              "id": "p4",
+              "japanese": "十分じゃありません",
+              "romaji": "juppun ja arimasen",
+              "english": "is not 10 minutes"
+            },
+            {
+              "id": "p5",
+              "japanese": "いいえ、八時です",
+              "romaji": "iie, hachiji desu",
+              "english": "no, it is 8 o'clock"
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-12-L2-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate: 'It is not 9 o'clock now.'",
+          "target_sentence_ja": "今九時ではありません。",
+          "target_sentence_kana": "いまくじではありません。",
+          "target_sentence_romaji": "ima kuji dewa arimasen.",
+          "target_sentence_en": "It is not 9 o'clock now.",
+          "correct_answer": "今九時ではありません。",
+          "options": [
+            "今九時ではありません。",
+            "今九時です。",
+            "今四時ではありません。",
+            "今九時半ではありません。"
+          ],
+          "distractor_notes": {
+            "今九時です。": "Affirmative.",
+            "今四時ではありません。": "4 o'clock.",
+            "今九時半ではありません。": "9:30."
+          },
+          "hint": "Negate time with 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Negate time with 'ではありません'.",
+          "default_diagnostic": "Negate time with 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L2-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate: 'It is not 7:30 now.' (Spoken)",
+          "target_sentence_ja": "今七時半じゃありません。",
+          "target_sentence_kana": "いましちじはんじゃありません。",
+          "target_sentence_romaji": "ima shichiji han ja arimasen.",
+          "target_sentence_en": "It is not 7:30 now.",
+          "correct_answer": "今七時半じゃありません。",
+          "options": [
+            "今七時半じゃありません。",
+            "今七時半です。",
+            "今七時じゃありません。",
+            "今八時半じゃありません。"
+          ],
+          "distractor_notes": {
+            "今七時半です。": "Affirmative.",
+            "今七時じゃありません。": "7:00.",
+            "今八時半じゃありません。": "8:30."
+          },
+          "hint": "Use spoken negative 'じゃありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Use spoken negative 'じゃありません'.",
+          "default_diagnostic": "Use spoken negative 'じゃありません'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L2-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Correct the time: 'No, it is not 4 o'clock.'",
+          "target_sentence_ja": "いいえ、四時ではありません。",
+          "target_sentence_kana": "いいえ、よじではありません。",
+          "target_sentence_romaji": "iie, yoji dewa arimasen.",
+          "target_sentence_en": "No, it is not 4 o'clock.",
+          "correct_answer": "いいえ、四時ではありません。",
+          "options": [
+            "いいえ、四時ではありません。",
+            "はい、四時ではありません。",
+            "いいえ、四時です。",
+            "いいえ、五時ではありません。"
+          ],
+          "distractor_notes": {
+            "はい、四時ではありません。": "Contradictory.",
+            "いいえ、四時です。": "Contradictory.",
+            "いいえ、五時ではありません。": "5 o'clock."
+          },
+          "hint": "Begin negative time correction with 'いいえ'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Begin negative time correction with 'いいえ'.",
+          "default_diagnostic": "Begin negative time correction with 'いいえ'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L2-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in formal negative copula: 'It is not 10 o'clock.'",
+          "sentence_with_blank": "十時 [___] 。",
+          "target_sentence_ja": "十時ではありません。",
+          "target_sentence_kana": "じゅうじではありません。",
+          "target_sentence_romaji": "juuji dewa arimasen.",
+          "target_sentence_en": "It is not 10 o'clock.",
+          "correct_answer": "ではありません",
+          "options": [
+            "ではありません",
+            "です",
+            "ですか",
+            "半"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative.",
+            "ですか": "Question.",
+            "半": "Half."
+          },
+          "hint": "Formal negative copula is 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Formal negative copula is 'ではありません'.",
+          "default_diagnostic": "Formal negative copula is 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L2-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in spoken negative copula: 'It is not 6:15.'",
+          "sentence_with_blank": "六時十五分 [___] 。",
+          "target_sentence_ja": "六時十五分じゃありません。",
+          "target_sentence_kana": "ろくじじゅうごふんじゃありません。",
+          "target_sentence_romaji": "rokuji juugofun ja arimasen.",
+          "target_sentence_en": "It is not 6:15.",
+          "correct_answer": "じゃありません",
+          "options": [
+            "じゃありません",
+            "です",
+            "でした",
+            "ます"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative.",
+            "でした": "Past.",
+            "ます": "Verb."
+          },
+          "hint": "Spoken negative copula is 'じゃありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Spoken negative copula is 'じゃありません'.",
+          "default_diagnostic": "Spoken negative copula is 'じゃありません'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L2-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'dewa' in time negation:",
+          "sentence_with_blank": "今一時 [___] ありません。",
+          "target_sentence_ja": "今一時ではありません。",
+          "target_sentence_kana": "いまいちじではありません。",
+          "target_sentence_romaji": "ima ichiji dewa arimasen.",
+          "target_sentence_en": "It is not 1 o'clock now.",
+          "correct_answer": "では",
+          "options": [
+            "では",
+            "には",
+            "とは",
+            "へは"
+          ],
+          "distractor_notes": {
+            "には": "Location.",
+            "とは": "With.",
+            "へは": "Direction."
+          },
+          "hint": "Combine 'では' + 'ありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Combine 'では' + 'ありません'.",
+          "default_diagnostic": "Combine 'では' + 'ありません'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L2-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'ja' in spoken time negation:",
+          "sentence_with_blank": "今は三時 [___] ありません。",
+          "target_sentence_ja": "今は三時じゃありません。",
+          "target_sentence_kana": "いまはさんじじゃありません。",
+          "target_sentence_romaji": "ima wa sanji ja arimasen.",
+          "target_sentence_en": "It is not 3 o'clock now.",
+          "correct_answer": "じゃ",
+          "options": [
+            "じゃ",
+            "では",
+            "は",
+            "の"
+          ],
+          "distractor_notes": {
+            "では": "Formal.",
+            "は": "Topic.",
+            "の": "Possessive."
+          },
+          "hint": "Spoken contraction is 'じゃ'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Spoken contraction is 'じゃ'.",
+          "default_diagnostic": "Spoken contraction is 'じゃ'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L2-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in denial interjection: 'No, it is 8:30.'",
+          "sentence_with_blank": "[___]、八時半です。",
+          "target_sentence_ja": "いいえ、八時半です。",
+          "target_sentence_kana": "いいえ、はちじはんです。",
+          "target_sentence_romaji": "iie, hachiji han desu.",
+          "target_sentence_en": "No, it is 8:30.",
+          "correct_answer": "いいえ",
+          "options": [
+            "いいえ",
+            "はい",
+            "今",
+            "何時"
+          ],
+          "distractor_notes": {
+            "はい": "Yes.",
+            "今": "Now.",
+            "何時": "What time."
+          },
+          "hint": "Deny politely with 'いいえ'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Deny politely with 'いいえ'.",
+          "default_diagnostic": "Deny politely with 'いいえ'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L2-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the correct negative reply to '今二時ですか':",
+          "target_sentence_ja": "いいえ、二時じゃありません。",
+          "target_sentence_kana": "いいえ、にじじゃありません。",
+          "target_sentence_romaji": "iie, niji ja arimasen.",
+          "target_sentence_en": "No, it is not 2 o'clock.",
+          "correct_answer": "いいえ、二時じゃありません。",
+          "options": [
+            "いいえ、二時じゃありません。",
+            "はい、二時じゃありません。",
+            "いいえ、二時です。",
+            "はい、三時です。"
+          ],
+          "distractor_notes": {
+            "はい、二時じゃありません。": "Contradictory.",
+            "いいえ、二時です。": "Contradictory.",
+            "はい、三時です。": "Contradictory."
+          },
+          "hint": "Match 'いいえ' with 'じゃありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Match 'いいえ' with 'じゃありません'.",
+          "default_diagnostic": "Match 'いいえ' with 'じゃありません'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L2-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'It is not 12 o'clock now.'",
+          "target_sentence_ja": "今十二時ではありません。",
+          "target_sentence_kana": "いまじゅうにじではありません。",
+          "target_sentence_romaji": "ima juuniji dewa arimasen.",
+          "target_sentence_en": "It is not 12 o'clock now.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "今"
+            },
+            {
+              "id": "t2",
+              "text": "十二時"
+            },
+            {
+              "id": "t3",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "今 十二時 ではありません",
+            "今 十二時 ではありません。",
+            "今十二時ではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima juuniji dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima juuniji dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima juuniji dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L2-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'It is not 5:30.'",
+          "target_sentence_ja": "五時半じゃありません。",
+          "target_sentence_kana": "ごじはんじゃありません。",
+          "target_sentence_romaji": "goji han ja arimasen.",
+          "target_sentence_en": "It is not 5:30.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "五時"
+            },
+            {
+              "id": "t2",
+              "text": "半"
+            },
+            {
+              "id": "t3",
+              "text": "じゃありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "五時 半 じゃありません",
+            "五時 半 じゃありません。",
+            "五時半じゃありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (goji han ja arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (goji han ja arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (goji han ja arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L2-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'It is not 8:10 a.m.'",
+          "target_sentence_ja": "午前八時十分ではありません。",
+          "target_sentence_kana": "ごぜんはちじじゅっぷんではありません。",
+          "target_sentence_romaji": "gozen hachiji juppun dewa arimasen.",
+          "target_sentence_en": "It is not 8:10 a.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "午前"
+            },
+            {
+              "id": "t2",
+              "text": "八時"
+            },
+            {
+              "id": "t3",
+              "text": "十分"
+            },
+            {
+              "id": "t4",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "午前 八時 十分 ではありません",
+            "午前 八時 十分 ではありません。",
+            "午前八時十分ではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen hachiji juppun dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen hachiji juppun dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen hachiji juppun dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L2-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'It is not 11 o'clock now.'",
+          "target_sentence_ja": "今十一時じゃありません。",
+          "target_sentence_kana": "いまじゅういちじじゃありません。",
+          "target_sentence_romaji": "ima juuichiji ja arimasen.",
+          "target_sentence_en": "It is not 11 o'clock now.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "今"
+            },
+            {
+              "id": "t2",
+              "text": "十一時"
+            },
+            {
+              "id": "t3",
+              "text": "じゃありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "今 十一時 じゃありません",
+            "今 十一時 じゃありません。",
+            "今十一時じゃありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima juuichiji ja arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima juuichiji ja arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima juuichiji ja arimasen.)."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-12-L3",
+      "lesson_number": 3,
+      "modality": "SYNTACTIC_ASSEMBLY",
+      "title": "SOV Time Sentence Assembly",
+      "xp_reward": 25,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-12-L3-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "SOV Time Sentence Assembly",
+          "explanation": "Place '今' or '午前' first, followed by '[Hour] 時', optional '[Minute] 分 / 半', and 'です (+ か)'.",
+          "target_sentence_ja": "午前八時十五分です。",
+          "target_sentence_kana": "ごぜんはちじじゅうごふんです。",
+          "target_sentence_romaji": "gozen hachiji juugofun desu.",
+          "target_sentence_en": "It is 8:15 a.m.",
+          "hint": "Review the core grammar pattern for 'It is 8:15 a.m.' (gozen hachiji juugofun desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Place '今' or '午前' first, followed by '[Hour] 時', optional '[Minute] 分 / 半', and 'です (+ か)'.",
+          "default_diagnostic": "Review the core grammar pattern for 'It is 8:15 a.m.' (gozen hachiji juugofun desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L3-02",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'What time is it now?'",
+          "target_sentence_ja": "今何時ですか。",
+          "target_sentence_kana": "いまなんじですか。",
+          "target_sentence_romaji": "ima nanji desu ka.",
+          "target_sentence_en": "What time is it now?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "今"
+            },
+            {
+              "id": "t2",
+              "text": "何時"
+            },
+            {
+              "id": "t3",
+              "text": "です"
+            },
+            {
+              "id": "t4",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "今 何時 です か",
+            "今 何時 です か。",
+            "今何時ですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima nanji desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima nanji desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima nanji desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L3-03",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'It is 1 o'clock now.'",
+          "target_sentence_ja": "今一時です。",
+          "target_sentence_kana": "いまいちじです。",
+          "target_sentence_romaji": "ima ichiji desu.",
+          "target_sentence_en": "It is 1 o'clock now.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "今"
+            },
+            {
+              "id": "t2",
+              "text": "一時"
+            },
+            {
+              "id": "t3",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "今 一時 です",
+            "今 一時 です。",
+            "今一時です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima ichiji desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima ichiji desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima ichiji desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L3-04",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'It is 4:30 now.'",
+          "target_sentence_ja": "今四時半です。",
+          "target_sentence_kana": "いまよじはんです。",
+          "target_sentence_romaji": "ima yoji han desu.",
+          "target_sentence_en": "It is 4:30 now.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "今"
+            },
+            {
+              "id": "t2",
+              "text": "四時"
+            },
+            {
+              "id": "t3",
+              "text": "半"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "今 四時 半 です",
+            "今 四時 半 です。",
+            "今四時半です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima yoji han desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima yoji han desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima yoji han desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L3-05",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'It is 9:05 a.m.'",
+          "target_sentence_ja": "午前九時五分です。",
+          "target_sentence_kana": "ごぜんくじごふんです。",
+          "target_sentence_romaji": "gozen kuji gofun desu.",
+          "target_sentence_en": "It is 9:05 a.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "午前"
+            },
+            {
+              "id": "t2",
+              "text": "九時"
+            },
+            {
+              "id": "t3",
+              "text": "五分"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "午前 九時 五分 です",
+            "午前 九時 五分 です。",
+            "午前九時五分です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen kuji gofun desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen kuji gofun desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen kuji gofun desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L3-06",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'It is 7:15 now.'",
+          "target_sentence_ja": "今七時十五分です。",
+          "target_sentence_kana": "いましちじじゅうごふんです。",
+          "target_sentence_romaji": "ima shichiji juugofun desu.",
+          "target_sentence_en": "It is 7:15 now.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "今"
+            },
+            {
+              "id": "t2",
+              "text": "七時"
+            },
+            {
+              "id": "t3",
+              "text": "十五分"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "今 七時 十五分 です",
+            "今 七時 十五分 です。",
+            "今七時十五分です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima shichiji juugofun desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-047"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima shichiji juugofun desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima shichiji juugofun desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L3-07",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'It is 10:30 a.m.'",
+          "target_sentence_ja": "午前十時半です。",
+          "target_sentence_kana": "ごぜんじゅうじはんです。",
+          "target_sentence_romaji": "gozen juuji han desu.",
+          "target_sentence_en": "It is 10:30 a.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "午前"
+            },
+            {
+              "id": "t2",
+              "text": "十時"
+            },
+            {
+              "id": "t3",
+              "text": "半"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "午前 十時 半 です",
+            "午前 十時 半 です。",
+            "午前十時半です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen juuji han desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-048",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen juuji han desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen juuji han desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L3-08",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'It is 2:10.'",
+          "target_sentence_ja": "二時十分です。",
+          "target_sentence_kana": "にじじゅっぷんです。",
+          "target_sentence_romaji": "niji juppun desu.",
+          "target_sentence_en": "It is 2:10.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "二時"
+            },
+            {
+              "id": "t2",
+              "text": "十分"
+            },
+            {
+              "id": "t3",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "二時 十分 です",
+            "二時 十分 です。",
+            "二時十分です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (niji juppun desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (niji juppun desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (niji juppun desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L3-09",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'It is 6:45 a.m.'",
+          "target_sentence_ja": "午前六時四十五分です。",
+          "target_sentence_kana": "ごぜんろくじよんじゅうごふんです。",
+          "target_sentence_romaji": "gozen rokuji yonjuugofun desu.",
+          "target_sentence_en": "It is 6:45 a.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "午前"
+            },
+            {
+              "id": "t2",
+              "text": "六時"
+            },
+            {
+              "id": "t3",
+              "text": "四十五分"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "午前 六時 四十五分 です",
+            "午前 六時 四十五分 です。",
+            "午前六時四十五分です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen rokuji yonjuugofun desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen rokuji yonjuugofun desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen rokuji yonjuugofun desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L3-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Is it 8 o'clock now?'",
+          "target_sentence_ja": "今八時ですか。",
+          "target_sentence_kana": "いまはちじですか。",
+          "target_sentence_romaji": "ima hachiji desu ka.",
+          "target_sentence_en": "Is it 8 o'clock now?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "今"
+            },
+            {
+              "id": "t2",
+              "text": "八時"
+            },
+            {
+              "id": "t3",
+              "text": "です"
+            },
+            {
+              "id": "t4",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "今 八時 です か",
+            "今 八時 です か。",
+            "今八時ですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima hachiji desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima hachiji desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima hachiji desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L3-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'It is 12:30.'",
+          "target_sentence_ja": "十二時半です。",
+          "target_sentence_kana": "じゅうにじはんです。",
+          "target_sentence_romaji": "juuniji han desu.",
+          "target_sentence_en": "It is 12:30.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "十二時"
+            },
+            {
+              "id": "t2",
+              "text": "半"
+            },
+            {
+              "id": "t3",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "十二時 半 です",
+            "十二時 半 です。",
+            "十二時半です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (juuniji han desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (juuniji han desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (juuniji han desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L3-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'It is 5:05 a.m.'",
+          "target_sentence_ja": "午前五時五分です。",
+          "target_sentence_kana": "ごぜんごじごふんです。",
+          "target_sentence_romaji": "gozen goji gofun desu.",
+          "target_sentence_en": "It is 5:05 a.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "午前"
+            },
+            {
+              "id": "t2",
+              "text": "五時"
+            },
+            {
+              "id": "t3",
+              "text": "五分"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "午前 五時 五分 です",
+            "午前 五時 五分 です。",
+            "午前五時五分です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen goji gofun desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen goji gofun desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen goji gofun desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L3-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'It is 3:30 now.'",
+          "target_sentence_ja": "今三時半です。",
+          "target_sentence_kana": "いまさんじはんです。",
+          "target_sentence_romaji": "ima sanji han desu.",
+          "target_sentence_en": "It is 3:30 now.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "今"
+            },
+            {
+              "id": "t2",
+              "text": "三時"
+            },
+            {
+              "id": "t3",
+              "text": "半"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "今 三時 半 です",
+            "今 三時 半 です。",
+            "今三時半です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima sanji han desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima sanji han desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima sanji han desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L3-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'It is 11:10 a.m.'",
+          "target_sentence_ja": "午前十一時十分です。",
+          "target_sentence_kana": "ごぜんじゅういちじじゅっぷんです。",
+          "target_sentence_romaji": "gozen juuichiji juppun desu.",
+          "target_sentence_en": "It is 11:10 a.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "午前"
+            },
+            {
+              "id": "t2",
+              "text": "十一時"
+            },
+            {
+              "id": "t3",
+              "text": "十分"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "午前 十一時 十分 です",
+            "午前 十一時 十分 です。",
+            "午前十一時十分です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen juuichiji juppun desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen juuichiji juppun desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen juuichiji juppun desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L3-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Is it 7:30 a.m.?'",
+          "target_sentence_ja": "午前七時半ですか。",
+          "target_sentence_kana": "ごぜんしちじはんですか。",
+          "target_sentence_romaji": "gozen shichiji han desu ka.",
+          "target_sentence_en": "Is it 7:30 a.m.?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "午前"
+            },
+            {
+              "id": "t2",
+              "text": "七時"
+            },
+            {
+              "id": "t3",
+              "text": "半"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "午前 七時 半 です か",
+            "午前 七時 半 です か。",
+            "午前七時半ですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen shichiji han desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-048",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen shichiji han desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen shichiji han desu ka.)."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-12-L4",
+      "lesson_number": 4,
+      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
+      "title": "Time Counter Cloze Discrimination",
+      "xp_reward": 25,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-12-L4-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Time Counter Cloze Discrimination",
+          "explanation": "Select the right time adverb (今/午前), counter (時/分), or half-past marker (半) in context.",
+          "target_sentence_ja": "今五時半です。",
+          "target_sentence_kana": "いまごじはんです。",
+          "target_sentence_romaji": "ima goji han desu.",
+          "target_sentence_en": "It is 5:30 now.",
+          "hint": "Review the core grammar pattern for 'It is 5:30 now.' (ima goji han desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Select the right time adverb (今/午前), counter (時/分), or half-past marker (半) in context.",
+          "default_diagnostic": "Review the core grammar pattern for 'It is 5:30 now.' (ima goji han desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L4-02",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 1: Ask 'what time' it is now:",
+          "sentence_with_blank": "今 [___] ですか。",
+          "target_sentence_ja": "今何時ですか。",
+          "target_sentence_kana": "いまなんじですか。",
+          "target_sentence_romaji": "ima nanji desu ka.",
+          "target_sentence_en": "What time is it now?",
+          "correct_answer": "何時",
+          "options": [
+            "何時",
+            "いくら",
+            "どこ",
+            "誰"
+          ],
+          "distractor_notes": {
+            "いくら": "How much.",
+            "どこ": "Where.",
+            "誰": "Who."
+          },
+          "hint": "Use '何時' (nanji) to ask the time.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Use '何時' (nanji) to ask the time.",
+          "default_diagnostic": "Use '何時' (nanji) to ask the time."
+        },
+        {
+          "screen_id": "SCR-N5-12-L4-03",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 2: Time adverb 'now':",
+          "sentence_with_blank": "[___] 九時です。",
+          "target_sentence_ja": "今九時です。",
+          "target_sentence_kana": "いまくじです。",
+          "target_sentence_romaji": "ima kuji desu.",
+          "target_sentence_en": "It is 9 o'clock now.",
+          "correct_answer": "今",
+          "options": [
+            "今",
+            "これ",
+            "ここ",
+            "半"
+          ],
+          "distractor_notes": {
+            "これ": "This.",
+            "ここ": "Here.",
+            "半": "Half."
+          },
+          "hint": "Start with '今' (ima) for 'now'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Start with '今' (ima) for 'now'.",
+          "default_diagnostic": "Start with '今' (ima) for 'now'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L4-04",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 3: Half-past suffix:",
+          "sentence_with_blank": "今七時 [___] です。",
+          "target_sentence_ja": "今七時半です。",
+          "target_sentence_kana": "いましちじはんです。",
+          "target_sentence_romaji": "ima shichiji han desu.",
+          "target_sentence_en": "It is 7:30 now.",
+          "correct_answer": "半",
+          "options": [
+            "半",
+            "分",
+            "円",
+            "時"
+          ],
+          "distractor_notes": {
+            "分": "Minute.",
+            "円": "Yen.",
+            "時": "Hour."
+          },
+          "hint": "Use '半' (han) for ':30'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Use '半' (han) for ':30'.",
+          "default_diagnostic": "Use '半' (han) for ':30'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L4-05",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 4: Hour counter after 4:",
+          "sentence_with_blank": "今四 [___] です。",
+          "target_sentence_ja": "今四時です。",
+          "target_sentence_kana": "いまよじです。",
+          "target_sentence_romaji": "ima yoji desu.",
+          "target_sentence_en": "It is 4 o'clock now.",
+          "correct_answer": "時",
+          "options": [
+            "時",
+            "分",
+            "円",
+            "半"
+          ],
+          "distractor_notes": {
+            "分": "Minute.",
+            "円": "Yen.",
+            "半": "Half."
+          },
+          "hint": "Hours use the counter '時'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Hours use the counter '時'.",
+          "default_diagnostic": "Hours use the counter '時'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L4-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 5: Minute counter after 15:",
+          "sentence_with_blank": "一時十五 [___] です。",
+          "target_sentence_ja": "一時十五分です。",
+          "target_sentence_kana": "いちじじゅうごふんです。",
+          "target_sentence_romaji": "ichiji juugofun desu.",
+          "target_sentence_en": "It is 1:15.",
+          "correct_answer": "分",
+          "options": [
+            "分",
+            "時",
+            "半",
+            "円"
+          ],
+          "distractor_notes": {
+            "時": "Hour.",
+            "半": "Half.",
+            "円": "Yen."
+          },
+          "hint": "Minutes use the counter '分'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Minutes use the counter '分'.",
+          "default_diagnostic": "Minutes use the counter '分'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L4-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 6: Morning prefix 'a.m.':",
+          "sentence_with_blank": "[___] 八時です。",
+          "target_sentence_ja": "午前八時です。",
+          "target_sentence_kana": "ごぜんはちじです。",
+          "target_sentence_romaji": "gozen hachiji desu.",
+          "target_sentence_en": "It is 8:00 a.m.",
+          "correct_answer": "午前",
+          "options": [
+            "午前",
+            "今",
+            "半",
+            "何時"
+          ],
+          "distractor_notes": {
+            "今": "Now.",
+            "半": "Half.",
+            "何時": "What time."
+          },
+          "hint": "Use '午前' before the hour for a.m.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Use '午前' before the hour for a.m.",
+          "default_diagnostic": "Use '午前' before the hour for a.m."
+        },
+        {
+          "screen_id": "SCR-N5-12-L4-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 7: Question particle for time:",
+          "sentence_with_blank": "今三時です [___] 。",
+          "target_sentence_ja": "今三時ですか。",
+          "target_sentence_kana": "いまさんじですか。",
+          "target_sentence_romaji": "ima sanji desu ka.",
+          "target_sentence_en": "Is it 3 o'clock now?",
+          "correct_answer": "か",
+          "options": [
+            "か",
+            "は",
+            "の",
+            "も"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "の": "Possessive.",
+            "も": "Also."
+          },
+          "hint": "Close yes/no time questions with 'か'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Close yes/no time questions with 'か'.",
+          "default_diagnostic": "Close yes/no time questions with 'か'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L4-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 8: Ask 'what minute' of 10 o'clock:",
+          "sentence_with_blank": "今十時 [___] ですか。",
+          "target_sentence_ja": "今十時何分ですか。",
+          "target_sentence_kana": "いまじゅうじなんぷんですか。",
+          "target_sentence_romaji": "ima juuji nanpun desu ka.",
+          "target_sentence_en": "What minute past 10 is it now?",
+          "correct_answer": "何分",
+          "options": [
+            "何分",
+            "何時",
+            "いくら",
+            "何円"
+          ],
+          "distractor_notes": {
+            "何時": "What hour.",
+            "いくら": "How much.",
+            "何円": "How many yen."
+          },
+          "hint": "Ask minutes with '何分' (nanpun).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-047"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Ask minutes with '何分' (nanpun).",
+          "default_diagnostic": "Ask minutes with '何分' (nanpun)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L4-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 9: Topic particle after 'now':",
+          "sentence_with_blank": "今 [___] 十二時です。",
+          "target_sentence_ja": "今は十二時です。",
+          "target_sentence_kana": "いまはじゅうにじです。",
+          "target_sentence_romaji": "ima wa juuniji desu.",
+          "target_sentence_en": "Right now it is 12 o'clock.",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "の",
+            "を",
+            "へ"
+          ],
+          "distractor_notes": {
+            "の": "Possessive.",
+            "を": "Object.",
+            "へ": "Direction."
+          },
+          "hint": "Optionally mark '今' with topic particle 'は'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Optionally mark '今' with topic particle 'は'.",
+          "default_diagnostic": "Optionally mark '今' with topic particle 'は'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L4-11",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 10: Minute counter after 5:",
+          "sentence_with_blank": "午前六時五 [___] です。",
+          "target_sentence_ja": "午前六時五分です。",
+          "target_sentence_kana": "ごぜんろくじごふんです。",
+          "target_sentence_romaji": "gozen rokuji gofun desu.",
+          "target_sentence_en": "It is 6:05 a.m.",
+          "correct_answer": "分",
+          "options": [
+            "分",
+            "時",
+            "半",
+            "円"
+          ],
+          "distractor_notes": {
+            "時": "Hour.",
+            "半": "Half.",
+            "円": "Yen."
+          },
+          "hint": "Attach '分' after 5.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Attach '分' after 5.",
+          "default_diagnostic": "Attach '分' after 5."
+        },
+        {
+          "screen_id": "SCR-N5-12-L4-12",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 11: Half-past after 11 o'clock:",
+          "sentence_with_blank": "十一時 [___] です。",
+          "target_sentence_ja": "十一時半です。",
+          "target_sentence_kana": "じゅういちじはんです。",
+          "target_sentence_romaji": "juuichiji han desu.",
+          "target_sentence_en": "It is 11:30.",
+          "correct_answer": "半",
+          "options": [
+            "半",
+            "分",
+            "時",
+            "円"
+          ],
+          "distractor_notes": {
+            "分": "Minute.",
+            "時": "Hour.",
+            "円": "Yen."
+          },
+          "hint": "Attach '半' directly after '十一時'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Attach '半' directly after '十一時'.",
+          "default_diagnostic": "Attach '半' directly after '十一時'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L4-13",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 12: Copula ending a time sentence:",
+          "sentence_with_blank": "午前五時十分 [___] 。",
+          "target_sentence_ja": "午前五時十分です。",
+          "target_sentence_kana": "ごぜんごじじゅっぷんです。",
+          "target_sentence_romaji": "gozen goji juppun desu.",
+          "target_sentence_en": "It is 5:10 a.m.",
+          "correct_answer": "です",
+          "options": [
+            "です",
+            "か",
+            "は",
+            "の"
+          ],
+          "distractor_notes": {
+            "か": "Question.",
+            "は": "Topic.",
+            "の": "Possessive."
+          },
+          "hint": "End polite time statements with 'です'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "End polite time statements with 'です'.",
+          "default_diagnostic": "End polite time statements with 'です'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L4-14",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 13: Hour counter after 2:",
+          "sentence_with_blank": "午前二 [___] 三十分です。",
+          "target_sentence_ja": "午前二時三十分です。",
+          "target_sentence_kana": "ごぜんにじさんじゅっぷんです。",
+          "target_sentence_romaji": "gozen niji sanjuppun desu.",
+          "target_sentence_en": "It is 2:30 a.m.",
+          "correct_answer": "時",
+          "options": [
+            "時",
+            "分",
+            "半",
+            "円"
+          ],
+          "distractor_notes": {
+            "分": "Minute.",
+            "半": "Half.",
+            "円": "Yen."
+          },
+          "hint": "Attach '時' after 2.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Attach '時' after 2.",
+          "default_diagnostic": "Attach '時' after 2."
+        },
+        {
+          "screen_id": "SCR-N5-12-L4-15",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 14: Minute counter after 45:",
+          "sentence_with_blank": "今九時四十五 [___] です。",
+          "target_sentence_ja": "今九時四十五分です。",
+          "target_sentence_kana": "いまくじよんじゅうごふんです。",
+          "target_sentence_romaji": "ima kuji yonjuugofun desu.",
+          "target_sentence_en": "It is 9:45 now.",
+          "correct_answer": "分",
+          "options": [
+            "分",
+            "時",
+            "半",
+            "円"
+          ],
+          "distractor_notes": {
+            "時": "Hour.",
+            "半": "Half.",
+            "円": "Yen."
+          },
+          "hint": "Attach '分' after 45.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-047"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Attach '分' after 45.",
+          "default_diagnostic": "Attach '分' after 45."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-12-L5",
+      "lesson_number": 5,
+      "modality": "MASTERY_CHALLENGE",
+      "title": "Node 12 Capstone Mastery Challenge",
+      "xp_reward": 30,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-12-L5-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Node 12 Mastery Synthesis",
+          "explanation": "Synthesize all Cluster 03 patterns from Node 12 across affirmative, negative, and interrogative frames.",
+          "target_sentence_ja": "すみません、今何時ですか。",
+          "target_sentence_kana": "すみません、いまなんじですか。",
+          "target_sentence_romaji": "sumimasen, ima nanji desu ka.",
+          "target_sentence_en": "Excuse me, what time is it now?",
+          "hint": "Review the core grammar pattern for 'Excuse me, what time is it now?' (sumimasen, ima nanji desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Synthesize all Cluster 03 patterns from Node 12 across affirmative, negative, and interrogative frames.",
+          "default_diagnostic": "Review the core grammar pattern for 'Excuse me, what time is it now?' (sumimasen, ima nanji desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L5-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Node 12 Mastery Match: Connect each Japanese sentence to its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "今何時ですか。",
+              "romaji": "ima nanji desu ka.",
+              "english": "What time is it now?"
+            },
+            {
+              "id": "p2",
+              "japanese": "今四時です。",
+              "romaji": "ima yoji desu.",
+              "english": "It is 4 o'clock now."
+            },
+            {
+              "id": "p3",
+              "japanese": "今九時半です。",
+              "romaji": "ima kuji han desu.",
+              "english": "It is 9:30 now."
+            },
+            {
+              "id": "p4",
+              "japanese": "午前七時十分です。",
+              "romaji": "gozen shichiji juppun desu.",
+              "english": "It is 7:10 a.m."
+            },
+            {
+              "id": "p5",
+              "japanese": "八時十五分です。",
+              "romaji": "hachiji juugofun desu.",
+              "english": "It is 8:15."
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-048",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-12-L5-03",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Tell them it is 9:30 a.m.:",
+          "conversational_dialogue": {
+            "scenario": "Checking the time at a train station",
+            "partner_name": "Traveler",
+            "partner_speech_surface": "すみません、いまなんじですか。",
+            "partner_speech_kanji": "すみません、今何時ですか。",
+            "partner_translation": "Excuse me, what time is it now?",
+            "user_role_prompt": "Tell them it is 9:30 a.m.:"
+          },
+          "target_sentence_ja": "午前九時半です。",
+          "target_sentence_kana": "ごぜんくじはんです。",
+          "target_sentence_romaji": "gozen kuji han desu.",
+          "target_sentence_en": "It is 9:30 a.m.",
+          "correct_answer": "午前九時半です。",
+          "options": [
+            "午前九時半です。",
+            "午前四時半です。",
+            "午前九時です。",
+            "今何時ですか。"
+          ],
+          "distractor_notes": {
+            "午前四時半です。": "4:30 a.m.",
+            "午前九時です。": "9:00 a.m.",
+            "今何時ですか。": "Echoing question."
+          },
+          "hint": "9:30 a.m. is 午前九時半.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "9:30 a.m. is 午前九時半.",
+          "default_diagnostic": "9:30 a.m. is 午前九時半."
+        },
+        {
+          "screen_id": "SCR-N5-12-L5-04",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say no, it is 3:45:",
+          "conversational_dialogue": {
+            "scenario": "Confirming class start time",
+            "partner_name": "Student",
+            "partner_speech_surface": "いまよじですか。",
+            "partner_speech_kanji": "今四時ですか。",
+            "partner_translation": "Is it 4 o'clock now?",
+            "user_role_prompt": "Say no, it is 3:45:"
+          },
+          "target_sentence_ja": "いいえ、三時四十五分です。",
+          "target_sentence_kana": "いいえ、さんじよんじゅうごふんです。",
+          "target_sentence_romaji": "iie, sanji yonjuugofun desu.",
+          "target_sentence_en": "No, it is 3:45.",
+          "correct_answer": "いいえ、三時四十五分です。",
+          "options": [
+            "いいえ、三時四十五分です。",
+            "はい、三時四十五分です。",
+            "いいえ、四時です。",
+            "いいえ、三時半です。"
+          ],
+          "distractor_notes": {
+            "はい、三時四十五分です。": "Contradictory.",
+            "いいえ、四時です。": "Contradictory.",
+            "いいえ、三時半です。": "3:30."
+          },
+          "hint": "Use 'いいえ' + '三時四十五分です'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-047"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Use 'いいえ' + '三時四十五分です'.",
+          "default_diagnostic": "Use 'いいえ' + '三時四十五分です'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L5-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which reading is correct for 4 o'clock (四時)?",
+          "target_sentence_ja": "四時はよじです。",
+          "target_sentence_kana": "よじはよじです。",
+          "target_sentence_romaji": "yoji wa yoji desu.",
+          "target_sentence_en": "4 o'clock is read yoji.",
+          "correct_answer": "よじ",
+          "options": [
+            "よじ",
+            "よんじ",
+            "しじ",
+            "くじ"
+          ],
+          "distractor_notes": {
+            "よんじ": "Incorrect.",
+            "しじ": "Incorrect.",
+            "くじ": "9 o'clock."
+          },
+          "hint": "4 o'clock is irregular: よじ.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "4 o'clock is irregular: よじ.",
+          "default_diagnostic": "4 o'clock is irregular: よじ."
+        },
+        {
+          "screen_id": "SCR-N5-12-L5-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which reading is correct for 9 o'clock (九時)?",
+          "target_sentence_ja": "九時はくじです。",
+          "target_sentence_kana": "くじはくじです。",
+          "target_sentence_romaji": "kuji wa kuji desu.",
+          "target_sentence_en": "9 o'clock is read kuji.",
+          "correct_answer": "くじ",
+          "options": [
+            "くじ",
+            "きゅうじ",
+            "よじ",
+            "しちじ"
+          ],
+          "distractor_notes": {
+            "きゅうじ": "Incorrect.",
+            "よじ": "4 o'clock.",
+            "しちじ": "7 o'clock."
+          },
+          "hint": "9 o'clock is irregular: くじ.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "9 o'clock is irregular: くじ.",
+          "default_diagnostic": "9 o'clock is irregular: くじ."
+        },
+        {
+          "screen_id": "SCR-N5-12-L5-07",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which reading is correct for 10 minutes (十分)?",
+          "target_sentence_ja": "十分はじゅっぷんです。",
+          "target_sentence_kana": "じゅっぷんはじゅっぷんです。",
+          "target_sentence_romaji": "juppun wa juppun desu.",
+          "target_sentence_en": "10 minutes is read juppun.",
+          "correct_answer": "じゅっぷん",
+          "options": [
+            "じゅっぷん",
+            "じゅうふん",
+            "ごふん",
+            "はん"
+          ],
+          "distractor_notes": {
+            "じゅうふん": "Needs gemination.",
+            "ごふん": "5 minutes.",
+            "はん": "30 minutes."
+          },
+          "hint": "10 minutes triggers gemination: じゅっぷん.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-047"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "10 minutes triggers gemination: じゅっぷん.",
+          "default_diagnostic": "10 minutes triggers gemination: じゅっぷん."
+        },
+        {
+          "screen_id": "SCR-N5-12-L5-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the time question: 'What time is it?'",
+          "sentence_with_blank": "今 [___] ですか。",
+          "target_sentence_ja": "今何時ですか。",
+          "target_sentence_kana": "いまなんじですか。",
+          "target_sentence_romaji": "ima nanji desu ka.",
+          "target_sentence_en": "What time is it now?",
+          "correct_answer": "何時",
+          "options": [
+            "何時",
+            "何分",
+            "いくら",
+            "どこ"
+          ],
+          "distractor_notes": {
+            "何分": "What minute.",
+            "いくら": "How much.",
+            "どこ": "Where."
+          },
+          "hint": "Ask the hour with '何時'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Ask the hour with '何時'.",
+          "default_diagnostic": "Ask the hour with '何時'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L5-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the negative time reply: 'It is not 7 o'clock.'",
+          "sentence_with_blank": "七時 [___] 。",
+          "target_sentence_ja": "七時ではありません。",
+          "target_sentence_kana": "しちじではありません。",
+          "target_sentence_romaji": "shichiji dewa arimasen.",
+          "target_sentence_en": "It is not 7 o'clock.",
+          "correct_answer": "ではありません",
+          "options": [
+            "ではありません",
+            "です",
+            "ですか",
+            "半"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative.",
+            "ですか": "Question.",
+            "半": "Half."
+          },
+          "hint": "Use 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Use 'ではありません'.",
+          "default_diagnostic": "Use 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-12-L5-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery Assembly: 'It is 7:30 a.m.'",
+          "target_sentence_ja": "午前七時半です。",
+          "target_sentence_kana": "ごぜんしちじはんです。",
+          "target_sentence_romaji": "gozen shichiji han desu.",
+          "target_sentence_en": "It is 7:30 a.m.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "午前"
+            },
+            {
+              "id": "t2",
+              "text": "七時"
+            },
+            {
+              "id": "t3",
+              "text": "半"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "午前 七時 半 です",
+            "午前 七時 半 です。",
+            "午前七時半です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen shichiji han desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-048",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen shichiji han desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (gozen shichiji han desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L5-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery Assembly: 'It is 10:05 now.'",
+          "target_sentence_ja": "今十時五分です。",
+          "target_sentence_kana": "いまじゅうじごふんです。",
+          "target_sentence_romaji": "ima juuji gofun desu.",
+          "target_sentence_en": "It is 10:05 now.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "今"
+            },
+            {
+              "id": "t2",
+              "text": "十時"
+            },
+            {
+              "id": "t3",
+              "text": "五分"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "今 十時 五分 です",
+            "今 十時 五分 です。",
+            "今十時五分です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima juuji gofun desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-047"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima juuji gofun desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ima juuji gofun desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-12-L5-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'It is 12:15 a.m.'",
+          "target_sentence_ja": "午前十二時十五分です。",
+          "target_sentence_kana": "ごぜんじゅうにじじゅうごふんです。",
+          "target_sentence_romaji": "gozen juuniji juugofun desu.",
+          "target_sentence_en": "It is 12:15 a.m.",
+          "correct_answer": "午前十二時十五分です。",
+          "options": [
+            "午前十二時十五分です。",
+            "午前十二時半です。",
+            "午前二時十五分です。",
+            "午前十一時十五分です。"
+          ],
+          "distractor_notes": {
+            "午前十二時半です。": "12:30.",
+            "午前二時十五分です。": "2:15.",
+            "午前十一時十五分です。": "11:15."
+          },
+          "hint": "Combine 午前 + 十二時 + 十五分.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Combine 午前 + 十二時 + 十五分.",
+          "default_diagnostic": "Combine 午前 + 十二時 + 十五分."
+        },
+        {
+          "screen_id": "SCR-N5-12-L5-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Is it 6:30 now?'",
+          "target_sentence_ja": "今六時半ですか。",
+          "target_sentence_kana": "いまろくじはんですか。",
+          "target_sentence_romaji": "ima rokuji han desu ka.",
+          "target_sentence_en": "Is it 6:30 now?",
+          "correct_answer": "今六時半ですか。",
+          "options": [
+            "今六時半ですか。",
+            "今六時ですか。",
+            "今七時半ですか。",
+            "今六時半です。"
+          ],
+          "distractor_notes": {
+            "今六時ですか。": "6:00.",
+            "今七時半ですか。": "7:30.",
+            "今六時半です。": "Statement."
+          },
+          "hint": "Add 'か' to form a question.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-048"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-027-V1"
+          ],
+          "grammar_explanation": "Add 'か' to form a question.",
+          "default_diagnostic": "Add 'か' to form a question."
+        },
+        {
+          "screen_id": "SCR-N5-12-L5-14",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Confirm politely: '11:10, got it. Thank you.'",
+          "conversational_dialogue": {
+            "scenario": "Asking a colleague for the time",
+            "partner_name": "Colleague",
+            "partner_speech_surface": "いま、ごぜんじゅういちじじゅっぷんです。",
+            "partner_speech_kanji": "今、午前十一時十分です。",
+            "partner_translation": "It is 11:10 a.m. now.",
+            "user_role_prompt": "Confirm politely: '11:10, got it. Thank you.'"
+          },
+          "target_sentence_ja": "十一時十分ですね。ありがとうございます。",
+          "target_sentence_kana": "じゅういちじじゅっぷんですね。ありがとうございます。",
+          "target_sentence_romaji": "juuichiji juppun desu ne. arigatou gozaimasu.",
+          "target_sentence_en": "11:10, I see. Thank you.",
+          "correct_answer": "十一時十分ですね。ありがとうございます。",
+          "options": [
+            "十一時十分ですね。ありがとうございます。",
+            "十一時十分ですか。",
+            "十一時じゃありません。",
+            "何時ですか。"
+          ],
+          "distractor_notes": {
+            "十一時十分ですか。": "Re-asking.",
+            "十一時じゃありません。": "Denying.",
+            "何時ですか。": "Asking again."
+          },
+          "hint": "Use '〜ですね' to confirm what you heard.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-047",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1",
+            "KANJI-N5-026-V1"
+          ],
+          "grammar_explanation": "Use '〜ですね' to confirm what you heard.",
+          "default_diagnostic": "Use '〜ですね' to confirm what you heard."
+        },
+        {
+          "screen_id": "SCR-N5-12-L5-15",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Confirm yes, it is 8:00 a.m.:",
+          "conversational_dialogue": {
+            "scenario": "Checking morning class time",
+            "partner_name": "Friend",
+            "partner_speech_surface": "いまはちじですか。",
+            "partner_speech_kanji": "今八時ですか。",
+            "partner_translation": "Is it 8 o'clock now?",
+            "user_role_prompt": "Confirm yes, it is 8:00 a.m.:"
+          },
+          "target_sentence_ja": "はい、午前八時です。",
+          "target_sentence_kana": "はい、ごぜんはちじです。",
+          "target_sentence_romaji": "hai, gozen hachiji desu.",
+          "target_sentence_en": "Yes, it is 8:00 a.m.",
+          "correct_answer": "はい、午前八時です。",
+          "options": [
+            "はい、午前八時です。",
+            "いいえ、午前八時です。",
+            "はい、八時半です。",
+            "はい、八時じゃありません。"
+          ],
+          "distractor_notes": {
+            "いいえ、午前八時です。": "Contradictory.",
+            "はい、八時半です。": "8:30.",
+            "はい、八時じゃありません。": "Negative."
+          },
+          "hint": "Confirm with 'はい、午前八時です。'",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-008",
+            "VOCAB-N5-045",
+            "VOCAB-N5-046",
+            "VOCAB-N5-049"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-024-V1",
+            "KANJI-N5-025-V1"
+          ],
+          "grammar_explanation": "Confirm with 'はい、午前八時です。'",
+          "default_diagnostic": "Confirm with 'はい、午前八時です。'"
+        }
+      ]
+    }
+  ]
+}

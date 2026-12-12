@@ -1,0 +1,3552 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "curriculum_nodes_box",
+  "hive_document_key": "N5-NODE-11",
+  "batch_number": 3,
+  "node_id": "N5-NODE-11",
+  "slug": "numbers-prices-and-currency",
+  "title": "Numbers, Prices & Currency (いくら・百・千・円)",
+  "jlpt_level": "N5",
+  "tier_level": 1,
+  "display_order": 11,
+  "is_conversation_milestone_lab": false,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "latin_subtext_config": {
+    "supports_romaji_ruby_overlay": true,
+    "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
+    "default_enabled": true
+  },
+  "prerequisites": [
+    "N5-NODE-10"
+  ],
+  "pacing": {
+    "pedagogical_focus": "Asking and stating prices with いくら, 百, 千, and 円, including sound changes",
+    "estimated_completion_minutes": 14,
+    "base_xp_reward": 60,
+    "mastery_threshold_reps": 12,
+    "review_intervals_hours": [
+      4,
+      12,
+      24,
+      72,
+      168
+    ]
+  },
+  "grammar_summary": {
+    "rule_id": "N5-R03-01",
+    "name": "Numbers, Prices & Currency Counter",
+    "syntax_pattern": "[Item] は いくら ですか / [Number] 円 です",
+    "explanation": "Prices use the topic particle は, interrogative いくら, and the yen counter 円 with sound changes on 300, 600, 800, 3000, and 8000.",
+    "particle_mechanics": "Topic particle は marks the priced item; 円 attaches directly to the numeral without a particle."
+  },
+  "core_vocabulary": [
+    {
+      "vocab_id": "VOCAB-N5-040",
+      "surface_text": "いくら",
+      "kanji": null,
+      "romaji": "ikura",
+      "english": "how much (price)",
+      "part_of_speech": "interrogative",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-041",
+      "surface_text": "ひゃく",
+      "kanji": "百",
+      "romaji": "hyaku",
+      "english": "hundred",
+      "part_of_speech": "number",
+      "pitch_accent": "2 (nakadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-042",
+      "surface_text": "せん",
+      "kanji": "千",
+      "romaji": "sen",
+      "english": "thousand",
+      "part_of_speech": "number",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-043",
+      "surface_text": "えん",
+      "kanji": "円",
+      "romaji": "en",
+      "english": "Japanese yen",
+      "part_of_speech": "counter",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-044",
+      "surface_text": "かばん",
+      "kanji": "鞄",
+      "romaji": "kaban",
+      "english": "bag / briefcase",
+      "part_of_speech": "noun",
+      "pitch_accent": "0 (heiban)"
+    }
+  ],
+  "unlocked_kanji_variants": [
+    {
+      "kanji_id": "KANJI-N5-021",
+      "kanji_char": "百",
+      "stroke_count": 6,
+      "radical": "白",
+      "unlock_node_id": "N5-NODE-11",
+      "variant_id": "KANJI-N5-021-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "ひゃく",
+      "reading_romaji": "hyaku",
+      "variant_meaning": "hundred (base reading & sound-change compounds)",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-041",
+          "kanji": "百",
+          "kana": "ひゃく",
+          "romaji": "hyaku",
+          "english": "hundred"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-022",
+      "kanji_char": "千",
+      "stroke_count": 3,
+      "radical": "十",
+      "unlock_node_id": "N5-NODE-11",
+      "variant_id": "KANJI-N5-022-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "せん",
+      "reading_romaji": "sen",
+      "variant_meaning": "thousand (currency & counting)",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-042",
+          "kanji": "千",
+          "kana": "せん",
+          "romaji": "sen",
+          "english": "thousand"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-023",
+      "kanji_char": "円",
+      "stroke_count": 4,
+      "radical": "冂",
+      "unlock_node_id": "N5-NODE-11",
+      "variant_id": "KANJI-N5-023-V1",
+      "reading_type": "counter",
+      "reading_kana": "えん",
+      "reading_romaji": "en",
+      "variant_meaning": "Japanese yen (currency counter)",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-043",
+          "kanji": "円",
+          "kana": "えん",
+          "romaji": "en",
+          "english": "Japanese yen"
+        }
+      ],
+      "locked_future_variants": [
+        {
+          "variant_id": "KANJI-N5-023-V2",
+          "reading_kana": "まる.い",
+          "reading_romaji": "marui",
+          "reading_type": "kunyomi",
+          "unlocks_at_node": "N5-NODE-44"
+        }
+      ],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    }
+  ],
+  "mistake_loop_config": {
+    "requeue_on_error": true,
+    "show_diagnostic_explanation_on_strike_1_and_2": true,
+    "show_hint_on_strike_1_and_2": true,
+    "solution_reveal_strike_threshold": 3,
+    "requeue_after_solution_reveal": true,
+    "increment_word_accuracy_if_solution_revealed": false
+  },
+  "lessons": [
+    {
+      "lesson_id": "N5-NODE-11-L1",
+      "lesson_number": 1,
+      "modality": "INTRO_RAW_SYNTAX",
+      "title": "Asking & Stating Prices (いくら・百・千・円)",
+      "xp_reward": 20,
+      "total_screens": 15,
+      "new_vocabulary": [
+        {
+          "vocab_id": "VOCAB-N5-040",
+          "surface_text": "いくら",
+          "kanji": null,
+          "romaji": "ikura",
+          "english": "how much (price)",
+          "part_of_speech": "interrogative",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-041",
+          "surface_text": "ひゃく",
+          "kanji": "百",
+          "romaji": "hyaku",
+          "english": "hundred",
+          "part_of_speech": "number",
+          "pitch_accent": "2 (nakadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-042",
+          "surface_text": "せん",
+          "kanji": "千",
+          "romaji": "sen",
+          "english": "thousand",
+          "part_of_speech": "number",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-043",
+          "surface_text": "えん",
+          "kanji": "円",
+          "romaji": "en",
+          "english": "Japanese yen",
+          "part_of_speech": "counter",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-044",
+          "surface_text": "かばん",
+          "kanji": "鞄",
+          "romaji": "kaban",
+          "english": "bag / briefcase",
+          "part_of_speech": "noun",
+          "pitch_accent": "0 (heiban)"
+        }
+      ],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-11-L1-01",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-040",
+          "headline": "New Word: いくら",
+          "explanation": "Core N5 vocabulary: 'how much (price)' (ikura).",
+          "target_sentence_ja": "いくら",
+          "target_sentence_kana": "いくら",
+          "target_sentence_romaji": "ikura",
+          "target_sentence_en": "how much (price)",
+          "vocab_refs": [
+            "VOCAB-N5-040"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Core N5 vocabulary: 'how much (price)' (ikura).",
+          "default_diagnostic": "Core N5 vocabulary: 'how much (price)' (ikura)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L1-02",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-041",
+          "headline": "New Word: ひゃく (百)",
+          "explanation": "Core N5 vocabulary: 'hundred' (hyaku).",
+          "target_sentence_ja": "百",
+          "target_sentence_kana": "ひゃく",
+          "target_sentence_romaji": "hyaku",
+          "target_sentence_en": "hundred",
+          "vocab_refs": [
+            "VOCAB-N5-041"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1"
+          ],
+          "grammar_explanation": "Core N5 vocabulary: 'hundred' (hyaku).",
+          "default_diagnostic": "Core N5 vocabulary: 'hundred' (hyaku)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L1-03",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-042",
+          "headline": "New Word: せん (千)",
+          "explanation": "Core N5 vocabulary: 'thousand' (sen).",
+          "target_sentence_ja": "千",
+          "target_sentence_kana": "せん",
+          "target_sentence_romaji": "sen",
+          "target_sentence_en": "thousand",
+          "vocab_refs": [
+            "VOCAB-N5-042"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-022-V1"
+          ],
+          "grammar_explanation": "Core N5 vocabulary: 'thousand' (sen).",
+          "default_diagnostic": "Core N5 vocabulary: 'thousand' (sen)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L1-04",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-043",
+          "headline": "New Word: えん (円)",
+          "explanation": "Core N5 vocabulary: 'Japanese yen' (en).",
+          "target_sentence_ja": "円",
+          "target_sentence_kana": "えん",
+          "target_sentence_romaji": "en",
+          "target_sentence_en": "Japanese yen",
+          "vocab_refs": [
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Core N5 vocabulary: 'Japanese yen' (en).",
+          "default_diagnostic": "Core N5 vocabulary: 'Japanese yen' (en)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L1-05",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-044",
+          "headline": "New Word: かばん (鞄)",
+          "explanation": "Core N5 vocabulary: 'bag / briefcase' (kaban).",
+          "target_sentence_ja": "鞄",
+          "target_sentence_kana": "かばん",
+          "target_sentence_romaji": "kaban",
+          "target_sentence_en": "bag / briefcase",
+          "vocab_refs": [
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Core N5 vocabulary: 'bag / briefcase' (kaban).",
+          "default_diagnostic": "Core N5 vocabulary: 'bag / briefcase' (kaban)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L1-06",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Asking & Stating Prices (いくら・百・千・円)",
+          "explanation": "Use '[Item] は いくら ですか' to ask prices, and '[Number] + 円 です' to state prices. Watch sound changes: 300 (sanbyaku), 600 (roppyaku), 800 (happyaku), 3,000 (sanzen), 8,000 (hassen).",
+          "target_sentence_ja": "この鞄は三千円です。",
+          "target_sentence_kana": "このかばんはさんぜんえんです。",
+          "target_sentence_romaji": "kono kaban wa sanzen en desu.",
+          "target_sentence_en": "This bag is 3,000 yen.",
+          "hint": "Review the core grammar pattern for 'This bag is 3,000 yen.' (kono kaban wa sanzen en desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-042",
+            "VOCAB-N5-043",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Use '[Item] は いくら ですか' to ask prices, and '[Number] + 円 です' to state prices. Watch sound changes: 300 (sanbyaku), 600 (roppyaku), 800 (happyaku), 3,000 (sanzen), 8,000 (hassen).",
+          "default_diagnostic": "Review the core grammar pattern for 'This bag is 3,000 yen.' (kono kaban wa sanzen en desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L1-07",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match each Japanese term with its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "いくら",
+              "romaji": "ikura",
+              "english": "how much"
+            },
+            {
+              "id": "p2",
+              "japanese": "百円",
+              "romaji": "hyaku en",
+              "english": "100 yen"
+            },
+            {
+              "id": "p3",
+              "japanese": "千円",
+              "romaji": "sen en",
+              "english": "1,000 yen"
+            },
+            {
+              "id": "p4",
+              "japanese": "鞄",
+              "romaji": "kaban",
+              "english": "bag"
+            },
+            {
+              "id": "p5",
+              "japanese": "三百円",
+              "romaji": "sanbyaku en",
+              "english": "300 yen"
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-040",
+            "VOCAB-N5-041",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-11-L1-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'How much is this bag?'",
+          "target_sentence_ja": "この鞄はいくらですか。",
+          "target_sentence_kana": "このかばんはいくらですか。",
+          "target_sentence_romaji": "kono kaban wa ikura desu ka.",
+          "target_sentence_en": "How much is this bag?",
+          "correct_answer": "この鞄はいくらですか。",
+          "options": [
+            "この鞄はいくらですか。",
+            "この鞄はどれですか。",
+            "これは誰の鞄ですか。",
+            "その鞄はいくらですか。"
+          ],
+          "distractor_notes": {
+            "この鞄はどれですか。": "Which bag.",
+            "これは誰の鞄ですか。": "Whose bag.",
+            "その鞄はいくらですか。": "That bag."
+          },
+          "hint": "Use 'いくらですか' to ask the price.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-040",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use 'いくらですか' to ask the price.",
+          "default_diagnostic": "Use 'いくらですか' to ask the price."
+        },
+        {
+          "screen_id": "SCR-N5-11-L1-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'That umbrella is 500 yen.'",
+          "target_sentence_ja": "その傘は五百円です。",
+          "target_sentence_kana": "そのかさはごひゃくえんです。",
+          "target_sentence_romaji": "sono kasa wa gohyaku en desu.",
+          "target_sentence_en": "That umbrella is 500 yen.",
+          "correct_answer": "その傘は五百円です。",
+          "options": [
+            "その傘は五百円です。",
+            "その傘は五千円です。",
+            "その傘は百円です。",
+            "この傘は五百円です。"
+          ],
+          "distractor_notes": {
+            "その傘は五千円です。": "5,000 yen.",
+            "その傘は百円です。": "100 yen.",
+            "この傘は五百円です。": "This umbrella."
+          },
+          "hint": "500 yen is 五百円 (gohyaku-en).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-018",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "500 yen is 五百円 (gohyaku-en).",
+          "default_diagnostic": "500 yen is 五百円 (gohyaku-en)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L1-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'This dictionary is 3,000 yen.'",
+          "target_sentence_ja": "この辞書は三千円です。",
+          "target_sentence_kana": "このじしょはさんぜんえんです。",
+          "target_sentence_romaji": "kono jisho wa sanzen en desu.",
+          "target_sentence_en": "This dictionary is 3,000 yen.",
+          "correct_answer": "この辞書は三千円です。",
+          "options": [
+            "この辞書は三千円です。",
+            "この辞書は三百円です。",
+            "この辞書は二千円です。",
+            "この本は三千円です。"
+          ],
+          "distractor_notes": {
+            "この辞書は三百円です。": "300 yen.",
+            "この辞書は二千円です。": "2,000 yen.",
+            "この本は三千円です。": "This book."
+          },
+          "hint": "3,000 yen uses the voiced reading 三千円 (sanzen-en).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-017",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "3,000 yen uses the voiced reading 三千円 (sanzen-en).",
+          "default_diagnostic": "3,000 yen uses the voiced reading 三千円 (sanzen-en)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L1-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'That watch over there is 8,000 yen.'",
+          "target_sentence_ja": "あの時計は八千円です。",
+          "target_sentence_kana": "あのとけいははっせんえんです。",
+          "target_sentence_romaji": "ano tokei wa hassen en desu.",
+          "target_sentence_en": "That watch over there is 8,000 yen.",
+          "correct_answer": "あの時計は八千円です。",
+          "options": [
+            "あの時計は八千円です。",
+            "あの時計は八百円です。",
+            "その時計は八千円です。",
+            "あの車は八千円です。"
+          ],
+          "distractor_notes": {
+            "あの時計は八百円です。": "800 yen.",
+            "その時計は八千円です。": "That watch.",
+            "あの車は八千円です。": "That car."
+          },
+          "hint": "8,000 yen uses the geminated reading 八千円 (hassen-en).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-019",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-011-V1",
+            "KANJI-N5-012-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "8,000 yen uses the geminated reading 八千円 (hassen-en).",
+          "default_diagnostic": "8,000 yen uses the geminated reading 八千円 (hassen-en)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L1-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'This notebook is 200 yen.'",
+          "target_sentence_ja": "このノートは二百円です。",
+          "target_sentence_kana": "こののーとはにひゃくえんです。",
+          "target_sentence_romaji": "kono nooto wa nihyaku en desu.",
+          "target_sentence_en": "This notebook is 200 yen.",
+          "correct_answer": "このノートは二百円です。",
+          "options": [
+            "このノートは二百円です。",
+            "このノートは二千円です。",
+            "このペンは二百円です。",
+            "そのノートは二百円です。"
+          ],
+          "distractor_notes": {
+            "このノートは二千円です。": "2,000 yen.",
+            "このペンは二百円です。": "This pen.",
+            "そのノートは二百円です。": "That notebook."
+          },
+          "hint": "200 yen is 二百円 (nihyaku-en).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "200 yen is 二百円 (nihyaku-en).",
+          "default_diagnostic": "200 yen is 二百円 (nihyaku-en)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L1-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'That pen is 300 yen.'",
+          "target_sentence_ja": "そのペンは三百円です。",
+          "target_sentence_kana": "そのぺんはさんびゃくえんです。",
+          "target_sentence_romaji": "sono pen wa sanbyaku en desu.",
+          "target_sentence_en": "That pen is 300 yen.",
+          "correct_answer": "そのペンは三百円です。",
+          "options": [
+            "そのペンは三百円です。",
+            "そのペンは三千円です。",
+            "このペンは三百円です。",
+            "そのペンは百円です。"
+          ],
+          "distractor_notes": {
+            "そのペンは三千円です。": "3,000 yen.",
+            "このペンは三百円です。": "This pen.",
+            "そのペンは百円です。": "100 yen."
+          },
+          "hint": "300 yen uses 三百円 (sanbyaku-en).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-016",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "300 yen uses 三百円 (sanbyaku-en).",
+          "default_diagnostic": "300 yen uses 三百円 (sanbyaku-en)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L1-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'How much is that camera?'",
+          "target_sentence_ja": "そのカメラはいくらですか。",
+          "target_sentence_kana": "そのかめらはいくらですか。",
+          "target_sentence_romaji": "sono kamera wa ikura desu ka.",
+          "target_sentence_en": "How much is that camera?",
+          "correct_answer": "そのカメラはいくらですか。",
+          "options": [
+            "そのカメラはいくらですか。",
+            "あのカメラはいくらですか。",
+            "このカメラはいくらですか。",
+            "そのカメラは誰のですか。"
+          ],
+          "distractor_notes": {
+            "あのカメラはいくらですか。": "That over there.",
+            "このカメラはいくらですか。": "This camera.",
+            "そのカメラは誰のですか。": "Whose camera?"
+          },
+          "hint": "Pair 'そのカメラは' with 'いくらですか'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-040"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Pair 'そのカメラは' with 'いくらですか'.",
+          "default_diagnostic": "Pair 'そのカメラは' with 'いくらですか'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L1-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'This book is 1,000 yen.'",
+          "target_sentence_ja": "この本は千円です。",
+          "target_sentence_kana": "このほんはせんえんです。",
+          "target_sentence_romaji": "kono hon wa sen en desu.",
+          "target_sentence_en": "This book is 1,000 yen.",
+          "correct_answer": "この本は千円です。",
+          "options": [
+            "この本は千円です。",
+            "この本は百円です。",
+            "その本は千円です。",
+            "この本は五千円です。"
+          ],
+          "distractor_notes": {
+            "この本は百円です。": "100 yen.",
+            "その本は千円です。": "That book.",
+            "この本は五千円です。": "5,000 yen."
+          },
+          "hint": "1,000 is simply 千 (sen), not 一千.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-015",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-006-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "1,000 is simply 千 (sen), not 一千.",
+          "default_diagnostic": "1,000 is simply 千 (sen), not 一千."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-11-L2",
+      "lesson_number": 2,
+      "modality": "POLARITY_VARIATION",
+      "title": "Negating & Correcting Prices",
+      "xp_reward": 20,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-11-L2-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Negating & Correcting Prices",
+          "explanation": "Use 'ではありません' (formal) or 'じゃありません' (spoken) after '[Number] + 円' to deny or correct a price.",
+          "target_sentence_ja": "このノートは五百円ではありません。",
+          "target_sentence_kana": "こののーとはごひゃくえんではありません。",
+          "target_sentence_romaji": "kono nooto wa gohyaku en dewa arimasen.",
+          "target_sentence_en": "This notebook is not 500 yen.",
+          "hint": "Review the core grammar pattern for 'This notebook is not 500 yen.' (kono nooto wa gohyaku en dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Use 'ではありません' (formal) or 'じゃありません' (spoken) after '[Number] + 円' to deny or correct a price.",
+          "default_diagnostic": "Review the core grammar pattern for 'This notebook is not 500 yen.' (kono nooto wa gohyaku en dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L2-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match each negative or contrastive phrase with its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "千円ではありません",
+              "romaji": "sen en dewa arimasen",
+              "english": "is not 1,000 yen"
+            },
+            {
+              "id": "p2",
+              "japanese": "百円じゃありません",
+              "romaji": "hyaku en ja arimasen",
+              "english": "is not 100 yen"
+            },
+            {
+              "id": "p3",
+              "japanese": "いいえ、五百円です",
+              "romaji": "iie, gohyaku en desu",
+              "english": "no, it is 500 yen"
+            },
+            {
+              "id": "p4",
+              "japanese": "三千円じゃありません",
+              "romaji": "sanzen en ja arimasen",
+              "english": "is not 3,000 yen"
+            },
+            {
+              "id": "p5",
+              "japanese": "八百円ではありません",
+              "romaji": "happyaku en dewa arimasen",
+              "english": "is not 800 yen"
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-041",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-11-L2-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate: 'This bag is not 1,000 yen.'",
+          "target_sentence_ja": "この鞄は千円ではありません。",
+          "target_sentence_kana": "このかばんはせんえんではありません。",
+          "target_sentence_romaji": "kono kaban wa sen en dewa arimasen.",
+          "target_sentence_en": "This bag is not 1,000 yen.",
+          "correct_answer": "この鞄は千円ではありません。",
+          "options": [
+            "この鞄は千円ではありません。",
+            "この鞄は千円です。",
+            "この鞄は百円ではありません。",
+            "その鞄は千円ではありません。"
+          ],
+          "distractor_notes": {
+            "この鞄は千円です。": "Affirmative.",
+            "この鞄は百円ではありません。": "100 yen.",
+            "その鞄は千円ではありません。": "That bag."
+          },
+          "hint": "Place 'ではありません' after the price phrase.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-042",
+            "VOCAB-N5-043",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Place 'ではありません' after the price phrase.",
+          "default_diagnostic": "Place 'ではありません' after the price phrase."
+        },
+        {
+          "screen_id": "SCR-N5-11-L2-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate: 'That umbrella is not 500 yen.' (Spoken)",
+          "target_sentence_ja": "その傘は五百円じゃありません。",
+          "target_sentence_kana": "そのかさはごひゃくえんじゃありません。",
+          "target_sentence_romaji": "sono kasa wa gohyaku en ja arimasen.",
+          "target_sentence_en": "That umbrella is not 500 yen.",
+          "correct_answer": "その傘は五百円じゃありません。",
+          "options": [
+            "その傘は五百円じゃありません。",
+            "その傘は五百円です。",
+            "この傘は五百円じゃありません。",
+            "その傘は五千円じゃありません。"
+          ],
+          "distractor_notes": {
+            "その傘は五百円です。": "Affirmative.",
+            "この傘は五百円じゃありません。": "This.",
+            "その傘は五千円じゃありません。": "5,000 yen."
+          },
+          "hint": "Use spoken negative 'じゃありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-018",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Use spoken negative 'じゃありません'.",
+          "default_diagnostic": "Use spoken negative 'じゃありません'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L2-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Correct the price: 'No, this watch is not 3,000 yen.'",
+          "target_sentence_ja": "いいえ、この時計は三千円ではありません。",
+          "target_sentence_kana": "いいえ、このとけいはさんぜんえんではありません。",
+          "target_sentence_romaji": "iie, kono tokei wa sanzen en dewa arimasen.",
+          "target_sentence_en": "No, this watch is not 3,000 yen.",
+          "correct_answer": "いいえ、この時計は三千円ではありません。",
+          "options": [
+            "いいえ、この時計は三千円ではありません。",
+            "はい、この時計は三千円ではありません。",
+            "いいえ、この時計は三千円です。",
+            "いいえ、その時計は三千円ではありません。"
+          ],
+          "distractor_notes": {
+            "はい、この時計は三千円ではありません。": "Contradictory.",
+            "いいえ、この時計は三千円です。": "Contradictory.",
+            "いいえ、その時計は三千円ではありません。": "That watch."
+          },
+          "hint": "Begin negative correction with 'いいえ'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-019",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-011-V1",
+            "KANJI-N5-012-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Begin negative correction with 'いいえ'.",
+          "default_diagnostic": "Begin negative correction with 'いいえ'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L2-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in formal negative copula: 'This dictionary is not 2,000 yen.'",
+          "sentence_with_blank": "この辞書は二千円 [___] 。",
+          "target_sentence_ja": "この辞書は二千円ではありません。",
+          "target_sentence_kana": "このじしょはにせんえんではありません。",
+          "target_sentence_romaji": "kono jisho wa nisen en dewa arimasen.",
+          "target_sentence_en": "This dictionary is not 2,000 yen.",
+          "correct_answer": "ではありません",
+          "options": [
+            "ではありません",
+            "です",
+            "ですか",
+            "あります"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative.",
+            "ですか": "Question.",
+            "あります": "Existence."
+          },
+          "hint": "Use 'ではありません' for formal negation.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-017",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Use 'ではありません' for formal negation.",
+          "default_diagnostic": "Use 'ではありません' for formal negation."
+        },
+        {
+          "screen_id": "SCR-N5-11-L2-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in spoken negative copula: 'That notebook is not 300 yen.'",
+          "sentence_with_blank": "そのノートは三百円 [___] 。",
+          "target_sentence_ja": "そのノートは三百円じゃありません。",
+          "target_sentence_kana": "そののーとはさんびゃくえんじゃありません。",
+          "target_sentence_romaji": "sono nooto wa sanbyaku en ja arimasen.",
+          "target_sentence_en": "That notebook is not 300 yen.",
+          "correct_answer": "じゃありません",
+          "options": [
+            "じゃありません",
+            "です",
+            "でした",
+            "ます"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative.",
+            "でした": "Past.",
+            "ます": "Verb suffix."
+          },
+          "hint": "Spoken negative copula is 'じゃありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Spoken negative copula is 'じゃありません'.",
+          "default_diagnostic": "Spoken negative copula is 'じゃありません'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L2-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'dewa' in price negation:",
+          "sentence_with_blank": "あの鞄は五千円 [___] ありません。",
+          "target_sentence_ja": "あの鞄は五千円ではありません。",
+          "target_sentence_kana": "あのかばんはごせんえんではありません。",
+          "target_sentence_romaji": "ano kaban wa gosen en dewa arimasen.",
+          "target_sentence_en": "That bag over there is not 5,000 yen.",
+          "correct_answer": "では",
+          "options": [
+            "では",
+            "には",
+            "とは",
+            "へは"
+          ],
+          "distractor_notes": {
+            "には": "Location.",
+            "とは": "With.",
+            "へは": "Direction."
+          },
+          "hint": "Combine 'では' with 'ありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-042",
+            "VOCAB-N5-043",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Combine 'では' with 'ありません'.",
+          "default_diagnostic": "Combine 'では' with 'ありません'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L2-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'ja' in spoken price negation:",
+          "sentence_with_blank": "このペンは百円 [___] ありません。",
+          "target_sentence_ja": "このペンは百円じゃありません。",
+          "target_sentence_kana": "このぺんはひゃくえんじゃありません。",
+          "target_sentence_romaji": "kono pen wa hyaku en ja arimasen.",
+          "target_sentence_en": "This pen is not 100 yen.",
+          "correct_answer": "じゃ",
+          "options": [
+            "じゃ",
+            "では",
+            "は",
+            "の"
+          ],
+          "distractor_notes": {
+            "では": "Formal.",
+            "は": "Topic.",
+            "の": "Possessive."
+          },
+          "hint": "Spoken contraction of では is 'じゃ'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-016",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Spoken contraction of では is 'じゃ'.",
+          "default_diagnostic": "Spoken contraction of では is 'じゃ'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L2-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in denial interjection: 'No, it is 800 yen.'",
+          "sentence_with_blank": "[___]、八百円です。",
+          "target_sentence_ja": "いいえ、八百円です。",
+          "target_sentence_kana": "いいえ、はっぴゃくえんです。",
+          "target_sentence_romaji": "iie, happyaku en desu.",
+          "target_sentence_en": "No, it is 800 yen.",
+          "correct_answer": "いいえ",
+          "options": [
+            "いいえ",
+            "はい",
+            "いくら",
+            "どれ"
+          ],
+          "distractor_notes": {
+            "はい": "Yes.",
+            "いくら": "How much.",
+            "どれ": "Which."
+          },
+          "hint": "Use 'いいえ' to politely correct a price.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Use 'いいえ' to politely correct a price.",
+          "default_diagnostic": "Use 'いいえ' to politely correct a price."
+        },
+        {
+          "screen_id": "SCR-N5-11-L2-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the correct negative reply to 'これは六百円ですか':",
+          "target_sentence_ja": "いいえ、六百円じゃありません。",
+          "target_sentence_kana": "いいえ、ろっぴゃくえんじゃありません。",
+          "target_sentence_romaji": "iie, roppyaku en ja arimasen.",
+          "target_sentence_en": "No, it is not 600 yen.",
+          "correct_answer": "いいえ、六百円じゃありません。",
+          "options": [
+            "いいえ、六百円じゃありません。",
+            "はい、六百円じゃありません。",
+            "いいえ、六百円です。",
+            "はい、六千円です。"
+          ],
+          "distractor_notes": {
+            "はい、六百円じゃありません。": "Contradictory.",
+            "いいえ、六百円です。": "Contradictory.",
+            "はい、六千円です。": "Contradictory."
+          },
+          "hint": "Match 'いいえ' with 'じゃありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Match 'いいえ' with 'じゃありません'.",
+          "default_diagnostic": "Match 'いいえ' with 'じゃありません'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L2-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'That camera is not 8,000 yen.'",
+          "target_sentence_ja": "そのカメラは八千円ではありません。",
+          "target_sentence_kana": "そのかめらははっせんえんではありません。",
+          "target_sentence_romaji": "sono kamera wa hassen en dewa arimasen.",
+          "target_sentence_en": "That camera is not 8,000 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "その"
+            },
+            {
+              "id": "t2",
+              "text": "カメラ"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "八千円"
+            },
+            {
+              "id": "t5",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "その カメラ は 八千円 ではありません",
+            "その カメラ は 八千円 ではありません。",
+            "そのカメラは八千円ではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono kamera wa hassen en dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono kamera wa hassen en dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono kamera wa hassen en dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L2-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'This book is not 600 yen.'",
+          "target_sentence_ja": "この本は六百円じゃありません。",
+          "target_sentence_kana": "このほんはろっぴゃくえんじゃありません。",
+          "target_sentence_romaji": "kono hon wa roppyaku en ja arimasen.",
+          "target_sentence_en": "This book is not 600 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "この"
+            },
+            {
+              "id": "t2",
+              "text": "本"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "六百円"
+            },
+            {
+              "id": "t5",
+              "text": "じゃありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "この 本 は 六百円 じゃありません",
+            "この 本 は 六百円 じゃありません。",
+            "この本は六百円じゃありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono hon wa roppyaku en ja arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-015",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-006-V1",
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono hon wa roppyaku en ja arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono hon wa roppyaku en ja arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L2-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'That bag over there is not 2,000 yen.'",
+          "target_sentence_ja": "あの鞄は二千円ではありません。",
+          "target_sentence_kana": "あのかばんはにせんえんではありません。",
+          "target_sentence_romaji": "ano kaban wa nisen en dewa arimasen.",
+          "target_sentence_en": "That bag over there is not 2,000 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "あの"
+            },
+            {
+              "id": "t2",
+              "text": "鞄"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "二千円"
+            },
+            {
+              "id": "t5",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "あの 鞄 は 二千円 ではありません",
+            "あの 鞄 は 二千円 ではありません。",
+            "あの鞄は二千円ではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ano kaban wa nisen en dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-042",
+            "VOCAB-N5-043",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ano kaban wa nisen en dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ano kaban wa nisen en dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L2-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'This watch is not 5,000 yen.'",
+          "target_sentence_ja": "この時計は五千円じゃありません。",
+          "target_sentence_kana": "このとけいはごせんえんじゃありません。",
+          "target_sentence_romaji": "kono tokei wa gosen en ja arimasen.",
+          "target_sentence_en": "This watch is not 5,000 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "この"
+            },
+            {
+              "id": "t2",
+              "text": "時計"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "五千円"
+            },
+            {
+              "id": "t5",
+              "text": "じゃありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "この 時計 は 五千円 じゃありません",
+            "この 時計 は 五千円 じゃありません。",
+            "この時計は五千円じゃありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono tokei wa gosen en ja arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-019",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-011-V1",
+            "KANJI-N5-012-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono tokei wa gosen en ja arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono tokei wa gosen en ja arimasen.)."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-11-L3",
+      "lesson_number": 3,
+      "modality": "SYNTACTIC_ASSEMBLY",
+      "title": "SOV Price Sentence Assembly",
+      "xp_reward": 25,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-11-L3-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "SOV Price Sentence Assembly",
+          "explanation": "Assemble topic + item + は + price + 円 + です (+ か) in strict Japanese word order.",
+          "target_sentence_ja": "その時計はいくらですか。",
+          "target_sentence_kana": "そのとけいはいくらですか。",
+          "target_sentence_romaji": "sono tokei wa ikura desu ka.",
+          "target_sentence_en": "How much is that watch?",
+          "hint": "Review the core grammar pattern for 'How much is that watch?' (sono tokei wa ikura desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-019",
+            "VOCAB-N5-040"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-011-V1",
+            "KANJI-N5-012-V1"
+          ],
+          "grammar_explanation": "Assemble topic + item + は + price + 円 + です (+ か) in strict Japanese word order.",
+          "default_diagnostic": "Review the core grammar pattern for 'How much is that watch?' (sono tokei wa ikura desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L3-02",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'How much is this bag?'",
+          "target_sentence_ja": "この鞄はいくらですか。",
+          "target_sentence_kana": "このかばんはいくらですか。",
+          "target_sentence_romaji": "kono kaban wa ikura desu ka.",
+          "target_sentence_en": "How much is this bag?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "この"
+            },
+            {
+              "id": "t2",
+              "text": "鞄"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "いくら"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            },
+            {
+              "id": "t6",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "この 鞄 は いくら です か",
+            "この 鞄 は いくら です か。",
+            "この鞄はいくらですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono kaban wa ikura desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-040",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono kaban wa ikura desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono kaban wa ikura desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L3-03",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'This pen is 100 yen.'",
+          "target_sentence_ja": "このペンは百円です。",
+          "target_sentence_kana": "このぺんはひゃくえんです。",
+          "target_sentence_romaji": "kono pen wa hyaku en desu.",
+          "target_sentence_en": "This pen is 100 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "この"
+            },
+            {
+              "id": "t2",
+              "text": "ペン"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "百円"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "この ペン は 百円 です",
+            "この ペン は 百円 です。",
+            "このペンは百円です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono pen wa hyaku en desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-016",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono pen wa hyaku en desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono pen wa hyaku en desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L3-04",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'That umbrella is 500 yen.'",
+          "target_sentence_ja": "その傘は五百円です。",
+          "target_sentence_kana": "そのかさはごひゃくえんです。",
+          "target_sentence_romaji": "sono kasa wa gohyaku en desu.",
+          "target_sentence_en": "That umbrella is 500 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "その"
+            },
+            {
+              "id": "t2",
+              "text": "傘"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "五百円"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "その 傘 は 五百円 です",
+            "その 傘 は 五百円 です。",
+            "その傘は五百円です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono kasa wa gohyaku en desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-018",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono kasa wa gohyaku en desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono kasa wa gohyaku en desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L3-05",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'This dictionary is 2,000 yen.'",
+          "target_sentence_ja": "この辞書は二千円です。",
+          "target_sentence_kana": "このじしょはにせんえんです。",
+          "target_sentence_romaji": "kono jisho wa nisen en desu.",
+          "target_sentence_en": "This dictionary is 2,000 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "この"
+            },
+            {
+              "id": "t2",
+              "text": "辞書"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "二千円"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "この 辞書 は 二千円 です",
+            "この 辞書 は 二千円 です。",
+            "この辞書は二千円です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono jisho wa nisen en desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-017",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono jisho wa nisen en desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono jisho wa nisen en desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L3-06",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'How much is that camera over there?'",
+          "target_sentence_ja": "あのカメラはいくらですか。",
+          "target_sentence_kana": "あのかめらはいくらですか。",
+          "target_sentence_romaji": "ano kamera wa ikura desu ka.",
+          "target_sentence_en": "How much is that camera over there?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "あの"
+            },
+            {
+              "id": "t2",
+              "text": "カメラ"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "いくら"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            },
+            {
+              "id": "t6",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "あの カメラ は いくら です か",
+            "あの カメラ は いくら です か。",
+            "あのカメラはいくらですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ano kamera wa ikura desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-040"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ano kamera wa ikura desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ano kamera wa ikura desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L3-07",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'That watch is 3,000 yen.'",
+          "target_sentence_ja": "その時計は三千円です。",
+          "target_sentence_kana": "そのとけいはさんぜんえんです。",
+          "target_sentence_romaji": "sono tokei wa sanzen en desu.",
+          "target_sentence_en": "That watch is 3,000 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "その"
+            },
+            {
+              "id": "t2",
+              "text": "時計"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "三千円"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "その 時計 は 三千円 です",
+            "その 時計 は 三千円 です。",
+            "その時計は三千円です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono tokei wa sanzen en desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-019",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-011-V1",
+            "KANJI-N5-012-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono tokei wa sanzen en desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono tokei wa sanzen en desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L3-08",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'This book is 800 yen.'",
+          "target_sentence_ja": "この本は八百円です。",
+          "target_sentence_kana": "このほんははっぴゃくえんです。",
+          "target_sentence_romaji": "kono hon wa happyaku en desu.",
+          "target_sentence_en": "This book is 800 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "この"
+            },
+            {
+              "id": "t2",
+              "text": "本"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "八百円"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "この 本 は 八百円 です",
+            "この 本 は 八百円 です。",
+            "この本は八百円です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono hon wa happyaku en desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-015",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-006-V1",
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono hon wa happyaku en desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono hon wa happyaku en desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L3-09",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'My bag is 5,000 yen.'",
+          "target_sentence_ja": "私の鞄は五千円です。",
+          "target_sentence_kana": "わたしのかばんはごせんえんです。",
+          "target_sentence_romaji": "watashi no kaban wa gosen en desu.",
+          "target_sentence_en": "My bag is 5,000 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "の"
+            },
+            {
+              "id": "t3",
+              "text": "鞄"
+            },
+            {
+              "id": "t4",
+              "text": "は"
+            },
+            {
+              "id": "t5",
+              "text": "五千円"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            },
+            {
+              "id": "t7",
+              "text": "僕"
+            },
+            {
+              "id": "t8",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t7",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t8",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "私 の 鞄 は 五千円 です",
+            "私 の 鞄 は 五千円 です。",
+            "私の鞄は五千円です。",
+            "僕 の 鞄 は 五千円 です",
+            "僕 の 鞄 は 五千円 です。",
+            "僕の鞄は五千円です。",
+            "俺 の 鞄 は 五千円 です",
+            "俺 の 鞄 は 五千円 です。",
+            "俺の鞄は五千円です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (watashi no kaban wa gosen en desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-025",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (watashi no kaban wa gosen en desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (watashi no kaban wa gosen en desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L3-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'How much is that notebook?'",
+          "target_sentence_ja": "そのノートはいくらですか。",
+          "target_sentence_kana": "そののーとはいくらですか。",
+          "target_sentence_romaji": "sono nooto wa ikura desu ka.",
+          "target_sentence_en": "How much is that notebook?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "その"
+            },
+            {
+              "id": "t2",
+              "text": "ノート"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "いくら"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            },
+            {
+              "id": "t6",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "その ノート は いくら です か",
+            "その ノート は いくら です か。",
+            "そのノートはいくらですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono nooto wa ikura desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-040"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono nooto wa ikura desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono nooto wa ikura desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L3-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'That over there is 600 yen.'",
+          "target_sentence_ja": "あれは六百円です。",
+          "target_sentence_kana": "あれはろっぴゃくえんです。",
+          "target_sentence_romaji": "are wa roppyaku en desu.",
+          "target_sentence_en": "That over there is 600 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "あれ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "六百円"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "あれ は 六百円 です",
+            "あれ は 六百円 です。",
+            "あれは六百円です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (are wa roppyaku en desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-013",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (are wa roppyaku en desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (are wa roppyaku en desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L3-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'This is 300 yen.'",
+          "target_sentence_ja": "これは三百円です。",
+          "target_sentence_kana": "これはさんびゃくえんです。",
+          "target_sentence_romaji": "kore wa sanbyaku en desu.",
+          "target_sentence_en": "This is 300 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "これ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "三百円"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "これ は 三百円 です",
+            "これ は 三百円 です。",
+            "これは三百円です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kore wa sanbyaku en desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kore wa sanbyaku en desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kore wa sanbyaku en desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L3-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Is that bag 1,000 yen?'",
+          "target_sentence_ja": "その鞄は千円ですか。",
+          "target_sentence_kana": "そのかばんはせんえんですか。",
+          "target_sentence_romaji": "sono kaban wa sen en desu ka.",
+          "target_sentence_en": "Is that bag 1,000 yen?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "その"
+            },
+            {
+              "id": "t2",
+              "text": "鞄"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "千円"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            },
+            {
+              "id": "t6",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "その 鞄 は 千円 です か",
+            "その 鞄 は 千円 です か。",
+            "その鞄は千円ですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono kaban wa sen en desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-042",
+            "VOCAB-N5-043",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono kaban wa sen en desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (sono kaban wa sen en desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L3-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'My friend's watch is 8,000 yen.'",
+          "target_sentence_ja": "友達の時計は八千円です。",
+          "target_sentence_kana": "ともだちのとけいははっせんえんです。",
+          "target_sentence_romaji": "tomodachi no tokei wa hassen en desu.",
+          "target_sentence_en": "My friend's watch is 8,000 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "友達"
+            },
+            {
+              "id": "t2",
+              "text": "の"
+            },
+            {
+              "id": "t3",
+              "text": "時計"
+            },
+            {
+              "id": "t4",
+              "text": "は"
+            },
+            {
+              "id": "t5",
+              "text": "八千円"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "友達 の 時計 は 八千円 です",
+            "友達 の 時計 は 八千円 です。",
+            "友達の時計は八千円です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (tomodachi no tokei wa hassen en desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-019",
+            "VOCAB-N5-024",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-011-V1",
+            "KANJI-N5-012-V1",
+            "KANJI-N5-015-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (tomodachi no tokei wa hassen en desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (tomodachi no tokei wa hassen en desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L3-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'How much is this?'",
+          "target_sentence_ja": "これはいくらですか。",
+          "target_sentence_kana": "これはいくらですか。",
+          "target_sentence_romaji": "kore wa ikura desu ka.",
+          "target_sentence_en": "How much is this?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "これ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "いくら"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "これ は いくら です か",
+            "これ は いくら です か。",
+            "これはいくらですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kore wa ikura desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-011",
+            "VOCAB-N5-040"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kore wa ikura desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kore wa ikura desu ka.)."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-11-L4",
+      "lesson_number": 4,
+      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
+      "title": "Price & Currency Cloze Discrimination",
+      "xp_reward": 25,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-11-L4-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Price & Currency Cloze Discrimination",
+          "explanation": "Select the exact particle, interrogative (いくら), or currency counter (百/千/円) for each price sentence.",
+          "target_sentence_ja": "この本は五百円です。",
+          "target_sentence_kana": "このほんはごひゃくえんです。",
+          "target_sentence_romaji": "kono hon wa gohyaku en desu.",
+          "target_sentence_en": "This book is 500 yen.",
+          "hint": "Review the core grammar pattern for 'This book is 500 yen.' (kono hon wa gohyaku en desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-015",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-006-V1",
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Select the exact particle, interrogative (いくら), or currency counter (百/千/円) for each price sentence.",
+          "default_diagnostic": "Review the core grammar pattern for 'This book is 500 yen.' (kono hon wa gohyaku en desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L4-02",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 1: Ask the price of a bag:",
+          "sentence_with_blank": "この鞄は [___] ですか。",
+          "target_sentence_ja": "この鞄はいくらですか。",
+          "target_sentence_kana": "このかばんはいくらですか。",
+          "target_sentence_romaji": "kono kaban wa ikura desu ka.",
+          "target_sentence_en": "How much is this bag?",
+          "correct_answer": "いくら",
+          "options": [
+            "いくら",
+            "だれ",
+            "どこ",
+            "どれ"
+          ],
+          "distractor_notes": {
+            "だれ": "Who.",
+            "どこ": "Where.",
+            "どれ": "Which."
+          },
+          "hint": "Use 'いくら' for prices.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-040",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use 'いくら' for prices.",
+          "default_diagnostic": "Use 'いくら' for prices."
+        },
+        {
+          "screen_id": "SCR-N5-11-L4-03",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 2: Currency counter after 500:",
+          "sentence_with_blank": "その傘は五百 [___] です。",
+          "target_sentence_ja": "その傘は五百円です。",
+          "target_sentence_kana": "そのかさはごひゃくえんです。",
+          "target_sentence_romaji": "sono kasa wa gohyaku en desu.",
+          "target_sentence_en": "That umbrella is 500 yen.",
+          "correct_answer": "円",
+          "options": [
+            "円",
+            "人",
+            "時",
+            "分"
+          ],
+          "distractor_notes": {
+            "人": "People.",
+            "時": "Hour.",
+            "分": "Minute."
+          },
+          "hint": "Japanese yen counter is '円'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-018",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Japanese yen counter is '円'.",
+          "default_diagnostic": "Japanese yen counter is '円'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L4-04",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 3: Topic particle before price:",
+          "sentence_with_blank": "このノート [___] 二百円です。",
+          "target_sentence_ja": "このノートは二百円です。",
+          "target_sentence_kana": "こののーとはにひゃくえんです。",
+          "target_sentence_romaji": "kono nooto wa nihyaku en desu.",
+          "target_sentence_en": "This notebook is 200 yen.",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "の",
+            "を",
+            "に"
+          ],
+          "distractor_notes": {
+            "の": "Possessive.",
+            "を": "Object.",
+            "に": "Location."
+          },
+          "hint": "Mark the item being priced with topic particle 'は'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Mark the item being priced with topic particle 'は'.",
+          "default_diagnostic": "Mark the item being priced with topic particle 'は'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L4-05",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 4: Question particle at the end:",
+          "sentence_with_blank": "あの時計はいくらです [___] 。",
+          "target_sentence_ja": "あの時計はいくらですか。",
+          "target_sentence_kana": "あのとけいはいくらですか。",
+          "target_sentence_romaji": "ano tokei wa ikura desu ka.",
+          "target_sentence_en": "How much is that watch over there?",
+          "correct_answer": "か",
+          "options": [
+            "か",
+            "よ",
+            "ね",
+            "の"
+          ],
+          "distractor_notes": {
+            "よ": "Assertion.",
+            "ね": "Confirmation.",
+            "の": "Possessive."
+          },
+          "hint": "End price questions with 'か'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-019",
+            "VOCAB-N5-040"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-011-V1",
+            "KANJI-N5-012-V1"
+          ],
+          "grammar_explanation": "End price questions with 'か'.",
+          "default_diagnostic": "End price questions with 'か'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L4-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 5: Currency counter after 3,000:",
+          "sentence_with_blank": "この辞書は三千 [___] です。",
+          "target_sentence_ja": "この辞書は三千円です。",
+          "target_sentence_kana": "このじしょはさんぜんえんです。",
+          "target_sentence_romaji": "kono jisho wa sanzen en desu.",
+          "target_sentence_en": "This dictionary is 3,000 yen.",
+          "correct_answer": "円",
+          "options": [
+            "円",
+            "百",
+            "千",
+            "時"
+          ],
+          "distractor_notes": {
+            "百": "Hundred.",
+            "千": "Thousand.",
+            "時": "Hour."
+          },
+          "hint": "Attach '円' after the number.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-017",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Attach '円' after the number.",
+          "default_diagnostic": "Attach '円' after the number."
+        },
+        {
+          "screen_id": "SCR-N5-11-L4-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 6: Interrogative 'how much' for 'that':",
+          "sentence_with_blank": "それは [___] ですか。",
+          "target_sentence_ja": "それはいくらですか。",
+          "target_sentence_kana": "それはいくらですか。",
+          "target_sentence_romaji": "sore wa ikura desu ka.",
+          "target_sentence_en": "How much is that?",
+          "correct_answer": "いくら",
+          "options": [
+            "いくら",
+            "なん",
+            "どこ",
+            "いつ"
+          ],
+          "distractor_notes": {
+            "なん": "What.",
+            "どこ": "Where.",
+            "いつ": "When."
+          },
+          "hint": "Use 'いくら' to ask 'how much'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-012",
+            "VOCAB-N5-040"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use 'いくら' to ask 'how much'.",
+          "default_diagnostic": "Use 'いくら' to ask 'how much'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L4-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 7: Hundreds unit in 300 yen:",
+          "sentence_with_blank": "このペンは三 [___] 円です。",
+          "target_sentence_ja": "このペンは三百円です。",
+          "target_sentence_kana": "このぺんはさんびゃくえんです。",
+          "target_sentence_romaji": "kono pen wa sanbyaku en desu.",
+          "target_sentence_en": "This pen is 300 yen.",
+          "correct_answer": "百",
+          "options": [
+            "百",
+            "千",
+            "円",
+            "分"
+          ],
+          "distractor_notes": {
+            "千": "Thousand.",
+            "円": "Yen.",
+            "分": "Minute."
+          },
+          "hint": "Three hundred is 三百 (sanbyaku).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-016",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Three hundred is 三百 (sanbyaku).",
+          "default_diagnostic": "Three hundred is 三百 (sanbyaku)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L4-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 8: Thousands unit in 2,000 yen:",
+          "sentence_with_blank": "その鞄は二 [___] 円です。",
+          "target_sentence_ja": "その鞄は二千円です。",
+          "target_sentence_kana": "そのかばんはにせんえんです。",
+          "target_sentence_romaji": "sono kaban wa nisen en desu.",
+          "target_sentence_en": "That bag is 2,000 yen.",
+          "correct_answer": "千",
+          "options": [
+            "千",
+            "百",
+            "円",
+            "時"
+          ],
+          "distractor_notes": {
+            "百": "Hundred.",
+            "円": "Yen.",
+            "時": "Hour."
+          },
+          "hint": "Two thousand is 二千 (nisen).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-042",
+            "VOCAB-N5-043",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Two thousand is 二千 (nisen).",
+          "default_diagnostic": "Two thousand is 二千 (nisen)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L4-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 9: Topic particle after 'this camera':",
+          "sentence_with_blank": "このカメラ [___] 八千円です。",
+          "target_sentence_ja": "このカメラは八千円です。",
+          "target_sentence_kana": "このかめらははっせんえんです。",
+          "target_sentence_romaji": "kono kamera wa hassen en desu.",
+          "target_sentence_en": "This camera is 8,000 yen.",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "が",
+            "へ",
+            "で"
+          ],
+          "distractor_notes": {
+            "が": "Subject focus.",
+            "へ": "Direction.",
+            "で": "Means."
+          },
+          "hint": "Use 'は' to mark the topic item.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Use 'は' to mark the topic item.",
+          "default_diagnostic": "Use 'は' to mark the topic item."
+        },
+        {
+          "screen_id": "SCR-N5-11-L4-11",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 10: Possessive particle linking 'my' and 'bag':",
+          "sentence_with_blank": "私 [___] 鞄は五千円です。",
+          "target_sentence_ja": "私の鞄は五千円です。",
+          "target_sentence_kana": "わたしのかばんはごせんえんです。",
+          "target_sentence_romaji": "watashi no kaban wa gosen en desu.",
+          "target_sentence_en": "My bag is 5,000 yen.",
+          "correct_answer": "の",
+          "options": [
+            "の",
+            "は",
+            "も",
+            "か"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "も": "Also.",
+            "か": "Question."
+          },
+          "hint": "Link owner and item with 'の'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-025",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Link owner and item with 'の'.",
+          "default_diagnostic": "Link owner and item with 'の'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L4-12",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 11: Demonstrative adjective before 'book':",
+          "sentence_with_blank": "[___] 本は六百円です。",
+          "target_sentence_ja": "この本は六百円です。",
+          "target_sentence_kana": "このほんはろっぴゃくえんです。",
+          "target_sentence_romaji": "kono hon wa roppyaku en desu.",
+          "target_sentence_en": "This book is 600 yen.",
+          "correct_answer": "この",
+          "options": [
+            "この",
+            "これ",
+            "ここ",
+            "どれ"
+          ],
+          "distractor_notes": {
+            "これ": "Standalone.",
+            "ここ": "Here.",
+            "どれ": "Which."
+          },
+          "hint": "Before a noun like 本, use 'この'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-015",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-006-V1",
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Before a noun like 本, use 'この'.",
+          "default_diagnostic": "Before a noun like 本, use 'この'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L4-13",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 12: Additive particle 'also 100 yen':",
+          "sentence_with_blank": "そのペン [___] 百円です。",
+          "target_sentence_ja": "そのペンも百円です。",
+          "target_sentence_kana": "そのぺんもひゃくえんです。",
+          "target_sentence_romaji": "sono pen mo hyaku en desu.",
+          "target_sentence_en": "That pen is also 100 yen.",
+          "correct_answer": "も",
+          "options": [
+            "も",
+            "は",
+            "の",
+            "に"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "の": "Possessive.",
+            "に": "Location."
+          },
+          "hint": "Use 'も' to mean 'also'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-016",
+            "VOCAB-N5-033",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Use 'も' to mean 'also'.",
+          "default_diagnostic": "Use 'も' to mean 'also'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L4-14",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 13: Ask 'how many yen' politely:",
+          "sentence_with_blank": "その傘は何 [___] ですか。",
+          "target_sentence_ja": "その傘は何円ですか。",
+          "target_sentence_kana": "そのかさはなんえんですか。",
+          "target_sentence_romaji": "sono kasa wa nan en desu ka.",
+          "target_sentence_en": "How many yen is that umbrella?",
+          "correct_answer": "円",
+          "options": [
+            "円",
+            "時",
+            "人",
+            "本"
+          ],
+          "distractor_notes": {
+            "時": "Hour.",
+            "人": "Person.",
+            "本": "Book."
+          },
+          "hint": "Combine '何' + '円' (nan-en).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-018",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Combine '何' + '円' (nan-en).",
+          "default_diagnostic": "Combine '何' + '円' (nan-en)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L4-15",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 14: Copula ending a price statement:",
+          "sentence_with_blank": "この辞書は千五百円 [___] 。",
+          "target_sentence_ja": "この辞書は千五百円です。",
+          "target_sentence_kana": "このじしょはせんごひゃくえんです。",
+          "target_sentence_romaji": "kono jisho wa sen gohyaku en desu.",
+          "target_sentence_en": "This dictionary is 1,500 yen.",
+          "correct_answer": "です",
+          "options": [
+            "です",
+            "か",
+            "は",
+            "の"
+          ],
+          "distractor_notes": {
+            "か": "Question.",
+            "は": "Topic.",
+            "の": "Possessive."
+          },
+          "hint": "Close a polite price statement with 'です'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-017",
+            "VOCAB-N5-041",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Close a polite price statement with 'です'.",
+          "default_diagnostic": "Close a polite price statement with 'です'."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-11-L5",
+      "lesson_number": 5,
+      "modality": "MASTERY_CHALLENGE",
+      "title": "Node 11 Capstone Mastery Challenge",
+      "xp_reward": 30,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-11-L5-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Node 11 Mastery Synthesis",
+          "explanation": "Synthesize all Cluster 03 patterns from Node 11 across affirmative, negative, and interrogative frames.",
+          "target_sentence_ja": "すみません、あの時計はいくらですか。",
+          "target_sentence_kana": "すみません、あのとけいはいくらですか。",
+          "target_sentence_romaji": "sumimasen, ano tokei wa ikura desu ka.",
+          "target_sentence_en": "Excuse me, how much is that watch over there?",
+          "hint": "Review the core grammar pattern for 'Excuse me, how much is that watch over there?' (sumimasen, ano tokei wa ikura desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-019",
+            "VOCAB-N5-040"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-011-V1",
+            "KANJI-N5-012-V1"
+          ],
+          "grammar_explanation": "Synthesize all Cluster 03 patterns from Node 11 across affirmative, negative, and interrogative frames.",
+          "default_diagnostic": "Review the core grammar pattern for 'Excuse me, how much is that watch over there?' (sumimasen, ano tokei wa ikura desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L5-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Node 11 Mastery Match: Connect each Japanese sentence to its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "この鞄はいくらですか。",
+              "romaji": "kono kaban wa ikura desu ka.",
+              "english": "How much is this bag?"
+            },
+            {
+              "id": "p2",
+              "japanese": "三百円です。",
+              "romaji": "sanbyaku en desu.",
+              "english": "It is 300 yen."
+            },
+            {
+              "id": "p3",
+              "japanese": "八百円です。",
+              "romaji": "happyaku en desu.",
+              "english": "It is 800 yen."
+            },
+            {
+              "id": "p4",
+              "japanese": "三千円です。",
+              "romaji": "sanzen en desu.",
+              "english": "It is 3,000 yen."
+            },
+            {
+              "id": "p5",
+              "japanese": "八千円です。",
+              "romaji": "hassen en desu.",
+              "english": "It is 8,000 yen."
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-040",
+            "VOCAB-N5-041",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-11-L5-03",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Ask how much this bag is:",
+          "conversational_dialogue": {
+            "scenario": "At a stationery shop in Tokyo",
+            "partner_name": "Clerk",
+            "partner_speech_surface": "いらっしゃいませ。",
+            "partner_speech_kanji": "いらっしゃいませ。",
+            "partner_translation": "Welcome.",
+            "user_role_prompt": "Ask how much this bag is:"
+          },
+          "target_sentence_ja": "すみません、この鞄はいくらですか。",
+          "target_sentence_kana": "すみません、このかばんはいくらですか。",
+          "target_sentence_romaji": "sumimasen, kono kaban wa ikura desu ka.",
+          "target_sentence_en": "Excuse me, how much is this bag?",
+          "correct_answer": "すみません、この鞄はいくらですか。",
+          "options": [
+            "すみません、この鞄はいくらですか。",
+            "すみません、この鞄は誰のですか。",
+            "すみません、この鞄はどこですか。",
+            "すみません、この鞄は百円です。"
+          ],
+          "distractor_notes": {
+            "すみません、この鞄は誰のですか。": "Whose bag.",
+            "すみません、この鞄はどこですか。": "Where is it.",
+            "すみません、この鞄は百円です。": "Statement."
+          },
+          "hint": "Use 'いくらですか' to ask the price.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-040",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use 'いくらですか' to ask the price.",
+          "default_diagnostic": "Use 'いくらですか' to ask the price."
+        },
+        {
+          "screen_id": "SCR-N5-11-L5-04",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Reply that it is 2,500 yen:",
+          "conversational_dialogue": {
+            "scenario": "At a bookstore counter",
+            "partner_name": "Customer",
+            "partner_speech_surface": "このじしょはいくらですか。",
+            "partner_speech_kanji": "この辞書はいくらですか。",
+            "partner_translation": "How much is this dictionary?",
+            "user_role_prompt": "Reply that it is 2,500 yen:"
+          },
+          "target_sentence_ja": "二千五百円です。",
+          "target_sentence_kana": "にせんごひゃくえんです。",
+          "target_sentence_romaji": "nisen gohyaku en desu.",
+          "target_sentence_en": "It is 2,500 yen.",
+          "correct_answer": "二千五百円です。",
+          "options": [
+            "二千五百円です。",
+            "二百五十円です。",
+            "五千二百円です。",
+            "二千円じゃありません。"
+          ],
+          "distractor_notes": {
+            "二百五十円です。": "250 yen.",
+            "五千二百円です。": "5,200 yen.",
+            "二千円じゃありません。": "Not 2,000 yen."
+          },
+          "hint": "2,500 is 二千五百 (nisen gohyaku).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-017",
+            "VOCAB-N5-040",
+            "VOCAB-N5-041",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "2,500 is 二千五百 (nisen gohyaku).",
+          "default_diagnostic": "2,500 is 二千五百 (nisen gohyaku)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L5-05",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Deny politely and say it is 8,000 yen:",
+          "conversational_dialogue": {
+            "scenario": "Checking a watch price",
+            "partner_name": "Customer",
+            "partner_speech_surface": "あのとけいはさんぜんえんですか。",
+            "partner_speech_kanji": "あの時計は三千円ですか。",
+            "partner_translation": "Is that watch over there 3,000 yen?",
+            "user_role_prompt": "Deny politely and say it is 8,000 yen:"
+          },
+          "target_sentence_ja": "いいえ、八千円です。",
+          "target_sentence_kana": "いいえ、はっせんえんです。",
+          "target_sentence_romaji": "iie, hassen en desu.",
+          "target_sentence_en": "No, it is 8,000 yen.",
+          "correct_answer": "いいえ、八千円です。",
+          "options": [
+            "いいえ、八千円です。",
+            "はい、八千円です。",
+            "いいえ、八百円です。",
+            "いいえ、三千円です。"
+          ],
+          "distractor_notes": {
+            "はい、八千円です。": "Contradictory.",
+            "いいえ、八百円です。": "800 yen.",
+            "いいえ、三千円です。": "3,000 yen."
+          },
+          "hint": "8,000 yen is 八千円 (hassen-en).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-019",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-011-V1",
+            "KANJI-N5-012-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "8,000 yen is 八千円 (hassen-en).",
+          "default_diagnostic": "8,000 yen is 八千円 (hassen-en)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L5-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which reading is correct for 600 yen (六百円)?",
+          "target_sentence_ja": "六百円はろっぴゃくえんです。",
+          "target_sentence_kana": "ろっぴゃくえんはろっぴゃくえんです。",
+          "target_sentence_romaji": "roppyaku en wa roppyaku en desu.",
+          "target_sentence_en": "600 yen is read roppyaku-en.",
+          "correct_answer": "ろっぴゃくえん",
+          "options": [
+            "ろっぴゃくえん",
+            "ろくひゃくえん",
+            "ろくびゃくえん",
+            "ろっせんえん"
+          ],
+          "distractor_notes": {
+            "ろくひゃくえん": "Needs gemination.",
+            "ろくびゃくえん": "Incorrect voicing.",
+            "ろっせんえん": "6,000 yen."
+          },
+          "hint": "600 triggers gemination: ろっぴゃく.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "600 triggers gemination: ろっぴゃく.",
+          "default_diagnostic": "600 triggers gemination: ろっぴゃく."
+        },
+        {
+          "screen_id": "SCR-N5-11-L5-07",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which reading is correct for 3,000 yen (三千円)?",
+          "target_sentence_ja": "三千円はさんぜんえんです。",
+          "target_sentence_kana": "さんぜんえんはさんぜんえんです。",
+          "target_sentence_romaji": "sanzen en wa sanzen en desu.",
+          "target_sentence_en": "3,000 yen is read sanzen-en.",
+          "correct_answer": "さんぜんえん",
+          "options": [
+            "さんぜんえん",
+            "さんせんえん",
+            "さんびゃくえん",
+            "みっせんえん"
+          ],
+          "distractor_notes": {
+            "さんせんえん": "Needs rendaku voicing.",
+            "さんびゃくえん": "300 yen.",
+            "みっせんえん": "Invalid."
+          },
+          "hint": "3,000 triggers rendaku: さんぜん.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "3,000 triggers rendaku: さんぜん.",
+          "default_diagnostic": "3,000 triggers rendaku: さんぜん."
+        },
+        {
+          "screen_id": "SCR-N5-11-L5-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the price inquiry: 'How much is that camera?'",
+          "sentence_with_blank": "そのカメラは [___] ですか。",
+          "target_sentence_ja": "そのカメラはいくらですか。",
+          "target_sentence_kana": "そのかめらはいくらですか。",
+          "target_sentence_romaji": "sono kamera wa ikura desu ka.",
+          "target_sentence_en": "How much is that camera?",
+          "correct_answer": "いくら",
+          "options": [
+            "いくら",
+            "だれ",
+            "どこ",
+            "なん"
+          ],
+          "distractor_notes": {
+            "だれ": "Who.",
+            "どこ": "Where.",
+            "なん": "What."
+          },
+          "hint": "Price question word is 'いくら'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-040"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Price question word is 'いくら'.",
+          "default_diagnostic": "Price question word is 'いくら'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L5-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the negative price statement: 'This pen is not 500 yen.'",
+          "sentence_with_blank": "このペンは五百円 [___] 。",
+          "target_sentence_ja": "このペンは五百円ではありません。",
+          "target_sentence_kana": "このぺんはごひゃくえんではありません。",
+          "target_sentence_romaji": "kono pen wa gohyaku en dewa arimasen.",
+          "target_sentence_en": "This pen is not 500 yen.",
+          "correct_answer": "ではありません",
+          "options": [
+            "ではありません",
+            "です",
+            "ですか",
+            "あります"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative.",
+            "ですか": "Question.",
+            "あります": "Existence."
+          },
+          "hint": "Use 'ではありません' to negate.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-016",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Use 'ではありません' to negate.",
+          "default_diagnostic": "Use 'ではありません' to negate."
+        },
+        {
+          "screen_id": "SCR-N5-11-L5-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery Assembly: 'This book is 1,000 yen.'",
+          "target_sentence_ja": "この本は千円です。",
+          "target_sentence_kana": "このほんはせんえんです。",
+          "target_sentence_romaji": "kono hon wa sen en desu.",
+          "target_sentence_en": "This book is 1,000 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "この"
+            },
+            {
+              "id": "t2",
+              "text": "本"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "千円"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "この 本 は 千円 です",
+            "この 本 は 千円 です。",
+            "この本は千円です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono hon wa sen en desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-015",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-006-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono hon wa sen en desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (kono hon wa sen en desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L5-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery Assembly: 'That umbrella over there is 600 yen.'",
+          "target_sentence_ja": "あの傘は六百円です。",
+          "target_sentence_kana": "あのかさはろっぴゃくえんです。",
+          "target_sentence_romaji": "ano kasa wa roppyaku en desu.",
+          "target_sentence_en": "That umbrella over there is 600 yen.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "あの"
+            },
+            {
+              "id": "t2",
+              "text": "傘"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "六百円"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "あの 傘 は 六百円 です",
+            "あの 傘 は 六百円 です。",
+            "あの傘は六百円です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ano kasa wa roppyaku en desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-018",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ano kasa wa roppyaku en desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula/verb (ano kasa wa roppyaku en desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-11-L5-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'My friend's bag is 5,000 yen.'",
+          "target_sentence_ja": "友達の鞄は五千円です。",
+          "target_sentence_kana": "ともだちのかばんはごせんえんです。",
+          "target_sentence_romaji": "tomodachi no kaban wa gosen en desu.",
+          "target_sentence_en": "My friend's bag is 5,000 yen.",
+          "correct_answer": "友達の鞄は五千円です。",
+          "options": [
+            "友達の鞄は五千円です。",
+            "友達の鞄は五百円です。",
+            "私の鞄は五千円です。",
+            "友達は五千円です。"
+          ],
+          "distractor_notes": {
+            "友達の鞄は五百円です。": "500 yen.",
+            "私の鞄は五千円です。": "My bag.",
+            "友達は五千円です。": "Friend is 5,000 yen."
+          },
+          "hint": "Combine '友達の鞄' + 'は' + '五千円です'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-024",
+            "VOCAB-N5-042",
+            "VOCAB-N5-043",
+            "VOCAB-N5-044"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-015-V1",
+            "KANJI-N5-022-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Combine '友達の鞄' + 'は' + '五千円です'.",
+          "default_diagnostic": "Combine '友達の鞄' + 'は' + '五千円です'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L5-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'This notebook is also 200 yen.'",
+          "target_sentence_ja": "このノートも二百円です。",
+          "target_sentence_kana": "こののーともにひゃくえんです。",
+          "target_sentence_romaji": "kono nooto mo nihyaku en desu.",
+          "target_sentence_en": "This notebook is also 200 yen.",
+          "correct_answer": "このノートも二百円です。",
+          "options": [
+            "このノートも二百円です。",
+            "このノートは二百円です。",
+            "このノートも二千円です。",
+            "そのノートも二百円です。"
+          ],
+          "distractor_notes": {
+            "このノートは二百円です。": "Lacks 'also'.",
+            "このノートも二千円です。": "2,000 yen.",
+            "そのノートも二百円です。": "That notebook."
+          },
+          "hint": "Use additive particle 'も' for 'also'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-033",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Use additive particle 'も' for 'also'.",
+          "default_diagnostic": "Use additive particle 'も' for 'also'."
+        },
+        {
+          "screen_id": "SCR-N5-11-L5-14",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Confirm that yes, it is 800 yen:",
+          "conversational_dialogue": {
+            "scenario": "Confirming a price with a friend",
+            "partner_name": "Friend",
+            "partner_speech_surface": "このかさははっぴゃくえんですか。",
+            "partner_speech_kanji": "この傘は八百円ですか。",
+            "partner_translation": "Is this umbrella 800 yen?",
+            "user_role_prompt": "Confirm that yes, it is 800 yen:"
+          },
+          "target_sentence_ja": "はい、八百円です。",
+          "target_sentence_kana": "はい、はっぴゃくえんです。",
+          "target_sentence_romaji": "hai, happyaku en desu.",
+          "target_sentence_en": "Yes, it is 800 yen.",
+          "correct_answer": "はい、八百円です。",
+          "options": [
+            "はい、八百円です。",
+            "いいえ、八百円です。",
+            "はい、八千円です。",
+            "はい、八百円じゃありません。"
+          ],
+          "distractor_notes": {
+            "いいえ、八百円です。": "Contradictory.",
+            "はい、八千円です。": "8,000 yen.",
+            "はい、八百円じゃありません。": "Negative."
+          },
+          "hint": "Confirm with 'はい、八百円です。'",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-008",
+            "VOCAB-N5-018",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Confirm with 'はい、八百円です。'",
+          "default_diagnostic": "Confirm with 'はい、八百円です。'"
+        },
+        {
+          "screen_id": "SCR-N5-11-L5-15",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Ask how much this dictionary is:",
+          "conversational_dialogue": {
+            "scenario": "Asking about a second item",
+            "partner_name": "Clerk",
+            "partner_speech_surface": "そのぺんはひゃくえんです。",
+            "partner_speech_kanji": "そのペンは百円です。",
+            "partner_translation": "That pen is 100 yen.",
+            "user_role_prompt": "Ask how much this dictionary is:"
+          },
+          "target_sentence_ja": "この辞書はいくらですか。",
+          "target_sentence_kana": "このじしょはいくらですか。",
+          "target_sentence_romaji": "kono jisho wa ikura desu ka.",
+          "target_sentence_en": "How much is this dictionary?",
+          "correct_answer": "この辞書はいくらですか。",
+          "options": [
+            "この辞書はいくらですか。",
+            "この辞書は百円ですか。",
+            "この辞書はどこですか。",
+            "この辞書は私のです。"
+          ],
+          "distractor_notes": {
+            "この辞書は百円ですか。": "Yes/no question.",
+            "この辞書はどこですか。": "Where.",
+            "この辞書は私のです。": "Mine."
+          },
+          "hint": "Ask price with 'いくらですか'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-016",
+            "VOCAB-N5-017",
+            "VOCAB-N5-040",
+            "VOCAB-N5-041",
+            "VOCAB-N5-043"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-021-V1",
+            "KANJI-N5-023-V1"
+          ],
+          "grammar_explanation": "Ask price with 'いくらですか'.",
+          "default_diagnostic": "Ask price with 'いくらですか'."
+        }
+      ]
+    }
+  ]
+}

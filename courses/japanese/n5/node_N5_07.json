@@ -1,0 +1,3425 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "curriculum_nodes_box",
+  "hive_document_key": "N5-NODE-07",
+  "batch_number": 2,
+  "node_id": "N5-NODE-07",
+  "slug": "spatial-coordinates-koko-soko-asoko-doko",
+  "title": "Spatial Coordinates & Locations (ここ, そこ, あそこ, どこ)",
+  "jlpt_level": "N5",
+  "tier_level": 1,
+  "display_order": 7,
+  "is_conversation_milestone_lab": false,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "latin_subtext_config": {
+    "supports_romaji_ruby_overlay": true,
+    "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
+    "default_enabled": true
+  },
+  "prerequisites": [
+    "N5-NODE-06"
+  ],
+  "pacing": {
+    "pedagogical_focus": "Three-way spatial deictic pronouns (ここ/そこ/あそこ) and location inquiries (どこですか).",
+    "estimated_completion_minutes": 15,
+    "base_xp_reward": 120,
+    "mastery_threshold_reps": 12,
+    "review_intervals_hours": [
+      4,
+      12,
+      24,
+      72,
+      168
+    ]
+  },
+  "grammar_summary": {
+    "rule_id": "N5-R02-02",
+    "name": "Spatial Demonstrative Pronouns",
+    "syntax_pattern": "[Entity] は [ここ / そこ / あそこ / どこ] です",
+    "explanation": "Identifies the physical location of places, objects, and people in polite discourse.",
+    "particle_mechanics": "Place pronouns function as nouns and take topic particle は or copula です directly."
+  },
+  "core_vocabulary": [
+    {
+      "vocab_id": "VOCAB-N5-027",
+      "surface_text": "ここ",
+      "kanji": null,
+      "romaji": "koko",
+      "english": "here (near speaker)",
+      "part_of_speech": "pronoun",
+      "pitch_accent": "0 (heiban)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-028",
+      "surface_text": "そこ",
+      "kanji": null,
+      "romaji": "soko",
+      "english": "there (near listener)",
+      "part_of_speech": "pronoun",
+      "pitch_accent": "0 (heiban)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-029",
+      "surface_text": "あそこ",
+      "kanji": null,
+      "romaji": "asoko",
+      "english": "over there (distant)",
+      "part_of_speech": "pronoun",
+      "pitch_accent": "0 (heiban)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-030",
+      "surface_text": "どこ",
+      "kanji": null,
+      "romaji": "doko",
+      "english": "where",
+      "part_of_speech": "pronoun",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-031",
+      "surface_text": "きょうしつ",
+      "kanji": "教室",
+      "romaji": "kyoushitsu",
+      "english": "classroom",
+      "part_of_speech": "noun",
+      "pitch_accent": "0 (heiban)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-032",
+      "surface_text": "としょかん",
+      "kanji": "図書館",
+      "romaji": "toshokan",
+      "english": "library",
+      "part_of_speech": "noun",
+      "pitch_accent": "2 (nakadaka)"
+    }
+  ],
+  "unlocked_kanji_variants": [
+    {
+      "kanji_id": "KANJI-N5-002",
+      "kanji_char": "学",
+      "stroke_count": 8,
+      "radical": "子",
+      "unlock_node_id": "N5-NODE-07",
+      "variant_id": "KANJI-N5-002-V2",
+      "reading_type": "onyomi",
+      "reading_kana": "がっ (学校)",
+      "reading_romaji": "gakkou",
+      "variant_meaning": "geminated compound reading in 学校 (school)",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-031-SCH",
+          "kanji": "学校",
+          "kana": "がっこう",
+          "romaji": "gakkou",
+          "english": "school"
+        }
+      ],
+      "locked_future_variants": [
+        {
+          "variant_id": "KANJI-N5-002-V3",
+          "reading_kana": "まな.ぶ",
+          "reading_romaji": "manabu",
+          "reading_type": "kunyomi",
+          "unlocks_at_node": "N5-NODE-51"
+        }
+      ],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-016",
+      "kanji_char": "校",
+      "stroke_count": 10,
+      "radical": "木",
+      "unlock_node_id": "N5-NODE-07",
+      "variant_id": "KANJI-N5-016-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "こう",
+      "reading_romaji": "kou",
+      "variant_meaning": "school building suffix (学校)",
+      "unlocked_compound_words": [
+        {
+          "vocab_id": "VOCAB-N5-031-SCH",
+          "kanji": "学校",
+          "kana": "がっこう",
+          "romaji": "gakkou",
+          "english": "school"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    }
+  ],
+  "mistake_loop_config": {
+    "requeue_on_error": true,
+    "show_diagnostic_explanation_on_strike_1_and_2": true,
+    "show_hint_on_strike_1_and_2": true,
+    "solution_reveal_strike_threshold": 3,
+    "requeue_after_solution_reveal": true,
+    "increment_word_accuracy_if_solution_revealed": false
+  },
+  "lessons": [
+    {
+      "lesson_id": "N5-NODE-07-L1",
+      "lesson_number": 1,
+      "modality": "INTRO_RAW_SYNTAX",
+      "title": "Spatial Deixis: ここ / そこ / あそこ / どこ",
+      "xp_reward": 20,
+      "total_screens": 15,
+      "new_vocabulary": [
+        {
+          "vocab_id": "VOCAB-N5-027",
+          "surface_text": "ここ",
+          "kanji": null,
+          "romaji": "koko",
+          "english": "here (near speaker)",
+          "part_of_speech": "pronoun",
+          "pitch_accent": "0 (heiban)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-028",
+          "surface_text": "そこ",
+          "kanji": null,
+          "romaji": "soko",
+          "english": "there (near listener)",
+          "part_of_speech": "pronoun",
+          "pitch_accent": "0 (heiban)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-029",
+          "surface_text": "あそこ",
+          "kanji": null,
+          "romaji": "asoko",
+          "english": "over there (distant)",
+          "part_of_speech": "pronoun",
+          "pitch_accent": "0 (heiban)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-030",
+          "surface_text": "どこ",
+          "kanji": null,
+          "romaji": "doko",
+          "english": "where",
+          "part_of_speech": "pronoun",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-031",
+          "surface_text": "きょうしつ",
+          "kanji": "教室",
+          "romaji": "kyoushitsu",
+          "english": "classroom",
+          "part_of_speech": "noun",
+          "pitch_accent": "0 (heiban)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-032",
+          "surface_text": "としょかん",
+          "kanji": "図書館",
+          "romaji": "toshokan",
+          "english": "library",
+          "part_of_speech": "noun",
+          "pitch_accent": "2 (nakadaka)"
+        }
+      ],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-07-L1-01",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-027",
+          "headline": "New Word: ここ",
+          "explanation": "Core N5 vocabulary: 'here (near speaker)' (koko).",
+          "target_sentence_ja": "ここ",
+          "target_sentence_kana": "ここ",
+          "target_sentence_romaji": "koko",
+          "target_sentence_en": "here (near speaker)",
+          "vocab_refs": [
+            "VOCAB-N5-027"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Core N5 vocabulary: 'here (near speaker)' (koko).",
+          "default_diagnostic": "Core N5 vocabulary: 'here (near speaker)' (koko)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L1-02",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-028",
+          "headline": "New Word: そこ",
+          "explanation": "Core N5 vocabulary: 'there (near listener)' (soko).",
+          "target_sentence_ja": "そこ",
+          "target_sentence_kana": "そこ",
+          "target_sentence_romaji": "soko",
+          "target_sentence_en": "there (near listener)",
+          "vocab_refs": [
+            "VOCAB-N5-028"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Core N5 vocabulary: 'there (near listener)' (soko).",
+          "default_diagnostic": "Core N5 vocabulary: 'there (near listener)' (soko)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L1-03",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-029",
+          "headline": "New Word: あそこ",
+          "explanation": "Core N5 vocabulary: 'over there (distant)' (asoko).",
+          "target_sentence_ja": "あそこ",
+          "target_sentence_kana": "あそこ",
+          "target_sentence_romaji": "asoko",
+          "target_sentence_en": "over there (distant)",
+          "vocab_refs": [
+            "VOCAB-N5-029"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Core N5 vocabulary: 'over there (distant)' (asoko).",
+          "default_diagnostic": "Core N5 vocabulary: 'over there (distant)' (asoko)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L1-04",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-030",
+          "headline": "New Word: どこ",
+          "explanation": "Core N5 vocabulary: 'where' (doko).",
+          "target_sentence_ja": "どこ",
+          "target_sentence_kana": "どこ",
+          "target_sentence_romaji": "doko",
+          "target_sentence_en": "where",
+          "vocab_refs": [
+            "VOCAB-N5-030"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Core N5 vocabulary: 'where' (doko).",
+          "default_diagnostic": "Core N5 vocabulary: 'where' (doko)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L1-05",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-031",
+          "headline": "New Word: きょうしつ (教室)",
+          "explanation": "Core N5 vocabulary: 'classroom' (kyoushitsu).",
+          "target_sentence_ja": "教室",
+          "target_sentence_kana": "きょうしつ",
+          "target_sentence_romaji": "kyoushitsu",
+          "target_sentence_en": "classroom",
+          "vocab_refs": [
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Core N5 vocabulary: 'classroom' (kyoushitsu).",
+          "default_diagnostic": "Core N5 vocabulary: 'classroom' (kyoushitsu)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L1-06",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-032",
+          "headline": "New Word: としょかん (図書館)",
+          "explanation": "Core N5 vocabulary: 'library' (toshokan).",
+          "target_sentence_ja": "図書館",
+          "target_sentence_kana": "としょかん",
+          "target_sentence_romaji": "toshokan",
+          "target_sentence_en": "library",
+          "vocab_refs": [
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Core N5 vocabulary: 'library' (toshokan).",
+          "default_diagnostic": "Core N5 vocabulary: 'library' (toshokan)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L1-07",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Spatial Deixis: ここ / そこ / あそこ / どこ",
+          "explanation": "ここ (here near me), そこ (there near you), あそこ (over there), and どこ (where) identify locations.",
+          "target_sentence_ja": "ここは教室です。",
+          "target_sentence_kana": "ここはきょうしつです。",
+          "target_sentence_romaji": "koko wa kyoushitsu desu.",
+          "target_sentence_en": "Here is the classroom.",
+          "hint": "Review the core grammar pattern for 'Here is the classroom.' (koko wa kyoushitsu desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "ここ (here near me), そこ (there near you), あそこ (over there), and どこ (where) identify locations.",
+          "default_diagnostic": "Review the core grammar pattern for 'Here is the classroom.' (koko wa kyoushitsu desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L1-08",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match each Japanese term with its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "ここ",
+              "romaji": "koko",
+              "english": "here (near speaker)"
+            },
+            {
+              "id": "p2",
+              "japanese": "そこ",
+              "romaji": "soko",
+              "english": "there (near listener)"
+            },
+            {
+              "id": "p3",
+              "japanese": "あそこ",
+              "romaji": "asoko",
+              "english": "over there (distant)"
+            },
+            {
+              "id": "p4",
+              "japanese": "どこ",
+              "romaji": "doko",
+              "english": "where (interrogative)"
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-028",
+            "VOCAB-N5-029",
+            "VOCAB-N5-030"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-07-L1-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'There is the classroom.'",
+          "target_sentence_ja": "そこは教室です。",
+          "target_sentence_kana": "そこはきょうしつです。",
+          "target_sentence_romaji": "soko wa kyoushitsu desu.",
+          "target_sentence_en": "There is the classroom.",
+          "correct_answer": "そこは教室です。",
+          "options": [
+            "そこは教室です。",
+            "ここは教室です。",
+            "それは教室です。",
+            "そこは図書館です。"
+          ],
+          "distractor_notes": {
+            "ここは教室です。": "Here.",
+            "それは教室です。": "Thing pronoun.",
+            "そこは図書館です。": "Library."
+          },
+          "hint": "Use spatial pronoun 'そこ' for 'there (near listener)'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-028",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use spatial pronoun 'そこ' for 'there (near listener)'.",
+          "default_diagnostic": "Use spatial pronoun 'そこ' for 'there (near listener)'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L1-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Where is the library?'",
+          "target_sentence_ja": "図書館はどこですか。",
+          "target_sentence_kana": "としょかんはどこですか。",
+          "target_sentence_romaji": "toshokan wa doko desu ka.",
+          "target_sentence_en": "Where is the library?",
+          "correct_answer": "図書館はどこですか。",
+          "options": [
+            "図書館はどこですか。",
+            "図書館はどれですか。",
+            "図書館は誰ですか。",
+            "教室はどこですか。"
+          ],
+          "distractor_notes": {
+            "図書館はどれですか。": "Which one?",
+            "図書館は誰ですか。": "Who?",
+            "教室はどこですか。": "Classroom."
+          },
+          "hint": "Use 'どこ' to ask 'where'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-030",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use 'どこ' to ask 'where'.",
+          "default_diagnostic": "Use 'どこ' to ask 'where'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L1-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'The library is over there.'",
+          "target_sentence_ja": "図書館はあそこです。",
+          "target_sentence_kana": "としょかんはあそこです。",
+          "target_sentence_romaji": "toshokan wa asoko desu.",
+          "target_sentence_en": "The library is over there.",
+          "correct_answer": "図書館はあそこです。",
+          "options": [
+            "図書館はあそこです。",
+            "図書館はここです。",
+            "図書館はそこです。",
+            "図書館はどこですか。"
+          ],
+          "distractor_notes": {
+            "図書館はここです。": "Here.",
+            "図書館はそこです。": "There near you.",
+            "図書館はどこですか。": "Where is it?"
+          },
+          "hint": "'あそこ' refers to a distant location ('over there').",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-029",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "'あそこ' refers to a distant location ('over there').",
+          "default_diagnostic": "'あそこ' refers to a distant location ('over there')."
+        },
+        {
+          "screen_id": "SCR-N5-07-L1-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Where is the classroom?'",
+          "target_sentence_ja": "教室はどこですか。",
+          "target_sentence_kana": "きょうしつはどこですか。",
+          "target_sentence_romaji": "kyoushitsu wa doko desu ka.",
+          "target_sentence_en": "Where is the classroom?",
+          "correct_answer": "教室はどこですか。",
+          "options": [
+            "教室はどこですか。",
+            "教室はここです。",
+            "図書館はどこですか。",
+            "教室はどれですか。"
+          ],
+          "distractor_notes": {
+            "教室はここです。": "Statement.",
+            "図書館はどこですか。": "Library.",
+            "教室はどれですか。": "Which object?"
+          },
+          "hint": "Use '教室はどこですか' to ask for the classroom's location.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-030",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use '教室はどこですか' to ask for the classroom's location.",
+          "default_diagnostic": "Use '教室はどこですか' to ask for the classroom's location."
+        },
+        {
+          "screen_id": "SCR-N5-07-L1-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'There is the university library.'",
+          "target_sentence_ja": "そこは大学の図書館です。",
+          "target_sentence_kana": "そこはだいがくのとしょかんです。",
+          "target_sentence_romaji": "soko wa daigaku no toshokan desu.",
+          "target_sentence_en": "There is the university library.",
+          "correct_answer": "そこは大学の図書館です。",
+          "options": [
+            "そこは大学の図書館です。",
+            "ここは大学の図書館です。",
+            "そこは大学の教室です。",
+            "あれは大学の図書館です。"
+          ],
+          "distractor_notes": {
+            "ここは大学の図書館です。": "Here.",
+            "そこは大学の教室です。": "Classroom.",
+            "あれは大学の図書館です。": "Object pronoun."
+          },
+          "hint": "Match 'そこは' with '大学の図書館です'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-022",
+            "VOCAB-N5-028",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1"
+          ],
+          "grammar_explanation": "Match 'そこは' with '大学の図書館です'.",
+          "default_diagnostic": "Match 'そこは' with '大学の図書館です'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L1-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Over there is the Japanese classroom.'",
+          "target_sentence_ja": "あそこは日本語の教室です。",
+          "target_sentence_kana": "あそこはにほんごのきょうしつです。",
+          "target_sentence_romaji": "asoko wa nihongo no kyoushitsu desu.",
+          "target_sentence_en": "Over there is the Japanese classroom.",
+          "correct_answer": "あそこは日本語の教室です。",
+          "options": [
+            "あそこは日本語の教室です。",
+            "ここは日本語の教室です。",
+            "あれは日本語の教室です。",
+            "あそこは図書館です。"
+          ],
+          "distractor_notes": {
+            "ここは日本語の教室です。": "Here.",
+            "あれは日本語の教室です。": "Thing pronoun.",
+            "あそこは図書館です。": "Library."
+          },
+          "hint": "Use 'あそこ' for a distant place.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-029",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1"
+          ],
+          "grammar_explanation": "Use 'あそこ' for a distant place.",
+          "default_diagnostic": "Use 'あそこ' for a distant place."
+        },
+        {
+          "screen_id": "SCR-N5-07-L1-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'Where is Professor Tanaka?'",
+          "target_sentence_ja": "田中先生はどこですか。",
+          "target_sentence_kana": "たなかせんせいはどこですか。",
+          "target_sentence_romaji": "tanaka sensei wa doko desu ka.",
+          "target_sentence_en": "Where is Professor Tanaka?",
+          "correct_answer": "田中先生はどこですか。",
+          "options": [
+            "田中先生はどこですか。",
+            "田中先生は誰ですか。",
+            "田中先生はここです。",
+            "スミスさんはどこですか。"
+          ],
+          "distractor_notes": {
+            "田中先生は誰ですか。": "Who?",
+            "田中先生はここです。": "Here.",
+            "スミスさんはどこですか。": "Smith."
+          },
+          "hint": "Use 'どこですか' to ask where someone is.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-006",
+            "VOCAB-N5-030"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "Use 'どこですか' to ask where someone is.",
+          "default_diagnostic": "Use 'どこですか' to ask where someone is."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-07-L2",
+      "lesson_number": 2,
+      "modality": "POLARITY_VARIATION",
+      "title": "Negative Spatial Statements: [Place] ではありません",
+      "xp_reward": 20,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-07-L2-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Negative Spatial Statements: [Place] ではありません",
+          "explanation": "To state that an entity is not at a location or a place is not X, append ではありません or じゃありません.",
+          "target_sentence_ja": "事務所はここではありません。",
+          "target_sentence_kana": "じむしょはここではありません。",
+          "target_sentence_romaji": "jimusho wa koko dewa arimasen.",
+          "target_sentence_en": "The office is not here.",
+          "hint": "Review the core grammar pattern for 'The office is not here.' (jimusho wa koko dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "To state that an entity is not at a location or a place is not X, append ではありません or じゃありません.",
+          "default_diagnostic": "Review the core grammar pattern for 'The office is not here.' (jimusho wa koko dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L2-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match each negative or contrastive phrase with its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "ここです",
+              "romaji": "koko desu",
+              "english": "It is here"
+            },
+            {
+              "id": "p2",
+              "japanese": "ここではありません",
+              "romaji": "koko dewa arimasen",
+              "english": "It is not here"
+            },
+            {
+              "id": "p3",
+              "japanese": "そこじゃありません",
+              "romaji": "soko ja arimasen",
+              "english": "It is not there (spoken)"
+            },
+            {
+              "id": "p4",
+              "japanese": "どこですか",
+              "romaji": "doko desu ka",
+              "english": "Where is it?"
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-028",
+            "VOCAB-N5-030"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-07-L2-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate: 'The classroom is not here.' (Formal)",
+          "target_sentence_ja": "教室はここではありません。",
+          "target_sentence_kana": "きょうしつはここではありません。",
+          "target_sentence_romaji": "kyoushitsu wa koko dewa arimasen.",
+          "target_sentence_en": "The classroom is not here.",
+          "correct_answer": "教室はここではありません。",
+          "options": [
+            "教室はここではありません。",
+            "教室はここです。",
+            "教室はそこではありません。",
+            "図書館はここではありません。"
+          ],
+          "distractor_notes": {
+            "教室はここです。": "Affirmative.",
+            "教室はそこではありません。": "There.",
+            "図書館はここではありません。": "Library."
+          },
+          "hint": "Negate 'ここ' with 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Negate 'ここ' with 'ではありません'.",
+          "default_diagnostic": "Negate 'ここ' with 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L2-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate: 'The library is not over there.' (Spoken)",
+          "target_sentence_ja": "図書館はあそこじゃありません。",
+          "target_sentence_kana": "としょかんはあそこじゃありません。",
+          "target_sentence_romaji": "toshokan wa asoko ja arimasen.",
+          "target_sentence_en": "The library is not over there.",
+          "correct_answer": "図書館はあそこじゃありません。",
+          "options": [
+            "図書館はあそこじゃありません。",
+            "図書館はあそこです。",
+            "図書館はここじゃありません。",
+            "教室はあそこじゃありません。"
+          ],
+          "distractor_notes": {
+            "図書館はあそこです。": "Affirmative.",
+            "図書館はここじゃありません。": "Here.",
+            "教室はあそこじゃありません。": "Classroom."
+          },
+          "hint": "Use spoken negative 'じゃありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-029",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use spoken negative 'じゃありません'.",
+          "default_diagnostic": "Use spoken negative 'じゃありません'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L2-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate: 'Here is not the university library.'",
+          "target_sentence_ja": "ここは大学の図書館ではありません。",
+          "target_sentence_kana": "ここはだいがくのとしょかんではありません。",
+          "target_sentence_romaji": "koko wa daigaku no toshokan dewa arimasen.",
+          "target_sentence_en": "Here is not the university library.",
+          "correct_answer": "ここは大学の図書館ではありません。",
+          "options": [
+            "ここは大学の図書館ではありません。",
+            "ここは大学の図書館です。",
+            "そこは大学の図書館ではありません。",
+            "ここは大学の教室ではありません。"
+          ],
+          "distractor_notes": {
+            "ここは大学の図書館です。": "Affirmative.",
+            "そこは大学の図書館ではありません。": "There.",
+            "ここは大学の教室ではありません。": "Classroom."
+          },
+          "hint": "Negate the predicate '大学の図書館' with 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-022",
+            "VOCAB-N5-027",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1"
+          ],
+          "grammar_explanation": "Negate the predicate '大学の図書館' with 'ではありません'.",
+          "default_diagnostic": "Negate the predicate '大学の図書館' with 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L2-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in formal negative copula: 'There is not the classroom.'",
+          "sentence_with_blank": "そこは教室 [___] 。",
+          "target_sentence_ja": "そこは教室ではありません。",
+          "target_sentence_kana": "そこはきょうしつではありません。",
+          "target_sentence_romaji": "soko wa kyoushitsu dewa arimasen.",
+          "target_sentence_en": "There is not the classroom.",
+          "correct_answer": "ではありません",
+          "options": [
+            "ではありません",
+            "です",
+            "でした",
+            "ます"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative.",
+            "でした": "Past.",
+            "ます": "Verb."
+          },
+          "hint": "Formal negative copula is 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-028",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Formal negative copula is 'ではありません'.",
+          "default_diagnostic": "Formal negative copula is 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L2-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in spoken negative copula: 'The library is not here.'",
+          "sentence_with_blank": "図書館はここ [___] 。",
+          "target_sentence_ja": "図書館はここじゃありません。",
+          "target_sentence_kana": "としょかんはここじゃありません。",
+          "target_sentence_romaji": "toshokan wa koko ja arimasen.",
+          "target_sentence_en": "The library is not here.",
+          "correct_answer": "じゃありません",
+          "options": [
+            "じゃありません",
+            "です",
+            "でした",
+            "ありません"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative.",
+            "でした": "Past.",
+            "ありません": "Verb."
+          },
+          "hint": "Spoken negative copula is 'じゃありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Spoken negative copula is 'じゃありません'.",
+          "default_diagnostic": "Spoken negative copula is 'じゃありません'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L2-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in negative component 'dewa':",
+          "sentence_with_blank": "あそこは学校 [___] ありません。",
+          "target_sentence_ja": "あそこは学校ではありません。",
+          "target_sentence_kana": "あそこはがっこうではありません。",
+          "target_sentence_romaji": "asoko wa gakkou dewa arimasen.",
+          "target_sentence_en": "Over there is not a school.",
+          "correct_answer": "では",
+          "options": [
+            "では",
+            "には",
+            "へは",
+            "とは"
+          ],
+          "distractor_notes": {
+            "には": "Location.",
+            "へは": "Direction.",
+            "とは": "With."
+          },
+          "hint": "Formal negative uses 'では' + 'ありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-029"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V2",
+            "KANJI-N5-016-V1"
+          ],
+          "grammar_explanation": "Formal negative uses 'では' + 'ありません'.",
+          "default_diagnostic": "Formal negative uses 'では' + 'ありません'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L2-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in spoken negative component 'ja':",
+          "sentence_with_blank": "田中先生はそこ [___] ありません。",
+          "target_sentence_ja": "田中先生はそこじゃありません。",
+          "target_sentence_kana": "たなかせんせいはそこじゃありません。",
+          "target_sentence_romaji": "tanaka sensei wa soko ja arimasen.",
+          "target_sentence_en": "Professor Tanaka is not there.",
+          "correct_answer": "じゃ",
+          "options": [
+            "じゃ",
+            "では",
+            "は",
+            "に"
+          ],
+          "distractor_notes": {
+            "では": "Formal.",
+            "は": "Topic.",
+            "に": "Location."
+          },
+          "hint": "Spoken contraction is 'じゃ'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-006",
+            "VOCAB-N5-028"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "Spoken contraction is 'じゃ'.",
+          "default_diagnostic": "Spoken contraction is 'じゃ'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L2-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in negative reply interjection: 'No, the library is over there.'",
+          "sentence_with_blank": "[___]、図書館はあそこです。",
+          "target_sentence_ja": "いいえ、図書館はあそこです。",
+          "target_sentence_kana": "いいえ、としょかんはあそこです。",
+          "target_sentence_romaji": "iie, toshokan wa asoko desu.",
+          "target_sentence_en": "No, the library is over there.",
+          "correct_answer": "いいえ",
+          "options": [
+            "いいえ",
+            "はい",
+            "そう",
+            "どこ"
+          ],
+          "distractor_notes": {
+            "はい": "Yes.",
+            "そう": "So.",
+            "どこ": "Where."
+          },
+          "hint": "Use 'いいえ' when correcting a location assumption.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-029",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use 'いいえ' when correcting a location assumption.",
+          "default_diagnostic": "Use 'いいえ' when correcting a location assumption."
+        },
+        {
+          "screen_id": "SCR-N5-07-L2-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the negative response: 'No, here is not the classroom.'",
+          "target_sentence_ja": "いいえ、ここは教室ではありません。",
+          "target_sentence_kana": "いいえ、ここはきょうしつではありません。",
+          "target_sentence_romaji": "iie, koko wa kyoushitsu dewa arimasen.",
+          "target_sentence_en": "No, here is not the classroom.",
+          "correct_answer": "いいえ、ここは教室ではありません。",
+          "options": [
+            "いいえ、ここは教室ではありません。",
+            "はい、ここは教室ではありません。",
+            "いいえ、ここは教室です。",
+            "はい、ここは教室です。"
+          ],
+          "distractor_notes": {
+            "はい、ここは教室ではありません。": "Contradictory.",
+            "いいえ、ここは教室です。": "Contradictory.",
+            "はい、ここは教室です。": "Affirmative."
+          },
+          "hint": "Pair 'いいえ' with 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-009",
+            "VOCAB-N5-027",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Pair 'いいえ' with 'ではありません'.",
+          "default_diagnostic": "Pair 'いいえ' with 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L2-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'The reception desk is not here.'",
+          "target_sentence_ja": "受付はここではありません。",
+          "target_sentence_kana": "うけつけはここではありません。",
+          "target_sentence_romaji": "uketsuke wa koko dewa arimasen.",
+          "target_sentence_en": "The reception desk is not here.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "受付"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "ここ"
+            },
+            {
+              "id": "t4",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "受付 は ここ ではありません",
+            "受付 は ここ ではありません。",
+            "受付はここではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (uketsuke wa koko dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (uketsuke wa koko dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (uketsuke wa koko dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L2-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'The library is not there.'",
+          "target_sentence_ja": "図書館はそこじゃありません。",
+          "target_sentence_kana": "としょかんはそこじゃありません。",
+          "target_sentence_romaji": "toshokan wa soko ja arimasen.",
+          "target_sentence_en": "The library is not there.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "図書館"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "そこ"
+            },
+            {
+              "id": "t4",
+              "text": "じゃありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "図書館 は そこ じゃありません",
+            "図書館 は そこ じゃありません。",
+            "図書館はそこじゃありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (toshokan wa soko ja arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-028",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (toshokan wa soko ja arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (toshokan wa soko ja arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L2-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'Over there is not the university.'",
+          "target_sentence_ja": "あそこは大学ではありません。",
+          "target_sentence_kana": "あそこはだいがくではありません。",
+          "target_sentence_romaji": "asoko wa daigaku dewa arimasen.",
+          "target_sentence_en": "Over there is not the university.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "あそこ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "大学"
+            },
+            {
+              "id": "t4",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "あそこ は 大学 ではありません",
+            "あそこ は 大学 ではありません。",
+            "あそこは大学ではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (asoko wa daigaku dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-022",
+            "VOCAB-N5-029"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (asoko wa daigaku dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (asoko wa daigaku dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L2-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble negative: 'Here is not Mr. Tanaka's classroom.'",
+          "target_sentence_ja": "ここは田中さんの教室ではありません。",
+          "target_sentence_kana": "ここはたなかさんのきょうしつではありません。",
+          "target_sentence_romaji": "koko wa tanaka san no kyoushitsu dewa arimasen.",
+          "target_sentence_en": "Here is not Mr. Tanaka's classroom.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "ここ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "田中"
+            },
+            {
+              "id": "t4",
+              "text": "さん"
+            },
+            {
+              "id": "t5",
+              "text": "の"
+            },
+            {
+              "id": "t6",
+              "text": "教室"
+            },
+            {
+              "id": "t7",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "ここ は 田中 さん の 教室 ではありません",
+            "ここ は 田中 さん の 教室 ではありません。",
+            "ここは田中さんの教室ではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa tanaka san no kyoushitsu dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-006",
+            "VOCAB-N5-027",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa tanaka san no kyoushitsu dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa tanaka san no kyoushitsu dewa arimasen.)."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-07-L3",
+      "lesson_number": 3,
+      "modality": "SYNTACTIC_ASSEMBLY",
+      "title": "SOV Spatial Sentence Assembly",
+      "xp_reward": 25,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-07-L3-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "SOV Spatial Sentence Assembly",
+          "explanation": "Place the entity or location topic first (Xは), followed by the spatial predicate and です.",
+          "target_sentence_ja": "大学の受付はどこですか。",
+          "target_sentence_kana": "だいがくのうけつけはどこですか。",
+          "target_sentence_romaji": "daigaku no uketsuke wa doko desu ka.",
+          "target_sentence_en": "Where is the university reception desk?",
+          "hint": "Review the core grammar pattern for 'Where is the university reception desk?' (daigaku no uketsuke wa doko desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-022",
+            "VOCAB-N5-030"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1"
+          ],
+          "grammar_explanation": "Place the entity or location topic first (Xは), followed by the spatial predicate and です.",
+          "default_diagnostic": "Review the core grammar pattern for 'Where is the university reception desk?' (daigaku no uketsuke wa doko desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L3-02",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Here is the classroom.'",
+          "target_sentence_ja": "ここは教室です。",
+          "target_sentence_kana": "ここはきょうしつです。",
+          "target_sentence_romaji": "koko wa kyoushitsu desu.",
+          "target_sentence_en": "Here is the classroom.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "ここ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "教室"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "ここ は 教室 です",
+            "ここ は 教室 です。",
+            "ここは教室です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa kyoushitsu desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa kyoushitsu desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa kyoushitsu desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L3-03",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'There is the library.'",
+          "target_sentence_ja": "そこは図書館です。",
+          "target_sentence_kana": "そこはとしょかんです。",
+          "target_sentence_romaji": "soko wa toshokan desu.",
+          "target_sentence_en": "There is the library.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "そこ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "図書館"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "そこ は 図書館 です",
+            "そこ は 図書館 です。",
+            "そこは図書館です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (soko wa toshokan desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-028",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (soko wa toshokan desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (soko wa toshokan desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L3-04",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'The university is over there.'",
+          "target_sentence_ja": "大学はあそこです。",
+          "target_sentence_kana": "だいがくはあそこです。",
+          "target_sentence_romaji": "daigaku wa asoko desu.",
+          "target_sentence_en": "The university is over there.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "大学"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "あそこ"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "大学 は あそこ です",
+            "大学 は あそこ です。",
+            "大学はあそこです。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (daigaku wa asoko desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-022",
+            "VOCAB-N5-029"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (daigaku wa asoko desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (daigaku wa asoko desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L3-05",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Where is the library?'",
+          "target_sentence_ja": "図書館はどこですか。",
+          "target_sentence_kana": "としょかんはどこですか。",
+          "target_sentence_romaji": "toshokan wa doko desu ka.",
+          "target_sentence_en": "Where is the library?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "図書館"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "どこ"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "図書館 は どこ です か",
+            "図書館 は どこ です か。",
+            "図書館はどこですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (toshokan wa doko desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-030",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (toshokan wa doko desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (toshokan wa doko desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L3-06",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Where is the classroom?'",
+          "target_sentence_ja": "教室はどこですか。",
+          "target_sentence_kana": "きょうしつはどこですか。",
+          "target_sentence_romaji": "kyoushitsu wa doko desu ka.",
+          "target_sentence_en": "Where is the classroom?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "教室"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "どこ"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "教室 は どこ です か",
+            "教室 は どこ です か。",
+            "教室はどこですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kyoushitsu wa doko desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-030",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kyoushitsu wa doko desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kyoushitsu wa doko desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L3-07",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Where is Mr. Tanaka?'",
+          "target_sentence_ja": "田中さんはどこですか。",
+          "target_sentence_kana": "たなかさんはどこですか。",
+          "target_sentence_romaji": "tanaka san wa doko desu ka.",
+          "target_sentence_en": "Where is Mr. Tanaka?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "田中"
+            },
+            {
+              "id": "t2",
+              "text": "さん"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "どこ"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            },
+            {
+              "id": "t6",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "田中 さん は どこ です か",
+            "田中 さん は どこ です か。",
+            "田中さんはどこですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (tanaka san wa doko desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-006",
+            "VOCAB-N5-030"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (tanaka san wa doko desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (tanaka san wa doko desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L3-08",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Mr. Smith is in the library.'",
+          "target_sentence_ja": "スミスさんは図書館です。",
+          "target_sentence_kana": "すみすさんはとしょかんです。",
+          "target_sentence_romaji": "sumisu san wa toshokan desu.",
+          "target_sentence_en": "Mr. Smith is in the library.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "スミス"
+            },
+            {
+              "id": "t2",
+              "text": "さん"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "図書館"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "スミス さん は 図書館 です",
+            "スミス さん は 図書館 です。",
+            "スミスさんは図書館です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sumisu san wa toshokan desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-007",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sumisu san wa toshokan desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (sumisu san wa toshokan desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L3-09",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Here is the university library.'",
+          "target_sentence_ja": "ここは大学の図書館です。",
+          "target_sentence_kana": "ここはだいがくのとしょかんです。",
+          "target_sentence_romaji": "koko wa daigaku no toshokan desu.",
+          "target_sentence_en": "Here is the university library.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "ここ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "大学"
+            },
+            {
+              "id": "t4",
+              "text": "の"
+            },
+            {
+              "id": "t5",
+              "text": "図書館"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "ここ は 大学 の 図書館 です",
+            "ここ は 大学 の 図書館 です。",
+            "ここは大学の図書館です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa daigaku no toshokan desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-022",
+            "VOCAB-N5-027",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa daigaku no toshokan desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa daigaku no toshokan desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L3-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Over there is Japanese Classroom.'",
+          "target_sentence_ja": "あそこは日本語の教室です。",
+          "target_sentence_kana": "あそこはにほんごのきょうしつです。",
+          "target_sentence_romaji": "asoko wa nihongo no kyoushitsu desu.",
+          "target_sentence_en": "Over there is the Japanese classroom.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "あそこ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "日本語"
+            },
+            {
+              "id": "t4",
+              "text": "の"
+            },
+            {
+              "id": "t5",
+              "text": "教室"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "あそこ は 日本語 の 教室 です",
+            "あそこ は 日本語 の 教室 です。",
+            "あそこは日本語の教室です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (asoko wa nihongo no kyoushitsu desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-029",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (asoko wa nihongo no kyoushitsu desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (asoko wa nihongo no kyoushitsu desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L3-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Where is your car?'",
+          "target_sentence_ja": "あなたの車はどこですか。",
+          "target_sentence_kana": "あなたのくるまはどこですか。",
+          "target_sentence_romaji": "anata no kuruma wa doko desu ka.",
+          "target_sentence_en": "Where is your car?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "あなた"
+            },
+            {
+              "id": "t2",
+              "text": "の"
+            },
+            {
+              "id": "t3",
+              "text": "車"
+            },
+            {
+              "id": "t4",
+              "text": "は"
+            },
+            {
+              "id": "t5",
+              "text": "どこ"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            },
+            {
+              "id": "t7",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "あなた の 車 は どこ です か",
+            "あなた の 車 は どこ です か。",
+            "あなたの車はどこですか。",
+            "車 は どこ です か",
+            "車 は どこ です か。",
+            "車はどこですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (anata no kuruma wa doko desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-023",
+            "VOCAB-N5-030"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-014-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (anata no kuruma wa doko desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (anata no kuruma wa doko desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L3-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'My car is over there.'",
+          "target_sentence_ja": "私の車はあそこです。",
+          "target_sentence_kana": "わたしのくるまはあそこです。",
+          "target_sentence_romaji": "watashi no kuruma wa asoko desu.",
+          "target_sentence_en": "My car is over there.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "の"
+            },
+            {
+              "id": "t3",
+              "text": "車"
+            },
+            {
+              "id": "t4",
+              "text": "は"
+            },
+            {
+              "id": "t5",
+              "text": "あそこ"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            },
+            {
+              "id": "t7",
+              "text": "僕"
+            },
+            {
+              "id": "t8",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t7",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t8",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "私 の 車 は あそこ です",
+            "私 の 車 は あそこ です。",
+            "私の車はあそこです。",
+            "車 は あそこ です",
+            "車 は あそこ です。",
+            "車はあそこです。",
+            "僕 の 車 は あそこ です",
+            "僕 の 車 は あそこ です。",
+            "僕の車はあそこです。",
+            "俺 の 車 は あそこ です",
+            "俺 の 車 は あそこ です。",
+            "俺の車はあそこです。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (watashi no kuruma wa asoko desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-023",
+            "VOCAB-N5-025",
+            "VOCAB-N5-029"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-014-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (watashi no kuruma wa asoko desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (watashi no kuruma wa asoko desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L3-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'The classroom is not here.'",
+          "target_sentence_ja": "教室はここではありません。",
+          "target_sentence_kana": "きょうしつはここではありません。",
+          "target_sentence_romaji": "kyoushitsu wa koko dewa arimasen.",
+          "target_sentence_en": "The classroom is not here.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "教室"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "ここ"
+            },
+            {
+              "id": "t4",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "教室 は ここ ではありません",
+            "教室 は ここ ではありません。",
+            "教室はここではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kyoushitsu wa koko dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kyoushitsu wa koko dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kyoushitsu wa koko dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L3-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'The library is not there.'",
+          "target_sentence_ja": "図書館はそこじゃありません。",
+          "target_sentence_kana": "としょかんはそこじゃありません。",
+          "target_sentence_romaji": "toshokan wa soko ja arimasen.",
+          "target_sentence_en": "The library is not there.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "図書館"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "そこ"
+            },
+            {
+              "id": "t4",
+              "text": "じゃありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "図書館 は そこ じゃありません",
+            "図書館 は そこ じゃありません。",
+            "図書館はそこじゃありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (toshokan wa soko ja arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-028",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (toshokan wa soko ja arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (toshokan wa soko ja arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L3-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble in SOV order: 'Where is my friend?'",
+          "target_sentence_ja": "友達はどこですか。",
+          "target_sentence_kana": "ともだちはどこですか。",
+          "target_sentence_romaji": "tomodachi wa doko desu ka.",
+          "target_sentence_en": "Where is my friend?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "友達"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "どこ"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "友達 は どこ です か",
+            "友達 は どこ です か。",
+            "友達はどこですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (tomodachi wa doko desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-024",
+            "VOCAB-N5-030"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-015-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (tomodachi wa doko desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (tomodachi wa doko desu ka.)."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-07-L4",
+      "lesson_number": 4,
+      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
+      "title": "Spatial Particle Discrimination",
+      "xp_reward": 25,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-07-L4-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Spatial Particle Discrimination",
+          "explanation": "Use は to mark the topic being located, の to modify place nouns, and か to ask where.",
+          "target_sentence_ja": "あそこは大学の事務所です。",
+          "target_sentence_kana": "あそこはだいがくのじむしょです。",
+          "target_sentence_romaji": "asoko wa daigaku no jimusho desu.",
+          "target_sentence_en": "Over there is the university office.",
+          "hint": "Review the core grammar pattern for 'Over there is the university office.' (asoko wa daigaku no jimusho desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-022",
+            "VOCAB-N5-029"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1"
+          ],
+          "grammar_explanation": "Use は to mark the topic being located, の to modify place nouns, and か to ask where.",
+          "default_diagnostic": "Review the core grammar pattern for 'Over there is the university office.' (asoko wa daigaku no jimusho desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L4-02",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 1: Topic particle for spatial pronoun 'koko':",
+          "sentence_with_blank": "ここ [___] 教室です。",
+          "target_sentence_ja": "ここは教室です。",
+          "target_sentence_kana": "ここはきょうしつです。",
+          "target_sentence_romaji": "koko wa kyoushitsu desu.",
+          "target_sentence_en": "Here is the classroom.",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "を",
+            "に",
+            "へ"
+          ],
+          "distractor_notes": {
+            "を": "Object.",
+            "に": "Target.",
+            "へ": "Direction."
+          },
+          "hint": "Mark 'ここ' as the sentence topic with 'は'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Mark 'ここ' as the sentence topic with 'は'.",
+          "default_diagnostic": "Mark 'ここ' as the sentence topic with 'は'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L4-03",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 2: Topic particle for 'library' in location inquiry:",
+          "sentence_with_blank": "図書館 [___] どこですか。",
+          "target_sentence_ja": "図書館はどこですか。",
+          "target_sentence_kana": "としょかんはどこですか。",
+          "target_sentence_romaji": "toshokan wa doko desu ka.",
+          "target_sentence_en": "Where is the library?",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "を",
+            "の",
+            "に"
+          ],
+          "distractor_notes": {
+            "を": "Object.",
+            "の": "Possessive.",
+            "に": "Location."
+          },
+          "hint": "The entity being located ('図書館') takes topic particle 'は'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-030",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "The entity being located ('図書館') takes topic particle 'は'.",
+          "default_diagnostic": "The entity being located ('図書館') takes topic particle 'は'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L4-04",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 3: Sentence-final question particle for 'Where is the classroom?':",
+          "sentence_with_blank": "教室はどこです [___] 。",
+          "target_sentence_ja": "教室はどこですか。",
+          "target_sentence_kana": "きょうしつはどこですか。",
+          "target_sentence_romaji": "kyoushitsu wa doko desu ka.",
+          "target_sentence_en": "Where is the classroom?",
+          "correct_answer": "か",
+          "options": [
+            "か",
+            "は",
+            "が",
+            "の"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "が": "Focus.",
+            "の": "Possessive."
+          },
+          "hint": "Questions end with 'か' after 'です'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-030",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Questions end with 'か' after 'です'.",
+          "default_diagnostic": "Questions end with 'か' after 'です'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L4-05",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 4: Genitive particle in 'university library':",
+          "sentence_with_blank": "ここは大学 [___] 図書館です。",
+          "target_sentence_ja": "ここは大学の図書館です。",
+          "target_sentence_kana": "ここはだいがくのとしょかんです。",
+          "target_sentence_romaji": "koko wa daigaku no toshokan desu.",
+          "target_sentence_en": "Here is the university library.",
+          "correct_answer": "の",
+          "options": [
+            "の",
+            "は",
+            "が",
+            "を"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "が": "Focus.",
+            "を": "Object."
+          },
+          "hint": "Connect '大学' and '図書館' with 'の'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-022",
+            "VOCAB-N5-027",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1"
+          ],
+          "grammar_explanation": "Connect '大学' and '図書館' with 'の'.",
+          "default_diagnostic": "Connect '大学' and '図書館' with 'の'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L4-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 5: Topic particle for 'over there':",
+          "sentence_with_blank": "あそこ [___] 学校です。",
+          "target_sentence_ja": "あそこは学校です。",
+          "target_sentence_kana": "あそこはがっこうです。",
+          "target_sentence_romaji": "asoko wa gakkou desu.",
+          "target_sentence_en": "Over there is a school.",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "を",
+            "に",
+            "で"
+          ],
+          "distractor_notes": {
+            "を": "Object.",
+            "に": "Location.",
+            "で": "Action location."
+          },
+          "hint": "Mark 'あそこ' as the topic with 'は'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-029"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V2",
+            "KANJI-N5-016-V1"
+          ],
+          "grammar_explanation": "Mark 'あそこ' as the topic with 'は'.",
+          "default_diagnostic": "Mark 'あそこ' as the topic with 'は'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L4-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 6: Topic particle in 'Where is Professor Tanaka?':",
+          "sentence_with_blank": "田中先生 [___] どこですか。",
+          "target_sentence_ja": "田中先生はどこですか。",
+          "target_sentence_kana": "たなかせんせいはどこですか。",
+          "target_sentence_romaji": "tanaka sensei wa doko desu ka.",
+          "target_sentence_en": "Where is Professor Tanaka?",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "を",
+            "の",
+            "へ"
+          ],
+          "distractor_notes": {
+            "を": "Object.",
+            "の": "Possessive.",
+            "へ": "Direction."
+          },
+          "hint": "Use topic marker 'は' on the person whose location you are asking.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-003",
+            "VOCAB-N5-006",
+            "VOCAB-N5-030"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-003-V1",
+            "KANJI-N5-004-V1",
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1"
+          ],
+          "grammar_explanation": "Use topic marker 'は' on the person whose location you are asking.",
+          "default_diagnostic": "Use topic marker 'は' on the person whose location you are asking."
+        },
+        {
+          "screen_id": "SCR-N5-07-L4-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 7: Genitive particle in 'Japanese classroom':",
+          "sentence_with_blank": "そこは日本語 [___] 教室です。",
+          "target_sentence_ja": "そこは日本語の教室です。",
+          "target_sentence_kana": "そこはにほんごのきょうしつです。",
+          "target_sentence_romaji": "soko wa nihongo no kyoushitsu desu.",
+          "target_sentence_en": "There is the Japanese classroom.",
+          "correct_answer": "の",
+          "options": [
+            "の",
+            "は",
+            "が",
+            "に"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "が": "Focus.",
+            "に": "Location."
+          },
+          "hint": "Link '日本語' and '教室' with 'の'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-028",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1"
+          ],
+          "grammar_explanation": "Link '日本語' and '教室' with 'の'.",
+          "default_diagnostic": "Link '日本語' and '教室' with 'の'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L4-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 8: Negative copula component 'dewa' for location denial:",
+          "sentence_with_blank": "教室はここ [___] ありません。",
+          "target_sentence_ja": "教室はここではありません。",
+          "target_sentence_kana": "きょうしつはここではありません。",
+          "target_sentence_romaji": "kyoushitsu wa koko dewa arimasen.",
+          "target_sentence_en": "The classroom is not here.",
+          "correct_answer": "では",
+          "options": [
+            "では",
+            "には",
+            "へは",
+            "とは"
+          ],
+          "distractor_notes": {
+            "には": "Static existence.",
+            "へは": "Direction.",
+            "とは": "With."
+          },
+          "hint": "Copula negation uses 'では' + 'ありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Copula negation uses 'では' + 'ありません'.",
+          "default_diagnostic": "Copula negation uses 'では' + 'ありません'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L4-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 9: Spoken negative component 'ja' for location denial:",
+          "sentence_with_blank": "図書館はそこ [___] ありません。",
+          "target_sentence_ja": "図書館はそこじゃありません。",
+          "target_sentence_kana": "としょかんはそこじゃありません。",
+          "target_sentence_romaji": "toshokan wa soko ja arimasen.",
+          "target_sentence_en": "The library is not there.",
+          "correct_answer": "じゃ",
+          "options": [
+            "じゃ",
+            "では",
+            "は",
+            "の"
+          ],
+          "distractor_notes": {
+            "では": "Formal.",
+            "は": "Topic.",
+            "の": "Possessive."
+          },
+          "hint": "Spoken copula negation uses 'じゃ' + 'ありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-028",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Spoken copula negation uses 'じゃ' + 'ありません'.",
+          "default_diagnostic": "Spoken copula negation uses 'じゃ' + 'ありません'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L4-11",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 10: Possessive particle in 'Where is my umbrella?':",
+          "sentence_with_blank": "私 [___] 傘はどこですか。",
+          "target_sentence_ja": "私の傘はどこですか。",
+          "target_sentence_kana": "わたしのかさはどこですか。",
+          "target_sentence_romaji": "watashi no kasa wa doko desu ka.",
+          "target_sentence_en": "Where is my umbrella?",
+          "correct_answer": "の",
+          "options": [
+            "の",
+            "は",
+            "が",
+            "を"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "が": "Focus.",
+            "を": "Object."
+          },
+          "hint": "Connect '私' and '傘' with 'の'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-018",
+            "VOCAB-N5-025",
+            "VOCAB-N5-030"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1"
+          ],
+          "grammar_explanation": "Connect '私' and '傘' with 'の'.",
+          "default_diagnostic": "Connect '私' and '傘' with 'の'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L4-12",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 11: Topic marker on 'my car' in location statement:",
+          "sentence_with_blank": "私の車 [___] あそこです。",
+          "target_sentence_ja": "私の車はあそこです。",
+          "target_sentence_kana": "わたしのくるまはあそこです。",
+          "target_sentence_romaji": "watashi no kuruma wa asoko desu.",
+          "target_sentence_en": "My car is over there.",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "の",
+            "を",
+            "に"
+          ],
+          "distractor_notes": {
+            "の": "Possessive.",
+            "を": "Object.",
+            "に": "Location."
+          },
+          "hint": "Mark '私の車' as topic with 'は'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-023",
+            "VOCAB-N5-025",
+            "VOCAB-N5-029"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1",
+            "KANJI-N5-014-V1"
+          ],
+          "grammar_explanation": "Mark '私の車' as topic with 'は'.",
+          "default_diagnostic": "Mark '私の車' as topic with 'は'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L4-13",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 12: Question particle in 'Is here the library?':",
+          "sentence_with_blank": "ここは図書館です [___] 。",
+          "target_sentence_ja": "ここは図書館ですか。",
+          "target_sentence_kana": "ここはとしょかんですか。",
+          "target_sentence_romaji": "koko wa toshokan desu ka.",
+          "target_sentence_en": "Is here the library?",
+          "correct_answer": "か",
+          "options": [
+            "か",
+            "は",
+            "の",
+            "を"
+          ],
+          "distractor_notes": {
+            "は": "Topic.",
+            "の": "Possessive.",
+            "を": "Object."
+          },
+          "hint": "Use sentence-final 'か' for questions.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use sentence-final 'か' for questions.",
+          "default_diagnostic": "Use sentence-final 'か' for questions."
+        },
+        {
+          "screen_id": "SCR-N5-07-L4-14",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 13: Topic marker in 'Mr. Smith is in the classroom':",
+          "sentence_with_blank": "スミスさん [___] 教室です。",
+          "target_sentence_ja": "スミスさんは教室です。",
+          "target_sentence_kana": "すみすさんはきょうしつです。",
+          "target_sentence_romaji": "sumisu san wa kyoushitsu desu.",
+          "target_sentence_en": "Mr. Smith is in the classroom.",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "を",
+            "の",
+            "へ"
+          ],
+          "distractor_notes": {
+            "を": "Object.",
+            "の": "Possessive.",
+            "へ": "Direction."
+          },
+          "hint": "In polite N5 copula shorthand, '[Person] は [Place] です' states where someone is.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-007",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "In polite N5 copula shorthand, '[Person] は [Place] です' states where someone is.",
+          "default_diagnostic": "In polite N5 copula shorthand, '[Person] は [Place] です' states where someone is."
+        },
+        {
+          "screen_id": "SCR-N5-07-L4-15",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Cloze 14: Focus particle identifying which place is the library:",
+          "sentence_with_blank": "どこ [___] 図書館ですか。",
+          "target_sentence_ja": "どこが図書館ですか。",
+          "target_sentence_kana": "どこがとしょかんですか。",
+          "target_sentence_romaji": "doko ga toshokan desu ka.",
+          "target_sentence_en": "Which place is the library?",
+          "correct_answer": "が",
+          "options": [
+            "が",
+            "は",
+            "を",
+            "の"
+          ],
+          "distractor_notes": {
+            "は": "Cannot follow wh-word.",
+            "を": "Object.",
+            "の": "Possessive."
+          },
+          "hint": "When 'どこ' is the grammatical subject before the noun, it takes 'が'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-030",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "When 'どこ' is the grammatical subject before the noun, it takes 'が'.",
+          "default_diagnostic": "When 'どこ' is the grammatical subject before the noun, it takes 'が'."
+        }
+      ]
+    },
+    {
+      "lesson_id": "N5-NODE-07-L5",
+      "lesson_number": 5,
+      "modality": "MASTERY_CHALLENGE",
+      "title": "Node 07 Capstone Mastery Challenge",
+      "xp_reward": 30,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-07-L5-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Node 07 Mastery Synthesis",
+          "explanation": "Synthesize all Cluster 02 patterns from Node 07 across affirmative, negative, and interrogative frames.",
+          "target_sentence_ja": "あそこは大学の教室です。",
+          "target_sentence_kana": "あそこはだいがくのきょうしつです。",
+          "target_sentence_romaji": "asoko wa daigaku no kyoushitsu desu.",
+          "target_sentence_en": "Over there is the university classroom.",
+          "hint": "Review the core grammar pattern for 'Over there is the university classroom.' (asoko wa daigaku no kyoushitsu desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-022",
+            "VOCAB-N5-029",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1"
+          ],
+          "grammar_explanation": "Synthesize all Cluster 02 patterns from Node 07 across affirmative, negative, and interrogative frames.",
+          "default_diagnostic": "Review the core grammar pattern for 'Over there is the university classroom.' (asoko wa daigaku no kyoushitsu desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L5-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Node 07 Mastery Match: Connect each Japanese sentence to its English meaning:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "ここは教室です。",
+              "romaji": "koko wa kyoushitsu desu.",
+              "english": "Here is the classroom."
+            },
+            {
+              "id": "p2",
+              "japanese": "図書館はあそこです。",
+              "romaji": "toshokan wa asoko desu.",
+              "english": "The library is over there."
+            },
+            {
+              "id": "p3",
+              "japanese": "教室はどこですか。",
+              "romaji": "kyoushitsu wa doko desu ka.",
+              "english": "Where is the classroom?"
+            },
+            {
+              "id": "p4",
+              "japanese": "そこは図書館ではありません。",
+              "romaji": "soko wa toshokan dewa arimasen.",
+              "english": "There is not the library."
+            }
+          ],
+          "hint": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-028",
+            "VOCAB-N5-029",
+            "VOCAB-N5-030",
+            "VOCAB-N5-031",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Match each Japanese item on the left with its exact English meaning on the right.",
+          "default_diagnostic": "Match each Japanese item on the left with its exact English meaning on the right."
+        },
+        {
+          "screen_id": "SCR-N5-07-L5-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Mastery Q1: Translate 'Where is the library?'",
+          "target_sentence_ja": "図書館はどこですか。",
+          "target_sentence_kana": "としょかんはどこですか。",
+          "target_sentence_romaji": "toshokan wa doko desu ka.",
+          "target_sentence_en": "Where is the library?",
+          "correct_answer": "図書館はどこですか。",
+          "options": [
+            "図書館はどこですか。",
+            "図書館はここです。",
+            "図書館はどれですか。",
+            "教室はどこですか。"
+          ],
+          "distractor_notes": {
+            "図書館はここです。": "Here.",
+            "図書館はどれですか。": "Which object?",
+            "教室はどこですか。": "Classroom."
+          },
+          "hint": "Use 'どこですか' for location questions.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-030",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use 'どこですか' for location questions.",
+          "default_diagnostic": "Use 'どこですか' for location questions."
+        },
+        {
+          "screen_id": "SCR-N5-07-L5-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Mastery Q2: Translate 'The classroom is over there.'",
+          "target_sentence_ja": "教室はあそこです。",
+          "target_sentence_kana": "きょうしつはあそこです。",
+          "target_sentence_romaji": "kyoushitsu wa asoko desu.",
+          "target_sentence_en": "The classroom is over there.",
+          "correct_answer": "教室はあそこです。",
+          "options": [
+            "教室はあそこです。",
+            "教室はここです。",
+            "教室はそこです。",
+            "教室はあれです。"
+          ],
+          "distractor_notes": {
+            "教室はここです。": "Here.",
+            "教室はそこです。": "There.",
+            "教室はあれです。": "Thing pronoun."
+          },
+          "hint": "'あそこ' denotes a distant place.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-029",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "'あそこ' denotes a distant place.",
+          "default_diagnostic": "'あそこ' denotes a distant place."
+        },
+        {
+          "screen_id": "SCR-N5-07-L5-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Mastery Q3: Translate 'Here is not the library.'",
+          "target_sentence_ja": "ここは図書館ではありません。",
+          "target_sentence_kana": "ここはとしょかんではありません。",
+          "target_sentence_romaji": "koko wa toshokan dewa arimasen.",
+          "target_sentence_en": "Here is not the library.",
+          "correct_answer": "ここは図書館ではありません。",
+          "options": [
+            "ここは図書館ではありません。",
+            "ここは図書館です。",
+            "そこは図書館ではありません。",
+            "ここは教室ではありません。"
+          ],
+          "distractor_notes": {
+            "ここは図書館です。": "Affirmative.",
+            "そこは図書館ではありません。": "There.",
+            "ここは教室ではありません。": "Classroom."
+          },
+          "hint": "Use 'ここは...ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use 'ここは...ではありません'.",
+          "default_diagnostic": "Use 'ここは...ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L5-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Mastery Q4: Translate 'Where is Mr. Tanaka's car?'",
+          "target_sentence_ja": "田中さんの車はどこですか。",
+          "target_sentence_kana": "たなかさんのくるまはどこですか。",
+          "target_sentence_romaji": "tanaka san no kuruma wa doko desu ka.",
+          "target_sentence_en": "Where is Mr. Tanaka's car?",
+          "correct_answer": "田中さんの車はどこですか。",
+          "options": [
+            "田中さんの車はどこですか。",
+            "田中さんの車はどれですか。",
+            "田中さんはどこですか。",
+            "田中さんの車はあそこです。"
+          ],
+          "distractor_notes": {
+            "田中さんの車はどれですか。": "Which one.",
+            "田中さんはどこですか。": "Where is Tanaka?",
+            "田中さんの車はあそこです。": "Over there."
+          },
+          "hint": "Combine '田中さんの車' with 'はどこですか'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-006",
+            "VOCAB-N5-023",
+            "VOCAB-N5-030"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-008-V1",
+            "KANJI-N5-009-V1",
+            "KANJI-N5-014-V1"
+          ],
+          "grammar_explanation": "Combine '田中さんの車' with 'はどこですか'.",
+          "default_diagnostic": "Combine '田中さんの車' with 'はどこですか'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L5-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Mastery Cloze 1: Fill in spatial pronoun 'over there':",
+          "sentence_with_blank": "図書館は [___] です。",
+          "target_sentence_ja": "図書館はあそこです。",
+          "target_sentence_kana": "としょかんはあそこです。",
+          "target_sentence_romaji": "toshokan wa asoko desu.",
+          "target_sentence_en": "The library is over there.",
+          "correct_answer": "あそこ",
+          "options": [
+            "あそこ",
+            "あれ",
+            "あの",
+            "だれ"
+          ],
+          "distractor_notes": {
+            "あれ": "Thing.",
+            "あの": "Determiner.",
+            "だれ": "Who."
+          },
+          "hint": "Use place pronoun 'あそこ'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-029",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Use place pronoun 'あそこ'.",
+          "default_diagnostic": "Use place pronoun 'あそこ'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L5-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Mastery Cloze 2: Fill in interrogative place pronoun:",
+          "sentence_with_blank": "トイレは [___] ですか。",
+          "target_sentence_ja": "トイレはどこですか。",
+          "target_sentence_kana": "といれはどこですか。",
+          "target_sentence_romaji": "toire wa doko desu ka.",
+          "target_sentence_en": "Where is the restroom?",
+          "correct_answer": "どこ",
+          "options": [
+            "どこ",
+            "どれ",
+            "だれ",
+            "なに"
+          ],
+          "distractor_notes": {
+            "どれ": "Which.",
+            "だれ": "Who.",
+            "なに": "What."
+          },
+          "hint": "'どこ' asks 'where'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-030"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "'どこ' asks 'where'.",
+          "default_diagnostic": "'どこ' asks 'where'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L5-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Mastery Cloze 3: Fill in topic marker:",
+          "sentence_with_blank": "ここ [___] 日本語の教室です。",
+          "target_sentence_ja": "ここは日本語の教室です。",
+          "target_sentence_kana": "ここはにほんごのきょうしつです。",
+          "target_sentence_romaji": "koko wa nihongo no kyoushitsu desu.",
+          "target_sentence_en": "Here is the Japanese classroom.",
+          "correct_answer": "は",
+          "options": [
+            "は",
+            "を",
+            "に",
+            "の"
+          ],
+          "distractor_notes": {
+            "を": "Object.",
+            "に": "Target.",
+            "の": "Possessive."
+          },
+          "hint": "Mark 'ここ' as topic with 'は'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-027",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-005-V1",
+            "KANJI-N5-006-V1"
+          ],
+          "grammar_explanation": "Mark 'ここ' as topic with 'は'.",
+          "default_diagnostic": "Mark 'ここ' as topic with 'は'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L5-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Mastery Cloze 4: Fill in formal negative copula:",
+          "sentence_with_blank": "そこは図書館 [___] 。",
+          "target_sentence_ja": "そこは図書館ではありません。",
+          "target_sentence_kana": "そこはとしょかんではありません。",
+          "target_sentence_romaji": "soko wa toshokan dewa arimasen.",
+          "target_sentence_en": "There is not the library.",
+          "correct_answer": "ではありません",
+          "options": [
+            "ではありません",
+            "です",
+            "でした",
+            "ます"
+          ],
+          "distractor_notes": {
+            "です": "Affirmative.",
+            "でした": "Past.",
+            "ます": "Verb."
+          },
+          "hint": "Negate with 'ではありません'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-028",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Negate with 'ではありません'.",
+          "default_diagnostic": "Negate with 'ではありません'."
+        },
+        {
+          "screen_id": "SCR-N5-07-L5-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 1: Assemble 'Here is the university library.'",
+          "target_sentence_ja": "ここは大学の図書館です。",
+          "target_sentence_kana": "ここはだいがくのとしょかんです。",
+          "target_sentence_romaji": "koko wa daigaku no toshokan desu.",
+          "target_sentence_en": "Here is the university library.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "ここ"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "大学"
+            },
+            {
+              "id": "t4",
+              "text": "の"
+            },
+            {
+              "id": "t5",
+              "text": "図書館"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "ここ は 大学 の 図書館 です",
+            "ここ は 大学 の 図書館 です。",
+            "ここは大学の図書館です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa daigaku no toshokan desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-022",
+            "VOCAB-N5-027",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-002-V1",
+            "KANJI-N5-013-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa daigaku no toshokan desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (koko wa daigaku no toshokan desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L5-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 2: Assemble 'Where is the classroom?'",
+          "target_sentence_ja": "教室はどこですか。",
+          "target_sentence_kana": "きょうしつはどこですか。",
+          "target_sentence_romaji": "kyoushitsu wa doko desu ka.",
+          "target_sentence_en": "Where is the classroom?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "教室"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "どこ"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "教室 は どこ です か",
+            "教室 は どこ です か。",
+            "教室はどこですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kyoushitsu wa doko desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-030",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kyoushitsu wa doko desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kyoushitsu wa doko desu ka.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L5-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 3: Assemble 'My friend is in the library.'",
+          "target_sentence_ja": "友達は図書館です。",
+          "target_sentence_kana": "ともだちはとしょかんです。",
+          "target_sentence_romaji": "tomodachi wa toshokan desu.",
+          "target_sentence_en": "My friend is in the library.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "友達"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "図書館"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "友達 は 図書館 です",
+            "友達 は 図書館 です。",
+            "友達は図書館です。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (tomodachi wa toshokan desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-024",
+            "VOCAB-N5-032"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-015-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (tomodachi wa toshokan desu.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (tomodachi wa toshokan desu.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L5-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 4: Assemble 'The classroom is not over there.'",
+          "target_sentence_ja": "教室はあそこではありません。",
+          "target_sentence_kana": "きょうしつはあそこではありません。",
+          "target_sentence_romaji": "kyoushitsu wa asoko dewa arimasen.",
+          "target_sentence_en": "The classroom is not over there.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "教室"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "あそこ"
+            },
+            {
+              "id": "t4",
+              "text": "ではありません"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "教室 は あそこ ではありません",
+            "教室 は あそこ ではありません。",
+            "教室はあそこではありません。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kyoushitsu wa asoko dewa arimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-029",
+            "VOCAB-N5-031"
+          ],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kyoushitsu wa asoko dewa arimasen.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (kyoushitsu wa asoko dewa arimasen.)."
+        },
+        {
+          "screen_id": "SCR-N5-07-L5-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Mastery WB 5: Assemble 'Where is my umbrella?'",
+          "target_sentence_ja": "私の傘はどこですか。",
+          "target_sentence_kana": "わたしのかさはどこですか。",
+          "target_sentence_romaji": "watashi no kasa wa doko desu ka.",
+          "target_sentence_en": "Where is my umbrella?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "の"
+            },
+            {
+              "id": "t3",
+              "text": "傘"
+            },
+            {
+              "id": "t4",
+              "text": "は"
+            },
+            {
+              "id": "t5",
+              "text": "どこ"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            },
+            {
+              "id": "t7",
+              "text": "か"
+            },
+            {
+              "id": "t8",
+              "text": "僕"
+            },
+            {
+              "id": "t9",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t8",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t9",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "私 の 傘 は どこ です か",
+            "私 の 傘 は どこ です か。",
+            "私の傘はどこですか。",
+            "傘 は どこ です か",
+            "傘 は どこ です か。",
+            "傘はどこですか。",
+            "僕 の 傘 は どこ です か",
+            "僕 の 傘 は どこ です か。",
+            "僕の傘はどこですか。",
+            "俺 の 傘 は どこ です か",
+            "俺 の 傘 は どこ です か。",
+            "俺の傘はどこですか。"
+          ],
+          "hint": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (watashi no kasa wa doko desu ka.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-001",
+            "VOCAB-N5-018",
+            "VOCAB-N5-025",
+            "VOCAB-N5-030"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-001-V1"
+          ],
+          "grammar_explanation": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (watashi no kasa wa doko desu ka.).",
+          "default_diagnostic": "Follow Japanese SOV word order: Topic first, then predicate phrase, ending with the copula (watashi no kasa wa doko desu ka.)."
+        }
+      ]
+    }
+  ]
+}
