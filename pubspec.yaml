@@ -1,0 +1,35 @@
+name: platypus
+description: "Platypus — Unbloated, offline-first modular Android language learning engine."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  http: ^1.2.2
+  path_provider: ^2.1.5
+  package_info_plus: ^8.1.2
+  flutter_markdown_plus: ^1.0.7
+  open_filex: ^4.5.0
+  url_launcher: ^6.3.1
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/icon_transparent.png
+    - RELEASE_NOTES.md
+    - LICENSE
+    - docs/privacy.md
+    - docs/terms.md

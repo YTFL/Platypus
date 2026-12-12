@@ -1,0 +1,310 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
+
+import '../core/languages/language_registry.dart';
+import '../core/storage/hive_boxes.dart';
+import '../models/app_update_model.dart';
+import '../models/course_manifest.dart';
+import '../models/course_node.dart';
+import '../models/user_progress.dart';
+import 'fsrs_service.dart';
+
+typedef DirectoryProvider = Future<Directory> Function();
+
+/// Downloads, validates, caches, and removes modular GitHub course packs.
+class CoursePackService {
+  CoursePackService({
+    http.Client? client,
+    DirectoryProvider? documentsDirProvider,
+    FsrsService? fsrsService,
+  })  : _client = client ?? http.Client(),
+        _documentsDirProvider =
+            documentsDirProvider ?? getApplicationDocumentsDirectory,
+        _fsrsService = fsrsService ?? const FsrsService();
+
+  static const String repoOwner = 'YTFL';
+  static const String repoName = 'Platypus';
+  static const String branch = 'main';
+  static const String baseCoursesUrl =
+      'https://raw.githubusercontent.com/$repoOwner/$repoName/$branch/courses';
+  static const String catalogUrl = '$baseCoursesUrl/catalog.json';
+
+  final http.Client _client;
+  final DirectoryProvider _documentsDirProvider;
+  final FsrsService _fsrsService;
+
+  /// Fetches the remote 12-language catalog with offline built-in fallback.
+  Future<List<CourseCatalogEntry>> fetchCatalog() async {
+    try {
+      final response = await _client
+          .get(Uri.parse(catalogUrl))
+          .timeout(const Duration(seconds: 10));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+        final rawCourses = decoded['courses'] as List<dynamic>? ?? const [];
+        if (rawCourses.isNotEmpty) {
+          return rawCourses
+              .map(
+                (e) => CourseCatalogEntry.fromJson(e as Map<String, dynamic>),
+              )
+              .toList(growable: false);
+        }
+      }
+    } catch (_) {}
+    return LanguageRegistry.builtInCatalog;
+  }
+
+  /// Fetches remote `course.json` for [courseId] from GitHub `main`.
+  Future<({CourseManifest manifest, Map<String, dynamic> rawJson})>
+      fetchRemoteManifest(String courseId) async {
+    final url = '$baseCoursesUrl/$courseId/course.json';
+    final response = await _client
+        .get(Uri.parse(url))
+        .timeout(const Duration(seconds: 15));
+    if (response.statusCode != 200) {
+      throw HttpException(
+        'Failed to fetch $courseId manifest (HTTP ${response.statusCode}).',
+        uri: Uri.parse(url),
+      );
+    }
+    final raw = jsonDecode(response.body) as Map<String, dynamic>;
+    return (manifest: CourseManifest.fromJson(raw), rawJson: raw);
+  }
+
+  /// Downloads or delta-updates [courseId] into sandboxed storage + scoped Hive boxes.
+  Future<InstalledCourseState> downloadOrUpdateCourse(
+    String courseId, {
+    List<String>? onlyNodeIds,
+    void Function(int completed, int total, String label)? onProgress,
+  }) async {
+    onProgress?.call(0, 1, 'Fetching $courseId manifest...');
+    final remote = await fetchRemoteManifest(courseId);
+    final manifest = remote.manifest;
+    final allEntries = manifest.allNodes;
+    final targetEntries = onlyNodeIds == null
+        ? allEntries
+        : allEntries
+            .where((e) => onlyNodeIds.contains(e.nodeId))
+            .toList(growable: false);
+
+    final totalSteps = targetEntries.length + 1;
+    onProgress?.call(1, totalSteps, 'Manifest ready (${manifest.courseVersion})');
+
+    final courseDir = await _courseDirectory(courseId);
+    final stagingDir = Directory('${courseDir.path}/.staging');
+    if (await stagingDir.exists()) {
+      await stagingDir.delete(recursive: true);
+    }
+    await stagingDir.create(recursive: true);
+
+    final stagedNodes = <String, Map<String, dynamic>>{};
+    final nodeVersions = <String, String>{};
+
+    for (var i = 0; i < targetEntries.length; i++) {
+      final entry = targetEntries[i];
+      onProgress?.call(
+        i + 1,
+        totalSteps,
+        'Downloading ${entry.nodeId} (${i + 1}/${targetEntries.length})',
+      );
+      final nodeUrl = '$baseCoursesUrl/$courseId/${entry.file}';
+      final res = await _client
+          .get(Uri.parse(nodeUrl))
+          .timeout(const Duration(seconds: 20));
+      if (res.statusCode != 200) {
+        throw HttpException(
+          'Failed to download ${entry.file} (HTTP ${res.statusCode}).',
+          uri: Uri.parse(nodeUrl),
+        );
+      }
+
+      final decoded = jsonDecode(res.body) as Map<String, dynamic>;
+      // Validate schema integrity before committing.
+      CourseNode.fromJson(decoded);
+
+      final stagedFile = File('${stagingDir.path}/${entry.file}');
+      await stagedFile.parent.create(recursive: true);
+      await stagedFile.writeAsString(res.body, flush: true);
+
+      stagedNodes[entry.nodeId] = decoded;
+      nodeVersions[entry.nodeId] = entry.contentVersion;
+    }
+
+    // Commit manifest and downloaded node files into sandboxed course directory.
+    if (!await courseDir.exists()) {
+      await courseDir.create(recursive: true);
+    }
+    final manifestFile = File('${courseDir.path}/course.json');
+    await manifestFile.writeAsString(jsonEncode(remote.rawJson), flush: true);
+
+    for (final entry in targetEntries) {
+      final src = File('${stagingDir.path}/${entry.file}');
+      final dst = File('${courseDir.path}/${entry.file}');
+      await dst.parent.create(recursive: true);
+      if (await dst.exists()) {
+        await dst.delete();
+      }
+      await src.rename(dst.path);
+    }
+    if (await stagingDir.exists()) {
+      await stagingDir.delete(recursive: true);
+    }
+
+    await HiveBoxes.openCourseBoxes(courseId);
+    final nodesBox = HiveBoxes.courseNodesBox(courseId);
+    for (final entry in stagedNodes.entries) {
+      await nodesBox.put(entry.key, entry.value);
+    }
+
+    final existingRaw = HiveBoxes.installedCoursesBox.get(courseId);
+    final existingState = existingRaw is Map
+        ? InstalledCourseState.fromMap(existingRaw)
+        : null;
+
+    final mergedNodeVersions = <String, String>{
+      ...?existingState?.nodeVersions,
+      ...nodeVersions,
+    };
+    for (final entry in allEntries) {
+      mergedNodeVersions.putIfAbsent(entry.nodeId, () => entry.contentVersion);
+    }
+
+    final newState = InstalledCourseState(
+      courseId: courseId,
+      courseVersion: manifest.courseVersion,
+      installedAtIso: DateTime.now().toIso8601String(),
+      activeLearningDays: existingState?.activeLearningDays ?? 0,
+      lastLearningDate: existingState?.lastLearningDate,
+      courseXp: existingState?.courseXp ?? 0,
+      nodeVersions: mergedNodeVersions,
+      manifestJson: remote.rawJson,
+    );
+    await HiveBoxes.installedCoursesBox.put(courseId, newState.toMap());
+
+    // Ensure prerequisite unlock state is initialized cleanly.
+    final loadedNodes = await loadInstalledNodes(courseId, manifest);
+    final existingProgress = loadCourseProgress(courseId);
+    final synced = _fsrsService.syncPrerequisites(
+      courseId: courseId,
+      nodes: loadedNodes,
+      existing: existingProgress,
+    );
+    await saveCourseProgress(courseId, synced);
+
+    onProgress?.call(totalSteps, totalSteps, 'Ready');
+    return newState;
+  }
+
+  /// Loads parsed nodes for an installed course from Hive (with disk fallback).
+  Future<List<CourseNode>> loadInstalledNodes(
+    String courseId,
+    CourseManifest manifest,
+  ) async {
+    await HiveBoxes.openCourseBoxes(courseId);
+    final nodesBox = HiveBoxes.courseNodesBox(courseId);
+    final courseDir = await _courseDirectory(courseId);
+    final nodes = <CourseNode>[];
+
+    for (final entry in manifest.allNodes) {
+      final rawFromBox = nodesBox.get(entry.nodeId);
+      if (rawFromBox is Map) {
+        nodes.add(CourseNode.fromJson(deepStringKeyedMap(rawFromBox)));
+        continue;
+      }
+
+      final diskFile = File('${courseDir.path}/${entry.file}');
+      if (await diskFile.exists()) {
+        final decoded =
+            jsonDecode(await diskFile.readAsString()) as Map<String, dynamic>;
+        await nodesBox.put(entry.nodeId, decoded);
+        nodes.add(CourseNode.fromJson(decoded));
+      }
+    }
+
+    nodes.sort((a, b) => a.displayOrder.compareTo(b.displayOrder));
+    return nodes;
+  }
+
+  Map<String, NodeProgress> loadCourseProgress(String courseId) {
+    final box = HiveBoxes.courseProgressBox(courseId);
+    final result = <String, NodeProgress>{};
+    for (final key in box.keys) {
+      final val = box.get(key);
+      if (key is String && val is Map) {
+        result[key] = NodeProgress.fromMap(val);
+      }
+    }
+    return result;
+  }
+
+  Future<void> saveCourseProgress(
+    String courseId,
+    Map<String, NodeProgress> progressByNode,
+  ) async {
+    final box = HiveBoxes.courseProgressBox(courseId);
+    for (final entry in progressByNode.entries) {
+      await box.put(entry.key, entry.value.toMap());
+    }
+  }
+
+  /// Deletes an installed language pack directory and its isolated Hive boxes.
+  Future<void> uninstallCourse(
+    String courseId, {
+    bool deleteProgress = true,
+  }) async {
+    final dir = await _courseDirectory(courseId);
+    if (await dir.exists()) {
+      await dir.delete(recursive: true);
+    }
+    await HiveBoxes.deleteCourseBoxes(
+      courseId,
+      deleteProgress: deleteProgress,
+    );
+    await HiveBoxes.installedCoursesBox.delete(courseId);
+  }
+
+  Future<int> getCourseDiskBytes(String courseId) async {
+    final dir = await _courseDirectory(courseId);
+    if (!await dir.exists()) return 0;
+    var total = 0;
+    await for (final entity in dir.list(recursive: true, followLinks: false)) {
+      if (entity is File) {
+        total += await entity.length();
+      }
+    }
+    return total;
+  }
+
+  /// Helper exposed for update comparison against remote node version lists.
+  List<String> computeChangedNodeIds({
+    required InstalledCourseState installed,
+    required CourseManifest remoteManifest,
+  }) {
+    final changed = <String>[];
+    final versionBump = AppUpdate.isVersionGreater(
+      remoteManifest.courseVersion,
+      installed.courseVersion,
+    );
+
+    for (final entry in remoteManifest.allNodes) {
+      final localVer = installed.nodeVersions[entry.nodeId];
+      if (localVer == null ||
+          AppUpdate.isVersionGreater(entry.contentVersion, localVer)) {
+        changed.add(entry.nodeId);
+      }
+    }
+    // If only course_version bumped without per-node versions bumped, refresh all.
+    if (changed.isEmpty && versionBump) {
+      return remoteManifest.allNodes.map((e) => e.nodeId).toList();
+    }
+    return changed;
+  }
+
+  Future<Directory> _courseDirectory(String courseId) async {
+    final docs = await _documentsDirProvider();
+    return Directory('${docs.path}/courses/$courseId');
+  }
+}

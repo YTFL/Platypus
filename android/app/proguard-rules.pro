@@ -1,0 +1,2 @@
+-keep class org.platypus.app.** { *; }
+-dontwarn android.speech.tts.**
