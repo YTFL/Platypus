@@ -1,0 +1,36 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [0.1.0] - 2026-12-12
+
+### Added
+- **Modular 12-Language Registry & On-Demand Course Packs**:
+  - Built language-agnostic `LanguageAdapter` and `LanguageRegistry` supporting 12 languages (`japanese` available at `v0.1.0` with 15 JLPT N5 nodes, 75 lessons, 1,125 screens; `chinese`, `korean`, `spanish`, `german`, `esperanto`, `hindi`, `telugu`, `kannada`, `tamil`, `arabic`, `urdu` marked Coming Soon).
+  - Implemented `CoursePackService` to download, verify, and store course packs on demand from `YTFL/Platypus`, plus `LanguageSwitcherSheet` and `LanguagePickerScreen` (`Add Another Language`).
+- **Independent Course Content Updater**:
+  - Implemented `CourseUpdateService` and `CourseUpdateSheet` for automatic background checks and delta node updates without wiping user progress.
+- **Skill Path & Direct Lesson Launch**:
+  - Built `SkillPathView` grouping nodes into 5-node units (`Unit X: <Name>`) with locked/available/mastered states and direct tap-to-launch into `LessonRunnerScreen`.
+- **Script / Kanji Studio & FSRS Spaced Repetition**:
+  - Built `ScriptStudioView` with `Unlocked` and `Locked` dropdowns, stroke/radical/compound metadata, and tap-to-speak TTS.
+  - Implemented `FsrsService` for spaced-repetition interval scheduling and due-review surfacing.
+- **7-Modality Interactive Lesson Engine**:
+  - Built `LessonSessionEngine` and `LessonScreenRouter` supporting `VOCAB_INTRO`, `SYNTAX_FORMULA`, `EXERCISE_MULTIPLE_CHOICE`, `EXERCISE_CLOZE`, `EXERCISE_WORD_BANK`, `EXERCISE_MATCH_PAIRS`, and `EXERCISE_CONVERSATIONAL_TURN`.
+  - Added unseeded option shuffling, Sattolo's cycle derangement shuffle for Match Pairs, repeat-only exercise shuffling, flexible `です`-optional word-bank evaluation, and wrong-answer requeuing without 3-strike hints.
+- **Per-Character Romaji (`RubyAnnotatedText`)**:
+  - Added `JapaneseRomaji.segmentForRuby` and `RubyAnnotatedText` to render Hepburn ASCII Romaji directly beneath individual characters and kanji compounds across all 7 lesson views, including always-on N5 kanji readings (`僕`, `俺`, etc.) and a top-bar subtext toggle.
+- **Android Native Text-to-Speech**:
+  - Implemented `NativeTtsService` and `MainActivity.kt` (`ytfl.platypus.app/tts`, `ytfl.platypus.app/tts_events`) with normal/slow (`0.65x`) playback, speed multiplier (`0.70x`–`1.30x`), auto-play toggle, missing-voice detection, and cached locale/rate/pitch state.
+- **First-Open Onboarding, Profile & Progress Persistence**:
+  - Added `_UsernameOnboardingScreen` on first launch, Hive-backed persistence (`HiveBoxes`, `UserProfile`, `NodeProgress`, `LessonAuditEntry`), **Active Learning Days** (non-punitive, increments once per day), **Total XP**, equal-sized Profile stat cards, and Lesson Audit Log viewer.
+- **Settings & Built-In GitHub App Self-Updater**:
+  - Built `SettingsScreen` (Audio & Speech settings, course progress reset, `What's New` viewer, GitHub Issues link, and manual/automatic app update checks).
+  - Implemented `AppUpdateService` (`ytfl.platypus.app/update`), `UpdateFullScreen`, and `FileProvider` APK installation.
+- **Neutral Graphite & Terracotta UI & App Icons**:
+  - Styled `PlatypusTheme` with Neutral Graphite (`#141517`, `#1E2023`, `#272A2E`) and Warm Terracotta (`#D46A43`), 3D bevel `TactileButton`/`TactileCard` components, 3-tab `FloatingCapsuleNav` (`Language`, `Profile`, `Settings`), and matching Graphite & Terracotta adaptive/round/splash app icons for `ytfl.platypus.app`.
