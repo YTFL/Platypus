@@ -9,8 +9,9 @@ import '../language/language_hub_screen.dart';
 import '../onboarding/language_picker_screen.dart';
 import '../profile/profile_screen.dart';
 import '../profile/update_screen.dart';
+import '../settings/settings_screen.dart';
 
-/// Root shell coordinating onboarding vs 2-tab Floating Capsule navigation.
+/// Root shell coordinating onboarding vs 3-tab Floating Capsule navigation.
 class MainShellScreen extends ConsumerStatefulWidget {
   const MainShellScreen({super.key});
 
@@ -58,12 +59,13 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
       );
     }
 
+    if (!state.profile.hasSetUsername) {
+      return const _UsernameOnboardingScreen();
+    }
+
     if (!state.hasInstalledCourse) {
       return const LanguagePickerScreen();
     }
-
-    final hasProfileBadge = state.availableCourseUpdates.isNotEmpty ||
-        appUpdateState.availableUpdate != null;
 
     return Scaffold(
       body: Stack(
@@ -73,6 +75,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
             children: const [
               LanguageHubScreen(),
               ProfileScreen(),
+              SettingsScreen(),
             ],
           ),
           Align(
@@ -81,12 +84,142 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
               top: false,
               child: FloatingCapsuleNav(
                 currentIndex: _currentTab,
-                showProfileBadge: hasProfileBadge,
+                showSettingsBadge: appUpdateState.availableUpdate != null,
                 onSelected: (index) => setState(() => _currentTab = index),
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _UsernameOnboardingScreen extends ConsumerStatefulWidget {
+  const _UsernameOnboardingScreen();
+
+  @override
+  ConsumerState<_UsernameOnboardingScreen> createState() =>
+      _UsernameOnboardingScreenState();
+}
+
+class _UsernameOnboardingScreenState
+    extends ConsumerState<_UsernameOnboardingScreen> {
+  final TextEditingController _controller = TextEditingController();
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final name = _controller.text.trim();
+    if (name.isEmpty || _saving) return;
+    setState(() => _saving = true);
+    await ref
+        .read(platypusProvider.notifier)
+        .updatePreferences(displayName: name);
+    if (mounted) {
+      setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final canContinue = _controller.text.trim().isNotEmpty && !_saving;
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: TactileCard(
+                padding: const EdgeInsets.all(22),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 46,
+                          height: 46,
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: PlatypusTheme.surfaceInset,
+                            borderRadius: BorderRadius.circular(12),
+                            border:
+                                Border.all(color: PlatypusTheme.borderCrisp),
+                          ),
+                          child: Image.asset(
+                            'assets/icon/icon_transparent.png',
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) =>
+                                const Icon(
+                              Icons.person_rounded,
+                              color: PlatypusTheme.brandTeal,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        const Expanded(
+                          child: Text(
+                            'Welcome to Platypus',
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              color: PlatypusTheme.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Choose a username for your local learner profile.',
+                      style: TextStyle(
+                        fontSize: 13,
+                        height: 1.4,
+                        color: PlatypusTheme.textSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    TextField(
+                      controller: _controller,
+                      maxLength: 32,
+                      textInputAction: TextInputAction.done,
+                      onChanged: (_) => setState(() {}),
+                      onSubmitted: (_) => _submit(),
+                      decoration: InputDecoration(
+                        hintText: 'Enter your username',
+                        filled: true,
+                        fillColor: PlatypusTheme.surfaceInset,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide:
+                              const BorderSide(color: PlatypusTheme.borderCrisp),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide:
+                              const BorderSide(color: PlatypusTheme.borderCrisp),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TactileButton(
+                      label: _saving ? 'Saving...' : 'Continue',
+                      onPressed: canContinue ? _submit : null,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

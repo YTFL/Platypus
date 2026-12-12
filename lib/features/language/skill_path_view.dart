@@ -19,7 +19,6 @@ class SkillPathView extends ConsumerWidget {
     final state = ref.watch(platypusProvider);
     final nodes = state.activeNodes;
     final progressMap = state.activeProgress;
-    final manifest = state.activeManifest;
 
     if (nodes.isEmpty) {
       return const Center(
@@ -30,7 +29,7 @@ class SkillPathView extends ConsumerWidget {
       );
     }
 
-    // Group into clusters of 5 nodes (4 core grammar + 1 milestone lab).
+    // Group into units of 5 nodes.
     final clusters = <List<CourseNode>>[];
     for (var i = 0; i < nodes.length; i += 5) {
       clusters.add(nodes.sublist(i, math.min(i + 5, nodes.length)));
@@ -41,59 +40,19 @@ class SkillPathView extends ConsumerWidget {
       itemCount: clusters.length,
       itemBuilder: (context, clusterIndex) {
         final clusterNodes = clusters[clusterIndex];
-        final completedInCluster = clusterNodes.where((n) {
-          final p = progressMap[n.nodeId];
-          return p != null && p.status == NodeStatus.mastered;
-        }).length;
 
         return Column(
           children: [
             TactileCard(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               color: PlatypusTheme.surfaceCard,
               child: Row(
                 children: [
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${manifest?.language.toUpperCase() ?? ''} • CLUSTER ${clusterIndex + 1}',
-                          style: const TextStyle(
-                            fontFamily: 'monospace',
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.9,
-                            color: PlatypusTheme.brandTeal,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          _clusterSubtitle(clusterNodes),
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800,
-                            color: PlatypusTheme.textPrimary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: PlatypusTheme.surfaceInset,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: PlatypusTheme.borderCrisp),
-                    ),
                     child: Text(
-                      '$completedInCluster/${clusterNodes.length}',
+                      _unitHeading(clusterIndex, clusterNodes),
                       style: const TextStyle(
-                        fontFamily: 'monospace',
-                        fontSize: 12,
+                        fontSize: 16,
                         fontWeight: FontWeight.w800,
                         color: PlatypusTheme.textPrimary,
                       ),
@@ -112,7 +71,7 @@ class SkillPathView extends ConsumerWidget {
                       nodeId: clusterNodes[i].nodeId,
                     ),
                 positionInCluster: i,
-                onTap: () => _openNodeSheet(
+                onTap: () => _launchNodeLesson(
                   context,
                   clusterNodes[i],
                   progressMap[clusterNodes[i].nodeId] ??
@@ -131,27 +90,53 @@ class SkillPathView extends ConsumerWidget {
     );
   }
 
-  String _clusterSubtitle(List<CourseNode> cluster) {
-    if (cluster.isEmpty) return '';
-    final first = cluster.first.displayOrder;
-    final last = cluster.last.displayOrder;
-    final lab = cluster.last;
-    if (lab.isConversationMilestoneLab) {
-      return lab.title;
-    }
-    return 'Nodes $first-$last';
-  }
-
-  void _openNodeSheet(
+  void _launchNodeLesson(
     BuildContext context,
     CourseNode node,
     NodeProgress progress,
   ) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (ctx) => _NodeLauncherSheet(node: node, progress: progress),
+    if (progress.status == NodeStatus.locked) {
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          const SnackBar(
+            content: Text('Complete the previous node to unlock this one.'),
+          ),
+        );
+      return;
+    }
+
+    if (node.lessons.isEmpty) return;
+    final nextLesson = node.lessons.firstWhere(
+      (l) => !progress.completedLessons.contains(l.lessonNumber),
+      orElse: () => node.lessons.first,
     );
+
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LessonRunnerScreen(
+          node: node,
+          lesson: nextLesson,
+        ),
+      ),
+    );
+  }
+
+  String _unitHeading(int clusterIndex, List<CourseNode> clusterNodes) {
+    final unitNumber = clusterIndex + 1;
+    if (clusterNodes.isEmpty) return 'Unit $unitNumber';
+    final rawTitle = clusterNodes.last.title.trim();
+    final cleaned = rawTitle
+        .replaceFirst(
+          RegExp(
+            r'^Conversation\s+Milestone\s+Lab\s+\d+\s*:\s*',
+            caseSensitive: false,
+          ),
+          '',
+        )
+        .trim();
+    if (cleaned.isEmpty) return 'Unit $unitNumber';
+    return 'Unit $unitNumber: $cleaned';
   }
 }
 
@@ -270,42 +255,6 @@ class _WindingNodeRow extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (progress.crownLevel > 0)
-                  Positioned(
-                    right: -6,
-                    top: -6,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: PlatypusTheme.crownBg,
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: PlatypusTheme.crownBorder),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.workspace_premium_rounded,
-                            size: 12,
-                            color: PlatypusTheme.crownAmber,
-                          ),
-                          const SizedBox(width: 2),
-                          Text(
-                            '${progress.crownLevel}',
-                            style: const TextStyle(
-                              fontFamily: 'monospace',
-                              fontSize: 10,
-                              fontWeight: FontWeight.w800,
-                              color: PlatypusTheme.textPrimary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
               ],
             ),
           ),
@@ -353,264 +302,6 @@ class _WindingNodeRow extends StatelessWidget {
             ),
           ],
         ],
-      ),
-    );
-  }
-}
-
-class _NodeLauncherSheet extends StatelessWidget {
-  const _NodeLauncherSheet({
-    required this.node,
-    required this.progress,
-  });
-
-  final CourseNode node;
-  final NodeProgress progress;
-
-  @override
-  Widget build(BuildContext context) {
-    final isLocked = progress.status == NodeStatus.locked;
-    final nextLesson = node.lessons.firstWhere(
-      (l) => !progress.completedLessons.contains(l.lessonNumber),
-      orElse: () => node.lessons.first,
-    );
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-      child: TactileCard(
-        padding: const EdgeInsets.all(20),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: PlatypusTheme.brandTealSoft,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: PlatypusTheme.brandTeal),
-                    ),
-                    child: Text(
-                      node.nodeId,
-                      style: const TextStyle(
-                        fontFamily: 'monospace',
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: PlatypusTheme.textPrimary,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  if (node.isConversationMilestoneLab)
-                    const Text(
-                      'MILESTONE LAB',
-                      style: TextStyle(
-                        fontFamily: 'monospace',
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        color: PlatypusTheme.xpMustard,
-                      ),
-                    ),
-                  const Spacer(),
-                  Text(
-                    '~${node.pacing.estimatedCompletionMinutes} min',
-                    style: const TextStyle(
-                      fontFamily: 'monospace',
-                      fontSize: 11,
-                      color: PlatypusTheme.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Text(
-                node.title,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: PlatypusTheme.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 10),
-              if (node.grammarSummary.syntaxPattern.isNotEmpty)
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: PlatypusTheme.surfaceInset,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: PlatypusTheme.borderCrisp),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        node.grammarSummary.syntaxPattern,
-                        style: const TextStyle(
-                          fontFamily: 'monospace',
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: PlatypusTheme.textPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        node.grammarSummary.explanation,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          height: 1.4,
-                          color: PlatypusTheme.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              const SizedBox(height: 14),
-              const Text(
-                'LESSONS (5)',
-                style: TextStyle(
-                  fontFamily: 'monospace',
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.8,
-                  color: PlatypusTheme.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 8),
-              for (final lesson in node.lessons)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: _LessonOptionRow(
-                    lesson: lesson,
-                    completed:
-                        progress.completedLessons.contains(lesson.lessonNumber),
-                    locked: isLocked,
-                    onTap: isLocked
-                        ? null
-                        : () {
-                            Navigator.of(context).pop();
-                            Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => LessonRunnerScreen(
-                                  node: node,
-                                  lesson: lesson,
-                                ),
-                              ),
-                            );
-                          },
-                  ),
-                ),
-              const SizedBox(height: 8),
-              TactileButton(
-                label: isLocked
-                    ? 'Complete Previous Nodes to Unlock'
-                    : progress.completedLessons.contains(nextLesson.lessonNumber)
-                        ? 'Practice Lesson ${nextLesson.lessonNumber}'
-                        : 'Start Lesson ${nextLesson.lessonNumber} (+${nextLesson.xpReward} XP)',
-                icon: isLocked ? Icons.lock_rounded : Icons.play_arrow_rounded,
-                onPressed: isLocked
-                    ? null
-                    : () {
-                        Navigator.of(context).pop();
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => LessonRunnerScreen(
-                              node: node,
-                              lesson: nextLesson,
-                            ),
-                          ),
-                        );
-                      },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _LessonOptionRow extends StatelessWidget {
-  const _LessonOptionRow({
-    required this.lesson,
-    required this.completed,
-    required this.locked,
-    required this.onTap,
-  });
-
-  final CourseLesson lesson;
-  final bool completed;
-  final bool locked;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: completed
-              ? PlatypusTheme.successBg
-              : PlatypusTheme.surfaceElevated,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: completed
-                ? PlatypusTheme.successSage.withValues(alpha: 0.6)
-                : PlatypusTheme.borderCrisp,
-          ),
-        ),
-        child: Row(
-          children: [
-            Icon(
-              completed
-                  ? Icons.check_circle_rounded
-                  : locked
-                      ? Icons.lock_outline_rounded
-                      : Icons.radio_button_unchecked_rounded,
-              size: 18,
-              color: completed
-                  ? PlatypusTheme.successSage
-                  : PlatypusTheme.textSecondary,
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'L${lesson.lessonNumber}: ${lesson.title}',
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: PlatypusTheme.textPrimary,
-                    ),
-                  ),
-                  Text(
-                    '${lesson.screens.length} screens • +${lesson.xpReward} XP',
-                    style: const TextStyle(
-                      fontFamily: 'monospace',
-                      fontSize: 11,
-                      color: PlatypusTheme.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (!locked)
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: PlatypusTheme.textSecondary,
-              ),
-          ],
-        ),
       ),
     );
   }

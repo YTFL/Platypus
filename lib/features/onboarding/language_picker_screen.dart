@@ -12,20 +12,36 @@ class LanguagePickerScreen extends ConsumerWidget {
   const LanguagePickerScreen({
     super.key,
     this.allowBack = false,
+    this.hideInstalled = false,
   });
 
   final bool allowBack;
+  final bool hideInstalled;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(platypusProvider);
+    final availableCourses = state.catalog
+        .where(
+          (c) =>
+              c.isAvailable &&
+              (!hideInstalled || !state.installedCourses.containsKey(c.courseId)),
+        )
+        .toList(growable: false);
+    final comingSoonCourses = state.catalog
+        .where(
+          (c) =>
+              !c.isAvailable &&
+              (!hideInstalled || !state.installedCourses.containsKey(c.courseId)),
+        )
+        .toList(growable: false);
 
     return Scaffold(
       appBar: allowBack
           ? AppBar(
-              title: const Text(
-                'Choose a Language',
-                style: TextStyle(fontWeight: FontWeight.w800),
+              title: Text(
+                hideInstalled ? 'Add Another Language' : 'Choose a Language',
+                style: const TextStyle(fontWeight: FontWeight.w800),
               ),
             )
           : null,
@@ -44,32 +60,48 @@ class LanguagePickerScreen extends ConsumerWidget {
                     _ErrorBanner(message: state.errorMessage!),
                     const SizedBox(height: 16),
                   ],
-                  const Text(
-                    'AVAILABLE COURSES',
-                    style: TextStyle(
-                      fontFamily: 'monospace',
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.0,
-                      color: PlatypusTheme.textSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  for (final entry in state.catalog.where((c) => c.isAvailable))
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: _LanguageCourseTile(
-                        entry: entry,
-                        isInstalled:
-                            state.installedCourses.containsKey(entry.courseId),
-                        isDownloading: state.isDownloadingCourse &&
-                            state.downloadingCourseId == entry.courseId,
-                        progress: state.downloadProgress,
-                        statusText: state.downloadStatusText,
-                        onTap: () => _handleAvailableTap(context, ref, entry),
+                  if (availableCourses.isNotEmpty) ...[
+                    const Text(
+                      'AVAILABLE COURSES',
+                      style: TextStyle(
+                        fontFamily: 'monospace',
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.0,
+                        color: PlatypusTheme.textSecondary,
                       ),
                     ),
-                  const SizedBox(height: 14),
+                    const SizedBox(height: 10),
+                    for (final entry in availableCourses)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: _LanguageCourseTile(
+                          entry: entry,
+                          isInstalled: state.installedCourses
+                              .containsKey(entry.courseId),
+                          isDownloading: state.isDownloadingCourse &&
+                              state.downloadingCourseId == entry.courseId,
+                          progress: state.downloadProgress,
+                          statusText: state.downloadStatusText,
+                          onTap: () =>
+                              _handleAvailableTap(context, ref, entry),
+                        ),
+                      ),
+                    const SizedBox(height: 14),
+                  ] else if (hideInstalled) ...[
+                    TactileCard(
+                      padding: const EdgeInsets.all(14),
+                      color: PlatypusTheme.surfaceCard,
+                      child: const Text(
+                        'All currently available courses are already installed. More languages are coming soon.',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: PlatypusTheme.textSecondary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                  ],
                   const Text(
                     'COMING SOON',
                     style: TextStyle(
@@ -84,8 +116,7 @@ class LanguagePickerScreen extends ConsumerWidget {
                   GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount:
-                        state.catalog.where((c) => !c.isAvailable).length,
+                    itemCount: comingSoonCourses.length,
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
@@ -94,10 +125,7 @@ class LanguagePickerScreen extends ConsumerWidget {
                       childAspectRatio: 1.48,
                     ),
                     itemBuilder: (context, index) {
-                      final comingSoon = state.catalog
-                          .where((c) => !c.isAvailable)
-                          .toList(growable: false);
-                      final entry = comingSoon[index];
+                      final entry = comingSoonCourses[index];
                       return _ComingSoonTile(
                         entry: entry,
                         onTap: () => _showComingSoonSheet(context, entry),
@@ -405,9 +433,7 @@ class _LanguageCourseTile extends StatelessWidget {
                       runSpacing: 4,
                       children: [
                         _MiniTag(
-                          label: isInstalled
-                              ? 'INSTALLED'
-                              : 'AVAILABLE • v${entry.courseVersion}',
+                          label: isInstalled ? 'INSTALLED' : 'AVAILABLE',
                           color: isInstalled
                               ? PlatypusTheme.successSage
                               : PlatypusTheme.brandTeal,

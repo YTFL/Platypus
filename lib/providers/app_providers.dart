@@ -566,6 +566,9 @@ class PlatypusController extends StateNotifier<PlatypusState> {
   }) async {
     final next = state.profile.copyWith(
       displayName: displayName,
+      hasSetUsername: displayName != null && displayName.trim().isNotEmpty
+          ? true
+          : null,
       showSubtext: showSubtext,
       autoPlayTts: autoPlayTts,
       ttsSpeedMultiplier: ttsSpeedMultiplier,
@@ -757,7 +760,7 @@ class AppUpdateState {
     this.isDownloading = false,
     this.downloadProgress = 0.0,
     this.availableUpdate,
-    this.currentVersion = '1.0.0',
+    this.currentVersion = '0.1.0',
     this.currentBuildNumber = 1,
     this.hasChecked = false,
     this.errorMessage,

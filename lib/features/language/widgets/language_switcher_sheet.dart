@@ -74,7 +74,7 @@ class LanguageSwitcherSheet extends ConsumerWidget {
               ],
               const SizedBox(height: 6),
               TactileButton(
-                label: 'Browse All 12 Languages',
+                label: 'Add Another Language',
                 icon: Icons.add_rounded,
                 backgroundColor: PlatypusTheme.surfaceElevated,
                 bevelColor: PlatypusTheme.bevelDark,
@@ -83,7 +83,10 @@ class LanguageSwitcherSheet extends ConsumerWidget {
                   Navigator.of(context).pop();
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) => const LanguagePickerScreen(allowBack: true),
+                      builder: (_) => const LanguagePickerScreen(
+                        allowBack: true,
+                        hideInstalled: true,
+                      ),
                     ),
                   );
                 },

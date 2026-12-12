@@ -23,7 +23,7 @@ class AppUpdateService {
   static const String latestReleaseUrl =
       'https://api.github.com/repos/$repoOwner/$repoName/releases/latest';
 
-  static const MethodChannel _platform = MethodChannel('org.platypus.app/update');
+  static const MethodChannel _platform = MethodChannel('ytfl.platypus.app/update');
   static const Duration reminderPeriod = Duration(hours: 24);
   static const String _apkFileName = 'platypus-update.apk';
 
@@ -108,7 +108,7 @@ class AppUpdateService {
 
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       final tag =
-          (data['tag_name'] as String? ?? '1.0.0').replaceFirst(RegExp(r'^v'), '');
+          (data['tag_name'] as String? ?? '0.1.0').replaceFirst(RegExp(r'^v'), '');
       final body = data['body'] as String? ?? '';
       final publishedAtStr = data['published_at'] as String?;
       final apkUrl = _findApkUrlFromAssets(data['assets'] as List<dynamic>?);

@@ -38,8 +38,8 @@ CoursePackService _offlineTestPackService(Directory docsDir) {
 void main() {
   PackageInfo.setMockInitialValues(
     appName: 'Platypus',
-    packageName: 'org.platypus.app',
-    version: '1.0.0',
+    packageName: 'ytfl.platypus.app',
+    version: '0.1.0',
     buildNumber: '1',
     buildSignature: '',
   );
@@ -75,6 +75,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
 
       expect(find.text('Japanese'), findsOneWidget);
+      expect(find.textContaining('v0.1.0'), findsNothing);
 
       await tester.drag(find.byType(CustomScrollView), const Offset(0, -1000));
       await tester.pump();
@@ -98,7 +99,7 @@ void main() {
     }
   });
 
-  testWidgets('MainShellScreen shows 2-tab capsule nav (Language & Profile) when course is installed', (tester) async {
+  testWidgets('MainShellScreen shows 3-tab capsule nav (Language, Profile, Settings) & Kanji dropdowns', (tester) async {
     late Directory tempDir;
     late ProviderContainer container;
     await tester.runAsync(() async {
@@ -132,6 +133,7 @@ void main() {
         HiveBoxes.profileDocKey,
         const UserProfile(
           displayName: 'Test Learner',
+          hasSetUsername: true,
           activeCourseId: 'japanese',
           totalXp: 140,
           totalActiveLearningDays: 3,
@@ -164,22 +166,45 @@ void main() {
 
       expect(find.text('Language'), findsOneWidget);
       expect(find.text('Profile'), findsOneWidget);
+      expect(find.text('Settings'), findsOneWidget);
+      expect(find.textContaining('Unit 1:'), findsOneWidget);
       expect(find.text('Nominal Identity & Polite Copula'), findsOneWidget);
 
+      // Verify Kanji Studio uses Unlocked / Locked dropdowns without filter chips.
+      await tester.tap(find.text('Kanji Studio'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.text('Unlocked'), findsOneWidget);
+      await tester.tap(find.text('Unlocked'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.text('Locked'), findsOneWidget);
+
+      // Verify Profile tab separates learner profile from Settings and hides manual course update check.
       await tester.tap(find.text('Profile'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
 
       expect(find.text('Test Learner'), findsOneWidget);
-      expect(find.text('Course Content Updates'), findsOneWidget);
+      expect(find.text('Add Another Language'), findsOneWidget);
+      expect(find.text('CROWNS'), findsNothing);
+      expect(find.text('Course Content Updates'), findsNothing);
 
-      await tester.drag(find.byType(ListView).last, const Offset(0, -700));
+      // Verify Settings tab houses Audio & Speech, What's New, and App Updates (no Export Data).
+      await tester.tap(find.text('Settings'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+
+      expect(find.text('Audio & Speech (Android TTS)'), findsOneWidget);
+      expect(find.text('Export / Import Progress JSON'), findsNothing);
+
+      await tester.drag(find.byType(ListView).last, const Offset(0, -350));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
 
       expect(find.text("What's New"), findsOneWidget);
 
-      await tester.drag(find.byType(ListView).last, const Offset(0, -500));
+      await tester.drag(find.byType(ListView).last, const Offset(0, -350));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
 

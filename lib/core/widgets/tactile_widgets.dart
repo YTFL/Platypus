@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../models/course_node.dart';
+import '../languages/language_adapter.dart';
 import '../theme/platypus_theme.dart';
 
 /// Detached floating island card with 1px structural border and soft neutral shadow.
@@ -172,23 +174,23 @@ class _TactileButtonState extends State<TactileButton> {
   }
 }
 
-/// Centered floating pill navigation bar for the 2-tab shell (Floating UI).
+/// Centered floating pill navigation bar for the 3-tab shell (Floating UI).
 class FloatingCapsuleNav extends StatelessWidget {
   const FloatingCapsuleNav({
     super.key,
     required this.currentIndex,
     required this.onSelected,
-    this.showProfileBadge = false,
+    this.showSettingsBadge = false,
   });
 
   final int currentIndex;
   final ValueChanged<int> onSelected;
-  final bool showProfileBadge;
+  final bool showSettingsBadge;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 18, left: 24, right: 24),
+      margin: const EdgeInsets.only(bottom: 18, left: 16, right: 16),
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
         color: PlatypusTheme.surfaceElevated,
@@ -205,13 +207,20 @@ class FloatingCapsuleNav extends StatelessWidget {
             selected: currentIndex == 0,
             onTap: () => onSelected(0),
           ),
-          const SizedBox(width: 6),
+          const SizedBox(width: 4),
           _NavCapsuleItem(
             icon: Icons.person_rounded,
             label: 'Profile',
             selected: currentIndex == 1,
-            showDot: showProfileBadge,
             onTap: () => onSelected(1),
+          ),
+          const SizedBox(width: 4),
+          _NavCapsuleItem(
+            icon: Icons.settings_rounded,
+            label: 'Settings',
+            selected: currentIndex == 2,
+            showDot: showSettingsBadge,
+            onTap: () => onSelected(2),
           ),
         ],
       ),
@@ -242,7 +251,7 @@ class _NavCapsuleItem extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
         curve: Curves.easeOut,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: selected ? PlatypusTheme.brandTealSoft : Colors.transparent,
           borderRadius: BorderRadius.circular(999),
@@ -483,6 +492,71 @@ class _FloatingBuoyantState extends State<FloatingBuoyant>
         return Transform.translate(offset: Offset(0, offset), child: child);
       },
       child: widget.child,
+    );
+  }
+}
+
+/// Renders target-language text with per-character/unit ruby subtext directly underneath.
+class RubyAnnotatedText extends StatelessWidget {
+  const RubyAnnotatedText({
+    super.key,
+    required this.text,
+    required this.adapter,
+    required this.showSubtext,
+    required this.textStyle,
+    this.node,
+    this.rubyStyle,
+    this.alignment = WrapAlignment.start,
+  });
+
+  final String text;
+  final LanguageAdapter adapter;
+  final CourseNode? node;
+  final bool showSubtext;
+  final TextStyle textStyle;
+  final TextStyle? rubyStyle;
+  final WrapAlignment alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!showSubtext) {
+      return Text(
+        text,
+        textDirection: adapter.textDirection,
+        style: textStyle,
+      );
+    }
+
+    final segments = adapter.rubySegments(
+      text,
+      node: node,
+      showSubtext: showSubtext,
+    );
+    final effectiveRubyStyle = rubyStyle ??
+        const TextStyle(
+          fontFamily: 'monospace',
+          fontSize: 10,
+          height: 1.15,
+          color: PlatypusTheme.textSecondary,
+        );
+
+    return Wrap(
+      alignment: alignment,
+      crossAxisAlignment: WrapCrossAlignment.start,
+      textDirection: adapter.textDirection,
+      spacing: 2,
+      runSpacing: 6,
+      children: [
+        for (final seg in segments)
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(seg.text, style: textStyle),
+              const SizedBox(height: 1),
+              Text(seg.ruby ?? '', style: effectiveRubyStyle),
+            ],
+          ),
+      ],
     );
   }
 }

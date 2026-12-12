@@ -31,7 +31,6 @@ class _LanguageHubScreenState extends ConsumerState<LanguageHubScreen> {
       return const Center(child: CircularProgressIndicator());
     }
 
-    final crownSummary = state.activeCrownSummary;
     final hasStudio = adapter.hasScriptStudio(manifest, state.activeNodes);
     final courseUpdate = state.activeCourseUpdate;
 
@@ -97,17 +96,6 @@ class _LanguageHubScreenState extends ConsumerState<LanguageHubScreen> {
                   bgColor: PlatypusTheme.xpBg,
                   borderColor: PlatypusTheme.xpBorder,
                   tooltip: 'Total XP earned in ${adapter.displayName}',
-                ),
-                const SizedBox(width: 8),
-                CounterPill(
-                  icon: Icons.workspace_premium_rounded,
-                  value: '${crownSummary.courseCrowns}',
-                  subLabel: '${crownSummary.progressTowardNext}/5',
-                  accentColor: PlatypusTheme.crownAmber,
-                  bgColor: PlatypusTheme.crownBg,
-                  borderColor: PlatypusTheme.crownBorder,
-                  tooltip:
-                      'Course Crowns (1 Course Crown per 5 Node Crowns earned)',
                 ),
               ],
             ),

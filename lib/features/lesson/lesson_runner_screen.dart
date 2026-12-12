@@ -42,8 +42,17 @@ class _LessonRunnerScreenState extends ConsumerState<LessonRunnerScreen> {
   @override
   void initState() {
     super.initState();
+    final progress =
+        ref.read(platypusProvider).activeProgress[widget.node.nodeId];
+    final isRepeat = widget.isFsrsReview ||
+        (progress?.completedLessons.contains(widget.lesson.lessonNumber) ??
+            false);
+    final initialScreens = List<ScreenItem>.from(widget.lesson.screens);
+    if (isRepeat) {
+      initialScreens.shuffle(math.Random());
+    }
     _engine = LessonSessionEngine(
-      screens: widget.lesson.screens,
+      screens: initialScreens,
       mistakeConfig: widget.node.mistakeLoopConfig,
     );
     _stopwatch = Stopwatch()..start();
@@ -166,13 +175,6 @@ class _LessonRunnerScreenState extends ConsumerState<LessonRunnerScreen> {
     }
 
     setState(() => _pendingEvaluation = evaluation);
-    if (evaluation.isCorrect) {
-      final adapter = ref.read(platypusProvider).activeAdapter;
-      final speech = adapter?.ttsSpeechText(screen) ?? '';
-      if (speech.isNotEmpty && ref.read(platypusProvider).profile.autoPlayTts) {
-        _speak(speech, slow: false);
-      }
-    }
   }
 
   Future<void> _finishLesson() async {
@@ -231,9 +233,6 @@ class _LessonRunnerScreenState extends ConsumerState<LessonRunnerScreen> {
     final progress = _engine.totalCards > 0
         ? _engine.currentIndex / _engine.totalCards
         : 0.0;
-    final strikes = _engine.strikesFor(screen.screenId);
-    final maxStrikes = screen.mistakePolicy?.maxStrikesBeforeSolution ??
-        widget.node.mistakeLoopConfig.solutionRevealStrikeThreshold;
 
     return Scaffold(
       body: SafeArea(
@@ -310,25 +309,9 @@ class _LessonRunnerScreenState extends ConsumerState<LessonRunnerScreen> {
               ),
             ),
 
-            if (strikes > 0)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: Text(
-                    'Strikes: $strikes/$maxStrikes',
-                    style: const TextStyle(
-                      fontFamily: 'monospace',
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: PlatypusTheme.errorBrick,
-                    ),
-                  ),
-                ),
-              ),
-
             Expanded(
               child: LessonScreenRouter(
+                key: ValueKey('${screen.screenId}_${_engine.currentIndex}'),
                 node: widget.node,
                 screen: screen,
                 adapter: adapter,
@@ -355,6 +338,7 @@ class _LessonRunnerScreenState extends ConsumerState<LessonRunnerScreen> {
             _BottomLessonFooter(
               evaluation: _pendingEvaluation,
               isPassive: _isPassiveScreen,
+              isMatchPairs: screen.screenType == 'EXERCISE_MATCH_PAIRS',
               canSubmit: _canSubmitCurrent,
               onPressed: _handleCheckOrContinue,
             ),
@@ -369,12 +353,14 @@ class _BottomLessonFooter extends StatelessWidget {
   const _BottomLessonFooter({
     required this.evaluation,
     required this.isPassive,
+    required this.isMatchPairs,
     required this.canSubmit,
     required this.onPressed,
   });
 
   final ExerciseEvaluation? evaluation;
   final bool isPassive;
+  final bool isMatchPairs;
   final bool canSubmit;
   final VoidCallback onPressed;
 
@@ -476,7 +462,9 @@ class _BottomLessonFooter extends StatelessWidget {
                   ? 'Continue'
                   : isPassive
                       ? 'Continue'
-                      : 'Check Answer',
+                      : isMatchPairs
+                          ? 'Match all pairs above'
+                          : 'Check Answer',
               backgroundColor: !hasEval
                   ? PlatypusTheme.brandTeal
                   : isCorrect
@@ -627,37 +615,9 @@ class _LessonCompletedView extends StatelessWidget {
                       ),
                     ),
                   ],
-                  if (outcome != null && outcome!.earnedNewCourseCrown) ...[
-                    const SizedBox(height: 12),
-                    TactileCard(
-                      padding: const EdgeInsets.all(14),
-                      color: PlatypusTheme.crownBg,
-                      borderColor: PlatypusTheme.crownBorder,
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.workspace_premium_rounded,
-                            size: 20,
-                            color: PlatypusTheme.crownAmber,
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              'Course Crown Unlocked! Total Course Crowns: ${outcome!.courseCrownSummary.courseCrowns}',
-                              style: const TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                color: PlatypusTheme.textPrimary,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
                   const SizedBox(height: 28),
                   TactileButton(
-                    label: isSaving ? 'Saving Progress...' : 'Back to Path',
+                    label: isSaving ? 'Saving Progress...' : 'Continue',
                     onPressed: isSaving ? null : onDone,
                   ),
                 ],

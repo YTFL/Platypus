@@ -1,2 +1,2 @@
--keep class org.platypus.app.** { *; }
+-keep class ytfl.platypus.app.** { *; }
 -dontwarn android.speech.tts.**

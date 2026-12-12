@@ -14,8 +14,8 @@ class NativeTtsService {
 
   static final NativeTtsService instance = NativeTtsService._();
 
-  static const MethodChannel _channel = MethodChannel('org.platypus.app/tts');
-  static const EventChannel _events = EventChannel('org.platypus.app/tts_events');
+  static const MethodChannel _channel = MethodChannel('ytfl.platypus.app/tts');
+  static const EventChannel _events = EventChannel('ytfl.platypus.app/tts_events');
 
   StreamSubscription<dynamic>? _eventSub;
   final ValueNotifier<TtsPlaybackState> playbackState =

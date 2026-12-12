@@ -1,4 +1,4 @@
-package org.platypus.app
+package ytfl.platypus.app
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -20,9 +20,9 @@ import java.util.UUID
 
 class MainActivity : FlutterActivity() {
     companion object {
-        private const val UPDATE_CHANNEL = "org.platypus.app/update"
-        private const val TTS_CHANNEL = "org.platypus.app/tts"
-        private const val TTS_EVENTS_CHANNEL = "org.platypus.app/tts_events"
+        private const val UPDATE_CHANNEL = "ytfl.platypus.app/update"
+        private const val TTS_CHANNEL = "ytfl.platypus.app/tts"
+        private const val TTS_EVENTS_CHANNEL = "ytfl.platypus.app/tts_events"
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -31,6 +31,9 @@ class MainActivity : FlutterActivity() {
     private var ttsInitFailed = false
     private var ttsEventSink: EventChannel.EventSink? = null
     private var pendingSpeakRequest: PendingSpeak? = null
+    private var configuredLocaleTag: String? = null
+    private var configuredSpeechRate: Float? = null
+    private var configuredPitch: Float? = null
 
     private data class PendingSpeak(
         val text: String,
@@ -171,6 +174,8 @@ class MainActivity : FlutterActivity() {
                         emitTtsEvent("error", utteranceId)
                     }
                 })
+                // Pre-configure Japanese locale once so the first speak() does not clip its start.
+                configureTts("ja-JP", 0.92f, 1.0f)
                 val pending = pendingSpeakRequest
                 pendingSpeakRequest = null
                 if (pending != null) {
@@ -216,17 +221,33 @@ class MainActivity : FlutterActivity() {
             initTtsEngine()
             return "initializing"
         }
-        val locale = Locale.forLanguageTag(localeTag)
-        val langResult = engine.setLanguage(locale)
-        engine.setSpeechRate(rate.coerceIn(0.3f, 2.0f))
-        engine.setPitch(pitch.coerceIn(0.5f, 2.0f))
-        return when (langResult) {
-            TextToSpeech.LANG_AVAILABLE,
-            TextToSpeech.LANG_COUNTRY_AVAILABLE,
-            TextToSpeech.LANG_COUNTRY_VAR_AVAILABLE -> "available"
-            TextToSpeech.LANG_MISSING_DATA -> "missing_data"
-            else -> "unsupported"
+        val clampedRate = rate.coerceIn(0.3f, 2.0f)
+        val clampedPitch = pitch.coerceIn(0.5f, 2.0f)
+
+        var langStatus = "available"
+        if (configuredLocaleTag != localeTag) {
+            val locale = Locale.forLanguageTag(localeTag)
+            val langResult = engine.setLanguage(locale)
+            langStatus = when (langResult) {
+                TextToSpeech.LANG_AVAILABLE,
+                TextToSpeech.LANG_COUNTRY_AVAILABLE,
+                TextToSpeech.LANG_COUNTRY_VAR_AVAILABLE -> {
+                    configuredLocaleTag = localeTag
+                    "available"
+                }
+                TextToSpeech.LANG_MISSING_DATA -> "missing_data"
+                else -> "unsupported"
+            }
         }
+        if (configuredSpeechRate != clampedRate) {
+            engine.setSpeechRate(clampedRate)
+            configuredSpeechRate = clampedRate
+        }
+        if (configuredPitch != clampedPitch) {
+            engine.setPitch(clampedPitch)
+            configuredPitch = clampedPitch
+        }
+        return langStatus
     }
 
     private fun speakText(text: String, localeTag: String, rate: Float, pitch: Float): String {

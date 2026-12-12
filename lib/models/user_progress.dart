@@ -2,6 +2,7 @@
 class UserProfile {
   const UserProfile({
     this.displayName = 'Platypus Learner',
+    this.hasSetUsername = false,
     this.activeCourseId,
     this.totalXp = 0,
     this.totalActiveLearningDays = 0,
@@ -14,8 +15,11 @@ class UserProfile {
   });
 
   factory UserProfile.fromMap(Map<dynamic, dynamic> map) {
+    final name = map['display_name'] as String? ?? 'Platypus Learner';
     return UserProfile(
-      displayName: map['display_name'] as String? ?? 'Platypus Learner',
+      displayName: name,
+      hasSetUsername: map['has_set_username'] as bool? ??
+          (name.trim().isNotEmpty && name != 'Platypus Learner'),
       activeCourseId: map['active_course_id'] as String?,
       totalXp: (map['total_xp'] as num?)?.toInt() ?? 0,
       totalActiveLearningDays:
@@ -31,6 +35,7 @@ class UserProfile {
   }
 
   final String displayName;
+  final bool hasSetUsername;
   final String? activeCourseId;
   final int totalXp;
   final int totalActiveLearningDays;
@@ -51,6 +56,7 @@ class UserProfile {
 
   Map<String, dynamic> toMap() => {
         'display_name': displayName,
+        'has_set_username': hasSetUsername,
         'active_course_id': activeCourseId,
         'total_xp': totalXp,
         'total_active_learning_days': totalActiveLearningDays,
@@ -64,6 +70,7 @@ class UserProfile {
 
   UserProfile copyWith({
     String? displayName,
+    bool? hasSetUsername,
     String? activeCourseId,
     bool clearActiveCourse = false,
     int? totalXp,
@@ -78,6 +85,7 @@ class UserProfile {
   }) {
     return UserProfile(
       displayName: displayName ?? this.displayName,
+      hasSetUsername: hasSetUsername ?? this.hasSetUsername,
       activeCourseId:
           clearActiveCourse ? null : (activeCourseId ?? this.activeCourseId),
       totalXp: totalXp ?? this.totalXp,

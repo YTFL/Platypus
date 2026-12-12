@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:platypus/core/languages/japanese_romaji.dart';
+import 'package:platypus/core/languages/language_adapter.dart';
 import 'package:platypus/features/lesson/lesson_evaluator.dart';
 import 'package:platypus/models/course_node.dart';
 import 'package:platypus/models/user_progress.dart';
@@ -29,10 +31,12 @@ void main() {
       mistakeConfig: node.mistakeLoopConfig,
     );
 
-    // Strike 1: wrong option requeues and shows diagnostic + hint.
+    // Wrong option requeues without a 3-strike hint or solution reveal.
     final eval1 = engine.submitOption(mcScreen, wrongOpt);
     expect(eval1.isCorrect, isFalse);
+    expect(eval1.feedbackTitle, 'Incorrect');
     expect(eval1.shouldRequeue, isTrue);
+    expect(eval1.hintText, isNull);
     expect(eval1.revealedSolution, isNull);
     engine.continueAfterEvaluation(eval1);
     expect(engine.totalCards, 3);
@@ -47,13 +51,53 @@ void main() {
     expect(wbEval.isCorrect, isTrue);
     engine.continueAfterEvaluation(wbEval);
 
-    // Strike 2 & Strike 3 on requeued mcScreen reveals solution on 3rd strike.
+    // Repeated wrong attempts still show Incorrect without revealing hints/solution.
     final eval2 = engine.submitOption(mcScreen, wrongOpt);
+    expect(eval2.hintText, isNull);
     expect(eval2.revealedSolution, isNull);
     engine.continueAfterEvaluation(eval2);
 
     final eval3 = engine.submitOption(mcScreen, wrongOpt);
-    expect(eval3.revealedSolution, mcScreen.correctAnswer);
+    expect(eval3.hintText, isNull);
+    expect(eval3.revealedSolution, isNull);
+  });
+
+  test('LessonSessionEngine.submitWordBank accepts affirmative sentences with or without desu', () {
+    const screen = ScreenItem(
+      screenId: 'TEST-WB-DESU',
+      screenType: 'EXERCISE_WORD_BANK',
+      tokens: [
+        WordBankToken(id: 't1', text: 'わたし'),
+        WordBankToken(id: 't2', text: 'は'),
+        WordBankToken(id: 't3', text: 'あめりかじん'),
+        WordBankToken(id: 't4', text: 'です'),
+      ],
+      acceptableTokenSequences: [
+        ['t1', 't2', 't3', 't4'],
+      ],
+      acceptableAnswers: ['わたしはあめりかじんです。'],
+    );
+
+    final engine = LessonSessionEngine(
+      screens: [screen],
+      mistakeConfig: const MistakeLoopConfig(
+        solutionRevealStrikeThreshold: 3,
+        showHintOnStrikes1And2: false,
+        showDiagnosticOnStrikes1And2: false,
+        requeueOnError: true,
+        requeueAfterSolutionReveal: true,
+        incrementWordAccuracyIfRevealed: false,
+      ),
+    );
+
+    expect(
+      engine.submitWordBank(screen, screen.tokens).isCorrect,
+      isTrue,
+    );
+    expect(
+      engine.submitWordBank(screen, screen.tokens.sublist(0, 3)).isCorrect,
+      isTrue,
+    );
   });
 
   test('FsrsService increments Active Learning Days once per day & awards 1 Course Crown per 5 Node Crowns', () {
@@ -137,5 +181,75 @@ void main() {
     expect(crownSummary.courseCrowns, 1);
     expect(crownSummary.progressTowardNext, 0);
     expect(progress['N5-NODE-06']!.status, NodeStatus.available);
+  });
+
+  test('JapaneseLanguageAdapter.optionSubtext resolves romaji for all MCQ options', () {
+    final nodeJson = jsonDecode(
+      File('courses/japanese/n5/node_N5_01.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final node = CourseNode.fromJson(nodeJson);
+    final mcScreen = node.lessons[0].screens.firstWhere(
+      (s) => s.screenType == 'EXERCISE_MULTIPLE_CHOICE',
+    );
+    const adapter = JapaneseLanguageAdapter();
+
+    for (final option in mcScreen.options) {
+      final romaji = adapter.optionSubtext(
+        option,
+        screen: mcScreen,
+        node: node,
+        showSubtext: true,
+      );
+      expect(romaji, isNotNull);
+      expect(romaji, isNotEmpty);
+      expect(romaji, isNot(contains(RegExp(r'[\u3040-\u30ff]'))));
+    }
+
+    expect(
+      adapter.optionSubtext(
+        mcScreen.options.first,
+        screen: mcScreen,
+        node: node,
+        showSubtext: false,
+      ),
+      isNull,
+    );
+  });
+
+  test('JapaneseRomaji.segmentForRuby produces per-character ruby segments', () {
+    final segments = JapaneseRomaji.segmentForRuby('せんせいはがくせい [___] 。');
+    expect(
+      segments.map((s) => '${s.text}:${s.ruby ?? ''}').toList(),
+      [
+        'せ:se',
+        'ん:n',
+        'せ:se',
+        'い:i',
+        'は:wa',
+        'が:ga',
+        'く:ku',
+        'せ:se',
+        'い:i',
+        ' :',
+        '[___]:',
+        ' :',
+        '。:',
+      ],
+    );
+
+    final haiSegments = JapaneseRomaji.segmentForRuby('はい');
+    expect(
+      haiSegments.map((s) => '${s.text}:${s.ruby ?? ''}').toList(),
+      ['は:ha', 'い:i'],
+    );
+
+    expect(
+      JapaneseRomaji.segmentForRuby('僕').map((s) => '${s.text}:${s.ruby ?? ''}').toList(),
+      ['僕:boku'],
+    );
+    expect(
+      JapaneseRomaji.segmentForRuby('俺').map((s) => '${s.text}:${s.ruby ?? ''}').toList(),
+      ['俺:ore'],
+    );
   });
 }

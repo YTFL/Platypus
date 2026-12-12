@@ -19,7 +19,7 @@ abstract final class LanguageRegistry {
       manifestPath: 'japanese/course.json',
       changelog:
           'Initial JLPT N5 Clusters 1-3 curriculum (15 nodes, 75 lessons, 1,125 screens).',
-      accentHex: '#23879E',
+      accentHex: '#B86F35',
     ),
     CourseCatalogEntry(
       courseId: 'chinese',
@@ -350,7 +350,7 @@ abstract final class LanguageRegistry {
       emblemCode: code,
       locale: catalogEntry?.locale ?? 'en-US',
       isRtl: catalogEntry?.isRtl ?? false,
-      accentColor: _parseHex(catalogEntry?.accentHex) ?? const Color(0xFF23879E),
+      accentColor: _parseHex(catalogEntry?.accentHex) ?? const Color(0xFFD46A43),
       plannedSummary: catalogEntry?.changelog ?? '',
     );
   }

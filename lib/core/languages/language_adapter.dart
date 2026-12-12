@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/course_manifest.dart';
 import '../../models/course_node.dart';
+import 'japanese_romaji.dart';
 
 /// Language-specific presentation & pedagogy configuration decoupled from the core engine.
 abstract class LanguageAdapter {
@@ -37,6 +38,27 @@ abstract class LanguageAdapter {
     if (romaji == null || romaji.isEmpty) return null;
     return romaji;
   }
+
+  /// Formats optional subtext for an individual answer option when enabled.
+  String? optionSubtext(
+    String option, {
+    required ScreenItem screen,
+    required CourseNode node,
+    required bool showSubtext,
+  }) =>
+      null;
+
+  /// Splits [text] into per-character/unit ruby segments when [showSubtext] is on.
+  List<RubySegment> rubySegments(
+    String text, {
+    CourseNode? node,
+    required bool showSubtext,
+  }) {
+    if (!showSubtext || text.isEmpty) {
+      return [RubySegment(text)];
+    }
+    return [RubySegment(text)];
+  }
 }
 
 /// Japanese-specific adapter implementing kana-first TTS & Kanji Studio support.
@@ -65,7 +87,7 @@ class JapaneseLanguageAdapter extends LanguageAdapter {
   bool get isRtl => false;
 
   @override
-  Color get accentColor => const Color(0xFF23879E);
+  Color get accentColor => const Color(0xFFD46A43);
 
   @override
   String get plannedSummary =>
@@ -87,6 +109,27 @@ class JapaneseLanguageAdapter extends LanguageAdapter {
     final kana = screen.targetSentenceKana?.trim();
     if (kana != null && kana.isNotEmpty) return kana;
     return screen.targetSentenceJa?.trim() ?? '';
+  }
+
+  @override
+  String? optionSubtext(
+    String option, {
+    required ScreenItem screen,
+    required CourseNode node,
+    required bool showSubtext,
+  }) {
+    if (!showSubtext) return null;
+    return JapaneseRomaji.optionToRomaji(option, screen: screen, node: node);
+  }
+
+  @override
+  List<RubySegment> rubySegments(
+    String text, {
+    CourseNode? node,
+    required bool showSubtext,
+  }) {
+    if (!showSubtext) return [RubySegment(text)];
+    return JapaneseRomaji.segmentForRuby(text, node: node);
   }
 }
 

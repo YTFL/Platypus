@@ -33,7 +33,6 @@ class LessonSessionEngine {
   int _currentIndex = 0;
   int _totalGradedAttempts = 0;
   int _correctAttempts = 0;
-  int _solutionRevealedCount = 0;
 
   int get totalCards => _queue.length;
   int get currentIndex => _currentIndex;
@@ -44,12 +43,7 @@ class LessonSessionEngine {
 
   double get accuracyRate {
     if (_totalGradedAttempts == 0) return 1.0;
-    final denominator = _totalGradedAttempts +
-        (mistakeConfig.incrementWordAccuracyIfRevealed
-            ? 0
-            : _solutionRevealedCount);
-    if (denominator == 0) return 1.0;
-    return (_correctAttempts / denominator).clamp(0.0, 1.0);
+    return (_correctAttempts / _totalGradedAttempts).clamp(0.0, 1.0);
   }
 
   /// Advances past passive study cards (`VOCAB_INTRO`, `SYNTAX_FORMULA`).
@@ -96,7 +90,23 @@ class LessonSessionEngine {
     );
     final matchedAnswer = screen.acceptableAnswers.any((ans) {
       final norm = _normalize(ans);
-      return norm == joinedNoSpaces || norm == joinedWithSpaces;
+      if (norm == joinedNoSpaces || norm == joinedWithSpaces) {
+        return true;
+      }
+      if (norm.endsWith('です') &&
+          !norm.endsWith('ですか') &&
+          !norm.endsWith('でした') &&
+          !norm.endsWith('ではありません') &&
+          !norm.endsWith('じゃありません') &&
+          !norm.endsWith('ません')) {
+        final withoutDesu = norm.substring(0, norm.length - 2).trim();
+        final withoutDesuNoSpaces = withoutDesu.replaceAll(' ', '');
+        if (withoutDesu == joinedWithSpaces ||
+            withoutDesuNoSpaces == joinedNoSpaces) {
+          return true;
+        }
+      }
+      return false;
     });
 
     final solution = screen.targetSentenceJa ??
@@ -159,35 +169,11 @@ class LessonSessionEngine {
     final nextStrikes = (_strikes[screen.screenId] ?? 0) + 1;
     _strikes[screen.screenId] = nextStrikes;
 
-    final maxStrikes = screen.mistakePolicy?.maxStrikesBeforeSolution ??
-        mistakeConfig.solutionRevealStrikeThreshold;
-    final revealSolution = nextStrikes >= maxStrikes;
-
-    if (revealSolution) {
-      _solutionRevealedCount++;
-    }
-
-    final diag = specificDiagnostic ??
-        screen.defaultDiagnostic ??
-        screen.grammarExplanation ??
-        'Review the sentence pattern and try again.';
-
-    final shouldRequeue = revealSolution
-        ? mistakeConfig.requeueAfterSolutionReveal
-        : mistakeConfig.requeueOnError;
-
-    return ExerciseEvaluation(
+    return const ExerciseEvaluation(
       isCorrect: false,
-      feedbackTitle: revealSolution
-          ? 'Solution Revealed (Strike $nextStrikes/$maxStrikes)'
-          : 'Check Again (Strike $nextStrikes/$maxStrikes)',
-      feedbackBody: diag,
-      hintText:
-          (!revealSolution && mistakeConfig.showHintOnStrikes1And2)
-              ? screen.hint
-              : null,
-      revealedSolution: revealSolution ? solutionText : null,
-      shouldRequeue: shouldRequeue,
+      feedbackTitle: 'Incorrect',
+      feedbackBody: 'Not quite right — try it again later.',
+      shouldRequeue: true,
     );
   }
 

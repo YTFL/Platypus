@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/platypus_theme.dart';
 import '../../core/widgets/tactile_widgets.dart';
+import '../../models/course_manifest.dart';
 import '../../models/course_node.dart';
 import '../../models/user_progress.dart';
 import '../../providers/app_providers.dart';
@@ -18,7 +19,8 @@ class ScriptStudioView extends ConsumerStatefulWidget {
 }
 
 class _ScriptStudioViewState extends ConsumerState<ScriptStudioView> {
-  bool _showLockedVariants = false;
+  bool _unlockedExpanded = true;
+  bool _lockedExpanded = false;
 
   @override
   Widget build(BuildContext context) {
@@ -45,9 +47,6 @@ class _ScriptStudioViewState extends ConsumerState<ScriptStudioView> {
         }
       }
     }
-
-    final visibleVariants =
-        _showLockedVariants ? lockedVariants : unlockedVariants;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 110),
@@ -137,181 +136,273 @@ class _ScriptStudioViewState extends ConsumerState<ScriptStudioView> {
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
 
         if (unlockedVariants.isNotEmpty || lockedVariants.isNotEmpty) ...[
-          Row(
+          _DropdownSection(
+            title: 'Unlocked',
+            count: unlockedVariants.length,
+            isExpanded: _unlockedExpanded,
+            accentColor: PlatypusTheme.brandTeal,
+            onToggle: () =>
+                setState(() => _unlockedExpanded = !_unlockedExpanded),
+            children: [
+              for (final item in unlockedVariants)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: _KanjiVariantCard(
+                    variant: item.variant,
+                    isLocked: false,
+                    ttsConfig: ttsConfig,
+                    speedMultiplier: state.profile.ttsSpeedMultiplier,
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          _DropdownSection(
+            title: 'Locked',
+            count: lockedVariants.length,
+            isExpanded: _lockedExpanded,
+            accentColor: PlatypusTheme.textMuted,
+            onToggle: () => setState(() => _lockedExpanded = !_lockedExpanded),
+            children: [
+              for (final item in lockedVariants)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: _KanjiVariantCard(
+                    variant: item.variant,
+                    isLocked: true,
+                    ttsConfig: ttsConfig,
+                    speedMultiplier: state.profile.ttsSpeedMultiplier,
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _DropdownSection extends StatelessWidget {
+  const _DropdownSection({
+    required this.title,
+    required this.count,
+    required this.isExpanded,
+    required this.accentColor,
+    required this.onToggle,
+    required this.children,
+  });
+
+  final String title;
+  final int count;
+  final bool isExpanded;
+  final Color accentColor;
+  final VoidCallback onToggle;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TactileCard(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+          color: PlatypusTheme.surfaceElevated,
+          onTap: onToggle,
+          child: Row(
             children: [
               Text(
-                adapter.scriptStudioTitle.toUpperCase(),
+                title,
                 style: const TextStyle(
-                  fontFamily: 'monospace',
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.9,
-                  color: PlatypusTheme.textSecondary,
-                ),
-              ),
-              const Spacer(),
-              ChoiceChip(
-                label: Text('Unlocked (${unlockedVariants.length})'),
-                selected: !_showLockedVariants,
-                onSelected: (_) => setState(() => _showLockedVariants = false),
-                backgroundColor: PlatypusTheme.surfaceCard,
-                selectedColor: PlatypusTheme.brandTealSoft,
-                side: BorderSide(
-                  color: !_showLockedVariants
-                      ? PlatypusTheme.brandTeal
-                      : PlatypusTheme.borderCrisp,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: PlatypusTheme.textPrimary,
                 ),
               ),
               const SizedBox(width: 8),
-              ChoiceChip(
-                label: Text('Locked (${lockedVariants.length})'),
-                selected: _showLockedVariants,
-                onSelected: (_) => setState(() => _showLockedVariants = true),
-                backgroundColor: PlatypusTheme.surfaceCard,
-                selectedColor: PlatypusTheme.surfaceElevated,
-                side: BorderSide(
-                  color: _showLockedVariants
-                      ? PlatypusTheme.textSecondary
-                      : PlatypusTheme.borderCrisp,
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: PlatypusTheme.surfaceInset,
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(color: PlatypusTheme.borderCrisp),
                 ),
+                child: Text(
+                  '$count',
+                  style: TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: accentColor,
+                  ),
+                ),
+              ),
+              const Spacer(),
+              Icon(
+                isExpanded
+                    ? Icons.keyboard_arrow_up_rounded
+                    : Icons.keyboard_arrow_down_rounded,
+                color: PlatypusTheme.textSecondary,
+              ),
+            ],
+          ),
+        ),
+        if (isExpanded) ...[
+          const SizedBox(height: 10),
+          if (children.isEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+              child: Text(
+                'None yet.',
+                style: TextStyle(
+                  fontSize: 13,
+                  color: PlatypusTheme.textMuted,
+                ),
+              ),
+            )
+          else
+            ...children,
+        ],
+      ],
+    );
+  }
+}
+
+class _KanjiVariantCard extends StatelessWidget {
+  const _KanjiVariantCard({
+    required this.variant,
+    required this.isLocked,
+    required this.ttsConfig,
+    required this.speedMultiplier,
+  });
+
+  final KanjiVariant variant;
+  final bool isLocked;
+  final TtsEngineConfig ttsConfig;
+  final double speedMultiplier;
+
+  @override
+  Widget build(BuildContext context) {
+    return TactileCard(
+      padding: const EdgeInsets.all(16),
+      color: isLocked ? PlatypusTheme.surfaceInset : PlatypusTheme.surfaceCard,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 54,
+                height: 54,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: PlatypusTheme.surfaceElevated,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: PlatypusTheme.borderCrisp),
+                ),
+                child: Text(
+                  variant.kanjiChar,
+                  style: const TextStyle(
+                    fontSize: 27,
+                    fontWeight: FontWeight.w800,
+                    color: PlatypusTheme.textPrimary,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${variant.readingKana} (${variant.readingRomaji})',
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: PlatypusTheme.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${variant.readingType} • ${variant.strokeCount} strokes • Radical ${variant.radical}',
+                      style: const TextStyle(
+                        fontFamily: 'monospace',
+                        fontSize: 11,
+                        color: PlatypusTheme.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: 'Speak reading',
+                icon: const Icon(
+                  Icons.volume_up_rounded,
+                  color: PlatypusTheme.brandTeal,
+                ),
+                onPressed: () {
+                  NativeTtsService.instance.speak(
+                    variant.readingKana,
+                    locale: ttsConfig.locale,
+                    speechRate: ttsConfig.speechRate * speedMultiplier,
+                    pitch: ttsConfig.pitch,
+                  );
+                },
               ),
             ],
           ),
           const SizedBox(height: 10),
-          for (final item in visibleVariants)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: TactileCard(
-                padding: const EdgeInsets.all(16),
-                color: _showLockedVariants
-                    ? PlatypusTheme.surfaceInset
-                    : PlatypusTheme.surfaceCard,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 56,
-                          height: 56,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: PlatypusTheme.surfaceElevated,
-                            borderRadius: BorderRadius.circular(14),
-                            border:
-                                Border.all(color: PlatypusTheme.borderCrisp),
-                          ),
-                          child: Text(
-                            item.variant.kanjiChar,
-                            style: const TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.w800,
-                              color: PlatypusTheme.textPrimary,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '${item.variant.readingKana} (${item.variant.readingRomaji})',
-                                style: const TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w800,
-                                  color: PlatypusTheme.textPrimary,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                '${item.variant.readingType} • ${item.variant.strokeCount} strokes • Radical ${item.variant.radical}',
-                                style: const TextStyle(
-                                  fontFamily: 'monospace',
-                                  fontSize: 11,
-                                  color: PlatypusTheme.textSecondary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: 'Speak reading',
-                          icon: const Icon(
-                            Icons.volume_up_rounded,
-                            color: PlatypusTheme.brandTeal,
-                          ),
-                          onPressed: () {
-                            NativeTtsService.instance.speak(
-                              item.variant.readingKana,
-                              locale: ttsConfig.locale,
-                              speechRate: ttsConfig.speechRate *
-                                  state.profile.ttsSpeedMultiplier,
-                              pitch: ttsConfig.pitch,
-                            );
-                          },
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      item.variant.variantMeaning,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: PlatypusTheme.textSecondary,
-                      ),
-                    ),
-                    if (item.variant.unlockedCompoundWords.isNotEmpty) ...[
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final cw in item.variant.unlockedCompoundWords)
-                            InkWell(
-                              onTap: () {
-                                NativeTtsService.instance.speak(
-                                  cw.kana,
-                                  locale: ttsConfig.locale,
-                                  speechRate: ttsConfig.speechRate *
-                                      state.profile.ttsSpeedMultiplier,
-                                  pitch: ttsConfig.pitch,
-                                );
-                              },
-                              borderRadius: BorderRadius.circular(10),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 6,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: PlatypusTheme.surfaceElevated,
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(
-                                    color: PlatypusTheme.borderCrisp,
-                                  ),
-                                ),
-                                child: Text(
-                                  '${cw.kanji} (${cw.kana}) • ${cw.english}',
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    color: PlatypusTheme.textPrimary,
-                                  ),
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ],
-                  ],
-                ),
-              ),
+          Text(
+            variant.variantMeaning,
+            style: const TextStyle(
+              fontSize: 13,
+              color: PlatypusTheme.textSecondary,
             ),
+          ),
+          if (variant.unlockedCompoundWords.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final cw in variant.unlockedCompoundWords)
+                  InkWell(
+                    onTap: () {
+                      NativeTtsService.instance.speak(
+                        cw.kana,
+                        locale: ttsConfig.locale,
+                        speechRate: ttsConfig.speechRate * speedMultiplier,
+                        pitch: ttsConfig.pitch,
+                      );
+                    },
+                    borderRadius: BorderRadius.circular(10),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: PlatypusTheme.surfaceElevated,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: PlatypusTheme.borderCrisp),
+                      ),
+                      child: Text(
+                        '${cw.kanji} (${cw.kana}) • ${cw.english}',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: PlatypusTheme.textPrimary,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

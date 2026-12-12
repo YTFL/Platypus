@@ -50,6 +50,7 @@ class LessonScreenRouter extends StatelessWidget {
       case 'SYNTAX_FORMULA':
       case 'SYNTAX_CARD':
         return _SyntaxFormulaView(
+          node: node,
           screen: screen,
           adapter: adapter,
           showSubtext: showSubtext,
@@ -57,26 +58,40 @@ class LessonScreenRouter extends StatelessWidget {
         );
       case 'EXERCISE_MULTIPLE_CHOICE':
         return _ChoiceExerciseView(
-          screen: screen,
-          adapter: adapter,
-          locked: locked,
-          selectedOption: selectedOption,
-          onOptionSelected: onOptionSelected,
-        );
-      case 'EXERCISE_CLOZE':
-        return _ClozeExerciseView(
+          key: ValueKey('mc_${screen.screenId}'),
+          node: node,
           screen: screen,
           adapter: adapter,
           showSubtext: showSubtext,
           locked: locked,
           selectedOption: selectedOption,
-          onOptionSelected: onOptionSelected,
+          onOptionSelected: (option) {
+            onSpeakText(option, slow: false);
+            onOptionSelected(option);
+          },
+          onSpeakOption: (option) => onSpeakText(option, slow: false),
+        );
+      case 'EXERCISE_CLOZE':
+        return _ClozeExerciseView(
+          key: ValueKey('cloze_${screen.screenId}'),
+          node: node,
+          screen: screen,
+          adapter: adapter,
+          showSubtext: showSubtext,
+          locked: locked,
+          selectedOption: selectedOption,
+          onOptionSelected: (option) {
+            onSpeakText(option, slow: false);
+            onOptionSelected(option);
+          },
         );
       case 'EXERCISE_WORD_BANK':
         return _WordBankExerciseView(
-          key: ValueKey(screen.screenId),
+          key: ValueKey('wb_${screen.screenId}'),
+          node: node,
           screen: screen,
           adapter: adapter,
+          showSubtext: showSubtext,
           locked: locked,
           selectedTokens: selectedTokens,
           onTokensChanged: onTokensChanged,
@@ -84,7 +99,8 @@ class LessonScreenRouter extends StatelessWidget {
         );
       case 'EXERCISE_MATCH_PAIRS':
         return _MatchPairsView(
-          key: ValueKey(screen.screenId),
+          key: ValueKey('mp_${screen.screenId}'),
+          node: node,
           screen: screen,
           adapter: adapter,
           showSubtext: showSubtext,
@@ -94,11 +110,17 @@ class LessonScreenRouter extends StatelessWidget {
         );
       case 'EXERCISE_CONVERSATIONAL_TURN':
         return _ConversationalTurnView(
+          key: ValueKey('conv_${screen.screenId}'),
+          node: node,
           screen: screen,
           adapter: adapter,
+          showSubtext: showSubtext,
           locked: locked,
           selectedOption: selectedOption,
-          onOptionSelected: onOptionSelected,
+          onOptionSelected: (option) {
+            onSpeakText(option, slow: false);
+            onOptionSelected(option);
+          },
           onSpeakPartner: onSpeakText,
         );
       default:
@@ -214,7 +236,8 @@ class _VocabIntroView extends StatelessWidget {
     }
 
     final speech = adapter.ttsSpeechText(screen);
-    final subtext = adapter.secondarySubtext(screen, showSubtext: showSubtext);
+    final primaryText = screen.targetSentenceJa ?? vocab?.surfaceText ?? '';
+    final kanaText = screen.targetSentenceKana;
 
     return ListView(
       padding: const EdgeInsets.all(20),
@@ -242,36 +265,28 @@ class _VocabIntroView extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          screen.targetSentenceJa ?? vocab?.surfaceText ?? '',
-                          textDirection: adapter.textDirection,
-                          style: const TextStyle(
-                            fontSize: 34,
+                        RubyAnnotatedText(
+                          text: primaryText,
+                          adapter: adapter,
+                          node: node,
+                          showSubtext: showSubtext,
+                          textStyle: const TextStyle(
+                            fontSize: 32,
                             fontWeight: FontWeight.w800,
                             color: PlatypusTheme.textPrimary,
                           ),
                         ),
-                        if (screen.targetSentenceKana != null &&
-                            screen.targetSentenceKana !=
-                                screen.targetSentenceJa) ...[
-                          const SizedBox(height: 4),
-                          Text(
-                            screen.targetSentenceKana!,
-                            style: const TextStyle(
+                        if (kanaText != null && kanaText != primaryText) ...[
+                          const SizedBox(height: 8),
+                          RubyAnnotatedText(
+                            text: kanaText,
+                            adapter: adapter,
+                            node: node,
+                            showSubtext: showSubtext,
+                            textStyle: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
                               color: PlatypusTheme.brandTeal,
-                            ),
-                          ),
-                        ],
-                        if (subtext != null) ...[
-                          const SizedBox(height: 4),
-                          Text(
-                            subtext,
-                            style: const TextStyle(
-                              fontFamily: 'monospace',
-                              fontSize: 14,
-                              color: PlatypusTheme.textSecondary,
                             ),
                           ),
                         ],
@@ -349,12 +364,14 @@ class _VocabIntroView extends StatelessWidget {
 
 class _SyntaxFormulaView extends StatelessWidget {
   const _SyntaxFormulaView({
+    required this.node,
     required this.screen,
     required this.adapter,
     required this.showSubtext,
     required this.onSpeakText,
   });
 
+  final CourseNode node;
   final ScreenItem screen;
   final LanguageAdapter adapter;
   final bool showSubtext;
@@ -363,7 +380,6 @@ class _SyntaxFormulaView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final speech = adapter.ttsSpeechText(screen);
-    final subtext = adapter.secondarySubtext(screen, showSubtext: showSubtext);
 
     return ListView(
       padding: const EdgeInsets.all(20),
@@ -414,40 +430,19 @@ class _SyntaxFormulaView extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        screen.targetSentenceJa!,
-                        textDirection: adapter.textDirection,
-                        style: const TextStyle(
+                      RubyAnnotatedText(
+                        text: screen.targetSentenceJa!,
+                        adapter: adapter,
+                        node: node,
+                        showSubtext: showSubtext,
+                        textStyle: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
                           color: PlatypusTheme.textPrimary,
                         ),
                       ),
-                      if (screen.targetSentenceKana != null &&
-                          screen.targetSentenceKana !=
-                              screen.targetSentenceJa) ...[
-                        const SizedBox(height: 4),
-                        Text(
-                          screen.targetSentenceKana!,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: PlatypusTheme.brandTeal,
-                          ),
-                        ),
-                      ],
-                      if (subtext != null) ...[
-                        const SizedBox(height: 4),
-                        Text(
-                          subtext,
-                          style: const TextStyle(
-                            fontFamily: 'monospace',
-                            fontSize: 12,
-                            color: PlatypusTheme.textSecondary,
-                          ),
-                        ),
-                      ],
                       if (screen.targetSentenceEn != null) ...[
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 10),
                         Text(
                           screen.targetSentenceEn!,
                           style: const TextStyle(
@@ -474,20 +469,41 @@ class _SyntaxFormulaView extends StatelessWidget {
   }
 }
 
-class _ChoiceExerciseView extends StatelessWidget {
+class _ChoiceExerciseView extends StatefulWidget {
   const _ChoiceExerciseView({
+    super.key,
+    required this.node,
     required this.screen,
     required this.adapter,
+    required this.showSubtext,
     required this.locked,
     required this.selectedOption,
     required this.onOptionSelected,
+    required this.onSpeakOption,
   });
 
+  final CourseNode node;
   final ScreenItem screen;
   final LanguageAdapter adapter;
+  final bool showSubtext;
   final bool locked;
   final String? selectedOption;
   final ValueChanged<String> onOptionSelected;
+  final ValueChanged<String> onSpeakOption;
+
+  @override
+  State<_ChoiceExerciseView> createState() => _ChoiceExerciseViewState();
+}
+
+class _ChoiceExerciseViewState extends State<_ChoiceExerciseView> {
+  late List<String> _shuffledOptions;
+
+  @override
+  void initState() {
+    super.initState();
+    _shuffledOptions = List<String>.from(widget.screen.options)
+      ..shuffle(math.Random());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -506,7 +522,7 @@ class _ChoiceExerciseView extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Text(
-          screen.prompt ?? '',
+          widget.screen.prompt ?? '',
           style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w800,
@@ -515,39 +531,73 @@ class _ChoiceExerciseView extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 18),
-        for (final option in screen.options)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: TactileCard(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-              color: selectedOption == option
-                  ? PlatypusTheme.brandTealSoft
-                  : PlatypusTheme.surfaceElevated,
-              borderColor: selectedOption == option
-                  ? PlatypusTheme.brandTeal
-                  : PlatypusTheme.borderCrisp,
-              bevelColor: selectedOption == option
-                  ? PlatypusTheme.brandTealBevel
-                  : PlatypusTheme.bevelDark,
-              onTap: locked ? null : () => onOptionSelected(option),
-              child: Text(
-                option,
-                textDirection: adapter.textDirection,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: PlatypusTheme.textPrimary,
+        for (final option in _shuffledOptions) ...[
+          Builder(
+            builder: (context) {
+              final isSelected = widget.selectedOption == option;
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: TactileCard(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                  color: isSelected
+                      ? PlatypusTheme.brandTealSoft
+                      : PlatypusTheme.surfaceElevated,
+                  borderColor: isSelected
+                      ? PlatypusTheme.brandTeal
+                      : PlatypusTheme.borderCrisp,
+                  bevelColor: isSelected
+                      ? PlatypusTheme.brandTealBevel
+                      : PlatypusTheme.bevelDark,
+                  onTap: widget.locked
+                      ? null
+                      : () => widget.onOptionSelected(option),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: RubyAnnotatedText(
+                          text: option,
+                          adapter: widget.adapter,
+                          node: widget.node,
+                          showSubtext: widget.showSubtext,
+                          textStyle: const TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            color: PlatypusTheme.textPrimary,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      IconButton(
+                        visualDensity: VisualDensity.compact,
+                        tooltip: 'Listen',
+                        icon: Icon(
+                          Icons.volume_up_rounded,
+                          size: 20,
+                          color: isSelected
+                              ? PlatypusTheme.brandTeal
+                              : PlatypusTheme.textSecondary,
+                        ),
+                        onPressed: () => widget.onSpeakOption(option),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
+        ],
       ],
     );
   }
 }
 
-class _ClozeExerciseView extends StatelessWidget {
+class _ClozeExerciseView extends StatefulWidget {
   const _ClozeExerciseView({
+    super.key,
+    required this.node,
     required this.screen,
     required this.adapter,
     required this.showSubtext,
@@ -556,6 +606,7 @@ class _ClozeExerciseView extends StatelessWidget {
     required this.onOptionSelected,
   });
 
+  final CourseNode node;
   final ScreenItem screen;
   final LanguageAdapter adapter;
   final bool showSubtext;
@@ -564,11 +615,24 @@ class _ClozeExerciseView extends StatelessWidget {
   final ValueChanged<String> onOptionSelected;
 
   @override
+  State<_ClozeExerciseView> createState() => _ClozeExerciseViewState();
+}
+
+class _ClozeExerciseViewState extends State<_ClozeExerciseView> {
+  late List<String> _shuffledOptions;
+
+  @override
+  void initState() {
+    super.initState();
+    _shuffledOptions = List<String>.from(widget.screen.options)
+      ..shuffle(math.Random());
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final sentence = (screen.sentenceWithBlank ?? '')
-        .replaceAll('[___]', selectedOption ?? '[ ___ ]')
-        .replaceAll('[ ? ]', selectedOption ?? '[ ___ ]');
-    final subtext = adapter.secondarySubtext(screen, showSubtext: showSubtext);
+    final sentence = (widget.screen.sentenceWithBlank ?? '')
+        .replaceAll('[___]', widget.selectedOption ?? '[ ___ ]')
+        .replaceAll('[ ? ]', widget.selectedOption ?? '[ ___ ]');
 
     return ListView(
       padding: const EdgeInsets.all(20),
@@ -585,7 +649,7 @@ class _ClozeExerciseView extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Text(
-          screen.prompt ?? '',
+          widget.screen.prompt ?? '',
           style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.w800,
@@ -599,33 +663,24 @@ class _ClozeExerciseView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                sentence,
-                textDirection: adapter.textDirection,
-                style: const TextStyle(
+              RubyAnnotatedText(
+                text: sentence,
+                adapter: widget.adapter,
+                node: widget.node,
+                showSubtext: widget.showSubtext,
+                textStyle: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
                   color: PlatypusTheme.textPrimary,
                 ),
               ),
-              if (screen.targetSentenceEn != null) ...[
-                const SizedBox(height: 8),
+              if (widget.screen.targetSentenceEn != null) ...[
+                const SizedBox(height: 10),
                 Text(
-                  screen.targetSentenceEn!,
+                  widget.screen.targetSentenceEn!,
                   style: const TextStyle(
                     fontSize: 13,
                     color: PlatypusTheme.textSecondary,
-                  ),
-                ),
-              ],
-              if (subtext != null) ...[
-                const SizedBox(height: 4),
-                Text(
-                  subtext,
-                  style: const TextStyle(
-                    fontFamily: 'monospace',
-                    fontSize: 11,
-                    color: PlatypusTheme.textMuted,
                   ),
                 ),
               ],
@@ -637,29 +692,34 @@ class _ClozeExerciseView extends StatelessWidget {
           spacing: 10,
           runSpacing: 10,
           children: [
-            for (final option in screen.options)
+            for (final option in _shuffledOptions)
               SizedBox(
                 width: (MediaQuery.of(context).size.width - 52) / 2,
                 child: TactileCard(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
+                    horizontal: 12,
                     vertical: 14,
                   ),
-                  color: selectedOption == option
+                  color: widget.selectedOption == option
                       ? PlatypusTheme.brandTealSoft
                       : PlatypusTheme.surfaceElevated,
-                  borderColor: selectedOption == option
+                  borderColor: widget.selectedOption == option
                       ? PlatypusTheme.brandTeal
                       : PlatypusTheme.borderCrisp,
-                  bevelColor: selectedOption == option
+                  bevelColor: widget.selectedOption == option
                       ? PlatypusTheme.brandTealBevel
                       : PlatypusTheme.bevelDark,
-                  onTap: locked ? null : () => onOptionSelected(option),
+                  onTap: widget.locked
+                      ? null
+                      : () => widget.onOptionSelected(option),
                   child: Center(
-                    child: Text(
-                      option,
-                      textDirection: adapter.textDirection,
-                      style: const TextStyle(
+                    child: RubyAnnotatedText(
+                      text: option,
+                      adapter: widget.adapter,
+                      node: widget.node,
+                      showSubtext: widget.showSubtext,
+                      alignment: WrapAlignment.center,
+                      textStyle: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
                         color: PlatypusTheme.textPrimary,
@@ -678,16 +738,20 @@ class _ClozeExerciseView extends StatelessWidget {
 class _WordBankExerciseView extends StatefulWidget {
   const _WordBankExerciseView({
     super.key,
+    required this.node,
     required this.screen,
     required this.adapter,
+    required this.showSubtext,
     required this.locked,
     required this.selectedTokens,
     required this.onTokensChanged,
     required this.onSpeakToken,
   });
 
+  final CourseNode node;
   final ScreenItem screen;
   final LanguageAdapter adapter;
+  final bool showSubtext;
   final bool locked;
   final List<WordBankToken> selectedTokens;
   final ValueChanged<List<WordBankToken>> onTokensChanged;
@@ -704,7 +768,7 @@ class _WordBankExerciseViewState extends State<_WordBankExerciseView> {
   void initState() {
     super.initState();
     _shuffledTokens = List<WordBankToken>.from(widget.screen.tokens)
-      ..shuffle(math.Random(widget.screen.screenId.hashCode));
+      ..shuffle(math.Random());
   }
 
   @override
@@ -757,6 +821,9 @@ class _WordBankExerciseViewState extends State<_WordBankExerciseView> {
                       for (final token in widget.selectedTokens)
                         _TokenChip(
                           label: token.text,
+                          adapter: widget.adapter,
+                          node: widget.node,
+                          showSubtext: widget.showSubtext,
                           selected: true,
                           onTap: widget.locked
                               ? null
@@ -783,6 +850,9 @@ class _WordBankExerciseViewState extends State<_WordBankExerciseView> {
                 opacity: selectedIds.contains(token.id) ? 0.28 : 1.0,
                 child: _TokenChip(
                   label: token.text,
+                  adapter: widget.adapter,
+                  node: widget.node,
+                  showSubtext: widget.showSubtext,
                   selected: false,
                   onTap: widget.locked || selectedIds.contains(token.id)
                       ? null
@@ -805,11 +875,17 @@ class _WordBankExerciseViewState extends State<_WordBankExerciseView> {
 class _TokenChip extends StatelessWidget {
   const _TokenChip({
     required this.label,
+    required this.adapter,
+    required this.node,
+    required this.showSubtext,
     required this.selected,
     required this.onTap,
   });
 
   final String label;
+  final LanguageAdapter adapter;
+  final CourseNode node;
+  final bool showSubtext;
   final bool selected;
   final VoidCallback? onTap;
 
@@ -836,9 +912,13 @@ class _TokenChip extends StatelessWidget {
                   : PlatypusTheme.borderCrisp,
             ),
           ),
-          child: Text(
-            label,
-            style: const TextStyle(
+          child: RubyAnnotatedText(
+            text: label,
+            adapter: adapter,
+            node: node,
+            showSubtext: showSubtext,
+            alignment: WrapAlignment.center,
+            textStyle: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
               color: PlatypusTheme.textPrimary,
@@ -853,6 +933,7 @@ class _TokenChip extends StatelessWidget {
 class _MatchPairsView extends StatefulWidget {
   const _MatchPairsView({
     super.key,
+    required this.node,
     required this.screen,
     required this.adapter,
     required this.showSubtext,
@@ -861,6 +942,7 @@ class _MatchPairsView extends StatefulWidget {
     required this.onAllMatched,
   });
 
+  final CourseNode node;
   final ScreenItem screen;
   final LanguageAdapter adapter;
   final bool showSubtext;
@@ -885,11 +967,16 @@ class _MatchPairsViewState extends State<_MatchPairsView> {
   @override
   void initState() {
     super.initState();
-    final seed = widget.screen.screenId.hashCode;
-    _leftItems = List<MatchPairItem>.from(widget.screen.pairs)
-      ..shuffle(math.Random(seed));
-    _rightItems = List<MatchPairItem>.from(widget.screen.pairs)
-      ..shuffle(math.Random(seed ^ 0x5A5A));
+    final rng = math.Random();
+    _leftItems = List<MatchPairItem>.from(widget.screen.pairs)..shuffle(rng);
+    _rightItems = List<MatchPairItem>.from(_leftItems);
+    // Sattolo's cycle shuffle guarantees no item is ever aligned directly across from its match.
+    for (var i = _rightItems.length - 1; i > 0; i--) {
+      final j = rng.nextInt(i);
+      final tmp = _rightItems[i];
+      _rightItems[i] = _rightItems[j];
+      _rightItems[j] = tmp;
+    }
   }
 
   void _selectLeft(MatchPairItem item) {
@@ -963,51 +1050,54 @@ class _MatchPairsViewState extends State<_MatchPairsView> {
           ),
         ),
         const SizedBox(height: 18),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                children: [
-                  for (final item in _leftItems)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: _PairCard(
-                        primary: item.japanese,
-                        secondary:
-                            widget.showSubtext && item.romaji.isNotEmpty
-                                ? item.romaji
-                                : null,
-                        textDirection: widget.adapter.textDirection,
-                        matched: _matchedIds.contains(item.id),
-                        selected: _selectedLeftId == item.id,
-                        mismatch: _mismatchLeftId == item.id,
-                        onTap: () => _selectLeft(item),
+        for (var i = 0; i < _leftItems.length; i++) ...[
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _PairCard(
+                    matched: _matchedIds.contains(_leftItems[i].id),
+                    selected: _selectedLeftId == _leftItems[i].id,
+                    mismatch: _mismatchLeftId == _leftItems[i].id,
+                    onTap: () => _selectLeft(_leftItems[i]),
+                    child: RubyAnnotatedText(
+                      text: _leftItems[i].japanese,
+                      adapter: widget.adapter,
+                      node: widget.node,
+                      showSubtext: widget.showSubtext,
+                      alignment: WrapAlignment.center,
+                      textStyle: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: PlatypusTheme.textPrimary,
                       ),
                     ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                children: [
-                  for (final item in _rightItems)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: _PairCard(
-                        primary: item.english,
-                        matched: _matchedIds.contains(item.id),
-                        selected: _selectedRightId == item.id,
-                        mismatch: _mismatchRightId == item.id,
-                        onTap: () => _selectRight(item),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _PairCard(
+                    matched: _matchedIds.contains(_rightItems[i].id),
+                    selected: _selectedRightId == _rightItems[i].id,
+                    mismatch: _mismatchRightId == _rightItems[i].id,
+                    onTap: () => _selectRight(_rightItems[i]),
+                    child: Text(
+                      _rightItems[i].english,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: PlatypusTheme.textPrimary,
                       ),
                     ),
-                ],
-              ),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 12),
+        ],
       ],
     );
   }
@@ -1015,18 +1105,14 @@ class _MatchPairsViewState extends State<_MatchPairsView> {
 
 class _PairCard extends StatelessWidget {
   const _PairCard({
-    required this.primary,
-    this.secondary,
-    this.textDirection = TextDirection.ltr,
+    required this.child,
     required this.matched,
     required this.selected,
     required this.mismatch,
     required this.onTap,
   });
 
-  final String primary;
-  final String? secondary;
-  final TextDirection textDirection;
+  final Widget child;
   final bool matched;
   final bool selected;
   final bool mismatch;
@@ -1056,31 +1142,12 @@ class _PairCard extends StatelessWidget {
         color: bg,
         borderColor: border,
         onTap: matched ? null : onTap,
-        child: Column(
-          children: [
-            Text(
-              primary,
-              textAlign: TextAlign.center,
-              textDirection: textDirection,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-                color: PlatypusTheme.textPrimary,
-              ),
-            ),
-            if (secondary != null) ...[
-              const SizedBox(height: 3),
-              Text(
-                secondary!,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontFamily: 'monospace',
-                  fontSize: 11,
-                  color: PlatypusTheme.textSecondary,
-                ),
-              ),
-            ],
-          ],
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 46),
+          child: SizedBox(
+            width: double.infinity,
+            child: Center(child: child),
+          ),
         ),
       ),
     );
@@ -1089,16 +1156,21 @@ class _PairCard extends StatelessWidget {
 
 class _ConversationalTurnView extends StatefulWidget {
   const _ConversationalTurnView({
+    super.key,
+    required this.node,
     required this.screen,
     required this.adapter,
+    required this.showSubtext,
     required this.locked,
     required this.selectedOption,
     required this.onOptionSelected,
     required this.onSpeakPartner,
   });
 
+  final CourseNode node;
   final ScreenItem screen;
   final LanguageAdapter adapter;
+  final bool showSubtext;
   final bool locked;
   final String? selectedOption;
   final ValueChanged<String> onOptionSelected;
@@ -1110,7 +1182,15 @@ class _ConversationalTurnView extends StatefulWidget {
 }
 
 class _ConversationalTurnViewState extends State<_ConversationalTurnView> {
+  late List<String> _shuffledOptions;
   bool _showTranslation = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _shuffledOptions = List<String>.from(widget.screen.options)
+      ..shuffle(math.Random());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1182,12 +1262,14 @@ class _ConversationalTurnViewState extends State<_ConversationalTurnView> {
                   ],
                 ),
                 const SizedBox(height: 12),
-                Text(
-                  dialogue.partnerSpeechKanji.isNotEmpty
+                RubyAnnotatedText(
+                  text: dialogue.partnerSpeechKanji.isNotEmpty
                       ? dialogue.partnerSpeechKanji
                       : dialogue.partnerSpeechSurface,
-                  textDirection: widget.adapter.textDirection,
-                  style: const TextStyle(
+                  adapter: widget.adapter,
+                  node: widget.node,
+                  showSubtext: widget.showSubtext,
+                  textStyle: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
                     color: PlatypusTheme.textPrimary,
@@ -1225,28 +1307,40 @@ class _ConversationalTurnViewState extends State<_ConversationalTurnView> {
           ),
         ),
         const SizedBox(height: 12),
-        for (final option in widget.screen.options)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: TactileCard(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-              color: widget.selectedOption == option
-                  ? PlatypusTheme.brandTealSoft
-                  : PlatypusTheme.surfaceElevated,
-              borderColor: widget.selectedOption == option
-                  ? PlatypusTheme.brandTeal
-                  : PlatypusTheme.borderCrisp,
-              onTap: widget.locked ? null : () => widget.onOptionSelected(option),
-              child: Text(
-                option,
-                textDirection: widget.adapter.textDirection,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: PlatypusTheme.textPrimary,
+        for (final option in _shuffledOptions)
+          Builder(
+            builder: (context) {
+              final isSelected = widget.selectedOption == option;
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: TactileCard(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                  color: isSelected
+                      ? PlatypusTheme.brandTealSoft
+                      : PlatypusTheme.surfaceElevated,
+                  borderColor: isSelected
+                      ? PlatypusTheme.brandTeal
+                      : PlatypusTheme.borderCrisp,
+                  onTap: widget.locked
+                      ? null
+                      : () => widget.onOptionSelected(option),
+                  child: RubyAnnotatedText(
+                    text: option,
+                    adapter: widget.adapter,
+                    node: widget.node,
+                    showSubtext: widget.showSubtext,
+                    textStyle: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: PlatypusTheme.textPrimary,
+                    ),
+                  ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
       ],
     );
