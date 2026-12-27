@@ -23,12 +23,6 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
   int _currentTab = 0;
   bool _launchUpdateChecked = false;
 
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _runSilentUpdateCheck());
-  }
-
   Future<void> _runSilentUpdateCheck() async {
     if (_launchUpdateChecked) return;
     _launchUpdateChecked = true;
@@ -50,6 +44,10 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
   Widget build(BuildContext context) {
     final state = ref.watch(platypusProvider);
     final appUpdateState = ref.watch(appUpdateProvider);
+
+    if (!state.isLoading && !_launchUpdateChecked) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _runSilentUpdateCheck());
+    }
 
     if (state.isLoading) {
       return const Scaffold(

@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.3.0] - 2026-12-27
+
+### Added
+- **Language Levels Screen & Gate Test Progression (`LanguageLevelsView`)**:
+  - Added `LanguageLevelDefinition` and language-specific level ladders (`JLPT N5–N1`, `CEFR A1–C2`, `HSK 1–6`, `TOPIK I–II`, `Prathamic–Visharad`) in `LanguageAdapter` / `LanguageRegistry`.
+  - Added level-filtered `SkillPathView`, `isLevelUnlocked(...)`, persistent `unlockedLevels` in `InstalledCourseState`, and `onGateTestCompleted` Gate Test support in `LessonRunnerScreen` (70%+ pass threshold).
+  - Added automatic `COMING SOON` detection for any level with zero installed nodes.
+
+### Changed
+- **Writing Studio Kanji Unit Grouping & Gating**:
+  - Categorized Kanji in `ScriptStudioView` by Skill Path units (`Unit 1`, `Unit 2`, `Unit 3`, ...) and gated locked Kanji behind their corresponding Skill Path nodes.
+  - Removed the numeric count badge from the `Writing Studio` tab button in `LanguageHubScreen`.
+  - Removed course version labels from `LanguageSwitcherSheet` (`Your Languages`).
+- **Automatic Background Language Updates & Launch App-Update Check**:
+  - Updated `PlatypusController.checkCourseUpdates(silent: true)` to apply available language updates automatically in the background and refresh `activeWritingPack`.
+  - Fixed `MainShellScreen` and `AppUpdateService.checkForUpdate` to wait for `HiveBoxes.init()` before checking GitHub releases on launch.
+
+---
+
 ## [0.2.0] - 2026-12-27
 
 ### Added

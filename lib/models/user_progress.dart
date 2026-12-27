@@ -115,11 +115,13 @@ class InstalledCourseState {
     this.courseXp = 0,
     this.nodeVersions = const {},
     this.manifestJson = const {},
+    this.unlockedLevels = const [],
   });
 
   factory InstalledCourseState.fromMap(Map<dynamic, dynamic> map) {
     final rawVersions = map['node_versions'] as Map<dynamic, dynamic>? ?? {};
     final rawManifest = map['manifest_json'] as Map<dynamic, dynamic>? ?? {};
+    final rawUnlocked = map['unlocked_levels'] as List<dynamic>? ?? const [];
     return InstalledCourseState(
       courseId: map['course_id'] as String,
       courseVersion: map['course_version'] as String? ?? '0.1.0',
@@ -130,6 +132,7 @@ class InstalledCourseState {
       nodeVersions: rawVersions
           .map((k, v) => MapEntry(k.toString(), v.toString())),
       manifestJson: _deepStringKeyedMap(rawManifest),
+      unlockedLevels: rawUnlocked.map((e) => e.toString()).toList(),
     );
   }
 
@@ -141,6 +144,7 @@ class InstalledCourseState {
   final int courseXp;
   final Map<String, String> nodeVersions;
   final Map<String, dynamic> manifestJson;
+  final List<String> unlockedLevels;
 
   Map<String, dynamic> toMap() => {
         'course_id': courseId,
@@ -151,6 +155,7 @@ class InstalledCourseState {
         'course_xp': courseXp,
         'node_versions': nodeVersions,
         'manifest_json': manifestJson,
+        'unlocked_levels': unlockedLevels,
       };
 
   InstalledCourseState copyWith({
@@ -162,6 +167,7 @@ class InstalledCourseState {
     int? courseXp,
     Map<String, String>? nodeVersions,
     Map<String, dynamic>? manifestJson,
+    List<String>? unlockedLevels,
   }) {
     return InstalledCourseState(
       courseId: courseId,
@@ -174,6 +180,7 @@ class InstalledCourseState {
       courseXp: courseXp ?? this.courseXp,
       nodeVersions: nodeVersions ?? this.nodeVersions,
       manifestJson: manifestJson ?? this.manifestJson,
+      unlockedLevels: unlockedLevels ?? this.unlockedLevels,
     );
   }
 }

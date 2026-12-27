@@ -89,9 +89,18 @@ class _ScriptStudioViewState extends ConsumerState<ScriptStudioView> {
 
     final allChars = writingPack?.characters.values.toList(growable: false) ??
         const <WritingCharacter>[];
-    final masteredChars = allChars
-        .where((c) => writingProgress[c.char]?.isMastered ?? false)
-        .toList(growable: false);
+    final unlockedKanjiSet = <String>{
+      for (final node in state.activeNodes)
+        if ((state.activeProgress[node.nodeId]?.status ?? NodeStatus.locked) !=
+            NodeStatus.locked)
+          for (final kv in node.unlockedKanjiVariants) kv.kanjiChar,
+    };
+    final masteredChars = allChars.where((c) {
+      if (c.script == 'kanji' && !unlockedKanjiSet.contains(c.char)) {
+        return false;
+      }
+      return writingProgress[c.char]?.isMastered ?? false;
+    }).toList(growable: false);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 110),
@@ -395,7 +404,112 @@ class _ScriptBody extends StatelessWidget {
       );
     }
 
-    // Kanji / generic character grid: minimal character + individual progress bar only.
+    // Kanji tab: categorize by Units and gate unlocked vs locked Kanji.
+    if (section.layout == 'kanji_grid' && nodes.isNotEmpty) {
+      final charByGlyph = {for (final c in characters) c.char: c};
+      final units = <List<CourseNode>>[];
+      for (var i = 0; i < nodes.length; i += 5) {
+        units.add(nodes.sublist(i, math.min(i + 5, nodes.length)));
+      }
+
+      final seenKanji = <String>{};
+      final unitBuckets = <({String title, List<({WritingCharacter char, bool unlocked, String lockReason})> items})>[];
+
+      for (var u = 0; u < units.length; u++) {
+        final unitNodes = units[u];
+        final unitItems = <({WritingCharacter char, bool unlocked, String lockReason})>[];
+        for (final node in unitNodes) {
+          final isNodeUnlocked =
+              (nodeProgress[node.nodeId]?.status ?? NodeStatus.locked) !=
+                  NodeStatus.locked;
+          for (final kv in node.unlockedKanjiVariants) {
+            if (!seenKanji.add(kv.kanjiChar)) continue;
+            final wc = charByGlyph[kv.kanjiChar];
+            if (wc != null) {
+              unitItems.add((
+                char: wc,
+                unlocked: isNodeUnlocked,
+                lockReason: 'Unlock ${node.title} on the Skill Path to practice ${wc.char}.',
+              ));
+            }
+          }
+        }
+        // Include extra node-1 pronouns (e.g. 僕/俺) in Unit 1 when Node 1 is unlocked.
+        if (u == 0) {
+          final firstNodeUnlocked = unitNodes.isNotEmpty &&
+              (nodeProgress[unitNodes.first.nodeId]?.status ??
+                      NodeStatus.locked) !=
+                  NodeStatus.locked;
+          for (final extra in const ['僕', '俺']) {
+            if (seenKanji.add(extra) && charByGlyph.containsKey(extra)) {
+              unitItems.add((
+                char: charByGlyph[extra]!,
+                unlocked: firstNodeUnlocked,
+                lockReason: 'Start Unit 1 on the Skill Path to practice $extra.',
+              ));
+            }
+          }
+        }
+        if (unitItems.isNotEmpty) {
+          final rawLast = unitNodes.last.title.trim();
+          final cleaned = rawLast
+              .replaceFirst(
+                RegExp(
+                  r'^Conversation\s+Milestone\s+Lab\s+\d+\s*:\s*',
+                  caseSensitive: false,
+                ),
+                '',
+              )
+              .trim();
+          final heading = cleaned.isEmpty
+              ? 'Unit ${u + 1}'
+              : 'Unit ${u + 1}: $cleaned';
+          unitBuckets.add((title: heading, items: unitItems));
+        }
+      }
+
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final bucket in unitBuckets) ...[
+            _FormSectionHeading('${bucket.title.toUpperCase()} • ${bucket.items.length}'),
+            const SizedBox(height: 8),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: bucket.items.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 4,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 0.86,
+              ),
+              itemBuilder: (_, idx) {
+                final entry = bucket.items[idx];
+                return _CharacterProgressTile(
+                  character: entry.char,
+                  progress: progressByChar[entry.char.char],
+                  showSubtext: showSubtext,
+                  isLocked: !entry.unlocked,
+                  onTap: () {
+                    if (!entry.unlocked) {
+                      ScaffoldMessenger.of(context)
+                        ..clearSnackBars()
+                        ..showSnackBar(SnackBar(content: Text(entry.lockReason)));
+                      return;
+                    }
+                    onTapCharacter(entry.char);
+                  },
+                );
+              },
+            ),
+            const SizedBox(height: 16),
+          ],
+        ],
+      );
+    }
+
+    // Generic fallback character grid: minimal character + individual progress bar only.
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -554,17 +668,19 @@ class _CharacterProgressTile extends StatelessWidget {
     required this.progress,
     required this.showSubtext,
     required this.onTap,
+    this.isLocked = false,
   });
 
   final WritingCharacter character;
   final WritingProgress? progress;
   final bool showSubtext;
   final VoidCallback onTap;
+  final bool isLocked;
 
   @override
   Widget build(BuildContext context) {
-    final ratio = progress?.completionRatio ?? 0.0;
-    final mastered = progress?.isMastered ?? false;
+    final ratio = isLocked ? 0.0 : (progress?.completionRatio ?? 0.0);
+    final mastered = !isLocked && (progress?.isMastered ?? false);
 
     return InkWell(
       onTap: onTap,
@@ -572,65 +688,87 @@ class _CharacterProgressTile extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.fromLTRB(6, 8, 6, 7),
         decoration: BoxDecoration(
-          color: mastered
-              ? PlatypusTheme.brandTealSoft
-              : PlatypusTheme.surfaceCard,
+          color: isLocked
+              ? PlatypusTheme.surfaceInset
+              : mastered
+                  ? PlatypusTheme.brandTealSoft
+                  : PlatypusTheme.surfaceCard,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: mastered
-                ? PlatypusTheme.brandTeal
-                : ratio > 0
-                    ? PlatypusTheme.borderHighlight
-                    : PlatypusTheme.borderCrisp,
+            color: isLocked
+                ? PlatypusTheme.borderCrisp.withValues(alpha: 0.6)
+                : mastered
+                    ? PlatypusTheme.brandTeal
+                    : ratio > 0
+                        ? PlatypusTheme.borderHighlight
+                        : PlatypusTheme.borderCrisp,
           ),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Stack(
           children: [
-            Expanded(
-              child: Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        character.char,
-                        style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w800,
-                          color: PlatypusTheme.textPrimary,
-                        ),
-                      ),
-                      if (showSubtext && character.romaji.isNotEmpty)
-                        Text(
-                          character.romaji,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontFamily: 'monospace',
-                            fontSize: 10,
-                            fontWeight: FontWeight.w600,
-                            color: PlatypusTheme.textSecondary,
+            Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Center(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            character.char,
+                            style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w800,
+                              color: isLocked
+                                  ? PlatypusTheme.textMuted
+                                  : PlatypusTheme.textPrimary,
+                            ),
                           ),
-                        ),
-                    ],
+                          if (showSubtext && character.romaji.isNotEmpty)
+                            Text(
+                              character.romaji,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontFamily: 'monospace',
+                                fontSize: 10,
+                                fontWeight: FontWeight.w600,
+                                color: isLocked
+                                    ? PlatypusTheme.textMuted
+                                    : PlatypusTheme.textSecondary,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-              ),
+                const SizedBox(height: 5),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(999),
+                  child: LinearProgressIndicator(
+                    value: ratio,
+                    minHeight: 4,
+                    backgroundColor: PlatypusTheme.surfaceInset,
+                    color: mastered
+                        ? PlatypusTheme.brandTeal
+                        : PlatypusTheme.xpMustard,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 5),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(999),
-              child: LinearProgressIndicator(
-                value: ratio,
-                minHeight: 4,
-                backgroundColor: PlatypusTheme.surfaceInset,
-                color: mastered
-                    ? PlatypusTheme.brandTeal
-                    : PlatypusTheme.xpMustard,
+            if (isLocked)
+              const Positioned(
+                top: 0,
+                right: 0,
+                child: Icon(
+                  Icons.lock_outline_rounded,
+                  size: 13,
+                  color: PlatypusTheme.textMuted,
+                ),
               ),
-            ),
           ],
         ),
       ),

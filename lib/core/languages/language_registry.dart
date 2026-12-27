@@ -177,6 +177,24 @@ abstract final class LanguageRegistry {
     ),
   ];
 
+  static const List<LanguageLevelDefinition> _hskLevels = [
+    LanguageLevelDefinition(levelId: 'HSK1', title: 'HSK 1', subtitle: 'Foundations (150 words)', displayOrder: 1),
+    LanguageLevelDefinition(levelId: 'HSK2', title: 'HSK 2', subtitle: 'Elementary (300 words)', displayOrder: 2),
+    LanguageLevelDefinition(levelId: 'HSK3', title: 'HSK 3', subtitle: 'Intermediate (600 words)', displayOrder: 3),
+    LanguageLevelDefinition(levelId: 'HSK4', title: 'HSK 4', subtitle: 'Upper-Intermediate (1,200 words)', displayOrder: 4),
+    LanguageLevelDefinition(levelId: 'HSK5', title: 'HSK 5', subtitle: 'Advanced Fluency', displayOrder: 5),
+    LanguageLevelDefinition(levelId: 'HSK6', title: 'HSK 6', subtitle: 'Native-Level Mastery', displayOrder: 6),
+  ];
+
+  static const List<LanguageLevelDefinition> _topikLevels = [
+    LanguageLevelDefinition(levelId: 'TOPIK1', title: 'TOPIK I • Level 1', subtitle: 'Survival & Hangul', displayOrder: 1),
+    LanguageLevelDefinition(levelId: 'TOPIK2', title: 'TOPIK I • Level 2', subtitle: 'Daily Conversation', displayOrder: 2),
+    LanguageLevelDefinition(levelId: 'TOPIK3', title: 'TOPIK II • Level 3', subtitle: 'Intermediate Fluency', displayOrder: 3),
+    LanguageLevelDefinition(levelId: 'TOPIK4', title: 'TOPIK II • Level 4', subtitle: 'Social & Work Contexts', displayOrder: 4),
+    LanguageLevelDefinition(levelId: 'TOPIK5', title: 'TOPIK II • Level 5', subtitle: 'Academic & Professional', displayOrder: 5),
+    LanguageLevelDefinition(levelId: 'TOPIK6', title: 'TOPIK II • Level 6', subtitle: 'Mastery', displayOrder: 6),
+  ];
+
   static final Map<String, LanguageAdapter> _adapters = {
     'japanese': const JapaneseLanguageAdapter(),
     'chinese': const GenericLanguageAdapter(
@@ -191,6 +209,7 @@ abstract final class LanguageRegistry {
           'Mandarin Chinese with Pinyin subtext overlays, tone chips, and Hanzi studio.',
       subtextToggleLabel: 'Pinyin',
       scriptStudioTitle: 'Hanzi Studio',
+      majorLevels: _hskLevels,
     ),
     'korean': const GenericLanguageAdapter(
       courseId: 'korean',
@@ -204,6 +223,7 @@ abstract final class LanguageRegistry {
           'Korean TOPIK I curriculum with Hangul jamo studio and speech-level drills.',
       subtextToggleLabel: 'Romanization',
       scriptStudioTitle: 'Hangul Studio',
+      majorLevels: _topikLevels,
     ),
     'spanish': const GenericLanguageAdapter(
       courseId: 'spanish',
@@ -256,6 +276,7 @@ abstract final class LanguageRegistry {
           'Devanagari script studio, postpositions, and everyday Hindi dialogue.',
       subtextToggleLabel: 'IAST',
       scriptStudioTitle: 'Devanagari Studio',
+      majorLevels: indianDakshinLevels,
     ),
     'telugu': const GenericLanguageAdapter(
       courseId: 'telugu',
@@ -269,6 +290,7 @@ abstract final class LanguageRegistry {
           'Telugu akshara script studio and conversational grammar nodes.',
       subtextToggleLabel: 'Romanization',
       scriptStudioTitle: 'Script Studio',
+      majorLevels: indianDakshinLevels,
     ),
     'kannada': const GenericLanguageAdapter(
       courseId: 'kannada',
@@ -282,6 +304,7 @@ abstract final class LanguageRegistry {
           'Kannada script studio and conversational everyday expressions.',
       subtextToggleLabel: 'Romanization',
       scriptStudioTitle: 'Script Studio',
+      majorLevels: indianDakshinLevels,
     ),
     'tamil': const GenericLanguageAdapter(
       courseId: 'tamil',
@@ -295,6 +318,7 @@ abstract final class LanguageRegistry {
           'Tamil script studio, case markers, and situational dialogues.',
       subtextToggleLabel: 'Romanization',
       scriptStudioTitle: 'Script Studio',
+      majorLevels: indianDakshinLevels,
     ),
     'arabic': const GenericLanguageAdapter(
       courseId: 'arabic',

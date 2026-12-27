@@ -180,6 +180,13 @@ void main() {
       expect(find.text('Language'), findsOneWidget);
       expect(find.text('Profile'), findsOneWidget);
       expect(find.text('Settings'), findsOneWidget);
+      expect(find.text('JLPT N5'), findsOneWidget);
+      expect(find.text('JLPT N4'), findsOneWidget);
+      expect(find.text('COMING SOON'), findsNWidgets(4));
+
+      await tester.tap(find.text('JLPT N5'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
       expect(find.textContaining('Unit 1:'), findsOneWidget);
       expect(find.text('Nominal Identity & Polite Copula'), findsOneWidget);
 

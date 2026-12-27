@@ -145,26 +145,13 @@ class _InstalledCourseRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Text(
-                      adapter.displayName,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        color: PlatypusTheme.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      'v$version',
-                      style: const TextStyle(
-                        fontFamily: 'monospace',
-                        fontSize: 11,
-                        color: PlatypusTheme.textSecondary,
-                      ),
-                    ),
-                  ],
+                Text(
+                  adapter.displayName,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    color: PlatypusTheme.textPrimary,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/languages/language_adapter.dart';
 import '../../core/theme/platypus_theme.dart';
 import '../../core/widgets/tactile_widgets.dart';
 import '../../providers/app_providers.dart';
 import '../profile/course_update_sheet.dart';
+import 'language_levels_view.dart';
 import 'script_studio_view.dart';
 import 'skill_path_view.dart';
 import 'widgets/language_switcher_sheet.dart';
@@ -19,6 +21,7 @@ class LanguageHubScreen extends ConsumerStatefulWidget {
 
 class _LanguageHubScreenState extends ConsumerState<LanguageHubScreen> {
   int _subTab = 0;
+  LanguageLevelDefinition? _selectedLevel;
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +33,12 @@ class _LanguageHubScreenState extends ConsumerState<LanguageHubScreen> {
     if (adapter == null || courseState == null || manifest == null) {
       return const Center(child: CircularProgressIndicator());
     }
+
+    final activeSelectedLevel = (_selectedLevel != null &&
+            adapter.majorLevels
+                .any((l) => l.levelId == _selectedLevel!.levelId))
+        ? _selectedLevel
+        : null;
 
     final hasStudio = adapter.hasScriptStudio(
       manifest,
@@ -175,7 +184,6 @@ class _LanguageHubScreenState extends ConsumerState<LanguageHubScreen> {
                       child: _ModeTabButton(
                         label: adapter.scriptStudioTitle,
                         icon: Icons.auto_stories_rounded,
-                        badgeCount: state.dueReviewNodes.length,
                         selected: _subTab == 1,
                         onTap: () => setState(() => _subTab = 1),
                       ),
@@ -185,9 +193,52 @@ class _LanguageHubScreenState extends ConsumerState<LanguageHubScreen> {
               ),
             ),
 
+          if (_subTab == 0 && activeSelectedLevel != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+              child: InkWell(
+                onTap: () => setState(() => _selectedLevel = null),
+                borderRadius: BorderRadius.circular(10),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: PlatypusTheme.surfaceCard,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: PlatypusTheme.borderCrisp),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.arrow_back_rounded,
+                        size: 16,
+                        color: PlatypusTheme.brandTeal,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'All Levels • ${activeSelectedLevel.title}',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: PlatypusTheme.textPrimary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
           Expanded(
             child: _subTab == 0
-                ? const SkillPathView()
+                ? (activeSelectedLevel == null
+                    ? LanguageLevelsView(
+                        onSelectLevel: (level) =>
+                            setState(() => _selectedLevel = level),
+                      )
+                    : SkillPathView(levelId: activeSelectedLevel.levelId))
                 : const ScriptStudioView(),
           ),
         ],
@@ -202,14 +253,12 @@ class _ModeTabButton extends StatelessWidget {
     required this.icon,
     required this.selected,
     required this.onTap,
-    this.badgeCount = 0,
   });
 
   final String label;
   final IconData icon;
   final bool selected;
   final VoidCallback onTap;
-  final int badgeCount;
 
   @override
   Widget build(BuildContext context) {
@@ -251,27 +300,6 @@ class _ModeTabButton extends StatelessWidget {
                     : PlatypusTheme.textSecondary,
               ),
             ),
-            if (badgeCount > 0) ...[
-              const SizedBox(width: 6),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                decoration: BoxDecoration(
-                  color: PlatypusTheme.xpBg,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: PlatypusTheme.xpBorder),
-                ),
-                child: Text(
-                  '$badgeCount',
-                  style: const TextStyle(
-                    fontFamily: 'monospace',
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    color: PlatypusTheme.xpMustard,
-                  ),
-                ),
-              ),
-            ],
           ],
         ),
       ),

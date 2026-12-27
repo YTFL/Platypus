@@ -114,6 +114,28 @@ class PlatypusState {
     }).toList(growable: false);
   }
 
+  /// Returns true if [levelId] is the entry level or unlocked via completion/gate test.
+  bool isLevelUnlocked(String levelId) {
+    final adapter = activeAdapter;
+    if (adapter == null) return false;
+    final levels = adapter.majorLevels;
+    final idx = levels.indexWhere((l) => l.levelId == levelId);
+    if (idx <= 0) return true;
+
+    if (activeCourseState?.unlockedLevels.contains(levelId) ?? false) {
+      return true;
+    }
+
+    final prevLevelId = levels[idx - 1].levelId;
+    final prevNodes = activeNodes
+        .where((n) => n.jlptLevel.toUpperCase() == prevLevelId.toUpperCase())
+        .toList(growable: false);
+    if (prevNodes.isEmpty) return false;
+    return prevNodes.every(
+      (n) => activeProgress[n.nodeId]?.status == NodeStatus.mastered,
+    );
+  }
+
   PlatypusState copyWith({
     bool? isLoading,
     UserProfile? profile,
@@ -446,11 +468,17 @@ class PlatypusController extends StateNotifier<PlatypusState> {
       final updates = await _updateService.checkInstalledCourseUpdates(
         state.installedCourses,
       );
-      if (mounted) {
-        state = state.copyWith(
-          isCheckingCourseUpdates: false,
-          availableCourseUpdates: updates,
-        );
+      if (!mounted) return const {};
+      state = state.copyWith(
+        isCheckingCourseUpdates: false,
+        availableCourseUpdates: updates,
+      );
+
+      // Automatically apply language updates in the background.
+      if (silent && updates.isNotEmpty) {
+        for (final update in updates.values) {
+          await applyCourseUpdate(update, background: true);
+        }
       }
       return updates;
     } catch (_) {
@@ -461,26 +489,33 @@ class PlatypusController extends StateNotifier<PlatypusState> {
     }
   }
 
-  Future<bool> applyCourseUpdate(CourseUpdate update) async {
-    if (state.isDownloadingCourse) return false;
-    state = state.copyWith(
-      isDownloadingCourse: true,
-      downloadingCourseId: update.courseId,
-      downloadProgress: 0.0,
-      downloadStatusText: 'Updating ${update.languageName}...',
-      clearError: true,
-    );
+  Future<bool> applyCourseUpdate(
+    CourseUpdate update, {
+    bool background = false,
+  }) async {
+    if (!background && state.isDownloadingCourse) return false;
+    if (!background) {
+      state = state.copyWith(
+        isDownloadingCourse: true,
+        downloadingCourseId: update.courseId,
+        downloadProgress: 0.0,
+        downloadStatusText: 'Updating ${update.languageName}...',
+        clearError: true,
+      );
+    }
 
     try {
       final updatedState = await _updateService.applyCourseUpdate(
         update,
-        onProgress: (done, total, label) {
-          if (!mounted) return;
-          state = state.copyWith(
-            downloadProgress: total > 0 ? done / total : 0,
-            downloadStatusText: label,
-          );
-        },
+        onProgress: background
+            ? null
+            : (done, total, label) {
+                if (!mounted) return;
+                state = state.copyWith(
+                  downloadProgress: total > 0 ? done / total : 0,
+                  downloadStatusText: label,
+                );
+              },
       );
 
       final nextInstalled =
@@ -493,6 +528,7 @@ class PlatypusController extends StateNotifier<PlatypusState> {
       CourseManifest? manifest = state.activeManifest;
       List<CourseNode> nodes = state.activeNodes;
       Map<String, NodeProgress> progress = state.activeProgress;
+      WritingPack? writingPack = state.activeWritingPack;
       if (state.activeCourseId == update.courseId) {
         manifest = CourseManifest.fromJson(updatedState.manifestJson);
         nodes = await _packService.loadInstalledNodes(update.courseId, manifest);
@@ -502,23 +538,31 @@ class PlatypusController extends StateNotifier<PlatypusState> {
           existing: _packService.loadCourseProgress(update.courseId),
         );
         await _packService.saveCourseProgress(update.courseId, progress);
+        writingPack = await _packService.loadWritingPack(
+          update.courseId,
+          manifest,
+          fetchIfMissing: true,
+        );
       }
 
+      if (!mounted) return true;
       state = state.copyWith(
-        isDownloadingCourse: false,
-        clearDownloadingCourseId: true,
+        isDownloadingCourse: background ? null : false,
+        clearDownloadingCourseId: !background,
         installedCourses: nextInstalled,
         availableCourseUpdates: nextUpdates,
         activeManifest: manifest,
         activeNodes: nodes,
         activeProgress: progress,
+        activeWritingPack: writingPack,
       );
       return true;
     } catch (e) {
+      if (!mounted) return false;
       state = state.copyWith(
-        isDownloadingCourse: false,
-        clearDownloadingCourseId: true,
-        errorMessage: 'Course update failed: $e',
+        isDownloadingCourse: background ? null : false,
+        clearDownloadingCourseId: !background,
+        errorMessage: background ? null : 'Course update failed: $e',
       );
       return false;
     }
@@ -729,6 +773,24 @@ class PlatypusController extends StateNotifier<PlatypusState> {
         installedCourses: nextInstalled,
         activeWritingProgress: nextWritingMap,
       );
+    }
+  }
+
+  /// Persists a passed level gate test unlock for the active course.
+  Future<void> unlockCourseLevel(String levelId) async {
+    final course = state.activeCourseState;
+    if (course == null) return;
+    if (course.unlockedLevels.contains(levelId)) return;
+
+    final updated = course.copyWith(
+      unlockedLevels: [...course.unlockedLevels, levelId],
+    );
+    await HiveBoxes.installedCoursesBox.put(course.courseId, updated.toMap());
+    final nextInstalled =
+        Map<String, InstalledCourseState>.from(state.installedCourses)
+          ..[course.courseId] = updated;
+    if (mounted) {
+      state = state.copyWith(installedCourses: nextInstalled);
     }
   }
 
