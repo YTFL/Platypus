@@ -1911,40 +1911,40 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "時計ですか。古い時計ですか。",
-                    "kana": "とけいですか。ふるいとけいですか。",
-                    "romaji": "tokeidesuka。furuitokeidesuka。",
-                    "translation": "A watch? Is it an old watch?"
+                    "text": "時計ですか。辞書ではありませんか。",
+                    "kana": "とけいですか。じしょではありませんか。",
+                    "romaji": "tokei desu ka. jisho dewa arimasen ka.",
+                    "translation": "A watch? Is it not a dictionary?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Clarify it is not an old watch — it is an expensive watch:",
+                "prompt": "Clarify that it is a watch, not a dictionary:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、古い時計ではありません。高い時計です。",
-                    "kana": "いいえ、ふるいとけいではありません。たかいとけいです。",
-                    "romaji": "iie、furuitokeidehaarimasen。takaitokeidesu。",
-                    "translation": "No, it is not an old watch. It is an expensive watch.",
+                    "text": "はい、辞書ではありません。時計です。",
+                    "kana": "はい、じしょではありません。とけいです。",
+                    "romaji": "hai, jisho dewa arimasen. tokei desu.",
+                    "translation": "That's right, it is not a dictionary. It is a watch.",
                     "quality": "correct",
                     "next_turn_id": "t7",
-                    "feedback": "Great polite contrast with 〜ではありません."
+                    "feedback": "Great polite confirmation with 〜ではありません."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、高い時計ではありません。",
-                    "kana": "はい、たかいとけいではありません。",
-                    "romaji": "hai、takaitokeidehaarimasen。",
-                    "translation": "Yes, it is not an expensive watch.",
+                    "text": "いいえ、辞書です。",
+                    "kana": "いいえ、じしょです。",
+                    "romaji": "iie, jisho desu.",
+                    "translation": "No, it is a dictionary.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Yuki asked if it is old (古い時計ですか), so start with いいえ."
+                    "feedback": "You are talking about the watch, not a dictionary."
                   },
                   {
                     "id": "o3",
                     "text": "その時計は誰ですか。",
                     "kana": "そのとけいはだれですか。",
-                    "romaji": "sonotokeihadaredesuka。",
+                    "romaji": "sono tokei wa dare desu ka.",
                     "translation": "Who is that watch?",
                     "quality": "wrong",
                     "next_turn_id": null,
@@ -1956,41 +1956,41 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "はい、あの時計です。高い時計ですか。",
-                    "kana": "はい、あのとけいです。たかいとけいですか。",
-                    "romaji": "hai、anotokeidesu。takaitokeidesuka。",
-                    "translation": "Yes, that watch. Is it an expensive watch?"
+                    "text": "はい、あの時計です。それは時計ですね。",
+                    "kana": "はい、あのとけいです。それはとけいですね。",
+                    "romaji": "hai, ano tokei desu. sore wa tokei desu ne.",
+                    "translation": "Yes, that watch over there. That is a watch, right?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Confirm it is an expensive watch:",
+                "prompt": "Confirm that it is indeed a watch:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、そうです。高い時計です。",
-                    "kana": "はい、そうです。たかいとけいです。",
-                    "romaji": "hai、soudesu。takaitokeidesu。",
-                    "translation": "Yes, that is right. It is an expensive watch.",
+                    "text": "はい、そうです。時計です。",
+                    "kana": "はい、そうです。とけいです。",
+                    "romaji": "hai, sou desu. tokei desu.",
+                    "translation": "Yes, that is right. It is a watch.",
                     "quality": "correct",
                     "next_turn_id": "t7",
                     "feedback": "Clear confirmation with はい、そうです."
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、高い時計です。",
-                    "kana": "いいえ、たかいとけいです。",
-                    "romaji": "iie、takaitokeidesu。",
-                    "translation": "No, it is an expensive watch.",
+                    "text": "いいえ、時計です。",
+                    "kana": "いいえ、とけいです。",
+                    "romaji": "iie, tokei desu.",
+                    "translation": "No, it is a watch.",
                     "quality": "wrong",
                     "next_turn_id": null,
                     "feedback": "Match はい with an affirmative statement."
                   },
                   {
                     "id": "o3",
-                    "text": "これ時計は高いです。",
-                    "kana": "これとけいはたかいです。",
-                    "romaji": "koretokeihatakaidesu。",
-                    "translation": "This watch is expensive.",
+                    "text": "これ時計です。",
+                    "kana": "これとけいです。",
+                    "romaji": "kore tokei desu.",
+                    "translation": "This watch (incorrect grammar).",
                     "quality": "wrong",
                     "next_turn_id": null,
                     "feedback": "Use この (or あの) before a noun, not これ."
@@ -2412,31 +2412,31 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。その傘は高いですか。",
-                    "kana": "ああ、そうですか。そのかさはたかいですか。",
-                    "romaji": "aa、soudesuka。sonokasahatakaidesuka。",
-                    "translation": "Oh, I see. Is that umbrella expensive?"
+                    "text": "ああ、そうですか。それは傘ですね。",
+                    "kana": "ああ、そうですか。それはかさですね。",
+                    "romaji": "aa, sou desu ka. sore wa kasa desu ne.",
+                    "translation": "Oh, I see. That is an umbrella, right?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Confirm that it is an expensive umbrella:",
+                "prompt": "Confirm that it is an umbrella:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、そうです。高い傘です。",
-                    "kana": "はい、そうです。たかいかさです。",
-                    "romaji": "hai、soudesu。takaikasadesu。",
-                    "translation": "Yes, that is right. It is an expensive umbrella.",
+                    "text": "はい、そうです。傘です。",
+                    "kana": "はい、そうです。かさです。",
+                    "romaji": "hai, sou desu. kasa desu.",
+                    "translation": "Yes, that is right. It is an umbrella.",
                     "quality": "correct",
                     "next_turn_id": "t3",
                     "feedback": "Nice use of そう + confirming detail."
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、高い傘です。",
-                    "kana": "いいえ、たかいかさです。",
-                    "romaji": "iie、takaikasadesu。",
-                    "translation": "No, it is an expensive umbrella.",
+                    "text": "いいえ、傘です。",
+                    "kana": "いいえ、かさです。",
+                    "romaji": "iie, kasa desu.",
+                    "translation": "No, it is an umbrella.",
                     "quality": "wrong",
                     "next_turn_id": null,
                     "feedback": "Do not pair いいえ with an affirmative answer."
@@ -2445,7 +2445,7 @@
                     "id": "o3",
                     "text": "どれが傘ですか。",
                     "kana": "どれがかさですか。",
-                    "romaji": "doregakasadesuka。",
+                    "romaji": "dore ga kasa desu ka.",
                     "translation": "Which one is an umbrella?",
                     "quality": "wrong",
                     "next_turn_id": null,
@@ -2509,44 +2509,44 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、わかります。あの時計は古いですか。",
-                    "kana": "ああ、わかります。あのとけいはふるいですか。",
-                    "romaji": "aa、wakarimasu。anotokeihafuruidesuka。",
-                    "translation": "Oh, I see. Is that watch over there old?"
+                    "text": "ああ、わかります。あれは傘ですか。",
+                    "kana": "ああ、わかります。あれはかさですか。",
+                    "romaji": "aa, wakarimasu. are wa kasa desu ka.",
+                    "translation": "Oh, I see. Is that one over there an umbrella?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say politely that it is not old:",
+                "prompt": "Clarify that it is not an umbrella — it is a watch:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、古い時計ではありません。",
-                    "kana": "いいえ、ふるいとけいではありません。",
-                    "romaji": "iie、furuitokeidehaarimasen。",
-                    "translation": "No, it is not an old watch.",
+                    "text": "いいえ、傘ではありません。時計です。",
+                    "kana": "いいえ、かさではありません。とけいです。",
+                    "romaji": "iie, kasa dewa arimasen. tokei desu.",
+                    "translation": "No, it is not an umbrella. It is a watch.",
                     "quality": "correct",
                     "next_turn_id": "t4",
                     "feedback": "Good correction using taught 〜ではありません."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、古い時計です。",
-                    "kana": "はい、ふるいとけいです。",
-                    "romaji": "hai、furuitokeidesu。",
-                    "translation": "Yes, it is an old watch.",
+                    "text": "はい、傘です。",
+                    "kana": "はい、かさです。",
+                    "romaji": "hai, kasa desu.",
+                    "translation": "Yes, it is an umbrella.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Wait — we need to clarify it is not old; practice negative ではありません."
+                    "feedback": "That one over there is a watch, not an umbrella."
                   },
                   {
                     "id": "o3",
                     "text": "あれは辞書です。",
                     "kana": "あれはじしょです。",
-                    "romaji": "arehajishodesu。",
+                    "romaji": "are wa jisho desu.",
                     "translation": "That over there is a dictionary.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Stick to the watch — Lisa just asked about あの時計."
+                    "feedback": "Stick to the watch — Lisa just asked about that item."
                   }
                 ]
               },
@@ -2788,21 +2788,21 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "あっ、すみません！その傘は高い傘ですね。",
-                    "kana": "あっ、すみません！そのかさはたかいかさですね。",
-                    "romaji": "a、sumimasen！sonokasahatakaikasadesune。",
-                    "translation": "Oh, sorry! That umbrella is an expensive umbrella, right?"
+                    "text": "あっ、すみません！それは傘ですね。",
+                    "kana": "あっ、すみません！それはかさですね。",
+                    "romaji": "a, sumimasen! sore wa kasa desu ne.",
+                    "translation": "Oh, sorry! That is an umbrella, right?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Confirm that it is an expensive umbrella:",
+                "prompt": "Confirm that it is an umbrella:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、そうです。高い傘です。",
-                    "kana": "はい、そうです。たかいかさです。",
-                    "romaji": "hai、soudesu。takaikasadesu。",
-                    "translation": "Yes, that is right. It is an expensive umbrella.",
+                    "text": "はい、そうです。傘です。",
+                    "kana": "はい、そうです。かさです。",
+                    "romaji": "hai, sou desu. kasa desu.",
+                    "translation": "Yes, that is right. It is an umbrella.",
                     "quality": "correct",
                     "next_turn_id": "t9",
                     "feedback": "Smooth confirmation."
