@@ -1,0 +1,3538 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "curriculum_nodes_box",
+  "hive_document_key": "N5-NODE-24",
+  "batch_number": 5,
+  "node_id": "N5-NODE-24",
+  "slug": "origin-and-terminus-kara-made",
+  "title": "Spatial Origin & Terminus (〜から〜まで)",
+  "jlpt_level": "N5",
+  "tier_level": 2,
+  "display_order": 24,
+  "is_conversation_milestone_lab": false,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "latin_subtext_config": {
+    "supports_romaji_ruby_overlay": true,
+    "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
+    "default_enabled": true
+  },
+  "prerequisites": [
+    "N5-NODE-23"
+  ],
+  "pacing": {
+    "pedagogical_focus": "Spatial origin and terminus particles 〜から〜まで, duration verb かかります, and travel-time question どのくらい.",
+    "estimated_completion_minutes": 15,
+    "base_xp_reward": 120,
+    "mastery_threshold_reps": 12,
+    "review_intervals_hours": [
+      4,
+      12,
+      24,
+      72,
+      168
+    ]
+  },
+  "grammar_summary": {
+    "rule_id": "GR-N5-24",
+    "name": "Spatial Origin & Terminus (〜から〜まで)",
+    "syntax_pattern": "[A] から [B] まで [かかります / 歩きます / 行きます]  |  どのくらいかかりますか",
+    "explanation": "Attach から after the starting point and まで after the endpoint. Use かかります ('it takes [time]') with どのくらい to ask travel duration.",
+    "particle_mechanics": "から and まで can appear together (家から駅まで) or independently (空港まで行きます / ホテルから来ます). Duration expressions like 三十分 take NO に before かかります!"
+  },
+  "core_vocabulary": [
+    {
+      "vocab_id": "VOCAB-N5-231",
+      "surface_text": "から",
+      "kanji": null,
+      "romaji": "kara",
+      "english": "from (starting point)",
+      "part_of_speech": "particle",
+      "pitch_accent": "0 (heiban)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-232",
+      "surface_text": "まで",
+      "kanji": null,
+      "romaji": "made",
+      "english": "to / until (endpoint)",
+      "part_of_speech": "particle",
+      "pitch_accent": "0 (heiban)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-233",
+      "surface_text": "くうこう",
+      "kanji": "空港",
+      "romaji": "kuukou",
+      "english": "airport",
+      "part_of_speech": "noun",
+      "pitch_accent": "0 (heiban)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-234",
+      "surface_text": "ホテル",
+      "kanji": null,
+      "romaji": "hoteru",
+      "english": "hotel",
+      "part_of_speech": "noun",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-235",
+      "surface_text": "どのくらい",
+      "kanji": null,
+      "romaji": "donokurai",
+      "english": "how long / how far",
+      "part_of_speech": "interrogative",
+      "pitch_accent": "0 (heiban)"
+    }
+  ],
+  "unlocked_kanji_variants": [
+    {
+      "kanji_id": "KANJI-N5-064",
+      "kanji_char": "空",
+      "stroke_count": 8,
+      "radical": "穴",
+      "unlock_node_id": "N5-NODE-24",
+      "variant_id": "KANJI-N5-064-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "くう",
+      "reading_romaji": "kuu",
+      "variant_meaning": "sky / air (airport)",
+      "unlocked_compound_words": [
+        {
+          "kanji": "空港",
+          "kana": "くうこう",
+          "romaji": "kuukou",
+          "english": "airport",
+          "vocab_id": "VOCAB-N5-233"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-065",
+      "kanji_char": "港",
+      "stroke_count": 12,
+      "radical": "水",
+      "unlock_node_id": "N5-NODE-24",
+      "variant_id": "KANJI-N5-065-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "こう",
+      "reading_romaji": "kou",
+      "variant_meaning": "port / harbor",
+      "unlocked_compound_words": [
+        {
+          "kanji": "空港",
+          "kana": "くうこう",
+          "romaji": "kuukou",
+          "english": "airport",
+          "vocab_id": "VOCAB-N5-233"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    }
+  ],
+  "mistake_loop_config": {
+    "requeue_on_error": true,
+    "show_diagnostic_explanation_on_strike_1_and_2": true,
+    "show_hint_on_strike_1_and_2": true,
+    "solution_reveal_strike_threshold": 3,
+    "requeue_after_solution_reveal": true,
+    "increment_word_accuracy_if_solution_revealed": false
+  },
+  "lessons": [
+    {
+      "lesson_id": "LES-N5-24-L1",
+      "lesson_number": 1,
+      "title": "Origin から, Terminus まで & どのくらい",
+      "modality": "INTRO_RAW_SYNTAX",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [
+        {
+          "vocab_id": "VOCAB-N5-231",
+          "surface_text": "から",
+          "kanji": null,
+          "romaji": "kara",
+          "english": "from (starting point)",
+          "part_of_speech": "particle",
+          "pitch_accent": "0 (heiban)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-232",
+          "surface_text": "まで",
+          "kanji": null,
+          "romaji": "made",
+          "english": "to / until (endpoint)",
+          "part_of_speech": "particle",
+          "pitch_accent": "0 (heiban)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-233",
+          "surface_text": "くうこう",
+          "kanji": "空港",
+          "romaji": "kuukou",
+          "english": "airport",
+          "part_of_speech": "noun",
+          "pitch_accent": "0 (heiban)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-234",
+          "surface_text": "ホテル",
+          "kanji": null,
+          "romaji": "hoteru",
+          "english": "hotel",
+          "part_of_speech": "noun",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-235",
+          "surface_text": "どのくらい",
+          "kanji": null,
+          "romaji": "donokurai",
+          "english": "how long / how far",
+          "part_of_speech": "interrogative",
+          "pitch_accent": "0 (heiban)"
+        }
+      ],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-24-L1-01",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-231",
+          "vocab_refs": [
+            "VOCAB-N5-231"
+          ],
+          "headline": "New Word: から",
+          "explanation": "Particle meaning 'from (starting point)'.",
+          "grammar_explanation": "Particle meaning 'from (starting point)'.",
+          "default_diagnostic": "Particle meaning 'from (starting point)'.",
+          "target_sentence_ja": "から",
+          "target_sentence_kana": "から",
+          "target_sentence_romaji": "kara",
+          "target_sentence_en": "from (starting point)",
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L1-02",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-232",
+          "vocab_refs": [
+            "VOCAB-N5-232"
+          ],
+          "headline": "New Word: まで",
+          "explanation": "Particle meaning 'to / until (endpoint)'.",
+          "grammar_explanation": "Particle meaning 'to / until (endpoint)'.",
+          "default_diagnostic": "Particle meaning 'to / until (endpoint)'.",
+          "target_sentence_ja": "まで",
+          "target_sentence_kana": "まで",
+          "target_sentence_romaji": "made",
+          "target_sentence_en": "to / until (endpoint)",
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L1-03",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-233",
+          "vocab_refs": [
+            "VOCAB-N5-233"
+          ],
+          "headline": "New Word: 空港 (くうこう)",
+          "explanation": "Noun meaning 'airport'.",
+          "grammar_explanation": "Noun meaning 'airport'.",
+          "default_diagnostic": "Noun meaning 'airport'.",
+          "target_sentence_ja": "空港",
+          "target_sentence_kana": "くうこう",
+          "target_sentence_romaji": "kuukou",
+          "target_sentence_en": "airport",
+          "kanji_variant_refs": [
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L1-04",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-234",
+          "vocab_refs": [
+            "VOCAB-N5-234"
+          ],
+          "headline": "New Word: ホテル",
+          "explanation": "Noun meaning 'hotel'.",
+          "grammar_explanation": "Noun meaning 'hotel'.",
+          "default_diagnostic": "Noun meaning 'hotel'.",
+          "target_sentence_ja": "ホテル",
+          "target_sentence_kana": "ほてる",
+          "target_sentence_romaji": "hoteru",
+          "target_sentence_en": "hotel",
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L1-05",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-235",
+          "vocab_refs": [
+            "VOCAB-N5-235"
+          ],
+          "headline": "New Word: どのくらい",
+          "explanation": "Interrogative meaning 'how long / how far'.",
+          "grammar_explanation": "Interrogative meaning 'how long / how far'.",
+          "default_diagnostic": "Interrogative meaning 'how long / how far'.",
+          "target_sentence_ja": "どのくらい",
+          "target_sentence_kana": "どのくらい",
+          "target_sentence_romaji": "donokurai",
+          "target_sentence_en": "how long / how far",
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L1-06",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Pattern: [Start] から [End] まで [どのくらい かかりますか]",
+          "explanation": "Mark starting point with から and ending point with まで. Ask travel time with どのくらいかかりますか。",
+          "grammar_explanation": "Mark starting point with から and ending point with まで. Ask travel time with どのくらいかかりますか。",
+          "default_diagnostic": "Mark starting point with から and ending point with まで. Ask travel time with どのくらいかかりますか。",
+          "target_sentence_ja": "空港からホテルまでバスで三十分かかります。",
+          "target_sentence_kana": "くうこうからほてるまでばすでさんじゅっぷんかかります。",
+          "target_sentence_romaji": "kuukou kara hoteru made basu de sanjuppun kakarimasu.",
+          "target_sentence_en": "It takes 30 minutes by bus from the airport to the hotel.",
+          "hint": "Study the structure for 'It takes 30 minutes by bus from the airport to the hotel.' (kuukou kara hoteru made basu de sanjuppun kakarimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-233",
+            "VOCAB-N5-234",
+            "VOCAB-N5-212",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L1-07",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match key items for Spatial Origin & Terminus (〜から〜まで):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "から",
+              "romaji": "kara",
+              "english": "from"
+            },
+            {
+              "id": "p2",
+              "japanese": "まで",
+              "romaji": "made",
+              "english": "to / until"
+            },
+            {
+              "id": "p3",
+              "japanese": "空港",
+              "romaji": "kuukou",
+              "english": "airport"
+            },
+            {
+              "id": "p4",
+              "japanese": "ホテル",
+              "romaji": "hoteru",
+              "english": "hotel"
+            },
+            {
+              "id": "p5",
+              "japanese": "どのくらい",
+              "romaji": "donokurai",
+              "english": "how long"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-235",
+            "VOCAB-N5-234",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232",
+            "VOCAB-N5-233"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L1-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the meaning of '家から駅まで歩きます。'",
+          "target_sentence_ja": "家から駅まで歩きます。",
+          "target_sentence_kana": "いえからえきまであるきます。",
+          "target_sentence_romaji": "ie kara eki made arukimasu.",
+          "target_sentence_en": "I walk from home to the station.",
+          "correct_answer": "I walk from home to the station.",
+          "options": [
+            "I take a bus to the station.",
+            "I walk from the station to home.",
+            "I walk from home to the station."
+          ],
+          "distractor_notes": {
+            "I walk from the station to home.": "Start/end reversed.",
+            "I take a bus to the station.": "歩きます = walk."
+          },
+          "grammar_explanation": "から = from, まで = to/until.",
+          "default_diagnostic": "から = from, まで = to/until.",
+          "hint": "から = from, まで = to/until.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-202",
+            "VOCAB-N5-204",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-057-V1",
+            "KANJI-N5-059-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L1-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you ask 'How long does it take?'",
+          "target_sentence_ja": "どのくらいかかりますか。",
+          "target_sentence_kana": "どのくらいかかりますか。",
+          "target_sentence_romaji": "donokurai kakarimasu ka.",
+          "target_sentence_en": "How long does it take?",
+          "correct_answer": "どのくらいかかりますか。",
+          "options": [
+            "何で行きますか。",
+            "どのくらいかかりますか。",
+            "どこへ行きますか。"
+          ],
+          "distractor_notes": {
+            "どこへ行きますか。": "Asks where.",
+            "何で行きますか。": "Asks transport."
+          },
+          "grammar_explanation": "どのくらいかかりますか = how long does it take?",
+          "default_diagnostic": "どのくらいかかりますか = how long does it take?",
+          "hint": "どのくらいかかりますか = how long does it take?",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-235"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L1-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: '空港までタクシーで行きます。'",
+          "target_sentence_ja": "空港までタクシーで行きます。",
+          "target_sentence_kana": "くうこうまでたくしーでいきます。",
+          "target_sentence_romaji": "kuukou made takushii de ikimasu.",
+          "target_sentence_en": "I go to the airport by taxi.",
+          "correct_answer": "I go to the airport by taxi.",
+          "options": [
+            "I go to the airport by taxi.",
+            "I go to the hotel by bus.",
+            "I come from the airport by taxi."
+          ],
+          "distractor_notes": {
+            "I come from the airport by taxi.": "まで = up to / to.",
+            "I go to the hotel by bus.": "空港 = airport, タクシー = taxi."
+          },
+          "grammar_explanation": "空港まで = to the airport.",
+          "default_diagnostic": "空港まで = to the airport.",
+          "hint": "空港まで = to the airport.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-201",
+            "VOCAB-N5-213",
+            "VOCAB-N5-233",
+            "VOCAB-N5-202",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L1-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which word is a pure Katakana loanword?",
+          "target_sentence_ja": "ホテルへ行きます。",
+          "target_sentence_kana": "ほてるへいきます。",
+          "target_sentence_romaji": "hoteru e ikimasu.",
+          "target_sentence_en": "I go to the hotel.",
+          "correct_answer": "ホテル",
+          "options": [
+            "ホテル",
+            "から",
+            "空港"
+          ],
+          "distractor_notes": {
+            "空港": "Kanji compound.",
+            "から": "Hiragana particle."
+          },
+          "grammar_explanation": "ホテル is a Katakana loanword.",
+          "default_diagnostic": "ホテル is a Katakana loanword.",
+          "hint": "ホテル is a Katakana loanword.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-201",
+            "VOCAB-N5-202",
+            "VOCAB-N5-234"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L1-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'ホテルから駅まで十分かかります。'",
+          "target_sentence_ja": "ホテルから駅まで十分かかります。",
+          "target_sentence_kana": "ほてるからえきまでじゅっぷんかかります。",
+          "target_sentence_romaji": "hoteru kara eki made juppun kakarimasu.",
+          "target_sentence_en": "It takes 10 minutes from the hotel to the station.",
+          "correct_answer": "It takes 10 minutes from the hotel to the station.",
+          "options": [
+            "It takes 10 hours.",
+            "It takes 10 minutes from the hotel to the station.",
+            "It takes 30 minutes."
+          ],
+          "distractor_notes": {
+            "It takes 10 hours.": "分 = minutes.",
+            "It takes 30 minutes.": "十分 = 10 minutes."
+          },
+          "grammar_explanation": "十分 (juppun) = 10 minutes.",
+          "default_diagnostic": "十分 (juppun) = 10 minutes.",
+          "hint": "十分 (juppun) = 10 minutes.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-234",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L1-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What does '東京から京都まで電車で行きます。' mean?",
+          "target_sentence_ja": "東京から京都まで電車で行きます。",
+          "target_sentence_kana": "とうきょうからきょうとまででんしゃでいきます。",
+          "target_sentence_romaji": "toukyou kara kyouto made densha de ikimasu.",
+          "target_sentence_en": "I go from Tokyo to Kyoto by train.",
+          "correct_answer": "I go from Tokyo to Kyoto by train.",
+          "options": [
+            "I go from Tokyo to Kyoto by train.",
+            "I go from Kyoto to Tokyo by bus.",
+            "I live in Kyoto."
+          ],
+          "distractor_notes": {
+            "I go from Kyoto to Tokyo by bus.": "Reversed and wrong vehicle.",
+            "I live in Kyoto.": "行きます = go."
+          },
+          "grammar_explanation": "東京から (from Tokyo) 京都まで (to Kyoto).",
+          "default_diagnostic": "東京から (from Tokyo) 京都まで (to Kyoto).",
+          "hint": "東京から (from Tokyo) 京都まで (to Kyoto).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-201",
+            "VOCAB-N5-211",
+            "VOCAB-N5-202",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2",
+            "KANJI-N5-014-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L1-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which reading does 空港 have?",
+          "target_sentence_ja": "空港へ来ます。",
+          "target_sentence_kana": "くうこうへきます。",
+          "target_sentence_romaji": "kuukou e kimasu.",
+          "target_sentence_en": "I come to the airport.",
+          "correct_answer": "くうこう (kuukou)",
+          "options": [
+            "そらこう (sorakou)",
+            "くうこう (kuukou)",
+            "くうみなと (kuuminato)"
+          ],
+          "distractor_notes": {
+            "そらこう (sorakou)": "Use onyomi くう in 空港.",
+            "くうみなと (kuuminato)": "Use onyomi こう in 空港."
+          },
+          "grammar_explanation": "空 (kuu) + 港 (kou) = kuukou.",
+          "default_diagnostic": "空 (kuu) + 港 (kou) = kuukou.",
+          "hint": "空 (kuu) + 港 (kou) = kuukou.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-233",
+            "VOCAB-N5-202"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-055-V1",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L1-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Pick 'How long does it take from home to school?'",
+          "target_sentence_ja": "家から学校までどのくらいかかりますか。",
+          "target_sentence_kana": "いえからがっこうまでどのくらいかかりますか。",
+          "target_sentence_romaji": "ie kara gakkou made donokurai kakarimasu ka.",
+          "target_sentence_en": "How long does it take from home to school?",
+          "correct_answer": "家から学校までどのくらいかかりますか。",
+          "options": [
+            "家から学校までどのくらいかかりますか。",
+            "家で学校にどのくらいかかりますか。",
+            "家まで学校からどのくらいですか。"
+          ],
+          "distractor_notes": {
+            "家まで学校からどのくらいですか。": "から/まで swapped.",
+            "家で学校にどのくらいかかりますか。": "Wrong particles."
+          },
+          "grammar_explanation": "[Start] から [End] まで どのくらいかかりますか.",
+          "default_diagnostic": "[Start] から [End] まで どのくらいかかりますか.",
+          "hint": "[Start] から [End] まで どのくらいかかりますか.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-235",
+            "VOCAB-N5-204",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-057-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-24-L2",
+      "lesson_number": 2,
+      "title": "Negatives & One-Bound Phrases",
+      "modality": "POLARITY_VARIATION",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-24-L2-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Negative Routes & Contrast",
+          "explanation": "Use 歩きます / 歩きません and かかります / かかりません to contrast travel options.",
+          "grammar_explanation": "Use 歩きます / 歩きません and かかります / かかりません to contrast travel options.",
+          "default_diagnostic": "Use 歩きます / 歩きません and かかります / かかりません to contrast travel options.",
+          "target_sentence_ja": "駅までタクシーで行きません。一時間もかかりません。",
+          "target_sentence_kana": "えきまでたくしーでいきません。いちじかんもかかりません。",
+          "target_sentence_romaji": "eki made takushii de ikimasen. ichijikan mo kakarimasen.",
+          "target_sentence_en": "I don't go to the station by taxi. It doesn't even take an hour.",
+          "hint": "Study the structure for 'I don't go to the station by taxi. It doesn't even take an hour.' (eki made takushii de ikimasen. ichijikan mo kakarimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-213",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L2-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match positive and negative forms (Spatial Origin & Terminus (〜から〜まで)):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "かかります",
+              "romaji": "kakarimasu",
+              "english": "it takes (time)"
+            },
+            {
+              "id": "p2",
+              "japanese": "かかりません",
+              "romaji": "kakarimasen",
+              "english": "it does not take"
+            },
+            {
+              "id": "p3",
+              "japanese": "空港から",
+              "romaji": "kuukou kara",
+              "english": "from the airport"
+            },
+            {
+              "id": "p4",
+              "japanese": "ホテルまで",
+              "romaji": "hoteru made",
+              "english": "to the hotel"
+            },
+            {
+              "id": "p5",
+              "japanese": "歩きます",
+              "romaji": "arukimasu",
+              "english": "to walk"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-202",
+            "VOCAB-N5-234",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232",
+            "VOCAB-N5-233"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-059-V1",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L2-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate '一時間かかります。'",
+          "target_sentence_ja": "一時間かかりません。",
+          "target_sentence_kana": "いちじかんかかりません。",
+          "target_sentence_romaji": "ichijikan kakarimasen.",
+          "target_sentence_en": "It does not take one hour.",
+          "correct_answer": "一時間かかりません。",
+          "options": [
+            "一時間行きません。",
+            "一時間かかります。",
+            "一時間かかりません。"
+          ],
+          "distractor_notes": {
+            "一時間かかります。": "Affirmative.",
+            "一時間行きません。": "Wrong verb."
+          },
+          "grammar_explanation": "かかります → かかりません.",
+          "default_diagnostic": "かかります → かかりません.",
+          "hint": "かかります → かかりません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L2-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose 'I do not walk from the hotel to the airport.'",
+          "target_sentence_ja": "ホテルから空港まで歩きません。",
+          "target_sentence_kana": "ほてるからくうこうまでほきません。",
+          "target_sentence_romaji": "hoteru kara kuukou made arukimasen.",
+          "target_sentence_en": "I do not walk from the hotel to the airport.",
+          "correct_answer": "ホテルから空港まで歩きません。",
+          "options": [
+            "ホテルから空港まで歩きます。",
+            "ホテルまで空港から歩きません。",
+            "ホテルから空港まで歩きません。"
+          ],
+          "distractor_notes": {
+            "ホテルまで空港から歩きません。": "Reversed bounds.",
+            "ホテルから空港まで歩きます。": "Affirmative."
+          },
+          "grammar_explanation": "歩きます → 歩きません.",
+          "default_diagnostic": "歩きます → 歩きません.",
+          "hint": "歩きます → 歩きません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-233",
+            "VOCAB-N5-234",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-059-V1",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L2-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: '駅から家まで三十分かかりません。'",
+          "target_sentence_ja": "駅から家まで三十分かかりません。",
+          "target_sentence_kana": "えきからいえまでさんじゅっぷんかかりません。",
+          "target_sentence_romaji": "eki kara ie made sanjuppun kakarimasen.",
+          "target_sentence_en": "It does not take 30 minutes from the station to my house.",
+          "correct_answer": "駅から家まで三十分かかりません。",
+          "options": [
+            "It doesn't take 10 minutes.",
+            "It takes 30 minutes.",
+            "駅から家まで三十分かかりません。"
+          ],
+          "distractor_notes": {
+            "It takes 30 minutes.": "Negative.",
+            "It doesn't take 10 minutes.": "三十分 = 30 min."
+          },
+          "grammar_explanation": "かかりません = does not take.",
+          "default_diagnostic": "かかりません = does not take.",
+          "hint": "かかりません = does not take.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-204",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-057-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L2-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose 'I do not go to the airport by bus.'",
+          "target_sentence_ja": "空港までバスで行きません。",
+          "target_sentence_kana": "くうこうまでばすでいきません。",
+          "target_sentence_romaji": "kuukou made basu de ikimasen.",
+          "target_sentence_en": "I do not go to the airport by bus.",
+          "correct_answer": "空港までバスで行きません。",
+          "options": [
+            "空港までバスで行きません。",
+            "空港からバスで行きません。",
+            "空港までバスに行きません。"
+          ],
+          "distractor_notes": {
+            "空港からバスで行きません。": "まで means 'to', から means 'from'.",
+            "空港までバスに行きません。": "Use で for vehicle."
+          },
+          "grammar_explanation": "空港まで + バスで行きません.",
+          "default_diagnostic": "空港まで + バスで行きません.",
+          "hint": "空港まで + バスで行きません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-233",
+            "VOCAB-N5-212",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L2-07",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Pick the negative reply to '東京から大阪まで歩きますか。'",
+          "target_sentence_ja": "いいえ、歩きません。",
+          "target_sentence_kana": "いいえ、ほきません。",
+          "target_sentence_romaji": "iie, arukimasen.",
+          "target_sentence_en": "No, I do not walk.",
+          "correct_answer": "いいえ、歩きません。",
+          "options": [
+            "いいえ、かかりません。",
+            "はい、歩きません。",
+            "いいえ、歩きません。"
+          ],
+          "distractor_notes": {
+            "いいえ、かかりません。": "Wrong verb.",
+            "はい、歩きません。": "Contradictory."
+          },
+          "grammar_explanation": "Match 歩きます → 歩きません.",
+          "default_diagnostic": "Match 歩きます → 歩きません.",
+          "hint": "Match 歩きます → 歩きません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-204"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-059-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L2-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select 'It does not take 20 minutes.'",
+          "target_sentence_ja": "二十分かかりません。",
+          "target_sentence_kana": "にじゅっぷんかかりません。",
+          "target_sentence_romaji": "nijuppun kakarimasen.",
+          "target_sentence_en": "It does not take 20 minutes.",
+          "correct_answer": "二十分かかりません。",
+          "options": [
+            "二十分かかりません。",
+            "十分かかりません。",
+            "二十分かかります。"
+          ],
+          "distractor_notes": {
+            "二十分かかります。": "Affirmative.",
+            "十分かかりません。": "十分 = 10 min."
+          },
+          "grammar_explanation": "二十分 = 20 minutes.",
+          "default_diagnostic": "二十分 = 20 minutes.",
+          "hint": "二十分 = 20 minutes.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L2-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'ホテルから駅まで遠くありません。'",
+          "target_sentence_ja": "ホテルから駅まで二十分かかりません。",
+          "target_sentence_kana": "ほてるからえきまでにじゅっぷんかかりません。",
+          "target_sentence_romaji": "hoteru kara eki made nijuppun kakarimasen.",
+          "target_sentence_en": "It doesn't take 20 minutes from the hotel to the station.",
+          "correct_answer": "It doesn't take 20 minutes from the hotel to the station.",
+          "options": [
+            "I take a taxi.",
+            "It doesn't take 20 minutes from the hotel to the station.",
+            "It takes 20 minutes from the station to the hotel."
+          ],
+          "distractor_notes": {
+            "It takes 20 minutes from the station to the hotel.": "Reversed and affirmative.",
+            "I take a taxi.": "Wrong meaning."
+          },
+          "grammar_explanation": "Check から/まで and negative かかりません.",
+          "default_diagnostic": "Check から/まで and negative かかりません.",
+          "hint": "Check から/まで and negative かかりません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-234",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L2-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate '空港から会社まで電車で行きます。'",
+          "target_sentence_ja": "空港から会社まで電車で行きません。",
+          "target_sentence_kana": "くうこうからかいしゃまででんしゃでいきません。",
+          "target_sentence_romaji": "kuukou kara kaisha e densha de ikimasen.",
+          "target_sentence_en": "I do not go from the airport to the company by train.",
+          "correct_answer": "空港から会社まで電車で行きません。",
+          "options": [
+            "空港から会社まで電車で行きます。",
+            "空港から会社まで電車で行きません。",
+            "空港まで会社から電車で行きません。"
+          ],
+          "distractor_notes": {
+            "空港まで会社から電車で行きません。": "Swapped.",
+            "空港から会社まで電車で行きます。": "Affirmative."
+          },
+          "grammar_explanation": "行きます → 行きません.",
+          "default_diagnostic": "行きます → 行きません.",
+          "hint": "行きます → 行きません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-211",
+            "VOCAB-N5-233",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2",
+            "KANJI-N5-014-V2",
+            "KANJI-N5-017-V2",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L2-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which phrase correctly swaps から/まで to mean 'from the station to the hotel'?",
+          "target_sentence_ja": "駅からホテルまで",
+          "target_sentence_kana": "えきからほてるまで",
+          "target_sentence_romaji": "eki kara hoteru made",
+          "target_sentence_en": "from the station to the hotel",
+          "correct_answer": "駅からホテルまで",
+          "options": [
+            "駅からホテルまで",
+            "駅までホテルから",
+            "ホテルから駅まで"
+          ],
+          "distractor_notes": {
+            "ホテルから駅まで": "That means from hotel to station.",
+            "駅までホテルから": "Reversed order sounds awkward."
+          },
+          "grammar_explanation": "Put origin + から first, terminus + まで second.",
+          "default_diagnostic": "Put origin + から first, terminus + まで second.",
+          "hint": "Put origin + から first, terminus + まで second.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-234",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L2-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose 'It does not take five minutes.'",
+          "target_sentence_ja": "五分かかりません。",
+          "target_sentence_kana": "ごふんかかりません。",
+          "target_sentence_romaji": "gofun kakarimasen.",
+          "target_sentence_en": "It does not take five minutes.",
+          "correct_answer": "五分かかりません。",
+          "options": [
+            "十五分かかりません。",
+            "五分かかりません。",
+            "五分かかります。"
+          ],
+          "distractor_notes": {
+            "五分かかります。": "Affirmative.",
+            "十五分かかりません。": "十五分 = 15 min."
+          },
+          "grammar_explanation": "五分 = 5 min.",
+          "default_diagnostic": "五分 = 5 min.",
+          "hint": "五分 = 5 min.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L2-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Pick 'I do not return from the airport alone.'",
+          "target_sentence_ja": "空港から一人で帰りません。",
+          "target_sentence_kana": "くうこうからひとりでかえりません。",
+          "target_sentence_romaji": "kuukou kara hitori de kaerimasen.",
+          "target_sentence_en": "I do not return from the airport alone.",
+          "correct_answer": "空港から一人で帰りません。",
+          "options": [
+            "空港まで一人で帰りません。",
+            "空港から一人で帰りません。",
+            "空港から一人でと帰りません。"
+          ],
+          "distractor_notes": {
+            "空港まで一人で帰りません。": "から = from.",
+            "空港から一人でと帰りません。": "No と after 一人で."
+          },
+          "grammar_explanation": "から + 一人で + 帰りません.",
+          "default_diagnostic": "から + 一人で + 帰りません.",
+          "hint": "から + 一人で + 帰りません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-233",
+            "VOCAB-N5-231"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-056-V1",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L2-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate '大学まで自転車で行きます。'",
+          "target_sentence_ja": "大学まで自転車で行きません。",
+          "target_sentence_kana": "だいがくまでじてんしゃでいきません。",
+          "target_sentence_romaji": "daigaku made jitensha de ikimasen.",
+          "target_sentence_en": "I do not go to the university by bicycle.",
+          "correct_answer": "大学まで自転車で行きません。",
+          "options": [
+            "大学まで自転車に行きません。",
+            "大学まで自転車で行きます。",
+            "大学まで自転車で行きません。"
+          ],
+          "distractor_notes": {
+            "大学まで自転車に行きません。": "Use で.",
+            "大学まで自転車で行きます。": "Affirmative."
+          },
+          "grammar_explanation": "行きません.",
+          "default_diagnostic": "行きません.",
+          "hint": "行きません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-214",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2",
+            "KANJI-N5-014-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L2-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: '二時間かかりません。一時間かかります。'",
+          "target_sentence_ja": "二時間かかりません。一時間かかります。",
+          "target_sentence_kana": "にじかんかかりません。いちじかんかかります。",
+          "target_sentence_romaji": "nijikan kakarimasen. ichijikan kakarimasu.",
+          "target_sentence_en": "It does not take 2 hours. It takes 1 hour.",
+          "correct_answer": "二時間かかりません。一時間かかります。",
+          "options": [
+            "二時間かかりません。一時間かかります。",
+            "It takes 3 hours.",
+            "It takes 2 hours, not 1."
+          ],
+          "distractor_notes": {
+            "It takes 2 hours, not 1.": "Reversed.",
+            "It takes 3 hours.": "Wrong math."
+          },
+          "grammar_explanation": "Contrast 二時間かかりません vs 一時間かかります.",
+          "default_diagnostic": "Contrast 二時間かかりません vs 一時間かかります.",
+          "hint": "Contrast 二時間かかりません vs 一時間かかります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-24-L3",
+      "lesson_number": 3,
+      "title": "Building Route & Duration Sentences",
+      "modality": "SYNTACTIC_ASSEMBLY",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-24-L3-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Order: [A から] [B まで] [Transport で] [Duration かかります]",
+          "explanation": "Always put から (origin) before まで (endpoint), then transport and time/verb.",
+          "grammar_explanation": "Always put から (origin) before まで (endpoint), then transport and time/verb.",
+          "default_diagnostic": "Always put から (origin) before まで (endpoint), then transport and time/verb.",
+          "target_sentence_ja": "家から空港まで電車で一時間かかります。",
+          "target_sentence_kana": "いえからくうこうまででんしゃでいちじかんかかります。",
+          "target_sentence_romaji": "ie kara kuukou made densha de ichijikan kakarimasu.",
+          "target_sentence_en": "It takes one hour by train from home to the airport.",
+          "hint": "Study the structure for 'It takes one hour by train from home to the airport.' (ie kara kuukou made densha de ichijikan kakarimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-211",
+            "VOCAB-N5-233",
+            "VOCAB-N5-204",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-057-V1",
+            "KANJI-N5-014-V2",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L3-02",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'From home to the station.'",
+          "target_sentence_ja": "家から駅までです。",
+          "target_sentence_kana": "いえからえきまでです。",
+          "target_sentence_romaji": "ie kara eki made desu.",
+          "target_sentence_en": "It is from home to the station.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "家"
+            },
+            {
+              "id": "t2",
+              "text": "から"
+            },
+            {
+              "id": "t3",
+              "text": "駅"
+            },
+            {
+              "id": "t4",
+              "text": "まで"
+            },
+            {
+              "id": "t5",
+              "text": "です"
+            },
+            {
+              "id": "t6",
+              "text": "へ"
+            },
+            {
+              "id": "t7",
+              "text": "に"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "家から駅までです",
+            "家 から 駅 まで です",
+            "家から駅までです。",
+            "家 から 駅 まで です。"
+          ],
+          "grammar_explanation": "家から + 駅まで.",
+          "default_diagnostic": "家から + 駅まで.",
+          "hint": "家から + 駅まで.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-204",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-057-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L3-03",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I walk from the station to the hotel.'",
+          "target_sentence_ja": "私は駅からホテルまで歩きます。",
+          "target_sentence_kana": "わたしはえきからほてるまであるきます。",
+          "target_sentence_romaji": "watashi wa eki kara hoteru made arukimasu.",
+          "target_sentence_en": "I walk from the station to the hotel.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "駅"
+            },
+            {
+              "id": "t4",
+              "text": "から"
+            },
+            {
+              "id": "t5",
+              "text": "ホテル"
+            },
+            {
+              "id": "t6",
+              "text": "まで"
+            },
+            {
+              "id": "t7",
+              "text": "歩きます"
+            },
+            {
+              "id": "t8",
+              "text": "で"
+            },
+            {
+              "id": "t9",
+              "text": "へ"
+            },
+            {
+              "id": "t10",
+              "text": "僕"
+            },
+            {
+              "id": "t11",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t10",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t11",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は駅からホテルまで歩きます",
+            "私 は 駅 から ホテル まで 歩きます",
+            "私は駅からホテルまで歩きます。",
+            "私 は 駅 から ホテル まで 歩きます。",
+            "僕は駅からホテルまで歩きます",
+            "僕 は 駅 から ホテル まで 歩きます",
+            "僕は駅からホテルまで歩きます。",
+            "僕 は 駅 から ホテル まで 歩きます。",
+            "俺は駅からホテルまで歩きます",
+            "俺 は 駅 から ホテル まで 歩きます",
+            "俺は駅からホテルまで歩きます。",
+            "俺 は 駅 から ホテル まで 歩きます。"
+          ],
+          "grammar_explanation": "駅からホテルまで + 歩きます.",
+          "default_diagnostic": "駅からホテルまで + 歩きます.",
+          "hint": "駅からホテルまで + 歩きます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-202",
+            "VOCAB-N5-234",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-059-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L3-04",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I go to the airport by bus.'",
+          "target_sentence_ja": "私は空港までバスで行きます。",
+          "target_sentence_kana": "わたしはくうこうまでばすでいきます。",
+          "target_sentence_romaji": "watashi wa kuukou made basu de ikimasu.",
+          "target_sentence_en": "I go to the airport by bus.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "空港"
+            },
+            {
+              "id": "t4",
+              "text": "まで"
+            },
+            {
+              "id": "t5",
+              "text": "バス"
+            },
+            {
+              "id": "t6",
+              "text": "で"
+            },
+            {
+              "id": "t7",
+              "text": "行きます"
+            },
+            {
+              "id": "t8",
+              "text": "から"
+            },
+            {
+              "id": "t9",
+              "text": "に"
+            },
+            {
+              "id": "t10",
+              "text": "僕"
+            },
+            {
+              "id": "t11",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t10",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t11",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は空港までバスで行きます",
+            "私 は 空港 まで バス で 行きます",
+            "私は空港までバスで行きます。",
+            "私 は 空港 まで バス で 行きます。",
+            "僕は空港までバスで行きます",
+            "僕 は 空港 まで バス で 行きます",
+            "僕は空港までバスで行きます。",
+            "僕 は 空港 まで バス で 行きます。",
+            "俺は空港までバスで行きます",
+            "俺 は 空港 まで バス で 行きます",
+            "俺は空港までバスで行きます。",
+            "俺 は 空港 まで バス で 行きます。"
+          ],
+          "grammar_explanation": "空港まで + バスで.",
+          "default_diagnostic": "空港まで + バスで.",
+          "hint": "空港まで + バスで.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-201",
+            "VOCAB-N5-233",
+            "VOCAB-N5-202",
+            "VOCAB-N5-212",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L3-05",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'How long does it take?'",
+          "target_sentence_ja": "どのくらいかかりますか。",
+          "target_sentence_kana": "どのくらいかかりますか。",
+          "target_sentence_romaji": "donokurai kakarimasu ka.",
+          "target_sentence_en": "How long does it take?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "どのくらい"
+            },
+            {
+              "id": "t2",
+              "text": "かかります"
+            },
+            {
+              "id": "t3",
+              "text": "か"
+            },
+            {
+              "id": "t4",
+              "text": "どこ"
+            },
+            {
+              "id": "t5",
+              "text": "何"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "どのくらいかかりますか",
+            "どのくらい かかります か",
+            "どのくらいかかりますか。",
+            "どのくらい かかります か。"
+          ],
+          "grammar_explanation": "Set question: どのくらいかかりますか。",
+          "default_diagnostic": "Set question: どのくらいかかりますか。",
+          "hint": "Set question: どのくらいかかりますか。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-235"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L3-06",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'It takes 30 minutes from the airport to the hotel.'",
+          "target_sentence_ja": "空港からホテルまで三十分かかります。",
+          "target_sentence_kana": "くうこうからほてるまでさんじゅっぷんかかります。",
+          "target_sentence_romaji": "kuukou kara hoteru made sanjuppun kakarimasu.",
+          "target_sentence_en": "It takes 30 minutes from the airport to the hotel.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "空港"
+            },
+            {
+              "id": "t2",
+              "text": "から"
+            },
+            {
+              "id": "t3",
+              "text": "ホテル"
+            },
+            {
+              "id": "t4",
+              "text": "まで"
+            },
+            {
+              "id": "t5",
+              "text": "三十分"
+            },
+            {
+              "id": "t6",
+              "text": "かかります"
+            },
+            {
+              "id": "t7",
+              "text": "に"
+            },
+            {
+              "id": "t8",
+              "text": "へ"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "空港からホテルまで三十分かかります",
+            "空港 から ホテル まで 三十分 かかります",
+            "空港からホテルまで三十分かかります。",
+            "空港 から ホテル まで 三十分 かかります。"
+          ],
+          "grammar_explanation": "Duration 三十分 takes NO に!",
+          "default_diagnostic": "Duration 三十分 takes NO に!",
+          "hint": "Duration 三十分 takes NO に!",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-233",
+            "VOCAB-N5-234",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L3-07",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'How long does it take from home to school?'",
+          "target_sentence_ja": "家から学校までどのくらいかかりますか。",
+          "target_sentence_kana": "いえからがっこうまでどのくらいかかりますか。",
+          "target_sentence_romaji": "ie kara gakkou made donokurai kakarimasu ka.",
+          "target_sentence_en": "How long does it take from home to school?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "家"
+            },
+            {
+              "id": "t2",
+              "text": "から"
+            },
+            {
+              "id": "t3",
+              "text": "学校"
+            },
+            {
+              "id": "t4",
+              "text": "まで"
+            },
+            {
+              "id": "t5",
+              "text": "どのくらい"
+            },
+            {
+              "id": "t6",
+              "text": "かかります"
+            },
+            {
+              "id": "t7",
+              "text": "か"
+            },
+            {
+              "id": "t8",
+              "text": "で"
+            },
+            {
+              "id": "t9",
+              "text": "に"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "家から学校までどのくらいかかりますか",
+            "家 から 学校 まで どのくらい かかります か",
+            "家から学校までどのくらいかかりますか。",
+            "家 から 学校 まで どのくらい かかります か。"
+          ],
+          "grammar_explanation": "家から学校まで + どのくらいかかりますか.",
+          "default_diagnostic": "家から学校まで + どのくらいかかりますか.",
+          "hint": "家から学校まで + どのくらいかかりますか.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-235",
+            "VOCAB-N5-204",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-057-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L3-08",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'It takes 10 minutes by train.'",
+          "target_sentence_ja": "電車で十分かかります。",
+          "target_sentence_kana": "でんしゃでじゅっぷんかかります。",
+          "target_sentence_romaji": "densha de juppun kakarimasu.",
+          "target_sentence_en": "It takes 10 minutes by train.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "電車"
+            },
+            {
+              "id": "t2",
+              "text": "で"
+            },
+            {
+              "id": "t3",
+              "text": "十分"
+            },
+            {
+              "id": "t4",
+              "text": "かかります"
+            },
+            {
+              "id": "t5",
+              "text": "に"
+            },
+            {
+              "id": "t6",
+              "text": "へ"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "電車で十分かかります",
+            "電車 で 十分 かかります",
+            "電車で十分かかります。",
+            "電車 で 十分 かかります。"
+          ],
+          "grammar_explanation": "電車で + 十分 + かかります.",
+          "default_diagnostic": "電車で + 十分 + かかります.",
+          "hint": "電車で + 十分 + かかります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-211"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-014-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L3-09",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'It does not take 20 minutes.'",
+          "target_sentence_ja": "二十分かかりません。",
+          "target_sentence_kana": "にじゅっぷんかかりません。",
+          "target_sentence_romaji": "nijuppun kakarimasen.",
+          "target_sentence_en": "It does not take 20 minutes.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "二十分"
+            },
+            {
+              "id": "t2",
+              "text": "かかりません"
+            },
+            {
+              "id": "t3",
+              "text": "かかります"
+            },
+            {
+              "id": "t4",
+              "text": "に"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2"
+            ]
+          ],
+          "acceptable_answers": [
+            "二十分かかりません",
+            "二十分 かかりません",
+            "二十分かかりません。",
+            "二十分 かかりません。"
+          ],
+          "grammar_explanation": "Negative かかりません.",
+          "default_diagnostic": "Negative かかりません.",
+          "hint": "Negative かかりません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L3-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I go from Tokyo to Osaka by train.'",
+          "target_sentence_ja": "私は東京から大阪まで電車で行きます。",
+          "target_sentence_kana": "わたしはとうきょうからおおさかまででんしゃでいきます。",
+          "target_sentence_romaji": "watashi wa toukyou kara oosaka made densha de ikimasu.",
+          "target_sentence_en": "I go from Tokyo to Osaka by train.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "東京"
+            },
+            {
+              "id": "t4",
+              "text": "から"
+            },
+            {
+              "id": "t5",
+              "text": "大阪"
+            },
+            {
+              "id": "t6",
+              "text": "まで"
+            },
+            {
+              "id": "t7",
+              "text": "電車"
+            },
+            {
+              "id": "t8",
+              "text": "で"
+            },
+            {
+              "id": "t9",
+              "text": "行きます"
+            },
+            {
+              "id": "t10",
+              "text": "に"
+            },
+            {
+              "id": "t11",
+              "text": "バス"
+            },
+            {
+              "id": "t12",
+              "text": "僕"
+            },
+            {
+              "id": "t13",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8",
+              "t9"
+            ],
+            [
+              "t12",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8",
+              "t9"
+            ],
+            [
+              "t13",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8",
+              "t9"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は東京から大阪まで電車で行きます",
+            "私 は 東京 から 大阪 まで 電車 で 行きます",
+            "私は東京から大阪まで電車で行きます。",
+            "私 は 東京 から 大阪 まで 電車 で 行きます。",
+            "僕は東京から大阪まで電車で行きます",
+            "僕 は 東京 から 大阪 まで 電車 で 行きます",
+            "僕は東京から大阪まで電車で行きます。",
+            "僕 は 東京 から 大阪 まで 電車 で 行きます。",
+            "俺は東京から大阪まで電車で行きます",
+            "俺 は 東京 から 大阪 まで 電車 で 行きます",
+            "俺は東京から大阪まで電車で行きます。",
+            "俺 は 東京 から 大阪 まで 電車 で 行きます。"
+          ],
+          "grammar_explanation": "東京から + 大阪まで + 電車で.",
+          "default_diagnostic": "東京から + 大阪まで + 電車で.",
+          "hint": "東京から + 大阪まで + 電車で.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-201",
+            "VOCAB-N5-211",
+            "VOCAB-N5-202",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2",
+            "KANJI-N5-014-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L3-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'It takes 15 minutes on foot.'",
+          "target_sentence_ja": "歩いて十五分かかります。",
+          "target_sentence_kana": "あるいてじゅうごふんかかります。",
+          "target_sentence_romaji": "aruite juugofun kakarimasu.",
+          "target_sentence_en": "It takes 15 minutes on foot.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "歩いて"
+            },
+            {
+              "id": "t2",
+              "text": "十五分"
+            },
+            {
+              "id": "t3",
+              "text": "かかります"
+            },
+            {
+              "id": "t4",
+              "text": "で"
+            },
+            {
+              "id": "t5",
+              "text": "に"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "歩いて十五分かかります",
+            "歩いて 十五分 かかります",
+            "歩いて十五分かかります。",
+            "歩いて 十五分 かかります。"
+          ],
+          "grammar_explanation": "No で after 歩いて!",
+          "default_diagnostic": "No で after 歩いて!",
+          "hint": "No で after 歩いて!",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-215"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-059-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L3-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I return from the airport by taxi.'",
+          "target_sentence_ja": "私は空港からタクシーで帰ります。",
+          "target_sentence_kana": "わたしはくうこうからたくしーでかえります。",
+          "target_sentence_romaji": "watashi wa kuukou kara takushii de kaerimasu.",
+          "target_sentence_en": "I return from the airport by taxi.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "空港"
+            },
+            {
+              "id": "t4",
+              "text": "から"
+            },
+            {
+              "id": "t5",
+              "text": "タクシー"
+            },
+            {
+              "id": "t6",
+              "text": "で"
+            },
+            {
+              "id": "t7",
+              "text": "帰ります"
+            },
+            {
+              "id": "t8",
+              "text": "まで"
+            },
+            {
+              "id": "t9",
+              "text": "に"
+            },
+            {
+              "id": "t10",
+              "text": "僕"
+            },
+            {
+              "id": "t11",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t10",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t11",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は空港からタクシーで帰ります",
+            "私 は 空港 から タクシー で 帰ります",
+            "私は空港からタクシーで帰ります。",
+            "私 は 空港 から タクシー で 帰ります。",
+            "僕は空港からタクシーで帰ります",
+            "僕 は 空港 から タクシー で 帰ります",
+            "僕は空港からタクシーで帰ります。",
+            "僕 は 空港 から タクシー で 帰ります。",
+            "俺は空港からタクシーで帰ります",
+            "俺 は 空港 から タクシー で 帰ります",
+            "俺は空港からタクシーで帰ります。",
+            "俺 は 空港 から タクシー で 帰ります。"
+          ],
+          "grammar_explanation": "空港から + タクシーで.",
+          "default_diagnostic": "空港から + タクシーで.",
+          "hint": "空港から + タクシーで.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-203",
+            "VOCAB-N5-213",
+            "VOCAB-N5-233",
+            "VOCAB-N5-231"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-056-V1",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L3-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'It takes one hour from the hotel to the station.'",
+          "target_sentence_ja": "ホテルから駅まで一時間かかります。",
+          "target_sentence_kana": "ほてるからえきまでいちじかんかかります。",
+          "target_sentence_romaji": "hoteru kara eki made ichijikan kakarimasu.",
+          "target_sentence_en": "It takes one hour from the hotel to the station.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "ホテル"
+            },
+            {
+              "id": "t2",
+              "text": "から"
+            },
+            {
+              "id": "t3",
+              "text": "駅"
+            },
+            {
+              "id": "t4",
+              "text": "まで"
+            },
+            {
+              "id": "t5",
+              "text": "一時間"
+            },
+            {
+              "id": "t6",
+              "text": "かかります"
+            },
+            {
+              "id": "t7",
+              "text": "に"
+            },
+            {
+              "id": "t8",
+              "text": "で"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "ホテルから駅まで一時間かかります",
+            "ホテル から 駅 まで 一時間 かかります",
+            "ホテルから駅まで一時間かかります。",
+            "ホテル から 駅 まで 一時間 かかります。"
+          ],
+          "grammar_explanation": "一時間 takes NO に.",
+          "default_diagnostic": "一時間 takes NO に.",
+          "hint": "一時間 takes NO に.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-234",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L3-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'It takes five minutes from here to the library.'",
+          "target_sentence_ja": "ここから図書館まで五分かかります。",
+          "target_sentence_kana": "ここからとしょかんまでごふんかかります。",
+          "target_sentence_romaji": "koko kara toshokan made gofun kakarimasu.",
+          "target_sentence_en": "It takes five minutes from here to the library.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "ここ"
+            },
+            {
+              "id": "t2",
+              "text": "から"
+            },
+            {
+              "id": "t3",
+              "text": "図書館"
+            },
+            {
+              "id": "t4",
+              "text": "まで"
+            },
+            {
+              "id": "t5",
+              "text": "五分"
+            },
+            {
+              "id": "t6",
+              "text": "かかります"
+            },
+            {
+              "id": "t7",
+              "text": "に"
+            },
+            {
+              "id": "t8",
+              "text": "へ"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "ここから図書館まで五分かかります",
+            "ここ から 図書館 まで 五分 かかります",
+            "ここから図書館まで五分かかります。",
+            "ここ から 図書館 まで 五分 かかります。"
+          ],
+          "grammar_explanation": "ここから + 図書館まで.",
+          "default_diagnostic": "ここから + 図書館まで.",
+          "hint": "ここから + 図書館まで.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L3-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I do not walk from home to the company.'",
+          "target_sentence_ja": "私は家から会社まで歩きません。",
+          "target_sentence_kana": "わたしはいえからかいしゃまでほきません。",
+          "target_sentence_romaji": "watashi wa ie kara kaisha made arukimasen.",
+          "target_sentence_en": "I do not walk from home to the company.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "家"
+            },
+            {
+              "id": "t4",
+              "text": "から"
+            },
+            {
+              "id": "t5",
+              "text": "会社"
+            },
+            {
+              "id": "t6",
+              "text": "まで"
+            },
+            {
+              "id": "t7",
+              "text": "歩きません"
+            },
+            {
+              "id": "t8",
+              "text": "歩きます"
+            },
+            {
+              "id": "t9",
+              "text": "で"
+            },
+            {
+              "id": "t10",
+              "text": "僕"
+            },
+            {
+              "id": "t11",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t10",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t11",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は家から会社まで歩きません",
+            "私 は 家 から 会社 まで 歩きません",
+            "私は家から会社まで歩きません。",
+            "私 は 家 から 会社 まで 歩きません。",
+            "僕は家から会社まで歩きません",
+            "僕 は 家 から 会社 まで 歩きません",
+            "僕は家から会社まで歩きません。",
+            "僕 は 家 から 会社 まで 歩きません。",
+            "俺は家から会社まで歩きません",
+            "俺 は 家 から 会社 まで 歩きません",
+            "俺は家から会社まで歩きません。",
+            "俺 は 家 から 会社 まで 歩きません。"
+          ],
+          "grammar_explanation": "家から会社まで + 歩きません.",
+          "default_diagnostic": "家から会社まで + 歩きません.",
+          "hint": "家から会社まで + 歩きません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-204",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-057-V1",
+            "KANJI-N5-059-V1",
+            "KANJI-N5-017-V2"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-24-L4",
+      "lesson_number": 4,
+      "title": "Cloze: から vs まで vs へ/で",
+      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-24-L4-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Cloze: Origin から vs Terminus まで vs Duration",
+          "explanation": "Discriminate から (from), まで (to), and the duration phrase どのくらい.",
+          "grammar_explanation": "Discriminate から (from), まで (to), and the duration phrase どのくらい.",
+          "default_diagnostic": "Discriminate から (from), まで (to), and the duration phrase どのくらい.",
+          "target_sentence_ja": "空港からホテルまで三十分かかります。",
+          "target_sentence_kana": "くうこうからほてるまでさんじゅっぷんかかります。",
+          "target_sentence_romaji": "kuukou kara hoteru made sanjuppun kakarimasu.",
+          "target_sentence_en": "It takes 30 minutes from the airport to the hotel.",
+          "hint": "Study the structure for 'It takes 30 minutes from the airport to the hotel.' (kuukou kara hoteru made sanjuppun kakarimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-233",
+            "VOCAB-N5-234",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L4-02",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the origin particle for 'from home':",
+          "sentence_with_blank": "家[___]駅まで歩きます。",
+          "target_sentence_ja": "家から駅まで歩きます。",
+          "target_sentence_kana": "いえからえきまであるきます。",
+          "target_sentence_romaji": "ie kara eki made arukimasu.",
+          "target_sentence_en": "I walk from home to the station.",
+          "correct_answer": "から",
+          "options": [
+            "で",
+            "から",
+            "まで"
+          ],
+          "distractor_notes": {
+            "まで": "駅 already has まで.",
+            "で": "Not action site."
+          },
+          "grammar_explanation": "Origin = から.",
+          "default_diagnostic": "Origin = から.",
+          "hint": "Origin = から.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-202",
+            "VOCAB-N5-204",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-057-V1",
+            "KANJI-N5-059-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L4-03",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the endpoint particle for 'to the hotel':",
+          "sentence_with_blank": "空港からホテル[___]バスで行きます。",
+          "target_sentence_ja": "空港からホテルまでバスで行きます。",
+          "target_sentence_kana": "くうこうからほてるまでばすでいきます。",
+          "target_sentence_romaji": "kuukou kara hoteru made basu de ikimasu.",
+          "target_sentence_en": "I go by bus from the airport to the hotel.",
+          "correct_answer": "まで",
+          "options": [
+            "まで",
+            "で",
+            "から"
+          ],
+          "distractor_notes": {
+            "から": "空港 already has から.",
+            "で": "バス already has で."
+          },
+          "grammar_explanation": "Endpoint = まで.",
+          "default_diagnostic": "Endpoint = まで.",
+          "hint": "Endpoint = まで.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-201",
+            "VOCAB-N5-233",
+            "VOCAB-N5-202",
+            "VOCAB-N5-234",
+            "VOCAB-N5-212",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L4-04",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the duration question word:",
+          "sentence_with_blank": "駅まで[___]かかりますか。",
+          "target_sentence_ja": "駅までどのくらいかかりますか。",
+          "target_sentence_kana": "えきまでどのくらいかかりますか。",
+          "target_sentence_romaji": "eki made donokurai kakarimasu ka.",
+          "target_sentence_en": "How long does it take to the station?",
+          "correct_answer": "どのくらい",
+          "options": [
+            "どこ",
+            "どのくらい",
+            "誰"
+          ],
+          "distractor_notes": {
+            "どこ": "どこ asks where.",
+            "誰": "誰 asks who."
+          },
+          "grammar_explanation": "どのくらい = how long.",
+          "default_diagnostic": "どのくらい = how long.",
+          "hint": "どのくらい = how long.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-235",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L4-05",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the transit particle for 'by taxi':",
+          "sentence_with_blank": "ホテルから空港までタクシー[___]行きます。",
+          "target_sentence_ja": "ホテルから空港までタクシーで行きます。",
+          "target_sentence_kana": "ほてるからくうこうまでたくしーでいきます。",
+          "target_sentence_romaji": "hoteru kara kuukou made takushii de ikimasu.",
+          "target_sentence_en": "I go from the hotel to the airport by taxi.",
+          "correct_answer": "で",
+          "options": [
+            "から",
+            "まで",
+            "で"
+          ],
+          "distractor_notes": {
+            "から": "ホテル has から.",
+            "まで": "空港 has まで."
+          },
+          "grammar_explanation": "Vehicle takes で.",
+          "default_diagnostic": "Vehicle takes で.",
+          "hint": "Vehicle takes で.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-201",
+            "VOCAB-N5-213",
+            "VOCAB-N5-233",
+            "VOCAB-N5-202",
+            "VOCAB-N5-234",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L4-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the duration verb:",
+          "sentence_with_blank": "家から大学まで三十分[___]。",
+          "target_sentence_ja": "家から大学まで三十分かかります。",
+          "target_sentence_kana": "いえからだいがくまでさんじゅっぷんかかります。",
+          "target_sentence_romaji": "ie kara daigaku made sanjuppun kakarimasu.",
+          "target_sentence_en": "It takes 30 minutes from home to university.",
+          "correct_answer": "かかります",
+          "options": [
+            "かかります",
+            "あります",
+            "行きます"
+          ],
+          "distractor_notes": {
+            "行きます": "With duration alone, use かかります.",
+            "あります": "Wrong verb."
+          },
+          "grammar_explanation": "Time required = かかります.",
+          "default_diagnostic": "Time required = かかります.",
+          "hint": "Time required = かかります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-204",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-057-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L4-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the origin particle for 'from Tokyo':",
+          "sentence_with_blank": "東京[___]大阪まで電車で行きます。",
+          "target_sentence_ja": "東京から大阪まで電車で行きます。",
+          "target_sentence_kana": "とうきょうからおおさかまででんしゃでいきます。",
+          "target_sentence_romaji": "toukyou kara oosaka made densha de ikimasu.",
+          "target_sentence_en": "I go from Tokyo to Osaka by train.",
+          "correct_answer": "から",
+          "options": [
+            "から",
+            "まで",
+            "を"
+          ],
+          "distractor_notes": {
+            "まで": "大阪 already has まで.",
+            "を": "Wrong particle."
+          },
+          "grammar_explanation": "Origin = から.",
+          "default_diagnostic": "Origin = から.",
+          "hint": "Origin = から.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-201",
+            "VOCAB-N5-211",
+            "VOCAB-N5-202",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2",
+            "KANJI-N5-014-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L4-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the endpoint particle for 'up to here':",
+          "sentence_with_blank": "ここ[___]どのくらいかかりますか。",
+          "target_sentence_ja": "ここまでどのくらいかかりますか。",
+          "target_sentence_kana": "ここまでどのくらいかかりますか。",
+          "target_sentence_romaji": "koko made donokurai kakarimasu ka.",
+          "target_sentence_en": "How long does it take to get here?",
+          "correct_answer": "まで",
+          "options": [
+            "を",
+            "で",
+            "まで"
+          ],
+          "distractor_notes": {
+            "で": "Destination bound uses まで.",
+            "を": "Wrong particle."
+          },
+          "grammar_explanation": "ここまで = up to here.",
+          "default_diagnostic": "ここまで = up to here.",
+          "hint": "ここまで = up to here.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-235",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L4-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the place word:",
+          "sentence_with_blank": "電車で[___]まで行きます。",
+          "target_sentence_ja": "電車で空港まで行きます。",
+          "target_sentence_kana": "でんしゃでくうこうまでいきます。",
+          "target_sentence_romaji": "densha de kuukou made ikimasu.",
+          "target_sentence_en": "I go to the airport by train.",
+          "correct_answer": "空港",
+          "options": [
+            "から",
+            "家族",
+            "空港"
+          ],
+          "distractor_notes": {
+            "家族": "Person, not destination.",
+            "から": "Not a noun."
+          },
+          "grammar_explanation": "空港 = airport.",
+          "default_diagnostic": "空港 = airport.",
+          "hint": "空港 = airport.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-201",
+            "VOCAB-N5-211",
+            "VOCAB-N5-233",
+            "VOCAB-N5-202",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2",
+            "KANJI-N5-014-V2",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L4-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the negative ending:",
+          "sentence_with_blank": "一時間もかかり[___]。",
+          "target_sentence_ja": "一時間もかかりません。",
+          "target_sentence_kana": "いちじかんもかかりません。",
+          "target_sentence_romaji": "ichijikan mo kakarimasen.",
+          "target_sentence_en": "It doesn't even take one hour.",
+          "correct_answer": "ません",
+          "options": [
+            "ます",
+            "ません",
+            "です"
+          ],
+          "distractor_notes": {
+            "ます": "も with duration requires negative.",
+            "です": "Verbs take ません."
+          },
+          "grammar_explanation": "かかりません.",
+          "default_diagnostic": "かかりません.",
+          "hint": "かかりません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L4-11",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the endpoint particle for 'to the station':",
+          "sentence_with_blank": "ホテルから駅[___]歩きます。",
+          "target_sentence_ja": "ホテルから駅まで歩きます。",
+          "target_sentence_kana": "ほてるからえきまであるきます。",
+          "target_sentence_romaji": "hoteru kara eki made arukimasu.",
+          "target_sentence_en": "I walk from the hotel to the station.",
+          "correct_answer": "まで",
+          "options": [
+            "で",
+            "まで",
+            "から"
+          ],
+          "distractor_notes": {
+            "から": "Already have ホテルから.",
+            "で": "Wrong particle."
+          },
+          "grammar_explanation": "Endpoint = まで.",
+          "default_diagnostic": "Endpoint = まで.",
+          "hint": "Endpoint = まで.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-202",
+            "VOCAB-N5-234",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-059-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L4-12",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the origin particle for 'from the company':",
+          "sentence_with_blank": "会社[___]家まで自転車で帰ります。",
+          "target_sentence_ja": "会社から家まで自転車で帰ります。",
+          "target_sentence_kana": "かいしゃからいえまでじてんしゃでかえります。",
+          "target_sentence_romaji": "kaisha kara ie made jitensha de kaerimasu.",
+          "target_sentence_en": "I return home from the company by bicycle.",
+          "correct_answer": "から",
+          "options": [
+            "へ",
+            "から",
+            "まで"
+          ],
+          "distractor_notes": {
+            "まで": "家 has まで.",
+            "へ": "Not paired with まで."
+          },
+          "grammar_explanation": "Origin = から.",
+          "default_diagnostic": "Origin = から.",
+          "hint": "Origin = から.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-203",
+            "VOCAB-N5-214",
+            "VOCAB-N5-204",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-056-V1",
+            "KANJI-N5-057-V1",
+            "KANJI-N5-014-V2",
+            "KANJI-N5-017-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L4-13",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the walking form (no で!):",
+          "sentence_with_blank": "駅からホテルまで[___]十分かかります。",
+          "target_sentence_ja": "駅からホテルまで歩いて十分かかります。",
+          "target_sentence_kana": "えきからほてるまであるいてじゅっぷんかかります。",
+          "target_sentence_romaji": "eki kara hoteru made aruite juppun kakarimasu.",
+          "target_sentence_en": "It takes 10 minutes on foot from the station to the hotel.",
+          "correct_answer": "歩いて",
+          "options": [
+            "歩いて",
+            "バスで",
+            "歩いてで"
+          ],
+          "distractor_notes": {
+            "歩いてで": "Never add で after 歩いて!",
+            "バスで": "Unnatural if focusing on 10 min walk—stay with 歩いて."
+          },
+          "grammar_explanation": "歩いて = on foot (no で!).",
+          "default_diagnostic": "歩いて = on foot (no で!).",
+          "hint": "歩いて = on foot (no で!).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-215",
+            "VOCAB-N5-234",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-059-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L4-14",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the transit particle for 'by train':",
+          "sentence_with_blank": "空港まで電車[___]二十分かかります。",
+          "target_sentence_ja": "空港まで電車で二十分かかります。",
+          "target_sentence_kana": "くうこうまででんしゃでにじゅっぷんかかります。",
+          "target_sentence_romaji": "kuukou made densha de nijuppun kakarimasu.",
+          "target_sentence_en": "It takes 20 minutes by train to the airport.",
+          "correct_answer": "で",
+          "options": [
+            "を",
+            "で",
+            "に"
+          ],
+          "distractor_notes": {
+            "に": "Vehicles take で.",
+            "を": "Wrong particle."
+          },
+          "grammar_explanation": "電車で = by train.",
+          "default_diagnostic": "電車で = by train.",
+          "hint": "電車で = by train.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-211",
+            "VOCAB-N5-233",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-014-V2",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L4-15",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the question particle:",
+          "sentence_with_blank": "どのくらいかかります[___]。",
+          "target_sentence_ja": "どのくらいかかりますか。",
+          "target_sentence_kana": "どのくらいかかりますか。",
+          "target_sentence_romaji": "donokurai kakarimasu ka.",
+          "target_sentence_en": "How long does it take?",
+          "correct_answer": "か",
+          "options": [
+            "と",
+            "ね",
+            "か"
+          ],
+          "distractor_notes": {
+            "ね": "Asking a real question uses か.",
+            "と": "Wrong particle."
+          },
+          "grammar_explanation": "End questions with か.",
+          "default_diagnostic": "End questions with か.",
+          "hint": "End questions with か.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-235"
+          ],
+          "kanji_variant_refs": []
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-24-L5",
+      "lesson_number": 5,
+      "title": "Airport & Hotel Directions Mastery",
+      "modality": "MASTERY_CHALLENGE",
+      "xp_reward": 30,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-24-L5-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Airport, Hotel & Route Inquiries",
+          "explanation": "Ask and give full route bounds (〜から〜まで), transport (〜で / 歩いて), and travel duration.",
+          "grammar_explanation": "Ask and give full route bounds (〜から〜まで), transport (〜で / 歩いて), and travel duration.",
+          "default_diagnostic": "Ask and give full route bounds (〜から〜まで), transport (〜で / 歩いて), and travel duration.",
+          "target_sentence_ja": "空港からホテルまでどのくらいかかりますか。バスで三十分かかります。",
+          "target_sentence_kana": "くうこうからほてるまでどのくらいかかりますか。ばすでさんじゅっぷんかかります。",
+          "target_sentence_romaji": "kuukou kara hoteru made donokurai kakarimasu ka. basu de sanjuppun kakarimasu.",
+          "target_sentence_en": "How long does it take from the airport to the hotel? It takes 30 minutes by bus.",
+          "hint": "Study the structure for 'How long does it take from the airport to the hotel? It takes 30 minutes by bus.' (kuukou kara hoteru made donokurai kakarimasu ka. basu de sanjuppun kakarimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-235",
+            "VOCAB-N5-233",
+            "VOCAB-N5-234",
+            "VOCAB-N5-212",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L5-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match real-world expressions (Spatial Origin & Terminus (〜から〜まで)):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "空港からホテルまで",
+              "romaji": "kuukou kara hoteru made",
+              "english": "from airport to hotel"
+            },
+            {
+              "id": "p2",
+              "japanese": "どのくらいかかりますか",
+              "romaji": "donokurai kakarimasu ka",
+              "english": "How long does it take?"
+            },
+            {
+              "id": "p3",
+              "japanese": "三十分かかります",
+              "romaji": "sanjuppun kakarimasu",
+              "english": "It takes 30 minutes"
+            },
+            {
+              "id": "p4",
+              "japanese": "一時間かかりません",
+              "romaji": "ichijikan kakarimasen",
+              "english": "It takes less than 1 hour"
+            },
+            {
+              "id": "p5",
+              "japanese": "歩いて行きます",
+              "romaji": "aruite ikimasu",
+              "english": "go on foot"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-235",
+            "VOCAB-N5-201",
+            "VOCAB-N5-202",
+            "VOCAB-N5-215",
+            "VOCAB-N5-234",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232",
+            "VOCAB-N5-233"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2",
+            "KANJI-N5-059-V1",
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L5-03",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say you are going by bus.",
+          "conversational_dialogue": {
+            "scenario": "Airport Info Desk",
+            "partner_name": "店員",
+            "partner_speech_surface": "ほてるまでなんでいきますか。",
+            "partner_speech_kanji": "ホテルまで何で行きますか。",
+            "partner_translation": "How are you going to the hotel?",
+            "user_role_prompt": "Say you are going by bus."
+          },
+          "target_sentence_ja": "バスで行きます。",
+          "target_sentence_kana": "ばすでいきます。",
+          "target_sentence_romaji": "basu de ikimasu.",
+          "target_sentence_en": "I am going by bus.",
+          "correct_answer": "バスで行きます。",
+          "options": [
+            "バスから行きます。",
+            "バスに行きます。",
+            "バスで行きます。"
+          ],
+          "distractor_notes": {
+            "バスに行きます。": "Vehicle takes で.",
+            "バスから行きます。": "Wrong particle."
+          },
+          "grammar_explanation": "バスで行きます。",
+          "default_diagnostic": "バスで行きます。",
+          "hint": "バスで行きます。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-201",
+            "VOCAB-N5-202",
+            "VOCAB-N5-212"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L5-04",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Ask politely how long it takes by taxi.",
+          "conversational_dialogue": {
+            "scenario": "Airport Info Desk",
+            "partner_name": "店員",
+            "partner_speech_surface": "くうこうからほてるまでばすでさんじゅっぷんかかります。",
+            "partner_speech_kanji": "空港からホテルまでバスで三十分かかります。",
+            "partner_translation": "It takes 30 minutes by bus from the airport to the hotel.",
+            "user_role_prompt": "Ask politely how long it takes by taxi."
+          },
+          "target_sentence_ja": "タクシーでどのくらいかかりますか。",
+          "target_sentence_kana": "たくしーでどのくらいかかりますか。",
+          "target_sentence_romaji": "takushii de donokurai kakarimasu ka.",
+          "target_sentence_en": "How long does it take by taxi?",
+          "correct_answer": "タクシーでどのくらいかかりますか。",
+          "options": [
+            "タクシーでどこへ行きますか。",
+            "タクシーでどのくらいかかりますか。",
+            "タクシーにどのくらいかかりますか。"
+          ],
+          "distractor_notes": {
+            "タクシーにどのくらいかかりますか。": "Vehicle takes で.",
+            "タクシーでどこへ行きますか。": "Wrong question."
+          },
+          "grammar_explanation": "タクシーで + どのくらいかかりますか。",
+          "default_diagnostic": "タクシーで + どのくらいかかりますか。",
+          "hint": "タクシーで + どのくらいかかりますか。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-235",
+            "VOCAB-N5-213"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L5-05",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Confirm and say it takes 10 minutes.",
+          "conversational_dialogue": {
+            "scenario": "Walking to Station",
+            "partner_name": "友達",
+            "partner_speech_surface": "ここからえきまであるいていきますか。",
+            "partner_speech_kanji": "ここから駅まで歩いて行きますか。",
+            "partner_translation": "Are we walking from here to the station?",
+            "user_role_prompt": "Confirm and say it takes 10 minutes."
+          },
+          "target_sentence_ja": "はい、歩いて十分かかります。",
+          "target_sentence_kana": "はい、あるいてじゅっぷんかかります。",
+          "target_sentence_romaji": "hai, aruite juppun kakarimasu.",
+          "target_sentence_en": "Yes, it takes 10 minutes on foot.",
+          "correct_answer": "はい、歩いて十分かかります。",
+          "options": [
+            "いいえ、十分かかります。",
+            "はい、歩いてで十分かかります。",
+            "はい、歩いて十分かかります。"
+          ],
+          "distractor_notes": {
+            "はい、歩いてで十分かかります。": "No で after 歩いて!",
+            "いいえ、十分かかります。": "Contradictory."
+          },
+          "grammar_explanation": "はい + 歩いて十分かかります。",
+          "default_diagnostic": "はい + 歩いて十分かかります。",
+          "hint": "はい + 歩いて十分かかります。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-215"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-059-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L5-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the kanji for 'airport'.",
+          "target_sentence_ja": "空港",
+          "target_sentence_kana": "くうこう",
+          "target_sentence_romaji": "kuukou",
+          "target_sentence_en": "airport",
+          "correct_answer": "空港",
+          "options": [
+            "銀行",
+            "公園",
+            "空港"
+          ],
+          "distractor_notes": {
+            "銀行": "Bank.",
+            "公園": "Park."
+          },
+          "grammar_explanation": "空 (sky/air) + 港 (port).",
+          "default_diagnostic": "空 (sky/air) + 港 (port).",
+          "hint": "空 (sky/air) + 港 (port).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-233"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-064-V1",
+            "KANJI-N5-065-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L5-07",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say it does not take 20 minutes; it takes 5 minutes on foot.",
+          "conversational_dialogue": {
+            "scenario": "Hotel Front Desk",
+            "partner_name": "店員",
+            "partner_speech_surface": "えきまでどのくらいかかりますか。",
+            "partner_speech_kanji": "駅までどのくらいかかりますか。",
+            "partner_translation": "How long does it take to the station?",
+            "user_role_prompt": "Say it does not take 20 minutes; it takes 5 minutes on foot."
+          },
+          "target_sentence_ja": "二十分かかりません。歩いて五分かかります。",
+          "target_sentence_kana": "にじゅっぷんかかりません。あるいてごふんかかります。",
+          "target_sentence_romaji": "nijuppun kakarimasen. aruite gofun kakarimasu.",
+          "target_sentence_en": "It doesn't take 20 minutes. It takes 5 minutes on foot.",
+          "correct_answer": "二十分かかりません。歩いて五分かかります。",
+          "options": [
+            "二十分かかります。歩いてで五分かかります。",
+            "二十分かかりません。歩いて五分かかります。",
+            "二十分かかりません。バスで行きます。"
+          ],
+          "distractor_notes": {
+            "二十分かかります。歩いてで五分かかります。": "Affirmative and extra で.",
+            "二十分かかりません。バスで行きます。": "Doesn't match prompt."
+          },
+          "grammar_explanation": "Contrast 二十分かかりません vs 歩いて五分かかります。",
+          "default_diagnostic": "Contrast 二十分かかりません vs 歩いて五分かかります。",
+          "hint": "Contrast 二十分かかりません vs 歩いて五分かかります。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-215"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-059-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L5-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the accurate translation of '家から会社まで一時間かかります。'",
+          "target_sentence_ja": "家から会社まで一時間かかります。",
+          "target_sentence_kana": "いえからかいしゃまでいちじかんかかります。",
+          "target_sentence_romaji": "ie kara kaisha made ichijikan kakarimasu.",
+          "target_sentence_en": "It takes one hour from home to the company.",
+          "correct_answer": "It takes one hour from home to the company.",
+          "options": [
+            "I work for one hour at home.",
+            "It takes one hour from the company to home.",
+            "It takes one hour from home to the company."
+          ],
+          "distractor_notes": {
+            "It takes one hour from the company to home.": "Reversed.",
+            "I work for one hour at home.": "Wrong meaning."
+          },
+          "grammar_explanation": "家から (origin) → 会社まで (endpoint).",
+          "default_diagnostic": "家から (origin) → 会社まで (endpoint).",
+          "hint": "家から (origin) → 会社まで (endpoint).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-204",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-057-V1",
+            "KANJI-N5-017-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L5-09",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say by train.",
+          "conversational_dialogue": {
+            "scenario": "Travel Planning",
+            "partner_name": "田中",
+            "partner_speech_surface": "とうきょうからきょうとまでなんでいきますか。",
+            "partner_speech_kanji": "東京から京都まで何で行きますか。",
+            "partner_translation": "How do you go from Tokyo to Kyoto?",
+            "user_role_prompt": "Say by train."
+          },
+          "target_sentence_ja": "電車で行きます。",
+          "target_sentence_kana": "でんしゃでいきます。",
+          "target_sentence_romaji": "densha de ikimasu.",
+          "target_sentence_en": "I go by train.",
+          "correct_answer": "電車で行きます。",
+          "options": [
+            "電車に行きます。",
+            "電車で行きます。",
+            "電車で帰ります。"
+          ],
+          "distractor_notes": {
+            "電車に行きます。": "Use で.",
+            "電車で帰ります。": "Not returning home."
+          },
+          "grammar_explanation": "電車で行きます。",
+          "default_diagnostic": "電車で行きます。",
+          "hint": "電車で行きます。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-201",
+            "VOCAB-N5-211",
+            "VOCAB-N5-202"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2",
+            "KANJI-N5-014-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L5-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which particle marks the starting point (origin)?",
+          "target_sentence_ja": "家から駅まで",
+          "target_sentence_kana": "いえからえきまで",
+          "target_sentence_romaji": "ie kara eki made",
+          "target_sentence_en": "from home to the station",
+          "correct_answer": "から",
+          "options": [
+            "を",
+            "まで",
+            "から"
+          ],
+          "distractor_notes": {
+            "まで": "まで marks the endpoint.",
+            "を": "Not origin."
+          },
+          "grammar_explanation": "から = from; まで = to/until.",
+          "default_diagnostic": "から = from; まで = to/until.",
+          "hint": "から = from; まで = to/until.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-204",
+            "VOCAB-N5-231",
+            "VOCAB-N5-232"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-057-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L5-11",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say no, you come from home.",
+          "conversational_dialogue": {
+            "scenario": "Commute Chat",
+            "partner_name": "スミス",
+            "partner_speech_surface": "まいにち、くうこうからきますか。",
+            "partner_speech_kanji": "毎日、空港から来ますか。",
+            "partner_translation": "Do you come from the airport every day?",
+            "user_role_prompt": "Say no, you come from home."
+          },
+          "target_sentence_ja": "いいえ、家から来ます。",
+          "target_sentence_kana": "いいえ、いえからきます。",
+          "target_sentence_romaji": "iie, ie kara kimasu.",
+          "target_sentence_en": "No, I come from home.",
+          "correct_answer": "いいえ、家から来ます。",
+          "options": [
+            "いいえ、家から来ます。",
+            "いいえ、家まで来ます。",
+            "いいえ、空港から来ます。"
+          ],
+          "distractor_notes": {
+            "いいえ、家まで来ます。": "から = from.",
+            "いいえ、空港から来ます。": "Contradictory."
+          },
+          "grammar_explanation": "いいえ + 家から来ます。",
+          "default_diagnostic": "いいえ + 家から来ます。",
+          "hint": "いいえ + 家から来ます。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-202",
+            "VOCAB-N5-204",
+            "VOCAB-N5-231"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-055-V1",
+            "KANJI-N5-057-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L5-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What does 'どのくらい' ask?",
+          "target_sentence_ja": "どのくらい",
+          "target_sentence_kana": "どのくらい",
+          "target_sentence_romaji": "donokurai",
+          "target_sentence_en": "how long / how far",
+          "correct_answer": "how long / how much time or distance",
+          "options": [
+            "where",
+            "how many people",
+            "how long / how much time or distance"
+          ],
+          "distractor_notes": {
+            "how many people": "That's 何人.",
+            "where": "That's どこ."
+          },
+          "grammar_explanation": "Pairs with かかりますか.",
+          "default_diagnostic": "Pairs with かかりますか.",
+          "hint": "Pairs with かかりますか.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-235"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L5-13",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say no, you go by taxi.",
+          "conversational_dialogue": {
+            "scenario": "Checking Directions",
+            "partner_name": "マリア",
+            "partner_speech_surface": "ほてるからえきまであるいていきますか。",
+            "partner_speech_kanji": "ホテルから駅まで歩いて行きますか。",
+            "partner_translation": "Do you walk from the hotel to the station?",
+            "user_role_prompt": "Say no, you go by taxi."
+          },
+          "target_sentence_ja": "いいえ、タクシーで行きます。",
+          "target_sentence_kana": "いいえ、たくしーでいきます。",
+          "target_sentence_romaji": "iie, takushii de ikimasu.",
+          "target_sentence_en": "No, I go by taxi.",
+          "correct_answer": "いいえ、タクシーで行きます。",
+          "options": [
+            "いいえ、タクシーに行きます。",
+            "いいえ、タクシーで行きます。",
+            "いいえ、歩いて行きます。"
+          ],
+          "distractor_notes": {
+            "いいえ、タクシーに行きます。": "Use で.",
+            "いいえ、歩いて行きます。": "Contradictory."
+          },
+          "grammar_explanation": "いいえ + タクシーで行きます。",
+          "default_diagnostic": "いいえ + タクシーで行きます。",
+          "hint": "いいえ + タクシーで行きます。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-201",
+            "VOCAB-N5-213",
+            "VOCAB-N5-202",
+            "VOCAB-N5-204"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-019-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-24-L5-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Does duration '三十分' take に before かかります?",
+          "target_sentence_ja": "三十分かかります。",
+          "target_sentence_kana": "さんじゅっぷんかかります。",
+          "target_sentence_romaji": "sanjuppun kakarimasu.",
+          "target_sentence_en": "It takes 30 minutes.",
+          "correct_answer": "No — write 三十分かかります directly.",
+          "options": [
+            "Use を — 三十分を.",
+            "No — write 三十分かかります directly.",
+            "Yes — always write 三十分に."
+          ],
+          "distractor_notes": {
+            "Yes — always write 三十分に.": "Incorrect.",
+            "Use を — 三十分を.": "Incorrect."
+          },
+          "grammar_explanation": "Duration takes no に before かかります.",
+          "default_diagnostic": "Duration takes no に before かかります.",
+          "hint": "Duration takes no に before かかります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-24-L5-15",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say yes, you are returning alone by train.",
+          "conversational_dialogue": {
+            "scenario": "Farewell",
+            "partner_name": "友達",
+            "partner_speech_surface": "くうこうまでひとりでかえりますか。",
+            "partner_speech_kanji": "空港まで一人で帰りますか。",
+            "partner_translation": "Are you going back to the airport alone?",
+            "user_role_prompt": "Say yes, you are returning alone by train."
+          },
+          "target_sentence_ja": "はい、一人で電車で帰ります。",
+          "target_sentence_kana": "はい、ひとりででんしゃでかえります。",
+          "target_sentence_romaji": "hai, hitori de densha de kaerimasu.",
+          "target_sentence_en": "Yes, I am returning alone by train.",
+          "correct_answer": "はい、一人で電車で帰ります。",
+          "options": [
+            "はい、一人でと電車で帰ります。",
+            "はい、一人で電車に帰ります。",
+            "はい、一人で電車で帰ります。"
+          ],
+          "distractor_notes": {
+            "はい、一人でと電車で帰ります。": "No と after 一人で.",
+            "はい、一人で電車に帰ります。": "Use で for train."
+          },
+          "grammar_explanation": "一人で + 電車で + 帰ります。",
+          "default_diagnostic": "一人で + 電車で + 帰ります。",
+          "hint": "一人で + 電車で + 帰ります。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-203",
+            "VOCAB-N5-211"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-056-V1",
+            "KANJI-N5-014-V2"
+          ]
+        }
+      ]
+    }
+  ]
+}

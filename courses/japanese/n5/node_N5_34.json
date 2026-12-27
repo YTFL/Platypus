@@ -1,0 +1,3357 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "curriculum_nodes_box",
+  "hive_document_key": "N5-NODE-34",
+  "batch_number": 7,
+  "node_id": "N5-NODE-34",
+  "slug": "duration-and-frequency",
+  "title": "Duration & Frequency (〜時間・〜週間・〜ヶ月・〜年・〜回)",
+  "jlpt_level": "N5",
+  "tier_level": 3,
+  "display_order": 34,
+  "is_conversation_milestone_lab": false,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "latin_subtext_config": {
+    "supports_romaji_ruby_overlay": true,
+    "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
+    "default_enabled": true
+  },
+  "prerequisites": [
+    "N5-NODE-33"
+  ],
+  "pacing": {
+    "pedagogical_focus": "Expressing time duration (〜時間/〜週間/〜ヶ月/〜年) without に, frequency with [Period] に [N] 回, and quantity modifiers 全部・だけ・たくさん・少し・多い.",
+    "estimated_completion_minutes": 15,
+    "base_xp_reward": 120,
+    "mastery_threshold_reps": 12,
+    "review_intervals_hours": [
+      4,
+      12,
+      24,
+      72,
+      168
+    ]
+  },
+  "grammar_summary": {
+    "rule_id": "N5-GR-34",
+    "name": "Duration (No に), Frequency ([Period] に [N] 回) & Amount Words",
+    "syntax_pattern": "[Duration] [Verb] / [Period] に [N] 回 [Verb]",
+    "explanation": "Time durations (二時間, 一週間, 一ヶ月, 一年) take NO particle に when telling how long an action lasts. To express frequency, place に after the period: 一週間に二回 (twice a week). Use だけ (only), 全部 (all), たくさん (many/a lot), 少し (a little), and 多い (many).",
+    "particle_mechanics": "Compare clock time 7時に (at 7:00 — takes に) with duration 7時間 (for 7 hours — NO に!). In frequency phrases, に means 'per' (一ヶ月に三回 = 3 times per month)."
+  },
+  "core_vocabulary": [
+    {
+      "vocab_id": "VOCAB-N5-331",
+      "surface_text": "じかん",
+      "kanji": "時間",
+      "romaji": "jikan",
+      "english": "hours (duration) / time",
+      "part_of_speech": "noun",
+      "pitch_accent": "0 (heiban)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-332",
+      "surface_text": "しゅうかん",
+      "kanji": "週間",
+      "romaji": "shuukan",
+      "english": "weeks (duration)",
+      "part_of_speech": "counter",
+      "pitch_accent": "3 (nakadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-333",
+      "surface_text": "ねん",
+      "kanji": "年",
+      "romaji": "nen",
+      "english": "year / years",
+      "part_of_speech": "counter",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-334",
+      "surface_text": "かい",
+      "kanji": "回",
+      "romaji": "kai",
+      "english": "times (frequency)",
+      "part_of_speech": "counter",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-335",
+      "surface_text": "だけ",
+      "kanji": null,
+      "romaji": "dake",
+      "english": "only / just",
+      "part_of_speech": "particle",
+      "pitch_accent": "0 (heiban)"
+    }
+  ],
+  "unlocked_kanji_variants": [
+    {
+      "kanji_id": "KANJI-N5-100",
+      "kanji_char": "週",
+      "stroke_count": 11,
+      "radical": "辵",
+      "unlock_node_id": "N5-NODE-34",
+      "variant_id": "KANJI-N5-100-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "しゅう",
+      "reading_romaji": "shuu",
+      "variant_meaning": "week",
+      "unlocked_compound_words": [
+        {
+          "kanji": "一週間",
+          "kana": "いっしゅうかん",
+          "romaji": "isshuukan",
+          "english": "one week",
+          "vocab_id": "CW-KANJI-N5-100-V1-01"
+        },
+        {
+          "kanji": "二週間",
+          "kana": "にしゅうかん",
+          "romaji": "nishuukan",
+          "english": "two weeks",
+          "vocab_id": "CW-KANJI-N5-100-V1-02"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-101",
+      "kanji_char": "年",
+      "stroke_count": 6,
+      "radical": "干",
+      "unlock_node_id": "N5-NODE-34",
+      "variant_id": "KANJI-N5-101-V1",
+      "reading_type": "counter",
+      "reading_kana": "ねん",
+      "reading_romaji": "nen",
+      "variant_meaning": "year",
+      "unlocked_compound_words": [
+        {
+          "kanji": "一年",
+          "kana": "いちねん",
+          "romaji": "ichinen",
+          "english": "one year",
+          "vocab_id": "CW-KANJI-N5-101-V1-01"
+        },
+        {
+          "kanji": "三年",
+          "kana": "さんねん",
+          "romaji": "sannen",
+          "english": "three years",
+          "vocab_id": "CW-KANJI-N5-101-V1-02"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-102",
+      "kanji_char": "回",
+      "stroke_count": 6,
+      "radical": "囗",
+      "unlock_node_id": "N5-NODE-34",
+      "variant_id": "KANJI-N5-102-V1",
+      "reading_type": "counter",
+      "reading_kana": "かい",
+      "reading_romaji": "kai",
+      "variant_meaning": "time / occurrence",
+      "unlocked_compound_words": [
+        {
+          "kanji": "一回",
+          "kana": "いっかい",
+          "romaji": "ikkai",
+          "english": "once",
+          "vocab_id": "CW-KANJI-N5-102-V1-01"
+        },
+        {
+          "kanji": "二回",
+          "kana": "にかい",
+          "romaji": "nikai",
+          "english": "twice",
+          "vocab_id": "CW-KANJI-N5-102-V1-02"
+        },
+        {
+          "kanji": "三回",
+          "kana": "さんかい",
+          "romaji": "sankai",
+          "english": "three times",
+          "vocab_id": "CW-KANJI-N5-102-V1-03"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-103",
+      "kanji_char": "少",
+      "stroke_count": 4,
+      "radical": "小",
+      "unlock_node_id": "N5-NODE-34",
+      "variant_id": "KANJI-N5-103-V1",
+      "reading_type": "kunyomi",
+      "reading_kana": "すこ.し",
+      "reading_romaji": "sukoshi",
+      "variant_meaning": "a little / few",
+      "unlocked_compound_words": [
+        {
+          "kanji": "少し",
+          "kana": "すこし",
+          "romaji": "sukoshi",
+          "english": "a little",
+          "vocab_id": "CW-KANJI-N5-103-V1-01"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-104",
+      "kanji_char": "多",
+      "stroke_count": 6,
+      "radical": "夕",
+      "unlock_node_id": "N5-NODE-34",
+      "variant_id": "KANJI-N5-104-V1",
+      "reading_type": "kunyomi",
+      "reading_kana": "おお.い",
+      "reading_romaji": "ooi",
+      "variant_meaning": "many / much",
+      "unlocked_compound_words": [
+        {
+          "kanji": "多い",
+          "kana": "おおい",
+          "romaji": "ooi",
+          "english": "many / much",
+          "vocab_id": "CW-KANJI-N5-104-V1-01"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    }
+  ],
+  "mistake_loop_config": {
+    "requeue_on_error": true,
+    "show_diagnostic_explanation_on_strike_1_and_2": true,
+    "show_hint_on_strike_1_and_2": true,
+    "solution_reveal_strike_threshold": 3,
+    "requeue_after_solution_reveal": true,
+    "increment_word_accuracy_if_solution_revealed": false
+  },
+  "lessons": [
+    {
+      "lesson_id": "LES-N5-34-L1",
+      "lesson_number": 1,
+      "title": "Duration & Frequency Basics",
+      "modality": "INTRO_RAW_SYNTAX",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [
+        {
+          "vocab_id": "VOCAB-N5-331",
+          "surface_text": "じかん",
+          "kanji": "時間",
+          "romaji": "jikan",
+          "english": "hours (duration) / time",
+          "part_of_speech": "noun",
+          "pitch_accent": "0 (heiban)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-332",
+          "surface_text": "しゅうかん",
+          "kanji": "週間",
+          "romaji": "shuukan",
+          "english": "weeks (duration)",
+          "part_of_speech": "counter",
+          "pitch_accent": "3 (nakadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-333",
+          "surface_text": "ねん",
+          "kanji": "年",
+          "romaji": "nen",
+          "english": "year / years",
+          "part_of_speech": "counter",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-334",
+          "surface_text": "かい",
+          "kanji": "回",
+          "romaji": "kai",
+          "english": "times (frequency)",
+          "part_of_speech": "counter",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-335",
+          "surface_text": "だけ",
+          "kanji": null,
+          "romaji": "dake",
+          "english": "only / just",
+          "part_of_speech": "particle",
+          "pitch_accent": "0 (heiban)"
+        }
+      ],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-34-L1-01",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-331",
+          "vocab_refs": [
+            "VOCAB-N5-331"
+          ],
+          "headline": "New Word: 時間 (じかん)",
+          "explanation": "Noun meaning 'hours (duration) / time'.",
+          "grammar_explanation": "Noun meaning 'hours (duration) / time'.",
+          "default_diagnostic": "Noun meaning 'hours (duration) / time'.",
+          "target_sentence_ja": "時間",
+          "target_sentence_kana": "じかん",
+          "target_sentence_romaji": "jikan",
+          "target_sentence_en": "hours (duration) / time",
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-34-L1-02",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-332",
+          "vocab_refs": [
+            "VOCAB-N5-332"
+          ],
+          "headline": "New Word: 週間 (しゅうかん)",
+          "explanation": "Counter meaning 'weeks (duration)'.",
+          "grammar_explanation": "Counter meaning 'weeks (duration)'.",
+          "default_diagnostic": "Counter meaning 'weeks (duration)'.",
+          "target_sentence_ja": "週間",
+          "target_sentence_kana": "しゅうかん",
+          "target_sentence_romaji": "shuukan",
+          "target_sentence_en": "weeks (duration)",
+          "kanji_variant_refs": [
+            "KANJI-N5-100-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L1-03",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-333",
+          "vocab_refs": [
+            "VOCAB-N5-333"
+          ],
+          "headline": "New Word: 年 (ねん)",
+          "explanation": "Counter meaning 'year / years'.",
+          "grammar_explanation": "Counter meaning 'year / years'.",
+          "default_diagnostic": "Counter meaning 'year / years'.",
+          "target_sentence_ja": "年",
+          "target_sentence_kana": "ねん",
+          "target_sentence_romaji": "nen",
+          "target_sentence_en": "year / years",
+          "kanji_variant_refs": [
+            "KANJI-N5-101-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L1-04",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-334",
+          "vocab_refs": [
+            "VOCAB-N5-334"
+          ],
+          "headline": "New Word: 回 (かい)",
+          "explanation": "Counter meaning 'times (frequency)'.",
+          "grammar_explanation": "Counter meaning 'times (frequency)'.",
+          "default_diagnostic": "Counter meaning 'times (frequency)'.",
+          "target_sentence_ja": "回",
+          "target_sentence_kana": "かい",
+          "target_sentence_romaji": "kai",
+          "target_sentence_en": "times (frequency)",
+          "kanji_variant_refs": [
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L1-05",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-335",
+          "vocab_refs": [
+            "VOCAB-N5-335"
+          ],
+          "headline": "New Word: だけ",
+          "explanation": "Particle meaning 'only / just'.",
+          "grammar_explanation": "Particle meaning 'only / just'.",
+          "default_diagnostic": "Particle meaning 'only / just'.",
+          "target_sentence_ja": "だけ",
+          "target_sentence_kana": "だけ",
+          "target_sentence_romaji": "dake",
+          "target_sentence_en": "only / just",
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-34-L1-06",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Pattern: [Duration] [Verb]  vs  [Period] に [N] 回 [Verb]",
+          "explanation": "Durations drop に: 毎日二時間勉強します. Frequencies keep に after the period: 一週間に二回泳ぎます. Notice 一週間 (いっしゅうかん), 一ヶ月 (いっかげつ), and 一回 (いっかい) geminate!",
+          "grammar_explanation": "Durations drop に: 毎日二時間勉強します. Frequencies keep に after the period: 一週間に二回泳ぎます. Notice 一週間 (いっしゅうかん), 一ヶ月 (いっかげつ), and 一回 (いっかい) geminate!",
+          "default_diagnostic": "Durations drop に: 毎日二時間勉強します. Frequencies keep に after the period: 一週間に二回泳ぎます. Notice 一週間 (いっしゅうかん), 一ヶ月 (いっかげつ), and 一回 (いっかい) geminate!",
+          "target_sentence_ja": "一週間に二回図書館へ行きます。",
+          "target_sentence_kana": "いっしゅうかんににかいとしょかんへいきます。",
+          "target_sentence_romaji": "isshuukan ni nikai toshokan e ikimasu.",
+          "target_sentence_en": "I go to the library twice a week.",
+          "hint": "Study the structure for 'I go to the library twice a week.' (isshuukan ni nikai toshokan e ikimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-332",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-091-V1",
+            "KANJI-N5-100-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L1-07",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match key items for Duration & Frequency (〜時間・〜週間・〜ヶ月・〜年・〜回):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "二時間",
+              "romaji": "nijikan",
+              "english": "for two hours"
+            },
+            {
+              "id": "p2",
+              "japanese": "一週間",
+              "romaji": "isshuukan",
+              "english": "for one week"
+            },
+            {
+              "id": "p3",
+              "japanese": "一年",
+              "romaji": "ichinen",
+              "english": "for one year"
+            },
+            {
+              "id": "p4",
+              "japanese": "三回",
+              "romaji": "sankai",
+              "english": "three times"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331",
+            "VOCAB-N5-332",
+            "VOCAB-N5-333",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-091-V1",
+            "KANJI-N5-092-V1",
+            "KANJI-N5-100-V1",
+            "KANJI-N5-101-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L1-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you say 'I study for two hours'?",
+          "target_sentence_ja": "毎日二時間勉強します。",
+          "target_sentence_kana": "まいにちにじかんべんきょうします。",
+          "target_sentence_romaji": "mainichi nijikan benkyou shimasu.",
+          "target_sentence_en": "I study for two hours every day.",
+          "correct_answer": "二時間勉強します",
+          "options": [
+            "二時間に勉強します",
+            "二時勉強します",
+            "二時間勉強します",
+            "二時を勉強します"
+          ],
+          "distractor_notes": {
+            "二時間に勉強します": "Duration takes NO に!",
+            "二時勉強します": "二時 means '2 o'clock'.",
+            "二時を勉強します": "Do not use を after duration."
+          },
+          "grammar_explanation": "Duration expressions never take に.",
+          "default_diagnostic": "Duration expressions never take に.",
+          "hint": "Duration expressions never take に.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331",
+            "VOCAB-N5-322"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-091-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L1-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What does 一週間に二回 mean?",
+          "target_sentence_ja": "一週間に二回日本語を勉強します。",
+          "target_sentence_kana": "いっしゅうかんににかいにほんごをべんきょうします。",
+          "target_sentence_romaji": "isshuukan ni nikai nihongo wo benkyou shimasu.",
+          "target_sentence_en": "I study Japanese twice a week.",
+          "correct_answer": "twice a week",
+          "options": [
+            "at two o'clock",
+            "for two weeks",
+            "twice a week",
+            "two hours a week"
+          ],
+          "distractor_notes": {
+            "for two weeks": "That is 二週間.",
+            "two hours a week": "That is 一週間に二時間.",
+            "at two o'clock": "That is 二時に."
+          },
+          "grammar_explanation": "[Period] に [N] 回 expresses frequency.",
+          "default_diagnostic": "[Period] に [N] 回 expresses frequency.",
+          "hint": "[Period] に [N] 回 expresses frequency.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-332",
+            "VOCAB-N5-323",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-091-V1",
+            "KANJI-N5-100-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L1-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the reading of 一週間:",
+          "target_sentence_ja": "日本に一週間います。",
+          "target_sentence_kana": "にほんにいっしゅうかんいます。",
+          "target_sentence_romaji": "nihon ni isshuukan imasu.",
+          "target_sentence_en": "I am in Japan for one week.",
+          "correct_answer": "いっしゅうかん",
+          "options": [
+            "いっしゅうかん",
+            "いちしゅうかん",
+            "いちしゅう",
+            "いしゅうかん"
+          ],
+          "distractor_notes": {
+            "いちしゅうかん": "一週間 geminates to いっしゅうかん.",
+            "いしゅうかん": "Keep the geminate っ.",
+            "いちしゅう": "Missing かん for duration."
+          },
+          "grammar_explanation": "一週間 = いっしゅうかん.",
+          "default_diagnostic": "一週間 = いっしゅうかん.",
+          "hint": "一週間 = いっしゅうかん.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-332",
+            "VOCAB-N5-323"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-100-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L1-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the reading of 一回:",
+          "target_sentence_ja": "一日に一回走ります。",
+          "target_sentence_kana": "いちにちにいっかいはしります。",
+          "target_sentence_romaji": "ichinichi ni ikkai hashirimasu.",
+          "target_sentence_en": "I run once a day.",
+          "correct_answer": "いっかい",
+          "options": [
+            "いちねん",
+            "いっしゅう",
+            "いちかい",
+            "いっかい"
+          ],
+          "distractor_notes": {
+            "いちかい": "一回 geminates to いっかい.",
+            "いちねん": "年 means year.",
+            "いっしゅう": "週 means week."
+          },
+          "grammar_explanation": "一回 = いっかい.",
+          "default_diagnostic": "一回 = いっかい.",
+          "hint": "一回 = いっかい.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L1-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What does だけ mean in '十分だけ待ちます'?",
+          "target_sentence_ja": "十分だけ待ちます。",
+          "target_sentence_kana": "じゅっぷんだけまちます。",
+          "target_sentence_romaji": "juppun dake machimasu.",
+          "target_sentence_en": "I will wait only ten minutes.",
+          "correct_answer": "only / just",
+          "options": [
+            "about",
+            "every",
+            "all",
+            "only / just"
+          ],
+          "distractor_notes": {
+            "every": "Every is 毎.",
+            "about": "About is ごろ / くらい.",
+            "all": "All is 全部."
+          },
+          "grammar_explanation": "だけ limits the amount to 'only / just'.",
+          "default_diagnostic": "だけ limits the amount to 'only / just'.",
+          "hint": "だけ limits the amount to 'only / just'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-335"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-099-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L1-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What does 少し mean?",
+          "target_sentence_ja": "少し水を飲みます。",
+          "target_sentence_kana": "すこしすいをのみます。",
+          "target_sentence_romaji": "sukoshi mizu wo nomimasu.",
+          "target_sentence_en": "I drink a little water.",
+          "correct_answer": "a little",
+          "options": [
+            "never",
+            "a lot",
+            "all",
+            "a little"
+          ],
+          "distractor_notes": {
+            "a lot": "A lot is たくさん.",
+            "all": "All is 全部.",
+            "never": "Never is 全然 + neg."
+          },
+          "grammar_explanation": "少し = すこし = a little.",
+          "default_diagnostic": "少し = すこし = a little.",
+          "hint": "少し = すこし = a little.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-103-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L1-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What does 多い mean?",
+          "target_sentence_ja": "今日は人が多いです。",
+          "target_sentence_kana": "きょうはひとがおおいです。",
+          "target_sentence_romaji": "kyou wa hito ga ooi desu.",
+          "target_sentence_en": "There are many people today.",
+          "correct_answer": "many / a lot",
+          "options": [
+            "only",
+            "fast",
+            "few",
+            "many / a lot"
+          ],
+          "distractor_notes": {
+            "few": "Few is 少ない.",
+            "only": "Only is だけ.",
+            "fast": "Fast is 速い."
+          },
+          "grammar_explanation": "多い = おおい = many / much.",
+          "default_diagnostic": "多い = おおい = many / much.",
+          "hint": "多い = おおい = many / much.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-321"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-007-V2",
+            "KANJI-N5-104-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L1-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you ask 'how many years'?",
+          "target_sentence_ja": "日本に何年いますか。",
+          "target_sentence_kana": "にほんになんねんいますか。",
+          "target_sentence_romaji": "nihon ni nannen imasu ka.",
+          "target_sentence_en": "How many years have you been in Japan?",
+          "correct_answer": "何年",
+          "options": [
+            "何年",
+            "何枚",
+            "何回",
+            "何時"
+          ],
+          "distractor_notes": {
+            "何時": "What time.",
+            "何回": "How many times.",
+            "何枚": "How many flat items."
+          },
+          "grammar_explanation": "Use 何年 for years.",
+          "default_diagnostic": "Use 何年 for years.",
+          "hint": "Use 何年 for years.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-323",
+            "VOCAB-N5-333"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-101-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-34-L2",
+      "lesson_number": 2,
+      "title": "No-に Duration Trap & だけ Contrasts",
+      "modality": "POLARITY_VARIATION",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-34-L2-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Duration (No に) vs Clock Time (With に) Traps",
+          "explanation": "Contrast 7時に起きます (at 7:00 — WITH に) vs 7時間寝ます (for 7 hours — NO に). Also contrast だけ (only) with 全部 (all) and watch ヶ月 readings (いっかげつ, ろっかげつ).",
+          "grammar_explanation": "Contrast 7時に起きます (at 7:00 — WITH に) vs 7時間寝ます (for 7 hours — NO に). Also contrast だけ (only) with 全部 (all) and watch ヶ月 readings (いっかげつ, ろっかげつ).",
+          "default_diagnostic": "Contrast 7時に起きます (at 7:00 — WITH に) vs 7時間寝ます (for 7 hours — NO に). Also contrast だけ (only) with 全部 (all) and watch ヶ月 readings (いっかげつ, ろっかげつ).",
+          "target_sentence_ja": "二時間に寝ますは間違いです。",
+          "target_sentence_kana": "にじかんにねますはまちがいです。",
+          "target_sentence_romaji": "nijikan ni nemasu wa machigai desu.",
+          "target_sentence_en": "Saying 'nijikan ni nemasu' is wrong.",
+          "hint": "Study the structure for 'Saying 'nijikan ni nemasu' is wrong.' (nijikan ni nemasu wa machigai desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-091-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L2-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match positive and negative forms (Duration & Frequency (〜時間・〜週間・〜ヶ月・〜年・〜回)):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "七時に",
+              "romaji": "shichiji ni",
+              "english": "at 7 o'clock (takes に)"
+            },
+            {
+              "id": "p2",
+              "japanese": "七時間",
+              "romaji": "shichijikan",
+              "english": "for 7 hours (no に)"
+            },
+            {
+              "id": "p3",
+              "japanese": "一ヶ月",
+              "romaji": "ikkagetsu",
+              "english": "one month (geminate)"
+            },
+            {
+              "id": "p4",
+              "japanese": "少しだけ",
+              "romaji": "sukoshi dake",
+              "english": "just a little"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331",
+            "VOCAB-N5-335"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-096-V1",
+            "KANJI-N5-103-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L2-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which sentence is grammatically WRONG?",
+          "target_sentence_ja": "三時間に働きました。",
+          "target_sentence_kana": "さんじかんにはたらきました。",
+          "target_sentence_romaji": "sanjikan ni hatarakimashita.",
+          "target_sentence_en": "Incorrect: に after duration.",
+          "correct_answer": "三時間に働きました。",
+          "options": [
+            "三時に働きました。",
+            "三時間働きました。",
+            "三時間に働きました。",
+            "一週間に三回働きます。"
+          ],
+          "distractor_notes": {
+            "三時間働きました。": "Correct: no に after duration.",
+            "三時に働きました。": "Correct: clock time takes に.",
+            "一週間に三回働きます。": "Correct: frequency uses に."
+          },
+          "grammar_explanation": "Duration never takes に.",
+          "default_diagnostic": "Duration never takes に.",
+          "hint": "Duration never takes に.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-092-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L2-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Contrast 一時に vs 一時間:",
+          "target_sentence_ja": "一時間だけ寝ます。",
+          "target_sentence_kana": "いちじかんだけねます。",
+          "target_sentence_romaji": "ichijikan dake nemasu.",
+          "target_sentence_en": "I will sleep for only one hour.",
+          "correct_answer": "一時間 = duration; 一時 = clock time",
+          "options": [
+            "Both need に",
+            "一時間 = duration; 一時 = clock time",
+            "Neither uses 時間",
+            "一時間 means '1 o'clock'"
+          ],
+          "distractor_notes": {
+            "Both need に": "Only 一時 needs に.",
+            "Neither uses 時間": "Duration requires 間.",
+            "一時間 means '1 o'clock'": "Reversed."
+          },
+          "grammar_explanation": "Add 間 for duration and drop に.",
+          "default_diagnostic": "Add 間 for duration and drop に.",
+          "hint": "Add 間 for duration and drop に.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331",
+            "VOCAB-N5-335"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L2-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the correct reading of 一ヶ月:",
+          "target_sentence_ja": "日本に一ヶ月います。",
+          "target_sentence_kana": "にほんにいっかげついます。",
+          "target_sentence_romaji": "nihon ni ikkagetsu imasu.",
+          "target_sentence_en": "I will stay in Japan for one month.",
+          "correct_answer": "いっかげつ",
+          "options": [
+            "いちがつ",
+            "いっしゅうかん",
+            "いちかげつ",
+            "いっかげつ"
+          ],
+          "distractor_notes": {
+            "いちかげつ": "一ヶ月 geminates to いっかげつ.",
+            "いちがつ": "一月 (いちがつ) is January.",
+            "いっしゅうかん": "One week."
+          },
+          "grammar_explanation": "一ヶ月 = いっかげつ (1 month duration).",
+          "default_diagnostic": "一ヶ月 = いっかげつ (1 month duration).",
+          "hint": "一ヶ月 = いっかげつ (1 month duration).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-323"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L2-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the correct reading of 六ヶ月:",
+          "target_sentence_ja": "六ヶ月勉強しました。",
+          "target_sentence_kana": "ろっかげつべんきょうしました。",
+          "target_sentence_romaji": "rokkagetsu benkyou shimashita.",
+          "target_sentence_en": "I studied for six months.",
+          "correct_answer": "ろっかげつ",
+          "options": [
+            "ろくかげつ",
+            "ろっかげつ",
+            "ろくねん",
+            "ろくがつ"
+          ],
+          "distractor_notes": {
+            "ろくかげつ": "六ヶ月 geminates to ろっかげつ.",
+            "ろくがつ": "六月 is June.",
+            "ろくねん": "Six years."
+          },
+          "grammar_explanation": "六ヶ月 = ろっかげつ.",
+          "default_diagnostic": "六ヶ月 = ろっかげつ.",
+          "hint": "六ヶ月 = ろっかげつ.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-095-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L2-07",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Contrast 'I eat all' vs 'I eat only one':",
+          "target_sentence_ja": "全部食べません。一つだけ食べます。",
+          "target_sentence_kana": "ぜんぶたべません。ひとつだけたべます。",
+          "target_sentence_romaji": "zenbu tabemasen. hitotsu dake tabemasu.",
+          "target_sentence_en": "I won't eat all of it. I'll eat only one.",
+          "correct_answer": "全部 = all; だけ = only",
+          "options": [
+            "Both mean 'none'",
+            "全部 = all; だけ = only",
+            "全部 = only; だけ = all",
+            "Both mean 'a little'"
+          ],
+          "distractor_notes": {
+            "全部 = only; だけ = all": "Reversed.",
+            "Both mean 'none'": "None is 一つも.",
+            "Both mean 'a little'": "A little is 少し."
+          },
+          "grammar_explanation": "Use だけ for 'only' and 全部 for 'all'.",
+          "default_diagnostic": "Use だけ for 'only' and 全部 for 'all'.",
+          "hint": "Use だけ for 'only' and 全部 for 'all'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-311",
+            "VOCAB-N5-303",
+            "VOCAB-N5-335"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L2-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Pick the correct reading of 六回:",
+          "target_sentence_ja": "一ヶ月に六回映画を見ます。",
+          "target_sentence_kana": "いっかげつにろっかいえいがをみます。",
+          "target_sentence_romaji": "ikkagetsu ni rokkai eiga wo mimasu.",
+          "target_sentence_en": "I watch movies six times a month.",
+          "correct_answer": "ろっかい",
+          "options": [
+            "ろくじかん",
+            "ろくかげつ",
+            "ろっかい",
+            "ろくかい"
+          ],
+          "distractor_notes": {
+            "ろくかい": "六回 geminates to ろっかい.",
+            "ろくかげつ": "Six months.",
+            "ろくじかん": "Six hours."
+          },
+          "grammar_explanation": "回数 geminates at 1 (いっかい), 6 (ろっかい), 8 (はっかい), 10 (じゅっかい).",
+          "default_diagnostic": "回数 geminates at 1 (いっかい), 6 (ろっかい), 8 (はっかい), 10 (じゅっかい).",
+          "hint": "回数 geminates at 1 (いっかい), 6 (ろっかい), 8 (はっかい), 10 (じゅっかい).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-095-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L2-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Pick the correct reading of 十回:",
+          "target_sentence_ja": "十回読みました。",
+          "target_sentence_kana": "じゅっかいよみました。",
+          "target_sentence_romaji": "jukkai yomimashita.",
+          "target_sentence_en": "I read it ten times.",
+          "correct_answer": "じゅっかい",
+          "options": [
+            "じゅうかい",
+            "じゅっぷん",
+            "じゅっかい",
+            "じゅうねん"
+          ],
+          "distractor_notes": {
+            "じゅうかい": "十回 geminates to じゅっかい.",
+            "じゅうねん": "Ten years.",
+            "じゅっぷん": "Ten minutes."
+          },
+          "grammar_explanation": "十回 = じゅっかい.",
+          "default_diagnostic": "十回 = じゅっかい.",
+          "hint": "十回 = じゅっかい.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-099-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L2-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I did not study for two hours; I studied only one hour.'",
+          "target_sentence_ja": "二時間勉強しませんでした。一時間だけ勉強しました。",
+          "target_sentence_kana": "にじかんべんきょうしませんでした。いちじかんだけべんきょうしました。",
+          "target_sentence_romaji": "nijikan benkyou shimasen deshita. ichijikan dake benkyou shimashita.",
+          "target_sentence_en": "I didn't study for two hours. I studied for only one hour.",
+          "correct_answer": "二時間勉強しませんでした。一時間だけ勉強しました。",
+          "options": [
+            "二時間勉強しませんでした。一時間だけ勉強しました。",
+            "二時間だけ勉強しませんでした。",
+            "二時勉強しませんでした。",
+            "二時間に勉強しませんでした。"
+          ],
+          "distractor_notes": {
+            "二時間に勉強しませんでした。": "Drop に after duration.",
+            "二時間だけ勉強しませんでした。": "Wrong placement of だけ.",
+            "二時勉強しませんでした。": "二時 is 2 o'clock."
+          },
+          "grammar_explanation": "No に after 二時間 or 一時間だけ.",
+          "default_diagnostic": "No に after 二時間 or 一時間だけ.",
+          "hint": "No に after 二時間 or 一時間だけ.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331",
+            "VOCAB-N5-303",
+            "VOCAB-N5-335"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-091-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L2-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What does '一週間に一回も行きません' mean?",
+          "target_sentence_ja": "一週間に一回も行きません。",
+          "target_sentence_kana": "いっしゅうかんにいっかいもいきません。",
+          "target_sentence_romaji": "isshuukan ni ikkai mo ikimasen.",
+          "target_sentence_en": "I don't go even once a week.",
+          "correct_answer": "Not even once a week",
+          "options": [
+            "Once a week",
+            "Twice a week",
+            "Not even once a week",
+            "Every week"
+          ],
+          "distractor_notes": {
+            "Once a week": "Affirmative would be 一回行きます.",
+            "Every week": "Every week is 毎週.",
+            "Twice a week": "Twice is 二回."
+          },
+          "grammar_explanation": "一回も + negative = not even once.",
+          "default_diagnostic": "一回も + negative = not even once.",
+          "hint": "一回も + negative = not even once.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-332",
+            "VOCAB-N5-303",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-100-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L2-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the correct duration question:",
+          "target_sentence_ja": "どのくらい勉強しますか。",
+          "target_sentence_kana": "どのくらいべんきょうしますか。",
+          "target_sentence_romaji": "dono kurai benkyou shimasu ka.",
+          "target_sentence_en": "About how long do you study?",
+          "correct_answer": "どのくらい",
+          "options": [
+            "どこ",
+            "だれ",
+            "どのくらい",
+            "いくら"
+          ],
+          "distractor_notes": {
+            "いくら": "Price.",
+            "だれ": "Who.",
+            "どこ": "Where."
+          },
+          "grammar_explanation": "Use どのくらい to ask duration.",
+          "default_diagnostic": "Use どのくらい to ask duration.",
+          "hint": "Use どのくらい to ask duration.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-34-L2-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Pick the sentence that means 'Many people came yesterday.':",
+          "target_sentence_ja": "人が多いです。",
+          "target_sentence_kana": "ひとがおおいです。",
+          "target_sentence_romaji": "hito ga ooi desu.",
+          "target_sentence_en": "There are many people.",
+          "correct_answer": "人が多いです。",
+          "options": [
+            "人が多いです。",
+            "人が少しです。",
+            "人だけ多いです。",
+            "人が多いではありません。"
+          ],
+          "distractor_notes": {
+            "人が多いではありません。": "Unnatural — 多い is an い-adjective.",
+            "人が少しです。": "少し means 'a little'.",
+            "人だけ多いです。": "Changes the meaning."
+          },
+          "grammar_explanation": "多い takes が to describe a large number.",
+          "default_diagnostic": "多い takes が to describe a large number.",
+          "hint": "多い takes が to describe a large number.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-321"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-007-V2",
+            "KANJI-N5-104-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L2-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the correct negation for 'I didn't read ten times.':",
+          "target_sentence_ja": "十回読みませんでした。",
+          "target_sentence_kana": "じゅっかいよみませんでした。",
+          "target_sentence_romaji": "jukkai yomimasen deshita.",
+          "target_sentence_en": "I did not read it ten times.",
+          "correct_answer": "十回読みませんでした",
+          "options": [
+            "十回に読みませんでした",
+            "十回読みます",
+            "十時読みませんでした",
+            "十回読みませんでした"
+          ],
+          "distractor_notes": {
+            "十回に読みませんでした": "Do not add に after 回.",
+            "十回読みます": "Non-past affirmative.",
+            "十時読みませんでした": "十時 is 10 o'clock."
+          },
+          "grammar_explanation": "Frequency count takes no に before the verb.",
+          "default_diagnostic": "Frequency count takes no に before the verb.",
+          "hint": "Frequency count takes no に before the verb.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-303",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-099-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L2-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the true statement about 全部:",
+          "target_sentence_ja": "全部で千円です。",
+          "target_sentence_kana": "ぜんぶでせんえんです。",
+          "target_sentence_romaji": "zenbu de sen en desu.",
+          "target_sentence_en": "It is 1,000 yen in total.",
+          "correct_answer": "全部で means 'in total / altogether'",
+          "options": [
+            "全部 means 'never'",
+            "全部で means 'in total / altogether'",
+            "全部に means 'in total'",
+            "全部 means 'only'"
+          ],
+          "distractor_notes": {
+            "全部に means 'in total'": "Use で, not に.",
+            "全部 means 'never'": "Never is 全然 + neg.",
+            "全部 means 'only'": "Only is だけ."
+          },
+          "grammar_explanation": "Pair 全部 with で for combined totals.",
+          "default_diagnostic": "Pair 全部 with で for combined totals.",
+          "hint": "Pair 全部 with で for combined totals.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-303",
+            "VOCAB-N5-305"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-087-V1",
+            "KANJI-N5-089-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-34-L3",
+      "lesson_number": 3,
+      "title": "Build Duration & Frequency Sentences",
+      "modality": "SYNTACTIC_ASSEMBLY",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-34-L3-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Build Duration & Frequency Sentences",
+          "explanation": "Place durations directly before the verb (NO に), and place に between the time period and the frequency count.",
+          "grammar_explanation": "Place durations directly before the verb (NO に), and place に between the time period and the frequency count.",
+          "default_diagnostic": "Place durations directly before the verb (NO に), and place に between the time period and the frequency count.",
+          "target_sentence_ja": "一週間に二回働きます。",
+          "target_sentence_kana": "いっしゅうかんににかいはたらきます。",
+          "target_sentence_romaji": "isshuukan ni nikai hatarakimasu.",
+          "target_sentence_en": "I work twice a week.",
+          "hint": "Study the structure for 'I work twice a week.' (isshuukan ni nikai hatarakimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-332",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-091-V1",
+            "KANJI-N5-100-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L3-02",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I sleep for seven hours every day.'",
+          "target_sentence_ja": "毎日七時間寝ます。",
+          "target_sentence_kana": "まいにちしちじかんねます。",
+          "target_sentence_romaji": "mainichi shichijikan nemasu.",
+          "target_sentence_en": "I sleep for seven hours every day.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "毎日"
+            },
+            {
+              "id": "t2",
+              "text": "七時間"
+            },
+            {
+              "id": "t3",
+              "text": "寝ます"
+            },
+            {
+              "id": "t4",
+              "text": "に"
+            },
+            {
+              "id": "t5",
+              "text": "七時"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "毎日七時間寝ます",
+            "毎日 七時間 寝ます",
+            "毎日七時間寝ます。",
+            "毎日 七時間 寝ます。"
+          ],
+          "grammar_explanation": "Duration drops に.",
+          "default_diagnostic": "Duration drops に.",
+          "hint": "Duration drops に.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331",
+            "VOCAB-N5-322"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-096-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L3-03",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I study for two hours.'",
+          "target_sentence_ja": "二時間勉強します。",
+          "target_sentence_kana": "にじかんべんきょうします。",
+          "target_sentence_romaji": "nijikan benkyou shimasu.",
+          "target_sentence_en": "I study for two hours.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "二時間"
+            },
+            {
+              "id": "t2",
+              "text": "勉強します"
+            },
+            {
+              "id": "t3",
+              "text": "に"
+            },
+            {
+              "id": "t4",
+              "text": "二時"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2"
+            ]
+          ],
+          "acceptable_answers": [
+            "二時間勉強します",
+            "二時間 勉強します",
+            "二時間勉強します。",
+            "二時間 勉強します。"
+          ],
+          "grammar_explanation": "No に after 二時間.",
+          "default_diagnostic": "No に after 二時間.",
+          "hint": "No に after 二時間.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-091-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L3-04",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I go twice a week.'",
+          "target_sentence_ja": "一週間に二回行きます。",
+          "target_sentence_kana": "いっしゅうかんににかいいきます。",
+          "target_sentence_romaji": "isshuukan ni nikai ikimasu.",
+          "target_sentence_en": "I go twice a week.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "一週間"
+            },
+            {
+              "id": "t2",
+              "text": "に"
+            },
+            {
+              "id": "t3",
+              "text": "二回"
+            },
+            {
+              "id": "t4",
+              "text": "行きます"
+            },
+            {
+              "id": "t5",
+              "text": "を"
+            },
+            {
+              "id": "t6",
+              "text": "で"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "一週間に二回行きます",
+            "一週間 に 二回 行きます",
+            "一週間に二回行きます。",
+            "一週間 に 二回 行きます。"
+          ],
+          "grammar_explanation": "Period + に + frequency + verb.",
+          "default_diagnostic": "Period + に + frequency + verb.",
+          "hint": "Period + に + frequency + verb.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-332",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-091-V1",
+            "KANJI-N5-100-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L3-05",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I stayed in Japan for one year.'",
+          "target_sentence_ja": "日本に一年いました。",
+          "target_sentence_kana": "にほんにいちねんいました。",
+          "target_sentence_romaji": "nihon ni ichinen imashita.",
+          "target_sentence_en": "I was in Japan for one year.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "日本"
+            },
+            {
+              "id": "t2",
+              "text": "に"
+            },
+            {
+              "id": "t3",
+              "text": "一年"
+            },
+            {
+              "id": "t4",
+              "text": "いました"
+            },
+            {
+              "id": "t5",
+              "text": "一時間"
+            },
+            {
+              "id": "t6",
+              "text": "あります"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "日本に一年いました",
+            "日本 に 一年 いました",
+            "日本に一年いました。",
+            "日本 に 一年 いました。"
+          ],
+          "grammar_explanation": "No に after 一年.",
+          "default_diagnostic": "No に after 一年.",
+          "hint": "No に after 一年.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-323",
+            "VOCAB-N5-333"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-101-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L3-06",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I read three times a day.'",
+          "target_sentence_ja": "一日に三回読みます。",
+          "target_sentence_kana": "いちにちにさんかいよみます。",
+          "target_sentence_romaji": "ichinichi ni sankai yomimasu.",
+          "target_sentence_en": "I read three times a day.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "一日"
+            },
+            {
+              "id": "t2",
+              "text": "に"
+            },
+            {
+              "id": "t3",
+              "text": "三回"
+            },
+            {
+              "id": "t4",
+              "text": "読みます"
+            },
+            {
+              "id": "t5",
+              "text": "三時"
+            },
+            {
+              "id": "t6",
+              "text": "を"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "一日に三回読みます",
+            "一日 に 三回 読みます",
+            "一日に三回読みます。",
+            "一日 に 三回 読みます。"
+          ],
+          "grammar_explanation": "一日 + に + 三回.",
+          "default_diagnostic": "一日 + に + 三回.",
+          "hint": "一日 + に + 三回.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-092-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L3-07",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I waited only ten minutes.'",
+          "target_sentence_ja": "十分だけ待ちました。",
+          "target_sentence_kana": "じゅっぷんだけまちました。",
+          "target_sentence_romaji": "juppun dake machimashita.",
+          "target_sentence_en": "I waited only ten minutes.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "十分"
+            },
+            {
+              "id": "t2",
+              "text": "だけ"
+            },
+            {
+              "id": "t3",
+              "text": "待ちました"
+            },
+            {
+              "id": "t4",
+              "text": "に"
+            },
+            {
+              "id": "t5",
+              "text": "全部"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "十分だけ待ちました",
+            "十分 だけ 待ちました",
+            "十分だけ待ちました。",
+            "十分 だけ 待ちました。"
+          ],
+          "grammar_explanation": "Attach だけ directly after the duration.",
+          "default_diagnostic": "Attach だけ directly after the duration.",
+          "hint": "Attach だけ directly after the duration.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-335"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-099-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L3-08",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I stayed for two weeks.'",
+          "target_sentence_ja": "二週間いました。",
+          "target_sentence_kana": "にしゅうかんいました。",
+          "target_sentence_romaji": "nishuukan imashita.",
+          "target_sentence_en": "I stayed for two weeks.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "二週間"
+            },
+            {
+              "id": "t2",
+              "text": "いました"
+            },
+            {
+              "id": "t3",
+              "text": "に"
+            },
+            {
+              "id": "t4",
+              "text": "二回"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2"
+            ]
+          ],
+          "acceptable_answers": [
+            "二週間いました",
+            "二週間 いました",
+            "二週間いました。",
+            "二週間 いました。"
+          ],
+          "grammar_explanation": "Duration drops に.",
+          "default_diagnostic": "Duration drops に.",
+          "hint": "Duration drops に.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-332"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-091-V1",
+            "KANJI-N5-100-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L3-09",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I drink a little coffee.'",
+          "target_sentence_ja": "コーヒーを少し飲みます。",
+          "target_sentence_kana": "こーひーをすこしのみます。",
+          "target_sentence_romaji": "koohii wo sukoshi nomimasu.",
+          "target_sentence_en": "I drink a little coffee.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "コーヒー"
+            },
+            {
+              "id": "t2",
+              "text": "を"
+            },
+            {
+              "id": "t3",
+              "text": "少し"
+            },
+            {
+              "id": "t4",
+              "text": "飲みます"
+            },
+            {
+              "id": "t5",
+              "text": "多い"
+            },
+            {
+              "id": "t6",
+              "text": "だけ"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "コーヒーを少し飲みます",
+            "コーヒー を 少し 飲みます",
+            "コーヒーを少し飲みます。",
+            "コーヒー を 少し 飲みます。"
+          ],
+          "grammar_explanation": "少し goes before the verb.",
+          "default_diagnostic": "少し goes before the verb.",
+          "hint": "少し goes before the verb.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-103-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L3-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'There are many students.'",
+          "target_sentence_ja": "学生が多いです。",
+          "target_sentence_kana": "がくせいがおおいです。",
+          "target_sentence_romaji": "gakusei ga ooi desu.",
+          "target_sentence_en": "There are many students.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "学生"
+            },
+            {
+              "id": "t2",
+              "text": "が"
+            },
+            {
+              "id": "t3",
+              "text": "多い"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "を"
+            },
+            {
+              "id": "t6",
+              "text": "少し"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "学生が多いです",
+            "学生 が 多い です",
+            "学生が多いです。",
+            "学生 が 多い です。"
+          ],
+          "grammar_explanation": "多い pairs with が.",
+          "default_diagnostic": "多い pairs with が.",
+          "hint": "多い pairs with が.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-104-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L3-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I go once a month.'",
+          "target_sentence_ja": "一ヶ月に一回行きます。",
+          "target_sentence_kana": "いっかげつにいっかいいきます。",
+          "target_sentence_romaji": "ikkagetsu ni ikkai ikimasu.",
+          "target_sentence_en": "I go once a month.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "一ヶ月"
+            },
+            {
+              "id": "t2",
+              "text": "に"
+            },
+            {
+              "id": "t3",
+              "text": "一回"
+            },
+            {
+              "id": "t4",
+              "text": "行きます"
+            },
+            {
+              "id": "t5",
+              "text": "一月"
+            },
+            {
+              "id": "t6",
+              "text": "で"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "一ヶ月に一回行きます",
+            "一ヶ月 に 一回 行きます",
+            "一ヶ月に一回行きます。",
+            "一ヶ月 に 一回 行きます。"
+          ],
+          "grammar_explanation": "Period 一ヶ月 + に + 一回.",
+          "default_diagnostic": "Period 一ヶ月 + に + 一回.",
+          "hint": "Period 一ヶ月 + に + 一回.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L3-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I walked for one hour.'",
+          "target_sentence_ja": "一時間歩きました。",
+          "target_sentence_kana": "いちじかんあるきました。",
+          "target_sentence_romaji": "ichijikan arukimashita.",
+          "target_sentence_en": "I walked for one hour.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "一時間"
+            },
+            {
+              "id": "t2",
+              "text": "歩きました"
+            },
+            {
+              "id": "t3",
+              "text": "に"
+            },
+            {
+              "id": "t4",
+              "text": "一時"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2"
+            ]
+          ],
+          "acceptable_answers": [
+            "一時間歩きました",
+            "一時間 歩きました",
+            "一時間歩きました。",
+            "一時間 歩きました。"
+          ],
+          "grammar_explanation": "No に after 一時間.",
+          "default_diagnostic": "No に after 一時間.",
+          "hint": "No に after 一時間.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L3-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'How many times a week?'",
+          "target_sentence_ja": "一週間に何回ですか。",
+          "target_sentence_kana": "いっしゅうかんになんかいですか。",
+          "target_sentence_romaji": "isshuukan ni nankai desu ka.",
+          "target_sentence_en": "How many times a week?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "一週間"
+            },
+            {
+              "id": "t2",
+              "text": "に"
+            },
+            {
+              "id": "t3",
+              "text": "何回"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "か"
+            },
+            {
+              "id": "t6",
+              "text": "何時"
+            },
+            {
+              "id": "t7",
+              "text": "何年"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "一週間に何回ですか",
+            "一週間 に 何回 です か",
+            "一週間に何回ですか。",
+            "一週間 に 何回 です か。"
+          ],
+          "grammar_explanation": "Ask frequency with 何回.",
+          "default_diagnostic": "Ask frequency with 何回.",
+          "hint": "Ask frequency with 何回.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-332",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-100-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L3-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I ate only one apple.'",
+          "target_sentence_ja": "りんごを一つだけ食べました。",
+          "target_sentence_kana": "りんごをひとつだけたべました。",
+          "target_sentence_romaji": "ringo wo hitotsu dake tabemashita.",
+          "target_sentence_en": "I ate only one apple.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "りんご"
+            },
+            {
+              "id": "t2",
+              "text": "を"
+            },
+            {
+              "id": "t3",
+              "text": "一つ"
+            },
+            {
+              "id": "t4",
+              "text": "だけ"
+            },
+            {
+              "id": "t5",
+              "text": "食べました"
+            },
+            {
+              "id": "t6",
+              "text": "全部"
+            },
+            {
+              "id": "t7",
+              "text": "が"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "りんごを一つだけ食べました",
+            "りんご を 一つ だけ 食べました",
+            "りんごを一つだけ食べました。",
+            "りんご を 一つ だけ 食べました。"
+          ],
+          "grammar_explanation": "Place だけ right after 一つ.",
+          "default_diagnostic": "Place だけ right after 一つ.",
+          "hint": "Place だけ right after 一つ.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-311",
+            "VOCAB-N5-335"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L3-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I watched movies three times.'",
+          "target_sentence_ja": "映画を三回見ました。",
+          "target_sentence_kana": "えいがをさんかいみました。",
+          "target_sentence_romaji": "eiga wo sankai mimashita.",
+          "target_sentence_en": "I watched movies three times.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "映画"
+            },
+            {
+              "id": "t2",
+              "text": "を"
+            },
+            {
+              "id": "t3",
+              "text": "三回"
+            },
+            {
+              "id": "t4",
+              "text": "見ました"
+            },
+            {
+              "id": "t5",
+              "text": "三時"
+            },
+            {
+              "id": "t6",
+              "text": "に"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "映画を三回見ました",
+            "映画 を 三回 見ました",
+            "映画を三回見ました。",
+            "映画 を 三回 見ました。"
+          ],
+          "grammar_explanation": "Count times with 回 (no に).",
+          "default_diagnostic": "Count times with 回 (no に).",
+          "hint": "Count times with 回 (no に).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-092-V1",
+            "KANJI-N5-102-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-34-L4",
+      "lesson_number": 4,
+      "title": "Duration vs Clock-Time Cloze Drill",
+      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-34-L4-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Frequency, Duration & Modifier Cloze Drill",
+          "explanation": "Place に after the period in frequency expressions, and choose だけ / 少し / 多い / 全部 accurately.",
+          "grammar_explanation": "Place に after the period in frequency expressions, and choose だけ / 少し / 多い / 全部 accurately.",
+          "default_diagnostic": "Place に after the period in frequency expressions, and choose だけ / 少し / 多い / 全部 accurately.",
+          "target_sentence_ja": "一週間[___]二回泳ぎます。",
+          "target_sentence_kana": "いっしゅうかん[___]にかいおよぎます。",
+          "target_sentence_romaji": "isshuukan ni nikai oyogimasu.",
+          "target_sentence_en": "I swim twice a week.",
+          "hint": "Study the structure for 'I swim twice a week.' (isshuukan ni nikai oyogimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-332",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-091-V1",
+            "KANJI-N5-100-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L4-02",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the frequency particle:",
+          "sentence_with_blank": "一週間[___]三回運動します。",
+          "target_sentence_ja": "一週間に三回運動します。",
+          "target_sentence_kana": "いっしゅうかんにさんかいうんどうします。",
+          "target_sentence_romaji": "isshuukan ni sankai undou shimasu.",
+          "target_sentence_en": "I exercise three times a week.",
+          "correct_answer": "に",
+          "options": [
+            "を",
+            "で",
+            "へ",
+            "に"
+          ],
+          "distractor_notes": {
+            "を": "Do not use を for frequency periods.",
+            "で": "Use に for 'per'.",
+            "へ": "へ is directional."
+          },
+          "grammar_explanation": "[Period] に [N] 回.",
+          "default_diagnostic": "[Period] に [N] 回.",
+          "hint": "[Period] に [N] 回.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-332",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-092-V1",
+            "KANJI-N5-100-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L4-03",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'hours' (duration):",
+          "sentence_with_blank": "毎日二[___]勉強します。",
+          "target_sentence_ja": "毎日二時間勉強します。",
+          "target_sentence_kana": "まいにちにじかんべんきょうします。",
+          "target_sentence_romaji": "mainichi nijikan benkyou shimasu.",
+          "target_sentence_en": "I study for two hours every day.",
+          "correct_answer": "時間",
+          "options": [
+            "回",
+            "時",
+            "時間",
+            "年"
+          ],
+          "distractor_notes": {
+            "時": "二時 means 2 o'clock.",
+            "回": "二回 means twice.",
+            "年": "二年 means two years."
+          },
+          "grammar_explanation": "Use 時間 for duration in hours.",
+          "default_diagnostic": "Use 時間 for duration in hours.",
+          "hint": "Use 時間 for duration in hours.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331",
+            "VOCAB-N5-322"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-091-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L4-04",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'only':",
+          "sentence_with_blank": "パンを一つ[___]食べます。",
+          "target_sentence_ja": "パンを一つだけ食べます。",
+          "target_sentence_kana": "ぱんをひとつだけたべます。",
+          "target_sentence_romaji": "pan wo hitotsu dake tabemasu.",
+          "target_sentence_en": "I eat only one bread.",
+          "correct_answer": "だけ",
+          "options": [
+            "に",
+            "だけ",
+            "全部",
+            "も"
+          ],
+          "distractor_notes": {
+            "に": "Incorrect after 一つ.",
+            "も": "With affirmative, use だけ.",
+            "全部": "全部 means 'all'."
+          },
+          "grammar_explanation": "だけ means 'only / just'.",
+          "default_diagnostic": "だけ means 'only / just'.",
+          "hint": "だけ means 'only / just'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-311",
+            "VOCAB-N5-335"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L4-05",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'times' (frequency):",
+          "sentence_with_blank": "一日に二[___]歯を磨きます。",
+          "target_sentence_ja": "一日に二回歯を磨きます。",
+          "target_sentence_kana": "いちにちににかいはをみがきます。",
+          "target_sentence_romaji": "ichinichi ni nikai ha wo migakimasu.",
+          "target_sentence_en": "I brush my teeth twice a day.",
+          "correct_answer": "回",
+          "options": [
+            "回",
+            "年",
+            "時",
+            "週"
+          ],
+          "distractor_notes": {
+            "年": "Years.",
+            "週": "Weeks.",
+            "時": "Clock hour."
+          },
+          "grammar_explanation": "Use 回 to count occurrences.",
+          "default_diagnostic": "Use 回 to count occurrences.",
+          "hint": "Use 回 to count occurrences.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-091-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L4-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'many':",
+          "sentence_with_blank": "駅は人が[___]です。",
+          "target_sentence_ja": "駅は人が多いです。",
+          "target_sentence_kana": "えきはひとがおおいです。",
+          "target_sentence_romaji": "eki wa hito ga ooi desu.",
+          "target_sentence_en": "There are many people at the station.",
+          "correct_answer": "多い",
+          "options": [
+            "だけ",
+            "全部",
+            "少し",
+            "多い"
+          ],
+          "distractor_notes": {
+            "だけ": "だけ means 'only'.",
+            "少し": "少し means 'a little'.",
+            "全部": "全部 means 'all'."
+          },
+          "grammar_explanation": "Use 多い for 'many'.",
+          "default_diagnostic": "Use 多い for 'many'.",
+          "hint": "Use 多い for 'many'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-321"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-007-V2",
+            "KANJI-N5-104-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L4-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'a little':",
+          "sentence_with_blank": "日本語が[___]分かります。",
+          "target_sentence_ja": "日本語が少し分かります。",
+          "target_sentence_kana": "にほんごがすこしわかります。",
+          "target_sentence_romaji": "nihongo ga sukoshi wakarimasu.",
+          "target_sentence_en": "I understand a little Japanese.",
+          "correct_answer": "少し",
+          "options": [
+            "多い",
+            "だけ",
+            "少し",
+            "全部"
+          ],
+          "distractor_notes": {
+            "多い": "多い does not modify 分かります.",
+            "全部": "全部 changes meaning to 'all'.",
+            "だけ": "だけ needs a noun/counter before it."
+          },
+          "grammar_explanation": "Use 少し for 'a little'.",
+          "default_diagnostic": "Use 少し for 'a little'.",
+          "hint": "Use 少し for 'a little'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-323"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-103-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L4-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'years':",
+          "sentence_with_blank": "東京に三[___]住んでいます。",
+          "target_sentence_ja": "東京に三年住んでいます。",
+          "target_sentence_kana": "とうきょうにさんねんすんでいます。",
+          "target_sentence_romaji": "toukyou ni sannen sunde imasu.",
+          "target_sentence_en": "I have lived in Tokyo for three years.",
+          "correct_answer": "年",
+          "options": [
+            "時",
+            "年",
+            "円",
+            "回"
+          ],
+          "distractor_notes": {
+            "回": "回 means times.",
+            "時": "時 means o'clock.",
+            "円": "円 means yen."
+          },
+          "grammar_explanation": "Duration in years uses 年.",
+          "default_diagnostic": "Duration in years uses 年.",
+          "hint": "Duration in years uses 年.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-333"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-092-V1",
+            "KANJI-N5-101-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L4-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'weeks':",
+          "sentence_with_blank": "旅行は二[___]です。",
+          "target_sentence_ja": "旅行は二週間です。",
+          "target_sentence_kana": "りょこうはにしゅうかんです。",
+          "target_sentence_romaji": "ryokou wa nishuukan desu.",
+          "target_sentence_en": "The trip is two weeks long.",
+          "correct_answer": "週間",
+          "options": [
+            "回",
+            "年",
+            "時間",
+            "週間"
+          ],
+          "distractor_notes": {
+            "時間": "Two hours.",
+            "回": "Two times.",
+            "年": "Two years."
+          },
+          "grammar_explanation": "Duration in weeks uses 週間.",
+          "default_diagnostic": "Duration in weeks uses 週間.",
+          "hint": "Duration in weeks uses 週間.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-332"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-091-V1",
+            "KANJI-N5-100-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L4-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the total particle:",
+          "sentence_with_blank": "全部[___]三時間かかります。",
+          "target_sentence_ja": "全部で三時間かかります。",
+          "target_sentence_kana": "ぜんぶでさんじかんかかります。",
+          "target_sentence_romaji": "zenbu de sanjikan kakarimasu.",
+          "target_sentence_en": "It takes three hours in total.",
+          "correct_answer": "で",
+          "options": [
+            "が",
+            "を",
+            "に",
+            "で"
+          ],
+          "distractor_notes": {
+            "に": "Do not use に after 全部.",
+            "を": "Incorrect.",
+            "が": "Incorrect."
+          },
+          "grammar_explanation": "全部で means 'in total'.",
+          "default_diagnostic": "全部で means 'in total'.",
+          "hint": "全部で means 'in total'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-092-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L4-11",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'how many times':",
+          "sentence_with_blank": "一ヶ月に[___]図書館へ行きますか。",
+          "target_sentence_ja": "一ヶ月に何回図書館へ行きますか。",
+          "target_sentence_kana": "いっかげつになんかいとしょかんへいきますか。",
+          "target_sentence_romaji": "ikkagetsu ni nankai toshokan e ikimasu ka.",
+          "target_sentence_en": "How many times a month do you go to the library?",
+          "correct_answer": "何回",
+          "options": [
+            "何時",
+            "いくら",
+            "何年",
+            "何回"
+          ],
+          "distractor_notes": {
+            "何時": "What time.",
+            "何年": "How many years.",
+            "いくら": "How much money."
+          },
+          "grammar_explanation": "Ask frequency with 何回.",
+          "default_diagnostic": "Ask frequency with 何回.",
+          "hint": "Ask frequency with 何回.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L4-12",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the frequency period particle:",
+          "sentence_with_blank": "一年[___]一回旅行します。",
+          "target_sentence_ja": "一年に一回旅行します。",
+          "target_sentence_kana": "いちねんにいっかいりょこうします。",
+          "target_sentence_romaji": "ichinen ni ikkai ryokou shimasu.",
+          "target_sentence_en": "I travel once a year.",
+          "correct_answer": "に",
+          "options": [
+            "が",
+            "に",
+            "を",
+            "は"
+          ],
+          "distractor_notes": {
+            "を": "Incorrect.",
+            "は": "Incorrect.",
+            "が": "Incorrect."
+          },
+          "grammar_explanation": "Period + に + N 回.",
+          "default_diagnostic": "Period + に + N 回.",
+          "hint": "Period + に + N 回.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-333",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-101-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L4-13",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the particle for 'not even once':",
+          "sentence_with_blank": "一回[___]見ませんでした。",
+          "target_sentence_ja": "一回も見ませんでした。",
+          "target_sentence_kana": "いっかいもみませんでした。",
+          "target_sentence_romaji": "ikkai mo mimasen deshita.",
+          "target_sentence_en": "I didn't watch it even once.",
+          "correct_answer": "も",
+          "options": [
+            "だけ",
+            "も",
+            "に",
+            "を"
+          ],
+          "distractor_notes": {
+            "に": "No に after 回.",
+            "を": "Incorrect.",
+            "だけ": "だけ means 'only'."
+          },
+          "grammar_explanation": "一回も + negative = not even once.",
+          "default_diagnostic": "一回も + negative = not even once.",
+          "hint": "一回も + negative = not even once.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-303",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L4-14",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in 'months' duration:",
+          "sentence_with_blank": "日本に三[___]いました。",
+          "target_sentence_ja": "日本に三ヶ月いました。",
+          "target_sentence_kana": "にほんにさんかげついました。",
+          "target_sentence_romaji": "nihon ni sankagetsu imashita.",
+          "target_sentence_en": "I stayed in Japan for three months.",
+          "correct_answer": "ヶ月",
+          "options": [
+            "ヶ月",
+            "回",
+            "年",
+            "時"
+          ],
+          "distractor_notes": {
+            "回": "Three times.",
+            "年": "Three years.",
+            "時": "Three o'clock."
+          },
+          "grammar_explanation": "Three months duration = 三ヶ月.",
+          "default_diagnostic": "Three months duration = 三ヶ月.",
+          "hint": "Three months duration = 三ヶ月.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-323"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-092-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L4-15",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the existence verb for '1 year':",
+          "sentence_with_blank": "日本に一年[___]。",
+          "target_sentence_ja": "日本に一年います。",
+          "target_sentence_kana": "にほんにいちねんいます。",
+          "target_sentence_romaji": "nihon ni ichinen imasu.",
+          "target_sentence_en": "I am staying in Japan for one year.",
+          "correct_answer": "います",
+          "options": [
+            "います",
+            "を",
+            "です",
+            "あります"
+          ],
+          "distractor_notes": {
+            "あります": "People use います.",
+            "です": "Less natural for staying.",
+            "を": "Not a verb."
+          },
+          "grammar_explanation": "Express staying in a place with います.",
+          "default_diagnostic": "Express staying in a place with います.",
+          "hint": "Express staying in a place with います.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-323",
+            "VOCAB-N5-333"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-101-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-34-L5",
+      "lesson_number": 5,
+      "title": "Habits & Study Schedules Mastery",
+      "modality": "MASTERY_CHALLENGE",
+      "xp_reward": 30,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-34-L5-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Talking About Habits, Trips & Totals",
+          "explanation": "Combine duration (no に), frequency ([Period] に [N] 回), and amount modifiers (だけ/少し/多い/全部) naturally.",
+          "grammar_explanation": "Combine duration (no に), frequency ([Period] に [N] 回), and amount modifiers (だけ/少し/多い/全部) naturally.",
+          "default_diagnostic": "Combine duration (no に), frequency ([Period] に [N] 回), and amount modifiers (だけ/少し/多い/全部) naturally.",
+          "target_sentence_ja": "一週間に二回、一時間走ります。",
+          "target_sentence_kana": "いっしゅうかんににかい、いちじかんはしります。",
+          "target_sentence_romaji": "isshuukan ni nikai, ichijikan hashirimasu.",
+          "target_sentence_en": "I run for one hour twice a week.",
+          "hint": "Study the structure for 'I run for one hour twice a week.' (isshuukan ni nikai, ichijikan hashirimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-332",
+            "VOCAB-N5-331",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-091-V1",
+            "KANJI-N5-100-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L5-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match real-world expressions (Duration & Frequency (〜時間・〜週間・〜ヶ月・〜年・〜回)):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "一週間に一回",
+              "romaji": "isshuukan ni ikkai",
+              "english": "once a week"
+            },
+            {
+              "id": "p2",
+              "japanese": "三時間働きます",
+              "romaji": "sanjikan hatarakimasu",
+              "english": "work for three hours"
+            },
+            {
+              "id": "p3",
+              "japanese": "少しだけ",
+              "romaji": "sukoshi dake",
+              "english": "just a little"
+            },
+            {
+              "id": "p4",
+              "japanese": "人が多いです",
+              "romaji": "hito ga ooi desu",
+              "english": "There are many people."
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331",
+            "VOCAB-N5-332",
+            "VOCAB-N5-335",
+            "VOCAB-N5-321",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-092-V1",
+            "KANJI-N5-007-V2",
+            "KANJI-N5-100-V1",
+            "KANJI-N5-102-V1",
+            "KANJI-N5-103-V1",
+            "KANJI-N5-104-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L5-03",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say 'I study for two hours.'",
+          "conversational_dialogue": {
+            "scenario": "Study chat",
+            "partner_name": "先生",
+            "partner_speech_surface": "まいにちどのくらいべんきょうしますか。",
+            "partner_speech_kanji": "毎日どのくらい勉強しますか。",
+            "partner_translation": "About how long do you study every day?",
+            "user_role_prompt": "Say 'I study for two hours.'"
+          },
+          "target_sentence_ja": "二時間勉強します。",
+          "target_sentence_kana": "にじかんべんきょうします。",
+          "target_sentence_romaji": "nijikan benkyou shimasu.",
+          "target_sentence_en": "I study for two hours.",
+          "correct_answer": "二時間勉強します。",
+          "options": [
+            "二時間勉強します。",
+            "二時勉強します。",
+            "二回勉強します。",
+            "二時間に勉強します。"
+          ],
+          "distractor_notes": {
+            "二時間に勉強します。": "No に after duration.",
+            "二時勉強します。": "二時 is 2 o'clock.",
+            "二回勉強します。": "二回 means twice, not duration."
+          },
+          "grammar_explanation": "Use 二時間 directly before the verb.",
+          "default_diagnostic": "Use 二時間 directly before the verb.",
+          "hint": "Use 二時間 directly before the verb.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-091-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L5-04",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say 'Three times a week.'",
+          "conversational_dialogue": {
+            "scenario": "Gym chat",
+            "partner_name": "友達",
+            "partner_speech_surface": "いっしゅうかんになんかいはしりますか。",
+            "partner_speech_kanji": "一週間に何回走りますか。",
+            "partner_translation": "How many times a week do you run?",
+            "user_role_prompt": "Say 'Three times a week.'"
+          },
+          "target_sentence_ja": "一週間に三回走ります。",
+          "target_sentence_kana": "いっしゅうかんにさんかいはしります。",
+          "target_sentence_romaji": "isshuukan ni sankai hashirimasu.",
+          "target_sentence_en": "I run three times a week.",
+          "correct_answer": "一週間に三回走ります。",
+          "options": [
+            "三週間に一回走ります。",
+            "一週間に三時間走ります。",
+            "一週間に三回走ります。",
+            "一週間を三回走ります。"
+          ],
+          "distractor_notes": {
+            "一週間を三回走ります。": "Use に after 一週間.",
+            "一週間に三時間走ります。": "That gives hours, not count.",
+            "三週間に一回走ります。": "That means once every 3 weeks."
+          },
+          "grammar_explanation": "一週間に + 三回 + 走ります.",
+          "default_diagnostic": "一週間に + 三回 + 走ります.",
+          "hint": "一週間に + 三回 + 走ります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-332",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-092-V1",
+            "KANJI-N5-100-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L5-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which sentence means 'I stayed for one month'?",
+          "target_sentence_ja": "一ヶ月いました。",
+          "target_sentence_kana": "いっかげついました。",
+          "target_sentence_romaji": "ikkagetsu imashita.",
+          "target_sentence_en": "I stayed for one month.",
+          "correct_answer": "一ヶ月いました。",
+          "options": [
+            "一回いました。",
+            "一月いました。",
+            "一週間いました。",
+            "一ヶ月いました。"
+          ],
+          "distractor_notes": {
+            "一月いました。": "一月 means January.",
+            "一週間いました。": "一週間 is one week.",
+            "一回いました。": "一回 means once."
+          },
+          "grammar_explanation": "One month duration = 一ヶ月 (いっかげつ).",
+          "default_diagnostic": "One month duration = 一ヶ月 (いっかげつ).",
+          "hint": "One month duration = 一ヶ月 (いっかげつ).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L5-06",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say 'Just a little. Wait ten minutes.'",
+          "conversational_dialogue": {
+            "scenario": "Cafe break",
+            "partner_name": "友達",
+            "partner_speech_surface": "いま、いそがしいですか。",
+            "partner_speech_kanji": "今、忙しいですか。",
+            "partner_translation": "Are you busy right now?",
+            "user_role_prompt": "Say 'Just a little. Wait ten minutes.'"
+          },
+          "target_sentence_ja": "少しだけです。十分待ってください。",
+          "target_sentence_kana": "すこしだけです。じゅっぷんまってください。",
+          "target_sentence_romaji": "sukoshi dake desu. juppun matte kudasai.",
+          "target_sentence_en": "Just a little. Please wait ten minutes.",
+          "correct_answer": "少しだけです。十分待ってください。",
+          "options": [
+            "全部です。",
+            "一年に一回です。",
+            "少しだけです。十分待ってください。",
+            "多いです。十分待ってください。"
+          ],
+          "distractor_notes": {
+            "多いです。十分待ってください。": "多い means 'many'.",
+            "全部です。": "全部 means 'all'.",
+            "一年に一回です。": "Off topic."
+          },
+          "grammar_explanation": "Combine 少し + だけ.",
+          "default_diagnostic": "Combine 少し + だけ.",
+          "hint": "Combine 少し + だけ.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-315",
+            "VOCAB-N5-335"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-099-V1",
+            "KANJI-N5-103-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L5-07",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Spot the grammatical error:",
+          "target_sentence_ja": "二時間歩きました。",
+          "target_sentence_kana": "にじかんあるきました。",
+          "target_sentence_romaji": "nijikan arukimashita.",
+          "target_sentence_en": "I walked for two hours.",
+          "correct_answer": "二時間に歩きました。",
+          "options": [
+            "二時間に歩きました。",
+            "二時に歩きました。",
+            "一週間に二回歩きます。",
+            "二時間歩きました。"
+          ],
+          "distractor_notes": {
+            "二時間歩きました。": "Correct.",
+            "二時に歩きました。": "Correct clock time.",
+            "一週間に二回歩きます。": "Correct frequency."
+          },
+          "grammar_explanation": "Duration 二時間 must NOT take に.",
+          "default_diagnostic": "Duration 二時間 must NOT take に.",
+          "hint": "Duration 二時間 must NOT take に.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-331"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-091-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L5-08",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say 'Two years.'",
+          "conversational_dialogue": {
+            "scenario": "Travel chat",
+            "partner_name": "田中",
+            "partner_speech_surface": "にほんになんねんいますか。",
+            "partner_speech_kanji": "日本に何年いますか。",
+            "partner_translation": "How many years have you been in Japan?",
+            "user_role_prompt": "Say 'Two years.'"
+          },
+          "target_sentence_ja": "二年です。",
+          "target_sentence_kana": "にねんです。",
+          "target_sentence_romaji": "ninen desu.",
+          "target_sentence_en": "Two years.",
+          "correct_answer": "二年です。",
+          "options": [
+            "二回です。",
+            "二時間です。",
+            "二週間です。",
+            "二年です。"
+          ],
+          "distractor_notes": {
+            "二時間です。": "Two hours.",
+            "二週間です。": "Two weeks.",
+            "二回です。": "Two times."
+          },
+          "grammar_explanation": "Two years = 二年.",
+          "default_diagnostic": "Two years = 二年.",
+          "hint": "Two years = 二年.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-333"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-091-V1",
+            "KANJI-N5-101-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L5-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Read 一回 correctly:",
+          "target_sentence_ja": "一日に一回飲みます。",
+          "target_sentence_kana": "いちにちにいっかいのみます。",
+          "target_sentence_romaji": "ichinichi ni ikkai nomimasu.",
+          "target_sentence_en": "I drink it once a day.",
+          "correct_answer": "いっかい",
+          "options": [
+            "いちねん",
+            "いちかい",
+            "いちじ",
+            "いっかい"
+          ],
+          "distractor_notes": {
+            "いちかい": "一回 geminates to いっかい.",
+            "いちねん": "One year.",
+            "いちじ": "One o'clock."
+          },
+          "grammar_explanation": "一回 = いっかい.",
+          "default_diagnostic": "一回 = いっかい.",
+          "hint": "一回 = いっかい.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L5-10",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say 'Yes, three times a week.'",
+          "conversational_dialogue": {
+            "scenario": "Library talk",
+            "partner_name": "友達",
+            "partner_speech_surface": "いつもとしょかんでべんきょうしますか。",
+            "partner_speech_kanji": "いつも図書館で勉強しますか。",
+            "partner_translation": "Do you always study at the library?",
+            "user_role_prompt": "Say 'Yes, three times a week.'"
+          },
+          "target_sentence_ja": "はい、一週間に三回行きます。",
+          "target_sentence_kana": "はい、いっしゅうかんにさんかいいきます。",
+          "target_sentence_romaji": "hai, isshuukan ni sankai ikimasu.",
+          "target_sentence_en": "Yes, I go three times a week.",
+          "correct_answer": "はい、一週間に三回行きます。",
+          "options": [
+            "いいえ、一週間に三回行きます。",
+            "はい、一週間に三回行きます。",
+            "はい、三回に一週間行きます。",
+            "はい、一週間三時間です。"
+          ],
+          "distractor_notes": {
+            "はい、三回に一週間行きます。": "Period comes before に.",
+            "はい、一週間三時間です。": "Missing context for frequency.",
+            "いいえ、一週間に三回行きます。": "Contradicts はい."
+          },
+          "grammar_explanation": "一週間に + 三回.",
+          "default_diagnostic": "一週間に + 三回.",
+          "hint": "一週間に + 三回.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-332",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-092-V1",
+            "KANJI-N5-100-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L5-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What does '多い' mean?",
+          "target_sentence_ja": "この店は人が多いです。",
+          "target_sentence_kana": "このみせはひとがおおいです。",
+          "target_sentence_romaji": "kono mise wa hito ga ooi desu.",
+          "target_sentence_en": "This shop has many people.",
+          "correct_answer": "many / crowded",
+          "options": [
+            "expensive",
+            "few / empty",
+            "many / crowded",
+            "cheap"
+          ],
+          "distractor_notes": {
+            "few / empty": "That is 少ない.",
+            "expensive": "That is 高い.",
+            "cheap": "That is 安い."
+          },
+          "grammar_explanation": "多い = おおい = many.",
+          "default_diagnostic": "多い = おおい = many.",
+          "hint": "多い = おおい = many.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-321"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-007-V2",
+            "KANJI-N5-104-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L5-12",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say 'No, I ate only one.'",
+          "conversational_dialogue": {
+            "scenario": "Dinner check",
+            "partner_name": "母",
+            "partner_speech_surface": "けーきをぜんぶたべましたか。",
+            "partner_speech_kanji": "ケーキを全部食べましたか。",
+            "partner_translation": "Did you eat all of the cake?",
+            "user_role_prompt": "Say 'No, I ate only one.'"
+          },
+          "target_sentence_ja": "いいえ、一つだけ食べました。",
+          "target_sentence_kana": "いいえ、ひとつだけたべました。",
+          "target_sentence_romaji": "iie, hitotsu dake tabemashita.",
+          "target_sentence_en": "No, I ate only one.",
+          "correct_answer": "いいえ、一つだけ食べました。",
+          "options": [
+            "はい、一つだけ食べました。",
+            "いいえ、全部食べました。",
+            "いいえ、一回だけ食べました。",
+            "いいえ、一つだけ食べました。"
+          ],
+          "distractor_notes": {
+            "はい、一つだけ食べました。": "Use いいえ to contradict 全部.",
+            "いいえ、全部食べました。": "Contradicts いいえ.",
+            "いいえ、一回だけ食べました。": "一回 means 'once', not 'one piece'."
+          },
+          "grammar_explanation": "一つだけ = only one.",
+          "default_diagnostic": "一つだけ = only one.",
+          "hint": "一つだけ = only one.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-311",
+            "VOCAB-N5-335"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L5-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What does '一ヶ月に六回' mean?",
+          "target_sentence_ja": "一ヶ月に六回映画を見ます。",
+          "target_sentence_kana": "いっかげつにろっかいえいがをみます。",
+          "target_sentence_romaji": "ikkagetsu ni rokkai eiga wo mimasu.",
+          "target_sentence_en": "I watch movies six times a month.",
+          "correct_answer": "six times a month",
+          "options": [
+            "six months",
+            "six times a month",
+            "once in six weeks",
+            "every six months"
+          ],
+          "distractor_notes": {
+            "six months": "Six months is 六ヶ月.",
+            "every six months": "Different meaning.",
+            "once in six weeks": "Wrong unit."
+          },
+          "grammar_explanation": "一ヶ月 (1 month) + に + 六回 (6 times).",
+          "default_diagnostic": "一ヶ月 (1 month) + に + 六回 (6 times).",
+          "hint": "一ヶ月 (1 month) + に + 六回 (6 times).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-095-V1",
+            "KANJI-N5-102-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L5-14",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say 'It takes only ten minutes.'",
+          "conversational_dialogue": {
+            "scenario": "Commute check",
+            "partner_name": "友達",
+            "partner_speech_surface": "えきまでどのくらいかかりますか。",
+            "partner_speech_kanji": "駅までどのくらいかかりますか。",
+            "partner_translation": "About how long does it take to the station?",
+            "user_role_prompt": "Say 'It takes only ten minutes.'"
+          },
+          "target_sentence_ja": "十分だけかかります。",
+          "target_sentence_kana": "じゅっぷんだけかかります。",
+          "target_sentence_romaji": "juppun dake kakarimasu.",
+          "target_sentence_en": "It takes only ten minutes.",
+          "correct_answer": "十分だけかかります。",
+          "options": [
+            "十回かかります。",
+            "十時だけかかります。",
+            "十分にかかります。",
+            "十分だけかかります。"
+          ],
+          "distractor_notes": {
+            "十分にかかります。": "Do not add に after duration.",
+            "十時だけかかります。": "十時 is 10 o'clock.",
+            "十回かかります。": "十回 means ten times."
+          },
+          "grammar_explanation": "Duration + だけ + かかります.",
+          "default_diagnostic": "Duration + だけ + かかります.",
+          "hint": "Duration + だけ + かかります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-335"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-099-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-34-L5-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the right reading of 六回:",
+          "target_sentence_ja": "テストは一年に六回あります。",
+          "target_sentence_kana": "てすとはいちねんにろっかいあります。",
+          "target_sentence_romaji": "tesuto wa ichinen ni rokkai arimasu.",
+          "target_sentence_en": "There are tests six times a year.",
+          "correct_answer": "ろっかい",
+          "options": [
+            "ろくねん",
+            "ろっかい",
+            "ろくかい",
+            "ろくがつ"
+          ],
+          "distractor_notes": {
+            "ろくかい": "Must geminate to ろっかい.",
+            "ろくがつ": "June.",
+            "ろくねん": "Six years."
+          },
+          "grammar_explanation": "六回 = ろっかい.",
+          "default_diagnostic": "六回 = ろっかい.",
+          "hint": "六回 = ろっかい.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-333",
+            "VOCAB-N5-334"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-090-V1",
+            "KANJI-N5-095-V1",
+            "KANJI-N5-101-V1",
+            "KANJI-N5-102-V1"
+          ]
+        }
+      ]
+    }
+  ]
+}

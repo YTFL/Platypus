@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/course_manifest.dart';
 import 'language_adapter.dart';
+import 'romanizer.dart';
 
 /// Built-in 12-language registry plus dynamic adapter lookup for future packs.
 abstract final class LanguageRegistry {
@@ -14,11 +15,11 @@ abstract final class LanguageRegistry {
       scriptCode: 'Jpan',
       isRtl: false,
       status: CourseAvailability.available,
-      courseVersion: '0.1.0',
-      totalNodes: 15,
+      courseVersion: '1.0.0',
+      totalNodes: 75,
       manifestPath: 'japanese/course.json',
       changelog:
-          'Initial JLPT N5 Clusters 1-3 curriculum (15 nodes, 75 lessons, 1,125 screens).',
+          'Complete JLPT N5 75-node curriculum (15 batches, 375 lessons, 5,625 screens) plus 5 Gateway Exams and 1 Full JLPT N5 Mock Exam.',
       accentHex: '#B86F35',
     ),
     CourseCatalogEntry(
@@ -330,9 +331,12 @@ abstract final class LanguageRegistry {
   static LanguageAdapter adapterFor(
     String courseId, {
     CourseCatalogEntry? catalogEntry,
+    Romanizer? romanizer,
   }) {
     final known = _adapters[courseId];
-    if (known != null) return known;
+    if (known != null) {
+      return romanizer != null ? known.withRomanizer(romanizer) : known;
+    }
 
     final language = catalogEntry?.language ?? courseId;
     final code = language.length >= 2
@@ -343,6 +347,7 @@ abstract final class LanguageRegistry {
         : code.substring(0, 1);
 
     return GenericLanguageAdapter(
+      romanizer: romanizer,
       courseId: courseId,
       displayName: language,
       nativeName: catalogEntry?.nativeName ?? language,

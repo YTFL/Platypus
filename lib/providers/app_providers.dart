@@ -6,6 +6,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../core/languages/language_adapter.dart';
 import '../core/languages/language_registry.dart';
+import '../core/languages/romanizer.dart';
 import '../core/storage/hive_boxes.dart';
 import '../models/app_update_model.dart';
 import '../models/course_manifest.dart';
@@ -25,6 +26,7 @@ class PlatypusState {
     this.installedCourses = const {},
     this.activeManifest,
     this.activeNodes = const [],
+    this.activeRomanizer,
     this.activeProgress = const {},
     this.auditLogs = const [],
     this.availableCourseUpdates = const {},
@@ -42,6 +44,7 @@ class PlatypusState {
   final Map<String, InstalledCourseState> installedCourses;
   final CourseManifest? activeManifest;
   final List<CourseNode> activeNodes;
+  final Romanizer? activeRomanizer;
   final Map<String, NodeProgress> activeProgress;
   final List<LessonAuditEntry> auditLogs;
   final Map<String, CourseUpdate> availableCourseUpdates;
@@ -71,7 +74,11 @@ class PlatypusState {
   LanguageAdapter? get activeAdapter {
     final id = activeCourseId;
     if (id == null) return null;
-    return LanguageRegistry.adapterFor(id, catalogEntry: catalogEntryFor(id));
+    return LanguageRegistry.adapterFor(
+      id,
+      catalogEntry: catalogEntryFor(id),
+      romanizer: activeRomanizer,
+    );
   }
 
   CourseCrownSummary get activeCrownSummary =>
@@ -117,6 +124,8 @@ class PlatypusState {
     CourseManifest? activeManifest,
     bool clearActiveManifest = false,
     List<CourseNode>? activeNodes,
+    Romanizer? activeRomanizer,
+    bool clearActiveRomanizer = false,
     Map<String, NodeProgress>? activeProgress,
     List<LessonAuditEntry>? auditLogs,
     Map<String, CourseUpdate>? availableCourseUpdates,
@@ -137,6 +146,9 @@ class PlatypusState {
       activeManifest:
           clearActiveManifest ? null : (activeManifest ?? this.activeManifest),
       activeNodes: activeNodes ?? this.activeNodes,
+      activeRomanizer: clearActiveRomanizer
+          ? null
+          : (activeRomanizer ?? this.activeRomanizer),
       activeProgress: activeProgress ?? this.activeProgress,
       auditLogs: auditLogs ?? this.auditLogs,
       availableCourseUpdates:
@@ -203,12 +215,15 @@ class PlatypusController extends StateNotifier<PlatypusState> {
 
       CourseManifest? manifest;
       List<CourseNode> nodes = const [];
+      Romanizer? romanizer;
       Map<String, NodeProgress> progress = const {};
 
       if (activeId != null && installed.containsKey(activeId)) {
         final course = installed[activeId]!;
         manifest = CourseManifest.fromJson(course.manifestJson);
         nodes = await _packService.loadInstalledNodes(activeId, manifest);
+        romanizer =
+            await _packService.loadInstalledRomanizer(activeId, manifest);
         progress = _fsrsService.syncPrerequisites(
           courseId: activeId,
           nodes: nodes,
@@ -228,6 +243,8 @@ class PlatypusController extends StateNotifier<PlatypusState> {
         activeManifest: manifest,
         clearActiveManifest: manifest == null,
         activeNodes: nodes,
+        activeRomanizer: romanizer,
+        clearActiveRomanizer: romanizer == null,
         activeProgress: progress,
         auditLogs: logs,
       );
@@ -276,6 +293,8 @@ class PlatypusController extends StateNotifier<PlatypusState> {
 
       final manifest = CourseManifest.fromJson(installedState.manifestJson);
       final nodes = await _packService.loadInstalledNodes(courseId, manifest);
+      final romanizer =
+          await _packService.loadInstalledRomanizer(courseId, manifest);
       final progress = _fsrsService.syncPrerequisites(
         courseId: courseId,
         nodes: nodes,
@@ -306,6 +325,7 @@ class PlatypusController extends StateNotifier<PlatypusState> {
         installedCourses: nextInstalled,
         activeManifest: manifest,
         activeNodes: nodes,
+        activeRomanizer: romanizer,
         activeProgress: progress,
         availableCourseUpdates: nextUpdates,
       );
@@ -326,6 +346,8 @@ class PlatypusController extends StateNotifier<PlatypusState> {
 
     final manifest = CourseManifest.fromJson(installed.manifestJson);
     final nodes = await _packService.loadInstalledNodes(courseId, manifest);
+    final romanizer =
+        await _packService.loadInstalledRomanizer(courseId, manifest);
     final progress = _fsrsService.syncPrerequisites(
       courseId: courseId,
       nodes: nodes,
@@ -341,6 +363,7 @@ class PlatypusController extends StateNotifier<PlatypusState> {
       profile: nextProfile,
       activeManifest: manifest,
       activeNodes: nodes,
+      activeRomanizer: romanizer,
       activeProgress: progress,
     );
   }
@@ -367,6 +390,8 @@ class PlatypusController extends StateNotifier<PlatypusState> {
       final manifest = CourseManifest.fromJson(course.manifestJson);
       final nodes =
           await _packService.loadInstalledNodes(nextActiveId, manifest);
+      final romanizer =
+          await _packService.loadInstalledRomanizer(nextActiveId, manifest);
       final progress = _fsrsService.syncPrerequisites(
         courseId: nextActiveId,
         nodes: nodes,
@@ -377,6 +402,7 @@ class PlatypusController extends StateNotifier<PlatypusState> {
         installedCourses: nextInstalled,
         activeManifest: manifest,
         activeNodes: nodes,
+        activeRomanizer: romanizer,
         activeProgress: progress,
         availableCourseUpdates: nextUpdates,
       );
@@ -386,6 +412,7 @@ class PlatypusController extends StateNotifier<PlatypusState> {
         installedCourses: nextInstalled,
         clearActiveManifest: true,
         activeNodes: const [],
+        clearActiveRomanizer: true,
         activeProgress: const {},
         availableCourseUpdates: nextUpdates,
       );
@@ -448,10 +475,15 @@ class PlatypusController extends StateNotifier<PlatypusState> {
 
       CourseManifest? manifest = state.activeManifest;
       List<CourseNode> nodes = state.activeNodes;
+      Romanizer? romanizer = state.activeRomanizer;
       Map<String, NodeProgress> progress = state.activeProgress;
       if (state.activeCourseId == update.courseId) {
         manifest = CourseManifest.fromJson(updatedState.manifestJson);
         nodes = await _packService.loadInstalledNodes(update.courseId, manifest);
+        romanizer = await _packService.loadInstalledRomanizer(
+          update.courseId,
+          manifest,
+        );
         progress = _fsrsService.syncPrerequisites(
           courseId: update.courseId,
           nodes: nodes,
@@ -467,6 +499,7 @@ class PlatypusController extends StateNotifier<PlatypusState> {
         availableCourseUpdates: nextUpdates,
         activeManifest: manifest,
         activeNodes: nodes,
+        activeRomanizer: romanizer,
         activeProgress: progress,
       );
       return true;

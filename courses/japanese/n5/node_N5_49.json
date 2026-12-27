@@ -1,0 +1,3658 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "curriculum_nodes_box",
+  "hive_document_key": "N5-NODE-49",
+  "batch_number": 10,
+  "node_id": "N5-NODE-49",
+  "slug": "competence-and-understanding",
+  "title": "Competence & Understanding (上手・下手・分かる)",
+  "jlpt_level": "N5",
+  "tier_level": 4,
+  "display_order": 49,
+  "is_conversation_milestone_lab": false,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "latin_subtext_config": {
+    "supports_romaji_ruby_overlay": true,
+    "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
+    "default_enabled": true
+  },
+  "prerequisites": [
+    "N5-NODE-48"
+  ],
+  "pacing": {
+    "pedagogical_focus": "Master が (never を) with 上手/下手/分かる, V2 kanji readings (上=じょう, 手=ず, 分=わ), and degree modifiers.",
+    "estimated_completion_minutes": 15,
+    "base_xp_reward": 120,
+    "mastery_threshold_reps": 12,
+    "review_intervals_hours": [
+      4,
+      12,
+      24,
+      72,
+      168
+    ]
+  },
+  "grammar_summary": {
+    "rule_id": "GR-N5-49",
+    "name": "Competence & Understanding with が (上手・下手・分かる)",
+    "syntax_pattern": "[Person] は [Skill / Language] が [上手です / 下手です / 分かります / 分かりません]",
+    "explanation": "Words describing skill or comprehension — 上手 (good at), 下手 (poor at), and 分かります (understand) — ALL mark their object with が, NEVER を! Also note the cultural nuance: say 上手ですね to praise others, and soften your own shortcomings with あまり上手ではありません or あまり分かりません.",
+    "particle_mechanics": "Topic/person takes は; the skill, language, or thing understood takes が (日本語が分かります, 歌が上手です). Remember 上手 and 下手 are na-adjectives, while 分かります is a Group 1 verb."
+  },
+  "core_vocabulary": [
+    {
+      "vocab_id": "VOCAB-N5-481",
+      "surface_text": "じょうず",
+      "kanji": "上手",
+      "romaji": "jouzu",
+      "english": "skillful; good at",
+      "part_of_speech": "na-adjective",
+      "pitch_accent": "3 (nakadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-482",
+      "surface_text": "へた",
+      "kanji": "下手",
+      "romaji": "heta",
+      "english": "unskillful; poor at",
+      "part_of_speech": "na-adjective",
+      "pitch_accent": "2 (odaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-483",
+      "surface_text": "わかります",
+      "kanji": "分かります",
+      "romaji": "wakarimasu",
+      "english": "understand",
+      "part_of_speech": "verb (group 1)",
+      "pitch_accent": "4 (nakadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-484",
+      "surface_text": "かんじ",
+      "kanji": "漢字",
+      "romaji": "kanji",
+      "english": "kanji (Chinese characters)",
+      "part_of_speech": "noun",
+      "pitch_accent": "0 (heiban)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-485",
+      "surface_text": "うた",
+      "kanji": "歌",
+      "romaji": "uta",
+      "english": "song",
+      "part_of_speech": "noun",
+      "pitch_accent": "2 (odaka)"
+    }
+  ],
+  "unlocked_kanji_variants": [
+    {
+      "kanji_id": "KANJI-N5-029",
+      "kanji_char": "上",
+      "stroke_count": 3,
+      "radical": "一",
+      "unlock_node_id": "N5-NODE-49",
+      "variant_id": "KANJI-N5-029-V2",
+      "reading_type": "onyomi",
+      "reading_kana": "じょう",
+      "reading_romaji": "jou",
+      "variant_meaning": "upper, skilled (compound reading)",
+      "unlocked_compound_words": [
+        {
+          "kanji": "上手",
+          "kana": "じょうず",
+          "romaji": "jouzu",
+          "english": "good at",
+          "vocab_id": "VOCAB-N5-481"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-050",
+      "kanji_char": "手",
+      "stroke_count": 4,
+      "radical": "手",
+      "unlock_node_id": "N5-NODE-49",
+      "variant_id": "KANJI-N5-050-V2",
+      "reading_type": "onyomi",
+      "reading_kana": "ず",
+      "reading_romaji": "zu",
+      "variant_meaning": "hand, skill (voiced compound reading)",
+      "unlocked_compound_words": [
+        {
+          "kanji": "上手",
+          "kana": "じょうず",
+          "romaji": "jouzu",
+          "english": "good at",
+          "vocab_id": "VOCAB-N5-481"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-067",
+      "kanji_char": "分",
+      "stroke_count": 4,
+      "radical": "刀",
+      "unlock_node_id": "N5-NODE-49",
+      "variant_id": "KANJI-N5-067-V2",
+      "reading_type": "kunyomi",
+      "reading_kana": "わ.かります",
+      "reading_romaji": "wa.karimasu",
+      "variant_meaning": "understand, distinguish",
+      "unlocked_compound_words": [
+        {
+          "kanji": "分かります",
+          "kana": "わかります",
+          "romaji": "wakarimasu",
+          "english": "understand",
+          "vocab_id": "VOCAB-N5-483"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-144",
+      "kanji_char": "漢",
+      "stroke_count": 13,
+      "radical": "水",
+      "unlock_node_id": "N5-NODE-49",
+      "variant_id": "KANJI-N5-144-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "かん",
+      "reading_romaji": "kan",
+      "variant_meaning": "Han, China",
+      "unlocked_compound_words": [
+        {
+          "kanji": "漢字",
+          "kana": "かんじ",
+          "romaji": "kanji",
+          "english": "kanji",
+          "vocab_id": "VOCAB-N5-484"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-145",
+      "kanji_char": "字",
+      "stroke_count": 6,
+      "radical": "子",
+      "unlock_node_id": "N5-NODE-49",
+      "variant_id": "KANJI-N5-145-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "じ",
+      "reading_romaji": "ji",
+      "variant_meaning": "character, letter",
+      "unlocked_compound_words": [
+        {
+          "kanji": "漢字",
+          "kana": "かんじ",
+          "romaji": "kanji",
+          "english": "kanji",
+          "vocab_id": "VOCAB-N5-484"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-146",
+      "kanji_char": "歌",
+      "stroke_count": 14,
+      "radical": "欠",
+      "unlock_node_id": "N5-NODE-49",
+      "variant_id": "KANJI-N5-146-V1",
+      "reading_type": "kunyomi",
+      "reading_kana": "うた",
+      "reading_romaji": "uta",
+      "variant_meaning": "song",
+      "unlocked_compound_words": [
+        {
+          "kanji": "歌",
+          "kana": "うた",
+          "romaji": "uta",
+          "english": "song",
+          "vocab_id": "VOCAB-N5-485"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    }
+  ],
+  "mistake_loop_config": {
+    "requeue_on_error": true,
+    "show_diagnostic_explanation_on_strike_1_and_2": true,
+    "show_hint_on_strike_1_and_2": true,
+    "solution_reveal_strike_threshold": 3,
+    "requeue_after_solution_reveal": true,
+    "increment_word_accuracy_if_solution_revealed": false
+  },
+  "lessons": [
+    {
+      "lesson_id": "LES-N5-49-L1",
+      "lesson_number": 1,
+      "title": "Skill & Comprehension with が",
+      "modality": "INTRO_RAW_SYNTAX",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [
+        {
+          "vocab_id": "VOCAB-N5-481",
+          "surface_text": "じょうず",
+          "kanji": "上手",
+          "romaji": "jouzu",
+          "english": "skillful; good at",
+          "part_of_speech": "na-adjective",
+          "pitch_accent": "3 (nakadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-482",
+          "surface_text": "へた",
+          "kanji": "下手",
+          "romaji": "heta",
+          "english": "unskillful; poor at",
+          "part_of_speech": "na-adjective",
+          "pitch_accent": "2 (odaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-483",
+          "surface_text": "わかります",
+          "kanji": "分かります",
+          "romaji": "wakarimasu",
+          "english": "understand",
+          "part_of_speech": "verb (group 1)",
+          "pitch_accent": "4 (nakadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-484",
+          "surface_text": "かんじ",
+          "kanji": "漢字",
+          "romaji": "kanji",
+          "english": "kanji (Chinese characters)",
+          "part_of_speech": "noun",
+          "pitch_accent": "0 (heiban)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-485",
+          "surface_text": "うた",
+          "kanji": "歌",
+          "romaji": "uta",
+          "english": "song",
+          "part_of_speech": "noun",
+          "pitch_accent": "2 (odaka)"
+        }
+      ],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-49-L1-01",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-481",
+          "vocab_refs": [
+            "VOCAB-N5-481"
+          ],
+          "headline": "New Word: 上手 (じょうず)",
+          "explanation": "Na-adjective meaning 'skillful; good at'.",
+          "grammar_explanation": "Na-adjective meaning 'skillful; good at'.",
+          "default_diagnostic": "Na-adjective meaning 'skillful; good at'.",
+          "target_sentence_ja": "上手",
+          "target_sentence_kana": "じょうず",
+          "target_sentence_romaji": "jouzu",
+          "target_sentence_en": "skillful; good at",
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L1-02",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-482",
+          "vocab_refs": [
+            "VOCAB-N5-482"
+          ],
+          "headline": "New Word: 下手 (へた)",
+          "explanation": "Na-adjective meaning 'unskillful; poor at'.",
+          "grammar_explanation": "Na-adjective meaning 'unskillful; poor at'.",
+          "default_diagnostic": "Na-adjective meaning 'unskillful; poor at'.",
+          "target_sentence_ja": "下手",
+          "target_sentence_kana": "へた",
+          "target_sentence_romaji": "heta",
+          "target_sentence_en": "unskillful; poor at",
+          "kanji_variant_refs": [
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L1-03",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-483",
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "headline": "New Word: 分かります (わかります)",
+          "explanation": "Verb (group 1) meaning 'understand'.",
+          "grammar_explanation": "Verb (group 1) meaning 'understand'.",
+          "default_diagnostic": "Verb (group 1) meaning 'understand'.",
+          "target_sentence_ja": "分かります",
+          "target_sentence_kana": "わかります",
+          "target_sentence_romaji": "wakarimasu",
+          "target_sentence_en": "understand",
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L1-04",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-484",
+          "vocab_refs": [
+            "VOCAB-N5-484"
+          ],
+          "headline": "New Word: 漢字 (かんじ)",
+          "explanation": "Noun meaning 'kanji (Chinese characters)'.",
+          "grammar_explanation": "Noun meaning 'kanji (Chinese characters)'.",
+          "default_diagnostic": "Noun meaning 'kanji (Chinese characters)'.",
+          "target_sentence_ja": "漢字",
+          "target_sentence_kana": "かんじ",
+          "target_sentence_romaji": "kanji",
+          "target_sentence_en": "kanji (Chinese characters)",
+          "kanji_variant_refs": [
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L1-05",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-485",
+          "vocab_refs": [
+            "VOCAB-N5-485"
+          ],
+          "headline": "New Word: 歌 (うた)",
+          "explanation": "Noun meaning 'song'.",
+          "grammar_explanation": "Noun meaning 'song'.",
+          "default_diagnostic": "Noun meaning 'song'.",
+          "target_sentence_ja": "歌",
+          "target_sentence_kana": "うた",
+          "target_sentence_romaji": "uta",
+          "target_sentence_en": "song",
+          "kanji_variant_refs": [
+            "KANJI-N5-146-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L1-06",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Skill & Understanding: [N] が 上手です / 下手です / 分かります",
+          "explanation": "Mark the skill or language with が — never を! 上手 and 下手 are na-adjectives (上手な人); 分かります is a verb (分かります / 分かりません).",
+          "grammar_explanation": "Mark the skill or language with が — never を! 上手 and 下手 are na-adjectives (上手な人); 分かります is a verb (分かります / 分かりません).",
+          "default_diagnostic": "Mark the skill or language with が — never を! 上手 and 下手 are na-adjectives (上手な人); 分かります is a verb (分かります / 分かりません).",
+          "target_sentence_ja": "田中さんは歌が上手です。",
+          "target_sentence_kana": "たなかさんはうたがじょうずです。",
+          "target_sentence_romaji": "Tanaka-san wa uta ga jouzu desu.",
+          "target_sentence_en": "Tanaka-san is good at singing.",
+          "hint": "Study the structure for 'Tanaka-san is good at singing.' (Tanaka-san wa uta ga jouzu desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481",
+            "VOCAB-N5-485"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2",
+            "KANJI-N5-146-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L1-07",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match key items for Competence & Understanding (上手・下手・分かる):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "上手",
+              "romaji": "jouzu",
+              "english": "good at / skillful"
+            },
+            {
+              "id": "p2",
+              "japanese": "下手",
+              "romaji": "heta",
+              "english": "poor at / unskillful"
+            },
+            {
+              "id": "p3",
+              "japanese": "分かります",
+              "romaji": "wakarimasu",
+              "english": "understand"
+            },
+            {
+              "id": "p4",
+              "japanese": "漢字",
+              "romaji": "kanji",
+              "english": "kanji characters"
+            },
+            {
+              "id": "p5",
+              "japanese": "歌",
+              "romaji": "uta",
+              "english": "song"
+            },
+            {
+              "id": "p6",
+              "japanese": "少し分かります",
+              "romaji": "sukoshi wakarimasu",
+              "english": "understand a little"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483",
+            "VOCAB-N5-481",
+            "VOCAB-N5-482",
+            "VOCAB-N5-484",
+            "VOCAB-N5-485"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2",
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1",
+            "KANJI-N5-146-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L1-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the correct sentence for 'I understand Japanese'.",
+          "target_sentence_ja": "私は日本語が分かります。",
+          "target_sentence_kana": "わたしはにほんごがわかります。",
+          "target_sentence_romaji": "Watashi wa nihongo ga wakarimasu.",
+          "target_sentence_en": "I understand Japanese.",
+          "correct_answer": "日本語が分かります",
+          "options": [
+            "日本語が分かります",
+            "日本語で分かります",
+            "日本語に分かります",
+            "日本語を分かります"
+          ],
+          "distractor_notes": {
+            "日本語を分かります": "Never use を with 分かります.",
+            "日本語に分かります": "Wrong particle.",
+            "日本語で分かります": "Wrong particle."
+          },
+          "grammar_explanation": "Always use が with 分かります.",
+          "default_diagnostic": "Always use が with 分かります.",
+          "hint": "Always use が with 分かります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L1-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you say 'My friend is good at cooking'?",
+          "target_sentence_ja": "友達は料理が上手です。",
+          "target_sentence_kana": "ともだちはりょうりがじょうずです。",
+          "target_sentence_romaji": "Tomodachi wa ryouri ga jouzu desu.",
+          "target_sentence_en": "My friend is good at cooking.",
+          "correct_answer": "料理が上手です",
+          "options": [
+            "料理を上手です",
+            "料理が上手です",
+            "料理が上手いです",
+            "料理が上手なです"
+          ],
+          "distractor_notes": {
+            "料理を上手です": "Never use を with 上手.",
+            "料理が上手なです": "Drop な before です.",
+            "料理が上手いです": "上手 is a na-adjective read じょうず."
+          },
+          "grammar_explanation": "Mark the skill with が before 上手です.",
+          "default_diagnostic": "Mark the skill with が before 上手です.",
+          "hint": "Mark the skill with が before 上手です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-465",
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-140-V1",
+            "KANJI-N5-141-V1",
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L1-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the reading of 上手.",
+          "target_sentence_ja": "マリアさんはテニスが上手です。",
+          "target_sentence_kana": "まりあさんはてにすがじょうずです。",
+          "target_sentence_romaji": "Maria-san wa tenisu ga jouzu desu.",
+          "target_sentence_en": "Maria-san is good at tennis.",
+          "correct_answer": "じょうず (jouzu)",
+          "options": [
+            "かみて (kamite)",
+            "じょうて (joute)",
+            "じょうず (jouzu)",
+            "うえて (uete)"
+          ],
+          "distractor_notes": {
+            "うえて (uete)": "Never read 上手 literally as うえて.",
+            "かみて (kamite)": "Not the meaning 'skillful'.",
+            "じょうて (joute)": "手 is voiced to ず here."
+          },
+          "grammar_explanation": "In 上手, 上 uses V2 (じょう) and 手 uses V2 (ず).",
+          "default_diagnostic": "In 上手, 上 uses V2 (じょう) and 手 uses V2 (ず).",
+          "hint": "In 上手, 上 uses V2 (じょう) and 手 uses V2 (ず).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L1-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the reading of 分 in 分かります.",
+          "target_sentence_ja": "この漢字の意味が分かります。",
+          "target_sentence_kana": "このかんじのいみがわかります。",
+          "target_sentence_romaji": "Kono kanji no imi ga wakarimasu.",
+          "target_sentence_en": "I understand the meaning of this kanji.",
+          "correct_answer": "わ (wa)",
+          "options": [
+            "わ (wa)",
+            "ぶん (bun)",
+            "ぷん (pun)",
+            "ふん (fun)"
+          ],
+          "distractor_notes": {
+            "ふん (fun)": "ふん is the minute counter reading.",
+            "ぷん (pun)": "ぷん is the minute counter reading.",
+            "ぶん (bun)": "Not the verb reading."
+          },
+          "grammar_explanation": "The verb 分かります uses V2 kunyomi reading わ.",
+          "default_diagnostic": "The verb 分かります uses V2 kunyomi reading わ.",
+          "hint": "The verb 分かります uses V2 kunyomi reading わ.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483",
+            "VOCAB-N5-484"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L1-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you say 'I am poor at kanji'?",
+          "target_sentence_ja": "私は漢字が下手です。",
+          "target_sentence_kana": "わたしはかんじがへたです。",
+          "target_sentence_romaji": "Watashi wa kanji ga heta desu.",
+          "target_sentence_en": "I am bad at kanji.",
+          "correct_answer": "漢字が下手です",
+          "options": [
+            "漢字が下手なです",
+            "漢字が下手です",
+            "漢字が上手です",
+            "漢字を下手です"
+          ],
+          "distractor_notes": {
+            "漢字を下手です": "Never use を with 下手.",
+            "漢字が上手です": "Opposite meaning.",
+            "漢字が下手なです": "Drop な before です."
+          },
+          "grammar_explanation": "Use が with 下手です.",
+          "default_diagnostic": "Use が with 下手です.",
+          "hint": "Use が with 下手です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-484",
+            "VOCAB-N5-482"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-050-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L1-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you say 'a person who is good at singing'?",
+          "target_sentence_ja": "歌が上手な人です。",
+          "target_sentence_kana": "うたがじょうずなひとです。",
+          "target_sentence_romaji": "Uta ga jouzu na hito desu.",
+          "target_sentence_en": "They are a person who is good at singing.",
+          "correct_answer": "歌が上手な人",
+          "options": [
+            "歌が上手人",
+            "歌を上手な人",
+            "歌が上手な人",
+            "歌が上手の人"
+          ],
+          "distractor_notes": {
+            "歌を上手な人": "Use が, not を.",
+            "歌が上手の人": "Use な, not の.",
+            "歌が上手人": "Missing な."
+          },
+          "grammar_explanation": "上手 is a na-adjective, so attach な before 人.",
+          "default_diagnostic": "上手 is a na-adjective, so attach な before 人.",
+          "hint": "上手 is a na-adjective, so attach な before 人.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481",
+            "VOCAB-N5-485"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2",
+            "KANJI-N5-146-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L1-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What does 少し分かります mean?",
+          "target_sentence_ja": "英語が少し分かります。",
+          "target_sentence_kana": "えいごがすこしわかります。",
+          "target_sentence_romaji": "Eigo ga sukoshi wakarimasu.",
+          "target_sentence_en": "I understand a little English.",
+          "correct_answer": "understand a little",
+          "options": [
+            "understand very well",
+            "do not understand at all",
+            "understand a lot",
+            "understand a little"
+          ],
+          "distractor_notes": {
+            "understand very well": "That is よく分かります.",
+            "do not understand at all": "That is 全然分かりません.",
+            "understand a lot": "That is たくさん分かります."
+          },
+          "grammar_explanation": "少し means 'a little'.",
+          "default_diagnostic": "少し means 'a little'.",
+          "hint": "少し means 'a little'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L1-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which adverb naturally pairs with affirmative 分かります?",
+          "target_sentence_ja": "日本語がよく分かります。",
+          "target_sentence_kana": "にほんごがよくわかります。",
+          "target_sentence_romaji": "Nihongo ga yoku wakarimasu.",
+          "target_sentence_en": "I understand Japanese well.",
+          "correct_answer": "よく",
+          "options": [
+            "少しも",
+            "全然",
+            "よく",
+            "あまり"
+          ],
+          "distractor_notes": {
+            "あまり": "あまり requires a negative verb.",
+            "全然": "全然 requires a negative verb.",
+            "少しも": "少しも requires a negative verb."
+          },
+          "grammar_explanation": "Use よく with affirmative 分かります ('understand well').",
+          "default_diagnostic": "Use よく with affirmative 分かります ('understand well').",
+          "hint": "Use よく with affirmative 分かります ('understand well').",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-49-L2",
+      "lesson_number": 2,
+      "title": "Negative Ability & あまり分かりません",
+      "modality": "POLARITY_VARIATION",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-49-L2-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Negative Competence & Softening with あまり",
+          "explanation": "Negate 上手/下手 as na-adjectives (上手ではありません) and 分かります as a verb (分かりません). Use あまり or 全然 with negative verbs and adjectives!",
+          "grammar_explanation": "Negate 上手/下手 as na-adjectives (上手ではありません) and 分かります as a verb (分かりません). Use あまり or 全然 with negative verbs and adjectives!",
+          "default_diagnostic": "Negate 上手/下手 as na-adjectives (上手ではありません) and 分かります as a verb (分かりません). Use あまり or 全然 with negative verbs and adjectives!",
+          "target_sentence_ja": "漢字はあまり分かりません。",
+          "target_sentence_kana": "かんじはあまりわかりません。",
+          "target_sentence_romaji": "Kanji wa amari wakarimasen.",
+          "target_sentence_en": "I don't understand kanji very well.",
+          "hint": "Study the structure for 'I don't understand kanji very well.' (Kanji wa amari wakarimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-484"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L2-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match positive and negative forms (Competence & Understanding (上手・下手・分かる)):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "分かります",
+              "romaji": "wakarimasu",
+              "english": "understand"
+            },
+            {
+              "id": "p2",
+              "japanese": "分かりません",
+              "romaji": "wakarimasen",
+              "english": "do not understand"
+            },
+            {
+              "id": "p3",
+              "japanese": "あまり分かりません",
+              "romaji": "amari wakarimasen",
+              "english": "do not understand well"
+            },
+            {
+              "id": "p4",
+              "japanese": "上手です",
+              "romaji": "jouzu desu",
+              "english": "am good at"
+            },
+            {
+              "id": "p5",
+              "japanese": "上手ではありません",
+              "romaji": "jouzu dewa arimasen",
+              "english": "am not good at"
+            },
+            {
+              "id": "p6",
+              "japanese": "よく分かります",
+              "romaji": "yoku wakarimasu",
+              "english": "understand well"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483",
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2",
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L2-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I do not understand English very well'.",
+          "target_sentence_ja": "英語はあまり分かりません。",
+          "target_sentence_kana": "えいごはあまりわかりません。",
+          "target_sentence_romaji": "Eigo wa amari wakarimasen.",
+          "target_sentence_en": "I do not understand English very well.",
+          "correct_answer": "あまり分かりません",
+          "options": [
+            "あまり分かりませんでした",
+            "あまり分かります",
+            "あまり分かりません",
+            "よく分かりません"
+          ],
+          "distractor_notes": {
+            "あまり分かります": "あまり requires negative.",
+            "あまり分かりませんでした": "That is past tense.",
+            "よく分かりません": "Use あまり, not よく, with 分かりません."
+          },
+          "grammar_explanation": "Pair あまり with 分かりません.",
+          "default_diagnostic": "Pair あまり with 分かりません.",
+          "hint": "Pair あまり with 分かりません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L2-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the polite negative of 上手です.",
+          "target_sentence_ja": "私は歌が上手ではありません。",
+          "target_sentence_kana": "わたしはうたがじょうずではありません。",
+          "target_sentence_romaji": "Watashi wa uta ga jouzu dewa arimasen.",
+          "target_sentence_en": "I am not good at singing.",
+          "correct_answer": "上手ではありません",
+          "options": [
+            "上手ではありません",
+            "上手くないです",
+            "上手なではありません",
+            "上手ません"
+          ],
+          "distractor_notes": {
+            "上手くないです": "上手 is a na-adjective.",
+            "上手ません": "上手 is not a verb.",
+            "上手なではありません": "Drop な before ではありません."
+          },
+          "grammar_explanation": "Negate 上手 with ではありません.",
+          "default_diagnostic": "Negate 上手 with ではありません.",
+          "hint": "Negate 上手 with ではありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481",
+            "VOCAB-N5-485"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2",
+            "KANJI-N5-146-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L2-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I did not understand that question'.",
+          "target_sentence_ja": "その質問が分かりませんでした。",
+          "target_sentence_kana": "そのしつもんがわかりませんでした。",
+          "target_sentence_romaji": "Sono shitsumon ga wakarimasen deshita.",
+          "target_sentence_en": "I did not understand that question.",
+          "correct_answer": "分かりませんでした",
+          "options": [
+            "分かりました",
+            "分かりません",
+            "分かっています",
+            "分かりませんでした"
+          ],
+          "distractor_notes": {
+            "分かりません": "Needs past tense.",
+            "分かりました": "Affirmative past.",
+            "分かっています": "Incorrect form."
+          },
+          "grammar_explanation": "Use 分かりませんでした for past negative.",
+          "default_diagnostic": "Use 分かりませんでした for past negative.",
+          "hint": "Use 分かりませんでした for past negative.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L2-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I don't understand kanji at all'.",
+          "target_sentence_ja": "漢字が全然分かりません。",
+          "target_sentence_kana": "かんじがぜんぜんわかりません。",
+          "target_sentence_romaji": "Kanji ga zenzen wakarimasen.",
+          "target_sentence_en": "I do not understand kanji at all.",
+          "correct_answer": "全然分かりません",
+          "options": [
+            "全然上手ではありません",
+            "よく分かりません",
+            "全然分かりません",
+            "全然分かります"
+          ],
+          "distractor_notes": {
+            "全然分かります": "全然 requires negative.",
+            "よく分かりません": "Unnatural; use あまり or 全然.",
+            "全然上手ではありません": "Means 'not good at all', not 'understand'."
+          },
+          "grammar_explanation": "Pair 全然 with negative 分かりません.",
+          "default_diagnostic": "Pair 全然 with negative 分かりません.",
+          "hint": "Pair 全然 with negative 分かりません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-484"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L2-07",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I am not very good at sports'.",
+          "target_sentence_ja": "スポーツはあまり上手ではありません。",
+          "target_sentence_kana": "すぽーつはあまりじょうずではありません。",
+          "target_sentence_romaji": "Supootsu wa amari jouzu dewa arimasen.",
+          "target_sentence_en": "I am not very good at sports.",
+          "correct_answer": "あまり上手ではありません",
+          "options": [
+            "あまり上手くないです",
+            "とても上手ではありません",
+            "あまり上手です",
+            "あまり上手ではありません"
+          ],
+          "distractor_notes": {
+            "あまり上手です": "あまり requires negative.",
+            "あまり上手くないです": "上手 is a na-adjective.",
+            "とても上手ではありません": "Use あまり with negatives."
+          },
+          "grammar_explanation": "Pair あまり with 上手ではありません.",
+          "default_diagnostic": "Pair あまり with 上手ではありません.",
+          "hint": "Pair あまり with 上手ではありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-464",
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L2-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I understood the teacher's explanation'.",
+          "target_sentence_ja": "先生の話が分かりました。",
+          "target_sentence_kana": "せんせいのはなしがわかりました。",
+          "target_sentence_romaji": "Sensei no hanashi ga wakarimashita.",
+          "target_sentence_en": "I understood the teacher's talk.",
+          "correct_answer": "分かりました",
+          "options": [
+            "分かりません",
+            "分かります",
+            "分かりませんでした",
+            "分かりました"
+          ],
+          "distractor_notes": {
+            "分かりませんでした": "Negative past.",
+            "分かります": "Present tense.",
+            "分かりません": "Present negative."
+          },
+          "grammar_explanation": "Past affirmative of 分かります is 分かりました.",
+          "default_diagnostic": "Past affirmative of 分かります is 分かりました.",
+          "hint": "Past affirmative of 分かります is 分かりました.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L2-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I am not bad at cooking'.",
+          "target_sentence_ja": "料理は下手ではありません。",
+          "target_sentence_kana": "りょうりはへたではありません。",
+          "target_sentence_romaji": "Ryouri wa heta dewa arimasen.",
+          "target_sentence_en": "I am not bad at cooking.",
+          "correct_answer": "下手ではありません",
+          "options": [
+            "下手ません",
+            "下手でした",
+            "下手くないです",
+            "下手ではありません"
+          ],
+          "distractor_notes": {
+            "下手くないです": "下手 is a na-adjective.",
+            "下手ません": "下手 is not a verb.",
+            "下手でした": "Past affirmative."
+          },
+          "grammar_explanation": "Negate 下手 with ではありません.",
+          "default_diagnostic": "Negate 下手 with ではありません.",
+          "hint": "Negate 下手 with ではありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-465",
+            "VOCAB-N5-482"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-140-V1",
+            "KANJI-N5-141-V1",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L2-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I didn't understand well yesterday'.",
+          "target_sentence_ja": "昨日はあまり分かりませんでした。",
+          "target_sentence_kana": "きのうはあまりわかりませんでした。",
+          "target_sentence_romaji": "Kinou wa amari wakarimasen deshita.",
+          "target_sentence_en": "Yesterday I did not understand very well.",
+          "correct_answer": "あまり分かりませんでした",
+          "options": [
+            "よく分かりました",
+            "あまり分かりませんでした",
+            "あまり分かりました",
+            "あまり分かりません"
+          ],
+          "distractor_notes": {
+            "あまり分かりません": "昨日 requires past tense.",
+            "あまり分かりました": "あまり requires negative.",
+            "よく分かりました": "Opposite meaning."
+          },
+          "grammar_explanation": "Use あまり分かりませんでした for past negative.",
+          "default_diagnostic": "Use あまり分かりませんでした for past negative.",
+          "hint": "Use あまり分かりませんでした for past negative.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L2-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'My sister is not good at drawing'.",
+          "target_sentence_ja": "姉は絵が上手ではありません。",
+          "target_sentence_kana": "あねはえがじょうずではありません。",
+          "target_sentence_romaji": "Ane wa e ga jouzu dewa arimasen.",
+          "target_sentence_en": "My older sister is not good at drawing.",
+          "correct_answer": "上手ではありません",
+          "options": [
+            "上手なではありません",
+            "上手でした",
+            "上手くないです",
+            "上手ではありません"
+          ],
+          "distractor_notes": {
+            "上手くないです": "上手 is a na-adjective.",
+            "上手でした": "Past affirmative.",
+            "上手なではありません": "Drop な."
+          },
+          "grammar_explanation": "Use 上手ではありません.",
+          "default_diagnostic": "Use 上手ではありません.",
+          "hint": "Use 上手ではありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L2-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Contrast: 'I understand hiragana, but I don't understand kanji'.",
+          "target_sentence_ja": "ひらがなは分かりますが、漢字は分かりません。",
+          "target_sentence_kana": "ひらがなはわかりますが、かんじはわかりません。",
+          "target_sentence_romaji": "Hiragana wa wakarimasu ga, kanji wa wakarimasen.",
+          "target_sentence_en": "I understand hiragana, but I don't understand kanji.",
+          "correct_answer": "漢字は分かりません",
+          "options": [
+            "漢字は分かりません",
+            "漢字を分かりません",
+            "漢字は分かりませんでした",
+            "漢字は分かります"
+          ],
+          "distractor_notes": {
+            "漢字を分かりません": "Never use を with 分かります.",
+            "漢字は分かります": "Affirmative.",
+            "漢字は分かりませんでした": "Past tense."
+          },
+          "grammar_explanation": "Use は for contrast and 分かりません.",
+          "default_diagnostic": "Use は for contrast and 分かりません.",
+          "hint": "Use は for contrast and 分かりません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483",
+            "VOCAB-N5-484"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L2-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I am not very good at soccer'.",
+          "target_sentence_ja": "サッカーはあまり上手ではありません。",
+          "target_sentence_kana": "さっかーはあまりじょうずではありません。",
+          "target_sentence_romaji": "Sakkaa wa amari jouzu dewa arimasen.",
+          "target_sentence_en": "I am not very good at soccer.",
+          "correct_answer": "あまり上手ではありません",
+          "options": [
+            "あまり上手くないです",
+            "とても上手です",
+            "あまり上手です",
+            "あまり上手ではありません"
+          ],
+          "distractor_notes": {
+            "あまり上手です": "Needs negative.",
+            "あまり上手くないです": "Wrong conjugation.",
+            "とても上手です": "Opposite meaning."
+          },
+          "grammar_explanation": "Use あまり + 上手ではありません.",
+          "default_diagnostic": "Use あまり + 上手ではありません.",
+          "hint": "Use あまり + 上手ではありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L2-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I don't understand this song'.",
+          "target_sentence_ja": "この歌が分かりません。",
+          "target_sentence_kana": "このうたがわかりません。",
+          "target_sentence_romaji": "Kono uta ga wakarimasen.",
+          "target_sentence_en": "I do not understand this song.",
+          "correct_answer": "この歌が分かりません",
+          "options": [
+            "この歌が分かりません",
+            "この歌を分かりません",
+            "この歌が分かります",
+            "この歌が上手ではありません"
+          ],
+          "distractor_notes": {
+            "この歌を分かりません": "Never use を with 分かります.",
+            "この歌が上手ではありません": "Different meaning.",
+            "この歌が分かります": "Affirmative."
+          },
+          "grammar_explanation": "Use が with 分かりません.",
+          "default_diagnostic": "Use が with 分かりません.",
+          "hint": "Use が with 分かりません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-485"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-146-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L2-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I was not good at tennis before'.",
+          "target_sentence_ja": "前はテニスが上手ではありませんでした。",
+          "target_sentence_kana": "まえはてにすがじょうずではありませんでした。",
+          "target_sentence_romaji": "Mae wa tenisu ga jouzu dewa arimasen deshita.",
+          "target_sentence_en": "Before, I was not good at tennis.",
+          "correct_answer": "上手ではありませんでした",
+          "options": [
+            "上手ではありませんでした",
+            "上手ありませんでした",
+            "上手くないでした",
+            "上手ではありません"
+          ],
+          "distractor_notes": {
+            "上手ありませんでした": "Missing ではない/では.",
+            "上手くないでした": "Wrong conjugation.",
+            "上手ではありません": "Missing past marker."
+          },
+          "grammar_explanation": "Past negative of 上手 is 上手ではありませんでした.",
+          "default_diagnostic": "Past negative of 上手 is 上手ではありませんでした.",
+          "hint": "Past negative of 上手 is 上手ではありませんでした.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-49-L3",
+      "lesson_number": 3,
+      "title": "Assembling Competence Sentences",
+      "modality": "SYNTACTIC_ASSEMBLY",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-49-L3-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Word Order for Competence & Understanding",
+          "explanation": "Place the skill/language with が right before 上手/下手/分かります.",
+          "grammar_explanation": "Place the skill/language with が right before 上手/下手/分かります.",
+          "default_diagnostic": "Place the skill/language with が right before 上手/下手/分かります.",
+          "target_sentence_ja": "私は英語が分かります。",
+          "target_sentence_kana": "わたしはえいごがわかります。",
+          "target_sentence_romaji": "Watashi wa eigo ga wakarimasu.",
+          "target_sentence_en": "I understand English.",
+          "hint": "Study the structure for 'I understand English.' (Watashi wa eigo ga wakarimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L3-02",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I understand Japanese.'",
+          "target_sentence_ja": "私は日本語が分かります。",
+          "target_sentence_kana": "わたしはにほんごがわかります。",
+          "target_sentence_romaji": "Watashi wa nihongo ga wakarimasu.",
+          "target_sentence_en": "I understand Japanese.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "日本語"
+            },
+            {
+              "id": "t4",
+              "text": "が"
+            },
+            {
+              "id": "t5",
+              "text": "分かります"
+            },
+            {
+              "id": "t6",
+              "text": "を"
+            },
+            {
+              "id": "t7",
+              "text": "に"
+            },
+            {
+              "id": "t8",
+              "text": "僕"
+            },
+            {
+              "id": "t9",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t8",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t9",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は日本語が分かります",
+            "私 は 日本語 が 分かります",
+            "私は日本語が分かります。",
+            "私 は 日本語 が 分かります。",
+            "僕は日本語が分かります",
+            "僕 は 日本語 が 分かります",
+            "僕は日本語が分かります。",
+            "僕 は 日本語 が 分かります。",
+            "俺は日本語が分かります",
+            "俺 は 日本語 が 分かります",
+            "俺は日本語が分かります。",
+            "俺 は 日本語 が 分かります。"
+          ],
+          "grammar_explanation": "Use が before 分かります.",
+          "default_diagnostic": "Use が before 分かります.",
+          "hint": "Use が before 分かります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L3-03",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'Tanaka-san is good at singing.'",
+          "target_sentence_ja": "田中さんは歌が上手です。",
+          "target_sentence_kana": "たなかさんはうたがじょうずです。",
+          "target_sentence_romaji": "Tanaka-san wa uta ga jouzu desu.",
+          "target_sentence_en": "Tanaka-san is good at singing.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "田中"
+            },
+            {
+              "id": "t2",
+              "text": "さん"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "歌"
+            },
+            {
+              "id": "t5",
+              "text": "が"
+            },
+            {
+              "id": "t6",
+              "text": "上手"
+            },
+            {
+              "id": "t7",
+              "text": "です"
+            },
+            {
+              "id": "t8",
+              "text": "を"
+            },
+            {
+              "id": "t9",
+              "text": "な"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "田中さんは歌が上手です",
+            "田中 さん は 歌 が 上手 です",
+            "田中さんは歌が上手です。",
+            "田中 さん は 歌 が 上手 です。"
+          ],
+          "grammar_explanation": "Split 田中 and さん atomically.",
+          "default_diagnostic": "Split 田中 and さん atomically.",
+          "hint": "Split 田中 and さん atomically.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481",
+            "VOCAB-N5-485"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2",
+            "KANJI-N5-146-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L3-04",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I am poor at kanji.'",
+          "target_sentence_ja": "私は漢字が下手です。",
+          "target_sentence_kana": "わたしはかんじがへたです。",
+          "target_sentence_romaji": "Watashi wa kanji ga heta desu.",
+          "target_sentence_en": "I am poor at kanji.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "漢字"
+            },
+            {
+              "id": "t4",
+              "text": "が"
+            },
+            {
+              "id": "t5",
+              "text": "下手"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            },
+            {
+              "id": "t7",
+              "text": "を"
+            },
+            {
+              "id": "t8",
+              "text": "上手"
+            },
+            {
+              "id": "t9",
+              "text": "僕"
+            },
+            {
+              "id": "t10",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t9",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t10",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は漢字が下手です",
+            "私 は 漢字 が 下手 です",
+            "私は漢字が下手です。",
+            "私 は 漢字 が 下手 です。",
+            "僕は漢字が下手です",
+            "僕 は 漢字 が 下手 です",
+            "僕は漢字が下手です。",
+            "僕 は 漢字 が 下手 です。",
+            "俺は漢字が下手です",
+            "俺 は 漢字 が 下手 です",
+            "俺は漢字が下手です。",
+            "俺 は 漢字 が 下手 です。"
+          ],
+          "grammar_explanation": "Use が before 下手です.",
+          "default_diagnostic": "Use が before 下手です.",
+          "hint": "Use が before 下手です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-484",
+            "VOCAB-N5-482"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-050-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L3-05",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I don't understand kanji very well.'",
+          "target_sentence_ja": "私は漢字があまり分かりません。",
+          "target_sentence_kana": "わたしはかんじがあまりわかりません。",
+          "target_sentence_romaji": "Watashi wa kanji ga amari wakarimasen.",
+          "target_sentence_en": "I do not understand kanji very well.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "漢字"
+            },
+            {
+              "id": "t4",
+              "text": "が"
+            },
+            {
+              "id": "t5",
+              "text": "あまり"
+            },
+            {
+              "id": "t6",
+              "text": "分かりません"
+            },
+            {
+              "id": "t7",
+              "text": "よく"
+            },
+            {
+              "id": "t8",
+              "text": "を"
+            },
+            {
+              "id": "t9",
+              "text": "僕"
+            },
+            {
+              "id": "t10",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t9",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t10",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は漢字があまり分かりません",
+            "私 は 漢字 が あまり 分かりません",
+            "私は漢字があまり分かりません。",
+            "私 は 漢字 が あまり 分かりません。",
+            "僕は漢字があまり分かりません",
+            "僕 は 漢字 が あまり 分かりません",
+            "僕は漢字があまり分かりません。",
+            "僕 は 漢字 が あまり 分かりません。",
+            "俺は漢字があまり分かりません",
+            "俺 は 漢字 が あまり 分かりません",
+            "俺は漢字があまり分かりません。",
+            "俺 は 漢字 が あまり 分かりません。"
+          ],
+          "grammar_explanation": "Pair あまり with 分かりません.",
+          "default_diagnostic": "Pair あまり with 分かりません.",
+          "hint": "Pair あまり with 分かりません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-484"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L3-06",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I understand English a little.'",
+          "target_sentence_ja": "英語が少し分かります。",
+          "target_sentence_kana": "えいごがすこしわかります。",
+          "target_sentence_romaji": "Eigo ga sukoshi wakarimasu.",
+          "target_sentence_en": "I understand English a little.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "英語"
+            },
+            {
+              "id": "t2",
+              "text": "が"
+            },
+            {
+              "id": "t3",
+              "text": "少し"
+            },
+            {
+              "id": "t4",
+              "text": "分かります"
+            },
+            {
+              "id": "t5",
+              "text": "を"
+            },
+            {
+              "id": "t6",
+              "text": "あまり"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "英語が少し分かります",
+            "英語 が 少し 分かります",
+            "英語が少し分かります。",
+            "英語 が 少し 分かります。"
+          ],
+          "grammar_explanation": "Use 少し with affirmative 分かります.",
+          "default_diagnostic": "Use 少し with affirmative 分かります.",
+          "hint": "Use 少し with affirmative 分かります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L3-07",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'My mother is good at cooking.'",
+          "target_sentence_ja": "母は料理が上手です。",
+          "target_sentence_kana": "はははりょうりがじょうずです。",
+          "target_sentence_romaji": "Haha wa ryouri ga jouzu desu.",
+          "target_sentence_en": "My mother is good at cooking.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "母"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "料理"
+            },
+            {
+              "id": "t4",
+              "text": "が"
+            },
+            {
+              "id": "t5",
+              "text": "上手"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            },
+            {
+              "id": "t7",
+              "text": "を"
+            },
+            {
+              "id": "t8",
+              "text": "下手"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "母は料理が上手です",
+            "母 は 料理 が 上手 です",
+            "母は料理が上手です。",
+            "母 は 料理 が 上手 です。"
+          ],
+          "grammar_explanation": "Use が before 上手です.",
+          "default_diagnostic": "Use が before 上手です.",
+          "hint": "Use が before 上手です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-465",
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-140-V1",
+            "KANJI-N5-141-V1",
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L3-08",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I understand Japanese well.'",
+          "target_sentence_ja": "私は日本語がよく分かります。",
+          "target_sentence_kana": "わたしはにほんごがよくわかります。",
+          "target_sentence_romaji": "Watashi wa nihongo ga yoku wakarimasu.",
+          "target_sentence_en": "I understand Japanese well.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "日本語"
+            },
+            {
+              "id": "t4",
+              "text": "が"
+            },
+            {
+              "id": "t5",
+              "text": "よく"
+            },
+            {
+              "id": "t6",
+              "text": "分かります"
+            },
+            {
+              "id": "t7",
+              "text": "あまり"
+            },
+            {
+              "id": "t8",
+              "text": "を"
+            },
+            {
+              "id": "t9",
+              "text": "僕"
+            },
+            {
+              "id": "t10",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t9",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t10",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は日本語がよく分かります",
+            "私 は 日本語 が よく 分かります",
+            "私は日本語がよく分かります。",
+            "私 は 日本語 が よく 分かります。",
+            "僕は日本語がよく分かります",
+            "僕 は 日本語 が よく 分かります",
+            "僕は日本語がよく分かります。",
+            "僕 は 日本語 が よく 分かります。",
+            "俺は日本語がよく分かります",
+            "俺 は 日本語 が よく 分かります",
+            "俺は日本語がよく分かります。",
+            "俺 は 日本語 が よく 分かります。"
+          ],
+          "grammar_explanation": "Pair よく with affirmative 分かります.",
+          "default_diagnostic": "Pair よく with affirmative 分かります.",
+          "hint": "Pair よく with affirmative 分かります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L3-09",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'He is a person who is good at sports.'",
+          "target_sentence_ja": "スポーツが上手な人です。",
+          "target_sentence_kana": "すぽーつがじょうずなひとです。",
+          "target_sentence_romaji": "Supootsu ga jouzu na hito desu.",
+          "target_sentence_en": "He is a person who is good at sports.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "スポーツ"
+            },
+            {
+              "id": "t2",
+              "text": "が"
+            },
+            {
+              "id": "t3",
+              "text": "上手"
+            },
+            {
+              "id": "t4",
+              "text": "な"
+            },
+            {
+              "id": "t5",
+              "text": "人"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            },
+            {
+              "id": "t7",
+              "text": "を"
+            },
+            {
+              "id": "t8",
+              "text": "の"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "スポーツが上手な人です",
+            "スポーツ が 上手 な 人 です",
+            "スポーツが上手な人です。",
+            "スポーツ が 上手 な 人 です。"
+          ],
+          "grammar_explanation": "Connect 上手 to 人 with な.",
+          "default_diagnostic": "Connect 上手 to 人 with な.",
+          "hint": "Connect 上手 to 人 with な.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-464",
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L3-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I do not understand the meaning of this kanji.'",
+          "target_sentence_ja": "この漢字の意味が分かりません。",
+          "target_sentence_kana": "このかんじのいみがわかりません。",
+          "target_sentence_romaji": "Kono kanji no imi ga wakarimasen.",
+          "target_sentence_en": "I do not understand the meaning of this kanji.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "この"
+            },
+            {
+              "id": "t2",
+              "text": "漢字"
+            },
+            {
+              "id": "t3",
+              "text": "の"
+            },
+            {
+              "id": "t4",
+              "text": "意味"
+            },
+            {
+              "id": "t5",
+              "text": "が"
+            },
+            {
+              "id": "t6",
+              "text": "分かりません"
+            },
+            {
+              "id": "t7",
+              "text": "を"
+            },
+            {
+              "id": "t8",
+              "text": "に"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "この漢字の意味が分かりません",
+            "この 漢字 の 意味 が 分かりません",
+            "この漢字の意味が分かりません。",
+            "この 漢字 の 意味 が 分かりません。"
+          ],
+          "grammar_explanation": "Use の between 漢字 and 意味, then が.",
+          "default_diagnostic": "Use の between 漢字 and 意味, then が.",
+          "hint": "Use の between 漢字 and 意味, then が.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-484"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L3-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I am not very good at tennis.'",
+          "target_sentence_ja": "テニスはあまり上手ではありません。",
+          "target_sentence_kana": "てにすはあまりじょうずではありません。",
+          "target_sentence_romaji": "Tenisu wa amari jouzu dewa arimasen.",
+          "target_sentence_en": "I am not very good at tennis.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "テニス"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "あまり"
+            },
+            {
+              "id": "t4",
+              "text": "上手"
+            },
+            {
+              "id": "t5",
+              "text": "ではありません"
+            },
+            {
+              "id": "t6",
+              "text": "くない"
+            },
+            {
+              "id": "t7",
+              "text": "よく"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "テニスはあまり上手ではありません",
+            "テニス は あまり 上手 ではありません",
+            "テニスはあまり上手ではありません。",
+            "テニス は あまり 上手 ではありません。"
+          ],
+          "grammar_explanation": "Negate 上手 with ではありません.",
+          "default_diagnostic": "Negate 上手 with ではありません.",
+          "hint": "Negate 上手 with ではありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L3-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'My brother is good at soccer.'",
+          "target_sentence_ja": "兄はサッカーが上手です。",
+          "target_sentence_kana": "あにはさっかーがじょうずです。",
+          "target_sentence_romaji": "Ani wa sakkaa ga jouzu desu.",
+          "target_sentence_en": "My older brother is good at soccer.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "兄"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "サッカー"
+            },
+            {
+              "id": "t4",
+              "text": "が"
+            },
+            {
+              "id": "t5",
+              "text": "上手"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            },
+            {
+              "id": "t7",
+              "text": "を"
+            },
+            {
+              "id": "t8",
+              "text": "に"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "兄はサッカーが上手です",
+            "兄 は サッカー が 上手 です",
+            "兄はサッカーが上手です。",
+            "兄 は サッカー が 上手 です。"
+          ],
+          "grammar_explanation": "Use が before 上手です.",
+          "default_diagnostic": "Use が before 上手です.",
+          "hint": "Use が before 上手です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L3-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I understood your song.'",
+          "target_sentence_ja": "あなたの歌が分かりました。",
+          "target_sentence_kana": "あなたのうたがわかりました。",
+          "target_sentence_romaji": "Anata no uta ga wakarimashita.",
+          "target_sentence_en": "I understood your song.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "あなた"
+            },
+            {
+              "id": "t2",
+              "text": "の"
+            },
+            {
+              "id": "t3",
+              "text": "歌"
+            },
+            {
+              "id": "t4",
+              "text": "が"
+            },
+            {
+              "id": "t5",
+              "text": "分かりました"
+            },
+            {
+              "id": "t6",
+              "text": "を"
+            },
+            {
+              "id": "t7",
+              "text": "に"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "あなたの歌が分かりました",
+            "あなた の 歌 が 分かりました",
+            "あなたの歌が分かりました。",
+            "あなた の 歌 が 分かりました。"
+          ],
+          "grammar_explanation": "Use 分かりました for past understanding.",
+          "default_diagnostic": "Use 分かりました for past understanding.",
+          "hint": "Use 分かりました for past understanding.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-485"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-146-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L3-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'I am not bad at cooking.'",
+          "target_sentence_ja": "料理は下手ではありません。",
+          "target_sentence_kana": "りょうりはへたではありません。",
+          "target_sentence_romaji": "Ryouri wa heta dewa arimasen.",
+          "target_sentence_en": "I am not bad at cooking.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "料理"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "下手"
+            },
+            {
+              "id": "t4",
+              "text": "ではありません"
+            },
+            {
+              "id": "t5",
+              "text": "くない"
+            },
+            {
+              "id": "t6",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "料理は下手ではありません",
+            "料理 は 下手 ではありません",
+            "料理は下手ではありません。",
+            "料理 は 下手 ではありません。"
+          ],
+          "grammar_explanation": "Negate 下手 with ではありません.",
+          "default_diagnostic": "Negate 下手 with ではありません.",
+          "hint": "Negate 下手 with ではありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-465",
+            "VOCAB-N5-482"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-140-V1",
+            "KANJI-N5-141-V1",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L3-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Build: 'Do you understand Chinese?'",
+          "target_sentence_ja": "中国語が分かりますか。",
+          "target_sentence_kana": "ちゅうごくごがわかりますか。",
+          "target_sentence_romaji": "Chuugokugo ga wakarimasu ka.",
+          "target_sentence_en": "Do you understand Chinese?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "中国語"
+            },
+            {
+              "id": "t2",
+              "text": "が"
+            },
+            {
+              "id": "t3",
+              "text": "分かります"
+            },
+            {
+              "id": "t4",
+              "text": "か"
+            },
+            {
+              "id": "t5",
+              "text": "を"
+            },
+            {
+              "id": "t6",
+              "text": "に"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "中国語が分かりますか",
+            "中国語 が 分かります か",
+            "中国語が分かりますか。",
+            "中国語 が 分かります か。"
+          ],
+          "grammar_explanation": "Use が before 分かりますか.",
+          "default_diagnostic": "Use が before 分かりますか.",
+          "hint": "Use が before 分かりますか.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-49-L4",
+      "lesson_number": 4,
+      "title": "Choosing が vs を & Degree Modifiers",
+      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-49-L4-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Particle & Adverb Discrimination with Ability",
+          "explanation": "Always choose が (never を) before 上手/下手/分かります. Pair よく/少し with affirmative, あまり/全然 with negative.",
+          "grammar_explanation": "Always choose が (never を) before 上手/下手/分かります. Pair よく/少し with affirmative, あまり/全然 with negative.",
+          "default_diagnostic": "Always choose が (never を) before 上手/下手/分かります. Pair よく/少し with affirmative, あまり/全然 with negative.",
+          "target_sentence_ja": "私は漢字が少し分かります。",
+          "target_sentence_kana": "わたしはかんじがすこしわかります。",
+          "target_sentence_romaji": "Watashi wa kanji ga sukoshi wakarimasu.",
+          "target_sentence_en": "I understand a little kanji.",
+          "hint": "Study the structure for 'I understand a little kanji.' (Watashi wa kanji ga sukoshi wakarimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483",
+            "VOCAB-N5-484"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L4-02",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the marker before 分かります.",
+          "sentence_with_blank": "私は日本語[___]分かります。",
+          "target_sentence_ja": "私は日本語が分かります。",
+          "target_sentence_kana": "わたしはにほんごがわかります。",
+          "target_sentence_romaji": "Watashi wa nihongo ga wakarimasu.",
+          "target_sentence_en": "I understand Japanese.",
+          "correct_answer": "が",
+          "options": [
+            "を",
+            "で",
+            "に",
+            "が"
+          ],
+          "distractor_notes": {
+            "を": "Never use を with 分かります.",
+            "に": "Incorrect particle.",
+            "で": "Incorrect particle."
+          },
+          "grammar_explanation": "分かります takes が.",
+          "default_diagnostic": "分かります takes が.",
+          "hint": "分かります takes が.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L4-03",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the marker before 上手.",
+          "sentence_with_blank": "田中さんは料理[___]上手です。",
+          "target_sentence_ja": "田中さんは料理が上手です。",
+          "target_sentence_kana": "たなかさんはりょうりがじょうずです。",
+          "target_sentence_romaji": "Tanaka-san wa ryouri ga jouzu desu.",
+          "target_sentence_en": "Tanaka-san is good at cooking.",
+          "correct_answer": "が",
+          "options": [
+            "で",
+            "へ",
+            "を",
+            "が"
+          ],
+          "distractor_notes": {
+            "を": "Never use を with 上手.",
+            "で": "Incorrect particle.",
+            "へ": "Directional only."
+          },
+          "grammar_explanation": "上手 takes が.",
+          "default_diagnostic": "上手 takes が.",
+          "hint": "上手 takes が.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-465",
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-140-V1",
+            "KANJI-N5-141-V1",
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L4-04",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the marker before 下手.",
+          "sentence_with_blank": "私は歌[___]下手です。",
+          "target_sentence_ja": "私は歌が下手です。",
+          "target_sentence_kana": "わたしはうたがへたです。",
+          "target_sentence_romaji": "Watashi wa uta ga heta desu.",
+          "target_sentence_en": "I am poor at singing.",
+          "correct_answer": "が",
+          "options": [
+            "が",
+            "を",
+            "と",
+            "に"
+          ],
+          "distractor_notes": {
+            "を": "Never use を with 下手.",
+            "に": "Incorrect particle.",
+            "と": "Incorrect particle."
+          },
+          "grammar_explanation": "下手 takes が.",
+          "default_diagnostic": "下手 takes が.",
+          "hint": "下手 takes が.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-482",
+            "VOCAB-N5-485"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-050-V2",
+            "KANJI-N5-146-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L4-05",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the connector before 人.",
+          "sentence_with_blank": "英語が上手[___]人ですね。",
+          "target_sentence_ja": "英語が上手な人ですね。",
+          "target_sentence_kana": "えいごがじょうずなひとですね。",
+          "target_sentence_romaji": "Eigo ga jouzu na hito desu ne.",
+          "target_sentence_en": "They are a person who is good at English.",
+          "correct_answer": "な",
+          "options": [
+            "な",
+            "が",
+            "を",
+            "の"
+          ],
+          "distractor_notes": {
+            "の": "Use な, not の.",
+            "が": "Wrong connector.",
+            "を": "Wrong connector."
+          },
+          "grammar_explanation": "上手 is a na-adjective → な before noun.",
+          "default_diagnostic": "上手 is a na-adjective → な before noun.",
+          "hint": "上手 is a na-adjective → な before noun.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L4-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the adverb for negative.",
+          "sentence_with_blank": "漢字は[___]分かりません。",
+          "target_sentence_ja": "漢字はあまり分かりません。",
+          "target_sentence_kana": "かんじはあまりわかりません。",
+          "target_sentence_romaji": "Kanji wa amari wakarimasen.",
+          "target_sentence_en": "I do not understand kanji very well.",
+          "correct_answer": "あまり",
+          "options": [
+            "よく",
+            "とても",
+            "たくさん",
+            "あまり"
+          ],
+          "distractor_notes": {
+            "よく": "よく is for affirmative.",
+            "とても": "とても is for affirmative.",
+            "たくさん": "Unnatural with negative."
+          },
+          "grammar_explanation": "Pair あまり with 分かりません.",
+          "default_diagnostic": "Pair あまり with 分かりません.",
+          "hint": "Pair あまり with 分かりません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-484"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L4-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the adverb for affirmative.",
+          "sentence_with_blank": "先生の日本語が[___]分かります。",
+          "target_sentence_ja": "先生の日本語がよく分かります。",
+          "target_sentence_kana": "せんせいのにほんごがよくわかります。",
+          "target_sentence_romaji": "Sensei no nihongo ga yoku wakarimasu.",
+          "target_sentence_en": "I understand the teacher's Japanese well.",
+          "correct_answer": "よく",
+          "options": [
+            "あまり",
+            "まだ",
+            "よく",
+            "全然"
+          ],
+          "distractor_notes": {
+            "あまり": "あまり requires negative.",
+            "全然": "全然 requires negative.",
+            "まだ": "まだ means 'still/not yet'."
+          },
+          "grammar_explanation": "Use よく with affirmative 分かります.",
+          "default_diagnostic": "Use よく with affirmative 分かります.",
+          "hint": "Use よく with affirmative 分かります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L4-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the negative copula.",
+          "sentence_with_blank": "私はスポーツが上手[___]。",
+          "target_sentence_ja": "私はスポーツが上手ではありません。",
+          "target_sentence_kana": "わたしはすぽーつがじょうずではありません。",
+          "target_sentence_romaji": "Watashi wa supootsu ga jouzu dewa arimasen.",
+          "target_sentence_en": "I am not good at sports.",
+          "correct_answer": "ではありません",
+          "options": [
+            "ではありません",
+            "ません",
+            "でした",
+            "くないです"
+          ],
+          "distractor_notes": {
+            "くないです": "上手 is a na-adjective.",
+            "ません": "Not a verb.",
+            "でした": "Past affirmative."
+          },
+          "grammar_explanation": "Negate 上手 with ではありません.",
+          "default_diagnostic": "Negate 上手 with ではありません.",
+          "hint": "Negate 上手 with ではありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-464",
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L4-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the word meaning 'kanji'.",
+          "sentence_with_blank": "この[___]の読み方が分かりません。",
+          "target_sentence_ja": "この漢字の読み方が分かりません。",
+          "target_sentence_kana": "このかんじのよみかたがわかりません。",
+          "target_sentence_romaji": "Kono kanji no yomikata ga wakarimasen.",
+          "target_sentence_en": "I don't know how to read this kanji.",
+          "correct_answer": "漢字",
+          "options": [
+            "料理",
+            "歌",
+            "漢字",
+            "旅行"
+          ],
+          "distractor_notes": {
+            "歌": "歌 means song.",
+            "料理": "料理 means cooking.",
+            "旅行": "旅行 means travel."
+          },
+          "grammar_explanation": "漢字 means Chinese characters.",
+          "default_diagnostic": "漢字 means Chinese characters.",
+          "hint": "漢字 means Chinese characters.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-484"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L4-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the word meaning 'song'.",
+          "sentence_with_blank": "この[___]が好きです。",
+          "target_sentence_ja": "この歌が好きです。",
+          "target_sentence_kana": "このうたがすきです。",
+          "target_sentence_romaji": "Kono uta ga suki desu.",
+          "target_sentence_en": "I like this song.",
+          "correct_answer": "歌",
+          "options": [
+            "旅行",
+            "買い物",
+            "歌",
+            "漢字"
+          ],
+          "distractor_notes": {
+            "漢字": "漢字 means kanji.",
+            "旅行": "旅行 means travel.",
+            "買い物": "買い物 means shopping."
+          },
+          "grammar_explanation": "歌 means song.",
+          "default_diagnostic": "歌 means song.",
+          "hint": "歌 means song.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-461",
+            "VOCAB-N5-485"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-138-V1",
+            "KANJI-N5-146-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L4-11",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the past negative verb.",
+          "sentence_with_blank": "その質問が[___]。",
+          "target_sentence_ja": "その質問が分かりませんでした。",
+          "target_sentence_kana": "そのしつもんがわかりませんでした。",
+          "target_sentence_romaji": "Sono shitsumon ga wakarimasen deshita.",
+          "target_sentence_en": "I did not understand that question.",
+          "correct_answer": "分かりませんでした",
+          "options": [
+            "分かりませんでした",
+            "分かりました",
+            "上手ではありません",
+            "分かりません"
+          ],
+          "distractor_notes": {
+            "分かりません": "Past context.",
+            "分かりました": "Affirmative past.",
+            "上手ではありません": "Different meaning."
+          },
+          "grammar_explanation": "Past negative of 分かります is 分かりませんでした.",
+          "default_diagnostic": "Past negative of 分かります is 分かりませんでした.",
+          "hint": "Past negative of 分かります is 分かりませんでした.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L4-12",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the contrastive particle.",
+          "sentence_with_blank": "ひらがなは分かりますが、漢字[___]分かりません。",
+          "target_sentence_ja": "ひらがなは分かりますが、漢字は分かりません。",
+          "target_sentence_kana": "ひらがなはわかりますが、かんじはわかりません。",
+          "target_sentence_romaji": "Hiragana wa wakarimasu ga, kanji wa wakarimasen.",
+          "target_sentence_en": "I understand hiragana, but not kanji.",
+          "correct_answer": "は",
+          "options": [
+            "で",
+            "は",
+            "に",
+            "を"
+          ],
+          "distractor_notes": {
+            "を": "Never use を with 分かります.",
+            "に": "Incorrect particle.",
+            "で": "Incorrect particle."
+          },
+          "grammar_explanation": "は highlights the contrast.",
+          "default_diagnostic": "は highlights the contrast.",
+          "hint": "は highlights the contrast.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483",
+            "VOCAB-N5-484"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L4-13",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the degree adverb.",
+          "sentence_with_blank": "英語が[___]分かります。",
+          "target_sentence_ja": "英語が少し分かります。",
+          "target_sentence_kana": "えいごがすこしわかります。",
+          "target_sentence_romaji": "Eigo ga sukoshi wakarimasu.",
+          "target_sentence_en": "I understand a little English.",
+          "correct_answer": "少し",
+          "options": [
+            "まだ",
+            "あまり",
+            "少し",
+            "全然"
+          ],
+          "distractor_notes": {
+            "全然": "全然 requires negative.",
+            "あまり": "あまり requires negative.",
+            "まだ": "Not a degree adverb."
+          },
+          "grammar_explanation": "Use 少し with affirmative 分かります.",
+          "default_diagnostic": "Use 少し with affirmative 分かります.",
+          "hint": "Use 少し with affirmative 分かります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L4-14",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the marker after 漢字.",
+          "sentence_with_blank": "漢字[___]意味が分かりますか。",
+          "target_sentence_ja": "漢字の意味が分かりますか。",
+          "target_sentence_kana": "かんじのいみがわかりますか。",
+          "target_sentence_romaji": "Kanji no imi ga wakarimasu ka.",
+          "target_sentence_en": "Do you understand the meaning of kanji?",
+          "correct_answer": "の",
+          "options": [
+            "の",
+            "な",
+            "が",
+            "を"
+          ],
+          "distractor_notes": {
+            "な": "漢字 is a noun.",
+            "を": "Wrong particle.",
+            "が": "Use の to link noun to noun."
+          },
+          "grammar_explanation": "Link 漢字 and 意味 with の.",
+          "default_diagnostic": "Link 漢字 and 意味 with の.",
+          "hint": "Link 漢字 and 意味 with の.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483",
+            "VOCAB-N5-484"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L4-15",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the adverb for total negation.",
+          "sentence_with_blank": "難しい漢字が[___]分かりません。",
+          "target_sentence_ja": "難しい漢字が全然分かりません。",
+          "target_sentence_kana": "むずかしいかんじがぜんぜんわかりません。",
+          "target_sentence_romaji": "Muzukashii kanji ga zenzen wakarimasen.",
+          "target_sentence_en": "I do not understand difficult kanji at all.",
+          "correct_answer": "全然",
+          "options": [
+            "全然",
+            "とても",
+            "少し",
+            "よく"
+          ],
+          "distractor_notes": {
+            "よく": "よく is affirmative.",
+            "少し": "少し is affirmative.",
+            "とても": "とても is affirmative."
+          },
+          "grammar_explanation": "全然 pairs with negative 分かりません.",
+          "default_diagnostic": "全然 pairs with negative 分かりません.",
+          "hint": "全然 pairs with negative 分かりません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-484"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-49-L5",
+      "lesson_number": 5,
+      "title": "Compliments, Languages & Kanji Study",
+      "modality": "MASTERY_CHALLENGE",
+      "xp_reward": 30,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-49-L5-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Natural Compliments & Humble Replies",
+          "explanation": "Praise others with 上手ですね; reply humbly with いいえ、まだまだです or あまり上手ではありません.",
+          "grammar_explanation": "Praise others with 上手ですね; reply humbly with いいえ、まだまだです or あまり上手ではありません.",
+          "default_diagnostic": "Praise others with 上手ですね; reply humbly with いいえ、まだまだです or あまり上手ではありません.",
+          "target_sentence_ja": "日本語が上手ですね。",
+          "target_sentence_kana": "にほんごがじょうずですね。",
+          "target_sentence_romaji": "Nihongo ga jouzu desu ne.",
+          "target_sentence_en": "Your Japanese is very good, isn't it?",
+          "hint": "Study the structure for 'Your Japanese is very good, isn't it?' (Nihongo ga jouzu desu ne.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L5-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match real-world expressions (Competence & Understanding (上手・下手・分かる)):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "歌が上手ですね",
+              "romaji": "uta ga jouzu desu ne",
+              "english": "you're good at singing"
+            },
+            {
+              "id": "p2",
+              "japanese": "よく分かります",
+              "romaji": "yoku wakarimasu",
+              "english": "understand well"
+            },
+            {
+              "id": "p3",
+              "japanese": "少し分かります",
+              "romaji": "sukoshi wakarimasu",
+              "english": "understand a little"
+            },
+            {
+              "id": "p4",
+              "japanese": "あまり分かりません",
+              "romaji": "amari wakarimasen",
+              "english": "don't understand well"
+            },
+            {
+              "id": "p5",
+              "japanese": "漢字が下手です",
+              "romaji": "kanji ga heta desu",
+              "english": "poor at kanji"
+            },
+            {
+              "id": "p6",
+              "japanese": "分かりました",
+              "romaji": "wakarimashita",
+              "english": "understood / got it"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483",
+            "VOCAB-N5-481",
+            "VOCAB-N5-482",
+            "VOCAB-N5-484",
+            "VOCAB-N5-485"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2",
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1",
+            "KANJI-N5-146-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L5-03",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Reply humbly that it is not that good yet.",
+          "conversational_dialogue": {
+            "scenario": "Japanese compliment",
+            "partner_name": "田中",
+            "partner_speech_surface": "にほんごがとてもじょうずですね。",
+            "partner_speech_kanji": "日本語がとても上手ですね。",
+            "partner_translation": "Your Japanese is very good!",
+            "user_role_prompt": "Reply humbly that it is not that good yet."
+          },
+          "target_sentence_ja": "いいえ、あまり上手ではありません。",
+          "target_sentence_kana": "いいえ、あまりじょうずではありません。",
+          "target_sentence_romaji": "Iie, amari jouzu dewa arimasen.",
+          "target_sentence_en": "No, I am not very good at it.",
+          "correct_answer": "いいえ、あまり上手ではありません。",
+          "options": [
+            "いいえ、あまり上手ではありません。",
+            "いいえ、とても上手です。",
+            "はい、とても上手です。",
+            "いいえ、上手くないです。"
+          ],
+          "distractor_notes": {
+            "いいえ、とても上手です。": "Contradicts いいえ.",
+            "いいえ、上手くないです。": "上手 is a na-adjective.",
+            "はい、とても上手です。": "Too boastful in Japanese culture."
+          },
+          "grammar_explanation": "Use いいえ、あまり上手ではありません。",
+          "default_diagnostic": "Use いいえ、あまり上手ではありません。",
+          "hint": "Use いいえ、あまり上手ではありません。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L5-04",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say yes, you understand it well.",
+          "conversational_dialogue": {
+            "scenario": "In class",
+            "partner_name": "先生",
+            "partner_speech_surface": "このかんじがわかりますか。",
+            "partner_speech_kanji": "この漢字が分かりますか。",
+            "partner_translation": "Do you understand this kanji?",
+            "user_role_prompt": "Say yes, you understand it well."
+          },
+          "target_sentence_ja": "はい、よく分かります。",
+          "target_sentence_kana": "はい、よくわかります。",
+          "target_sentence_romaji": "Hai, yoku wakarimasu.",
+          "target_sentence_en": "Yes, I understand it well.",
+          "correct_answer": "はい、よく分かります。",
+          "options": [
+            "はい、よく分かります。",
+            "はい、あまり分かります。",
+            "いいえ、よく分かります。",
+            "はい、よく分かりません。"
+          ],
+          "distractor_notes": {
+            "はい、あまり分かります。": "あまり requires negative.",
+            "はい、よく分かりません。": "Contradicts はい.",
+            "いいえ、よく分かります。": "Contradicts いいえ."
+          },
+          "grammar_explanation": "Pair よく with 分かります.",
+          "default_diagnostic": "Pair よく with 分かります.",
+          "hint": "Pair よく with 分かります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L5-05",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say you are poor at cooking.",
+          "conversational_dialogue": {
+            "scenario": "Talking about skills",
+            "partner_name": "リサ",
+            "partner_speech_surface": "りょうりがじょうずですか。",
+            "partner_speech_kanji": "料理が上手ですか。",
+            "partner_translation": "Are you good at cooking?",
+            "user_role_prompt": "Say you are poor at cooking."
+          },
+          "target_sentence_ja": "いいえ、下手です。",
+          "target_sentence_kana": "いいえ、へたです。",
+          "target_sentence_romaji": "Iie, heta desu.",
+          "target_sentence_en": "No, I am poor at it.",
+          "correct_answer": "いいえ、下手です。",
+          "options": [
+            "はい、下手です。",
+            "いいえ、上手です。",
+            "いいえ、下手なです。",
+            "いいえ、下手です。"
+          ],
+          "distractor_notes": {
+            "はい、下手です。": "Odd with はい.",
+            "いいえ、上手です。": "Contradicts いいえ.",
+            "いいえ、下手なです。": "Drop な before です."
+          },
+          "grammar_explanation": "Use 下手です without な.",
+          "default_diagnostic": "Use 下手です without な.",
+          "hint": "Use 下手です without な.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-482"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L5-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which sentence is grammatically CORRECT?",
+          "target_sentence_ja": "私は英語が分かります。",
+          "target_sentence_kana": "わたしはえいごがわかります。",
+          "target_sentence_romaji": "Watashi wa eigo ga wakarimasu.",
+          "target_sentence_en": "I understand English.",
+          "correct_answer": "私は英語が分かります。",
+          "options": [
+            "私は英語が分かります。",
+            "私は英語に分かります。",
+            "私は英語が上手ます。",
+            "私は英語を分かります。"
+          ],
+          "distractor_notes": {
+            "私は英語を分かります。": "Never use を with 分かります.",
+            "私は英語に分かります。": "Wrong particle.",
+            "私は英語が上手ます。": "Invalid verb form."
+          },
+          "grammar_explanation": "Always use が with 分かります.",
+          "default_diagnostic": "Always use が with 分かります.",
+          "hint": "Always use が with 分かります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L5-07",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Confirm you understood.",
+          "conversational_dialogue": {
+            "scenario": "After instructions",
+            "partner_name": "ケン",
+            "partner_speech_surface": "えきのばしょがわかりましたか。",
+            "partner_speech_kanji": "駅の場所が分かりましたか。",
+            "partner_translation": "Did you understand where the station is?",
+            "user_role_prompt": "Confirm you understood."
+          },
+          "target_sentence_ja": "はい、分かりました。",
+          "target_sentence_kana": "はい、わかりました。",
+          "target_sentence_romaji": "Hai, wakarimashita.",
+          "target_sentence_en": "Yes, I understood.",
+          "correct_answer": "はい、分かりました。",
+          "options": [
+            "はい、分かりました。",
+            "いいえ、分かりました。",
+            "はい、分かりませんでした。",
+            "はい、上手でした。"
+          ],
+          "distractor_notes": {
+            "はい、分かりませんでした。": "Negative past.",
+            "いいえ、分かりました。": "Contradicts いいえ.",
+            "はい、上手でした。": "Wrong word."
+          },
+          "grammar_explanation": "Use はい、分かりました。",
+          "default_diagnostic": "Use はい、分かりました。",
+          "hint": "Use はい、分かりました。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L5-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How is 上手 read?",
+          "target_sentence_ja": "姉は歌が上手です。",
+          "target_sentence_kana": "あねはうたがじょうずです。",
+          "target_sentence_romaji": "Ane wa uta ga jouzu desu.",
+          "target_sentence_en": "My sister is good at singing.",
+          "correct_answer": "じょうず",
+          "options": [
+            "かみて",
+            "うえて",
+            "じょうず",
+            "じょうて"
+          ],
+          "distractor_notes": {
+            "うえて": "Incorrect literal reading.",
+            "かみて": "Wrong reading.",
+            "じょうて": "手 voices to ず here."
+          },
+          "grammar_explanation": "上=じょう (V2), 手=ず (V2).",
+          "default_diagnostic": "上=じょう (V2), 手=ず (V2).",
+          "hint": "上=じょう (V2), 手=ず (V2).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481",
+            "VOCAB-N5-485"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2",
+            "KANJI-N5-146-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L5-09",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say you understand a little.",
+          "conversational_dialogue": {
+            "scenario": "Checking language skills",
+            "partner_name": "スミス",
+            "partner_speech_surface": "ちゅうごくごがわかりますか。",
+            "partner_speech_kanji": "中国語が分かりますか。",
+            "partner_translation": "Do you understand Chinese?",
+            "user_role_prompt": "Say you understand a little."
+          },
+          "target_sentence_ja": "はい、少し分かります。",
+          "target_sentence_kana": "はい、すこしわかります。",
+          "target_sentence_romaji": "Hai, sukoshi wakarimasu.",
+          "target_sentence_en": "Yes, I understand a little.",
+          "correct_answer": "はい、少し分かります。",
+          "options": [
+            "はい、少し分かります。",
+            "はい、全然分かります。",
+            "はい、少し分かりません。",
+            "いいえ、少し分かります。"
+          ],
+          "distractor_notes": {
+            "はい、全然分かります。": "全然 needs negative.",
+            "いいえ、少し分かります。": "Contradicts いいえ.",
+            "はい、少し分かりません。": "Usually affirmative with 少し."
+          },
+          "grammar_explanation": "Use 少し分かります.",
+          "default_diagnostic": "Use 少し分かります.",
+          "hint": "Use 少し分かります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-483"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L5-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which phrase means 'not good at all at singing'?",
+          "target_sentence_ja": "歌が全然上手ではありません。",
+          "target_sentence_kana": "うたがぜんぜんじょうずではありません。",
+          "target_sentence_romaji": "Uta ga zenzen jouzu dewa arimasen.",
+          "target_sentence_en": "I am not good at singing at all.",
+          "correct_answer": "全然上手ではありません",
+          "options": [
+            "全然上手です",
+            "全然上手ではありません",
+            "全然上手くないです",
+            "よく上手ではありません"
+          ],
+          "distractor_notes": {
+            "全然上手です": "全然 needs negative.",
+            "全然上手くないです": "上手 is a na-adjective.",
+            "よく上手ではありません": "Use 全然/あまり with negatives."
+          },
+          "grammar_explanation": "Pair 全然 with 上手ではありません.",
+          "default_diagnostic": "Pair 全然 with 上手ではありません.",
+          "hint": "Pair 全然 with 上手ではありません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481",
+            "VOCAB-N5-485"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2",
+            "KANJI-N5-146-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L5-11",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say no, he does not understand kanji at all.",
+          "conversational_dialogue": {
+            "scenario": "Asking about a friend",
+            "partner_name": "マリア",
+            "partner_speech_surface": "とむさんはかんじがわかりますか。",
+            "partner_speech_kanji": "トムさんは漢字が分かりますか。",
+            "partner_translation": "Does Tom understand kanji?",
+            "user_role_prompt": "Say no, he does not understand kanji at all."
+          },
+          "target_sentence_ja": "いいえ、全然分かりません。",
+          "target_sentence_kana": "いいえ、ぜんぜんわかりません。",
+          "target_sentence_romaji": "Iie, zenzen wakarimasen.",
+          "target_sentence_en": "No, he doesn't understand at all.",
+          "correct_answer": "いいえ、全然分かりません。",
+          "options": [
+            "いいえ、全然分かりません。",
+            "はい、全然分かりません。",
+            "いいえ、よく分かりません。",
+            "いいえ、全然分かります。"
+          ],
+          "distractor_notes": {
+            "いいえ、よく分かりません。": "Use 全然 for 'not at all'.",
+            "はい、全然分かりません。": "Contradicts はい.",
+            "いいえ、全然分かります。": "全然 needs negative."
+          },
+          "grammar_explanation": "Use 全然分かりません.",
+          "default_diagnostic": "Use 全然分かりません.",
+          "hint": "Use 全然分かりません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L5-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'She is good at tennis'.",
+          "target_sentence_ja": "彼女はテニスが上手です。",
+          "target_sentence_kana": "かのじょはてにすがじょうずです。",
+          "target_sentence_romaji": "Kanojo wa tenisu ga jouzu desu.",
+          "target_sentence_en": "She is good at tennis.",
+          "correct_answer": "テニスが上手です",
+          "options": [
+            "テニスが上手です",
+            "テニスが上手なです",
+            "テニスを上手です",
+            "テニスに上手です"
+          ],
+          "distractor_notes": {
+            "テニスを上手です": "Never use を with 上手.",
+            "テニスが上手なです": "Drop な before です.",
+            "テニスに上手です": "Wrong particle."
+          },
+          "grammar_explanation": "Use が before 上手です.",
+          "default_diagnostic": "Use が before 上手です.",
+          "hint": "Use が before 上手です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L5-13",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say you don't know it very well.",
+          "conversational_dialogue": {
+            "scenario": "Karaoke night",
+            "partner_name": "ユキ",
+            "partner_speech_surface": "そのうたがわかりますか。",
+            "partner_speech_kanji": "その歌が分かりますか。",
+            "partner_translation": "Do you know/understand that song?",
+            "user_role_prompt": "Say you don't know it very well."
+          },
+          "target_sentence_ja": "あまり分かりません。",
+          "target_sentence_kana": "あまりわかりません。",
+          "target_sentence_romaji": "Amari wakarimasen.",
+          "target_sentence_en": "I do not understand it very well.",
+          "correct_answer": "あまり分かりません。",
+          "options": [
+            "あまり上手です。",
+            "よく分かりません。",
+            "あまり分かります。",
+            "あまり分かりません。"
+          ],
+          "distractor_notes": {
+            "あまり分かります。": "あまり needs negative.",
+            "よく分かりません。": "Use あまり.",
+            "あまり上手です。": "Wrong word and polarity."
+          },
+          "grammar_explanation": "Use あまり分かりません.",
+          "default_diagnostic": "Use あまり分かりません.",
+          "hint": "Use あまり分かりません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L5-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Pick the correct phrase for 'a friend who is good at cooking'.",
+          "target_sentence_ja": "料理が上手な友達です。",
+          "target_sentence_kana": "りょうりがじょうずなともだちです。",
+          "target_sentence_romaji": "Ryouri ga jouzu na tomodachi desu.",
+          "target_sentence_en": "They are a friend who is good at cooking.",
+          "correct_answer": "料理が上手な友達",
+          "options": [
+            "料理を上手な友達",
+            "料理が上手友達",
+            "料理が上手な友達",
+            "料理が上手の友達"
+          ],
+          "distractor_notes": {
+            "料理を上手な友達": "Use が, not を.",
+            "料理が上手の友達": "Use な, not の.",
+            "料理が上手友達": "Missing な."
+          },
+          "grammar_explanation": "Use が before 上手 and な before 友達.",
+          "default_diagnostic": "Use が before 上手 and な before 友達.",
+          "hint": "Use が before 上手 and な before 友達.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-465",
+            "VOCAB-N5-481"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-140-V1",
+            "KANJI-N5-141-V1",
+            "KANJI-N5-029-V2",
+            "KANJI-N5-050-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-49-L5-15",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Agree and say you still don't understand kanji very well.",
+          "conversational_dialogue": {
+            "scenario": "Encouraging a friend",
+            "partner_name": "トム",
+            "partner_speech_surface": "にほんごのべんきょうはむずかしいですね。",
+            "partner_speech_kanji": "日本語の勉強は難しいですね。",
+            "partner_translation": "Studying Japanese is difficult, isn't it?",
+            "user_role_prompt": "Agree and say you still don't understand kanji very well."
+          },
+          "target_sentence_ja": "そうですね。漢字はまだあまり分かりません。",
+          "target_sentence_kana": "そうですね。かんじはまだあまりわかりません。",
+          "target_sentence_romaji": "Sou desu ne. Kanji wa mada amari wakarimasen.",
+          "target_sentence_en": "Yes, that's right. I still don't understand kanji very well.",
+          "correct_answer": "そうですね。漢字はまだあまり分かりません。",
+          "options": [
+            "そうですね。漢字はまだよく分かりません。",
+            "そうですね。漢字はまだあまり分かりません。",
+            "そうですね。漢字はまだあまり分かります。",
+            "そうですね。漢字をまだあまり分かりません。"
+          ],
+          "distractor_notes": {
+            "そうですね。漢字をまだあまり分かりません。": "Never use を with 分かります.",
+            "そうですね。漢字はまだよく分かりません。": "Use あまり with negative.",
+            "そうですね。漢字はまだあまり分かります。": "あまり needs negative."
+          },
+          "grammar_explanation": "Pair まだあまり with 分かりません.",
+          "default_diagnostic": "Pair まだあまり with 分かりません.",
+          "hint": "Pair まだあまり with 分かりません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-484"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V2",
+            "KANJI-N5-144-V1",
+            "KANJI-N5-145-V1"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,716 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "exams_box",
+  "hive_document_key": "GW-N5-05",
+  "exam_id": "GW-N5-05",
+  "exam_type": "gateway_checkpoint",
+  "title": "Gateway Exam 05: Plain Forms, Potential & Fluency",
+  "jlpt_level": "N5",
+  "unlocks_after_node": "N5-NODE-75",
+  "scope_nodes": "N5-NODE-61–N5-NODE-75",
+  "time_limit_minutes": 35,
+  "pass_threshold_percent": 80,
+  "total_questions": 45,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "sections": [
+    {
+      "section_id": "sec1",
+      "title": "nai-Form & Obligation (12)",
+      "questions": [
+        {
+          "question_id": "GW-N5-05-Q01",
+          "subtype": "nai_obligation",
+          "node_ref": "N5-NODE-61",
+          "prompt_ja": "「買います」のない形はどれですか。",
+          "prompt_kana": "かいますのないけいはどれですか。",
+          "options": [
+            "買あない",
+            "買ない",
+            "買わない",
+            "買いない"
+          ],
+          "correct_answer": "買わない",
+          "explanation": "Godan う -> わない."
+        },
+        {
+          "question_id": "GW-N5-05-Q02",
+          "subtype": "nai_obligation",
+          "node_ref": "N5-NODE-61",
+          "prompt_ja": "「あります」のない形はどれですか。",
+          "prompt_kana": "ありますのないけいはどれですか。",
+          "options": [
+            "ない",
+            "あらない",
+            "あない",
+            "ありない"
+          ],
+          "correct_answer": "ない",
+          "explanation": "Irregular: ある -> ない."
+        },
+        {
+          "question_id": "GW-N5-05-Q03",
+          "subtype": "nai_obligation",
+          "node_ref": "N5-NODE-61",
+          "prompt_ja": "「来ます」のない形はどれですか。",
+          "prompt_kana": "きますのないけいはどれですか。",
+          "options": [
+            "くない",
+            "きない",
+            "こない",
+            "くらない"
+          ],
+          "correct_answer": "こない",
+          "explanation": "Irregular: 来る -> こない."
+        },
+        {
+          "question_id": "GW-N5-05-Q04",
+          "subtype": "nai_obligation",
+          "node_ref": "N5-NODE-61",
+          "prompt_ja": "「します」のない形はどれですか。",
+          "prompt_kana": "しますのないけいはどれですか。",
+          "options": [
+            "すない",
+            "せれない",
+            "しない",
+            "さない"
+          ],
+          "correct_answer": "しない",
+          "explanation": "Irregular: する -> しない."
+        },
+        {
+          "question_id": "GW-N5-05-Q05",
+          "subtype": "nai_obligation",
+          "node_ref": "N5-NODE-62",
+          "prompt_ja": "パスポートを＿ください。",
+          "prompt_kana": "ぱすぽーとをください。",
+          "options": [
+            "忘れないで",
+            "忘れてで",
+            "忘れなくで",
+            "忘れない"
+          ],
+          "correct_answer": "忘れないで",
+          "explanation": "Negative request: [V-ない] でください."
+        },
+        {
+          "question_id": "GW-N5-05-Q06",
+          "subtype": "nai_obligation",
+          "node_ref": "N5-NODE-62",
+          "prompt_ja": "あまり＿ください。",
+          "prompt_kana": "あまりください。",
+          "options": [
+            "心配して",
+            "心配なくで",
+            "心配しない",
+            "心配しないで"
+          ],
+          "correct_answer": "心配しないで",
+          "explanation": "する -> しないでください."
+        },
+        {
+          "question_id": "GW-N5-05-Q07",
+          "subtype": "nai_obligation",
+          "node_ref": "N5-NODE-62",
+          "prompt_ja": "ここに＿ください。（don't touch）",
+          "prompt_kana": "",
+          "options": [
+            "触るないで",
+            "触りないで",
+            "触ってで",
+            "触らないで"
+          ],
+          "correct_answer": "触らないで",
+          "explanation": "触る -> 触らないでください."
+        },
+        {
+          "question_id": "GW-N5-05-Q08",
+          "subtype": "nai_obligation",
+          "node_ref": "N5-NODE-63",
+          "prompt_ja": "毎日薬を＿なりません。",
+          "prompt_kana": "まいにちくすりをなりません。",
+          "options": [
+            "飲まなければなりません",
+            "飲めなければ",
+            "飲まないければ",
+            "飲まなければ"
+          ],
+          "correct_answer": "飲まなければ",
+          "explanation": "Obligation: [V-なく] なければなりません."
+        },
+        {
+          "question_id": "GW-N5-05-Q09",
+          "subtype": "nai_obligation",
+          "node_ref": "N5-NODE-63",
+          "prompt_ja": "明日は休みですから、会社へ＿いいです。",
+          "prompt_kana": "あしたはやすみですから、かいしゃへいいです。",
+          "options": [
+            "行かなくても",
+            "行かなくて",
+            "行かないでも",
+            "行くなくても"
+          ],
+          "correct_answer": "行かなくても",
+          "explanation": "Non-obligation: [V-なく] てもいいです."
+        },
+        {
+          "question_id": "GW-N5-05-Q10",
+          "subtype": "nai_obligation",
+          "node_ref": "N5-NODE-63",
+          "prompt_ja": "宿題を＿いけません。",
+          "prompt_kana": "しゅくだいをいけません。",
+          "options": [
+            "出すなくては",
+            "出しては",
+            "出さないては",
+            "出さなくては"
+          ],
+          "correct_answer": "出さなくては",
+          "explanation": "Obligation: [V-なく] てはいけません."
+        },
+        {
+          "question_id": "GW-N5-05-Q11",
+          "subtype": "nai_obligation",
+          "node_ref": "N5-NODE-64",
+          "prompt_ja": "頭が痛い＿、今日は休みます。",
+          "prompt_kana": "あたまがいたい、きょうはやすみます。",
+          "options": [
+            "ので",
+            "が",
+            "に",
+            "を"
+          ],
+          "correct_answer": "ので",
+          "explanation": "ので gives a polite reason."
+        },
+        {
+          "question_id": "GW-N5-05-Q12",
+          "subtype": "nai_obligation",
+          "node_ref": "N5-NODE-64",
+          "prompt_ja": "日本語は難しいです＿、面白いです。",
+          "prompt_kana": "にほんごはむずかしいです、おもしろいです。",
+          "options": [
+            "まで",
+            "から",
+            "ので",
+            "が"
+          ],
+          "correct_answer": "が",
+          "explanation": "が links two contrasting clauses."
+        }
+      ]
+    },
+    {
+      "section_id": "sec2",
+      "title": "Dictionary Form, Potential & Intentions (13)",
+      "questions": [
+        {
+          "question_id": "GW-N5-05-Q13",
+          "subtype": "dict_potential_intent",
+          "node_ref": "N5-NODE-66",
+          "prompt_ja": "昨日私が＿本はとても面白かったです。",
+          "prompt_kana": "きのうわたしがほんはとてもおもしろかったです。",
+          "options": [
+            "読んだ",
+            "読んで",
+            "読む",
+            "読みます"
+          ],
+          "correct_answer": "読んだ",
+          "explanation": "Past plain verb modifies noun 本."
+        },
+        {
+          "question_id": "GW-N5-05-Q14",
+          "subtype": "dict_potential_intent",
+          "node_ref": "N5-NODE-66",
+          "prompt_ja": "「登ります」の辞書形はどれですか。",
+          "prompt_kana": "のぼりますのじしょけいはどれですか。",
+          "options": [
+            "登った",
+            "登る",
+            "登って",
+            "登り"
+          ],
+          "correct_answer": "登る",
+          "explanation": "Godan り -> る."
+        },
+        {
+          "question_id": "GW-N5-05-Q15",
+          "subtype": "dict_potential_intent",
+          "node_ref": "N5-NODE-66",
+          "prompt_ja": "「弾きます」の辞書形はどれですか。",
+          "prompt_kana": "ひきますのじしょけいはどれですか。",
+          "options": [
+            "弾いて",
+            "弾く",
+            "弾いた",
+            "弾き"
+          ],
+          "correct_answer": "弾く",
+          "explanation": "Godan き -> く."
+        },
+        {
+          "question_id": "GW-N5-05-Q16",
+          "subtype": "dict_potential_intent",
+          "node_ref": "N5-NODE-66",
+          "prompt_ja": "「撮ります」の辞書形はどれですか。",
+          "prompt_kana": "とりますのじしょけいはどれですか。",
+          "options": [
+            "撮った",
+            "撮り",
+            "撮る",
+            "撮って"
+          ],
+          "correct_answer": "撮る",
+          "explanation": "Godan り -> る."
+        },
+        {
+          "question_id": "GW-N5-05-Q17",
+          "subtype": "dict_potential_intent",
+          "node_ref": "N5-NODE-67",
+          "prompt_ja": "私は漢字を書く＿ができます。",
+          "prompt_kana": "わたしはかんじをかくができます。",
+          "options": [
+            "こと",
+            "の",
+            "ところ",
+            "もの"
+          ],
+          "correct_answer": "こと",
+          "explanation": "Potential pattern: [V-dict] ことができます."
+        },
+        {
+          "question_id": "GW-N5-05-Q18",
+          "subtype": "dict_potential_intent",
+          "node_ref": "N5-NODE-67",
+          "prompt_ja": "田中さんは車の運転＿できます。",
+          "prompt_kana": "たなかさんはしゃのうんてんできます。",
+          "options": [
+            "に",
+            "を",
+            "が",
+            "で"
+          ],
+          "correct_answer": "が",
+          "explanation": "Noun + ができます."
+        },
+        {
+          "question_id": "GW-N5-05-Q19",
+          "subtype": "dict_potential_intent",
+          "node_ref": "N5-NODE-67",
+          "prompt_ja": "ここで泳ぐことが＿か。",
+          "prompt_kana": "ここでおよぐことがか。",
+          "options": [
+            "あります",
+            "します",
+            "います",
+            "できます"
+          ],
+          "correct_answer": "できます",
+          "explanation": "ことができます = can do."
+        },
+        {
+          "question_id": "GW-N5-05-Q20",
+          "subtype": "dict_potential_intent",
+          "node_ref": "N5-NODE-68",
+          "prompt_ja": "私の趣味は写真を＿ことです。",
+          "prompt_kana": "わたしのしゅみはしゃしんをことです。",
+          "options": [
+            "撮り",
+            "撮った",
+            "撮って",
+            "撮る"
+          ],
+          "correct_answer": "撮る",
+          "explanation": "Nominalization uses dictionary form + こと."
+        },
+        {
+          "question_id": "GW-N5-05-Q21",
+          "subtype": "dict_potential_intent",
+          "node_ref": "N5-NODE-68",
+          "prompt_ja": "「趣味」の読み方はどれですか。",
+          "prompt_kana": "しゅみのよみかたはどれですか。",
+          "options": [
+            "しゅみ",
+            "うんてん",
+            "さんぽ",
+            "れんしゅう"
+          ],
+          "correct_answer": "しゅみ",
+          "explanation": "趣味 means hobby (しゅみ)."
+        },
+        {
+          "question_id": "GW-N5-05-Q22",
+          "subtype": "dict_potential_intent",
+          "node_ref": "N5-NODE-69",
+          "prompt_ja": "来年、日本へ＿つもりです。",
+          "prompt_kana": "らいねん、にほんへつもりです。",
+          "options": [
+            "行った",
+            "行き",
+            "行って",
+            "行く"
+          ],
+          "correct_answer": "行く",
+          "explanation": "Intention: [V-dict] つもりです."
+        },
+        {
+          "question_id": "GW-N5-05-Q23",
+          "subtype": "dict_potential_intent",
+          "node_ref": "N5-NODE-69",
+          "prompt_ja": "ご飯を食べる＿、手を洗います。",
+          "prompt_kana": "ごはんをたべる、てをあらいます。",
+          "options": [
+            "前に",
+            "後で",
+            "つもり",
+            "ことに"
+          ],
+          "correct_answer": "前に",
+          "explanation": "Before doing X: [V-dict] 前に."
+        },
+        {
+          "question_id": "GW-N5-05-Q24",
+          "subtype": "dict_potential_intent",
+          "node_ref": "N5-NODE-69",
+          "prompt_ja": "春になりました。だんだん暖かく＿。",
+          "prompt_kana": "はるになりました。だんだんあたたかく。",
+          "options": [
+            "あります",
+            "なります",
+            "します",
+            "います"
+          ],
+          "correct_answer": "なります",
+          "explanation": "い-adj く + なります (becomes)."
+        },
+        {
+          "question_id": "GW-N5-05-Q25",
+          "subtype": "dict_potential_intent",
+          "node_ref": "N5-NODE-69",
+          "prompt_ja": "部屋が静か＿なりました。",
+          "prompt_kana": "へやがしずかなりました。",
+          "options": [
+            "に",
+            "で",
+            "く",
+            "を"
+          ],
+          "correct_answer": "に",
+          "explanation": "な-adj に + なります."
+        }
+      ]
+    },
+    {
+      "section_id": "sec3",
+      "title": "ta-Form, Experience, Comparisons & Giving (20)",
+      "questions": [
+        {
+          "question_id": "GW-N5-05-Q26",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-71",
+          "prompt_ja": "「飲みます」のた形はどれですか。",
+          "prompt_kana": "のみますのたけいはどれですか。",
+          "options": [
+            "飲った",
+            "飲んだ",
+            "飲みた",
+            "飲いた"
+          ],
+          "correct_answer": "飲んだ",
+          "explanation": "Godan む -> んだ."
+        },
+        {
+          "question_id": "GW-N5-05-Q27",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-71",
+          "prompt_ja": "「行きます」のた形はどれですか。",
+          "prompt_kana": "いきますのたけいはどれですか。",
+          "options": [
+            "行いた",
+            "行んだ",
+            "行った",
+            "行した"
+          ],
+          "correct_answer": "行った",
+          "explanation": "Exception: 行く -> 行った."
+        },
+        {
+          "question_id": "GW-N5-05-Q28",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-71",
+          "prompt_ja": "「書きます」のた形はどれですか。",
+          "prompt_kana": "かきますのたけいはどれですか。",
+          "options": [
+            "書した",
+            "書った",
+            "書いた",
+            "書いだ"
+          ],
+          "correct_answer": "書いた",
+          "explanation": "Godan く -> いた."
+        },
+        {
+          "question_id": "GW-N5-05-Q29",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-71",
+          "prompt_ja": "「食べます」のた形はどれですか。",
+          "prompt_kana": "たべますのたけいはどれですか。",
+          "options": [
+            "食べんだ",
+            "食べた",
+            "食べいた",
+            "食べった"
+          ],
+          "correct_answer": "食べた",
+          "explanation": "Ichidan: drop ます + た."
+        },
+        {
+          "question_id": "GW-N5-05-Q30",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-71",
+          "prompt_ja": "「します」のた形はどれですか。",
+          "prompt_kana": "しますのたけいはどれですか。",
+          "options": [
+            "した",
+            "さた",
+            "すた",
+            "しった"
+          ],
+          "correct_answer": "した",
+          "explanation": "Irregular: する -> した."
+        },
+        {
+          "question_id": "GW-N5-05-Q31",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-71",
+          "prompt_ja": "「来ます」のた形はどれですか。",
+          "prompt_kana": "きますのたけいはどれですか。",
+          "options": [
+            "来った",
+            "きたた",
+            "来た",
+            "来いた"
+          ],
+          "correct_answer": "来た",
+          "explanation": "Irregular: 来る -> 来た (きた)."
+        },
+        {
+          "question_id": "GW-N5-05-Q32",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-72",
+          "prompt_ja": "富士山に登った＿があります。",
+          "prompt_kana": "ふじさんにのぼったがあります。",
+          "options": [
+            "もの",
+            "とき",
+            "こと",
+            "まえ"
+          ],
+          "correct_answer": "こと",
+          "explanation": "Experience: [V-た] ことがあります."
+        },
+        {
+          "question_id": "GW-N5-05-Q33",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-72",
+          "prompt_ja": "日曜日は掃除したり、洗濯＿します。",
+          "prompt_kana": "にちようびはそうじしたり、せんたくします。",
+          "options": [
+            "したり",
+            "した",
+            "して",
+            "する"
+          ],
+          "correct_answer": "したり",
+          "explanation": "Non-exhaustive action list: 〜たり〜たりする."
+        },
+        {
+          "question_id": "GW-N5-05-Q34",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-72",
+          "prompt_ja": "温泉に入ったことがありますか。B: いいえ、＿。",
+          "prompt_kana": "",
+          "options": [
+            "いません",
+            "ありません",
+            "知りません",
+            "しません"
+          ],
+          "correct_answer": "ありません",
+          "explanation": "Negate ことがあります with ありません."
+        },
+        {
+          "question_id": "GW-N5-05-Q35",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-72",
+          "prompt_ja": "「洗濯」の読み方はどれですか。",
+          "prompt_kana": "せんたくのよみかたはどれですか。",
+          "options": [
+            "そうじ",
+            "さんぽ",
+            "おんせん",
+            "せんたく"
+          ],
+          "correct_answer": "せんたく",
+          "explanation": "洗濯 means laundry."
+        },
+        {
+          "question_id": "GW-N5-05-Q36",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-73",
+          "prompt_ja": "飛行機は電車＿速いです。",
+          "prompt_kana": "ひこうきはでんしゃはやいです。",
+          "options": [
+            "より",
+            "まで",
+            "から",
+            "ほど"
+          ],
+          "correct_answer": "より",
+          "explanation": "[A] は [B] より [Adj] compares two items."
+        },
+        {
+          "question_id": "GW-N5-05-Q37",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-73",
+          "prompt_ja": "犬と猫と＿が好きですか。",
+          "prompt_kana": "いぬとねことがすきですか。",
+          "options": [
+            "どちら",
+            "どんな",
+            "どこ",
+            "どれ"
+          ],
+          "correct_answer": "どちら",
+          "explanation": "Choosing between two items uses どちら."
+        },
+        {
+          "question_id": "GW-N5-05-Q38",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-73",
+          "prompt_ja": "季節の中で春が＿好きです。",
+          "prompt_kana": "きせつのなかではるがすきです。",
+          "options": [
+            "どちら",
+            "一番",
+            "少し",
+            "より"
+          ],
+          "correct_answer": "一番",
+          "explanation": "Superlative marker 一番 (number one / most)."
+        },
+        {
+          "question_id": "GW-N5-05-Q39",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-73",
+          "prompt_ja": "この荷物はあの荷物より＿。（heavy）",
+          "prompt_kana": "",
+          "options": [
+            "遅いです",
+            "軽いです",
+            "速いです",
+            "重いです"
+          ],
+          "correct_answer": "重いです",
+          "explanation": "重い means heavy."
+        },
+        {
+          "question_id": "GW-N5-05-Q40",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-74",
+          "prompt_ja": "一緒に映画を見＿。（polite invite）",
+          "prompt_kana": "",
+          "options": [
+            "ませんかよ",
+            "ていますか",
+            "ますか",
+            "ませんか"
+          ],
+          "correct_answer": "ませんか",
+          "explanation": "Polite invitation: 〜ませんか."
+        },
+        {
+          "question_id": "GW-N5-05-Q41",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-74",
+          "prompt_ja": "はい、一緒に＿。（let's go）",
+          "prompt_kana": "",
+          "options": [
+            "行きました",
+            "行きます",
+            "行きませんか",
+            "行きましょう"
+          ],
+          "correct_answer": "行きましょう",
+          "explanation": "Accepting an invite with 〜ましょう."
+        },
+        {
+          "question_id": "GW-N5-05-Q42",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-74",
+          "prompt_ja": "荷物を＿か。（offer to help）",
+          "prompt_kana": "",
+          "options": [
+            "持ちました",
+            "持っています",
+            "持ちましょう",
+            "持ちます"
+          ],
+          "correct_answer": "持ちましょう",
+          "explanation": "Offering assistance: 〜ましょうか."
+        },
+        {
+          "question_id": "GW-N5-05-Q43",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-74",
+          "prompt_ja": "私は友達にプレゼントを＿。",
+          "prompt_kana": "わたしはともだちにぷれぜんとを。",
+          "options": [
+            "あげますか",
+            "もらいました",
+            "くれました",
+            "あげました"
+          ],
+          "correct_answer": "あげました",
+          "explanation": "Giving outward (me -> friend) uses あげる."
+        },
+        {
+          "question_id": "GW-N5-05-Q44",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-74",
+          "prompt_ja": "田中さんは私に花を＿。",
+          "prompt_kana": "たなかさんはわたしにはなを。",
+          "options": [
+            "あげます",
+            "あげました",
+            "くれました",
+            "もらいました"
+          ],
+          "correct_answer": "くれました",
+          "explanation": "Someone giving to me uses くれる."
+        },
+        {
+          "question_id": "GW-N5-05-Q45",
+          "subtype": "ta_exp_comp_give",
+          "node_ref": "N5-NODE-74",
+          "prompt_ja": "私は母に時計を＿。",
+          "prompt_kana": "わたしはははにとけいを。",
+          "options": [
+            "もらいました",
+            "あげた",
+            "あげました",
+            "くれました"
+          ],
+          "correct_answer": "もらいました",
+          "explanation": "Receiving from someone uses もらう."
+        }
+      ]
+    }
+  ]
+}

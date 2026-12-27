@@ -111,6 +111,8 @@ For full history see CHANGELOG.md
     final realCourseJson = File('courses/japanese/course.json').readAsStringSync();
     final realNode01 =
         File('courses/japanese/n5/node_N5_01.json').readAsStringSync();
+    final realRomanizer =
+        File('courses/japanese/romanizer.json').readAsStringSync();
     final realCatalog = File('courses/catalog.json').readAsStringSync();
 
     // Trim remote manifest in mock to 1 node for fast unit verification.
@@ -149,6 +151,13 @@ For full history see CHANGELOG.md
           headers: utf8Headers,
         );
       }
+      if (path.endsWith('/courses/japanese/romanizer.json')) {
+        return http.Response.bytes(
+          utf8.encode(realRomanizer),
+          200,
+          headers: utf8Headers,
+        );
+      }
       return http.Response('Not Found', 404);
     });
 
@@ -164,6 +173,15 @@ For full history see CHANGELOG.md
       File('${tempDir.path}/docs/courses/japanese/n5/node_N5_01.json').existsSync(),
       isTrue,
     );
+    expect(
+      File('${tempDir.path}/docs/courses/japanese/romanizer.json').existsSync(),
+      isTrue,
+    );
+    final loadedRom = await packService.loadInstalledRomanizer(
+      'japanese',
+      CourseManifest.fromJson(installed.manifestJson),
+    );
+    expect(loadedRom.isEmpty, isFalse);
 
     // Simulate user progress before update.
     final seeded = installed.copyWith(activeLearningDays: 4, courseXp: 120);

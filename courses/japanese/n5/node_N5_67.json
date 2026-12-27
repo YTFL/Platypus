@@ -1,0 +1,3331 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "curriculum_nodes_box",
+  "hive_document_key": "N5-NODE-67",
+  "batch_number": 14,
+  "node_id": "N5-NODE-67",
+  "slug": "potential-koto-ga-dekiru",
+  "title": "Potential Ability (〜ことができます / できます)",
+  "jlpt_level": "N5",
+  "tier_level": 5,
+  "display_order": 67,
+  "is_conversation_milestone_lab": false,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "latin_subtext_config": {
+    "supports_romaji_ruby_overlay": true,
+    "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
+    "default_enabled": true
+  },
+  "prerequisites": [
+    "N5-NODE-66"
+  ],
+  "pacing": {
+    "pedagogical_focus": "Express what you can and cannot do using [N]ができます and [V-dict]ことができます.",
+    "estimated_completion_minutes": 15,
+    "base_xp_reward": 120,
+    "mastery_threshold_reps": 12,
+    "review_intervals_hours": [
+      4,
+      12,
+      24,
+      72,
+      168
+    ]
+  },
+  "grammar_summary": {
+    "rule_id": "N5-GR-67",
+    "name": "Potential Ability (〜ことができます / 〜ができます)",
+    "syntax_pattern": "[Noun] ができます / できません | [V-dict] ことができます / できません",
+    "explanation": "Express ability or possibility in two clean ways: use [Skill Noun] ができます for noun abilities (運転ができます, 料理ができます), or turn any verb into a noun phrase using [Dictionary Form] + ことができます (泳ぐことができます).",
+    "particle_mechanics": "Always mark the ability or 〜こと phrase with が (never を): 漢字を読むことができます."
+  },
+  "core_vocabulary": [
+    {
+      "vocab_id": "VOCAB-N5-661",
+      "surface_text": "できます",
+      "kanji": null,
+      "romaji": "dekimasu",
+      "english": "can / to be able to",
+      "part_of_speech": "verb (ichidan)",
+      "pitch_accent": "3"
+    },
+    {
+      "vocab_id": "VOCAB-N5-662",
+      "surface_text": "うんてん",
+      "kanji": "運転",
+      "romaji": "unten",
+      "english": "driving",
+      "part_of_speech": "noun / suru-verb",
+      "pitch_accent": "0 (heiban)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-663",
+      "surface_text": "ギター",
+      "kanji": null,
+      "romaji": "gitaa",
+      "english": "guitar",
+      "part_of_speech": "noun",
+      "pitch_accent": "1"
+    },
+    {
+      "vocab_id": "VOCAB-N5-664",
+      "surface_text": "りょうり",
+      "kanji": "料理",
+      "romaji": "ryouri",
+      "english": "cooking / cuisine",
+      "part_of_speech": "noun / suru-verb",
+      "pitch_accent": "1"
+    },
+    {
+      "vocab_id": "VOCAB-N5-665",
+      "surface_text": "およぐ",
+      "kanji": "泳ぐ",
+      "romaji": "oyogu",
+      "english": "to swim (dict. form)",
+      "part_of_speech": "verb (godan)",
+      "pitch_accent": "2"
+    }
+  ],
+  "unlocked_kanji_variants": [
+    {
+      "kanji_id": "KANJI-N5-192",
+      "kanji_char": "運",
+      "stroke_count": 12,
+      "radical": "辵",
+      "unlock_node_id": "N5-NODE-67",
+      "variant_id": "KANJI-N5-192-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "うん",
+      "reading_romaji": "un",
+      "variant_meaning": "carry / drive / luck",
+      "unlocked_compound_words": [
+        {
+          "kanji": "運転",
+          "kana": "うんてん",
+          "romaji": "unten",
+          "english": "driving",
+          "vocab_id": "VOCAB-N5-662"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-193",
+      "kanji_char": "転",
+      "stroke_count": 11,
+      "radical": "車",
+      "unlock_node_id": "N5-NODE-67",
+      "variant_id": "KANJI-N5-193-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "てん",
+      "reading_romaji": "ten",
+      "variant_meaning": "turn / roll",
+      "unlocked_compound_words": [
+        {
+          "kanji": "運転",
+          "kana": "うんてん",
+          "romaji": "unten",
+          "english": "driving",
+          "vocab_id": "VOCAB-N5-662"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    }
+  ],
+  "mistake_loop_config": {
+    "requeue_on_error": true,
+    "show_diagnostic_explanation_on_strike_1_and_2": true,
+    "show_hint_on_strike_1_and_2": true,
+    "solution_reveal_strike_threshold": 3,
+    "requeue_after_solution_reveal": true,
+    "increment_word_accuracy_if_solution_revealed": false
+  },
+  "lessons": [
+    {
+      "lesson_id": "LES-N5-67-L1",
+      "lesson_number": 1,
+      "title": "Can & Cannot: 〜ことができます",
+      "modality": "INTRO_RAW_SYNTAX",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [
+        {
+          "vocab_id": "VOCAB-N5-661",
+          "surface_text": "できます",
+          "kanji": null,
+          "romaji": "dekimasu",
+          "english": "can / to be able to",
+          "part_of_speech": "verb (ichidan)",
+          "pitch_accent": "3"
+        },
+        {
+          "vocab_id": "VOCAB-N5-662",
+          "surface_text": "うんてん",
+          "kanji": "運転",
+          "romaji": "unten",
+          "english": "driving",
+          "part_of_speech": "noun / suru-verb",
+          "pitch_accent": "0 (heiban)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-663",
+          "surface_text": "ギター",
+          "kanji": null,
+          "romaji": "gitaa",
+          "english": "guitar",
+          "part_of_speech": "noun",
+          "pitch_accent": "1"
+        },
+        {
+          "vocab_id": "VOCAB-N5-664",
+          "surface_text": "りょうり",
+          "kanji": "料理",
+          "romaji": "ryouri",
+          "english": "cooking / cuisine",
+          "part_of_speech": "noun / suru-verb",
+          "pitch_accent": "1"
+        },
+        {
+          "vocab_id": "VOCAB-N5-665",
+          "surface_text": "およぐ",
+          "kanji": "泳ぐ",
+          "romaji": "oyogu",
+          "english": "to swim (dict. form)",
+          "part_of_speech": "verb (godan)",
+          "pitch_accent": "2"
+        }
+      ],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-67-L1-01",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-661",
+          "vocab_refs": [
+            "VOCAB-N5-661"
+          ],
+          "headline": "New Word: できます",
+          "explanation": "Verb (ichidan) meaning 'can / to be able to'.",
+          "grammar_explanation": "Verb (ichidan) meaning 'can / to be able to'.",
+          "default_diagnostic": "Verb (ichidan) meaning 'can / to be able to'.",
+          "target_sentence_ja": "できます",
+          "target_sentence_kana": "できます",
+          "target_sentence_romaji": "dekimasu",
+          "target_sentence_en": "can / to be able to",
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L1-02",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-662",
+          "vocab_refs": [
+            "VOCAB-N5-662"
+          ],
+          "headline": "New Word: 運転 (うんてん)",
+          "explanation": "Noun / suru-verb meaning 'driving'.",
+          "grammar_explanation": "Noun / suru-verb meaning 'driving'.",
+          "default_diagnostic": "Noun / suru-verb meaning 'driving'.",
+          "target_sentence_ja": "運転",
+          "target_sentence_kana": "うんてん",
+          "target_sentence_romaji": "unten",
+          "target_sentence_en": "driving",
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L1-03",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-663",
+          "vocab_refs": [
+            "VOCAB-N5-663"
+          ],
+          "headline": "New Word: ギター",
+          "explanation": "Noun meaning 'guitar'.",
+          "grammar_explanation": "Noun meaning 'guitar'.",
+          "default_diagnostic": "Noun meaning 'guitar'.",
+          "target_sentence_ja": "ギター",
+          "target_sentence_kana": "ぎたー",
+          "target_sentence_romaji": "gitaa",
+          "target_sentence_en": "guitar",
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L1-04",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-664",
+          "vocab_refs": [
+            "VOCAB-N5-664"
+          ],
+          "headline": "New Word: 料理 (りょうり)",
+          "explanation": "Noun / suru-verb meaning 'cooking / cuisine'.",
+          "grammar_explanation": "Noun / suru-verb meaning 'cooking / cuisine'.",
+          "default_diagnostic": "Noun / suru-verb meaning 'cooking / cuisine'.",
+          "target_sentence_ja": "料理",
+          "target_sentence_kana": "りょうり",
+          "target_sentence_romaji": "ryouri",
+          "target_sentence_en": "cooking / cuisine",
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L1-05",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-665",
+          "vocab_refs": [
+            "VOCAB-N5-665"
+          ],
+          "headline": "New Word: 泳ぐ (およぐ)",
+          "explanation": "Verb (godan) meaning 'to swim (dict. form)'.",
+          "grammar_explanation": "Verb (godan) meaning 'to swim (dict. form)'.",
+          "default_diagnostic": "Verb (godan) meaning 'to swim (dict. form)'.",
+          "target_sentence_ja": "泳ぐ",
+          "target_sentence_kana": "およぐ",
+          "target_sentence_romaji": "oyogu",
+          "target_sentence_en": "to swim (dict. form)",
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L1-06",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Pattern: [N] ができます / [V-dict] ことができます",
+          "explanation": "Use the dictionary form before ことができます. Always use が before できます (never を).",
+          "grammar_explanation": "Use the dictionary form before ことができます. Always use が before できます (never を).",
+          "default_diagnostic": "Use the dictionary form before ことができます. Always use が before できます (never を).",
+          "target_sentence_ja": "私は漢字を読むことができます。",
+          "target_sentence_kana": "わたしはかんじをよむことができます。",
+          "target_sentence_romaji": "watashi wa kanji wo yomu koto ga dekimasu.",
+          "target_sentence_en": "I can read kanji.",
+          "hint": "Study the structure for 'I can read kanji.' (watashi wa kanji wo yomu koto ga dekimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L1-07",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match key items for Potential Ability (〜ことができます / できます):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "できます",
+              "romaji": "dekimasu",
+              "english": "can / to be able to"
+            },
+            {
+              "id": "p2",
+              "japanese": "運転",
+              "romaji": "unten",
+              "english": "driving"
+            },
+            {
+              "id": "p3",
+              "japanese": "ギター",
+              "romaji": "gitaa",
+              "english": "guitar"
+            },
+            {
+              "id": "p4",
+              "japanese": "料理",
+              "romaji": "ryouri",
+              "english": "cooking"
+            },
+            {
+              "id": "p5",
+              "japanese": "泳ぐ",
+              "romaji": "oyogu",
+              "english": "to swim"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-663",
+            "VOCAB-N5-662",
+            "VOCAB-N5-664",
+            "VOCAB-N5-665"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L1-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you say 'I can swim'?",
+          "target_sentence_ja": "私は泳ぐことができます。",
+          "target_sentence_kana": "わたしはおよぐことができます。",
+          "target_sentence_romaji": "watashi wa oyogu koto ga dekimasu.",
+          "target_sentence_en": "I can swim.",
+          "correct_answer": "泳ぐことができます。",
+          "options": [
+            "泳ぐのことができます。",
+            "泳ぐことをできます。",
+            "泳ぐことができます。",
+            "泳ぎることができます。"
+          ],
+          "distractor_notes": {
+            "泳ぎることができます。": "Use dictionary form 泳ぐ.",
+            "泳ぐことをできます。": "Use が, not を.",
+            "泳ぐのことができます。": "No の needed."
+          },
+          "grammar_explanation": "V-dict + ことができます.",
+          "default_diagnostic": "V-dict + ことができます.",
+          "hint": "V-dict + ことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-665"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L1-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you say 'I can drive' using a noun?",
+          "target_sentence_ja": "私は運転ができます。",
+          "target_sentence_kana": "わたしはうんてんができます。",
+          "target_sentence_romaji": "watashi wa unten ga dekimasu.",
+          "target_sentence_en": "I can drive.",
+          "correct_answer": "運転ができます。",
+          "options": [
+            "運転ができます。",
+            "運転することができます。",
+            "運転にできます。",
+            "運転をできます。"
+          ],
+          "distractor_notes": {
+            "運転をできます。": "できます takes が, not を.",
+            "運転にできます。": "Wrong particle.",
+            "運転することができます。": "Should be 運転することができます without extra が; noun form is 運転ができます."
+          },
+          "grammar_explanation": "Skill noun + ができます.",
+          "default_diagnostic": "Skill noun + ができます.",
+          "hint": "Skill noun + ができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-662"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L1-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you say 'I can play the guitar'?",
+          "target_sentence_ja": "ギターを弾くことができます。",
+          "target_sentence_kana": "ぎたーをひくことができます。",
+          "target_sentence_romaji": "gitaa wo hiku koto ga dekimasu.",
+          "target_sentence_en": "I can play the guitar.",
+          "correct_answer": "弾くことができます",
+          "options": [
+            "弾くことをできます",
+            "弾くことができます",
+            "弾くことできます",
+            "弾きますことができます"
+          ],
+          "distractor_notes": {
+            "弾きますことができます": "Use dictionary form.",
+            "弾くことをできます": "Use が.",
+            "弾くことできます": "Keep が."
+          },
+          "grammar_explanation": "弾く + ことができます.",
+          "default_diagnostic": "弾く + ことができます.",
+          "hint": "弾く + ことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-663"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L1-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which word is a pure Katakana loanword?",
+          "target_sentence_ja": "兄はギターが上手です。",
+          "target_sentence_kana": "あにはぎたーがじょうずです。",
+          "target_sentence_romaji": "ani wa gitaa ga jouzu desu.",
+          "target_sentence_en": "My older brother is good at guitar.",
+          "correct_answer": "ギター",
+          "options": [
+            "うんてん",
+            "りょうり",
+            "およぐ",
+            "ギター"
+          ],
+          "distractor_notes": {
+            "うんてん": "Sino-Japanese (運転).",
+            "りょうり": "Sino-Japanese (料理).",
+            "およぐ": "Native verb (泳ぐ)."
+          },
+          "grammar_explanation": "ギター is Katakana.",
+          "default_diagnostic": "ギター is Katakana.",
+          "hint": "ギター is Katakana.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-663"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L1-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What does 運転 mean?",
+          "target_sentence_ja": "車の運転ができますか？",
+          "target_sentence_kana": "くるまのうんてんができますか？",
+          "target_sentence_romaji": "kuruma no unten ga dekimasu ka?",
+          "target_sentence_en": "Can you drive a car?",
+          "correct_answer": "driving",
+          "options": [
+            "cooking",
+            "swimming",
+            "walking",
+            "driving"
+          ],
+          "distractor_notes": {
+            "cooking": "料理.",
+            "swimming": "水泳.",
+            "walking": "散歩."
+          },
+          "grammar_explanation": "運転 = unten = driving.",
+          "default_diagnostic": "運転 = unten = driving.",
+          "hint": "運転 = unten = driving.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-662"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L1-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you say 'I can cook Japanese food'?",
+          "target_sentence_ja": "日本料理を作ることができます。",
+          "target_sentence_kana": "にほんりょうりをつくることができます。",
+          "target_sentence_romaji": "nihon ryouri wo tsukuru koto ga dekimasu.",
+          "target_sentence_en": "I can make Japanese food.",
+          "correct_answer": "作ることができます",
+          "options": [
+            "作ることのできます",
+            "作ってことができます",
+            "作りますことができます",
+            "作ることができます"
+          ],
+          "distractor_notes": {
+            "作りますことができます": "Use dictionary form.",
+            "作ることのできます": "Keep が.",
+            "作ってことができます": "Use dictionary form, not て-form."
+          },
+          "grammar_explanation": "作る + ことができます.",
+          "default_diagnostic": "作る + ことができます.",
+          "hint": "作る + ことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-664"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L1-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What particle goes before できます?",
+          "target_sentence_ja": "英語が話せます / 英語ができます。",
+          "target_sentence_kana": "えいごがはなしせます / えいごができます。",
+          "target_sentence_romaji": "eigo ga dekimasu.",
+          "target_sentence_en": "I can speak English.",
+          "correct_answer": "が",
+          "options": [
+            "が",
+            "に",
+            "で",
+            "を"
+          ],
+          "distractor_notes": {
+            "を": "できます never takes を.",
+            "に": "Wrong particle.",
+            "で": "Wrong particle."
+          },
+          "grammar_explanation": "Always が + できます.",
+          "default_diagnostic": "Always が + できます.",
+          "hint": "Always が + できます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-656"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L1-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you ask 'Can you climb Mt. Fuji?'",
+          "target_sentence_ja": "富士山に登ることができますか？",
+          "target_sentence_kana": "ふじさんにのぼることができますか？",
+          "target_sentence_romaji": "fujisan ni noboru koto ga dekimasu ka?",
+          "target_sentence_en": "Can you climb Mt. Fuji?",
+          "correct_answer": "登ることができますか？",
+          "options": [
+            "登ることをできますか？",
+            "登ったことができますか？",
+            "登りますことができますか？",
+            "登ることができますか？"
+          ],
+          "distractor_notes": {
+            "登りますことができますか？": "Use dictionary form.",
+            "登ることをできますか？": "Use が.",
+            "登ったことができますか？": "That asks about experience (〜たことがある)."
+          },
+          "grammar_explanation": "登る + ことができますか？",
+          "default_diagnostic": "登る + ことができますか？",
+          "hint": "登る + ことができますか？",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-654"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-189-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-67-L2",
+      "lesson_number": 2,
+      "title": "Negative Capability & Question Forms",
+      "modality": "POLARITY_VARIATION",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-67-L2-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Contrast: 〜ことができます vs 〜ことができません",
+          "explanation": "Flip できます -> できません to express inability or rules forbidding something ('cannot').",
+          "grammar_explanation": "Flip できます -> できません to express inability or rules forbidding something ('cannot').",
+          "default_diagnostic": "Flip できます -> できません to express inability or rules forbidding something ('cannot').",
+          "target_sentence_ja": "ここでは写真を撮ることができません。",
+          "target_sentence_kana": "ここではしゃしんをとることができません。",
+          "target_sentence_romaji": "koko de wa shashin wo toru koto ga dekimasen.",
+          "target_sentence_en": "You cannot take photos here.",
+          "hint": "Study the structure for 'You cannot take photos here.' (koko de wa shashin wo toru koto ga dekimasen.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L2-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match positive and negative forms (Potential Ability (〜ことができます / できます)):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "泳ぐことができます",
+              "romaji": "oyogu koto ga dekimasu",
+              "english": "can swim"
+            },
+            {
+              "id": "p2",
+              "japanese": "泳ぐことができません",
+              "romaji": "oyogu koto ga dekimasen",
+              "english": "cannot swim"
+            },
+            {
+              "id": "p3",
+              "japanese": "運転ができます",
+              "romaji": "unten ga dekimasu",
+              "english": "can drive"
+            },
+            {
+              "id": "p4",
+              "japanese": "運転ができません",
+              "romaji": "unten ga dekimasen",
+              "english": "cannot drive"
+            },
+            {
+              "id": "p5",
+              "japanese": "弾くことができます",
+              "romaji": "hiku koto ga dekimasu",
+              "english": "can play"
+            },
+            {
+              "id": "p6",
+              "japanese": "弾くことができません",
+              "romaji": "hiku koto ga dekimasen",
+              "english": "cannot play"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-662",
+            "VOCAB-N5-665"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L2-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I cannot drive':",
+          "target_sentence_ja": "私はまだ運転ができません。",
+          "target_sentence_kana": "わたしはまだうんてんができません。",
+          "target_sentence_romaji": "watashi wa mada unten ga dekimasen.",
+          "target_sentence_en": "I cannot drive yet.",
+          "correct_answer": "運転ができません",
+          "options": [
+            "運転ができません",
+            "運転をできません",
+            "運転がしません",
+            "運転ができるません"
+          ],
+          "distractor_notes": {
+            "運転をできません": "Use が.",
+            "運転ができるません": "Wrong negative.",
+            "運転がしません": "Wrong verb."
+          },
+          "grammar_explanation": "運転ができません.",
+          "default_diagnostic": "運転ができません.",
+          "hint": "運転ができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-662"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L2-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I cannot swim':",
+          "target_sentence_ja": "私は泳ぐことができません。",
+          "target_sentence_kana": "わたしはおよぐことができません。",
+          "target_sentence_romaji": "watashi wa oyogu koto ga dekimasen.",
+          "target_sentence_en": "I cannot swim.",
+          "correct_answer": "泳ぐことができません",
+          "options": [
+            "泳がないことができます",
+            "泳ぐことをできません",
+            "泳ぎることができません",
+            "泳ぐことができません"
+          ],
+          "distractor_notes": {
+            "泳がないことができます": "Standard inability puts negative on できません.",
+            "泳ぐことをできません": "Use が.",
+            "泳ぎることができません": "Use dictionary form."
+          },
+          "grammar_explanation": "Put negative on できません.",
+          "default_diagnostic": "Put negative on できません.",
+          "hint": "Put negative on できません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-665"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L2-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I cannot speak French':",
+          "target_sentence_ja": "フランス語を話すことができません。",
+          "target_sentence_kana": "ふらんすごをはなすことができません。",
+          "target_sentence_romaji": "furansugo wo hanasu koto ga dekimasen.",
+          "target_sentence_en": "I cannot speak French.",
+          "correct_answer": "話すことができません",
+          "options": [
+            "話すことをできません",
+            "話さないことができます",
+            "話しますことができません",
+            "話すことができません"
+          ],
+          "distractor_notes": {
+            "話しますことができません": "Use dictionary form.",
+            "話さないことができます": "Unnatural.",
+            "話すことをできません": "Use が."
+          },
+          "grammar_explanation": "話す + ことができません.",
+          "default_diagnostic": "話す + ことができません.",
+          "hint": "話す + ことができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-656"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L2-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I cannot use a card here':",
+          "target_sentence_ja": "ここではカードを使うことができません。",
+          "target_sentence_kana": "ここではかーどをつかうことができません。",
+          "target_sentence_romaji": "koko de wa kaado wo tsukau koto ga dekimasen.",
+          "target_sentence_en": "You cannot use a card here.",
+          "correct_answer": "使うことができません",
+          "options": [
+            "使うのができません",
+            "使うことをできません",
+            "使いますことができません",
+            "使うことができません"
+          ],
+          "distractor_notes": {
+            "使いますことができません": "Use dictionary form.",
+            "使うことをできません": "Use が.",
+            "使うのができません": "Use こと."
+          },
+          "grammar_explanation": "使う + ことができません.",
+          "default_diagnostic": "使う + ことができません.",
+          "hint": "使う + ことができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L2-07",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I cannot come tomorrow':",
+          "target_sentence_ja": "明日は来ることができません。",
+          "target_sentence_kana": "あしたはくることができません。",
+          "target_sentence_romaji": "ashita wa kuru koto ga dekimasen.",
+          "target_sentence_en": "I cannot come tomorrow.",
+          "correct_answer": "来ることができません",
+          "options": [
+            "来きることができません",
+            "来ないことができます",
+            "来ますことができません",
+            "来ることができません"
+          ],
+          "distractor_notes": {
+            "来きることができません": "Reading is kuru.",
+            "来ますことができません": "Use dictionary form.",
+            "来ないことができます": "Wrong placement."
+          },
+          "grammar_explanation": "来る + ことができません.",
+          "default_diagnostic": "来る + ことができません.",
+          "hint": "来る + ことができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L2-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I can read hiragana, but cannot read kanji':",
+          "target_sentence_ja": "ひらがなは読めますが、漢字は読むことができません。",
+          "target_sentence_kana": "ひらがなはどくめますが、かんじはよむことができません。",
+          "target_sentence_romaji": "kanji wa yomu koto ga dekimasen.",
+          "target_sentence_en": "I cannot read kanji.",
+          "correct_answer": "読むことができません",
+          "options": [
+            "読みることができません",
+            "読むことをできません",
+            "読むことができません",
+            "読めないことがあります"
+          ],
+          "distractor_notes": {
+            "読みることができません": "Godan verb.",
+            "読むことをできません": "Use が.",
+            "読めないことがあります": "Wrong pattern."
+          },
+          "grammar_explanation": "読む + ことができません.",
+          "default_diagnostic": "読む + ことができません.",
+          "hint": "読む + ことができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L2-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I cannot cook well yet':",
+          "target_sentence_ja": "まだ料理ができません。",
+          "target_sentence_kana": "まだりょうりができません。",
+          "target_sentence_romaji": "mada ryouri ga dekimasen.",
+          "target_sentence_en": "I cannot cook yet.",
+          "correct_answer": "料理ができません",
+          "options": [
+            "料理がしません",
+            "料理をできません",
+            "料理ができません",
+            "料理ができないです"
+          ],
+          "distractor_notes": {
+            "料理をできません": "Use が.",
+            "料理ができないです": "More casual; polite is できません.",
+            "料理がしません": "Wrong verb."
+          },
+          "grammar_explanation": "料理ができません.",
+          "default_diagnostic": "料理ができません.",
+          "hint": "料理ができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-664"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L2-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I cannot play the guitar':",
+          "target_sentence_ja": "ギターを弾くことができません。",
+          "target_sentence_kana": "ぎたーをひくことができません。",
+          "target_sentence_romaji": "gitaa wo hiku koto ga dekimasen.",
+          "target_sentence_en": "I cannot play the guitar.",
+          "correct_answer": "弾くことができません",
+          "options": [
+            "弾ぐことができません",
+            "弾くことをできません",
+            "弾くことができません",
+            "弾きることができません"
+          ],
+          "distractor_notes": {
+            "弾きることができません": "Godan verb.",
+            "弾ぐことができません": "Unvoiced く.",
+            "弾くことをできません": "Use が."
+          },
+          "grammar_explanation": "弾く + ことができません.",
+          "default_diagnostic": "弾く + ことができません.",
+          "hint": "弾く + ことができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-663"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L2-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I cannot pay by cash':",
+          "target_sentence_ja": "現金で払うことができません。",
+          "target_sentence_kana": "げんきんではらうことができません。",
+          "target_sentence_romaji": "genkin de harau koto ga dekimasen.",
+          "target_sentence_en": "I cannot pay in cash.",
+          "correct_answer": "払うことができません",
+          "options": [
+            "払いことができません",
+            "払うことができません",
+            "払うことをできません",
+            "払わないことができます"
+          ],
+          "distractor_notes": {
+            "払いことができません": "Use dictionary form.",
+            "払うことをできません": "Use が.",
+            "払わないことができます": "Wrong pattern."
+          },
+          "grammar_explanation": "払う + ことができません.",
+          "default_diagnostic": "払う + ことができません.",
+          "hint": "払う + ことができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L2-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I cannot climb that mountain in winter':",
+          "target_sentence_ja": "冬はあの山に登ることができません。",
+          "target_sentence_kana": "ふゆはあのやまにのぼることができません。",
+          "target_sentence_romaji": "fuyu wa ano yama ni noboru koto ga dekimasen.",
+          "target_sentence_en": "You cannot climb that mountain in winter.",
+          "correct_answer": "登ることができません",
+          "options": [
+            "登ることをできません",
+            "登ったことができません",
+            "登りることができません",
+            "登ることができません"
+          ],
+          "distractor_notes": {
+            "登りることができません": "Godan verb.",
+            "登ることをできません": "Use が.",
+            "登ったことができません": "Wrong form."
+          },
+          "grammar_explanation": "登る + ことができません.",
+          "default_diagnostic": "登る + ことができません.",
+          "hint": "登る + ことができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-654"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-189-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L2-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'Could you swim when you were a child?' (past):",
+          "target_sentence_ja": "子供の時は泳ぐことができましたか？",
+          "target_sentence_kana": "こどものときはおよぐことができましたか？",
+          "target_sentence_romaji": "kodomo no toki wa oyogu koto ga dekimashita ka?",
+          "target_sentence_en": "Could you swim when you were a child?",
+          "correct_answer": "できましたか？",
+          "options": [
+            "できたですか？",
+            "泳ぐことができますでした",
+            "できましたか？",
+            "できますでしたか？"
+          ],
+          "distractor_notes": {
+            "できますでしたか？": "Invalid.",
+            "できたですか？": "Less polite.",
+            "泳ぐことができますでした": "Invalid."
+          },
+          "grammar_explanation": "Past of できます is できました.",
+          "default_diagnostic": "Past of できます is できました.",
+          "hint": "Past of できます is できました.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-665"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L2-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'I could not go yesterday':",
+          "target_sentence_ja": "昨日は行くことができませんでした。",
+          "target_sentence_kana": "きのうはいくことができませんでした。",
+          "target_sentence_romaji": "kinou wa iku koto ga dekimasendeshita.",
+          "target_sentence_en": "I could not go yesterday.",
+          "correct_answer": "できませんでした",
+          "options": [
+            "行きませんでした",
+            "できませんでした",
+            "行くことではありませんでした",
+            "できなかったです"
+          ],
+          "distractor_notes": {
+            "できなかったです": "Casual polite.",
+            "行きませんでした": "Means 'did not go', not 'could not'.",
+            "行くことではありませんでした": "Invalid."
+          },
+          "grammar_explanation": "Past negative: できませんでした.",
+          "default_diagnostic": "Past negative: できませんでした.",
+          "hint": "Past negative: できませんでした.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L2-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Say 'Yes, I can.' politely:",
+          "target_sentence_ja": "はい、できます。",
+          "target_sentence_kana": "はい、できます。",
+          "target_sentence_romaji": "hai, dekimasu.",
+          "target_sentence_en": "Yes, I can.",
+          "correct_answer": "はい、できます。",
+          "options": [
+            "はい、わかります。",
+            "はい、あります。",
+            "はい、します。",
+            "はい、できます。"
+          ],
+          "distractor_notes": {
+            "はい、します。": "Means 'I will do it'.",
+            "はい、あります。": "Means 'there is'.",
+            "はい、わかります。": "Means 'I understand'."
+          },
+          "grammar_explanation": "Echo できます.",
+          "default_diagnostic": "Echo できます.",
+          "hint": "Echo できます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661"
+          ],
+          "kanji_variant_refs": []
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-67-L3",
+      "lesson_number": 3,
+      "title": "Assemble Ability Statements",
+      "modality": "SYNTACTIC_ASSEMBLY",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-67-L3-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Build Potential Sentences",
+          "explanation": "Place [Object を] + [Dictionary Verb] + こと + が + できます/できません.",
+          "grammar_explanation": "Place [Object を] + [Dictionary Verb] + こと + が + できます/できません.",
+          "default_diagnostic": "Place [Object を] + [Dictionary Verb] + こと + が + できます/できません.",
+          "target_sentence_ja": "私はギターを弾くことができます。",
+          "target_sentence_kana": "わたしはぎたーをひくことができます。",
+          "target_sentence_romaji": "watashi wa gitaa wo hiku koto ga dekimasu.",
+          "target_sentence_en": "I can play the guitar.",
+          "hint": "Study the structure for 'I can play the guitar.' (watashi wa gitaa wo hiku koto ga dekimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-663"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L3-02",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I can swim.'",
+          "target_sentence_ja": "私は泳ぐことができます。",
+          "target_sentence_kana": "わたしはおよぐことができます。",
+          "target_sentence_romaji": "watashi wa oyogu koto ga dekimasu.",
+          "target_sentence_en": "I can swim.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "泳ぐ"
+            },
+            {
+              "id": "t4",
+              "text": "こと"
+            },
+            {
+              "id": "t5",
+              "text": "が"
+            },
+            {
+              "id": "t6",
+              "text": "できます"
+            },
+            {
+              "id": "t7",
+              "text": "を"
+            },
+            {
+              "id": "t8",
+              "text": "泳ぎる"
+            },
+            {
+              "id": "t9",
+              "text": "僕"
+            },
+            {
+              "id": "t10",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t9",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ],
+            [
+              "t10",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は泳ぐことができます",
+            "私 は 泳ぐ こと が できます",
+            "私は泳ぐことができます。",
+            "私 は 泳ぐ こと が できます。",
+            "僕は泳ぐことができます",
+            "僕 は 泳ぐ こと が できます",
+            "僕は泳ぐことができます。",
+            "僕 は 泳ぐ こと が できます。",
+            "俺は泳ぐことができます",
+            "俺 は 泳ぐ こと が できます",
+            "俺は泳ぐことができます。",
+            "俺 は 泳ぐ こと が できます。"
+          ],
+          "grammar_explanation": "泳ぐ + ことができます.",
+          "default_diagnostic": "泳ぐ + ことができます.",
+          "hint": "泳ぐ + ことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-665"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L3-03",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I can drive a car.'",
+          "target_sentence_ja": "私は車の運転ができます。",
+          "target_sentence_kana": "わたしはくるまのうんてんができます。",
+          "target_sentence_romaji": "watashi wa kuruma no unten ga dekimasu.",
+          "target_sentence_en": "I can drive a car.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "車"
+            },
+            {
+              "id": "t4",
+              "text": "の"
+            },
+            {
+              "id": "t5",
+              "text": "運転"
+            },
+            {
+              "id": "t6",
+              "text": "が"
+            },
+            {
+              "id": "t7",
+              "text": "できます"
+            },
+            {
+              "id": "t8",
+              "text": "を"
+            },
+            {
+              "id": "t9",
+              "text": "僕"
+            },
+            {
+              "id": "t10",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t9",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t10",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は車の運転ができます",
+            "私 は 車 の 運転 が できます",
+            "私は車の運転ができます。",
+            "私 は 車 の 運転 が できます。",
+            "僕は車の運転ができます",
+            "僕 は 車 の 運転 が できます",
+            "僕は車の運転ができます。",
+            "僕 は 車 の 運転 が できます。",
+            "俺は車の運転ができます",
+            "俺 は 車 の 運転 が できます",
+            "俺は車の運転ができます。",
+            "俺 は 車 の 運転 が できます。"
+          ],
+          "grammar_explanation": "運転ができます.",
+          "default_diagnostic": "運転ができます.",
+          "hint": "運転ができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-662"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L3-04",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I can play the guitar.'",
+          "target_sentence_ja": "ギターを弾くことができます。",
+          "target_sentence_kana": "ぎたーをひくことができます。",
+          "target_sentence_romaji": "gitaa wo hiku koto ga dekimasu.",
+          "target_sentence_en": "I can play the guitar.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "ギター"
+            },
+            {
+              "id": "t2",
+              "text": "を"
+            },
+            {
+              "id": "t3",
+              "text": "弾く"
+            },
+            {
+              "id": "t4",
+              "text": "こと"
+            },
+            {
+              "id": "t5",
+              "text": "が"
+            },
+            {
+              "id": "t6",
+              "text": "できます"
+            },
+            {
+              "id": "t7",
+              "text": "弾きる"
+            },
+            {
+              "id": "t8",
+              "text": "で"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "ギターを弾くことができます",
+            "ギター を 弾く こと が できます",
+            "ギターを弾くことができます。",
+            "ギター を 弾く こと が できます。"
+          ],
+          "grammar_explanation": "弾く + ことができます.",
+          "default_diagnostic": "弾く + ことができます.",
+          "hint": "弾く + ことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-663"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L3-05",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I can cook Japanese food.'",
+          "target_sentence_ja": "日本料理を作ることができます。",
+          "target_sentence_kana": "にほんりょうりをつくることができます。",
+          "target_sentence_romaji": "nihon ryouri wo tsukuru koto ga dekimasu.",
+          "target_sentence_en": "I can cook Japanese food.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "日本料理"
+            },
+            {
+              "id": "t2",
+              "text": "を"
+            },
+            {
+              "id": "t3",
+              "text": "作る"
+            },
+            {
+              "id": "t4",
+              "text": "こと"
+            },
+            {
+              "id": "t5",
+              "text": "が"
+            },
+            {
+              "id": "t6",
+              "text": "できます"
+            },
+            {
+              "id": "t7",
+              "text": "作りる"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "日本料理を作ることができます",
+            "日本料理 を 作る こと が できます",
+            "日本料理を作ることができます。",
+            "日本料理 を 作る こと が できます。"
+          ],
+          "grammar_explanation": "作ることができます.",
+          "default_diagnostic": "作ることができます.",
+          "hint": "作ることができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-664"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L3-06",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'Can you read kanji?'",
+          "target_sentence_ja": "漢字を読むことができますか？",
+          "target_sentence_kana": "かんじをよむことができますか？",
+          "target_sentence_romaji": "kanji wo yomu koto ga dekimasu ka?",
+          "target_sentence_en": "Can you read kanji?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "漢字"
+            },
+            {
+              "id": "t2",
+              "text": "を"
+            },
+            {
+              "id": "t3",
+              "text": "読む"
+            },
+            {
+              "id": "t4",
+              "text": "こと"
+            },
+            {
+              "id": "t5",
+              "text": "が"
+            },
+            {
+              "id": "t6",
+              "text": "できます"
+            },
+            {
+              "id": "t7",
+              "text": "か"
+            },
+            {
+              "id": "t8",
+              "text": "読みる"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "漢字を読むことができますか",
+            "漢字 を 読む こと が できます か",
+            "漢字を読むことができますか？",
+            "漢字 を 読む こと が できます か？"
+          ],
+          "grammar_explanation": "読むことができますか？",
+          "default_diagnostic": "読むことができますか？",
+          "hint": "読むことができますか？",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L3-07",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I cannot take photos here.'",
+          "target_sentence_ja": "ここで写真を撮ることができません。",
+          "target_sentence_kana": "ここでしゃしんをとることができません。",
+          "target_sentence_romaji": "koko de shashin wo toru koto ga dekimasen.",
+          "target_sentence_en": "I cannot take photos here.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "ここ"
+            },
+            {
+              "id": "t2",
+              "text": "で"
+            },
+            {
+              "id": "t3",
+              "text": "写真"
+            },
+            {
+              "id": "t4",
+              "text": "を"
+            },
+            {
+              "id": "t5",
+              "text": "撮る"
+            },
+            {
+              "id": "t6",
+              "text": "こと"
+            },
+            {
+              "id": "t7",
+              "text": "が"
+            },
+            {
+              "id": "t8",
+              "text": "できません"
+            },
+            {
+              "id": "t9",
+              "text": "撮りる"
+            },
+            {
+              "id": "t10",
+              "text": "に"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7",
+              "t8"
+            ]
+          ],
+          "acceptable_answers": [
+            "ここで写真を撮ることができません",
+            "ここ で 写真 を 撮る こと が できません",
+            "ここで写真を撮ることができません。",
+            "ここ で 写真 を 撮る こと が できません。"
+          ],
+          "grammar_explanation": "撮ることができません.",
+          "default_diagnostic": "撮ることができません.",
+          "hint": "撮ることができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L3-08",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'My brother can drive.'",
+          "target_sentence_ja": "兄は運転ができます。",
+          "target_sentence_kana": "あにはうんてんができます。",
+          "target_sentence_romaji": "ani wa unten ga dekimasu.",
+          "target_sentence_en": "My brother can drive.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "兄"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "運転"
+            },
+            {
+              "id": "t4",
+              "text": "が"
+            },
+            {
+              "id": "t5",
+              "text": "できます"
+            },
+            {
+              "id": "t6",
+              "text": "を"
+            },
+            {
+              "id": "t7",
+              "text": "です"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "兄は運転ができます",
+            "兄 は 運転 が できます",
+            "兄は運転ができます。",
+            "兄 は 運転 が できます。"
+          ],
+          "grammar_explanation": "運転ができます.",
+          "default_diagnostic": "運転ができます.",
+          "hint": "運転ができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-662"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L3-09",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I cannot swim in winter.'",
+          "target_sentence_ja": "冬は泳ぐことができません。",
+          "target_sentence_kana": "ふゆはおよぐことができません。",
+          "target_sentence_romaji": "fuyu wa oyogu koto ga dekimasen.",
+          "target_sentence_en": "I cannot swim in winter.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "冬"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "泳ぐ"
+            },
+            {
+              "id": "t4",
+              "text": "こと"
+            },
+            {
+              "id": "t5",
+              "text": "が"
+            },
+            {
+              "id": "t6",
+              "text": "できません"
+            },
+            {
+              "id": "t7",
+              "text": "泳ぎる"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "冬は泳ぐことができません",
+            "冬 は 泳ぐ こと が できません",
+            "冬は泳ぐことができません。",
+            "冬 は 泳ぐ こと が できません。"
+          ],
+          "grammar_explanation": "泳ぐことができません.",
+          "default_diagnostic": "泳ぐことができません.",
+          "hint": "泳ぐことができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-665"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L3-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'Can you speak English?'",
+          "target_sentence_ja": "英語を話すことができますか？",
+          "target_sentence_kana": "えいごをはなすことができますか？",
+          "target_sentence_romaji": "eigo wo hanasu koto ga dekimasu ka?",
+          "target_sentence_en": "Can you speak English?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "英語"
+            },
+            {
+              "id": "t2",
+              "text": "を"
+            },
+            {
+              "id": "t3",
+              "text": "話す"
+            },
+            {
+              "id": "t4",
+              "text": "こと"
+            },
+            {
+              "id": "t5",
+              "text": "が"
+            },
+            {
+              "id": "t6",
+              "text": "できます"
+            },
+            {
+              "id": "t7",
+              "text": "か"
+            },
+            {
+              "id": "t8",
+              "text": "話しる"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "英語を話すことができますか",
+            "英語 を 話す こと が できます か",
+            "英語を話すことができますか？",
+            "英語 を 話す こと が できます か？"
+          ],
+          "grammar_explanation": "話すことができますか？",
+          "default_diagnostic": "話すことができますか？",
+          "hint": "話すことができますか？",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-656"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L3-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I can climb Mt. Fuji.'",
+          "target_sentence_ja": "富士山に登ることができます。",
+          "target_sentence_kana": "ふじさんにのぼることができます。",
+          "target_sentence_romaji": "fujisan ni noboru koto ga dekimasu.",
+          "target_sentence_en": "I can climb Mt. Fuji.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "富士山"
+            },
+            {
+              "id": "t2",
+              "text": "に"
+            },
+            {
+              "id": "t3",
+              "text": "登る"
+            },
+            {
+              "id": "t4",
+              "text": "こと"
+            },
+            {
+              "id": "t5",
+              "text": "が"
+            },
+            {
+              "id": "t6",
+              "text": "できます"
+            },
+            {
+              "id": "t7",
+              "text": "登りる"
+            },
+            {
+              "id": "t8",
+              "text": "を"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "富士山に登ることができます",
+            "富士山 に 登る こと が できます",
+            "富士山に登ることができます。",
+            "富士山 に 登る こと が できます。"
+          ],
+          "grammar_explanation": "登ることができます.",
+          "default_diagnostic": "登ることができます.",
+          "hint": "登ることができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-654"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-189-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L3-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I cannot come tomorrow.'",
+          "target_sentence_ja": "明日来ることができません。",
+          "target_sentence_kana": "あしたくることができません。",
+          "target_sentence_romaji": "ashita kuru koto ga dekimasen.",
+          "target_sentence_en": "I cannot come tomorrow.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "明日"
+            },
+            {
+              "id": "t2",
+              "text": "来る"
+            },
+            {
+              "id": "t3",
+              "text": "こと"
+            },
+            {
+              "id": "t4",
+              "text": "が"
+            },
+            {
+              "id": "t5",
+              "text": "できません"
+            },
+            {
+              "id": "t6",
+              "text": "来ます"
+            },
+            {
+              "id": "t7",
+              "text": "を"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "明日来ることができません",
+            "明日 来る こと が できません",
+            "明日来ることができません。",
+            "明日 来る こと が できません。"
+          ],
+          "grammar_explanation": "来ることができません.",
+          "default_diagnostic": "来ることができません.",
+          "hint": "来ることができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L3-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I can cook.'",
+          "target_sentence_ja": "私は料理ができます。",
+          "target_sentence_kana": "わたしはりょうりができます。",
+          "target_sentence_romaji": "watashi wa ryouri ga dekimasu.",
+          "target_sentence_en": "I can cook.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "料理"
+            },
+            {
+              "id": "t4",
+              "text": "が"
+            },
+            {
+              "id": "t5",
+              "text": "できます"
+            },
+            {
+              "id": "t6",
+              "text": "を"
+            },
+            {
+              "id": "t7",
+              "text": "です"
+            },
+            {
+              "id": "t8",
+              "text": "僕"
+            },
+            {
+              "id": "t9",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t8",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t9",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は料理ができます",
+            "私 は 料理 が できます",
+            "私は料理ができます。",
+            "私 は 料理 が できます。",
+            "僕は料理ができます",
+            "僕 は 料理 が できます",
+            "僕は料理ができます。",
+            "僕 は 料理 が できます。",
+            "俺は料理ができます",
+            "俺 は 料理 が できます",
+            "俺は料理ができます。",
+            "俺 は 料理 が できます。"
+          ],
+          "grammar_explanation": "料理ができます.",
+          "default_diagnostic": "料理ができます.",
+          "hint": "料理ができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-664"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L3-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'You can pay by card.'",
+          "target_sentence_ja": "カードで払うことができます。",
+          "target_sentence_kana": "かーどではらうことができます。",
+          "target_sentence_romaji": "kaado de harau koto ga dekimasu.",
+          "target_sentence_en": "You can pay by card.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "カード"
+            },
+            {
+              "id": "t2",
+              "text": "で"
+            },
+            {
+              "id": "t3",
+              "text": "払う"
+            },
+            {
+              "id": "t4",
+              "text": "こと"
+            },
+            {
+              "id": "t5",
+              "text": "が"
+            },
+            {
+              "id": "t6",
+              "text": "できます"
+            },
+            {
+              "id": "t7",
+              "text": "を"
+            },
+            {
+              "id": "t8",
+              "text": "払いる"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "カードで払うことができます",
+            "カード で 払う こと が できます",
+            "カードで払うことができます。",
+            "カード で 払う こと が できます。"
+          ],
+          "grammar_explanation": "払うことができます.",
+          "default_diagnostic": "払うことができます.",
+          "hint": "払うことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L3-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I cannot eat meat.'",
+          "target_sentence_ja": "肉を食べることができません。",
+          "target_sentence_kana": "にくをたべることができません。",
+          "target_sentence_romaji": "niku wo taberu koto ga dekimasen.",
+          "target_sentence_en": "I cannot eat meat.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "肉"
+            },
+            {
+              "id": "t2",
+              "text": "を"
+            },
+            {
+              "id": "t3",
+              "text": "食べる"
+            },
+            {
+              "id": "t4",
+              "text": "こと"
+            },
+            {
+              "id": "t5",
+              "text": "が"
+            },
+            {
+              "id": "t6",
+              "text": "できません"
+            },
+            {
+              "id": "t7",
+              "text": "食べます"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "肉を食べることができません",
+            "肉 を 食べる こと が できません",
+            "肉を食べることができません。",
+            "肉 を 食べる こと が できません。"
+          ],
+          "grammar_explanation": "食べることができません.",
+          "default_diagnostic": "食べることができません.",
+          "hint": "食べることができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-67-L4",
+      "lesson_number": 4,
+      "title": "Cloze: が vs を & Dictionary Form",
+      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-67-L4-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Cloze Focus: Potential Particle & Verb Form",
+          "explanation": "Always pair [N] or [V-dict こと] with が before できます/できません.",
+          "grammar_explanation": "Always pair [N] or [V-dict こと] with が before できます/できません.",
+          "default_diagnostic": "Always pair [N] or [V-dict こと] with が before できます/できません.",
+          "target_sentence_ja": "私は運転ができます。",
+          "target_sentence_kana": "わたしはうんてんができます。",
+          "target_sentence_romaji": "watashi wa unten ga dekimasu.",
+          "target_sentence_en": "I can drive.",
+          "hint": "Study the structure for 'I can drive.' (watashi wa unten ga dekimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-662"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L4-02",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the particle before できます:",
+          "sentence_with_blank": "私は車の運転[___]できます。",
+          "target_sentence_ja": "私は車の運転ができます。",
+          "target_sentence_kana": "わたしはくるまのうんてんができます。",
+          "target_sentence_romaji": "watashi wa kuruma no unten ga dekimasu.",
+          "target_sentence_en": "I can drive a car.",
+          "correct_answer": "が",
+          "options": [
+            "を",
+            "が",
+            "に",
+            "で"
+          ],
+          "distractor_notes": {
+            "を": "Never を before できます.",
+            "に": "Wrong.",
+            "で": "Wrong."
+          },
+          "grammar_explanation": "が + できます.",
+          "default_diagnostic": "が + できます.",
+          "hint": "が + できます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-662"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L4-03",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the nominalizer:",
+          "sentence_with_blank": "私は漢字を書く[___]ができます。",
+          "target_sentence_ja": "私は漢字を書くことができます。",
+          "target_sentence_kana": "わたしはかんじをかくことができます。",
+          "target_sentence_romaji": "watashi wa kanji wo kaku koto ga dekimasu.",
+          "target_sentence_en": "I can write kanji.",
+          "correct_answer": "こと",
+          "options": [
+            "もの",
+            "こと",
+            "の",
+            "とき"
+          ],
+          "distractor_notes": {
+            "の": "Use こと before ができます.",
+            "もの": "もの means physical thing.",
+            "とき": "とき means time."
+          },
+          "grammar_explanation": "V-dict + ことができます.",
+          "default_diagnostic": "V-dict + ことができます.",
+          "hint": "V-dict + ことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L4-04",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the verb form before ことができます:",
+          "sentence_with_blank": "ここで自転車に[___]ことができます。",
+          "target_sentence_ja": "ここで自転車に乗ることができます。",
+          "target_sentence_kana": "ここでじてんしゃにのることができます。",
+          "target_sentence_romaji": "koko de jitensha ni noru koto ga dekimasu.",
+          "target_sentence_en": "You can ride a bicycle here.",
+          "correct_answer": "乗る",
+          "options": [
+            "乗ります",
+            "乗った",
+            "乗って",
+            "乗る"
+          ],
+          "distractor_notes": {
+            "乗ります": "Use plain form.",
+            "乗って": "Not て-form.",
+            "乗った": "Not た-form."
+          },
+          "grammar_explanation": "Dictionary form + ことができます.",
+          "default_diagnostic": "Dictionary form + ことができます.",
+          "hint": "Dictionary form + ことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L4-05",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the negative potential:",
+          "sentence_with_blank": "ここは危ないから、泳ぐことが[___]。",
+          "target_sentence_ja": "ここは危ないから、泳ぐことができません。",
+          "target_sentence_kana": "ここはあぶないから、およぐことができません。",
+          "target_sentence_romaji": "koko wa abunai kara, oyogu koto ga dekimasen.",
+          "target_sentence_en": "Because it is dangerous here, you cannot swim.",
+          "correct_answer": "できません",
+          "options": [
+            "できません",
+            "ありません",
+            "できます",
+            "しません"
+          ],
+          "distractor_notes": {
+            "できます": "Positive contradicts context.",
+            "しません": "Wrong verb.",
+            "ありません": "Wrong verb."
+          },
+          "grammar_explanation": "ことができません.",
+          "default_diagnostic": "ことができません.",
+          "hint": "ことができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-665"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L4-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the particle for playing guitar:",
+          "sentence_with_blank": "私はギター[___]弾くことができます。",
+          "target_sentence_ja": "私はギターを弾くことができます。",
+          "target_sentence_kana": "わたしはぎたーをひくことができます。",
+          "target_sentence_romaji": "watashi wa gitaa wo hiku koto ga dekimasu.",
+          "target_sentence_en": "I can play the guitar.",
+          "correct_answer": "を",
+          "options": [
+            "が",
+            "へ",
+            "に",
+            "を"
+          ],
+          "distractor_notes": {
+            "が": "Inside clause, 弾く takes を.",
+            "に": "Wrong.",
+            "へ": "Wrong."
+          },
+          "grammar_explanation": "ギターを弾く.",
+          "default_diagnostic": "ギターを弾く.",
+          "hint": "ギターを弾く.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-663"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L4-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the particle after こと:",
+          "sentence_with_blank": "料理を作ること[___]できます。",
+          "target_sentence_ja": "料理を作ることができます。",
+          "target_sentence_kana": "りょうりをつくることができます。",
+          "target_sentence_romaji": "ryouri wo tsukuru koto ga dekimasu.",
+          "target_sentence_en": "I can cook food.",
+          "correct_answer": "が",
+          "options": [
+            "に",
+            "は",
+            "が",
+            "を"
+          ],
+          "distractor_notes": {
+            "を": "Use が.",
+            "は": "Normally が.",
+            "に": "Wrong."
+          },
+          "grammar_explanation": "ことができます.",
+          "default_diagnostic": "ことができます.",
+          "hint": "ことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-664"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L4-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the correct verb for guitar:",
+          "sentence_with_blank": "兄はギターを[___]ことができます。",
+          "target_sentence_ja": "兄はギターを弾くことができます。",
+          "target_sentence_kana": "あにはぎたーをひくことができます。",
+          "target_sentence_romaji": "ani wa gitaa wo hiku koto ga dekimasu.",
+          "target_sentence_en": "My older brother can play the guitar.",
+          "correct_answer": "弾く",
+          "options": [
+            "弾く",
+            "撮る",
+            "泳ぐ",
+            "登る"
+          ],
+          "distractor_notes": {
+            "登る": "Climb.",
+            "泳ぐ": "Swim.",
+            "撮る": "Take photo."
+          },
+          "grammar_explanation": "弾く = play guitar.",
+          "default_diagnostic": "弾く = play guitar.",
+          "hint": "弾く = play guitar.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-663"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L4-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the skill noun meaning 'driving':",
+          "sentence_with_blank": "父は[___]ができます。",
+          "target_sentence_ja": "父は運転ができます。",
+          "target_sentence_kana": "ちちはうんてんができます。",
+          "target_sentence_romaji": "chichi wa unten ga dekimasu.",
+          "target_sentence_en": "My father can drive.",
+          "correct_answer": "運転",
+          "options": [
+            "運転",
+            "洗濯",
+            "料理",
+            "散歩"
+          ],
+          "distractor_notes": {
+            "料理": "Cooking.",
+            "洗濯": "Laundry.",
+            "散歩": "Walk."
+          },
+          "grammar_explanation": "運転 = driving.",
+          "default_diagnostic": "運転 = driving.",
+          "hint": "運転 = driving.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-662"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L4-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the verb for 'swim':",
+          "sentence_with_blank": "弟は一時間[___]ことができます。",
+          "target_sentence_ja": "弟は一時間泳ぐことができます。",
+          "target_sentence_kana": "おとうとはいちじかんおよぐことができます。",
+          "target_sentence_romaji": "otouto wa ichijikan oyogu koto ga dekimasu.",
+          "target_sentence_en": "My younger brother can swim for an hour.",
+          "correct_answer": "泳ぐ",
+          "options": [
+            "泳ぐ",
+            "泳ぎます",
+            "泳いで",
+            "泳ぎ"
+          ],
+          "distractor_notes": {
+            "泳ぎ": "Not dictionary form.",
+            "泳いで": "Not dictionary form.",
+            "泳ぎます": "Not dictionary form."
+          },
+          "grammar_explanation": "泳ぐ + ことができます.",
+          "default_diagnostic": "泳ぐ + ことができます.",
+          "hint": "泳ぐ + ことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-665"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L4-11",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the past negative potential:",
+          "sentence_with_blank": "病気で学校へ行くことが[___]。",
+          "target_sentence_ja": "病気で学校へ行くことができませんでした。",
+          "target_sentence_kana": "びょうきでがっこうへいくことができませんでした。",
+          "target_sentence_romaji": "byouki de gakkou e iku koto ga dekimasendeshita.",
+          "target_sentence_en": "Due to illness, I could not go to school.",
+          "correct_answer": "できませんでした",
+          "options": [
+            "しませんでした",
+            "できます",
+            "できませんでした",
+            "ありませんでした"
+          ],
+          "distractor_notes": {
+            "ありませんでした": "Wrong verb.",
+            "しませんでした": "Wrong verb.",
+            "できます": "Present tense."
+          },
+          "grammar_explanation": "できませんでした.",
+          "default_diagnostic": "できませんでした.",
+          "hint": "できませんでした.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L4-12",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the particle for paying by card:",
+          "sentence_with_blank": "この店はカード[___]払うことができます。",
+          "target_sentence_ja": "この店はカードで払うことができます。",
+          "target_sentence_kana": "このみせはかーどではらうことができます。",
+          "target_sentence_romaji": "kono mise wa kaado de harau koto ga dekimasu.",
+          "target_sentence_en": "You can pay by card at this shop.",
+          "correct_answer": "で",
+          "options": [
+            "を",
+            "に",
+            "へ",
+            "で"
+          ],
+          "distractor_notes": {
+            "を": "Method takes で.",
+            "に": "Wrong.",
+            "へ": "Wrong."
+          },
+          "grammar_explanation": "カードで払う.",
+          "default_diagnostic": "カードで払う.",
+          "hint": "カードで払う.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L4-13",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the verb for 'cook':",
+          "sentence_with_blank": "母は美味しい[___]ができます。",
+          "target_sentence_ja": "母は美味しい料理ができます。",
+          "target_sentence_kana": "はははおいしいりょうりができます。",
+          "target_sentence_romaji": "haha wa oishii ryouri ga dekimasu.",
+          "target_sentence_en": "My mother can cook delicious food.",
+          "correct_answer": "料理",
+          "options": [
+            "運転",
+            "宿題",
+            "料理",
+            "ギター"
+          ],
+          "distractor_notes": {
+            "運転": "Driving.",
+            "ギター": "Guitar.",
+            "宿題": "Homework."
+          },
+          "grammar_explanation": "料理 = cooking.",
+          "default_diagnostic": "料理 = cooking.",
+          "hint": "料理 = cooking.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-664"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L4-14",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the plain form of 来ます:",
+          "sentence_with_blank": "来週日本へ[___]ことができます。",
+          "target_sentence_ja": "来週日本へ来ることができます。",
+          "target_sentence_kana": "らいしゅうにほんへくることができます。",
+          "target_sentence_romaji": "raishuu nihon e kuru koto ga dekimasu.",
+          "target_sentence_en": "I can come to Japan next week.",
+          "correct_answer": "来る",
+          "options": [
+            "来ない",
+            "来て",
+            "来る",
+            "来ます"
+          ],
+          "distractor_notes": {
+            "来ます": "Not plain form.",
+            "来て": "Not dictionary form.",
+            "来ない": "Negative."
+          },
+          "grammar_explanation": "来る + ことができます.",
+          "default_diagnostic": "来る + ことができます.",
+          "hint": "来る + ことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L4-15",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Pick the verb for 'use':",
+          "sentence_with_blank": "ここでパソコンを[___]ことができます。",
+          "target_sentence_ja": "ここでパソコンを使うことができます。",
+          "target_sentence_kana": "ここでぱそこんをつかうことができます。",
+          "target_sentence_romaji": "koko de pasokon wo tsukau koto ga dekimasu.",
+          "target_sentence_en": "You can use a PC here.",
+          "correct_answer": "使う",
+          "options": [
+            "使って",
+            "使います",
+            "使った",
+            "使う"
+          ],
+          "distractor_notes": {
+            "使います": "Not plain form.",
+            "使って": "Not dictionary form.",
+            "使った": "Not dictionary form."
+          },
+          "grammar_explanation": "使う + ことができます.",
+          "default_diagnostic": "使う + ことができます.",
+          "hint": "使う + ことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661"
+          ],
+          "kanji_variant_refs": []
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-67-L5",
+      "lesson_number": 5,
+      "title": "Mastery: Talking About Skills",
+      "modality": "MASTERY_CHALLENGE",
+      "xp_reward": 30,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-67-L5-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Mastery: Asking & Sharing Abilities",
+          "explanation": "Ask about skills with 〜ことができますか？ and reply naturally with はい、できます or いいえ、できません.",
+          "grammar_explanation": "Ask about skills with 〜ことができますか？ and reply naturally with はい、できます or いいえ、できません.",
+          "default_diagnostic": "Ask about skills with 〜ことができますか？ and reply naturally with はい、できます or いいえ、できません.",
+          "target_sentence_ja": "私は少し日本語を話すことができます。",
+          "target_sentence_kana": "わたしはすこしにほんごをはなすことができます。",
+          "target_sentence_romaji": "watashi wa sukoshi nihongo wo hanasu koto ga dekimasu.",
+          "target_sentence_en": "I can speak a little Japanese.",
+          "hint": "Study the structure for 'I can speak a little Japanese.' (watashi wa sukoshi nihongo wo hanasu koto ga dekimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-656"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L5-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match real-world expressions (Potential Ability (〜ことができます / できます)):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "運転ができます",
+              "romaji": "unten ga dekimasu",
+              "english": "can drive"
+            },
+            {
+              "id": "p2",
+              "japanese": "料理ができます",
+              "romaji": "ryouri ga dekimasu",
+              "english": "can cook"
+            },
+            {
+              "id": "p3",
+              "japanese": "泳ぐことができます",
+              "romaji": "oyogu koto ga dekimasu",
+              "english": "can swim"
+            },
+            {
+              "id": "p4",
+              "japanese": "ギターを弾けます",
+              "romaji": "gitaa wo hikemasu",
+              "english": "can play guitar"
+            },
+            {
+              "id": "p5",
+              "japanese": "できません",
+              "romaji": "dekimasen",
+              "english": "cannot"
+            },
+            {
+              "id": "p6",
+              "japanese": "できませんでした",
+              "romaji": "dekimasendeshita",
+              "english": "could not"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-663",
+            "VOCAB-N5-662",
+            "VOCAB-N5-664",
+            "VOCAB-N5-665"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L5-03",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Reply: 'Yes, I can play a little.'",
+          "conversational_dialogue": {
+            "scenario": "Club interview",
+            "partner_name": "部長",
+            "partner_speech_surface": "ぎたーをひくことができますか？",
+            "partner_speech_kanji": "ギターを弾くことができますか？",
+            "partner_translation": "Can you play the guitar?",
+            "user_role_prompt": "Reply: 'Yes, I can play a little.'"
+          },
+          "target_sentence_ja": "はい、少し弾くことができます。",
+          "target_sentence_kana": "はい、すこしひくことができます。",
+          "target_sentence_romaji": "hai, sukoshi hiku koto ga dekimasu.",
+          "target_sentence_en": "Yes, I can play a little.",
+          "correct_answer": "はい、少し弾くことができます。",
+          "options": [
+            "はい、少し弾きますことができます。",
+            "はい、少し弾くことができます。",
+            "はい、少し弾かないことができます。",
+            "はい、少し弾くことをできます。"
+          ],
+          "distractor_notes": {
+            "はい、少し弾きますことができます。": "Use dictionary form.",
+            "はい、少し弾くことをできます。": "Use が.",
+            "はい、少し弾かないことができます。": "Wrong meaning."
+          },
+          "grammar_explanation": "はい、少し弾くことができます.",
+          "default_diagnostic": "はい、少し弾くことができます.",
+          "hint": "はい、少し弾くことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L5-04",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Reply: 'No, I cannot drive yet.'",
+          "conversational_dialogue": {
+            "scenario": "Trip planning",
+            "partner_name": "ケン",
+            "partner_speech_surface": "くるまのうんてんができますか？",
+            "partner_speech_kanji": "車の運転ができますか？",
+            "partner_translation": "Can you drive a car?",
+            "user_role_prompt": "Reply: 'No, I cannot drive yet.'"
+          },
+          "target_sentence_ja": "いいえ、まだ運転ができません。",
+          "target_sentence_kana": "いいえ、まだうんてんができません。",
+          "target_sentence_romaji": "iie, mada unten ga dekimasen.",
+          "target_sentence_en": "No, I cannot drive yet.",
+          "correct_answer": "いいえ、まだ運転ができません。",
+          "options": [
+            "いいえ、まだ運転ができます。",
+            "いいえ、まだ運転がしません。",
+            "いいえ、まだ運転をできません。",
+            "いいえ、まだ運転ができません。"
+          ],
+          "distractor_notes": {
+            "いいえ、まだ運転をできません。": "Use が.",
+            "いいえ、まだ運転ができます。": "Opposite.",
+            "いいえ、まだ運転がしません。": "Wrong verb."
+          },
+          "grammar_explanation": "運転ができません.",
+          "default_diagnostic": "運転ができません.",
+          "hint": "運転ができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-662"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L5-05",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say: 'Sorry, I cannot swim.'",
+          "conversational_dialogue": {
+            "scenario": "Beach invite",
+            "partner_name": "リサ",
+            "partner_speech_surface": "うみでおよぎませんか？",
+            "partner_speech_kanji": "海で泳ぎませんか？",
+            "partner_translation": "Won't you swim in the sea?",
+            "user_role_prompt": "Say: 'Sorry, I cannot swim.'"
+          },
+          "target_sentence_ja": "すみません、私は泳ぐことができません。",
+          "target_sentence_kana": "すみません、わたしはおよぐことができません。",
+          "target_sentence_romaji": "sumimasen, watashi wa oyogu koto ga dekimasen.",
+          "target_sentence_en": "Sorry, I cannot swim.",
+          "correct_answer": "すみません、私は泳ぐことができません。",
+          "options": [
+            "すみません、私は泳ぐことができません。",
+            "すみません、私は泳がないことができます。",
+            "すみません、私は泳ぐことをできません。",
+            "すみません、私は泳ぎることができません。"
+          ],
+          "distractor_notes": {
+            "すみません、私は泳ぐことをできません。": "Use が.",
+            "すみません、私は泳ぎることができません。": "Godan verb.",
+            "すみません、私は泳がないことができます。": "Wrong placement."
+          },
+          "grammar_explanation": "泳ぐことができません.",
+          "default_diagnostic": "泳ぐことができません.",
+          "hint": "泳ぐことができません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-665"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L5-06",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say: 'Yes, I can make simple cooking.'",
+          "conversational_dialogue": {
+            "scenario": "Cooking chat",
+            "partner_name": "ユキ",
+            "partner_speech_surface": "にほんりょうりをつくることができますか？",
+            "partner_speech_kanji": "日本料理を作ることができますか？",
+            "partner_translation": "Can you make Japanese food?",
+            "user_role_prompt": "Say: 'Yes, I can make simple cooking.'"
+          },
+          "target_sentence_ja": "はい、簡単な料理ができます。",
+          "target_sentence_kana": "はい、かんたんなりょうりができます。",
+          "target_sentence_romaji": "hai, kantan na ryouri ga dekimasu.",
+          "target_sentence_en": "Yes, I can do simple cooking.",
+          "correct_answer": "はい、簡単な料理ができます。",
+          "options": [
+            "はい、簡単な料理ができますか。",
+            "はい、簡単な料理ができません。",
+            "はい、簡単な料理をできます。",
+            "はい、簡単な料理ができます。"
+          ],
+          "distractor_notes": {
+            "はい、簡単な料理をできます。": "Use が.",
+            "はい、簡単な料理ができますか。": "Statement, not question.",
+            "はい、簡単な料理ができません。": "Opposite."
+          },
+          "grammar_explanation": "料理ができます.",
+          "default_diagnostic": "料理ができます.",
+          "hint": "料理ができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-664"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L5-07",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Ask: 'Can I pay by card?'",
+          "conversational_dialogue": {
+            "scenario": "Store checkout",
+            "partner_name": "店員",
+            "partner_speech_surface": "おしはらいはどうしますか？",
+            "partner_speech_kanji": "お支払いはどうしますか？",
+            "partner_translation": "How will you pay?",
+            "user_role_prompt": "Ask: 'Can I pay by card?'"
+          },
+          "target_sentence_ja": "カードで払うことができますか？",
+          "target_sentence_kana": "かーどではらうことができますか？",
+          "target_sentence_romaji": "kaado de harau koto ga dekimasu ka?",
+          "target_sentence_en": "Can I pay by card?",
+          "correct_answer": "カードで払うことができますか？",
+          "options": [
+            "カードで払うことができますか？",
+            "カードを払うことができますか？",
+            "カードで払いますことができますか？",
+            "カードで払ったことができますか？"
+          ],
+          "distractor_notes": {
+            "カードで払いますことができますか？": "Use dictionary form.",
+            "カードを払うことができますか？": "Use で for method.",
+            "カードで払ったことができますか？": "Wrong pattern."
+          },
+          "grammar_explanation": "カードで払うことができますか？",
+          "default_diagnostic": "カードで払うことができますか？",
+          "hint": "カードで払うことができますか？",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L5-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which particle is ALWAYS used before できます?",
+          "target_sentence_ja": "運転ができます。",
+          "target_sentence_kana": "うんてんができます。",
+          "target_sentence_romaji": "unten ga dekimasu.",
+          "target_sentence_en": "I can drive.",
+          "correct_answer": "が",
+          "options": [
+            "へ",
+            "が",
+            "を",
+            "で"
+          ],
+          "distractor_notes": {
+            "を": "Never を.",
+            "で": "Wrong.",
+            "へ": "Wrong."
+          },
+          "grammar_explanation": "N ができます / V-dict ことができます.",
+          "default_diagnostic": "N ができます / V-dict ことができます.",
+          "hint": "N ができます / V-dict ことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-662"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L5-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which verb form precedes ことができます?",
+          "target_sentence_ja": "漢字を読むことができます。",
+          "target_sentence_kana": "かんじをよむことができます。",
+          "target_sentence_romaji": "kanji wo yomu koto ga dekimasu.",
+          "target_sentence_en": "I can read kanji.",
+          "correct_answer": "Dictionary form (る-form)",
+          "options": [
+            "Dictionary form (る-form)",
+            "た-form",
+            "て-form",
+            "ます-form"
+          ],
+          "distractor_notes": {
+            "ます-form": "Incorrect.",
+            "て-form": "Incorrect.",
+            "た-form": "That is for 〜たことがある."
+          },
+          "grammar_explanation": "V-dict + ことができます.",
+          "default_diagnostic": "V-dict + ことができます.",
+          "hint": "V-dict + ことができます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L5-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the right kanji for 'driving':",
+          "target_sentence_ja": "父は運転が上手です。",
+          "target_sentence_kana": "ちちはうんてんがじょうずです。",
+          "target_sentence_romaji": "chichi wa unten ga jouzu desu.",
+          "target_sentence_en": "My father is good at driving.",
+          "correct_answer": "運転",
+          "options": [
+            "練習",
+            "料理",
+            "運転",
+            "運動"
+          ],
+          "distractor_notes": {
+            "運動": "Exercise.",
+            "料理": "Cooking.",
+            "練習": "Practice."
+          },
+          "grammar_explanation": "運 + 転.",
+          "default_diagnostic": "運 + 転.",
+          "hint": "運 + 転.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-662"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-192-V1",
+            "KANJI-N5-193-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-67-L5-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What does 泳ぐことができます mean?",
+          "target_sentence_ja": "私は泳ぐことができます。",
+          "target_sentence_kana": "わたしはおよぐことができます。",
+          "target_sentence_romaji": "watashi wa oyogu koto ga dekimasu.",
+          "target_sentence_en": "I can swim.",
+          "correct_answer": "I can swim.",
+          "options": [
+            "I can swim.",
+            "I have swum.",
+            "I like swimming.",
+            "I want to swim."
+          ],
+          "distractor_notes": {
+            "I like swimming.": "好きです.",
+            "I want to swim.": "泳ぎたいです.",
+            "I have swum.": "泳いだことがあります."
+          },
+          "grammar_explanation": "〜ことができます = can.",
+          "default_diagnostic": "〜ことができます = can.",
+          "hint": "〜ことができます = can.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-665"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L5-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the correct past negative:",
+          "target_sentence_ja": "昨日は勉強することができませんでした。",
+          "target_sentence_kana": "きのうはべんきょうすることができませんでした。",
+          "target_sentence_romaji": "kinou wa benkyou suru koto ga dekimasendeshita.",
+          "target_sentence_en": "I could not study yesterday.",
+          "correct_answer": "できませんでした",
+          "options": [
+            "しませんでした",
+            "できます",
+            "できませんでした",
+            "できません"
+          ],
+          "distractor_notes": {
+            "しませんでした": "Means 'did not'.",
+            "できます": "Present.",
+            "できません": "Present negative."
+          },
+          "grammar_explanation": "Could not = できませんでした.",
+          "default_diagnostic": "Could not = できませんでした.",
+          "hint": "Could not = できませんでした.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L5-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the pure Katakana word:",
+          "target_sentence_ja": "ギターを買いたいです。",
+          "target_sentence_kana": "ぎたーをかいたいです。",
+          "target_sentence_romaji": "gitaa wo kaitai desu.",
+          "target_sentence_en": "I want to buy a guitar.",
+          "correct_answer": "ギター",
+          "options": [
+            "運転",
+            "料理",
+            "泳ぐ",
+            "ギター"
+          ],
+          "distractor_notes": {
+            "運転": "Kanji.",
+            "料理": "Kanji.",
+            "泳ぐ": "Kanji + kana."
+          },
+          "grammar_explanation": "ギター = guitar.",
+          "default_diagnostic": "ギター = guitar.",
+          "hint": "ギター = guitar.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-663"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L5-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which sentence is WRONG?",
+          "target_sentence_ja": "英語を話すことができます。",
+          "target_sentence_kana": "えいごをはなすことができます。",
+          "target_sentence_romaji": "eigo wo hanasu koto ga dekimasu.",
+          "target_sentence_en": "I can speak English.",
+          "correct_answer": "英語を話すことをできます。",
+          "options": [
+            "英語を話すことをできます。",
+            "英語ができます。",
+            "英語を話すことができます。",
+            "英語が話せます。"
+          ],
+          "distractor_notes": {
+            "英語ができます。": "Correct.",
+            "英語を話すことができます。": "Correct.",
+            "英語が話せます。": "Correct."
+          },
+          "grammar_explanation": "Never use を before できます.",
+          "default_diagnostic": "Never use を before できます.",
+          "hint": "Never use を before できます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-656"
+          ],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-67-L5-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you ask 'Can you cook?'",
+          "target_sentence_ja": "料理ができますか？",
+          "target_sentence_kana": "りょうりができますか？",
+          "target_sentence_romaji": "ryouri ga dekimasu ka?",
+          "target_sentence_en": "Can you cook?",
+          "correct_answer": "料理ができますか？",
+          "options": [
+            "料理が上手ですか？",
+            "料理が好きですか？",
+            "料理をできますか？",
+            "料理ができますか？"
+          ],
+          "distractor_notes": {
+            "料理をできますか？": "Use が.",
+            "料理が好きですか？": "Means 'Do you like cooking?'",
+            "料理が上手ですか？": "Means 'Are you good at cooking?'"
+          },
+          "grammar_explanation": "料理ができますか？",
+          "default_diagnostic": "料理ができますか？",
+          "hint": "料理ができますか？",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-661",
+            "VOCAB-N5-664"
+          ],
+          "kanji_variant_refs": []
+        }
+      ]
+    }
+  ]
+}

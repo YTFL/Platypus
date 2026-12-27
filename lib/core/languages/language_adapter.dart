@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../../models/course_manifest.dart';
 import '../../models/course_node.dart';
-import 'japanese_romaji.dart';
+import 'romanizer.dart';
 
 /// Language-specific presentation & pedagogy configuration decoupled from the core engine.
 abstract class LanguageAdapter {
-  const LanguageAdapter();
+  const LanguageAdapter({this.romanizer});
+
+  /// Optional pack-bundled [Romanizer] loaded from `romanizer.json`.
+  final Romanizer? romanizer;
 
   String get courseId;
   String get displayName;
@@ -39,16 +42,20 @@ abstract class LanguageAdapter {
     return romaji;
   }
 
-  /// Formats optional subtext for an individual answer option when enabled.
+  /// Formats optional subtext for an individual answer option using the pack [Romanizer].
   String? optionSubtext(
     String option, {
     required ScreenItem screen,
     required CourseNode node,
     required bool showSubtext,
-  }) =>
-      null;
+  }) {
+    if (!showSubtext) return null;
+    final r = romanizer;
+    if (r == null || r.isEmpty) return null;
+    return r.optionToSubtext(option, screen: screen, node: node);
+  }
 
-  /// Splits [text] into per-character/unit ruby segments when [showSubtext] is on.
+  /// Splits [text] into per-character/unit ruby segments using the pack [Romanizer].
   List<RubySegment> rubySegments(
     String text, {
     CourseNode? node,
@@ -57,13 +64,20 @@ abstract class LanguageAdapter {
     if (!showSubtext || text.isEmpty) {
       return [RubySegment(text)];
     }
-    return [RubySegment(text)];
+    final r = romanizer;
+    if (r == null || r.isEmpty) {
+      return [RubySegment(text)];
+    }
+    return r.segmentForRuby(text, node: node);
   }
+
+  /// Returns a copy of this adapter bound to [romanizer].
+  LanguageAdapter withRomanizer(Romanizer romanizer);
 }
 
-/// Japanese-specific adapter implementing kana-first TTS & Kanji Studio support.
+/// Japanese-specific adapter configuration (all romanization lives in `courses/japanese/romanizer.json`).
 class JapaneseLanguageAdapter extends LanguageAdapter {
-  const JapaneseLanguageAdapter();
+  const JapaneseLanguageAdapter({super.romanizer});
 
   @override
   String get courseId => 'japanese';
@@ -91,7 +105,7 @@ class JapaneseLanguageAdapter extends LanguageAdapter {
 
   @override
   String get plannedSummary =>
-      'JLPT N5 Clusters 1-3: 15 nodes covering nominal copula, demonstratives, particles, prices, schedules, and spatial existence.';
+      'Full JLPT N5 curriculum: 75 nodes across 15 batches (375 lessons, 5,625 screens), 5 Gateway Checkpoint Exams, and 1 Full JLPT N5 Mock Exam.';
 
   @override
   String get subtextToggleLabel => 'Romaji';
@@ -112,30 +126,14 @@ class JapaneseLanguageAdapter extends LanguageAdapter {
   }
 
   @override
-  String? optionSubtext(
-    String option, {
-    required ScreenItem screen,
-    required CourseNode node,
-    required bool showSubtext,
-  }) {
-    if (!showSubtext) return null;
-    return JapaneseRomaji.optionToRomaji(option, screen: screen, node: node);
-  }
-
-  @override
-  List<RubySegment> rubySegments(
-    String text, {
-    CourseNode? node,
-    required bool showSubtext,
-  }) {
-    if (!showSubtext) return [RubySegment(text)];
-    return JapaneseRomaji.segmentForRuby(text, node: node);
-  }
+  LanguageAdapter withRomanizer(Romanizer romanizer) =>
+      JapaneseLanguageAdapter(romanizer: romanizer);
 }
 
 /// Generic adapter used for any non-Japanese pack or Coming Soon language preview.
 class GenericLanguageAdapter extends LanguageAdapter {
   const GenericLanguageAdapter({
+    super.romanizer,
     required this.courseId,
     required this.displayName,
     required this.nativeName,
@@ -182,4 +180,20 @@ class GenericLanguageAdapter extends LanguageAdapter {
         screen.targetSentenceKana?.trim() ??
         '';
   }
+
+  @override
+  LanguageAdapter withRomanizer(Romanizer romanizer) => GenericLanguageAdapter(
+        romanizer: romanizer,
+        courseId: courseId,
+        displayName: displayName,
+        nativeName: nativeName,
+        emblemScript: emblemScript,
+        emblemCode: emblemCode,
+        locale: locale,
+        accentColor: accentColor,
+        plannedSummary: plannedSummary,
+        isRtl: isRtl,
+        subtextToggleLabel: subtextToggleLabel,
+        scriptStudioTitle: scriptStudioTitle,
+      );
 }

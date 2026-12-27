@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
 import '../core/languages/language_registry.dart';
+import '../core/languages/romanizer.dart';
 import '../core/storage/hive_boxes.dart';
 import '../models/app_update_model.dart';
 import '../models/course_manifest.dart';
@@ -31,6 +32,7 @@ class CoursePackService {
   static const String baseCoursesUrl =
       'https://raw.githubusercontent.com/$repoOwner/$repoName/$branch/courses';
   static const String catalogUrl = '$baseCoursesUrl/catalog.json';
+  static const String romanizerHiveKey = '__romanizer__';
 
   final http.Client _client;
   final DirectoryProvider _documentsDirProvider;
@@ -159,6 +161,28 @@ class CoursePackService {
       await nodesBox.put(entry.key, entry.value);
     }
 
+    // Fetch optional pack-bundled romanizer table (e.g. romanizer.json).
+    final romanizerFile = manifest.latinSubtextConfig.romanizerFile;
+    if (romanizerFile != null && romanizerFile.isNotEmpty) {
+      try {
+        final romUrl = '$baseCoursesUrl/$courseId/$romanizerFile';
+        final romRes = await _client
+            .get(Uri.parse(romUrl))
+            .timeout(const Duration(seconds: 15));
+        if (romRes.statusCode == 200) {
+          final romJson = jsonDecode(romRes.body) as Map<String, dynamic>;
+          // Validate JSON shape before committing.
+          Romanizer.fromJson(romJson);
+          final dstRom = File('${courseDir.path}/$romanizerFile');
+          await dstRom.parent.create(recursive: true);
+          await dstRom.writeAsString(romRes.body, flush: true);
+          await nodesBox.put(romanizerHiveKey, romJson);
+        }
+      } catch (_) {
+        // Non-fatal: course still works using per-screen subtext fields.
+      }
+    }
+
     final existingRaw = HiveBoxes.installedCoursesBox.get(courseId);
     final existingState = existingRaw is Map
         ? InstalledCourseState.fromMap(existingRaw)
@@ -226,6 +250,34 @@ class CoursePackService {
 
     nodes.sort((a, b) => a.displayOrder.compareTo(b.displayOrder));
     return nodes;
+  }
+
+  /// Loads the optional pack-bundled [Romanizer] from Hive (with disk fallback).
+  Future<Romanizer> loadInstalledRomanizer(
+    String courseId,
+    CourseManifest manifest,
+  ) async {
+    final romanizerFile = manifest.latinSubtextConfig.romanizerFile;
+    if (romanizerFile == null || romanizerFile.isEmpty) {
+      return Romanizer.empty;
+    }
+
+    await HiveBoxes.openCourseBoxes(courseId);
+    final nodesBox = HiveBoxes.courseNodesBox(courseId);
+    final rawFromBox = nodesBox.get(romanizerHiveKey);
+    if (rawFromBox is Map) {
+      return Romanizer.fromJson(deepStringKeyedMap(rawFromBox));
+    }
+
+    final courseDir = await _courseDirectory(courseId);
+    final diskFile = File('${courseDir.path}/$romanizerFile');
+    if (await diskFile.exists()) {
+      final decoded =
+          jsonDecode(await diskFile.readAsString()) as Map<String, dynamic>;
+      await nodesBox.put(romanizerHiveKey, decoded);
+      return Romanizer.fromJson(decoded);
+    }
+    return Romanizer.empty;
   }
 
   Map<String, NodeProgress> loadCourseProgress(String courseId) {

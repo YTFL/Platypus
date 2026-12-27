@@ -1,0 +1,3725 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "curriculum_nodes_box",
+  "hive_document_key": "N5-NODE-26",
+  "batch_number": 6,
+  "node_id": "N5-NODE-26",
+  "slug": "clock-time-particle-ni",
+  "title": "Clock Time Particle に (〜時・〜分・半)",
+  "jlpt_level": "N5",
+  "tier_level": 2,
+  "display_order": 26,
+  "is_conversation_milestone_lab": false,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "latin_subtext_config": {
+    "supports_romaji_ruby_overlay": true,
+    "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
+    "default_enabled": true
+  },
+  "prerequisites": [
+    "N5-NODE-25"
+  ],
+  "pacing": {
+    "pedagogical_focus": "Specific clock time particle に, telling time (今何時ですか), 半, and sound-shift exceptions for 時 (4/7/9時) and 分 (1/6/8/10分).",
+    "estimated_completion_minutes": 15,
+    "base_xp_reward": 120,
+    "mastery_threshold_reps": 12,
+    "review_intervals_hours": [
+      4,
+      12,
+      24,
+      72,
+      168
+    ]
+  },
+  "grammar_summary": {
+    "rule_id": "GR-N5-26",
+    "name": "Clock Time Particle に (〜時・〜分・半)",
+    "syntax_pattern": "[Clock Time] に [Action Verb]  |  今何時ですか",
+    "explanation": "Specific clock times (like 七時に, 九時半に) ALWAYS take the particle に before an action verb. Watch the irregular readings: 四時 (よじ), 七時 (しちじ), 九時 (くじ); 一分 (いっぷん), 六分 (ろっぷん), 八分 (はっぷん), 十分 (じゅっぷん).",
+    "particle_mechanics": "State the current time with copula です (no に!): 今、三時半です。 Use に ONLY when marking the time an action occurs (六時に起きます / 十一時に寝ます)."
+  },
+  "core_vocabulary": [
+    {
+      "vocab_id": "VOCAB-N5-251",
+      "surface_text": "いま",
+      "kanji": "今",
+      "romaji": "ima",
+      "english": "now",
+      "part_of_speech": "noun",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-252",
+      "surface_text": "じ",
+      "kanji": "時",
+      "romaji": "ji",
+      "english": "o'clock (hour counter)",
+      "part_of_speech": "counter",
+      "pitch_accent": "0 (heiban)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-253",
+      "surface_text": "ふん",
+      "kanji": "分",
+      "romaji": "fun / pun",
+      "english": "minute (counter)",
+      "part_of_speech": "counter",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-254",
+      "surface_text": "はん",
+      "kanji": "半",
+      "romaji": "han",
+      "english": "half (half past)",
+      "part_of_speech": "noun",
+      "pitch_accent": "1 (atamadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-255",
+      "surface_text": "おきます",
+      "kanji": "起きます",
+      "romaji": "okimasu",
+      "english": "to wake up / get up (polite)",
+      "part_of_speech": "verb",
+      "pitch_accent": "3 (nakadaka)"
+    },
+    {
+      "vocab_id": "VOCAB-N5-256",
+      "surface_text": "ねます",
+      "kanji": "寝ます",
+      "romaji": "nemasu",
+      "english": "to sleep / go to bed (polite)",
+      "part_of_speech": "verb",
+      "pitch_accent": "2 (nakadaka)"
+    }
+  ],
+  "unlocked_kanji_variants": [
+    {
+      "kanji_id": "KANJI-N5-066",
+      "kanji_char": "今",
+      "stroke_count": 4,
+      "radical": "人",
+      "unlock_node_id": "N5-NODE-26",
+      "variant_id": "KANJI-N5-066-V1",
+      "reading_type": "kunyomi",
+      "reading_kana": "いま",
+      "reading_romaji": "ima",
+      "variant_meaning": "now",
+      "unlocked_compound_words": [
+        {
+          "kanji": "今",
+          "kana": "いま",
+          "romaji": "ima",
+          "english": "now",
+          "vocab_id": "VOCAB-N5-251"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-010",
+      "kanji_char": "時",
+      "stroke_count": 10,
+      "radical": "日",
+      "unlock_node_id": "N5-NODE-26",
+      "variant_id": "KANJI-N5-010-V2",
+      "reading_type": "counter",
+      "reading_kana": "じ",
+      "reading_romaji": "ji",
+      "variant_meaning": "o'clock (hour)",
+      "unlocked_compound_words": [
+        {
+          "kanji": "何時",
+          "kana": "なんじ",
+          "romaji": "nanji",
+          "english": "what time",
+          "vocab_id": "CW-KANJI-N5-010-V2-01"
+        },
+        {
+          "kanji": "七時",
+          "kana": "しちじ",
+          "romaji": "shichiji",
+          "english": "7 o'clock",
+          "vocab_id": "CW-KANJI-N5-010-V2-02"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-067",
+      "kanji_char": "分",
+      "stroke_count": 4,
+      "radical": "刀",
+      "unlock_node_id": "N5-NODE-26",
+      "variant_id": "KANJI-N5-067-V1",
+      "reading_type": "counter",
+      "reading_kana": "ふん",
+      "reading_romaji": "fun",
+      "variant_meaning": "minute (ふん/ぷん)",
+      "unlocked_compound_words": [
+        {
+          "kanji": "五分",
+          "kana": "ごふん",
+          "romaji": "gofun",
+          "english": "5 minutes",
+          "vocab_id": "CW-KANJI-N5-067-V1-01"
+        },
+        {
+          "kanji": "十分",
+          "kana": "じゅっぷん",
+          "romaji": "juppun",
+          "english": "10 minutes",
+          "vocab_id": "CW-KANJI-N5-067-V1-02"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-068",
+      "kanji_char": "半",
+      "stroke_count": 5,
+      "radical": "十",
+      "unlock_node_id": "N5-NODE-26",
+      "variant_id": "KANJI-N5-068-V1",
+      "reading_type": "onyomi",
+      "reading_kana": "はん",
+      "reading_romaji": "han",
+      "variant_meaning": "half (half past)",
+      "unlocked_compound_words": [
+        {
+          "kanji": "七時半",
+          "kana": "しちじはん",
+          "romaji": "shichijihan",
+          "english": "7:30",
+          "vocab_id": "CW-KANJI-N5-068-V1-01"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-069",
+      "kanji_char": "起",
+      "stroke_count": 10,
+      "radical": "走",
+      "unlock_node_id": "N5-NODE-26",
+      "variant_id": "KANJI-N5-069-V1",
+      "reading_type": "kunyomi",
+      "reading_kana": "お",
+      "reading_romaji": "o",
+      "variant_meaning": "to wake up / get up",
+      "unlocked_compound_words": [
+        {
+          "kanji": "起きます",
+          "kana": "おきます",
+          "romaji": "okimasu",
+          "english": "to wake up",
+          "vocab_id": "VOCAB-N5-255"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-070",
+      "kanji_char": "寝",
+      "stroke_count": 13,
+      "radical": "宀",
+      "unlock_node_id": "N5-NODE-26",
+      "variant_id": "KANJI-N5-070-V1",
+      "reading_type": "kunyomi",
+      "reading_kana": "ね",
+      "reading_romaji": "ne",
+      "variant_meaning": "to sleep / go to bed",
+      "unlocked_compound_words": [
+        {
+          "kanji": "寝ます",
+          "kana": "ねます",
+          "romaji": "nemasu",
+          "english": "to sleep",
+          "vocab_id": "VOCAB-N5-256"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    }
+  ],
+  "mistake_loop_config": {
+    "requeue_on_error": true,
+    "show_diagnostic_explanation_on_strike_1_and_2": true,
+    "show_hint_on_strike_1_and_2": true,
+    "solution_reveal_strike_threshold": 3,
+    "requeue_after_solution_reveal": true,
+    "increment_word_accuracy_if_solution_revealed": false
+  },
+  "lessons": [
+    {
+      "lesson_id": "LES-N5-26-L1",
+      "lesson_number": 1,
+      "title": "Clock Times, Exceptions & Particle に",
+      "modality": "INTRO_RAW_SYNTAX",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [
+        {
+          "vocab_id": "VOCAB-N5-251",
+          "surface_text": "いま",
+          "kanji": "今",
+          "romaji": "ima",
+          "english": "now",
+          "part_of_speech": "noun",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-252",
+          "surface_text": "じ",
+          "kanji": "時",
+          "romaji": "ji",
+          "english": "o'clock (hour counter)",
+          "part_of_speech": "counter",
+          "pitch_accent": "0 (heiban)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-253",
+          "surface_text": "ふん",
+          "kanji": "分",
+          "romaji": "fun / pun",
+          "english": "minute (counter)",
+          "part_of_speech": "counter",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-254",
+          "surface_text": "はん",
+          "kanji": "半",
+          "romaji": "han",
+          "english": "half (half past)",
+          "part_of_speech": "noun",
+          "pitch_accent": "1 (atamadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-255",
+          "surface_text": "おきます",
+          "kanji": "起きます",
+          "romaji": "okimasu",
+          "english": "to wake up / get up (polite)",
+          "part_of_speech": "verb",
+          "pitch_accent": "3 (nakadaka)"
+        },
+        {
+          "vocab_id": "VOCAB-N5-256",
+          "surface_text": "ねます",
+          "kanji": "寝ます",
+          "romaji": "nemasu",
+          "english": "to sleep / go to bed (polite)",
+          "part_of_speech": "verb",
+          "pitch_accent": "2 (nakadaka)"
+        }
+      ],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-26-L1-01",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-251",
+          "vocab_refs": [
+            "VOCAB-N5-251"
+          ],
+          "headline": "New Word: 今 (いま)",
+          "explanation": "Noun meaning 'now'.",
+          "grammar_explanation": "Noun meaning 'now'.",
+          "default_diagnostic": "Noun meaning 'now'.",
+          "target_sentence_ja": "今",
+          "target_sentence_kana": "いま",
+          "target_sentence_romaji": "ima",
+          "target_sentence_en": "now",
+          "kanji_variant_refs": [
+            "KANJI-N5-066-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L1-02",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-252",
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "headline": "New Word: 時 (じ)",
+          "explanation": "Counter meaning 'o'clock (hour counter)'.",
+          "grammar_explanation": "Counter meaning 'o'clock (hour counter)'.",
+          "default_diagnostic": "Counter meaning 'o'clock (hour counter)'.",
+          "target_sentence_ja": "時",
+          "target_sentence_kana": "じ",
+          "target_sentence_romaji": "ji",
+          "target_sentence_en": "o'clock (hour counter)",
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L1-03",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-253",
+          "vocab_refs": [
+            "VOCAB-N5-253"
+          ],
+          "headline": "New Word: 分 (ふん)",
+          "explanation": "Counter meaning 'minute (counter)'.",
+          "grammar_explanation": "Counter meaning 'minute (counter)'.",
+          "default_diagnostic": "Counter meaning 'minute (counter)'.",
+          "target_sentence_ja": "分",
+          "target_sentence_kana": "ふん",
+          "target_sentence_romaji": "fun / pun",
+          "target_sentence_en": "minute (counter)",
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L1-04",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-254",
+          "vocab_refs": [
+            "VOCAB-N5-254"
+          ],
+          "headline": "New Word: 半 (はん)",
+          "explanation": "Noun meaning 'half (half past)'.",
+          "grammar_explanation": "Noun meaning 'half (half past)'.",
+          "default_diagnostic": "Noun meaning 'half (half past)'.",
+          "target_sentence_ja": "半",
+          "target_sentence_kana": "はん",
+          "target_sentence_romaji": "han",
+          "target_sentence_en": "half (half past)",
+          "kanji_variant_refs": [
+            "KANJI-N5-068-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L1-05",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-255",
+          "vocab_refs": [
+            "VOCAB-N5-255"
+          ],
+          "headline": "New Word: 起きます (おきます)",
+          "explanation": "Verb meaning 'to wake up / get up (polite)'.",
+          "grammar_explanation": "Verb meaning 'to wake up / get up (polite)'.",
+          "default_diagnostic": "Verb meaning 'to wake up / get up (polite)'.",
+          "target_sentence_ja": "起きます",
+          "target_sentence_kana": "おきます",
+          "target_sentence_romaji": "okimasu",
+          "target_sentence_en": "to wake up / get up (polite)",
+          "kanji_variant_refs": [
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L1-06",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-256",
+          "vocab_refs": [
+            "VOCAB-N5-256"
+          ],
+          "headline": "New Word: 寝ます (ねます)",
+          "explanation": "Verb meaning 'to sleep / go to bed (polite)'.",
+          "grammar_explanation": "Verb meaning 'to sleep / go to bed (polite)'.",
+          "default_diagnostic": "Verb meaning 'to sleep / go to bed (polite)'.",
+          "target_sentence_ja": "寝ます",
+          "target_sentence_kana": "ねます",
+          "target_sentence_romaji": "nemasu",
+          "target_sentence_en": "to sleep / go to bed (polite)",
+          "kanji_variant_refs": [
+            "KANJI-N5-070-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L1-07",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Pattern: [Clock Time] に [Verb]  |  今 [Time] です",
+          "explanation": "Clock times take に before actions (七時に起きます). Memorize 4=よじ, 7=しちじ, 9=くじ and 1/6/8/10=ぷん!",
+          "grammar_explanation": "Clock times take に before actions (七時に起きます). Memorize 4=よじ, 7=しちじ, 9=くじ and 1/6/8/10=ぷん!",
+          "default_diagnostic": "Clock times take に before actions (七時に起きます). Memorize 4=よじ, 7=しちじ, 9=くじ and 1/6/8/10=ぷん!",
+          "target_sentence_ja": "私は七時半に起きます。",
+          "target_sentence_kana": "わたしはしちじはんにおきます。",
+          "target_sentence_romaji": "watashi wa shichijihan ni okimasu.",
+          "target_sentence_en": "I wake up at 7:30.",
+          "hint": "Study the structure for 'I wake up at 7:30.' (watashi wa shichijihan ni okimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-255",
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1",
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L1-08",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match key items for Clock Time Particle に (〜時・〜分・半):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "今",
+              "romaji": "ima",
+              "english": "now"
+            },
+            {
+              "id": "p2",
+              "japanese": "時",
+              "romaji": "ji",
+              "english": "o'clock"
+            },
+            {
+              "id": "p3",
+              "japanese": "分",
+              "romaji": "fun / pun",
+              "english": "minute"
+            },
+            {
+              "id": "p4",
+              "japanese": "半",
+              "romaji": "han",
+              "english": "half past"
+            },
+            {
+              "id": "p5",
+              "japanese": "起きます",
+              "romaji": "okimasu",
+              "english": "to wake up"
+            },
+            {
+              "id": "p6",
+              "japanese": "寝ます",
+              "romaji": "nemasu",
+              "english": "to sleep"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-255",
+            "VOCAB-N5-256",
+            "VOCAB-N5-251",
+            "VOCAB-N5-252",
+            "VOCAB-N5-253",
+            "VOCAB-N5-254"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-066-V1",
+            "KANJI-N5-010-V2",
+            "KANJI-N5-067-V1",
+            "KANJI-N5-068-V1",
+            "KANJI-N5-069-V1",
+            "KANJI-N5-070-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L1-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you read '四時' (4 o'clock)?",
+          "target_sentence_ja": "四時",
+          "target_sentence_kana": "よじ",
+          "target_sentence_romaji": "yoji",
+          "target_sentence_en": "4 o'clock",
+          "correct_answer": "よじ (yoji)",
+          "options": [
+            "よんじ (yonji)",
+            "しじ (shiji)",
+            "よじ (yoji)"
+          ],
+          "distractor_notes": {
+            "よんじ (yonji)": "Exception: drop the 'n' in 四時!",
+            "しじ (shiji)": "四時 is よじ, not しじ."
+          },
+          "grammar_explanation": "Remember the 3 irregular hours: よじ, しちじ, くじ.",
+          "default_diagnostic": "Remember the 3 irregular hours: よじ, しちじ, くじ.",
+          "hint": "Remember the 3 irregular hours: よじ, しちじ, くじ.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L1-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you read '九時' (9 o'clock)?",
+          "target_sentence_ja": "九時",
+          "target_sentence_kana": "くじ",
+          "target_sentence_romaji": "kuji",
+          "target_sentence_en": "9 o'clock",
+          "correct_answer": "くじ (kuji)",
+          "options": [
+            "ここのじ (kokonoji)",
+            "くじ (kuji)",
+            "きゅうじ (kyuuji)"
+          ],
+          "distractor_notes": {
+            "きゅうじ (kyuuji)": "Exception: 9 o'clock is くじ!",
+            "ここのじ (kokonoji)": "Wrong reading."
+          },
+          "grammar_explanation": "9 o'clock = くじ (kuji).",
+          "default_diagnostic": "9 o'clock = くじ (kuji).",
+          "hint": "9 o'clock = くじ (kuji).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L1-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you read '七時' (7 o'clock)?",
+          "target_sentence_ja": "七時",
+          "target_sentence_kana": "しちじ",
+          "target_sentence_romaji": "shichiji",
+          "target_sentence_en": "7 o'clock",
+          "correct_answer": "しちじ (shichiji)",
+          "options": [
+            "しじ (shiji)",
+            "ななじ (nanaji)",
+            "しちじ (shichiji)"
+          ],
+          "distractor_notes": {
+            "ななじ (nanaji)": "Standard N5 textbook reading is しちじ.",
+            "しじ (shiji)": "4/7 never use しじ."
+          },
+          "grammar_explanation": "7 o'clock = しちじ.",
+          "default_diagnostic": "7 o'clock = しちじ.",
+          "hint": "7 o'clock = しちじ.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L1-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you read '十分' (10 minutes)?",
+          "target_sentence_ja": "十分",
+          "target_sentence_kana": "じゅっぷん",
+          "target_sentence_romaji": "juppun",
+          "target_sentence_en": "10 minutes",
+          "correct_answer": "じゅっぷん (juppun)",
+          "options": [
+            "じゅっぷん (juppun)",
+            "じゅうふん (juufun)",
+            "じゅふん (jufun)"
+          ],
+          "distractor_notes": {
+            "じゅうふん (juufun)": "Geminate + ぷん exception!",
+            "じゅふん (jufun)": "Missing geminate っ and ぷ."
+          },
+          "grammar_explanation": "1/6/8/10 take っ + ぷん.",
+          "default_diagnostic": "1/6/8/10 take っ + ぷん.",
+          "hint": "1/6/8/10 take っ + ぷん.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-253"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L1-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: '私は六時に起きます。'",
+          "target_sentence_ja": "私は六時に起きます。",
+          "target_sentence_kana": "わたしはろくじにおきます。",
+          "target_sentence_romaji": "watashi wa rokuji ni okimasu.",
+          "target_sentence_en": "I wake up at 6 o'clock.",
+          "correct_answer": "I wake up at 6 o'clock.",
+          "options": [
+            "I go to bed at 6 o'clock.",
+            "I wake up at 6 o'clock.",
+            "It is 6 o'clock now."
+          ],
+          "distractor_notes": {
+            "I go to bed at 6 o'clock.": "寝ます = sleep.",
+            "It is 6 o'clock now.": "起きます = wake up."
+          },
+          "grammar_explanation": "六時に起きます = wake up at 6.",
+          "default_diagnostic": "六時に起きます = wake up at 6.",
+          "hint": "六時に起きます = wake up at 6.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-255",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L1-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "How do you ask 'What time is it now?'",
+          "target_sentence_ja": "今、何時ですか。",
+          "target_sentence_kana": "いま、なんじですか。",
+          "target_sentence_romaji": "ima, nanji desu ka.",
+          "target_sentence_en": "What time is it now?",
+          "correct_answer": "今、何時ですか。",
+          "options": [
+            "今、何時ですか。",
+            "今、何分ですか。",
+            "今、何曜日ですか。"
+          ],
+          "distractor_notes": {
+            "今、何分ですか。": "何分 asks minutes.",
+            "今、何曜日ですか。": "何曜日 asks day of week."
+          },
+          "grammar_explanation": "今、何時ですか。",
+          "default_diagnostic": "今、何時ですか。",
+          "hint": "今、何時ですか。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-251",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-066-V1",
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L1-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the meaning of '十一時半に寝ます。'",
+          "target_sentence_ja": "十一時半に寝ます。",
+          "target_sentence_kana": "じゅういちじはんにねます。",
+          "target_sentence_romaji": "juuichijihan ni nemasu.",
+          "target_sentence_en": "I go to bed at 11:30.",
+          "correct_answer": "I go to bed at 11:30.",
+          "options": [
+            "I wake up at 11:30.",
+            "I go to bed at 12:30.",
+            "I go to bed at 11:30."
+          ],
+          "distractor_notes": {
+            "I wake up at 11:30.": "起きます = wake up.",
+            "I go to bed at 12:30.": "十一時半 = 11:30."
+          },
+          "grammar_explanation": "半 (han) = :30.",
+          "default_diagnostic": "半 (han) = :30.",
+          "hint": "半 (han) = :30.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-256",
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1",
+            "KANJI-N5-070-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-26-L2",
+      "lesson_number": 2,
+      "title": "Negatives & Time Contrast",
+      "modality": "POLARITY_VARIATION",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-26-L2-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Negative Clock-Time Statements",
+          "explanation": "Keep に on the clock time when negating the verb (起きません, 寝ません).",
+          "grammar_explanation": "Keep に on the clock time when negating the verb (起きません, 寝ません).",
+          "default_diagnostic": "Keep に on the clock time when negating the verb (起きません, 寝ません).",
+          "target_sentence_ja": "私は五時に起きません。七時に起きます。",
+          "target_sentence_kana": "わたしはごじにおきません。しちじにおきます。",
+          "target_sentence_romaji": "watashi wa goji ni okimasen. shichiji ni okimasu.",
+          "target_sentence_en": "I do not wake up at 5 o'clock. I wake up at 7 o'clock.",
+          "hint": "Study the structure for 'I do not wake up at 5 o'clock. I wake up at 7 o'clock.' (watashi wa goji ni okimasen. shichiji ni okimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-255",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L2-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match positive and negative forms (Clock Time Particle に (〜時・〜分・半)):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "起きます",
+              "romaji": "okimasu",
+              "english": "wake up"
+            },
+            {
+              "id": "p2",
+              "japanese": "起きません",
+              "romaji": "okimasen",
+              "english": "do not wake up"
+            },
+            {
+              "id": "p3",
+              "japanese": "寝ます",
+              "romaji": "nemasu",
+              "english": "go to bed"
+            },
+            {
+              "id": "p4",
+              "japanese": "寝ません",
+              "romaji": "nemasen",
+              "english": "do not go to bed"
+            },
+            {
+              "id": "p5",
+              "japanese": "今、何時ですか",
+              "romaji": "ima, nanji desu ka",
+              "english": "What time is it now?"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-255",
+            "VOCAB-N5-256",
+            "VOCAB-N5-251",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-066-V1",
+            "KANJI-N5-010-V2",
+            "KANJI-N5-069-V1",
+            "KANJI-N5-070-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L2-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate '私は六時に起きます。'",
+          "target_sentence_ja": "私は六時に起きません。",
+          "target_sentence_kana": "わたしはろくじにおきません。",
+          "target_sentence_romaji": "watashi wa rokuji ni okimasen.",
+          "target_sentence_en": "I do not wake up at 6 o'clock.",
+          "correct_answer": "私は六時に起きません。",
+          "options": [
+            "私は六時に起きます。",
+            "私は六時に起きません。",
+            "私は六時で起きません。"
+          ],
+          "distractor_notes": {
+            "私は六時に起きます。": "Affirmative.",
+            "私は六時で起きません。": "Clock time takes に."
+          },
+          "grammar_explanation": "起きます → 起きません.",
+          "default_diagnostic": "起きます → 起きません.",
+          "hint": "起きます → 起きません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L2-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose 'I do not sleep at 9 o'clock.'",
+          "target_sentence_ja": "九時に寝ません。",
+          "target_sentence_kana": "くじにねません。",
+          "target_sentence_romaji": "kuji ni nemasen.",
+          "target_sentence_en": "I do not go to bed at 9 o'clock.",
+          "correct_answer": "九時に寝ません。",
+          "options": [
+            "九時で寝ません。",
+            "九時に寝ます。",
+            "九時に寝ません。"
+          ],
+          "distractor_notes": {
+            "九時で寝ません。": "Clock time takes に.",
+            "九時に寝ます。": "Affirmative."
+          },
+          "grammar_explanation": "寝ます → 寝ません.",
+          "default_diagnostic": "寝ます → 寝ません.",
+          "hint": "寝ます → 寝ません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-070-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L2-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Pick the negative reply to '七時に起きますか。'",
+          "target_sentence_ja": "いいえ、七時に起きません。",
+          "target_sentence_kana": "いいえ、しちじにおきません。",
+          "target_sentence_romaji": "iie, shichiji ni okimasen.",
+          "target_sentence_en": "No, I do not wake up at 7 o'clock.",
+          "correct_answer": "いいえ、七時に起きません。",
+          "options": [
+            "いいえ、七時に起きません。",
+            "はい、七時に起きません。",
+            "いいえ、七時に寝ません。"
+          ],
+          "distractor_notes": {
+            "いいえ、七時に寝ません。": "Wrong verb.",
+            "はい、七時に起きません。": "Contradictory."
+          },
+          "grammar_explanation": "いいえ + 起きません.",
+          "default_diagnostic": "いいえ + 起きません.",
+          "hint": "いいえ + 起きません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L2-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: '十時に寝ません。十一時半に寝ます。'",
+          "target_sentence_ja": "十時に寝ません。十一時半に寝ます。",
+          "target_sentence_kana": "じゅうじにねません。じゅういちじはんにねます。",
+          "target_sentence_romaji": "juuji ni nemasen. juuichijihan ni nemasu.",
+          "target_sentence_en": "I don't go to bed at 10. I go to bed at 11:30.",
+          "correct_answer": "十時に寝ません。十一時半に寝ます。",
+          "options": [
+            "I go to bed at 10, not 11:30.",
+            "I wake up at 11:30.",
+            "十時に寝ません。十一時半に寝ます。"
+          ],
+          "distractor_notes": {
+            "I go to bed at 10, not 11:30.": "Reversed.",
+            "I wake up at 11:30.": "寝ます = sleep."
+          },
+          "grammar_explanation": "Contrast 寝ません vs 寝ます.",
+          "default_diagnostic": "Contrast 寝ません vs 寝ます.",
+          "hint": "Contrast 寝ません vs 寝ます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-256",
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1",
+            "KANJI-N5-070-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L2-07",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose 'It is not 3 o'clock now.'",
+          "target_sentence_ja": "今、三時ではありません。",
+          "target_sentence_kana": "いま、さんじではありません。",
+          "target_sentence_romaji": "ima, sanji dewa arimasen.",
+          "target_sentence_en": "It is not 3 o'clock now.",
+          "correct_answer": "今、三時ではありません。",
+          "options": [
+            "今、三時にありません。",
+            "今、三時ではありません。",
+            "今、三時です。"
+          ],
+          "distractor_notes": {
+            "今、三時にありません。": "Stating the time uses です/ではありません.",
+            "今、三時です。": "Affirmative."
+          },
+          "grammar_explanation": "Copula negative for clock time!",
+          "default_diagnostic": "Copula negative for clock time!",
+          "hint": "Copula negative for clock time!",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-251",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-066-V1",
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L2-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate '八時に学校へ行きます。'",
+          "target_sentence_ja": "八時に学校へ行きません。",
+          "target_sentence_kana": "はちじにがっこうへいきません。",
+          "target_sentence_romaji": "hachiji ni gakkou e ikimasen.",
+          "target_sentence_en": "I do not go to school at 8 o'clock.",
+          "correct_answer": "八時に学校へ行きません。",
+          "options": [
+            "八時に学校へ行きます。",
+            "八時に学校へ行きません。",
+            "八時で学校へ行きません。"
+          ],
+          "distractor_notes": {
+            "八時で学校へ行きません。": "Clock time takes に.",
+            "八時に学校へ行きます。": "Affirmative."
+          },
+          "grammar_explanation": "Keep に on 八時.",
+          "default_diagnostic": "Keep に on 八時.",
+          "hint": "Keep に on 八時.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L2-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose 'I do not eat at 12:30.'",
+          "target_sentence_ja": "十二時半に食べません。",
+          "target_sentence_kana": "じゅうにじはんにたべません。",
+          "target_sentence_romaji": "juunijihan ni tabemasen.",
+          "target_sentence_en": "I do not eat at 12:30.",
+          "correct_answer": "十二時半に食べません。",
+          "options": [
+            "十二時半に食べません。",
+            "十二時半を食べません。",
+            "十二時半に食べます。"
+          ],
+          "distractor_notes": {
+            "十二時半を食べません。": "Clock time takes に.",
+            "十二時半に食べます。": "Affirmative."
+          },
+          "grammar_explanation": "十二時半に + 食べません.",
+          "default_diagnostic": "十二時半に + 食べません.",
+          "hint": "十二時半に + 食べません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L2-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: '四時に家へ帰りません。'",
+          "target_sentence_ja": "四時に家へ帰りません。",
+          "target_sentence_kana": "よじにいえへかえりません。",
+          "target_sentence_romaji": "yoji ni ie e kaerimasen.",
+          "target_sentence_en": "I do not return home at 4 o'clock.",
+          "correct_answer": "四時に家へ帰りません。",
+          "options": [
+            "I return home at 4 o'clock.",
+            "I don't return home at 7.",
+            "四時に家へ帰りません。"
+          ],
+          "distractor_notes": {
+            "I return home at 4 o'clock.": "Negative.",
+            "I don't return home at 7.": "四時 = 4 o'clock."
+          },
+          "grammar_explanation": "四時 = yoji.",
+          "default_diagnostic": "四時 = yoji.",
+          "hint": "四時 = yoji.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L2-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Pick 'I do not wake up at 6:30.'",
+          "target_sentence_ja": "六時半に起きません。",
+          "target_sentence_kana": "ろくじはんにおきません。",
+          "target_sentence_romaji": "rokujihan ni okimasen.",
+          "target_sentence_en": "I do not wake up at 6:30.",
+          "correct_answer": "六時半に起きません。",
+          "options": [
+            "六時半に起きません。",
+            "六時半に寝ません。",
+            "六時半に起きます。"
+          ],
+          "distractor_notes": {
+            "六時半に寝ません。": "寝ません = sleep.",
+            "六時半に起きます。": "Affirmative."
+          },
+          "grammar_explanation": "起きません = do not wake up.",
+          "default_diagnostic": "起きません = do not wake up.",
+          "hint": "起きません = do not wake up.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1",
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L2-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate '九時に仕事をします。'",
+          "target_sentence_ja": "九時に働きません。",
+          "target_sentence_kana": "くじにはたらきません。",
+          "target_sentence_romaji": "kuji ni hatarakimasen.",
+          "target_sentence_en": "I do not work at 9 o'clock.",
+          "correct_answer": "九時に働きません。",
+          "options": [
+            "九時で働きません。",
+            "九時に働きます。",
+            "九時に働きません。"
+          ],
+          "distractor_notes": {
+            "九時で働きません。": "Clock time takes に.",
+            "九時に働きます。": "Affirmative."
+          },
+          "grammar_explanation": "九時に + 働きません.",
+          "default_diagnostic": "九時に + 働きません.",
+          "hint": "九時に + 働きません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L2-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose 'I do not drink coffee at 8 o'clock.'",
+          "target_sentence_ja": "八時にコーヒーを飲みません。",
+          "target_sentence_kana": "はちじにこーひーをのみません。",
+          "target_sentence_romaji": "hachiji ni koohii o nomimasen.",
+          "target_sentence_en": "I do not drink coffee at 8 o'clock.",
+          "correct_answer": "八時にコーヒーを飲みません。",
+          "options": [
+            "八時にコーヒーを飲みません。",
+            "八時にコーヒーを食べません。",
+            "八時でコーヒーを飲みません。"
+          ],
+          "distractor_notes": {
+            "八時でコーヒーを飲みません。": "Use に.",
+            "八時にコーヒーを食べません。": "Wrong verb."
+          },
+          "grammar_explanation": "八時に + コーヒーを飲みません.",
+          "default_diagnostic": "八時に + コーヒーを飲みません.",
+          "hint": "八時に + コーヒーを飲みません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L2-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Negate '十時に勉強します。'",
+          "target_sentence_ja": "十時に勉強しません。",
+          "target_sentence_kana": "じゅうじにべんきょうしません。",
+          "target_sentence_romaji": "juuji ni benkyoushimasen.",
+          "target_sentence_en": "I do not study at 10 o'clock.",
+          "correct_answer": "十時に勉強しません。",
+          "options": [
+            "十時に勉強します。",
+            "十時に勉強しません。",
+            "十時で勉強しません。"
+          ],
+          "distractor_notes": {
+            "十時で勉強しません。": "Use に.",
+            "十時に勉強します。": "Affirmative."
+          },
+          "grammar_explanation": "十時に + 勉強しません.",
+          "default_diagnostic": "十時に + 勉強しません.",
+          "hint": "十時に + 勉強しません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L2-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'まだ六時ではありません。'",
+          "target_sentence_ja": "今、六時ではありません。",
+          "target_sentence_kana": "いま、ろくじではありません。",
+          "target_sentence_romaji": "ima, rokuji dewa arimasen.",
+          "target_sentence_en": "It is not 6 o'clock now.",
+          "correct_answer": "It is not 6 o'clock now.",
+          "options": [
+            "It is not 6 o'clock now.",
+            "It is 6 o'clock now.",
+            "I don't wake up at 6."
+          ],
+          "distractor_notes": {
+            "It is 6 o'clock now.": "Negative.",
+            "I don't wake up at 6.": "Copula, not 起きます."
+          },
+          "grammar_explanation": "ではありません = is not.",
+          "default_diagnostic": "ではありません = is not.",
+          "hint": "ではありません = is not.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-251",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-066-V1",
+            "KANJI-N5-010-V2"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-26-L3",
+      "lesson_number": 3,
+      "title": "Building Clock-Time Sentences",
+      "modality": "SYNTACTIC_ASSEMBLY",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-26-L3-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Order: [Topic は] [Clock Time に] [Place / Object] [Verb]",
+          "explanation": "Time with に comes early in the sentence, before the action.",
+          "grammar_explanation": "Time with に comes early in the sentence, before the action.",
+          "default_diagnostic": "Time with に comes early in the sentence, before the action.",
+          "target_sentence_ja": "私は八時に会社へ行きます。",
+          "target_sentence_kana": "わたしははちじにかいしゃへいきます。",
+          "target_sentence_romaji": "watashi wa hachiji ni kaisha e ikimasu.",
+          "target_sentence_en": "I go to the company at 8 o'clock.",
+          "hint": "Study the structure for 'I go to the company at 8 o'clock.' (watashi wa hachiji ni kaisha e ikimasu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L3-02",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'What time is it now?'",
+          "target_sentence_ja": "今何時ですか。",
+          "target_sentence_kana": "いまなんじですか。",
+          "target_sentence_romaji": "ima nanji desu ka.",
+          "target_sentence_en": "What time is it now?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "今"
+            },
+            {
+              "id": "t2",
+              "text": "何時"
+            },
+            {
+              "id": "t3",
+              "text": "です"
+            },
+            {
+              "id": "t4",
+              "text": "か"
+            },
+            {
+              "id": "t5",
+              "text": "に"
+            },
+            {
+              "id": "t6",
+              "text": "何分"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "今何時ですか",
+            "今 何時 です か",
+            "今何時ですか。",
+            "今 何時 です か。"
+          ],
+          "grammar_explanation": "No に when stating/asking current time.",
+          "default_diagnostic": "No に when stating/asking current time.",
+          "hint": "No に when stating/asking current time.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-251",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-066-V1",
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L3-03",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I wake up at 7 o'clock.'",
+          "target_sentence_ja": "私は七時に起きます。",
+          "target_sentence_kana": "わたしはしちじにおきます。",
+          "target_sentence_romaji": "watashi wa shichiji ni okimasu.",
+          "target_sentence_en": "I wake up at 7 o'clock.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "七時"
+            },
+            {
+              "id": "t4",
+              "text": "に"
+            },
+            {
+              "id": "t5",
+              "text": "起きます"
+            },
+            {
+              "id": "t6",
+              "text": "で"
+            },
+            {
+              "id": "t7",
+              "text": "寝ます"
+            },
+            {
+              "id": "t8",
+              "text": "僕"
+            },
+            {
+              "id": "t9",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t8",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t9",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は七時に起きます",
+            "私 は 七時 に 起きます",
+            "私は七時に起きます。",
+            "私 は 七時 に 起きます。",
+            "僕は七時に起きます",
+            "僕 は 七時 に 起きます",
+            "僕は七時に起きます。",
+            "僕 は 七時 に 起きます。",
+            "俺は七時に起きます",
+            "俺 は 七時 に 起きます",
+            "俺は七時に起きます。",
+            "俺 は 七時 に 起きます。"
+          ],
+          "grammar_explanation": "七時 + に + 起きます.",
+          "default_diagnostic": "七時 + に + 起きます.",
+          "hint": "七時 + に + 起きます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-255",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L3-04",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I go to bed at 11:30.'",
+          "target_sentence_ja": "私は十一時半に寝ます。",
+          "target_sentence_kana": "わたしはじゅういちじはんにねます。",
+          "target_sentence_romaji": "watashi wa juuichijihan ni nemasu.",
+          "target_sentence_en": "I go to bed at 11:30.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "十一時半"
+            },
+            {
+              "id": "t4",
+              "text": "に"
+            },
+            {
+              "id": "t5",
+              "text": "寝ます"
+            },
+            {
+              "id": "t6",
+              "text": "で"
+            },
+            {
+              "id": "t7",
+              "text": "起きます"
+            },
+            {
+              "id": "t8",
+              "text": "僕"
+            },
+            {
+              "id": "t9",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t8",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t9",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は十一時半に寝ます",
+            "私 は 十一時半 に 寝ます",
+            "私は十一時半に寝ます。",
+            "私 は 十一時半 に 寝ます。",
+            "僕は十一時半に寝ます",
+            "僕 は 十一時半 に 寝ます",
+            "僕は十一時半に寝ます。",
+            "僕 は 十一時半 に 寝ます。",
+            "俺は十一時半に寝ます",
+            "俺 は 十一時半 に 寝ます",
+            "俺は十一時半に寝ます。",
+            "俺 は 十一時半 に 寝ます。"
+          ],
+          "grammar_explanation": "十一時半 + に + 寝ます.",
+          "default_diagnostic": "十一時半 + に + 寝ます.",
+          "hint": "十一時半 + に + 寝ます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-256",
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1",
+            "KANJI-N5-070-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L3-05",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'It is 4:30 now.'",
+          "target_sentence_ja": "今は四時半です。",
+          "target_sentence_kana": "いまはよじはんです。",
+          "target_sentence_romaji": "ima wa yojihan desu.",
+          "target_sentence_en": "It is 4:30 now.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "今"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "四時半"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "に"
+            },
+            {
+              "id": "t6",
+              "text": "九時"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "今は四時半です",
+            "今 は 四時半 です",
+            "今は四時半です。",
+            "今 は 四時半 です。"
+          ],
+          "grammar_explanation": "State current time with です (no に).",
+          "default_diagnostic": "State current time with です (no に).",
+          "hint": "State current time with です (no に).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-251",
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-066-V1",
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L3-06",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I go home at 5 o'clock.'",
+          "target_sentence_ja": "私は五時に家へ帰ります。",
+          "target_sentence_kana": "わたしはごじにいえへかえります。",
+          "target_sentence_romaji": "watashi wa goji ni ie e kaerimasu.",
+          "target_sentence_en": "I go home at 5 o'clock.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "五時"
+            },
+            {
+              "id": "t4",
+              "text": "に"
+            },
+            {
+              "id": "t5",
+              "text": "家"
+            },
+            {
+              "id": "t6",
+              "text": "へ"
+            },
+            {
+              "id": "t7",
+              "text": "帰ります"
+            },
+            {
+              "id": "t8",
+              "text": "で"
+            },
+            {
+              "id": "t9",
+              "text": "を"
+            },
+            {
+              "id": "t10",
+              "text": "僕"
+            },
+            {
+              "id": "t11",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t10",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t11",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は五時に家へ帰ります",
+            "私 は 五時 に 家 へ 帰ります",
+            "私は五時に家へ帰ります。",
+            "私 は 五時 に 家 へ 帰ります。",
+            "僕は五時に家へ帰ります",
+            "僕 は 五時 に 家 へ 帰ります",
+            "僕は五時に家へ帰ります。",
+            "僕 は 五時 に 家 へ 帰ります。",
+            "俺は五時に家へ帰ります",
+            "俺 は 五時 に 家 へ 帰ります",
+            "俺は五時に家へ帰ります。",
+            "俺 は 五時 に 家 へ 帰ります。"
+          ],
+          "grammar_explanation": "五時に + 家へ帰ります.",
+          "default_diagnostic": "五時に + 家へ帰ります.",
+          "hint": "五時に + 家へ帰ります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L3-07",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I do not wake up at 6 o'clock.'",
+          "target_sentence_ja": "私は六時に起きません。",
+          "target_sentence_kana": "わたしはろくじにおきません。",
+          "target_sentence_romaji": "watashi wa rokuji ni okimasen.",
+          "target_sentence_en": "I do not wake up at 6 o'clock.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "六時"
+            },
+            {
+              "id": "t4",
+              "text": "に"
+            },
+            {
+              "id": "t5",
+              "text": "起きません"
+            },
+            {
+              "id": "t6",
+              "text": "起きます"
+            },
+            {
+              "id": "t7",
+              "text": "で"
+            },
+            {
+              "id": "t8",
+              "text": "僕"
+            },
+            {
+              "id": "t9",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t8",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t9",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は六時に起きません",
+            "私 は 六時 に 起きません",
+            "私は六時に起きません。",
+            "私 は 六時 に 起きません。",
+            "僕は六時に起きません",
+            "僕 は 六時 に 起きません",
+            "僕は六時に起きません。",
+            "僕 は 六時 に 起きません。",
+            "俺は六時に起きません",
+            "俺 は 六時 に 起きません",
+            "俺は六時に起きません。",
+            "俺 は 六時 に 起きません。"
+          ],
+          "grammar_explanation": "六時に + 起きません.",
+          "default_diagnostic": "六時に + 起きません.",
+          "hint": "六時に + 起きません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L3-08",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I eat lunch at 12 o'clock.'",
+          "target_sentence_ja": "私は十二時に昼ご飯を食べます。",
+          "target_sentence_kana": "わたしはじゅうにじにひるごはんをたべます。",
+          "target_sentence_romaji": "watashi wa juuniji ni hirugohan o tabemasu.",
+          "target_sentence_en": "I eat lunch at 12 o'clock.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "十二時"
+            },
+            {
+              "id": "t4",
+              "text": "に"
+            },
+            {
+              "id": "t5",
+              "text": "昼ご飯"
+            },
+            {
+              "id": "t6",
+              "text": "を"
+            },
+            {
+              "id": "t7",
+              "text": "食べます"
+            },
+            {
+              "id": "t8",
+              "text": "で"
+            },
+            {
+              "id": "t9",
+              "text": "朝ご飯"
+            },
+            {
+              "id": "t10",
+              "text": "僕"
+            },
+            {
+              "id": "t11",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t10",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t11",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は十二時に昼ご飯を食べます",
+            "私 は 十二時 に 昼ご飯 を 食べます",
+            "私は十二時に昼ご飯を食べます。",
+            "私 は 十二時 に 昼ご飯 を 食べます。",
+            "僕は十二時に昼ご飯を食べます",
+            "僕 は 十二時 に 昼ご飯 を 食べます",
+            "僕は十二時に昼ご飯を食べます。",
+            "僕 は 十二時 に 昼ご飯 を 食べます。",
+            "俺は十二時に昼ご飯を食べます",
+            "俺 は 十二時 に 昼ご飯 を 食べます",
+            "俺は十二時に昼ご飯を食べます。",
+            "俺 は 十二時 に 昼ご飯 を 食べます。"
+          ],
+          "grammar_explanation": "十二時に + 昼ご飯を食べます.",
+          "default_diagnostic": "十二時に + 昼ご飯を食べます.",
+          "hint": "十二時に + 昼ご飯を食べます.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L3-09",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'What time do you wake up?'",
+          "target_sentence_ja": "何時に起きますか。",
+          "target_sentence_kana": "なんじにおきますか。",
+          "target_sentence_romaji": "nanji ni okimasu ka.",
+          "target_sentence_en": "What time do you wake up?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "何時"
+            },
+            {
+              "id": "t2",
+              "text": "に"
+            },
+            {
+              "id": "t3",
+              "text": "起きます"
+            },
+            {
+              "id": "t4",
+              "text": "か"
+            },
+            {
+              "id": "t5",
+              "text": "で"
+            },
+            {
+              "id": "t6",
+              "text": "寝ます"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "何時に起きますか",
+            "何時 に 起きます か",
+            "何時に起きますか。",
+            "何時 に 起きます か。"
+          ],
+          "grammar_explanation": "何時に + verb.",
+          "default_diagnostic": "何時に + verb.",
+          "hint": "何時に + verb.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-255",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L3-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'What time do you go to bed?'",
+          "target_sentence_ja": "何時に寝ますか。",
+          "target_sentence_kana": "なんじにねますか。",
+          "target_sentence_romaji": "nanji ni nemasu ka.",
+          "target_sentence_en": "What time do you go to bed?",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "何時"
+            },
+            {
+              "id": "t2",
+              "text": "に"
+            },
+            {
+              "id": "t3",
+              "text": "寝ます"
+            },
+            {
+              "id": "t4",
+              "text": "か"
+            },
+            {
+              "id": "t5",
+              "text": "で"
+            },
+            {
+              "id": "t6",
+              "text": "起きます"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "何時に寝ますか",
+            "何時 に 寝ます か",
+            "何時に寝ますか。",
+            "何時 に 寝ます か。"
+          ],
+          "grammar_explanation": "何時に + 寝ますか.",
+          "default_diagnostic": "何時に + 寝ますか.",
+          "hint": "何時に + 寝ますか.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-256",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-070-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L3-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I go to school at 8:15.'",
+          "target_sentence_ja": "私は八時十五分に学校へ行きます。",
+          "target_sentence_kana": "わたしははちじじゅうごふんにがっこうへいきます。",
+          "target_sentence_romaji": "watashi wa hachiji juugofun ni gakkou e ikimasu.",
+          "target_sentence_en": "I go to school at 8:15.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "八時十五分"
+            },
+            {
+              "id": "t4",
+              "text": "に"
+            },
+            {
+              "id": "t5",
+              "text": "学校"
+            },
+            {
+              "id": "t6",
+              "text": "へ"
+            },
+            {
+              "id": "t7",
+              "text": "行きます"
+            },
+            {
+              "id": "t8",
+              "text": "で"
+            },
+            {
+              "id": "t9",
+              "text": "を"
+            },
+            {
+              "id": "t10",
+              "text": "僕"
+            },
+            {
+              "id": "t11",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t10",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t11",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は八時十五分に学校へ行きます",
+            "私 は 八時十五分 に 学校 へ 行きます",
+            "私は八時十五分に学校へ行きます。",
+            "私 は 八時十五分 に 学校 へ 行きます。",
+            "僕は八時十五分に学校へ行きます",
+            "僕 は 八時十五分 に 学校 へ 行きます",
+            "僕は八時十五分に学校へ行きます。",
+            "僕 は 八時十五分 に 学校 へ 行きます。",
+            "俺は八時十五分に学校へ行きます",
+            "俺 は 八時十五分 に 学校 へ 行きます",
+            "俺は八時十五分に学校へ行きます。",
+            "俺 は 八時十五分 に 学校 へ 行きます。"
+          ],
+          "grammar_explanation": "八時十五分に + 学校へ.",
+          "default_diagnostic": "八時十五分に + 学校へ.",
+          "hint": "八時十五分に + 学校へ.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-253",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-067-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L3-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I meet my friend at 3:30.'",
+          "target_sentence_ja": "私は三時半に友達に会います。",
+          "target_sentence_kana": "わたしはさんじはんにともだちにあいます。",
+          "target_sentence_romaji": "watashi wa sanjihan ni tomodachi ni aimasu.",
+          "target_sentence_en": "I meet my friend at 3:30.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "三時半"
+            },
+            {
+              "id": "t4",
+              "text": "に"
+            },
+            {
+              "id": "t5",
+              "text": "友達"
+            },
+            {
+              "id": "t6",
+              "text": "に"
+            },
+            {
+              "id": "t7",
+              "text": "会います"
+            },
+            {
+              "id": "t8",
+              "text": "を"
+            },
+            {
+              "id": "t9",
+              "text": "で"
+            },
+            {
+              "id": "t10",
+              "text": "僕"
+            },
+            {
+              "id": "t11",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t10",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ],
+            [
+              "t11",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は三時半に友達に会います",
+            "私 は 三時半 に 友達 に 会います",
+            "私は三時半に友達に会います。",
+            "私 は 三時半 に 友達 に 会います。",
+            "僕は三時半に友達に会います",
+            "僕 は 三時半 に 友達 に 会います",
+            "僕は三時半に友達に会います。",
+            "僕 は 三時半 に 友達 に 会います。",
+            "俺は三時半に友達に会います",
+            "俺 は 三時半 に 友達 に 会います",
+            "俺は三時半に友達に会います。",
+            "俺 は 三時半 に 友達 に 会います。"
+          ],
+          "grammar_explanation": "Time takes に and 会います target takes に.",
+          "default_diagnostic": "Time takes に and 会います target takes に.",
+          "hint": "Time takes に and 会います target takes に.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-251",
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L3-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I study at 9 o'clock.'",
+          "target_sentence_ja": "私は九時に勉強します。",
+          "target_sentence_kana": "わたしはくじにべんきょうします。",
+          "target_sentence_romaji": "watashi wa kuji ni benkyoushimasu.",
+          "target_sentence_en": "I study at 9 o'clock.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "九時"
+            },
+            {
+              "id": "t4",
+              "text": "に"
+            },
+            {
+              "id": "t5",
+              "text": "勉強します"
+            },
+            {
+              "id": "t6",
+              "text": "で"
+            },
+            {
+              "id": "t7",
+              "text": "を"
+            },
+            {
+              "id": "t8",
+              "text": "僕"
+            },
+            {
+              "id": "t9",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t8",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t9",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は九時に勉強します",
+            "私 は 九時 に 勉強します",
+            "私は九時に勉強します。",
+            "私 は 九時 に 勉強します。",
+            "僕は九時に勉強します",
+            "僕 は 九時 に 勉強します",
+            "僕は九時に勉強します。",
+            "僕 は 九時 に 勉強します。",
+            "俺は九時に勉強します",
+            "俺 は 九時 に 勉強します",
+            "俺は九時に勉強します。",
+            "俺 は 九時 に 勉強します。"
+          ],
+          "grammar_explanation": "九時に + 勉強します.",
+          "default_diagnostic": "九時に + 勉強します.",
+          "hint": "九時に + 勉強します.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L3-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'It is 10:10 now.'",
+          "target_sentence_ja": "今は十時十分です。",
+          "target_sentence_kana": "いまはじゅうじじゅうぶんです。",
+          "target_sentence_romaji": "ima wa juuji juppun desu.",
+          "target_sentence_en": "It is 10:10 now.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "今"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "十時十分"
+            },
+            {
+              "id": "t4",
+              "text": "です"
+            },
+            {
+              "id": "t5",
+              "text": "に"
+            },
+            {
+              "id": "t6",
+              "text": "五分"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "今は十時十分です",
+            "今 は 十時十分 です",
+            "今は十時十分です。",
+            "今 は 十時十分 です。"
+          ],
+          "grammar_explanation": "No に before です.",
+          "default_diagnostic": "No に before です.",
+          "hint": "No に before です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-251",
+            "VOCAB-N5-252",
+            "VOCAB-N5-253"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-066-V1",
+            "KANJI-N5-010-V2",
+            "KANJI-N5-067-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L3-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I do not sleep at 10 o'clock.'",
+          "target_sentence_ja": "私は十時に寝ません。",
+          "target_sentence_kana": "わたしはじゅうじにねません。",
+          "target_sentence_romaji": "watashi wa juuji ni nemasen.",
+          "target_sentence_en": "I do not sleep at 10 o'clock.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "十時"
+            },
+            {
+              "id": "t4",
+              "text": "に"
+            },
+            {
+              "id": "t5",
+              "text": "寝ません"
+            },
+            {
+              "id": "t6",
+              "text": "寝ます"
+            },
+            {
+              "id": "t7",
+              "text": "で"
+            },
+            {
+              "id": "t8",
+              "text": "僕"
+            },
+            {
+              "id": "t9",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t8",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t9",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は十時に寝ません",
+            "私 は 十時 に 寝ません",
+            "私は十時に寝ません。",
+            "私 は 十時 に 寝ません。",
+            "僕は十時に寝ません",
+            "僕 は 十時 に 寝ません",
+            "僕は十時に寝ません。",
+            "僕 は 十時 に 寝ません。",
+            "俺は十時に寝ません",
+            "俺 は 十時 に 寝ません",
+            "俺は十時に寝ません。",
+            "俺 は 十時 に 寝ません。"
+          ],
+          "grammar_explanation": "十時に + 寝ません.",
+          "default_diagnostic": "十時に + 寝ません.",
+          "hint": "十時に + 寝ません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-070-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-26-L4",
+      "lesson_number": 4,
+      "title": "Cloze: Time に vs Copula & Sound Exceptions",
+      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-26-L4-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Cloze: Clock Time Particle に & Reading Traps",
+          "explanation": "Use に for clock times attached to action verbs; leave it out before です!",
+          "grammar_explanation": "Use に for clock times attached to action verbs; leave it out before です!",
+          "default_diagnostic": "Use に for clock times attached to action verbs; leave it out before です!",
+          "target_sentence_ja": "七時に起きます。今は七時です。",
+          "target_sentence_kana": "しちじにおきます。いまはしちじです。",
+          "target_sentence_romaji": "shichiji ni okimasu. ima wa shichiji desu.",
+          "target_sentence_en": "I wake up at 7 o'clock. It is 7 o'clock now.",
+          "hint": "Study the structure for 'I wake up at 7 o'clock. It is 7 o'clock now.' (shichiji ni okimasu. ima wa shichiji desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-255",
+            "VOCAB-N5-251",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-066-V1",
+            "KANJI-N5-010-V2",
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L4-02",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the time particle for 'at 6 o'clock':",
+          "sentence_with_blank": "私は六時[___]起きます。",
+          "target_sentence_ja": "私は六時に起きます。",
+          "target_sentence_kana": "わたしはろくじにおきます。",
+          "target_sentence_romaji": "watashi wa rokuji ni okimasu.",
+          "target_sentence_en": "I wake up at 6 o'clock.",
+          "correct_answer": "に",
+          "options": [
+            "で",
+            "に",
+            "を"
+          ],
+          "distractor_notes": {
+            "で": "Clock times take に.",
+            "を": "Not direct object."
+          },
+          "grammar_explanation": "Specific clock time → に.",
+          "default_diagnostic": "Specific clock time → に.",
+          "hint": "Specific clock time → に.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-255",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L4-03",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the time particle for 'at 11:30':",
+          "sentence_with_blank": "私は十一時半[___]寝ます。",
+          "target_sentence_ja": "私は十一時半に寝ます。",
+          "target_sentence_kana": "わたしはじゅういちじはんにねます。",
+          "target_sentence_romaji": "watashi wa juuichijihan ni nemasu.",
+          "target_sentence_en": "I go to bed at 11:30.",
+          "correct_answer": "に",
+          "options": [
+            "で",
+            "に",
+            "へ"
+          ],
+          "distractor_notes": {
+            "で": "Clock times take に.",
+            "へ": "Not direction."
+          },
+          "grammar_explanation": "Specific clock time → に.",
+          "default_diagnostic": "Specific clock time → に.",
+          "hint": "Specific clock time → に.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-256",
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1",
+            "KANJI-N5-070-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L4-04",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the copula (NO に!):",
+          "sentence_with_blank": "今、九時[___]。",
+          "target_sentence_ja": "今、九時です。",
+          "target_sentence_kana": "いま、くじです。",
+          "target_sentence_romaji": "ima, kuji desu.",
+          "target_sentence_en": "It is 9 o'clock now.",
+          "correct_answer": "です",
+          "options": [
+            "ます",
+            "にです",
+            "です"
+          ],
+          "distractor_notes": {
+            "にです": "NEVER put に before です for current time!",
+            "ます": "Nouns take です."
+          },
+          "grammar_explanation": "Stating current time: [Time] です.",
+          "default_diagnostic": "Stating current time: [Time] です.",
+          "hint": "Stating current time: [Time] です.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-251",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-066-V1",
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L4-05",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the question time word:",
+          "sentence_with_blank": "今、[___]ですか。",
+          "target_sentence_ja": "今、何時ですか。",
+          "target_sentence_kana": "いま、なんじですか。",
+          "target_sentence_romaji": "ima, nanji desu ka.",
+          "target_sentence_en": "What time is it now?",
+          "correct_answer": "何時",
+          "options": [
+            "何曜日",
+            "どこ",
+            "何時"
+          ],
+          "distractor_notes": {
+            "何曜日": "Asks day of week.",
+            "どこ": "Asks where."
+          },
+          "grammar_explanation": "今、何時ですか。",
+          "default_diagnostic": "今、何時ですか。",
+          "hint": "今、何時ですか。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-251",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-066-V1",
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L4-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the time particle for 'at what time':",
+          "sentence_with_blank": "何時[___]学校へ行きますか。",
+          "target_sentence_ja": "何時に学校へ行きますか。",
+          "target_sentence_kana": "なんじにがっこうへいきますか。",
+          "target_sentence_romaji": "nanji ni gakkou e ikimasu ka.",
+          "target_sentence_en": "What time do you go to school?",
+          "correct_answer": "に",
+          "options": [
+            "に",
+            "で",
+            "を"
+          ],
+          "distractor_notes": {
+            "で": "Clock time takes に.",
+            "を": "Wrong particle."
+          },
+          "grammar_explanation": "何時に = at what time.",
+          "default_diagnostic": "何時に = at what time.",
+          "hint": "何時に = at what time.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L4-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the wake-up verb:",
+          "sentence_with_blank": "私は七時に[___]。",
+          "target_sentence_ja": "私は七時に起きます。",
+          "target_sentence_kana": "わたしはしちじにおきます。",
+          "target_sentence_romaji": "watashi wa shichiji ni okimasu.",
+          "target_sentence_en": "I wake up at 7 o'clock.",
+          "correct_answer": "起きます",
+          "options": [
+            "起きます",
+            "帰ります",
+            "食べます"
+          ],
+          "distractor_notes": {
+            "食べます": "Pick the morning wake-up verb.",
+            "帰ります": "Return home."
+          },
+          "grammar_explanation": "起きます = wake up.",
+          "default_diagnostic": "起きます = wake up.",
+          "hint": "起きます = wake up.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-255",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L4-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the sleep verb:",
+          "sentence_with_blank": "私は十二時に[___]。",
+          "target_sentence_ja": "私は十二時に寝ます。",
+          "target_sentence_kana": "わたしはじゅうにじにねます。",
+          "target_sentence_romaji": "watashi wa juuniji ni nemasu.",
+          "target_sentence_en": "I go to bed at 12 o'clock.",
+          "correct_answer": "寝ます",
+          "options": [
+            "寝ます",
+            "来ます",
+            "起きます"
+          ],
+          "distractor_notes": {
+            "起きます": "Opposite action.",
+            "来ます": "Wrong verb."
+          },
+          "grammar_explanation": "寝ます = sleep / go to bed.",
+          "default_diagnostic": "寝ます = sleep / go to bed.",
+          "hint": "寝ます = sleep / go to bed.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-256",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-070-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L4-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the half-hour kanji:",
+          "sentence_with_blank": "今、四時[___]です。",
+          "target_sentence_ja": "今、四時半です。",
+          "target_sentence_kana": "いま、よじはんです。",
+          "target_sentence_romaji": "ima, yojihan desu.",
+          "target_sentence_en": "It is 4:30 now.",
+          "correct_answer": "半",
+          "options": [
+            "分",
+            "時",
+            "半"
+          ],
+          "distractor_notes": {
+            "分": "Needs a number before 分.",
+            "時": "Already has 時."
+          },
+          "grammar_explanation": "半 (han) = half past (:30).",
+          "default_diagnostic": "半 (han) = half past (:30).",
+          "hint": "半 (han) = half past (:30).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-251",
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-066-V1",
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L4-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the time suffix and particle for 'at 1:30':",
+          "sentence_with_blank": "私は一時[___]昼ご飯を食べます。",
+          "target_sentence_ja": "私は一時半に昼ご飯を食べます。",
+          "target_sentence_kana": "わたしはいちじはんにひるごはんをたべます。",
+          "target_sentence_romaji": "watashi wa ichijihan ni hirugohan o tabemasu.",
+          "target_sentence_en": "I eat lunch at 1:30.",
+          "correct_answer": "半に",
+          "options": [
+            "半を",
+            "半で",
+            "半に"
+          ],
+          "distractor_notes": {
+            "半で": "Clock time takes に.",
+            "半を": "Wrong particle."
+          },
+          "grammar_explanation": "一時半に = at 1:30.",
+          "default_diagnostic": "一時半に = at 1:30.",
+          "hint": "一時半に = at 1:30.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L4-11",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the time particle for 'at 8:10':",
+          "sentence_with_blank": "電車は八時十分[___]来ます。",
+          "target_sentence_ja": "電車は八時十分に来ます。",
+          "target_sentence_kana": "でんしゃははちじじゅっぷんにきます。",
+          "target_sentence_romaji": "densha wa hachiji juppun ni kimasu.",
+          "target_sentence_en": "The train comes at 8:10.",
+          "correct_answer": "に",
+          "options": [
+            "へ",
+            "に",
+            "で"
+          ],
+          "distractor_notes": {
+            "で": "Clock time takes に.",
+            "へ": "Not destination."
+          },
+          "grammar_explanation": "八時十分に = at 8:10.",
+          "default_diagnostic": "八時十分に = at 8:10.",
+          "hint": "八時十分に = at 8:10.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252",
+            "VOCAB-N5-253"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-067-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L4-12",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the place particle:",
+          "sentence_with_blank": "九時に会社[___]働きます。",
+          "target_sentence_ja": "九時に会社で働きます。",
+          "target_sentence_kana": "くじにかいしゃではたらきます。",
+          "target_sentence_romaji": "kuji ni kaisha de hatarakimasu.",
+          "target_sentence_en": "I work at the company at 9 o'clock.",
+          "correct_answer": "で",
+          "options": [
+            "を",
+            "で",
+            "に"
+          ],
+          "distractor_notes": {
+            "に": "会社 is the action location (で).",
+            "を": "Wrong particle."
+          },
+          "grammar_explanation": "Clock time に + action site で.",
+          "default_diagnostic": "Clock time に + action site で.",
+          "hint": "Clock time に + action site で.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L4-13",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the destination particle:",
+          "sentence_with_blank": "五時に家[___]帰ります。",
+          "target_sentence_ja": "五時に家へ帰ります。",
+          "target_sentence_kana": "ごじにいえへかえります。",
+          "target_sentence_romaji": "goji ni ie e kaerimasu.",
+          "target_sentence_en": "I go home at 5 o'clock.",
+          "correct_answer": "へ",
+          "options": [
+            "で",
+            "を",
+            "へ"
+          ],
+          "distractor_notes": {
+            "で": "Motion takes へ/に.",
+            "を": "Wrong particle."
+          },
+          "grammar_explanation": "五時に + 家へ帰ります.",
+          "default_diagnostic": "五時に + 家へ帰ります.",
+          "hint": "五時に + 家へ帰ります.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L4-14",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the meeting particle:",
+          "sentence_with_blank": "三時に友達[___]会います。",
+          "target_sentence_ja": "三時に友達に会います。",
+          "target_sentence_kana": "さんじにともだちにあいます。",
+          "target_sentence_romaji": "sanji ni tomodachi ni aimasu.",
+          "target_sentence_en": "I meet my friend at 3 o'clock.",
+          "correct_answer": "に",
+          "options": [
+            "を",
+            "で",
+            "に"
+          ],
+          "distractor_notes": {
+            "を": "会います takes に!",
+            "で": "Not location."
+          },
+          "grammar_explanation": "Both time and 会います take に.",
+          "default_diagnostic": "Both time and 会います take に.",
+          "hint": "Both time and 会います take に.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-251",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L4-15",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Fill in the negative ending:",
+          "sentence_with_blank": "私は五時に起き[___]。",
+          "target_sentence_ja": "私は五時に起きません。",
+          "target_sentence_kana": "わたしはごじにおきません。",
+          "target_sentence_romaji": "watashi wa goji ni okimasen.",
+          "target_sentence_en": "I do not wake up at 5 o'clock.",
+          "correct_answer": "ません",
+          "options": [
+            "です",
+            "ます",
+            "ません"
+          ],
+          "distractor_notes": {
+            "ます": "Prompt calls for negative.",
+            "です": "Verbs take ません."
+          },
+          "grammar_explanation": "起きません.",
+          "default_diagnostic": "起きません.",
+          "hint": "起きません.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-069-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-26-L5",
+      "lesson_number": 5,
+      "title": "Waking, Sleeping & Telling Time Mastery",
+      "modality": "MASTERY_CHALLENGE",
+      "xp_reward": 30,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-26-L5-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Daily Clock-Time Conversations",
+          "explanation": "Ask 今何時ですか and 何時に〜ますか fluently while nailing 4/7/9時 and 1/6/8/10分 exceptions.",
+          "grammar_explanation": "Ask 今何時ですか and 何時に〜ますか fluently while nailing 4/7/9時 and 1/6/8/10分 exceptions.",
+          "default_diagnostic": "Ask 今何時ですか and 何時に〜ますか fluently while nailing 4/7/9時 and 1/6/8/10分 exceptions.",
+          "target_sentence_ja": "今、何時ですか。七時半です。",
+          "target_sentence_kana": "いま、なんじですか。しちじはんです。",
+          "target_sentence_romaji": "ima, nanji desu ka. shichijihan desu.",
+          "target_sentence_en": "What time is it now? It is 7:30.",
+          "hint": "Study the structure for 'What time is it now? It is 7:30.' (ima, nanji desu ka. shichijihan desu.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-251",
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-066-V1",
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L5-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match real-world expressions (Clock Time Particle に (〜時・〜分・半)):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "四時",
+              "romaji": "yoji",
+              "english": "4 o'clock (exception)"
+            },
+            {
+              "id": "p2",
+              "japanese": "七時",
+              "romaji": "shichiji",
+              "english": "7 o'clock (exception)"
+            },
+            {
+              "id": "p3",
+              "japanese": "九時",
+              "romaji": "kuji",
+              "english": "9 o'clock (exception)"
+            },
+            {
+              "id": "p4",
+              "japanese": "十分",
+              "romaji": "juppun",
+              "english": "10 minutes (exception)"
+            },
+            {
+              "id": "p5",
+              "japanese": "七時半",
+              "romaji": "shichijihan",
+              "english": "7:30"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252",
+            "VOCAB-N5-253",
+            "VOCAB-N5-254"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-067-V1",
+            "KANJI-N5-068-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L5-03",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say it is 9:30.",
+          "conversational_dialogue": {
+            "scenario": "Checking the Time",
+            "partner_name": "友達",
+            "partner_speech_surface": "すみません、いま、なんじですか。",
+            "partner_speech_kanji": "すみません、今、何時ですか。",
+            "partner_translation": "Excuse me, what time is it now?",
+            "user_role_prompt": "Say it is 9:30."
+          },
+          "target_sentence_ja": "九時半です。",
+          "target_sentence_kana": "くじはんです。",
+          "target_sentence_romaji": "kujihan desu.",
+          "target_sentence_en": "It is 9:30.",
+          "correct_answer": "九時半です。",
+          "options": [
+            "九時半にです。",
+            "九時です。",
+            "九時半です。"
+          ],
+          "distractor_notes": {
+            "九時半にです。": "No に before です!",
+            "九時です。": "Missing 半."
+          },
+          "grammar_explanation": "九時半です (kuji-han).",
+          "default_diagnostic": "九時半です (kuji-han).",
+          "hint": "九時半です (kuji-han).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L5-04",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say you wake up at 6:30.",
+          "conversational_dialogue": {
+            "scenario": "Morning Routine",
+            "partner_name": "田中",
+            "partner_speech_surface": "なんじにおきますか。",
+            "partner_speech_kanji": "何時に起きますか。",
+            "partner_translation": "What time do you wake up?",
+            "user_role_prompt": "Say you wake up at 6:30."
+          },
+          "target_sentence_ja": "六時半に起きます。",
+          "target_sentence_kana": "ろくじはんにおきます。",
+          "target_sentence_romaji": "rokujihan ni okimasu.",
+          "target_sentence_en": "I wake up at 6:30.",
+          "correct_answer": "六時半に起きます。",
+          "options": [
+            "六時半で起きます。",
+            "六時半に起きます。",
+            "六時半に寝ます。"
+          ],
+          "distractor_notes": {
+            "六時半で起きます。": "Clock time takes に.",
+            "六時半に寝ます。": "Wrong verb."
+          },
+          "grammar_explanation": "六時半に起きます。",
+          "default_diagnostic": "六時半に起きます。",
+          "hint": "六時半に起きます。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-255",
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1",
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L5-05",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say you go to bed at 11 o'clock.",
+          "conversational_dialogue": {
+            "scenario": "Night Routine",
+            "partner_name": "マリア",
+            "partner_speech_surface": "なんじにねますか。",
+            "partner_speech_kanji": "何時に寝ますか。",
+            "partner_translation": "What time do you go to bed?",
+            "user_role_prompt": "Say you go to bed at 11 o'clock."
+          },
+          "target_sentence_ja": "十一時に寝ます。",
+          "target_sentence_kana": "じゅういちじにねます。",
+          "target_sentence_romaji": "juuichiji ni nemasu.",
+          "target_sentence_en": "I go to bed at 11 o'clock.",
+          "correct_answer": "十一時に寝ます。",
+          "options": [
+            "十一時で寝ます。",
+            "十一時に起きます。",
+            "十一時に寝ます。"
+          ],
+          "distractor_notes": {
+            "十一時で寝ます。": "Clock time takes に.",
+            "十一時に起きます。": "Wrong verb."
+          },
+          "grammar_explanation": "十一時に寝ます。",
+          "default_diagnostic": "十一時に寝ます。",
+          "hint": "十一時に寝ます。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-256",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-070-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L5-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which reading set has ALL THREE irregular hours right?",
+          "target_sentence_ja": "四時・七時・九時",
+          "target_sentence_kana": "よじ・しちじ・くじ",
+          "target_sentence_romaji": "yoji, shichiji, kuji",
+          "target_sentence_en": "4, 7, 9 o'clock",
+          "correct_answer": "よじ・しちじ・くじ",
+          "options": [
+            "よんじ・ななじ・きゅうじ",
+            "しじ・ななじ・くじ",
+            "よじ・しちじ・くじ"
+          ],
+          "distractor_notes": {
+            "よんじ・ななじ・きゅうじ": "Those miss the irregular readings.",
+            "しじ・ななじ・くじ": "4 is よじ, not しじ."
+          },
+          "grammar_explanation": "yoji, shichiji, kuji.",
+          "default_diagnostic": "yoji, shichiji, kuji.",
+          "hint": "yoji, shichiji, kuji.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L5-07",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which minute reading uses ぷん (NOT ふん)?",
+          "target_sentence_ja": "六分",
+          "target_sentence_kana": "ろっぷん",
+          "target_sentence_romaji": "roppun",
+          "target_sentence_en": "6 minutes",
+          "correct_answer": "ろっぷん (roppun)",
+          "options": [
+            "ろっぷん (roppun)",
+            "ななぷん (nanapun)",
+            "ろくふん (rokufun)"
+          ],
+          "distractor_notes": {
+            "ろくふん (rokufun)": "6 uses geminate っ + ぷん.",
+            "ななぷん (nanapun)": "7 uses ふん (nanafun)."
+          },
+          "grammar_explanation": "1, 6, 8, 10 take っぷん.",
+          "default_diagnostic": "1, 6, 8, 10 take っぷん.",
+          "hint": "1, 6, 8, 10 take っぷん.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-253"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L5-08",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say at 4 o'clock.",
+          "conversational_dialogue": {
+            "scenario": "Meeting Time",
+            "partner_name": "スミス",
+            "partner_speech_surface": "なんじにえきであいますか。",
+            "partner_speech_kanji": "何時に駅で会いますか。",
+            "partner_translation": "What time shall we meet at the station?",
+            "user_role_prompt": "Say at 4 o'clock."
+          },
+          "target_sentence_ja": "四時に会いましょう。",
+          "target_sentence_kana": "よじにあいましょう。",
+          "target_sentence_romaji": "yoji ni aimashou.",
+          "target_sentence_en": "Let's meet at 4 o'clock.",
+          "correct_answer": "四時に会いましょう。",
+          "options": [
+            "四時にあります。",
+            "四時に会いましょう。",
+            "四時で会いましょう。"
+          ],
+          "distractor_notes": {
+            "四時で会いましょう。": "Clock time takes に.",
+            "四時にあります。": "Wrong verb."
+          },
+          "grammar_explanation": "四時 (よじ) + に.",
+          "default_diagnostic": "四時 (よじ) + に.",
+          "hint": "四時 (よじ) + に.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-251",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L5-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Pick the reading of '八分' (8 minutes).",
+          "target_sentence_ja": "八分",
+          "target_sentence_kana": "はっぷん",
+          "target_sentence_romaji": "happun",
+          "target_sentence_en": "8 minutes",
+          "correct_answer": "はっぷん (happun)",
+          "options": [
+            "はちふん (hachifun)",
+            "はっふん (haffun)",
+            "はっぷん (happun)"
+          ],
+          "distractor_notes": {
+            "はちふん (hachifun)": "8 uses っ + ぷん.",
+            "はっふん (haffun)": "Changes to p: ぷん."
+          },
+          "grammar_explanation": "8 = はっぷん (happun).",
+          "default_diagnostic": "8 = はっぷん (happun).",
+          "hint": "8 = はっぷん (happun).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-253"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-067-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L5-10",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say no, you wake up at 8 o'clock.",
+          "conversational_dialogue": {
+            "scenario": "Early Class",
+            "partner_name": "先生",
+            "partner_speech_surface": "しちじにおきますか。",
+            "partner_speech_kanji": "七時に起きますか。",
+            "partner_translation": "Do you wake up at 7 o'clock?",
+            "user_role_prompt": "Say no, you wake up at 8 o'clock."
+          },
+          "target_sentence_ja": "いいえ、八時に起きます。",
+          "target_sentence_kana": "いいえ、はちじにおきます。",
+          "target_sentence_romaji": "iie, hachiji ni okimasu.",
+          "target_sentence_en": "No, I wake up at 8 o'clock.",
+          "correct_answer": "いいえ、八時に起きます。",
+          "options": [
+            "いいえ、七時に起きます。",
+            "いいえ、八時で起きます。",
+            "いいえ、八時に起きます。"
+          ],
+          "distractor_notes": {
+            "いいえ、八時で起きます。": "Use に.",
+            "いいえ、七時に起きます。": "Contradictory."
+          },
+          "grammar_explanation": "いいえ + 八時に起きます。",
+          "default_diagnostic": "いいえ + 八時に起きます。",
+          "hint": "いいえ + 八時に起きます。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-255",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-069-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L5-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the kanji for 'to sleep / go to bed'.",
+          "target_sentence_ja": "寝ます",
+          "target_sentence_kana": "ねます",
+          "target_sentence_romaji": "nemasu",
+          "target_sentence_en": "to sleep",
+          "correct_answer": "寝",
+          "options": [
+            "働",
+            "寝",
+            "起"
+          ],
+          "distractor_notes": {
+            "起": "起 is wake up.",
+            "働": "働 is work."
+          },
+          "grammar_explanation": "寝 (ne.masu).",
+          "default_diagnostic": "寝 (ne.masu).",
+          "hint": "寝 (ne.masu).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-256"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-070-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L5-12",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say yes, you eat at 12:30.",
+          "conversational_dialogue": {
+            "scenario": "Lunch Break",
+            "partner_name": "友達",
+            "partner_speech_surface": "じゅうにじにたべますか。",
+            "partner_speech_kanji": "十二時に食べますか。",
+            "partner_translation": "Do you eat at 12 o'clock?",
+            "user_role_prompt": "Say yes, you eat at 12:30."
+          },
+          "target_sentence_ja": "いいえ、十二時半に食べます。",
+          "target_sentence_kana": "いいえ、じゅうにじはんにたべます。",
+          "target_sentence_romaji": "iie, juunijihan ni tabemasu.",
+          "target_sentence_en": "No, I eat at 12:30.",
+          "correct_answer": "いいえ、十二時半に食べます。",
+          "options": [
+            "はい、十二時に食べません。",
+            "いいえ、十二時半に食べます。",
+            "いいえ、十二時半で食べます。"
+          ],
+          "distractor_notes": {
+            "はい、十二時に食べません。": "Contradictory.",
+            "いいえ、十二時半で食べます。": "Use に."
+          },
+          "grammar_explanation": "十二時半に食べます。",
+          "default_diagnostic": "十二時半に食べます。",
+          "hint": "十二時半に食べます。",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-254",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-068-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L5-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What kanji variant is 時 in 七時?",
+          "target_sentence_ja": "七時",
+          "target_sentence_kana": "しちじ",
+          "target_sentence_romaji": "shichiji",
+          "target_sentence_en": "7 o'clock",
+          "correct_answer": "じ (ji) — V2 counter reading",
+          "options": [
+            "と (to) — 時計 (V1)",
+            "とき (toki)",
+            "じ (ji) — V2 counter reading"
+          ],
+          "distractor_notes": {
+            "と (to) — 時計 (V1)": "That was in 時計.",
+            "とき (toki)": "Means 'time/when', not counter."
+          },
+          "grammar_explanation": "Counter 時 = じ (V2).",
+          "default_diagnostic": "Counter 時 = じ (V2).",
+          "hint": "Counter 時 = じ (V2).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L5-14",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say no, it is 5:05.",
+          "conversational_dialogue": {
+            "scenario": "Checking Watch",
+            "partner_name": "母",
+            "partner_speech_surface": "いま、ごじですか。",
+            "partner_speech_kanji": "今、五時ですか。",
+            "partner_translation": "Is it 5 o'clock now?",
+            "user_role_prompt": "Say no, it is 5:05."
+          },
+          "target_sentence_ja": "いいえ、五時五分です。",
+          "target_sentence_kana": "いいえ、ごじごふんです。",
+          "target_sentence_romaji": "iie, goji gofun desu.",
+          "target_sentence_en": "No, it is 5:05.",
+          "correct_answer": "いいえ、五時五分です。",
+          "options": [
+            "いいえ、五時五分です。",
+            "いいえ、五時五分にです。",
+            "はい、五時五分です。"
+          ],
+          "distractor_notes": {
+            "いいえ、五時五分にです。": "No に before です!",
+            "はい、五時五分です。": "Contradictory."
+          },
+          "grammar_explanation": "五時五分です (no に).",
+          "default_diagnostic": "五時五分です (no に).",
+          "hint": "五時五分です (no に).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-253",
+            "VOCAB-N5-252"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-010-V2",
+            "KANJI-N5-067-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-26-L5-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the kanji for 'to wake up'.",
+          "target_sentence_ja": "起きます",
+          "target_sentence_kana": "おきます",
+          "target_sentence_romaji": "okimasu",
+          "target_sentence_en": "to wake up",
+          "correct_answer": "起",
+          "options": [
+            "歩",
+            "寝",
+            "起"
+          ],
+          "distractor_notes": {
+            "寝": "寝 is sleep.",
+            "歩": "歩 is walk."
+          },
+          "grammar_explanation": "起 (o.kimasu).",
+          "default_diagnostic": "起 (o.kimasu).",
+          "hint": "起 (o.kimasu).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-255"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-069-V1"
+          ]
+        }
+      ]
+    }
+  ]
+}

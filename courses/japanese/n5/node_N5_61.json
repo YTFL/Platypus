@@ -1,0 +1,3001 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "curriculum_nodes_box",
+  "hive_document_key": "N5-NODE-61",
+  "batch_number": 13,
+  "node_id": "N5-NODE-61",
+  "slug": "plain-negative-nai-form",
+  "title": "Plain Negative (ない-Form) Across All 3 Groups",
+  "jlpt_level": "N5",
+  "tier_level": 5,
+  "display_order": 61,
+  "is_conversation_milestone_lab": false,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "latin_subtext_config": {
+    "supports_romaji_ruby_overlay": true,
+    "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
+    "default_enabled": true
+  },
+  "prerequisites": [
+    "N5-NODE-60"
+  ],
+  "pacing": {
+    "pedagogical_focus": "Build accurate plain negative (ない-form) verbs across Godan, Ichidan, and irregulars (ある->ない, する->しない, 来る->こない).",
+    "estimated_completion_minutes": 15,
+    "base_xp_reward": 120,
+    "mastery_threshold_reps": 12,
+    "review_intervals_hours": [
+      4,
+      12,
+      24,
+      72,
+      168
+    ]
+  },
+  "grammar_summary": {
+    "rule_id": "N5-GR-61",
+    "name": "Plain Negative Verb Form (ない-Form)",
+    "syntax_pattern": "Godan: u-row -> a-row + ない (う -> わない) | Ichidan: drop る + ない | Irregular: ある->ない, する->しない, 来る->こない",
+    "explanation": "The plain negative (ない-form) is the building block for negative requests, obligations, and casual speech. Godan verbs shift their final vowel to the あ-row (verbs ending in う become わ, not あ). Watch the three core irregulars: ある becomes ない, する becomes しない, and 来る becomes こない.",
+    "particle_mechanics": "Plain negative verbs keep the same case particles as their polite forms (を for objects, に/へ for destinations, が for existence)."
+  },
+  "core_vocabulary": [
+    {
+      "vocab_id": "VOCAB-N5-601",
+      "surface_text": "わすれます",
+      "kanji": "忘れます",
+      "romaji": "wasuremasu",
+      "english": "to forget",
+      "part_of_speech": "verb (ichidan)",
+      "pitch_accent": "4"
+    },
+    {
+      "vocab_id": "VOCAB-N5-602",
+      "surface_text": "なくします",
+      "kanji": null,
+      "romaji": "nakushimasu",
+      "english": "to lose (an item)",
+      "part_of_speech": "verb (godan)",
+      "pitch_accent": "4"
+    },
+    {
+      "vocab_id": "VOCAB-N5-603",
+      "surface_text": "かえします",
+      "kanji": "返します",
+      "romaji": "kaeshimasu",
+      "english": "to return (something)",
+      "part_of_speech": "verb (godan)",
+      "pitch_accent": "4"
+    },
+    {
+      "vocab_id": "VOCAB-N5-604",
+      "surface_text": "いそぎません",
+      "kanji": "急ぎません",
+      "romaji": "isogimasen",
+      "english": "not to hurry",
+      "part_of_speech": "verb (negative polite)",
+      "pitch_accent": "4"
+    },
+    {
+      "vocab_id": "VOCAB-N5-605",
+      "surface_text": "あぶない",
+      "kanji": "危ない",
+      "romaji": "abunai",
+      "english": "dangerous",
+      "part_of_speech": "i-adjective",
+      "pitch_accent": "3"
+    }
+  ],
+  "unlocked_kanji_variants": [
+    {
+      "kanji_id": "KANJI-N5-175",
+      "kanji_char": "忘",
+      "stroke_count": 7,
+      "radical": "心",
+      "unlock_node_id": "N5-NODE-61",
+      "variant_id": "KANJI-N5-175-V1",
+      "reading_type": "kunyomi",
+      "reading_kana": "わす.れます",
+      "reading_romaji": "wasu.remasu",
+      "variant_meaning": "forget",
+      "unlocked_compound_words": [
+        {
+          "kanji": "忘れます",
+          "kana": "わすれます",
+          "romaji": "wasuremasu",
+          "english": "to forget",
+          "vocab_id": "VOCAB-N5-601"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-176",
+      "kanji_char": "返",
+      "stroke_count": 7,
+      "radical": "辵",
+      "unlock_node_id": "N5-NODE-61",
+      "variant_id": "KANJI-N5-176-V1",
+      "reading_type": "kunyomi",
+      "reading_kana": "かえ.します",
+      "reading_romaji": "kae.shimasu",
+      "variant_meaning": "return (an object)",
+      "unlocked_compound_words": [
+        {
+          "kanji": "返します",
+          "kana": "かえします",
+          "romaji": "kaeshimasu",
+          "english": "to return",
+          "vocab_id": "VOCAB-N5-603"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    },
+    {
+      "kanji_id": "KANJI-N5-177",
+      "kanji_char": "危",
+      "stroke_count": 6,
+      "radical": "卩",
+      "unlock_node_id": "N5-NODE-61",
+      "variant_id": "KANJI-N5-177-V1",
+      "reading_type": "kunyomi",
+      "reading_kana": "あぶ.ない",
+      "reading_romaji": "abu.nai",
+      "variant_meaning": "dangerous",
+      "unlocked_compound_words": [
+        {
+          "kanji": "危ない",
+          "kana": "あぶない",
+          "romaji": "abunai",
+          "english": "dangerous",
+          "vocab_id": "VOCAB-N5-605"
+        }
+      ],
+      "locked_future_variants": [],
+      "studio_exercise_allocation": {
+        "total_exercises": 60,
+        "stroke_writing_exercises": 15,
+        "recognition_and_usage_exercises": 45
+      }
+    }
+  ],
+  "mistake_loop_config": {
+    "requeue_on_error": true,
+    "show_diagnostic_explanation_on_strike_1_and_2": true,
+    "show_hint_on_strike_1_and_2": true,
+    "solution_reveal_strike_threshold": 3,
+    "requeue_after_solution_reveal": true,
+    "increment_word_accuracy_if_solution_revealed": false
+  },
+  "lessons": [
+    {
+      "lesson_id": "LES-N5-61-L1",
+      "lesson_number": 1,
+      "title": "Plain Negative Core & New Verbs",
+      "modality": "INTRO_RAW_SYNTAX",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [
+        {
+          "vocab_id": "VOCAB-N5-601",
+          "surface_text": "わすれます",
+          "kanji": "忘れます",
+          "romaji": "wasuremasu",
+          "english": "to forget",
+          "part_of_speech": "verb (ichidan)",
+          "pitch_accent": "4"
+        },
+        {
+          "vocab_id": "VOCAB-N5-602",
+          "surface_text": "なくします",
+          "kanji": null,
+          "romaji": "nakushimasu",
+          "english": "to lose (an item)",
+          "part_of_speech": "verb (godan)",
+          "pitch_accent": "4"
+        },
+        {
+          "vocab_id": "VOCAB-N5-603",
+          "surface_text": "かえします",
+          "kanji": "返します",
+          "romaji": "kaeshimasu",
+          "english": "to return (something)",
+          "part_of_speech": "verb (godan)",
+          "pitch_accent": "4"
+        },
+        {
+          "vocab_id": "VOCAB-N5-604",
+          "surface_text": "いそぎません",
+          "kanji": "急ぎません",
+          "romaji": "isogimasen",
+          "english": "not to hurry",
+          "part_of_speech": "verb (negative polite)",
+          "pitch_accent": "4"
+        },
+        {
+          "vocab_id": "VOCAB-N5-605",
+          "surface_text": "あぶない",
+          "kanji": "危ない",
+          "romaji": "abunai",
+          "english": "dangerous",
+          "part_of_speech": "i-adjective",
+          "pitch_accent": "3"
+        }
+      ],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-61-L1-01",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-601",
+          "vocab_refs": [
+            "VOCAB-N5-601"
+          ],
+          "headline": "New Word: 忘れます (わすれます)",
+          "explanation": "Verb (ichidan) meaning 'to forget'.",
+          "grammar_explanation": "Verb (ichidan) meaning 'to forget'.",
+          "default_diagnostic": "Verb (ichidan) meaning 'to forget'.",
+          "target_sentence_ja": "忘れます",
+          "target_sentence_kana": "わすれます",
+          "target_sentence_romaji": "wasuremasu",
+          "target_sentence_en": "to forget",
+          "kanji_variant_refs": [
+            "KANJI-N5-175-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L1-02",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-602",
+          "vocab_refs": [
+            "VOCAB-N5-602"
+          ],
+          "headline": "New Word: なくします",
+          "explanation": "Verb (godan) meaning 'to lose (an item)'.",
+          "grammar_explanation": "Verb (godan) meaning 'to lose (an item)'.",
+          "default_diagnostic": "Verb (godan) meaning 'to lose (an item)'.",
+          "target_sentence_ja": "なくします",
+          "target_sentence_kana": "なくします",
+          "target_sentence_romaji": "nakushimasu",
+          "target_sentence_en": "to lose (an item)",
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L1-03",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-603",
+          "vocab_refs": [
+            "VOCAB-N5-603"
+          ],
+          "headline": "New Word: 返します (かえします)",
+          "explanation": "Verb (godan) meaning 'to return (something)'.",
+          "grammar_explanation": "Verb (godan) meaning 'to return (something)'.",
+          "default_diagnostic": "Verb (godan) meaning 'to return (something)'.",
+          "target_sentence_ja": "返します",
+          "target_sentence_kana": "かえします",
+          "target_sentence_romaji": "kaeshimasu",
+          "target_sentence_en": "to return (something)",
+          "kanji_variant_refs": [
+            "KANJI-N5-176-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L1-04",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-604",
+          "vocab_refs": [
+            "VOCAB-N5-604"
+          ],
+          "headline": "New Word: 急ぎません (いそぎません)",
+          "explanation": "Verb (negative polite) meaning 'not to hurry'.",
+          "grammar_explanation": "Verb (negative polite) meaning 'not to hurry'.",
+          "default_diagnostic": "Verb (negative polite) meaning 'not to hurry'.",
+          "target_sentence_ja": "急ぎません",
+          "target_sentence_kana": "いそぎません",
+          "target_sentence_romaji": "isogimasen",
+          "target_sentence_en": "not to hurry",
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L1-05",
+          "screen_type": "VOCAB_INTRO",
+          "vocab_ref": "VOCAB-N5-605",
+          "vocab_refs": [
+            "VOCAB-N5-605"
+          ],
+          "headline": "New Word: 危ない (あぶない)",
+          "explanation": "I-adjective meaning 'dangerous'.",
+          "grammar_explanation": "I-adjective meaning 'dangerous'.",
+          "default_diagnostic": "I-adjective meaning 'dangerous'.",
+          "target_sentence_ja": "危ない",
+          "target_sentence_kana": "あぶない",
+          "target_sentence_romaji": "abunai",
+          "target_sentence_en": "dangerous",
+          "kanji_variant_refs": [
+            "KANJI-N5-177-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L1-06",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Pattern: Plain Negative (ない-Form)",
+          "explanation": "Godan shifts u -> a + ない (かう -> かわない). Ichidan drops る + ない (わすれる -> わすれない). Irregulars: ある -> ない, する -> しない, 来る -> こない.",
+          "grammar_explanation": "Godan shifts u -> a + ない (かう -> かわない). Ichidan drops る + ない (わすれる -> わすれない). Irregulars: ある -> ない, する -> しない, 来る -> こない.",
+          "default_diagnostic": "Godan shifts u -> a + ない (かう -> かわない). Ichidan drops る + ない (わすれる -> わすれない). Irregulars: ある -> ない, する -> しない, 来る -> こない.",
+          "target_sentence_ja": "私は今日コーヒーを飲まない。",
+          "target_sentence_kana": "わたしはきょうこーひーをのまない。",
+          "target_sentence_romaji": "watashi wa kyou koohii wo nomanai.",
+          "target_sentence_en": "I do not drink coffee today.",
+          "hint": "Study the structure for 'I do not drink coffee today.' (watashi wa kyou koohii wo nomanai.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L1-07",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match key items for Plain Negative (ない-Form) Across All 3 Groups:",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "忘れる",
+              "romaji": "wasureru",
+              "english": "to forget"
+            },
+            {
+              "id": "p2",
+              "japanese": "忘れない",
+              "romaji": "wasurenai",
+              "english": "do not forget"
+            },
+            {
+              "id": "p3",
+              "japanese": "返す",
+              "romaji": "kaesu",
+              "english": "to return (item)"
+            },
+            {
+              "id": "p4",
+              "japanese": "返さない",
+              "romaji": "kaesanai",
+              "english": "do not return (item)"
+            },
+            {
+              "id": "p5",
+              "japanese": "危ない",
+              "romaji": "abunai",
+              "english": "dangerous"
+            },
+            {
+              "id": "p6",
+              "japanese": "急がない",
+              "romaji": "isoganai",
+              "english": "do not hurry"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-605"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-175-V1",
+            "KANJI-N5-176-V1",
+            "KANJI-N5-177-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L1-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the plain negative (ない-form) of 忘れます (to forget):",
+          "target_sentence_ja": "鍵を忘れない。",
+          "target_sentence_kana": "かぎをわすれない。",
+          "target_sentence_romaji": "kagi wo wasurenai.",
+          "target_sentence_en": "I do not forget the key.",
+          "correct_answer": "忘れない",
+          "options": [
+            "忘らない",
+            "忘らないで",
+            "忘りない",
+            "忘れない"
+          ],
+          "distractor_notes": {
+            "忘らない": "忘れる is Ichidan; drop る and add ない.",
+            "忘らないで": "That is a negative request form.",
+            "忘りない": "Do not shift る to り."
+          },
+          "grammar_explanation": "Ichidan verbs simply drop る and add ない.",
+          "default_diagnostic": "Ichidan verbs simply drop る and add ない.",
+          "hint": "Ichidan verbs simply drop る and add ない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-175-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L1-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the plain negative of 返します (to return):",
+          "target_sentence_ja": "まだ本を返さない。",
+          "target_sentence_kana": "まだほんをかえさない。",
+          "target_sentence_romaji": "mada hon wo kaesanai.",
+          "target_sentence_en": "I have not returned the book yet.",
+          "correct_answer": "返さない",
+          "options": [
+            "返らない",
+            "返さない",
+            "返しない",
+            "返せない"
+          ],
+          "distractor_notes": {
+            "返しない": "返す is Godan ending in す; shift す -> さ.",
+            "返らない": "That comes from 帰る (go home), not 返す.",
+            "返せない": "That is the potential negative."
+          },
+          "grammar_explanation": "Godan verbs ending in す shift to さ before ない.",
+          "default_diagnostic": "Godan verbs ending in す shift to さ before ない.",
+          "hint": "Godan verbs ending in す shift to さ before ない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-176-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L1-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the plain negative of 買います (to buy):",
+          "target_sentence_ja": "今日はパンを買わない。",
+          "target_sentence_kana": "きょうはぱんをかわない。",
+          "target_sentence_romaji": "kyou wa pan wo kawanai.",
+          "target_sentence_en": "I am not buying bread today.",
+          "correct_answer": "買わない",
+          "options": [
+            "買らない",
+            "買わない",
+            "買あない",
+            "買いない"
+          ],
+          "distractor_notes": {
+            "買あない": "Godan う becomes わ, never あ.",
+            "買いない": "Do not attach ない to the ます-stem.",
+            "買らない": "買う ends in う, not る."
+          },
+          "grammar_explanation": "Godan verbs ending in う always shift to わ before ない.",
+          "default_diagnostic": "Godan verbs ending in う always shift to わ before ない.",
+          "hint": "Godan verbs ending in う always shift to わ before ない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L1-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the plain negative of 急ぎます (to hurry):",
+          "target_sentence_ja": "今日は急がない。",
+          "target_sentence_kana": "きょうはいそがない。",
+          "target_sentence_romaji": "kyou wa isoganai.",
+          "target_sentence_en": "I do not hurry today.",
+          "correct_answer": "急がない",
+          "options": [
+            "急かない",
+            "急ぎない",
+            "急がない",
+            "急ぐない"
+          ],
+          "distractor_notes": {
+            "急ぎない": "Shift ぐ to が before adding ない.",
+            "急かない": "Keep the voiced が from ぐ.",
+            "急ぐない": "Do not attach ない directly to the dictionary form."
+          },
+          "grammar_explanation": "Godan ぐ shifts to が (voiced).",
+          "default_diagnostic": "Godan ぐ shifts to が (voiced).",
+          "hint": "Godan ぐ shifts to が (voiced).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L1-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the plain negative of 食べます (to eat):",
+          "target_sentence_ja": "私は朝ご飯を食べない。",
+          "target_sentence_kana": "わたしはあさごはんをたべない。",
+          "target_sentence_romaji": "watashi wa asagohan wo tabenai.",
+          "target_sentence_en": "I do not eat breakfast.",
+          "correct_answer": "食べない",
+          "options": [
+            "食ばない",
+            "食べません",
+            "食べない",
+            "食べらない"
+          ],
+          "distractor_notes": {
+            "食べらない": "食べる is Ichidan; simply drop る.",
+            "食ばない": "食べる is not a Godan verb.",
+            "食べません": "That is polite negative, not plain ない-form."
+          },
+          "grammar_explanation": "Ichidan verbs drop る and add ない.",
+          "default_diagnostic": "Ichidan verbs drop る and add ない.",
+          "hint": "Ichidan verbs drop る and add ない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L1-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the plain negative of 書きます (to write):",
+          "target_sentence_ja": "今は手紙を書かない。",
+          "target_sentence_kana": "いまはてがみをかかない。",
+          "target_sentence_romaji": "ima wa tegami wo kakanai.",
+          "target_sentence_en": "I am not writing a letter now.",
+          "correct_answer": "書かない",
+          "options": [
+            "書きない",
+            "書がない",
+            "書かない",
+            "書くの"
+          ],
+          "distractor_notes": {
+            "書きない": "Shift く to か, not き.",
+            "書がない": "く is unvoiced, so it becomes か.",
+            "書くの": "That is a nominalizer, not negative."
+          },
+          "grammar_explanation": "Godan く shifts to か before ない.",
+          "default_diagnostic": "Godan く shifts to か before ない.",
+          "hint": "Godan く shifts to か before ない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L1-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the plain negative of 待ちます (to wait):",
+          "target_sentence_ja": "バスを待たない。",
+          "target_sentence_kana": "ばすをまたない。",
+          "target_sentence_romaji": "basu wo matanai.",
+          "target_sentence_en": "I do not wait for the bus.",
+          "correct_answer": "待たない",
+          "options": [
+            "待わない",
+            "待たない",
+            "待らない",
+            "待ちない"
+          ],
+          "distractor_notes": {
+            "待ちない": "Shift つ to た.",
+            "待らない": "待つ ends in つ, not る.",
+            "待わない": "Only う becomes わ."
+          },
+          "grammar_explanation": "Godan つ shifts to た before ない.",
+          "default_diagnostic": "Godan つ shifts to た before ない.",
+          "hint": "Godan つ shifts to た before ない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L1-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the correct meaning of 危ない:",
+          "target_sentence_ja": "ここは危ないです。",
+          "target_sentence_kana": "ここはあぶないです。",
+          "target_sentence_romaji": "koko wa abunai desu.",
+          "target_sentence_en": "It is dangerous here.",
+          "correct_answer": "dangerous",
+          "options": [
+            "safe",
+            "noisy",
+            "expensive",
+            "dangerous"
+          ],
+          "distractor_notes": {
+            "safe": "危ない warns of danger.",
+            "expensive": "That is 高い.",
+            "noisy": "That is うるさい / 賑やか."
+          },
+          "grammar_explanation": "危ない (abunai) is an い-adjective meaning 'dangerous'.",
+          "default_diagnostic": "危ない (abunai) is an い-adjective meaning 'dangerous'.",
+          "hint": "危ない (abunai) is an い-adjective meaning 'dangerous'.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-605"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-177-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-61-L2",
+      "lesson_number": 2,
+      "title": "Group Traps: ある・する・来る & う->わない",
+      "modality": "POLARITY_VARIATION",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-61-L2-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Irregular & High-Frequency Traps",
+          "explanation": "Three crucial exceptions: ある -> ない (NOT あらない!), する -> しない, 来る -> こない (reads ko-nai, NOT ki-nai!).",
+          "grammar_explanation": "Three crucial exceptions: ある -> ない (NOT あらない!), する -> しない, 来る -> こない (reads ko-nai, NOT ki-nai!).",
+          "default_diagnostic": "Three crucial exceptions: ある -> ない (NOT あらない!), する -> しない, 来る -> こない (reads ko-nai, NOT ki-nai!).",
+          "target_sentence_ja": "今日は時間がない。",
+          "target_sentence_kana": "きょうはじかんがない。",
+          "target_sentence_romaji": "kyou wa jikan ga nai.",
+          "target_sentence_en": "I do not have time today.",
+          "hint": "Study the structure for 'I do not have time today.' (kyou wa jikan ga nai.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L2-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match positive and negative forms (Plain Negative (ない-Form) Across All 3 Groups):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "ある",
+              "romaji": "aru",
+              "english": "ない (not あらない)"
+            },
+            {
+              "id": "p2",
+              "japanese": "する",
+              "romaji": "suru",
+              "english": "しない (irregular)"
+            },
+            {
+              "id": "p3",
+              "japanese": "来る",
+              "romaji": "kuru",
+              "english": "こない (reads konai)"
+            },
+            {
+              "id": "p4",
+              "japanese": "会う",
+              "romaji": "au",
+              "english": "会わない (う->わ)"
+            },
+            {
+              "id": "p5",
+              "japanese": "話す",
+              "romaji": "hanasu",
+              "english": "話さない (す->さ)"
+            },
+            {
+              "id": "p6",
+              "japanese": "帰る",
+              "romaji": "kaeru",
+              "english": "帰らない (Godan る->ら)"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L2-03",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the correct plain negative of ある (to exist / have):",
+          "target_sentence_ja": "部屋に机がない。",
+          "target_sentence_kana": "へやにつくえがない。",
+          "target_sentence_romaji": "heya ni tsukue ga nai.",
+          "target_sentence_en": "There is no desk in the room.",
+          "correct_answer": "ない",
+          "options": [
+            "ない",
+            "あわない",
+            "ありない",
+            "あらない"
+          ],
+          "distractor_notes": {
+            "あらない": "あらない does not exist in standard Japanese!",
+            "ありない": "Do not attach ない to the ます-stem.",
+            "あわない": "会わない is from 会う (to meet)."
+          },
+          "grammar_explanation": "ある is uniquely replaced by the standalone adjective ない.",
+          "default_diagnostic": "ある is uniquely replaced by the standalone adjective ない.",
+          "hint": "ある is uniquely replaced by the standalone adjective ない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L2-04",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the correct plain negative of する (to do):",
+          "target_sentence_ja": "今日は勉強しない。",
+          "target_sentence_kana": "きょうはべんきょうしない。",
+          "target_sentence_romaji": "kyou wa benkyou shinai.",
+          "target_sentence_en": "I do not study today.",
+          "correct_answer": "しない",
+          "options": [
+            "すない",
+            "しない",
+            "さらい",
+            "すらない"
+          ],
+          "distractor_notes": {
+            "すない": "する is irregular -> しない.",
+            "さらい": "Not a verb conjugation.",
+            "すらない": "Not a valid form of する."
+          },
+          "grammar_explanation": "する always conjugates to しない.",
+          "default_diagnostic": "する always conjugates to しない.",
+          "hint": "する always conjugates to しない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L2-05",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the correct plain negative of 来る (to come):",
+          "target_sentence_ja": "明日田中さんは来ない。",
+          "target_sentence_kana": "あしたたなかさんはこない。",
+          "target_sentence_romaji": "ashita tanaka-san wa konai.",
+          "target_sentence_en": "Mr. Tanaka is not coming tomorrow.",
+          "correct_answer": "こない",
+          "options": [
+            "こない",
+            "くらない",
+            "こないで",
+            "きない"
+          ],
+          "distractor_notes": {
+            "きない": "きない is the negative of 着る (to wear), not 来る!",
+            "くらない": "来る is irregular -> こない.",
+            "こないで": "That is the negative request form."
+          },
+          "grammar_explanation": "来ない is pronounced ko-nai (こ), not ki-nai.",
+          "default_diagnostic": "来ない is pronounced ko-nai (こ), not ki-nai.",
+          "hint": "来ない is pronounced ko-nai (こ), not ki-nai.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L2-06",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the plain negative of なくします (to lose an item):",
+          "target_sentence_ja": "大切な財布をなくさない。",
+          "target_sentence_kana": "たいせつなさいふをなくさない。",
+          "target_sentence_romaji": "taisetsu na saifu wo nakusanai.",
+          "target_sentence_en": "I do not lose my important wallet.",
+          "correct_answer": "なくさない",
+          "options": [
+            "なくしない",
+            "なくさない",
+            "なくせない",
+            "なくすない"
+          ],
+          "distractor_notes": {
+            "なくしない": "なくす is a Godan verb ending in す.",
+            "なくせない": "Potential negative form.",
+            "なくすない": "Attach ない to the さ-stem, not dictionary form."
+          },
+          "grammar_explanation": "なくす ends in す -> なくさない.",
+          "default_diagnostic": "なくす ends in す -> なくさない.",
+          "hint": "なくす ends in す -> なくさない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L2-07",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the plain negative of 帰ります (to return home):",
+          "target_sentence_ja": "今日はまだ帰らない。",
+          "target_sentence_kana": "きょうはまだかえらない。",
+          "target_sentence_romaji": "kyou wa mada kaeranai.",
+          "target_sentence_en": "I am not going home yet today.",
+          "correct_answer": "帰らない",
+          "options": [
+            "帰れない",
+            "帰らない",
+            "帰ない",
+            "帰りない"
+          ],
+          "distractor_notes": {
+            "帰ない": "帰る is a deceptive Godan verb, NOT Ichidan!",
+            "帰れない": "That means 'cannot go home'.",
+            "帰りない": "Shift る to ら, not り."
+          },
+          "grammar_explanation": "帰る is a Godan verb -> 帰らない.",
+          "default_diagnostic": "帰る is a Godan verb -> 帰らない.",
+          "hint": "帰る is a Godan verb -> 帰らない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L2-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the plain negative of 会います (to meet):",
+          "target_sentence_ja": "今週は友達に会わない。",
+          "target_sentence_kana": "こんしゅうはともだちにあわない。",
+          "target_sentence_romaji": "konshuu wa tomodachi ni awanai.",
+          "target_sentence_en": "I am not meeting my friend this week.",
+          "correct_answer": "会わない",
+          "options": [
+            "会あない",
+            "会らない",
+            "会いない",
+            "会わない"
+          ],
+          "distractor_notes": {
+            "会あない": "う shifts to わ, never あ.",
+            "会いない": "Do not use ます-stem.",
+            "会らない": "会う ends in う, not る."
+          },
+          "grammar_explanation": "Godan う verbs always become わ + ない.",
+          "default_diagnostic": "Godan う verbs always become わ + ない.",
+          "hint": "Godan う verbs always become わ + ない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L2-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the plain negative of 泳ぎます (to swim):",
+          "target_sentence_ja": "冬は海で泳がない。",
+          "target_sentence_kana": "ふゆはうみでおよがない。",
+          "target_sentence_romaji": "fuyu wa umi de oyoganai.",
+          "target_sentence_en": "I do not swim in the sea in winter.",
+          "correct_answer": "泳がない",
+          "options": [
+            "泳かない",
+            "泳がない",
+            "泳ぐない",
+            "泳ぎない"
+          ],
+          "distractor_notes": {
+            "泳ぎない": "Shift ぐ to が.",
+            "泳かない": "Keep the voiced が.",
+            "泳ぐない": "Do not attach ない to the dictionary form."
+          },
+          "grammar_explanation": "泳ぐ -> 泳がない.",
+          "default_diagnostic": "泳ぐ -> 泳がない.",
+          "hint": "泳ぐ -> 泳がない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L2-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the plain negative of 立ちます (to stand):",
+          "target_sentence_ja": "電車で立たない。",
+          "target_sentence_kana": "でんしゃでたたない。",
+          "target_sentence_romaji": "densha de tatanai.",
+          "target_sentence_en": "I do not stand on the train.",
+          "correct_answer": "立たない",
+          "options": [
+            "立わない",
+            "立ちない",
+            "立たない",
+            "立らない"
+          ],
+          "distractor_notes": {
+            "立ちない": "Shift つ to た.",
+            "立らない": "立つ ends in つ.",
+            "立わない": "Only う becomes わ."
+          },
+          "grammar_explanation": "立つ -> 立たない.",
+          "default_diagnostic": "立つ -> 立たない.",
+          "hint": "立つ -> 立たない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L2-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the plain negative of 死にます (to die):",
+          "target_sentence_ja": "この花はすぐ死なない。",
+          "target_sentence_kana": "このはなはすぐしなない。",
+          "target_sentence_romaji": "kono hana wa sugu shinanai.",
+          "target_sentence_en": "This flower does not die right away.",
+          "correct_answer": "死なない",
+          "options": [
+            "死にない",
+            "死なない",
+            "死まない",
+            "死むない"
+          ],
+          "distractor_notes": {
+            "死にない": "Shift ぬ to な.",
+            "死むない": "Do not keep dictionary ending.",
+            "死まない": "死ぬ ends in ぬ, not む."
+          },
+          "grammar_explanation": "死ぬ -> 死なない.",
+          "default_diagnostic": "死ぬ -> 死なない.",
+          "hint": "死ぬ -> 死なない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L2-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the plain negative of 遊びます (to play):",
+          "target_sentence_ja": "夜は外で遊ばない。",
+          "target_sentence_kana": "よるはそとであそばない。",
+          "target_sentence_romaji": "yoru wa soto de asobanai.",
+          "target_sentence_en": "I do not play outside at night.",
+          "correct_answer": "遊ばない",
+          "options": [
+            "遊まない",
+            "遊ばない",
+            "遊びない",
+            "遊わない"
+          ],
+          "distractor_notes": {
+            "遊びない": "Shift ぶ to ば.",
+            "遊まない": "遊ぶ ends in ぶ, not む.",
+            "遊わない": "Only う becomes わ."
+          },
+          "grammar_explanation": "遊ぶ -> 遊ばない.",
+          "default_diagnostic": "遊ぶ -> 遊ばない.",
+          "hint": "遊ぶ -> 遊ばない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L2-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the plain negative of 聞きます (to listen/ask):",
+          "target_sentence_ja": "私はラジオを聞かない。",
+          "target_sentence_kana": "わたしはらじおをきかない。",
+          "target_sentence_romaji": "watashi wa rajio wo kikanai.",
+          "target_sentence_en": "I do not listen to the radio.",
+          "correct_answer": "聞かない",
+          "options": [
+            "聞かない",
+            "聞くません",
+            "聞きない",
+            "聞がない"
+          ],
+          "distractor_notes": {
+            "聞きない": "Shift く to か.",
+            "聞がない": "く is unvoiced.",
+            "聞くません": "Cannot mix dictionary form and ません."
+          },
+          "grammar_explanation": "聞く -> 聞かない.",
+          "default_diagnostic": "聞く -> 聞かない.",
+          "hint": "聞く -> 聞かない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L2-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the plain negative of 見ます (to see/watch):",
+          "target_sentence_ja": "私はテレビを見ない。",
+          "target_sentence_kana": "わたしはてれびをみない。",
+          "target_sentence_romaji": "watashi wa terebi wo minai.",
+          "target_sentence_en": "I do not watch TV.",
+          "correct_answer": "見ない",
+          "options": [
+            "見わない",
+            "見らない",
+            "見ない",
+            "見いない"
+          ],
+          "distractor_notes": {
+            "見らない": "見る is an Ichidan verb.",
+            "見いない": "Drop る completely before ない.",
+            "見わない": "Do not add わ."
+          },
+          "grammar_explanation": "見る is Ichidan -> 見ない.",
+          "default_diagnostic": "見る is Ichidan -> 見ない.",
+          "hint": "見る is Ichidan -> 見ない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L2-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the plain negative of 危ない (dangerous):",
+          "target_sentence_ja": "その道は危なくない。",
+          "target_sentence_kana": "そのみちはあぶなくない。",
+          "target_sentence_romaji": "sono michi wa abunakunai.",
+          "target_sentence_en": "That road is not dangerous.",
+          "correct_answer": "危なくない",
+          "options": [
+            "危なくありません",
+            "危なくない",
+            "危なじゃない",
+            "危ないない"
+          ],
+          "distractor_notes": {
+            "危なじゃない": "危ない is an い-adjective, not な-adjective.",
+            "危ないない": "Drop the final い before く.",
+            "危なくありません": "Polite negative, not plain."
+          },
+          "grammar_explanation": "Drop final い and add くない.",
+          "default_diagnostic": "Drop final い and add くない.",
+          "hint": "Drop final い and add くない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-177-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-61-L3",
+      "lesson_number": 3,
+      "title": "Assemble Plain Negative Sentences",
+      "modality": "SYNTACTIC_ASSEMBLY",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-61-L3-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Build Plain Negative Sentences",
+          "explanation": "Place the plain negative verb (ない-form) at the very end of the clause. Remember particles stay unchanged.",
+          "grammar_explanation": "Place the plain negative verb (ない-form) at the very end of the clause. Remember particles stay unchanged.",
+          "default_diagnostic": "Place the plain negative verb (ない-form) at the very end of the clause. Remember particles stay unchanged.",
+          "target_sentence_ja": "私は鍵を忘れない。",
+          "target_sentence_kana": "わたしはかぎをわすれない。",
+          "target_sentence_romaji": "watashi wa kagi wo wasurenai.",
+          "target_sentence_en": "I do not forget my key.",
+          "hint": "Study the structure for 'I do not forget my key.' (watashi wa kagi wo wasurenai.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-175-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L3-02",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I do not drink milk.'",
+          "target_sentence_ja": "私は牛乳を飲まない。",
+          "target_sentence_kana": "わたしはぎゅうにゅうをのまない。",
+          "target_sentence_romaji": "watashi wa gyuunyuu wo nomanai.",
+          "target_sentence_en": "I do not drink milk.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "私"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "牛乳"
+            },
+            {
+              "id": "t4",
+              "text": "を"
+            },
+            {
+              "id": "t5",
+              "text": "飲まない"
+            },
+            {
+              "id": "t6",
+              "text": "飲みない"
+            },
+            {
+              "id": "t7",
+              "text": "飲む"
+            },
+            {
+              "id": "t8",
+              "text": "僕"
+            },
+            {
+              "id": "t9",
+              "text": "俺"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t8",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ],
+            [
+              "t9",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "私は牛乳を飲まない",
+            "私 は 牛乳 を 飲まない",
+            "私は牛乳を飲まない。",
+            "私 は 牛乳 を 飲まない。",
+            "僕は牛乳を飲まない",
+            "僕 は 牛乳 を 飲まない",
+            "僕は牛乳を飲まない。",
+            "僕 は 牛乳 を 飲まない。",
+            "俺は牛乳を飲まない",
+            "俺 は 牛乳 を 飲まない",
+            "俺は牛乳を飲まない。",
+            "俺 は 牛乳 を 飲まない。"
+          ],
+          "grammar_explanation": "飲む -> 飲まない.",
+          "default_diagnostic": "飲む -> 飲まない.",
+          "hint": "飲む -> 飲まない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L3-03",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'There is no water here.'",
+          "target_sentence_ja": "ここに水がない。",
+          "target_sentence_kana": "ここにみずがない。",
+          "target_sentence_romaji": "koko ni mizu ga nai.",
+          "target_sentence_en": "There is no water here.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "ここ"
+            },
+            {
+              "id": "t2",
+              "text": "に"
+            },
+            {
+              "id": "t3",
+              "text": "水"
+            },
+            {
+              "id": "t4",
+              "text": "が"
+            },
+            {
+              "id": "t5",
+              "text": "ない"
+            },
+            {
+              "id": "t6",
+              "text": "あらない"
+            },
+            {
+              "id": "t7",
+              "text": "を"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5"
+            ]
+          ],
+          "acceptable_answers": [
+            "ここに水がない",
+            "ここ に 水 が ない",
+            "ここに水がない。",
+            "ここ に 水 が ない。"
+          ],
+          "grammar_explanation": "ある -> ない.",
+          "default_diagnostic": "ある -> ない.",
+          "hint": "ある -> ない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L3-04",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I do not study on Sundays.'",
+          "target_sentence_ja": "日曜日に勉強しない。",
+          "target_sentence_kana": "にちようびにべんきょうしない。",
+          "target_sentence_romaji": "nichiyoubi ni benkyou shinai.",
+          "target_sentence_en": "I do not study on Sundays.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "日曜日"
+            },
+            {
+              "id": "t2",
+              "text": "に"
+            },
+            {
+              "id": "t3",
+              "text": "勉強"
+            },
+            {
+              "id": "t4",
+              "text": "しない"
+            },
+            {
+              "id": "t5",
+              "text": "すない"
+            },
+            {
+              "id": "t6",
+              "text": "を"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "日曜日に勉強しない",
+            "日曜日 に 勉強 しない",
+            "日曜日に勉強しない。",
+            "日曜日 に 勉強 しない。"
+          ],
+          "grammar_explanation": "する -> しない.",
+          "default_diagnostic": "する -> しない.",
+          "hint": "する -> しない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L3-05",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'He does not come today.'",
+          "target_sentence_ja": "彼は今日来ない。",
+          "target_sentence_kana": "かれはきょうこない。",
+          "target_sentence_romaji": "kare wa kyou konai.",
+          "target_sentence_en": "He does not come today.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "彼"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "今日"
+            },
+            {
+              "id": "t4",
+              "text": "来ない"
+            },
+            {
+              "id": "t5",
+              "text": "来ません"
+            },
+            {
+              "id": "t6",
+              "text": "に"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "彼は今日来ない",
+            "彼 は 今日 来ない",
+            "彼は今日来ない。",
+            "彼 は 今日 来ない。"
+          ],
+          "grammar_explanation": "来る -> こない.",
+          "default_diagnostic": "来る -> こない.",
+          "hint": "来る -> こない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L3-06",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I do not return the book yet.'",
+          "target_sentence_ja": "まだ本を返さない。",
+          "target_sentence_kana": "まだほんをかえさない。",
+          "target_sentence_romaji": "mada hon wo kaesanai.",
+          "target_sentence_en": "I do not return the book yet.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "まだ"
+            },
+            {
+              "id": "t2",
+              "text": "本"
+            },
+            {
+              "id": "t3",
+              "text": "を"
+            },
+            {
+              "id": "t4",
+              "text": "返さない"
+            },
+            {
+              "id": "t5",
+              "text": "返しない"
+            },
+            {
+              "id": "t6",
+              "text": "が"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "まだ本を返さない",
+            "まだ 本 を 返さない",
+            "まだ本を返さない。",
+            "まだ 本 を 返さない。"
+          ],
+          "grammar_explanation": "返す -> 返さない.",
+          "default_diagnostic": "返す -> 返さない.",
+          "hint": "返す -> 返さない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-176-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L3-07",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I do not forget your name.'",
+          "target_sentence_ja": "名前を忘れない。",
+          "target_sentence_kana": "なまえをわすれない。",
+          "target_sentence_romaji": "namae wo wasurenai.",
+          "target_sentence_en": "I do not forget the name.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "名前"
+            },
+            {
+              "id": "t2",
+              "text": "を"
+            },
+            {
+              "id": "t3",
+              "text": "忘れない"
+            },
+            {
+              "id": "t4",
+              "text": "忘らない"
+            },
+            {
+              "id": "t5",
+              "text": "は"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "名前を忘れない",
+            "名前 を 忘れない",
+            "名前を忘れない。",
+            "名前 を 忘れない。"
+          ],
+          "grammar_explanation": "忘れる -> 忘れない.",
+          "default_diagnostic": "忘れる -> 忘れない.",
+          "hint": "忘れる -> 忘れない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-175-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L3-08",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'Do not buy that coat? (I do not buy it.)'",
+          "target_sentence_ja": "そのコートを買わない。",
+          "target_sentence_kana": "そのこーとをかわない。",
+          "target_sentence_romaji": "sono kooto wo kawanai.",
+          "target_sentence_en": "I do not buy that coat.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "その"
+            },
+            {
+              "id": "t2",
+              "text": "コート"
+            },
+            {
+              "id": "t3",
+              "text": "を"
+            },
+            {
+              "id": "t4",
+              "text": "買わない"
+            },
+            {
+              "id": "t5",
+              "text": "買あない"
+            },
+            {
+              "id": "t6",
+              "text": "買いない"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "そのコートを買わない",
+            "その コート を 買わない",
+            "そのコートを買わない。",
+            "その コート を 買わない。"
+          ],
+          "grammar_explanation": "買う -> 買わない.",
+          "default_diagnostic": "買う -> 買わない.",
+          "hint": "買う -> 買わない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L3-09",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I do not walk at night.'",
+          "target_sentence_ja": "夜は歩かない。",
+          "target_sentence_kana": "よるはあるかない。",
+          "target_sentence_romaji": "yoru wa arukanai.",
+          "target_sentence_en": "I do not walk at night.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "夜"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "歩かない"
+            },
+            {
+              "id": "t4",
+              "text": "歩きない"
+            },
+            {
+              "id": "t5",
+              "text": "に"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "夜は歩かない",
+            "夜 は 歩かない",
+            "夜は歩かない。",
+            "夜 は 歩かない。"
+          ],
+          "grammar_explanation": "歩く -> 歩かない.",
+          "default_diagnostic": "歩く -> 歩かない.",
+          "hint": "歩く -> 歩かない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L3-10",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I do not hurry in the morning.'",
+          "target_sentence_ja": "朝は急がない。",
+          "target_sentence_kana": "あさはいそがない。",
+          "target_sentence_romaji": "asa wa isoganai.",
+          "target_sentence_en": "I do not hurry in the morning.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "朝"
+            },
+            {
+              "id": "t2",
+              "text": "は"
+            },
+            {
+              "id": "t3",
+              "text": "急がない"
+            },
+            {
+              "id": "t4",
+              "text": "急ぎない"
+            },
+            {
+              "id": "t5",
+              "text": "急かない"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "朝は急がない",
+            "朝 は 急がない",
+            "朝は急がない。",
+            "朝 は 急がない。"
+          ],
+          "grammar_explanation": "急ぐ -> 急がない.",
+          "default_diagnostic": "急ぐ -> 急がない.",
+          "hint": "急ぐ -> 急がない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L3-11",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I do not lose my passport.'",
+          "target_sentence_ja": "パスポートをなくさない。",
+          "target_sentence_kana": "ぱすぽーとをなくさない。",
+          "target_sentence_romaji": "pasupooto wo nakusanai.",
+          "target_sentence_en": "I do not lose my passport.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "パスポート"
+            },
+            {
+              "id": "t2",
+              "text": "を"
+            },
+            {
+              "id": "t3",
+              "text": "なくさない"
+            },
+            {
+              "id": "t4",
+              "text": "なくしない"
+            },
+            {
+              "id": "t5",
+              "text": "が"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "パスポートをなくさない",
+            "パスポート を なくさない",
+            "パスポートをなくさない。",
+            "パスポート を なくさない。"
+          ],
+          "grammar_explanation": "なくす -> なくさない.",
+          "default_diagnostic": "なくす -> なくさない.",
+          "hint": "なくす -> なくさない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L3-12",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I do not speak English here.'",
+          "target_sentence_ja": "ここでは英語を話さない。",
+          "target_sentence_kana": "ここではえいごをはなさない。",
+          "target_sentence_romaji": "koko de wa eigo wo hanasanai.",
+          "target_sentence_en": "I do not speak English here.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "ここ"
+            },
+            {
+              "id": "t2",
+              "text": "で"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "英語"
+            },
+            {
+              "id": "t5",
+              "text": "を"
+            },
+            {
+              "id": "t6",
+              "text": "話さない"
+            },
+            {
+              "id": "t7",
+              "text": "話しない"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6"
+            ]
+          ],
+          "acceptable_answers": [
+            "ここでは英語を話さない",
+            "ここ で は 英語 を 話さない",
+            "ここでは英語を話さない。",
+            "ここ で は 英語 を 話さない。"
+          ],
+          "grammar_explanation": "話す -> 話さない.",
+          "default_diagnostic": "話す -> 話さない.",
+          "hint": "話す -> 話さない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L3-13",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I do not go to the bank.'",
+          "target_sentence_ja": "銀行へ行かない。",
+          "target_sentence_kana": "ぎんこうへいかない。",
+          "target_sentence_romaji": "ginkou e ikanai.",
+          "target_sentence_en": "I do not go to the bank.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "銀行"
+            },
+            {
+              "id": "t2",
+              "text": "へ"
+            },
+            {
+              "id": "t3",
+              "text": "行かない"
+            },
+            {
+              "id": "t4",
+              "text": "行きない"
+            },
+            {
+              "id": "t5",
+              "text": "を"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "銀行へ行かない",
+            "銀行 へ 行かない",
+            "銀行へ行かない。",
+            "銀行 へ 行かない。"
+          ],
+          "grammar_explanation": "行く -> 行かない.",
+          "default_diagnostic": "行く -> 行かない.",
+          "hint": "行く -> 行かない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L3-14",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'I do not go home at five.'",
+          "target_sentence_ja": "五時に帰らない。",
+          "target_sentence_kana": "ごじにかえらない。",
+          "target_sentence_romaji": "goji ni kaeranai.",
+          "target_sentence_en": "I do not go home at five.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "五時"
+            },
+            {
+              "id": "t2",
+              "text": "に"
+            },
+            {
+              "id": "t3",
+              "text": "帰らない"
+            },
+            {
+              "id": "t4",
+              "text": "帰ない"
+            },
+            {
+              "id": "t5",
+              "text": "で"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3"
+            ]
+          ],
+          "acceptable_answers": [
+            "五時に帰らない",
+            "五時 に 帰らない",
+            "五時に帰らない。",
+            "五時 に 帰らない。"
+          ],
+          "grammar_explanation": "帰る -> 帰らない.",
+          "default_diagnostic": "帰る -> 帰らない.",
+          "hint": "帰る -> 帰らない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L3-15",
+          "screen_type": "EXERCISE_WORD_BANK",
+          "prompt": "Assemble: 'This park is not dangerous.'",
+          "target_sentence_ja": "この公園は危なくない。",
+          "target_sentence_kana": "このこうえんはあぶなくない。",
+          "target_sentence_romaji": "kono kouen wa abunakunai.",
+          "target_sentence_en": "This park is not dangerous.",
+          "tokens": [
+            {
+              "id": "t1",
+              "text": "この"
+            },
+            {
+              "id": "t2",
+              "text": "公園"
+            },
+            {
+              "id": "t3",
+              "text": "は"
+            },
+            {
+              "id": "t4",
+              "text": "危なくない"
+            },
+            {
+              "id": "t5",
+              "text": "危なじゃない"
+            },
+            {
+              "id": "t6",
+              "text": "を"
+            }
+          ],
+          "acceptable_token_sequences": [
+            [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ]
+          ],
+          "acceptable_answers": [
+            "この公園は危なくない",
+            "この 公園 は 危なくない",
+            "この公園は危なくない。",
+            "この 公園 は 危なくない。"
+          ],
+          "grammar_explanation": "危ない -> 危なくない.",
+          "default_diagnostic": "危ない -> 危なくない.",
+          "hint": "危ない -> 危なくない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-177-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-61-L4",
+      "lesson_number": 4,
+      "title": "Discriminate ない-Form Conjugations",
+      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
+      "xp_reward": 24,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-61-L4-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Cloze Focus: Exact ない-Form Selection",
+          "explanation": "Choose the exact plain negative verb or particle that matches the group rule and meaning.",
+          "grammar_explanation": "Choose the exact plain negative verb or particle that matches the group rule and meaning.",
+          "default_diagnostic": "Choose the exact plain negative verb or particle that matches the group rule and meaning.",
+          "target_sentence_ja": "私は明日学校へ行かない。",
+          "target_sentence_kana": "わたしはあしたがっこうへいかない。",
+          "target_sentence_romaji": "watashi wa ashita gakkou e ikanai.",
+          "target_sentence_en": "I will not go to school tomorrow.",
+          "hint": "Study the structure for 'I will not go to school tomorrow.' (watashi wa ashita gakkou e ikanai.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L4-02",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the irregular negative of ある:",
+          "sentence_with_blank": "今日はお金が[___]。",
+          "target_sentence_ja": "今日はお金がない。",
+          "target_sentence_kana": "きょうはおかねがない。",
+          "target_sentence_romaji": "kyou wa okane ga nai.",
+          "target_sentence_en": "I have no money today.",
+          "correct_answer": "ない",
+          "options": [
+            "ない",
+            "いない",
+            "あらない",
+            "ありない"
+          ],
+          "distractor_notes": {
+            "あらない": "ある never becomes あらない.",
+            "いない": "いない is for animate beings.",
+            "ありない": "Not valid Japanese."
+          },
+          "grammar_explanation": "ある -> ない.",
+          "default_diagnostic": "ある -> ない.",
+          "hint": "ある -> ない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L4-03",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the irregular negative of する:",
+          "sentence_with_blank": "明日は仕事を[___]。",
+          "target_sentence_ja": "明日は仕事をしない。",
+          "target_sentence_kana": "あしたはしごとをしない。",
+          "target_sentence_romaji": "ashita wa shigoto wo shinai.",
+          "target_sentence_en": "I do not work tomorrow.",
+          "correct_answer": "しない",
+          "options": [
+            "すらない",
+            "しない",
+            "すない",
+            "さない"
+          ],
+          "distractor_notes": {
+            "すない": "する is irregular.",
+            "さない": "Not a conjugation.",
+            "すらない": "Invalid form."
+          },
+          "grammar_explanation": "する -> しない.",
+          "default_diagnostic": "する -> しない.",
+          "hint": "する -> しない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L4-04",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the irregular negative of 来る:",
+          "sentence_with_blank": "スミスさんはパーティーに[___]。",
+          "target_sentence_ja": "スミスさんはパーティーに来ない。",
+          "target_sentence_kana": "すみすさんはぱーてぃーにこない。",
+          "target_sentence_romaji": "sumisu-san wa paatii ni konai.",
+          "target_sentence_en": "Smith is not coming to the party.",
+          "correct_answer": "来ない",
+          "options": [
+            "来ない",
+            "くらない",
+            "来らない",
+            "来きない"
+          ],
+          "distractor_notes": {
+            "来きない": "Wrong reading.",
+            "くらない": "来る is irregular.",
+            "来らない": "Invalid form."
+          },
+          "grammar_explanation": "来る -> こない.",
+          "default_diagnostic": "来る -> こない.",
+          "hint": "来る -> こない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L4-05",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the Godan う verb negative:",
+          "sentence_with_blank": "私は高い時計を[___]。",
+          "target_sentence_ja": "私は高い時計を買わない。",
+          "target_sentence_kana": "わたしはたかいとけいをかわない。",
+          "target_sentence_romaji": "watashi wa takai tokei wo kawanai.",
+          "target_sentence_en": "I do not buy an expensive watch.",
+          "correct_answer": "買わない",
+          "options": [
+            "買いない",
+            "買あない",
+            "買わない",
+            "買らない"
+          ],
+          "distractor_notes": {
+            "買あない": "Use わ, not あ.",
+            "買いない": "Do not use ます-stem.",
+            "買らない": "買う ends in う."
+          },
+          "grammar_explanation": "買う -> 買わない.",
+          "default_diagnostic": "買う -> 買わない.",
+          "hint": "買う -> 買わない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L4-06",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the Ichidan negative of 忘れる:",
+          "sentence_with_blank": "毎日漢字を[___]。",
+          "target_sentence_ja": "毎日漢字を忘れない。",
+          "target_sentence_kana": "まいにちかんじをわすれない。",
+          "target_sentence_romaji": "mainichi kanji wo wasurenai.",
+          "target_sentence_en": "I do not forget kanji every day.",
+          "correct_answer": "忘れない",
+          "options": [
+            "忘らない",
+            "忘れない",
+            "忘りない",
+            "忘れないで"
+          ],
+          "distractor_notes": {
+            "忘らない": "忘れる is Ichidan.",
+            "忘りない": "Drop る directly.",
+            "忘れないで": "That is a request."
+          },
+          "grammar_explanation": "忘れる -> 忘れない.",
+          "default_diagnostic": "忘れる -> 忘れない.",
+          "hint": "忘れる -> 忘れない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-175-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L4-07",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the Godan す verb negative (返す):",
+          "sentence_with_blank": "まだ辞書を[___]。",
+          "target_sentence_ja": "まだ辞書を返さない。",
+          "target_sentence_kana": "まだじしょをかえさない。",
+          "target_sentence_romaji": "mada jisho wo kaesanai.",
+          "target_sentence_en": "I have not returned the dictionary yet.",
+          "correct_answer": "返さない",
+          "options": [
+            "返さない",
+            "返しない",
+            "返せない",
+            "返らない"
+          ],
+          "distractor_notes": {
+            "返しない": "Shift す -> さ.",
+            "返らない": "That is from 帰る.",
+            "返せない": "Potential negative."
+          },
+          "grammar_explanation": "返す -> 返さない.",
+          "default_diagnostic": "返す -> 返さない.",
+          "hint": "返す -> 返さない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-176-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L4-08",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the Godan ぐ verb negative:",
+          "sentence_with_blank": "電車に[___]。",
+          "target_sentence_ja": "電車に急がない。",
+          "target_sentence_kana": "でんしゃにいそがない。",
+          "target_sentence_romaji": "densha ni isoganai.",
+          "target_sentence_en": "I do not rush for the train.",
+          "correct_answer": "急がない",
+          "options": [
+            "急かない",
+            "急ぐない",
+            "急ぎない",
+            "急がない"
+          ],
+          "distractor_notes": {
+            "急ぎない": "Shift ぐ -> が.",
+            "急かない": "Missing dakuten.",
+            "急ぐない": "Do not keep ぐ."
+          },
+          "grammar_explanation": "急ぐ -> 急がない.",
+          "default_diagnostic": "急ぐ -> 急がない.",
+          "hint": "急ぐ -> 急がない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L4-09",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the Godan す verb negative (なくす):",
+          "sentence_with_blank": "私は鍵を[___]。",
+          "target_sentence_ja": "私は鍵をなくさない。",
+          "target_sentence_kana": "わたしはかぎをなくさない。",
+          "target_sentence_romaji": "watashi wa kagi wo nakusanai.",
+          "target_sentence_en": "I do not lose my key.",
+          "correct_answer": "なくさない",
+          "options": [
+            "なくすない",
+            "なくしない",
+            "なくせない",
+            "なくさない"
+          ],
+          "distractor_notes": {
+            "なくしない": "Shift す -> さ.",
+            "なくせない": "Potential negative.",
+            "なくすない": "Invalid form."
+          },
+          "grammar_explanation": "なくす -> なくさない.",
+          "default_diagnostic": "なくす -> なくさない.",
+          "hint": "なくす -> なくさない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L4-10",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the negative of 帰る:",
+          "sentence_with_blank": "今日はまだ家に[___]。",
+          "target_sentence_ja": "今日はまだ家に帰らない。",
+          "target_sentence_kana": "きょうはまだいえにかえらない。",
+          "target_sentence_romaji": "kyou wa mada ie ni kaeranai.",
+          "target_sentence_en": "I am not going home yet today.",
+          "correct_answer": "帰らない",
+          "options": [
+            "帰れない",
+            "帰りない",
+            "帰ない",
+            "帰らない"
+          ],
+          "distractor_notes": {
+            "帰ない": "帰る is Godan.",
+            "帰りない": "Shift る -> ら.",
+            "帰れない": "Cannot return home."
+          },
+          "grammar_explanation": "帰る -> 帰らない.",
+          "default_diagnostic": "帰る -> 帰らない.",
+          "hint": "帰る -> 帰らない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L4-11",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the particle with ない:",
+          "sentence_with_blank": "机の上にペン[___]ない。",
+          "target_sentence_ja": "机の上にペンがない。",
+          "target_sentence_kana": "つくえのうえにぺんがない。",
+          "target_sentence_romaji": "tsukue no ue ni pen ga nai.",
+          "target_sentence_en": "There is no pen on the desk.",
+          "correct_answer": "が",
+          "options": [
+            "を",
+            "が",
+            "で",
+            "へ"
+          ],
+          "distractor_notes": {
+            "を": "ない/ある takes が, not を.",
+            "で": "Location of existence takes に.",
+            "へ": "Not a motion verb."
+          },
+          "grammar_explanation": "Use が with ない for existence.",
+          "default_diagnostic": "Use が with ない for existence.",
+          "hint": "Use が with ない for existence.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L4-12",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the Godan つ verb negative:",
+          "sentence_with_blank": "駅で友達を[___]。",
+          "target_sentence_ja": "駅で友達を待たない。",
+          "target_sentence_kana": "えきでともだちをまたない。",
+          "target_sentence_romaji": "eki de tomodachi wo matanai.",
+          "target_sentence_en": "I do not wait for my friend at the station.",
+          "correct_answer": "待たない",
+          "options": [
+            "待らない",
+            "待たない",
+            "待わない",
+            "待ちない"
+          ],
+          "distractor_notes": {
+            "待ちない": "Shift つ -> た.",
+            "待らない": "待つ ends in つ.",
+            "待わない": "Only う -> わ."
+          },
+          "grammar_explanation": "待つ -> 待たない.",
+          "default_diagnostic": "待つ -> 待たない.",
+          "hint": "待つ -> 待たない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L4-13",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the Godan く verb negative:",
+          "sentence_with_blank": "私は肉を[___]が、魚も食べない。",
+          "target_sentence_ja": "私は肉を食べないが、魚も食べない。",
+          "target_sentence_kana": "わたしはにくをたべないが、さかなもたべない。",
+          "target_sentence_romaji": "watashi wa niku wo tabenai ga, sakana mo tabenai.",
+          "target_sentence_en": "I do not eat meat, and I do not eat fish either.",
+          "correct_answer": "食べない",
+          "options": [
+            "食ばない",
+            "食べません",
+            "食べらない",
+            "食べない"
+          ],
+          "distractor_notes": {
+            "食べらない": "Ichidan verb.",
+            "食ばない": "Not Godan.",
+            "食べません": "Keep plain style in first clause."
+          },
+          "grammar_explanation": "食べる -> 食べない.",
+          "default_diagnostic": "食べる -> 食べない.",
+          "hint": "食べる -> 食べない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L4-14",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the Godan む verb negative:",
+          "sentence_with_blank": "夜はコーヒーを[___]。",
+          "target_sentence_ja": "夜はコーヒーを飲まない。",
+          "target_sentence_kana": "よるはこーひーをのまない。",
+          "target_sentence_romaji": "yoru wa koohii wo nomanai.",
+          "target_sentence_en": "I do not drink coffee at night.",
+          "correct_answer": "飲まない",
+          "options": [
+            "飲わない",
+            "飲まない",
+            "飲らない",
+            "飲みない"
+          ],
+          "distractor_notes": {
+            "飲みない": "Shift む -> ま.",
+            "飲らない": "飲む ends in む.",
+            "飲わない": "Only う -> わ."
+          },
+          "grammar_explanation": "飲む -> 飲まない.",
+          "default_diagnostic": "飲む -> 飲まない.",
+          "hint": "飲む -> 飲まない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L4-15",
+          "screen_type": "EXERCISE_CLOZE",
+          "prompt": "Complete the い-adjective negative:",
+          "sentence_with_blank": "この川は[___]。",
+          "target_sentence_ja": "この川は危なくない。",
+          "target_sentence_kana": "このかわはあぶなくない。",
+          "target_sentence_romaji": "kono kawa wa abunakunai.",
+          "target_sentence_en": "This river is not dangerous.",
+          "correct_answer": "危なくない",
+          "options": [
+            "危なかった",
+            "危なじゃない",
+            "危ないない",
+            "危なくない"
+          ],
+          "distractor_notes": {
+            "危なじゃない": "It is an い-adjective.",
+            "危ないない": "Drop い before くない.",
+            "危なかった": "That is affirmative past."
+          },
+          "grammar_explanation": "危ない -> 危なくない.",
+          "default_diagnostic": "危ない -> 危なくない.",
+          "hint": "危ない -> 危なくない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-177-V1"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "LES-N5-61-L5",
+      "lesson_number": 5,
+      "title": "Mastery: Real-World Plain Negatives",
+      "modality": "MASTERY_CHALLENGE",
+      "xp_reward": 30,
+      "total_screens": 15,
+      "new_vocabulary": [],
+      "screens": [
+        {
+          "screen_id": "SCR-N5-61-L5-01",
+          "screen_type": "SYNTAX_FORMULA",
+          "headline": "Mastery: Mixing Plain Negatives in Speech",
+          "explanation": "Use plain negatives in casual statements and as stems for upcoming grammar (〜ないでください, 〜なければならない).",
+          "grammar_explanation": "Use plain negatives in casual statements and as stems for upcoming grammar (〜ないでください, 〜なければならない).",
+          "default_diagnostic": "Use plain negatives in casual statements and as stems for upcoming grammar (〜ないでください, 〜なければならない).",
+          "target_sentence_ja": "危ないから、急がない。",
+          "target_sentence_kana": "あぶないから、いそがない。",
+          "target_sentence_romaji": "abunai kara, isoganai.",
+          "target_sentence_en": "Because it is dangerous, I will not hurry.",
+          "hint": "Study the structure for 'Because it is dangerous, I will not hurry.' (abunai kara, isoganai.).",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-605"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-177-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L5-02",
+          "screen_type": "EXERCISE_MATCH_PAIRS",
+          "prompt": "Match real-world expressions (Plain Negative (ない-Form) Across All 3 Groups):",
+          "pairs": [
+            {
+              "id": "p1",
+              "japanese": "鍵をなくさない",
+              "romaji": "kagi wo nakusanai",
+              "english": "not lose the key"
+            },
+            {
+              "id": "p2",
+              "japanese": "本を返さない",
+              "romaji": "hon wo kaesanai",
+              "english": "not return the book"
+            },
+            {
+              "id": "p3",
+              "japanese": "雨が降らない",
+              "romaji": "ame ga furanai",
+              "english": "it does not rain"
+            },
+            {
+              "id": "p4",
+              "japanese": "時間がない",
+              "romaji": "jikan ga nai",
+              "english": "no time"
+            },
+            {
+              "id": "p5",
+              "japanese": "来ない",
+              "romaji": "konai",
+              "english": "does not come"
+            },
+            {
+              "id": "p6",
+              "japanese": "しない",
+              "romaji": "shinai",
+              "english": "does not do"
+            }
+          ],
+          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
+          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
+          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-176-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L5-03",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say casually: 'No, I am not going tomorrow.'",
+          "conversational_dialogue": {
+            "scenario": "Casual chat about plans",
+            "partner_name": "ケン",
+            "partner_speech_surface": "あした、だいがくへいく？",
+            "partner_speech_kanji": "明日、大学へ行く？",
+            "partner_translation": "Are you going to university tomorrow?",
+            "user_role_prompt": "Say casually: 'No, I am not going tomorrow.'"
+          },
+          "target_sentence_ja": "ううん、明日は行かない。",
+          "target_sentence_kana": "ううん、あしたはいかない。",
+          "target_sentence_romaji": "uun, ashita wa ikanai.",
+          "target_sentence_en": "No, I am not going tomorrow.",
+          "correct_answer": "ううん、明日は行かない。",
+          "options": [
+            "ううん、明日は来ない。",
+            "ううん、明日は行きない。",
+            "ううん、明日は行かない。",
+            "はい、明日は行かない。"
+          ],
+          "distractor_notes": {
+            "ううん、明日は行きない。": "Shift く -> か.",
+            "はい、明日は行かない。": "Use ううん/いいえ for 'no'.",
+            "ううん、明日は来ない。": "行く (go) matches the question, not 来る."
+          },
+          "grammar_explanation": "Use ううん + 行かない.",
+          "default_diagnostic": "Use ううん + 行かない.",
+          "hint": "Use ううん + 行かない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L5-04",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Answer casually: 'No, there isn't one.'",
+          "conversational_dialogue": {
+            "scenario": "Checking room supplies",
+            "partner_name": "ユキ",
+            "partner_speech_surface": "ここにじしょはある？",
+            "partner_speech_kanji": "ここに辞書はある？",
+            "partner_translation": "Is there a dictionary here?",
+            "user_role_prompt": "Answer casually: 'No, there isn't one.'"
+          },
+          "target_sentence_ja": "ううん、ここにないよ。",
+          "target_sentence_kana": "ううん、ここにないよ。",
+          "target_sentence_romaji": "uun, koko ni nai yo.",
+          "target_sentence_en": "No, there is not one here.",
+          "correct_answer": "ううん、ここにないよ。",
+          "options": [
+            "ううん、ここにありないよ。",
+            "ううん、ここにないよ。",
+            "ううん、ここにあらないよ。",
+            "ううん、ここにいないよ。"
+          ],
+          "distractor_notes": {
+            "ううん、ここにあらないよ。": "ある becomes ない.",
+            "ううん、ここにいないよ。": "Use ない for inanimate objects.",
+            "ううん、ここにありないよ。": "Invalid form."
+          },
+          "grammar_explanation": "ある -> ない.",
+          "default_diagnostic": "ある -> ない.",
+          "hint": "ある -> ない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L5-05",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say casually: 'No, I will not do it today.'",
+          "conversational_dialogue": {
+            "scenario": "Checking homework",
+            "partner_name": "リサ",
+            "partner_speech_surface": "きょう、しゅくだいをする？",
+            "partner_speech_kanji": "今日、宿題をする？",
+            "partner_translation": "Are you doing homework today?",
+            "user_role_prompt": "Say casually: 'No, I will not do it today.'"
+          },
+          "target_sentence_ja": "今日はしないよ。",
+          "target_sentence_kana": "きょうはしないよ。",
+          "target_sentence_romaji": "kyou wa shinai yo.",
+          "target_sentence_en": "I will not do it today.",
+          "correct_answer": "今日はしないよ。",
+          "options": [
+            "今日はすないよ。",
+            "今日はしないよ。",
+            "今日はさないよ。",
+            "今日は来ないよ。"
+          ],
+          "distractor_notes": {
+            "今日はすないよ。": "する -> しない.",
+            "今日はさないよ。": "Invalid form.",
+            "今日は来ないよ。": "Wrong verb."
+          },
+          "grammar_explanation": "する -> しない.",
+          "default_diagnostic": "する -> しない.",
+          "hint": "する -> しない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L5-06",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say casually: 'No, she is not coming.'",
+          "conversational_dialogue": {
+            "scenario": "Waiting for a friend",
+            "partner_name": "トム",
+            "partner_speech_surface": "まりあさんもくる？",
+            "partner_speech_kanji": "マリアさんも来る？",
+            "partner_translation": "Is Maria coming too?",
+            "user_role_prompt": "Say casually: 'No, she is not coming.'"
+          },
+          "target_sentence_ja": "ううん、来ないよ。",
+          "target_sentence_kana": "ううん、こないよ。",
+          "target_sentence_romaji": "uun, konai yo.",
+          "target_sentence_en": "No, she is not coming.",
+          "correct_answer": "ううん、来ないよ。",
+          "options": [
+            "ううん、来ないよ。",
+            "ううん、きないよ。",
+            "ううん、くらないよ。",
+            "ううん、ないよ。"
+          ],
+          "distractor_notes": {
+            "ううん、きないよ。": "Pronounced ko-nai (こない).",
+            "ううん、くらないよ。": "Irregular verb.",
+            "ううん、ないよ。": "Use 来ない for people coming."
+          },
+          "grammar_explanation": "来る -> こない.",
+          "default_diagnostic": "来る -> こない.",
+          "hint": "来る -> こない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L5-07",
+          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
+          "prompt": "Say casually: 'No, I will not return it tomorrow.'",
+          "conversational_dialogue": {
+            "scenario": "Library book reminder",
+            "partner_name": "アンナ",
+            "partner_speech_surface": "そのほん、あしたかえす？",
+            "partner_speech_kanji": "その本、明日返す？",
+            "partner_translation": "Are you returning that book tomorrow?",
+            "user_role_prompt": "Say casually: 'No, I will not return it tomorrow.'"
+          },
+          "target_sentence_ja": "ううん、明日は返さない。",
+          "target_sentence_kana": "ううん、あしたはかえさない。",
+          "target_sentence_romaji": "uun, ashita wa kaesanai.",
+          "target_sentence_en": "No, I will not return it tomorrow.",
+          "correct_answer": "ううん、明日は返さない。",
+          "options": [
+            "ううん、明日は返さない。",
+            "ううん、明日は返せない。",
+            "ううん、明日は返しない。",
+            "ううん、明日は帰らない。"
+          ],
+          "distractor_notes": {
+            "ううん、明日は返しない。": "返す -> 返さない.",
+            "ううん、明日は帰らない。": "帰る means go home.",
+            "ううん、明日は返せない。": "Means cannot return."
+          },
+          "grammar_explanation": "返す -> 返さない.",
+          "default_diagnostic": "返す -> 返さない.",
+          "hint": "返す -> 返さない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-176-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L5-08",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which verb is an Ichidan verb whose ない-form drops る?",
+          "target_sentence_ja": "約束を忘れない。",
+          "target_sentence_kana": "やくそくをわすれない。",
+          "target_sentence_romaji": "yakusoku wo wasurenai.",
+          "target_sentence_en": "I do not forget promises.",
+          "correct_answer": "忘れる -> 忘れない",
+          "options": [
+            "帰る -> 帰らない",
+            "走る -> 走らない",
+            "忘れる -> 忘れない",
+            "入る -> 入らない"
+          ],
+          "distractor_notes": {
+            "帰る -> 帰らない": "帰る is a Godan verb.",
+            "走る -> 走らない": "走る is a Godan verb.",
+            "入る -> 入らない": "入る is a Godan verb."
+          },
+          "grammar_explanation": "忘れる (wasureru) is Ichidan.",
+          "default_diagnostic": "忘れる (wasureru) is Ichidan.",
+          "hint": "忘れる (wasureru) is Ichidan.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [
+            "KANJI-N5-175-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L5-09",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Which sentence has a WRONG ない-form?",
+          "target_sentence_ja": "私は肉を買わない。",
+          "target_sentence_kana": "わたしはにくをかわない。",
+          "target_sentence_romaji": "watashi wa niku wo kawanai.",
+          "target_sentence_en": "I do not buy meat.",
+          "correct_answer": "買あない (should be 買わない)",
+          "options": [
+            "飲まない",
+            "待たない",
+            "書かない",
+            "買あない (should be 買わない)"
+          ],
+          "distractor_notes": {
+            "書かない": "Correct (書く).",
+            "飲まない": "Correct (飲む).",
+            "待たない": "Correct (待つ)."
+          },
+          "grammar_explanation": "う becomes わ, never あ.",
+          "default_diagnostic": "う becomes わ, never あ.",
+          "hint": "う becomes わ, never あ.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L5-10",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Translate: 'It is dangerous, so I do not swim.'",
+          "target_sentence_ja": "危ないから、泳がない。",
+          "target_sentence_kana": "あぶないから、およがない。",
+          "target_sentence_romaji": "abunai kara, oyoganai.",
+          "target_sentence_en": "Because it is dangerous, I do not swim.",
+          "correct_answer": "危ないから、泳がない。",
+          "options": [
+            "危ないから、泳ぎない。",
+            "危ないから、泳がない。",
+            "危ないから、泳かない。",
+            "危なから、泳がない。"
+          ],
+          "distractor_notes": {
+            "危ないから、泳ぎない。": "泳ぐ -> 泳がない.",
+            "危ないから、泳かない。": "Keep voiced が.",
+            "危なから、泳がない。": "Keep い on 危ない before から."
+          },
+          "grammar_explanation": "泳ぐ -> 泳がない.",
+          "default_diagnostic": "泳ぐ -> 泳がない.",
+          "hint": "泳ぐ -> 泳がない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-605"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-177-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L5-11",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the right reading of 来ない:",
+          "target_sentence_ja": "今日は誰も来ない。",
+          "target_sentence_kana": "きょうはだれもこない。",
+          "target_sentence_romaji": "kyou wa dare mo konai.",
+          "target_sentence_en": "Nobody is coming today.",
+          "correct_answer": "こない",
+          "options": [
+            "くない",
+            "らいない",
+            "こない",
+            "きない"
+          ],
+          "distractor_notes": {
+            "きない": "That means 'do not wear' (着ない).",
+            "くない": "Incorrect reading.",
+            "らいない": "Do not use onyomi here."
+          },
+          "grammar_explanation": "Irregular reading: ko-nai.",
+          "default_diagnostic": "Irregular reading: ko-nai.",
+          "hint": "Irregular reading: ko-nai.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L5-12",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the plain negative of 急ぎます:",
+          "target_sentence_ja": "まだ早いから、急がない。",
+          "target_sentence_kana": "まだはやいから、いそがない。",
+          "target_sentence_romaji": "mada hayai kara, isoganai.",
+          "target_sentence_en": "It is still early, so I do not hurry.",
+          "correct_answer": "急がない",
+          "options": [
+            "急ぐない",
+            "急かない",
+            "急ぎない",
+            "急がない"
+          ],
+          "distractor_notes": {
+            "急ぎない": "Shift ぐ -> が.",
+            "急かない": "Missing dakuten.",
+            "急ぐない": "Do not attach ない to dictionary form."
+          },
+          "grammar_explanation": "急ぐ -> 急がない.",
+          "default_diagnostic": "急ぐ -> 急がない.",
+          "hint": "急ぐ -> 急がない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L5-13",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Select the plain negative of なくします:",
+          "target_sentence_ja": "切符をなくさない。",
+          "target_sentence_kana": "きっぷをなくさない。",
+          "target_sentence_romaji": "kippu wo nakusanai.",
+          "target_sentence_en": "I do not lose the ticket.",
+          "correct_answer": "なくさない",
+          "options": [
+            "なくせない",
+            "なくしない",
+            "なくりない",
+            "なくさない"
+          ],
+          "distractor_notes": {
+            "なくしない": "Godan す -> さ.",
+            "なくせない": "Potential negative.",
+            "なくりない": "Invalid ending."
+          },
+          "grammar_explanation": "なくす -> なくさない.",
+          "default_diagnostic": "なくす -> なくさない.",
+          "hint": "なくす -> なくさない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        },
+        {
+          "screen_id": "SCR-N5-61-L5-14",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "What does 危ない mean?",
+          "target_sentence_ja": "その階段は危ない。",
+          "target_sentence_kana": "そのかいだんはあぶない。",
+          "target_sentence_romaji": "sono kaidan wa abunai.",
+          "target_sentence_en": "That staircase is dangerous.",
+          "correct_answer": "dangerous",
+          "options": [
+            "dirty",
+            "dangerous",
+            "wide",
+            "new"
+          ],
+          "distractor_notes": {
+            "dirty": "That is 汚い.",
+            "wide": "That is 広い.",
+            "new": "That is 新しい."
+          },
+          "grammar_explanation": "危ない = dangerous.",
+          "default_diagnostic": "危ない = dangerous.",
+          "hint": "危ない = dangerous.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [
+            "VOCAB-N5-605"
+          ],
+          "kanji_variant_refs": [
+            "KANJI-N5-177-V1"
+          ]
+        },
+        {
+          "screen_id": "SCR-N5-61-L5-15",
+          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
+          "prompt": "Choose the natural plain negative pair for ある・する・来る:",
+          "target_sentence_ja": "時間がないし、勉強しないし、彼も来ない。",
+          "target_sentence_kana": "じかんがないし、べんきょうしないし、かれもこない。",
+          "target_sentence_romaji": "jikan ga nai shi, benkyou shinai shi, kare mo konai.",
+          "target_sentence_en": "There is no time, I do not study, and he is not coming either.",
+          "correct_answer": "ない・しない・こない",
+          "options": [
+            "ない・すない・こない",
+            "あらない・しない・こない",
+            "あらない・すない・きない",
+            "ない・しない・こない"
+          ],
+          "distractor_notes": {
+            "あらない・すない・きない": "All three are wrong.",
+            "ない・すない・こない": "する -> しない.",
+            "あらない・しない・こない": "ある -> ない."
+          },
+          "grammar_explanation": "Memorize the trio: ない・しない・こない.",
+          "default_diagnostic": "Memorize the trio: ない・しない・こない.",
+          "hint": "Memorize the trio: ない・しない・こない.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": []
+        }
+      ]
+    }
+  ]
+}

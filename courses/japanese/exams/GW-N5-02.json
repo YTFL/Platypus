@@ -1,0 +1,596 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "exams_box",
+  "hive_document_key": "GW-N5-02",
+  "exam_id": "GW-N5-02",
+  "exam_type": "gateway_checkpoint",
+  "title": "Gateway Exam 02: Verbs, Transport & Time",
+  "jlpt_level": "N5",
+  "unlocks_after_node": "N5-NODE-30",
+  "scope_nodes": "N5-NODE-16–N5-NODE-30",
+  "time_limit_minutes": 25,
+  "pass_threshold_percent": 75,
+  "total_questions": 35,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "sections": [
+    {
+      "section_id": "sec1",
+      "title": "Transitive, Location & Motion (12)",
+      "questions": [
+        {
+          "question_id": "GW-N5-02-Q01",
+          "subtype": "grammar_action",
+          "node_ref": "N5-NODE-16",
+          "prompt_ja": "毎朝パン＿食べます。",
+          "prompt_kana": "まいあさぱんたべます。",
+          "options": [
+            "を",
+            "で",
+            "に",
+            "へ"
+          ],
+          "correct_answer": "を",
+          "explanation": "Direct object marker を marks パン."
+        },
+        {
+          "question_id": "GW-N5-02-Q02",
+          "subtype": "grammar_action",
+          "node_ref": "N5-NODE-16",
+          "prompt_ja": "コーヒー＿飲みません。",
+          "prompt_kana": "こーひーのみません。",
+          "options": [
+            "で",
+            "は",
+            "を",
+            "が"
+          ],
+          "correct_answer": "を",
+          "explanation": "Transitive verbs take を even in negative form."
+        },
+        {
+          "question_id": "GW-N5-02-Q03",
+          "subtype": "grammar_action",
+          "node_ref": "N5-NODE-17",
+          "prompt_ja": "日本語の本＿読みます。",
+          "prompt_kana": "にほんごのほんよみます。",
+          "options": [
+            "に",
+            "と",
+            "で",
+            "を"
+          ],
+          "correct_answer": "を",
+          "explanation": "読めます/読みます takes direct object を."
+        },
+        {
+          "question_id": "GW-N5-02-Q04",
+          "subtype": "grammar_action",
+          "node_ref": "N5-NODE-18",
+          "prompt_ja": "図書館＿勉強します。",
+          "prompt_kana": "としょかんべんきょうします。",
+          "options": [
+            "で",
+            "に",
+            "へ",
+            "を"
+          ],
+          "correct_answer": "で",
+          "explanation": "Location of an action takes で, not に."
+        },
+        {
+          "question_id": "GW-N5-02-Q05",
+          "subtype": "grammar_action",
+          "node_ref": "N5-NODE-18",
+          "prompt_ja": "部屋＿猫がいます。",
+          "prompt_kana": "へやねこがいます。",
+          "options": [
+            "に",
+            "を",
+            "で",
+            "へ"
+          ],
+          "correct_answer": "に",
+          "explanation": "Static existence います takes に."
+        },
+        {
+          "question_id": "GW-N5-02-Q06",
+          "subtype": "grammar_action",
+          "node_ref": "N5-NODE-19",
+          "prompt_ja": "箸＿ご飯を食べます。",
+          "prompt_kana": "はしごはんをたべます。",
+          "options": [
+            "に",
+            "で",
+            "を",
+            "と"
+          ],
+          "correct_answer": "で",
+          "explanation": "Instrument/tool particle is で."
+        },
+        {
+          "question_id": "GW-N5-02-Q07",
+          "subtype": "grammar_action",
+          "node_ref": "N5-NODE-19",
+          "prompt_ja": "手紙を日本語＿書きます。",
+          "prompt_kana": "てがみをにほんごかきます。",
+          "options": [
+            "を",
+            "へ",
+            "で",
+            "に"
+          ],
+          "correct_answer": "で",
+          "explanation": "Language medium takes で."
+        },
+        {
+          "question_id": "GW-N5-02-Q08",
+          "subtype": "grammar_action",
+          "node_ref": "N5-NODE-21",
+          "prompt_ja": "明日、東京＿行きます。",
+          "prompt_kana": "あした、とうきょういきます。",
+          "options": [
+            "と",
+            "で",
+            "を",
+            "へ"
+          ],
+          "correct_answer": "へ",
+          "explanation": "Directional particle へ marks destination."
+        },
+        {
+          "question_id": "GW-N5-02-Q09",
+          "subtype": "grammar_action",
+          "node_ref": "N5-NODE-22",
+          "prompt_ja": "電車＿大学へ来ます。",
+          "prompt_kana": "でんしゃだいがくへきます。",
+          "options": [
+            "で",
+            "に",
+            "と",
+            "を"
+          ],
+          "correct_answer": "で",
+          "explanation": "Means of transport takes で."
+        },
+        {
+          "question_id": "GW-N5-02-Q10",
+          "subtype": "grammar_action",
+          "node_ref": "N5-NODE-22",
+          "prompt_ja": "駅まで＿行きます。",
+          "prompt_kana": "えきまでいきます。",
+          "options": [
+            "歩くて",
+            "歩いて",
+            "歩いてで",
+            "歩いで"
+          ],
+          "correct_answer": "歩いて",
+          "explanation": "歩いて (on foot) never takes で."
+        },
+        {
+          "question_id": "GW-N5-02-Q11",
+          "subtype": "grammar_action",
+          "node_ref": "N5-NODE-23",
+          "prompt_ja": "駅で友達＿会います。",
+          "prompt_kana": "えきでともだちあいます。",
+          "options": [
+            "を",
+            "で",
+            "へ",
+            "に"
+          ],
+          "correct_answer": "に",
+          "explanation": "会います marks the person met with に."
+        },
+        {
+          "question_id": "GW-N5-02-Q12",
+          "subtype": "grammar_action",
+          "node_ref": "N5-NODE-24",
+          "prompt_ja": "家＿空港までバスで行きます。",
+          "prompt_kana": "いえくうこうまでばすでいきます。",
+          "options": [
+            "で",
+            "から",
+            "まで",
+            "に"
+          ],
+          "correct_answer": "から",
+          "explanation": "Origin particle から pairs with terminus まで."
+        }
+      ]
+    },
+    {
+      "section_id": "sec2",
+      "title": "Time & Weekdays (13)",
+      "questions": [
+        {
+          "question_id": "GW-N5-02-Q13",
+          "subtype": "time_calendar",
+          "node_ref": "N5-NODE-26",
+          "prompt_ja": "毎朝七時＿起きます。",
+          "prompt_kana": "まいあさしちじおきます。",
+          "options": [
+            "に",
+            "へ",
+            "を",
+            "で"
+          ],
+          "correct_answer": "に",
+          "explanation": "Specific clock time requires に."
+        },
+        {
+          "question_id": "GW-N5-02-Q14",
+          "subtype": "time_calendar",
+          "node_ref": "N5-NODE-26",
+          "prompt_ja": "「四時」の読み方はどれですか。",
+          "prompt_kana": "よじのよみかたはどれですか。",
+          "options": [
+            "よんじ",
+            "しじ",
+            "よっじ",
+            "よじ"
+          ],
+          "correct_answer": "よじ",
+          "explanation": "4 o'clock is read よじ."
+        },
+        {
+          "question_id": "GW-N5-02-Q15",
+          "subtype": "time_calendar",
+          "node_ref": "N5-NODE-26",
+          "prompt_ja": "「九時」の読み方はどれですか。",
+          "prompt_kana": "くじのよみかたはどれですか。",
+          "options": [
+            "こくじ",
+            "ここのじ",
+            "きゅうじ",
+            "くじ"
+          ],
+          "correct_answer": "くじ",
+          "explanation": "9 o'clock is read くじ."
+        },
+        {
+          "question_id": "GW-N5-02-Q16",
+          "subtype": "time_calendar",
+          "node_ref": "N5-NODE-26",
+          "prompt_ja": "「六分」の読み方はどれですか。",
+          "prompt_kana": "ろっぷんのよみかたはどれですか。",
+          "options": [
+            "ろくふん",
+            "ろっぷん",
+            "ろっふん",
+            "ろくぷん"
+          ],
+          "correct_answer": "ろっぷん",
+          "explanation": "6 minutes triggers geminate ろっぷん."
+        },
+        {
+          "question_id": "GW-N5-02-Q17",
+          "subtype": "time_calendar",
+          "node_ref": "N5-NODE-26",
+          "prompt_ja": "「十分」の読み方はどれですか。",
+          "prompt_kana": "じゅっぷんのよみかたはどれですか。",
+          "options": [
+            "じっふん",
+            "じゅっぷん",
+            "じゅうふん",
+            "とおふん"
+          ],
+          "correct_answer": "じゅっぷん",
+          "explanation": "10 minutes is read じゅっぷん."
+        },
+        {
+          "question_id": "GW-N5-02-Q18",
+          "subtype": "time_calendar",
+          "node_ref": "N5-NODE-27",
+          "prompt_ja": "＿東京へ行きます。（no particle）",
+          "prompt_kana": "",
+          "options": [
+            "月曜日",
+            "七時",
+            "午前八時",
+            "明日"
+          ],
+          "correct_answer": "明日",
+          "explanation": "Relative time 明日 takes no に."
+        },
+        {
+          "question_id": "GW-N5-02-Q19",
+          "subtype": "time_calendar",
+          "node_ref": "N5-NODE-27",
+          "prompt_ja": "「昨日」の読み方はどれですか。",
+          "prompt_kana": "きのうのよみかたはどれですか。",
+          "options": [
+            "あした",
+            "まいにち",
+            "きょう",
+            "きのう"
+          ],
+          "correct_answer": "きのう",
+          "explanation": "昨日 is read きのう (yesterday)."
+        },
+        {
+          "question_id": "GW-N5-02-Q20",
+          "subtype": "time_calendar",
+          "node_ref": "N5-NODE-27",
+          "prompt_ja": "毎日九時に寝ますか。→ Which needs NO に?",
+          "prompt_kana": "",
+          "options": [
+            "毎日",
+            "九時",
+            "金曜日",
+            "日曜日"
+          ],
+          "correct_answer": "毎日",
+          "explanation": "Frequency word 毎日 never takes に."
+        },
+        {
+          "question_id": "GW-N5-02-Q21",
+          "subtype": "time_calendar",
+          "node_ref": "N5-NODE-28",
+          "prompt_ja": "「午前」の意味はどれですか。",
+          "prompt_kana": "ごまえのいみはどれですか。",
+          "options": [
+            "AM / morning",
+            "noon",
+            "PM / afternoon",
+            "midnight"
+          ],
+          "correct_answer": "AM / morning",
+          "explanation": "午前 means AM (before noon)."
+        },
+        {
+          "question_id": "GW-N5-02-Q22",
+          "subtype": "time_calendar",
+          "node_ref": "N5-NODE-28",
+          "prompt_ja": "銀行は九時＿三時までです。",
+          "prompt_kana": "ぎんこうはくじさんじまでです。",
+          "options": [
+            "まで",
+            "から",
+            "で",
+            "に"
+          ],
+          "correct_answer": "から",
+          "explanation": "Time span origin takes から."
+        },
+        {
+          "question_id": "GW-N5-02-Q23",
+          "subtype": "time_calendar",
+          "node_ref": "N5-NODE-29",
+          "prompt_ja": "「水曜日」の読み方はどれですか。",
+          "prompt_kana": "すいようびのよみかたはどれですか。",
+          "options": [
+            "どようび",
+            "かようび",
+            "すいようび",
+            "もくようび"
+          ],
+          "correct_answer": "すいようび",
+          "explanation": "水曜日 is Wednesday (すいようび)."
+        },
+        {
+          "question_id": "GW-N5-02-Q24",
+          "subtype": "time_calendar",
+          "node_ref": "N5-NODE-29",
+          "prompt_ja": "「木曜日」の意味はどれですか。",
+          "prompt_kana": "もくようびのいみはどれですか。",
+          "options": [
+            "Wednesday",
+            "Friday",
+            "Tuesday",
+            "Thursday"
+          ],
+          "correct_answer": "Thursday",
+          "explanation": "木曜日 means Thursday."
+        },
+        {
+          "question_id": "GW-N5-02-Q25",
+          "subtype": "time_calendar",
+          "node_ref": "N5-NODE-29",
+          "prompt_ja": "月曜日＿テストがあります。",
+          "prompt_kana": "げつようびてすとがあります。",
+          "options": [
+            "に",
+            "を",
+            "で",
+            "へ"
+          ],
+          "correct_answer": "に",
+          "explanation": "Specific weekday takes に."
+        }
+      ]
+    },
+    {
+      "section_id": "sec3",
+      "title": "Reading & TTS Listening (10)",
+      "questions": [
+        {
+          "question_id": "GW-N5-02-Q26",
+          "subtype": "listening_tts",
+          "node_ref": "N5-NODE-16",
+          "prompt_ja": "音声を聞いてください。何を食べますか。",
+          "prompt_kana": "おんせいをきいてください。なにをたべますか。",
+          "options": [
+            "果物",
+            "パン",
+            "ご飯",
+            "魚"
+          ],
+          "correct_answer": "パン",
+          "explanation": "Speaker says 毎朝パンを食べます。",
+          "tts_text_kana": "まいあさぱんをたべます。",
+          "tts_text_ja": "毎朝パンを食べます。",
+          "uses_native_tts": true
+        },
+        {
+          "question_id": "GW-N5-02-Q27",
+          "subtype": "listening_tts",
+          "node_ref": "N5-NODE-18",
+          "prompt_ja": "音声を聞いてください。どこで働きますか。",
+          "prompt_kana": "おんせいをきいてください。どこではたらきますか。",
+          "options": [
+            "図書館",
+            "病院",
+            "駅",
+            "レストラン"
+          ],
+          "correct_answer": "レストラン",
+          "explanation": "Speaker works at a restaurant.",
+          "tts_text_kana": "わたしはれすとらんではたらきます。",
+          "tts_text_ja": "私はレストランで働きます。",
+          "uses_native_tts": true
+        },
+        {
+          "question_id": "GW-N5-02-Q28",
+          "subtype": "listening_tts",
+          "node_ref": "N5-NODE-19",
+          "prompt_ja": "音声を聞いてください。何で食べますか。",
+          "prompt_kana": "おんせいをきいてください。なんでたべますか。",
+          "options": [
+            "フォーク",
+            "スプーン",
+            "手",
+            "箸"
+          ],
+          "correct_answer": "箸",
+          "explanation": "Speaker eats with chopsticks (箸).",
+          "tts_text_kana": "はしでごはんをたべます。",
+          "tts_text_ja": "箸でご飯を食べます。",
+          "uses_native_tts": true
+        },
+        {
+          "question_id": "GW-N5-02-Q29",
+          "subtype": "listening_tts",
+          "node_ref": "N5-NODE-22",
+          "prompt_ja": "音声を聞いてください。どうやって会社へ行きますか。",
+          "prompt_kana": "おんせいをきいてください。どうやってかいしゃへいきますか。",
+          "options": [
+            "タクシー",
+            "自転車",
+            "電車",
+            "バス"
+          ],
+          "correct_answer": "自転車",
+          "explanation": "Speaker commutes by bicycle.",
+          "tts_text_kana": "まいにちじてんしゃでかいしゃへいきます。",
+          "tts_text_ja": "毎日自転車で会社へ行きます。",
+          "uses_native_tts": true
+        },
+        {
+          "question_id": "GW-N5-02-Q30",
+          "subtype": "listening_tts",
+          "node_ref": "N5-NODE-23",
+          "prompt_ja": "音声を聞いてください。誰と映画を見ますか。",
+          "prompt_kana": "おんせいをきいてください。だれとえいがをみますか。",
+          "options": [
+            "母",
+            "姉",
+            "父",
+            "兄"
+          ],
+          "correct_answer": "兄",
+          "explanation": "Speaker is going with their older brother.",
+          "tts_text_kana": "あにとえいがをみます。",
+          "tts_text_ja": "兄と映画を見ます。",
+          "uses_native_tts": true
+        },
+        {
+          "question_id": "GW-N5-02-Q31",
+          "subtype": "listening_tts",
+          "node_ref": "N5-NODE-24",
+          "prompt_ja": "音声を聞いてください。どこからどこまで行きますか。",
+          "prompt_kana": "おんせいをきいてください。どこからどこまでいきますか。",
+          "options": [
+            "ホテルから店まで",
+            "家から空港まで",
+            "駅から家まで",
+            "大学から駅まで"
+          ],
+          "correct_answer": "家から空港まで",
+          "explanation": "Route is 家から空港まで.",
+          "tts_text_kana": "いえからくうこうまでばすでいきます。",
+          "tts_text_ja": "家から空港までバスで行きます。",
+          "uses_native_tts": true
+        },
+        {
+          "question_id": "GW-N5-02-Q32",
+          "subtype": "listening_tts",
+          "node_ref": "N5-NODE-26",
+          "prompt_ja": "音声を聞いてください。今何時ですか。",
+          "prompt_kana": "おんせいをきいてください。いまなんじですか。",
+          "options": [
+            "六時半",
+            "七時半",
+            "七時",
+            "八時半"
+          ],
+          "correct_answer": "七時半",
+          "explanation": "7:30 is 七時半.",
+          "tts_text_kana": "いま、しちじはんです。",
+          "tts_text_ja": "今、七時半です。",
+          "uses_native_tts": true
+        },
+        {
+          "question_id": "GW-N5-02-Q33",
+          "subtype": "listening_tts",
+          "node_ref": "N5-NODE-27",
+          "prompt_ja": "音声を聞いてください。いつ日本へ来ますか。",
+          "prompt_kana": "おんせいをきいてください。いつにほんへきますか。",
+          "options": [
+            "毎日",
+            "今日",
+            "明日",
+            "昨日"
+          ],
+          "correct_answer": "明日",
+          "explanation": "Coming tomorrow (明日).",
+          "tts_text_kana": "あした、にほんへきます。",
+          "tts_text_ja": "明日、日本へ来ます。",
+          "uses_native_tts": true
+        },
+        {
+          "question_id": "GW-N5-02-Q34",
+          "subtype": "listening_tts",
+          "node_ref": "N5-NODE-28",
+          "prompt_ja": "音声を聞いてください。休みは何時から何時までですか。",
+          "prompt_kana": "おんせいをきいてください。やすみはなんじからなんじまでですか。",
+          "options": [
+            "十一時から十二時まで",
+            "一時から二時まで",
+            "十二時から一時まで",
+            "九時から五時まで"
+          ],
+          "correct_answer": "十二時から一時まで",
+          "explanation": "Lunch break is 12:00 to 1:00.",
+          "tts_text_kana": "ひるやすみはじゅうにじからいちじまでです。",
+          "tts_text_ja": "昼休みは十二時から一時までです。",
+          "uses_native_tts": true
+        },
+        {
+          "question_id": "GW-N5-02-Q35",
+          "subtype": "listening_tts",
+          "node_ref": "N5-NODE-29",
+          "prompt_ja": "音声を聞いてください。休みは何曜日ですか。",
+          "prompt_kana": "おんせいをきいてください。やすみはなんようびですか。",
+          "options": [
+            "土曜日と日曜日",
+            "金曜日と土曜日",
+            "水曜日と木曜日",
+            "月曜日と火曜日"
+          ],
+          "correct_answer": "土曜日と日曜日",
+          "explanation": "Days off are Saturday and Sunday.",
+          "tts_text_kana": "やすみはどようびとひようにちです。",
+          "tts_text_ja": "休みは土曜日と日曜日です。",
+          "uses_native_tts": true
+        }
+      ]
+    }
+  ]
+}

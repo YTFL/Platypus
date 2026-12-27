@@ -1,0 +1,641 @@
+{
+  "schema_version": "3.0.0-hive",
+  "hive_box_target": "exams_box",
+  "hive_document_key": "GW-N5-03",
+  "exam_id": "GW-N5-03",
+  "exam_type": "gateway_checkpoint",
+  "title": "Gateway Exam 03: Counters, Past Tense & i-Adjectives",
+  "jlpt_level": "N5",
+  "unlocks_after_node": "N5-NODE-45",
+  "scope_nodes": "N5-NODE-31–N5-NODE-45",
+  "time_limit_minutes": 30,
+  "pass_threshold_percent": 75,
+  "total_questions": 40,
+  "tts_engine_config": {
+    "provider": "ANDROID_NATIVE_TTS",
+    "locale": "ja-JP",
+    "speech_rate": 0.92,
+    "pitch": 1.0,
+    "uses_static_audio_files": false
+  },
+  "sections": [
+    {
+      "section_id": "sec1",
+      "title": "Counters & Prices (10)",
+      "questions": [
+        {
+          "question_id": "GW-N5-03-Q01",
+          "subtype": "counters_prices",
+          "node_ref": "N5-NODE-31",
+          "prompt_ja": "「三百円」の読み方はどれですか。",
+          "prompt_kana": "さんびゃくえんのよみかたはどれですか。",
+          "options": [
+            "みひゃくえん",
+            "さんひゃくえん",
+            "さんびゃくえん",
+            "さんぴゃくえん"
+          ],
+          "correct_answer": "さんびゃくえん",
+          "explanation": "三百 triggers rendaku びゃく."
+        },
+        {
+          "question_id": "GW-N5-03-Q02",
+          "subtype": "counters_prices",
+          "node_ref": "N5-NODE-31",
+          "prompt_ja": "「六百」の読み方はどれですか。",
+          "prompt_kana": "ろっぴゃくのよみかたはどれですか。",
+          "options": [
+            "ろくびゃく",
+            "ろくひゃく",
+            "ろっぴゃく",
+            "ろっひゃく"
+          ],
+          "correct_answer": "ろっぴゃく",
+          "explanation": "六百 becomes ろっぴゃく."
+        },
+        {
+          "question_id": "GW-N5-03-Q03",
+          "subtype": "counters_prices",
+          "node_ref": "N5-NODE-31",
+          "prompt_ja": "「八千」の読み方はどれですか。",
+          "prompt_kana": "はっせんのよみかたはどれですか。",
+          "options": [
+            "はっせん",
+            "はちぜん",
+            "はっぜん",
+            "はちせん"
+          ],
+          "correct_answer": "はっせん",
+          "explanation": "八千 becomes はっせん."
+        },
+        {
+          "question_id": "GW-N5-03-Q04",
+          "subtype": "counters_prices",
+          "node_ref": "N5-NODE-32",
+          "prompt_ja": "りんごを＿ください。（3 generic items）",
+          "prompt_kana": "",
+          "options": [
+            "三枚",
+            "三本",
+            "三つ",
+            "三人"
+          ],
+          "correct_answer": "三つ",
+          "explanation": "Generic small items use native counter 〜つ."
+        },
+        {
+          "question_id": "GW-N5-03-Q05",
+          "subtype": "counters_prices",
+          "node_ref": "N5-NODE-32",
+          "prompt_ja": "「四つ」の読み方はどれですか。",
+          "prompt_kana": "よっつのよみかたはどれですか。",
+          "options": [
+            "よっつ",
+            "いつつ",
+            "しつ",
+            "よんつ"
+          ],
+          "correct_answer": "よっつ",
+          "explanation": "4 items is よっつ."
+        },
+        {
+          "question_id": "GW-N5-03-Q06",
+          "subtype": "counters_prices",
+          "node_ref": "N5-NODE-33",
+          "prompt_ja": "教室に学生が＿います。（2 people）",
+          "prompt_kana": "",
+          "options": [
+            "二人",
+            "二台",
+            "二枚",
+            "二本"
+          ],
+          "correct_answer": "二人",
+          "explanation": "People use 〜人 (irregular ふたり)."
+        },
+        {
+          "question_id": "GW-N5-03-Q07",
+          "subtype": "counters_prices",
+          "node_ref": "N5-NODE-33",
+          "prompt_ja": "本を＿買いました。（3 books）",
+          "prompt_kana": "",
+          "options": [
+            "三台",
+            "三枚",
+            "三本",
+            "三冊"
+          ],
+          "correct_answer": "三冊",
+          "explanation": "Bound books use 〜冊."
+        },
+        {
+          "question_id": "GW-N5-03-Q08",
+          "subtype": "counters_prices",
+          "node_ref": "N5-NODE-33",
+          "prompt_ja": "紙が＿あります。（4 flat sheets）",
+          "prompt_kana": "",
+          "options": [
+            "四枚",
+            "四本",
+            "四冊",
+            "四台"
+          ],
+          "correct_answer": "四枚",
+          "explanation": "Flat thin objects use 〜枚."
+        },
+        {
+          "question_id": "GW-N5-03-Q09",
+          "subtype": "counters_prices",
+          "node_ref": "N5-NODE-33",
+          "prompt_ja": "車が＿あります。（2 machines）",
+          "prompt_kana": "",
+          "options": [
+            "二枚",
+            "二台",
+            "二冊",
+            "二本"
+          ],
+          "correct_answer": "二台",
+          "explanation": "Vehicles/machines use 〜台."
+        },
+        {
+          "question_id": "GW-N5-03-Q10",
+          "subtype": "counters_prices",
+          "node_ref": "N5-NODE-34",
+          "prompt_ja": "一週間＿二回テニスをします。",
+          "prompt_kana": "いっしゅうかんにかいてにすをします。",
+          "options": [
+            "を",
+            "に",
+            "で",
+            "から"
+          ],
+          "correct_answer": "に",
+          "explanation": "Frequency uses [Period] に [N] 回."
+        }
+      ]
+    },
+    {
+      "section_id": "sec2",
+      "title": "Past Tense & Lists (12)",
+      "questions": [
+        {
+          "question_id": "GW-N5-03-Q11",
+          "subtype": "past_lists",
+          "node_ref": "N5-NODE-36",
+          "prompt_ja": "昨日、映画を＿。",
+          "prompt_kana": "きのう、えいがを。",
+          "options": [
+            "見ませんでした",
+            "見ました",
+            "見ません",
+            "見ます"
+          ],
+          "correct_answer": "見ました",
+          "explanation": "昨日 requires past affirmative 〜ました."
+        },
+        {
+          "question_id": "GW-N5-03-Q12",
+          "subtype": "past_lists",
+          "node_ref": "N5-NODE-36",
+          "prompt_ja": "先週、東京へ＿。",
+          "prompt_kana": "せんしゅう、とうきょうへ。",
+          "options": [
+            "行きませんでした",
+            "行きました",
+            "行きません",
+            "行きます"
+          ],
+          "correct_answer": "行きました",
+          "explanation": "先週 pairs with past affirmative."
+        },
+        {
+          "question_id": "GW-N5-03-Q13",
+          "subtype": "past_lists",
+          "node_ref": "N5-NODE-37",
+          "prompt_ja": "昨日、何も＿。",
+          "prompt_kana": "きのう、なにも。",
+          "options": [
+            "食べます",
+            "食べませんでした",
+            "食べません",
+            "食べました"
+          ],
+          "correct_answer": "食べませんでした",
+          "explanation": "何も requires negative verb."
+        },
+        {
+          "question_id": "GW-N5-03-Q14",
+          "subtype": "past_lists",
+          "node_ref": "N5-NODE-37",
+          "prompt_ja": "日曜日、どこへも＿。",
+          "prompt_kana": "にちようび、どこへも。",
+          "options": [
+            "行けます",
+            "行きました",
+            "行きませんでした",
+            "行きます"
+          ],
+          "correct_answer": "行きませんでした",
+          "explanation": "どこへも pairs with negative verb."
+        },
+        {
+          "question_id": "GW-N5-03-Q15",
+          "subtype": "past_lists",
+          "node_ref": "N5-NODE-37",
+          "prompt_ja": "「音楽」の読み方はどれですか。",
+          "prompt_kana": "おんがくのよみかたはどれですか。",
+          "options": [
+            "おんがく",
+            "いんがく",
+            "おんらく",
+            "おとがく"
+          ],
+          "correct_answer": "おんがく",
+          "explanation": "音楽 is read おんがく (music)."
+        },
+        {
+          "question_id": "GW-N5-03-Q16",
+          "subtype": "past_lists",
+          "node_ref": "N5-NODE-38",
+          "prompt_ja": "昨日は雨＿。",
+          "prompt_kana": "きのうはあめ。",
+          "options": [
+            "ありません",
+            "ではありません",
+            "です",
+            "でした"
+          ],
+          "correct_answer": "でした",
+          "explanation": "Past affirmative copula for nouns is でした."
+        },
+        {
+          "question_id": "GW-N5-03-Q17",
+          "subtype": "past_lists",
+          "node_ref": "N5-NODE-38",
+          "prompt_ja": "昨日は仕事＿。（negative past）",
+          "prompt_kana": "",
+          "options": [
+            "ではありません",
+            "でした",
+            "ありませんでした",
+            "ではありませんでした"
+          ],
+          "correct_answer": "ではありませんでした",
+          "explanation": "Past negative noun copula."
+        },
+        {
+          "question_id": "GW-N5-03-Q18",
+          "subtype": "past_lists",
+          "node_ref": "N5-NODE-38",
+          "prompt_ja": "「天気」の読み方はどれですか。",
+          "prompt_kana": "てんきのよみかたはどれですか。",
+          "options": [
+            "てんき",
+            "あめき",
+            "てんけ",
+            "ていき"
+          ],
+          "correct_answer": "てんき",
+          "explanation": "天気 means weather (てんき)."
+        },
+        {
+          "question_id": "GW-N5-03-Q19",
+          "subtype": "past_lists",
+          "node_ref": "N5-NODE-39",
+          "prompt_ja": "スーパーで肉＿魚などを買いました。",
+          "prompt_kana": "すーぱーでにくさかななどをかいました。",
+          "options": [
+            "と",
+            "を",
+            "や",
+            "に"
+          ],
+          "correct_answer": "や",
+          "explanation": "Non-exhaustive lists use や (with など)."
+        },
+        {
+          "question_id": "GW-N5-03-Q20",
+          "subtype": "past_lists",
+          "node_ref": "N5-NODE-39",
+          "prompt_ja": "机の上に本＿ペンだけあります。（only those two）",
+          "prompt_kana": "",
+          "options": [
+            "や",
+            "か",
+            "と",
+            "も"
+          ],
+          "correct_answer": "と",
+          "explanation": "Exhaustive complete lists use と."
+        },
+        {
+          "question_id": "GW-N5-03-Q21",
+          "subtype": "past_lists",
+          "node_ref": "N5-NODE-39",
+          "prompt_ja": "「果物」の読み方はどれですか。",
+          "prompt_kana": "くだもののよみかたはどれですか。",
+          "options": [
+            "くだもの",
+            "たべもの",
+            "やさい",
+            "かぶつ"
+          ],
+          "correct_answer": "くだもの",
+          "explanation": "果物 means fruit (くだもの)."
+        },
+        {
+          "question_id": "GW-N5-03-Q22",
+          "subtype": "past_lists",
+          "node_ref": "N5-NODE-39",
+          "prompt_ja": "「野菜」の読み方はどれですか。",
+          "prompt_kana": "やさいのよみかたはどれですか。",
+          "options": [
+            "くだもの",
+            "やさい",
+            "さかな",
+            "にく"
+          ],
+          "correct_answer": "やさい",
+          "explanation": "野菜 means vegetable (やさい)."
+        }
+      ]
+    },
+    {
+      "section_id": "sec3",
+      "title": "i-Adjective 4-Cell Matrix (18)",
+      "questions": [
+        {
+          "question_id": "GW-N5-03-Q23",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-41",
+          "prompt_ja": "これは＿本です。（new）",
+          "prompt_kana": "",
+          "options": [
+            "新しいの",
+            "新しい",
+            "新しな",
+            "新し"
+          ],
+          "correct_answer": "新しい",
+          "explanation": "い-adjectives modify nouns directly without の."
+        },
+        {
+          "question_id": "GW-N5-03-Q24",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-41",
+          "prompt_ja": "あの車は＿です。（expensive/tall）",
+          "prompt_kana": "",
+          "options": [
+            "高い",
+            "古い",
+            "小さい",
+            "安い"
+          ],
+          "correct_answer": "高い",
+          "explanation": "高い means high/expensive."
+        },
+        {
+          "question_id": "GW-N5-03-Q25",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-41",
+          "prompt_ja": "「安い」の反対はどれですか。",
+          "prompt_kana": "やすいのはんたいはどれですか。",
+          "options": [
+            "長い",
+            "新しい",
+            "高い",
+            "大きい"
+          ],
+          "correct_answer": "高い",
+          "explanation": "Opposite of 安い (cheap) is 高い (expensive)."
+        },
+        {
+          "question_id": "GW-N5-03-Q26",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-41",
+          "prompt_ja": "「古い」の反対はどれですか。",
+          "prompt_kana": "ふるいのはんたいはどれですか。",
+          "options": [
+            "短い",
+            "狭い",
+            "小さい",
+            "新しい"
+          ],
+          "correct_answer": "新しい",
+          "explanation": "Opposite of 古い (old) is 新しい (new)."
+        },
+        {
+          "question_id": "GW-N5-03-Q27",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-42",
+          "prompt_ja": "今日はあまり＿。",
+          "prompt_kana": "きょうはあまり。",
+          "options": [
+            "寒くないです",
+            "寒い",
+            "寒かったです",
+            "寒いです"
+          ],
+          "correct_answer": "寒くないです",
+          "explanation": "あまり requires a negative predicate."
+        },
+        {
+          "question_id": "GW-N5-03-Q28",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-42",
+          "prompt_ja": "この映画は＿。（irregular いい negative）",
+          "prompt_kana": "",
+          "options": [
+            "いくないです",
+            "いいじゃないです",
+            "よくないです",
+            "いいくないです"
+          ],
+          "correct_answer": "よくないです",
+          "explanation": "いい conjugates via よい -> よくないです."
+        },
+        {
+          "question_id": "GW-N5-03-Q29",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-42",
+          "prompt_ja": "このテストは＿。（not difficult）",
+          "prompt_kana": "",
+          "options": [
+            "難しくないです",
+            "難しいくないです",
+            "難しいではないです",
+            "難しなかった"
+          ],
+          "correct_answer": "難しくないです",
+          "explanation": "Drop final い and add くないです."
+        },
+        {
+          "question_id": "GW-N5-03-Q30",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-42",
+          "prompt_ja": "「楽しい」の読み方はどれですか。",
+          "prompt_kana": "たのしいのよみかたはどれですか。",
+          "options": [
+            "たのしい",
+            "いそがしい",
+            "むずかしい",
+            "がくしい"
+          ],
+          "correct_answer": "たのしい",
+          "explanation": "楽しい means fun (たのしい)."
+        },
+        {
+          "question_id": "GW-N5-03-Q31",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-43",
+          "prompt_ja": "昨日の天気は＿。",
+          "prompt_kana": "きのうのてんきは。",
+          "options": [
+            "よかったです",
+            "いかったです",
+            "いいでした",
+            "よかったですではない"
+          ],
+          "correct_answer": "よかったです",
+          "explanation": "Past affirmative of いい is よかったです."
+        },
+        {
+          "question_id": "GW-N5-03-Q32",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-43",
+          "prompt_ja": "昨日のラーメンは＿。（delicious, past）",
+          "prompt_kana": "",
+          "options": [
+            "美味しいかったです",
+            "美味しかったです",
+            "美味しくないです",
+            "美味しいでした"
+          ],
+          "correct_answer": "美味しかったです",
+          "explanation": "Drop い and add かったです."
+        },
+        {
+          "question_id": "GW-N5-03-Q33",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-43",
+          "prompt_ja": "夏は毎日＿。",
+          "prompt_kana": "なつはまいにち。",
+          "options": [
+            "暑いでした",
+            "暑いですではない",
+            "暑かったです",
+            "暑いかったです"
+          ],
+          "correct_answer": "暑かったです",
+          "explanation": "Past of 暑い is 暑かったです."
+        },
+        {
+          "question_id": "GW-N5-03-Q34",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-43",
+          "prompt_ja": "「難しい」の意味はどれですか。",
+          "prompt_kana": "むずかしいのいみはどれですか。",
+          "options": [
+            "cold",
+            "difficult",
+            "busy",
+            "easy"
+          ],
+          "correct_answer": "difficult",
+          "explanation": "難しい means difficult."
+        },
+        {
+          "question_id": "GW-N5-03-Q35",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-44",
+          "prompt_ja": "その部屋は＿。（was not wide）",
+          "prompt_kana": "",
+          "options": [
+            "広くなかったです",
+            "広くないでした",
+            "広くかった",
+            "広いじゃなかったです"
+          ],
+          "correct_answer": "広くなかったです",
+          "explanation": "Past negativeい-adj -> 〜くなかったです."
+        },
+        {
+          "question_id": "GW-N5-03-Q36",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-44",
+          "prompt_ja": "昨日の映画は＿。（was not good）",
+          "prompt_kana": "",
+          "options": [
+            "いくなかったです",
+            "よくなかったです",
+            "よかったです",
+            "いいくなかったです"
+          ],
+          "correct_answer": "よくなかったです",
+          "explanation": "Irregular いい past negative is よくなかったです."
+        },
+        {
+          "question_id": "GW-N5-03-Q37",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-44",
+          "prompt_ja": "「広い」の反対はどれですか。",
+          "prompt_kana": "ひろいのはんたいはどれですか。",
+          "options": [
+            "短い",
+            "狭い",
+            "近い",
+            "低い"
+          ],
+          "correct_answer": "狭い",
+          "explanation": "Opposite of 広い (spacious) is 狭い (narrow)."
+        },
+        {
+          "question_id": "GW-N5-03-Q38",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-44",
+          "prompt_ja": "「長い」の反対はどれですか。",
+          "prompt_kana": "ながいのはんたいはどれですか。",
+          "options": [
+            "狭い",
+            "短い",
+            "古い",
+            "遠い"
+          ],
+          "correct_answer": "短い",
+          "explanation": "Opposite of 長い (long) is 短い (short)."
+        },
+        {
+          "question_id": "GW-N5-03-Q39",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-44",
+          "prompt_ja": "「遠い」の反対はどれですか。",
+          "prompt_kana": "とおいのはんたいはどれですか。",
+          "options": [
+            "低い",
+            "狭い",
+            "近い",
+            "短い"
+          ],
+          "correct_answer": "近い",
+          "explanation": "Opposite of 遠い (far) is 近い (near)."
+        },
+        {
+          "question_id": "GW-N5-03-Q40",
+          "subtype": "i_adjective",
+          "node_ref": "N5-NODE-44",
+          "prompt_ja": "道は＿。（was not near）",
+          "prompt_kana": "",
+          "options": [
+            "近くないでした",
+            "近かったです",
+            "近くないです",
+            "近くなかったです"
+          ],
+          "correct_answer": "近くなかったです",
+          "explanation": "Past negative of 近い is 近くなかったです."
+        }
+      ]
+    }
+  ]
+}

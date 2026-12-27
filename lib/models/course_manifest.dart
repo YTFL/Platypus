@@ -86,6 +86,7 @@ class LatinSubtextConfig {
     required this.supportsRomajiRubyOverlay,
     required this.alphabetStandard,
     required this.defaultEnabled,
+    this.romanizerFile,
   });
 
   factory LatinSubtextConfig.fromJson(Map<String, dynamic> json) {
@@ -94,12 +95,14 @@ class LatinSubtextConfig {
           json['supports_romaji_ruby_overlay'] as bool? ?? false,
       alphabetStandard: json['alphabet_standard'] as String? ?? '',
       defaultEnabled: json['default_enabled'] as bool? ?? true,
+      romanizerFile: json['romanizer_file'] as String?,
     );
   }
 
   final bool supportsRomajiRubyOverlay;
   final String alphabetStandard;
   final bool defaultEnabled;
+  final String? romanizerFile;
 }
 
 class CourseNodeIndexEntry {
@@ -160,6 +163,45 @@ class CourseLevel {
   final List<CourseNodeIndexEntry> nodes;
 }
 
+class CourseExamIndexEntry {
+  const CourseExamIndexEntry({
+    required this.examId,
+    required this.examType,
+    required this.title,
+    required this.unlocksAfterNode,
+    required this.scopeNodes,
+    required this.totalQuestions,
+    required this.timeLimitMinutes,
+    required this.passThresholdPercent,
+    required this.file,
+  });
+
+  factory CourseExamIndexEntry.fromJson(Map<String, dynamic> json) {
+    return CourseExamIndexEntry(
+      examId: json['exam_id'] as String,
+      examType: json['exam_type'] as String? ?? 'gateway_checkpoint',
+      title: json['title'] as String? ?? '',
+      unlocksAfterNode: json['unlocks_after_node'] as String? ?? '',
+      scopeNodes: json['scope_nodes'] as String? ?? '',
+      totalQuestions: (json['total_questions'] as num?)?.toInt() ?? 0,
+      timeLimitMinutes: (json['time_limit_minutes'] as num?)?.toInt() ?? 0,
+      passThresholdPercent:
+          (json['pass_threshold_percent'] as num?)?.toInt() ?? 75,
+      file: json['file'] as String? ?? '',
+    );
+  }
+
+  final String examId;
+  final String examType;
+  final String title;
+  final String unlocksAfterNode;
+  final String scopeNodes;
+  final int totalQuestions;
+  final int timeLimitMinutes;
+  final int passThresholdPercent;
+  final String file;
+}
+
 class CourseManifest {
   const CourseManifest({
     required this.schemaVersion,
@@ -172,10 +214,12 @@ class CourseManifest {
     required this.ttsEngineConfig,
     required this.latinSubtextConfig,
     required this.levels,
+    this.exams = const [],
   });
 
   factory CourseManifest.fromJson(Map<String, dynamic> json) {
     final rawLevels = json['levels'] as List<dynamic>? ?? const [];
+    final rawExams = json['exams'] as List<dynamic>? ?? const [];
     return CourseManifest(
       schemaVersion: json['schema_version'] as String,
       courseVersion: json['course_version'] as String? ?? '0.1.0',
@@ -193,6 +237,9 @@ class CourseManifest {
       levels: rawLevels
           .map((e) => CourseLevel.fromJson(e as Map<String, dynamic>))
           .toList(growable: false),
+      exams: rawExams
+          .map((e) => CourseExamIndexEntry.fromJson(e as Map<String, dynamic>))
+          .toList(growable: false),
     );
   }
 
@@ -206,6 +253,7 @@ class CourseManifest {
   final TtsEngineConfig ttsEngineConfig;
   final LatinSubtextConfig latinSubtextConfig;
   final List<CourseLevel> levels;
+  final List<CourseExamIndexEntry> exams;
 
   List<CourseNodeIndexEntry> get allNodes => [
         for (final level in levels) ...level.nodes,

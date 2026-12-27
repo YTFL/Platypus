@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:platypus/core/languages/japanese_romaji.dart';
 import 'package:platypus/core/languages/language_adapter.dart';
+import 'package:platypus/core/languages/romanizer.dart';
 import 'package:platypus/features/lesson/lesson_evaluator.dart';
 import 'package:platypus/models/course_node.dart';
 import 'package:platypus/models/user_progress.dart';
@@ -183,7 +183,7 @@ void main() {
     expect(progress['N5-NODE-06']!.status, NodeStatus.available);
   });
 
-  test('JapaneseLanguageAdapter.optionSubtext resolves romaji for all MCQ options', () {
+  test('JapaneseLanguageAdapter.optionSubtext resolves romaji via pack romanizer.json', () {
     final nodeJson = jsonDecode(
       File('courses/japanese/n5/node_N5_01.json').readAsStringSync(),
     ) as Map<String, dynamic>;
@@ -191,7 +191,11 @@ void main() {
     final mcScreen = node.lessons[0].screens.firstWhere(
       (s) => s.screenType == 'EXERCISE_MULTIPLE_CHOICE',
     );
-    const adapter = JapaneseLanguageAdapter();
+    final romanizer = Romanizer.fromJson(
+      jsonDecode(File('courses/japanese/romanizer.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+    final adapter = JapaneseLanguageAdapter(romanizer: romanizer);
 
     for (final option in mcScreen.options) {
       final romaji = adapter.optionSubtext(
@@ -216,8 +220,12 @@ void main() {
     );
   });
 
-  test('JapaneseRomaji.segmentForRuby produces per-character ruby segments', () {
-    final segments = JapaneseRomaji.segmentForRuby('せんせいはがくせい [___] 。');
+  test('General Romanizer segments Japanese from JSON and works for any other language', () {
+    final jpRomanizer = Romanizer.fromJson(
+      jsonDecode(File('courses/japanese/romanizer.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+    final segments = jpRomanizer.segmentForRuby('せんせいはがくせい [___] 。');
     expect(
       segments.map((s) => '${s.text}:${s.ruby ?? ''}').toList(),
       [
@@ -237,19 +245,33 @@ void main() {
       ],
     );
 
-    final haiSegments = JapaneseRomaji.segmentForRuby('はい');
+    final haiSegments = jpRomanizer.segmentForRuby('はい');
     expect(
       haiSegments.map((s) => '${s.text}:${s.ruby ?? ''}').toList(),
       ['は:ha', 'い:i'],
     );
-
     expect(
-      JapaneseRomaji.segmentForRuby('僕').map((s) => '${s.text}:${s.ruby ?? ''}').toList(),
+      jpRomanizer.segmentForRuby('僕').map((s) => '${s.text}:${s.ruby ?? ''}').toList(),
       ['僕:boku'],
     );
     expect(
-      JapaneseRomaji.segmentForRuby('俺').map((s) => '${s.text}:${s.ruby ?? ''}').toList(),
+      jpRomanizer.segmentForRuby('俺').map((s) => '${s.text}:${s.ruby ?? ''}').toList(),
       ['俺:ore'],
+    );
+
+    // Same engine handles any non-Japanese script purely via JSON rules!
+    final sampleGeneric = Romanizer.fromJson({
+      'schema_version': '1.0.0',
+      'course_id': 'korean',
+      'char_map': {'한': 'han', '글': 'geul'},
+      'word_overrides': {'안녕': 'annyeong'},
+    });
+    expect(
+      sampleGeneric
+          .segmentForRuby('안녕 한글')
+          .map((s) => '${s.text}:${s.ruby ?? ''}')
+          .toList(),
+      ['안녕:annyeong', ' :', '한:han', '글:geul'],
     );
   });
 }
