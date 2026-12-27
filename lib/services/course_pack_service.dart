@@ -39,14 +39,51 @@ class CoursePackService {
   final DirectoryProvider _documentsDirProvider;
   final FsrsService _fsrsService;
 
+  /// Appends a timestamp query param so GitHub's 5-min CDN cache never serves stale JSON.
+  static Uri _freshUri(String url) {
+    final uri = Uri.parse(url);
+    final params = Map<String, String>.from(uri.queryParameters);
+    params['_t'] = DateTime.now().millisecondsSinceEpoch.toString();
+    return uri.replace(queryParameters: params);
+  }
+
+  /// GET with short exponential backoff retry for transient mobile Wi-Fi drops.
+  Future<http.Response> _getWithRetry(
+    String url, {
+    Duration timeout = const Duration(seconds: 20),
+    int maxAttempts = 3,
+  }) async {
+    Object? lastError;
+    for (var attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        final res = await _client
+            .get(_freshUri(url), headers: const {'Cache-Control': 'no-cache'})
+            .timeout(timeout);
+        if (res.statusCode == 200 || res.statusCode == 404) {
+          return res;
+        }
+        lastError = HttpException('HTTP ${res.statusCode}', uri: Uri.parse(url));
+      } catch (e) {
+        lastError = e;
+      }
+      if (attempt < maxAttempts) {
+        await Future<void>.delayed(Duration(milliseconds: 350 * attempt));
+      }
+    }
+    throw lastError ?? HttpException('Request failed', uri: Uri.parse(url));
+  }
+
   /// Fetches the remote 12-language catalog with offline built-in fallback.
   Future<List<CourseCatalogEntry>> fetchCatalog() async {
     try {
-      final response = await _client
-          .get(Uri.parse(catalogUrl))
-          .timeout(const Duration(seconds: 10));
+      final response = await _getWithRetry(
+        catalogUrl,
+        timeout: const Duration(seconds: 10),
+        maxAttempts: 2,
+      );
       if (response.statusCode == 200) {
-        final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+        final decoded =
+            jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
         final rawCourses = decoded['courses'] as List<dynamic>? ?? const [];
         if (rawCourses.isNotEmpty) {
           return rawCourses
@@ -64,16 +101,18 @@ class CoursePackService {
   Future<({CourseManifest manifest, Map<String, dynamic> rawJson})>
       fetchRemoteManifest(String courseId) async {
     final url = '$baseCoursesUrl/$courseId/course.json';
-    final response = await _client
-        .get(Uri.parse(url))
-        .timeout(const Duration(seconds: 15));
+    final response = await _getWithRetry(
+      url,
+      timeout: const Duration(seconds: 15),
+    );
     if (response.statusCode != 200) {
       throw HttpException(
         'Failed to fetch $courseId manifest (HTTP ${response.statusCode}).',
         uri: Uri.parse(url),
       );
     }
-    final raw = jsonDecode(response.body) as Map<String, dynamic>;
+    final raw =
+        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
     return (manifest: CourseManifest.fromJson(raw), rawJson: raw);
   }
 
@@ -97,74 +136,88 @@ class CoursePackService {
     onProgress?.call(1, totalSteps, 'Manifest ready (${manifest.courseVersion})');
 
     final courseDir = await _courseDirectory(courseId);
-    final stagingDir = Directory('${courseDir.path}/.staging');
-    if (await stagingDir.exists()) {
-      await stagingDir.delete(recursive: true);
-    }
+    // Unique per-call staging directory eliminates races between concurrent calls.
+    final stagingDir = Directory(
+      '${courseDir.path}/.staging_${DateTime.now().microsecondsSinceEpoch}',
+    );
     await stagingDir.create(recursive: true);
 
     final stagedNodes = <String, Map<String, dynamic>>{};
     final nodeVersions = <String, String>{};
+    var completedCount = 0;
 
-    for (var i = 0; i < targetEntries.length; i++) {
-      final entry = targetEntries[i];
-      onProgress?.call(
-        i + 1,
-        totalSteps,
-        'Downloading ${entry.nodeId} (${i + 1}/${targetEntries.length})',
-      );
-      final nodeUrl = '$baseCoursesUrl/$courseId/${entry.file}';
-      final res = await _client
-          .get(Uri.parse(nodeUrl))
-          .timeout(const Duration(seconds: 20));
-      if (res.statusCode != 200) {
-        throw HttpException(
-          'Failed to download ${entry.file} (HTTP ${res.statusCode}).',
-          uri: Uri.parse(nodeUrl),
+    try {
+      // Download in bounded parallel batches for fast, reliable mobile updates.
+      const batchSize = 6;
+      for (var start = 0; start < targetEntries.length; start += batchSize) {
+        final end = (start + batchSize < targetEntries.length)
+            ? start + batchSize
+            : targetEntries.length;
+        final chunk = targetEntries.sublist(start, end);
+
+        await Future.wait(
+          chunk.map((entry) async {
+            final nodeUrl = '$baseCoursesUrl/$courseId/${entry.file}';
+            final res = await _getWithRetry(nodeUrl);
+            if (res.statusCode != 200) {
+              throw HttpException(
+                'Failed to download ${entry.file} (HTTP ${res.statusCode}).',
+                uri: Uri.parse(nodeUrl),
+              );
+            }
+
+            final bodyText = utf8.decode(res.bodyBytes);
+            final decoded = jsonDecode(bodyText) as Map<String, dynamic>;
+            // Validate schema integrity before committing.
+            CourseNode.fromJson(decoded);
+
+            final stagedFile = File('${stagingDir.path}/${entry.file}');
+            await stagedFile.parent.create(recursive: true);
+            await stagedFile.writeAsString(bodyText, flush: true);
+
+            stagedNodes[entry.nodeId] = decoded;
+            nodeVersions[entry.nodeId] = entry.contentVersion;
+            completedCount++;
+            onProgress?.call(
+              completedCount + 1,
+              totalSteps,
+              'Downloading ${entry.nodeId} ($completedCount/${targetEntries.length})',
+            );
+          }),
         );
       }
 
-      final decoded = jsonDecode(res.body) as Map<String, dynamic>;
-      // Validate schema integrity before committing.
-      CourseNode.fromJson(decoded);
-
-      final stagedFile = File('${stagingDir.path}/${entry.file}');
-      await stagedFile.parent.create(recursive: true);
-      await stagedFile.writeAsString(res.body, flush: true);
-
-      stagedNodes[entry.nodeId] = decoded;
-      nodeVersions[entry.nodeId] = entry.contentVersion;
-    }
-
-    // Commit manifest and downloaded node files into sandboxed course directory.
-    if (!await courseDir.exists()) {
-      await courseDir.create(recursive: true);
-    }
-    final manifestFile = File('${courseDir.path}/course.json');
-    await manifestFile.writeAsString(jsonEncode(remote.rawJson), flush: true);
-
-    // Download modular writing script files when declared (or single writing_strokes.json).
-    final scriptFiles = <String>{
-      for (final s in manifest.writingScripts)
-        if (s.file != null && s.file!.isNotEmpty) s.file!,
-      if (manifest.writingScripts.isEmpty)
-        manifest.writingStrokesFile ?? 'writing_strokes.json',
-    };
-    for (final writingFile in scriptFiles) {
-      await _fetchAndSaveWritingFile(courseId, courseDir, writingFile);
-    }
-
-    for (final entry in targetEntries) {
-      final src = File('${stagingDir.path}/${entry.file}');
-      final dst = File('${courseDir.path}/${entry.file}');
-      await dst.parent.create(recursive: true);
-      if (await dst.exists()) {
-        await dst.delete();
+      // Commit manifest and downloaded node files into sandboxed course directory.
+      if (!await courseDir.exists()) {
+        await courseDir.create(recursive: true);
       }
-      await src.rename(dst.path);
-    }
-    if (await stagingDir.exists()) {
-      await stagingDir.delete(recursive: true);
+      final manifestFile = File('${courseDir.path}/course.json');
+      await manifestFile.writeAsString(jsonEncode(remote.rawJson), flush: true);
+
+      // Download modular writing script files when declared (or single writing_strokes.json).
+      final scriptFiles = <String>{
+        for (final s in manifest.writingScripts)
+          if (s.file != null && s.file!.isNotEmpty) s.file!,
+        if (manifest.writingScripts.isEmpty)
+          manifest.writingStrokesFile ?? 'writing_strokes.json',
+      };
+      for (final writingFile in scriptFiles) {
+        await _fetchAndSaveWritingFile(courseId, courseDir, writingFile);
+      }
+
+      for (final entry in targetEntries) {
+        final src = File('${stagingDir.path}/${entry.file}');
+        final dst = File('${courseDir.path}/${entry.file}');
+        await dst.parent.create(recursive: true);
+        if (await dst.exists()) {
+          await dst.delete();
+        }
+        await src.rename(dst.path);
+      }
+    } finally {
+      if (await stagingDir.exists()) {
+        await stagingDir.delete(recursive: true);
+      }
     }
 
     await HiveBoxes.openCourseBoxes(courseId);
@@ -178,16 +231,19 @@ class CoursePackService {
     if (romanizerFile != null && romanizerFile.isNotEmpty) {
       try {
         final romUrl = '$baseCoursesUrl/$courseId/$romanizerFile';
-        final romRes = await _client
-            .get(Uri.parse(romUrl))
-            .timeout(const Duration(seconds: 15));
+        final romRes = await _getWithRetry(
+          romUrl,
+          timeout: const Duration(seconds: 15),
+          maxAttempts: 2,
+        );
         if (romRes.statusCode == 200) {
-          final romJson = jsonDecode(romRes.body) as Map<String, dynamic>;
+          final romBody = utf8.decode(romRes.bodyBytes);
+          final romJson = jsonDecode(romBody) as Map<String, dynamic>;
           // Validate JSON shape before committing.
           Romanizer.fromJson(romJson);
           final dstRom = File('${courseDir.path}/$romanizerFile');
           await dstRom.parent.create(recursive: true);
-          await dstRom.writeAsString(romRes.body, flush: true);
+          await dstRom.writeAsString(romBody, flush: true);
           await nodesBox.put(romanizerHiveKey, romJson);
         }
       } catch (_) {
@@ -375,15 +431,18 @@ class CoursePackService {
   ) async {
     try {
       final url = '$baseCoursesUrl/$courseId/$fileName';
-      final res = await _client
-          .get(Uri.parse(url))
-          .timeout(const Duration(seconds: 15));
+      final res = await _getWithRetry(
+        url,
+        timeout: const Duration(seconds: 15),
+        maxAttempts: 2,
+      );
       if (res.statusCode == 200) {
-        final decoded = jsonDecode(res.body) as Map<String, dynamic>;
+        final bodyText = utf8.decode(res.bodyBytes);
+        final decoded = jsonDecode(bodyText) as Map<String, dynamic>;
         final pack = WritingPack.fromJson(decoded);
         final localFile = File('${courseDir.path}/$fileName');
         await localFile.parent.create(recursive: true);
-        await localFile.writeAsString(res.body, flush: true);
+        await localFile.writeAsString(bodyText, flush: true);
         return pack;
       }
     } catch (_) {}

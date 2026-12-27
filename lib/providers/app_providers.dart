@@ -235,6 +235,7 @@ class PlatypusController extends StateNotifier<PlatypusState> {
   final CoursePackService _packService;
   final CourseUpdateService _updateService;
   final FsrsService _fsrsService;
+  final Map<String, Future<bool>> _inFlightCourseUpdates = {};
 
   Future<void> initialize() async {
     state = state.copyWith(isLoading: true, clearError: true);
@@ -521,7 +522,41 @@ class PlatypusController extends StateNotifier<PlatypusState> {
     CourseUpdate update, {
     bool background = false,
   }) async {
+    // Deduplicate concurrent background & manual updates for the same course.
+    final existingFuture = _inFlightCourseUpdates[update.courseId];
+    if (existingFuture != null) {
+      if (!background) {
+        state = state.copyWith(
+          isDownloadingCourse: true,
+          downloadingCourseId: update.courseId,
+          downloadStatusText: 'Finishing ${update.languageName} update...',
+          clearError: true,
+        );
+      }
+      final ok = await existingFuture;
+      if (!background && mounted) {
+        state = state.copyWith(
+          isDownloadingCourse: false,
+          clearDownloadingCourseId: true,
+        );
+      }
+      return ok;
+    }
+
     if (!background && state.isDownloadingCourse) return false;
+    final future = _runCourseUpdate(update, background: background);
+    _inFlightCourseUpdates[update.courseId] = future;
+    try {
+      return await future;
+    } finally {
+      _inFlightCourseUpdates.remove(update.courseId);
+    }
+  }
+
+  Future<bool> _runCourseUpdate(
+    CourseUpdate update, {
+    required bool background,
+  }) async {
     if (!background) {
       state = state.copyWith(
         isDownloadingCourse: true,
@@ -591,7 +626,8 @@ class PlatypusController extends StateNotifier<PlatypusState> {
         activeWritingPack: writingPack,
       );
       return true;
-    } catch (e) {
+    } catch (e, st) {
+      debugPrint('[CourseUpdate] FAILED for ${update.courseId}: $e\n$st');
       if (!mounted) return false;
       state = state.copyWith(
         isDownloadingCourse: background ? null : false,

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.6.1] - 2026-12-27
+
+### Fixed
+- **Course Update Race Condition & Staging Collisions**:
+  - Deduplicated concurrent silent background updates and manual **Update Pack** taps per course via `_inFlightCourseUpdates` in `PlatypusController` (`app_providers.dart`).
+  - Replaced shared `.staging` folder with unique per-call `.staging_<micros>` directories cleaned up in a `finally` block (`course_pack_service.dart`).
+- **Faster, Resilient Course Pack Downloads**:
+  - Added retry with exponential backoff (up to 3 attempts) for transient mobile Wi-Fi drops/5xx errors.
+  - Switched sequential 75-node downloads to bounded parallel batches of 6.
+  - Switched response parsing to explicit `utf8.decode(res.bodyBytes)` for guaranteed Unicode safety across proxies.
+- **Instant Update Detection (Cache-Busting)**:
+  - Appended timestamp query parameter (`_t`) and `Cache-Control: no-cache` headers to `update.json`, `catalog.json`, `course.json`, node files, `romanizer.json`, and writing pack requests to bypass GitHub CDN's 5-minute (`max-age=300`) cache.
+- Added `[CourseUpdate]` error + stack-trace logging via `debugPrint` in `app_providers.dart`.
+
+---
+
 ## [0.6.0] - 2026-12-27
 
 ### Added

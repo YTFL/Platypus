@@ -83,11 +83,17 @@ class AppUpdateService {
   Future<AppUpdate?> fetchRemoteUpdate() async {
     try {
       try {
+        final freshUrl = Uri.parse(updateJsonUrl).replace(
+          queryParameters: {
+            '_t': DateTime.now().millisecondsSinceEpoch.toString(),
+          },
+        );
         final res = await _client
-            .get(Uri.parse(updateJsonUrl))
+            .get(freshUrl, headers: const {'Cache-Control': 'no-cache'})
             .timeout(const Duration(seconds: 10));
         if (res.statusCode == 200) {
-          final decoded = jsonDecode(res.body) as Map<String, dynamic>;
+          final decoded =
+              jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
           final base = AppUpdate.fromJson(decoded);
           return await _enrichWithGitHubRelease(base);
         }

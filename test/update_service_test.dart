@@ -199,4 +199,70 @@ For full history see CHANGELOG.md
     expect(updated.activeLearningDays, 4);
     expect(updated.courseXp, 120);
   });
+
+  test('CoursePackService retries transient HTTP errors, busts CDN cache, and handles concurrent updates safely', () async {
+    final tempDir = await Directory.systemTemp.createTemp('platypus_retry_test_');
+    addTearDown(() async {
+      await HiveBoxes.resetForTesting();
+      if (await tempDir.exists()) {
+        await tempDir.delete(recursive: true);
+      }
+    });
+    await HiveBoxes.init('${tempDir.path}/hive');
+
+    final realCourseJson = File('courses/japanese/course.json').readAsStringSync();
+    final realNode01 = File('courses/japanese/n5/node_N5_01.json').readAsStringSync();
+    final manifestMap = jsonDecode(realCourseJson) as Map<String, dynamic>;
+    final levelMap = (manifestMap['levels'] as List).first as Map<String, dynamic>;
+    levelMap['nodes'] = [(levelMap['nodes'] as List).first];
+
+    var nodeHits = 0;
+    final seenCacheBusters = <String>[];
+    final mockClient = MockClient((request) async {
+      final path = request.url.path;
+      final tParam = request.url.queryParameters['_t'];
+      if (tParam != null) seenCacheBusters.add(tParam);
+      final headers = {'content-type': 'application/json; charset=utf-8'};
+      if (path.endsWith('/courses/japanese/course.json')) {
+        return http.Response.bytes(
+          utf8.encode(jsonEncode(manifestMap)),
+          200,
+          headers: headers,
+        );
+      }
+      if (path.endsWith('/courses/japanese/n5/node_N5_01.json')) {
+        nodeHits++;
+        // Fail the first attempt with transient 503 to verify retry logic.
+        if (nodeHits == 1) {
+          return http.Response('Service Unavailable', 503);
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        return http.Response.bytes(
+          utf8.encode(realNode01),
+          200,
+          headers: headers,
+        );
+      }
+      return http.Response('Not Found', 404);
+    });
+
+    final packService = CoursePackService(
+      client: mockClient,
+      documentsDirProvider: () async => Directory('${tempDir.path}/docs'),
+    );
+
+    // Fire two concurrent updates for the same course (simulates silent + manual tap).
+    final results = await Future.wait([
+      packService.downloadOrUpdateCourse('japanese'),
+      packService.downloadOrUpdateCourse('japanese'),
+    ]);
+
+    expect(results, hasLength(2));
+    expect(seenCacheBusters, isNotEmpty);
+    expect(nodeHits, greaterThanOrEqualTo(3));
+    expect(
+      File('${tempDir.path}/docs/courses/japanese/n5/node_N5_01.json').existsSync(),
+      isTrue,
+    );
+  });
 }
