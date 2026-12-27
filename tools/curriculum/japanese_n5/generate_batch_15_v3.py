@@ -6,7 +6,7 @@ Batch 15: N5-NODE-71 through N5-NODE-75
   - N5-NODE-72: Life Experience (〜たことがある) & Non-Exhaustive Actions (〜たり〜たりする)
   - N5-NODE-73: Comparisons & Superlatives (〜より・どちら・一番)
   - N5-NODE-74: Invitations & Giving/Receiving (〜ませんか・〜ましょう・あげる/くれる/もらう)
-  - N5-NODE-75: Capstone Milestone Lab 15: Full N5 Real-World Fluency
+  - N5-NODE-75: Conversation Lab: Full N5 Real-World Fluency
 """
 
 import os
@@ -1021,7 +1021,7 @@ def _node_75() -> Dict[str, Any]:
     slug, title, is_lab = NODE_META[75]
     gs = {
         "rule_id": "N5-GR-75",
-        "name": "Capstone Milestone Lab 15: Full N5 Real-World Fluency",
+        "name": "Conversation Lab: Full N5 Real-World Fluency",
         "syntax_pattern": "Full JLPT N5 Synthesis (Nodes 01–74): Plain/Polite, Past/Negative, て/た/ない/dict, Comparisons, Giving/Receiving",
         "explanation": "Final capstone milestone synthesizing the entire 75-node JLPT N5 curriculum! Navigate extended real-world dialogues across trip planning, restaurants & shopping, cultural exchange, clinics, and giving directions.",
         "particle_mechanics": "No new vocabulary or kanji are introduced. Congratulations — completing this node prepares you for Gateway Exam 05 and the Full JLPT N5 Mock Exam!",

@@ -6,7 +6,7 @@ Topics:
   N5-NODE-37: Past Negative Verbs (〜ませんでした)
   N5-NODE-38: Copula Past & Past Negative (〜でした・〜ではありませんでした)
   N5-NODE-39: Exhaustive vs Partial Lists (と vs や〜など)
-  N5-NODE-40: Conversation Milestone Lab 8: Weekend Recaps & Past Events
+  N5-NODE-40: Conversation Lab: Weekend Recaps & Past Events
 """
 
 import os

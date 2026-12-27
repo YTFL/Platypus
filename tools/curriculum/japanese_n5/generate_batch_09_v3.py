@@ -6,7 +6,7 @@ Topics:
   N5-NODE-42: い-Adjective Negative (〜くないです) & Irregular いい
   N5-NODE-43: い-Adjective Past Affirmative (〜かったです)
   N5-NODE-44: い-Adjective Past Negative (〜くなかったです)
-  N5-NODE-45: Conversation Milestone Lab 9: Reviews, Weather & Prices
+  N5-NODE-45: Conversation Lab: Reviews, Weather & Prices
 """
 
 import os

@@ -6,7 +6,7 @@ Batch 13: N5-NODE-61 through N5-NODE-65
   - N5-NODE-62: Negative Requests (〜ないでください)
   - N5-NODE-63: Obligation (〜なければならない) & Exemption (〜なくてもいい)
   - N5-NODE-64: Reasons & Clause Connectors (〜から・〜ので・〜が)
-  - N5-NODE-65: Conversation Milestone Lab 13: Health, Rules & Making Excuses
+  - N5-NODE-65: Conversation Lab: Health, Rules & Making Excuses
 """
 
 import os

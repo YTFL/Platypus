@@ -6,7 +6,7 @@ Batch 14: N5-NODE-66 through N5-NODE-70
   - N5-NODE-67: Potential Ability (〜ことができます / できます)
   - N5-NODE-68: Nominalization with こと & Hobbies (趣味は〜ことです)
   - N5-NODE-69: Intentions (〜つもりです) & Sequencing (〜前に / 〜なる)
-  - N5-NODE-70: Conversation Milestone Lab 14: Skills, Hobbies & Future Plans
+  - N5-NODE-70: Conversation Lab: Skills, Hobbies & Future Plans
 """
 
 import os

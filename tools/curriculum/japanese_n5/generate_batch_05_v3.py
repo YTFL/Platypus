@@ -6,7 +6,7 @@ Batch 05: N5-NODE-21 through N5-NODE-25
   - N5-NODE-22: Transit & Means of Transport (〜で行きます)
   - N5-NODE-23: Accompaniment Particle と & Meeting Verbs
   - N5-NODE-24: Spatial Origin & Terminus (〜から〜まで)
-  - N5-NODE-25: Conversation Milestone Lab 5: Commuting & Getting Around
+  - N5-NODE-25: Conversation Lab: Commuting & Getting Around
 """
 
 import os

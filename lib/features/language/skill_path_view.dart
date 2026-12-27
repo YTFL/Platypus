@@ -151,7 +151,7 @@ class SkillPathView extends ConsumerWidget {
     final cleaned = rawTitle
         .replaceFirst(
           RegExp(
-            r'^Conversation\s+Milestone\s+Lab\s+\d+\s*:\s*',
+            r'^(?:(?:Conversation|Capstone)\s+Milestone\s+Lab\s+\d+|Conversation\s+Lab)\s*:\s*',
             caseSensitive: false,
           ),
           '',

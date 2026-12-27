@@ -5,7 +5,7 @@ JLPT N5 Batch 10 Generator (3.0.0-hive): N5-NODE-46 through N5-NODE-50
   - N5-NODE-47: Likes & Dislikes (〜が好き・嫌い・大好き)
   - N5-NODE-48: Wants & Desires (〜が欲しい & 〜たいです)
   - N5-NODE-49: Competence & Understanding (上手・下手・分かる)
-  - N5-NODE-50: Conversation Milestone Lab 10: Hobbies, Wishes & City Life
+  - N5-NODE-50: Conversation Lab: Hobbies, Wishes & City Life
 """
 
 import json

@@ -6,7 +6,7 @@ Topics:
   N5-NODE-32: Native Japanese Counters (一つ〜十・いくつ)
   N5-NODE-33: Classifier Counters (〜人・〜枚・〜本・〜台・〜冊)
   N5-NODE-34: Duration & Frequency (〜時間・〜週間・〜ヶ月・〜年・〜回)
-  N5-NODE-35: Conversation Milestone Lab 7: Shopping, Quantities & Frequency
+  N5-NODE-35: Conversation Lab: Shopping, Quantities & Frequency
 """
 
 import os

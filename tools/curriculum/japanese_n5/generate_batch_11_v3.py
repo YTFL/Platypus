@@ -5,7 +5,7 @@ JLPT N5 Batch 11 Generator (3.0.0-hive): N5-NODE-51 through N5-NODE-55
   - N5-NODE-52: Godan て-Form II (く→いて・ぐ→いで・す→して & 行く→行って)
   - N5-NODE-53: Ichidan & Irregular て-Form (食べて・して・来て)
   - N5-NODE-54: Polite Requests (〜てください) & Action Sequencing (〜て、〜)
-  - N5-NODE-55: Conversation Milestone Lab 11: Classroom, Cafe & Street Requests
+  - N5-NODE-55: Conversation Lab: Classroom, Cafe & Street Requests
 """
 
 import os

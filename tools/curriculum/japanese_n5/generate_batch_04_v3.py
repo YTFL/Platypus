@@ -6,7 +6,7 @@ Batch 04: N5-NODE-16 through N5-NODE-20
   - N5-NODE-17: Perceptual & Communication Verbs (見・聞・読・書・話)
   - N5-NODE-18: Action Location Particle で (vs Existence に)
   - N5-NODE-19: Instrumental で (Tools, Media & Languages)
-  - N5-NODE-20: Conversation Milestone Lab 4: Cafes, Work & Everyday Verbs
+  - N5-NODE-20: Conversation Lab: Cafes, Work & Everyday Verbs
 """
 
 import os

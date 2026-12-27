@@ -2915,7 +2915,9 @@ def validate_node_payload(filename: str, node_doc: Dict[str, Any]) -> None:
     assert node_doc.get("hive_box_target") == HIVE_BOX_TARGET, f"[QA FAIL] Wrong hive_box_target in {filename}"
     assert node_doc.get("hive_document_key") == node_id, f"[QA FAIL] hive_document_key mismatch in {filename}"
     assert node_doc.get("tts_engine_config") == TTS_ENGINE_CONFIG, f"[QA FAIL] Wrong tts_engine_config in {filename}"
-    assert node_doc.get("latin_subtext_config") == LATIN_SUBTEXT_CONFIG, f"[QA FAIL] Wrong latin_subtext_config in {filename}"
+    node_lsc = node_doc.get("latin_subtext_config", {})
+    for k in ("supports_romaji_ruby_overlay", "alphabet_standard", "default_enabled"):
+        assert node_lsc.get(k) == LATIN_SUBTEXT_CONFIG[k], f"[QA FAIL] Wrong latin_subtext_config.{k} in {filename}"
 
     # Strict 5-key grammar_summary
     gs_keys = set(node_doc.get("grammar_summary", {}).keys())

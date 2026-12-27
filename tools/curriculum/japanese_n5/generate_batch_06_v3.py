@@ -6,7 +6,7 @@ Batch 06: N5-NODE-26 through N5-NODE-30
   - N5-NODE-27: Relative Time Words (No に Required)
   - N5-NODE-28: Temporal Spans & Daily Schedules (午前・午後・から〜まで)
   - N5-NODE-29: Days of the Week & Calendar Basics (月〜日・今週)
-  - N5-NODE-30: Conversation Milestone Lab 6: Daily Schedules & Appointments
+  - N5-NODE-30: Conversation Lab: Daily Schedules & Appointments
 """
 
 import os

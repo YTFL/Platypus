@@ -5,7 +5,7 @@ JLPT N5 Batch 12 Generator (3.0.0-hive): N5-NODE-56 through N5-NODE-60
   - N5-NODE-57: Prohibition & Rules (〜てはいけません)
   - N5-NODE-58: Progressive Aspect (〜ています Ongoing Action)
   - N5-NODE-59: Resultant State & Habits (〜ています State / Habit)
-  - N5-NODE-60: Conversation Milestone Lab 12: Rules, Museums & Living Updates
+  - N5-NODE-60: Conversation Lab: Rules, Museums & Living Updates
 """
 
 import os
