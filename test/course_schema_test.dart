@@ -37,7 +37,7 @@ void main() {
 
     final japanese = catalog.firstWhere((c) => c.courseId == 'japanese');
     expect(japanese.isAvailable, isTrue);
-    expect(japanese.courseVersion, '2.0.0');
+    expect(japanese.courseVersion, '3.0.0');
     expect(japanese.totalNodes, 75);
 
     final comingSoon = catalog.where((c) => !c.isAvailable).toList();
@@ -48,7 +48,7 @@ void main() {
     expect(LanguageRegistry.adapterFor('japanese').isRtl, isFalse);
   });
 
-  test('Parses Japanese course.json v2.0.0, 60 grammar nodes (4,500 screens), 15 branching Conversation Labs (75 chats), writing pack, and 6 exams', () {
+  test('Parses Japanese course.json v3.0.0, 60 grammar nodes (4,500 screens), 15 deep branching Conversation Labs (75 chats), writing pack, and 6 exams', () {
     final manifestFile = File('courses/japanese/course.json');
     expect(manifestFile.existsSync(), isTrue);
 
@@ -57,7 +57,7 @@ void main() {
     final manifest = CourseManifest.fromJson(manifestJson);
 
     expect(manifest.schemaVersion, '3.0.0-hive');
-    expect(manifest.courseVersion, '2.0.0');
+    expect(manifest.courseVersion, '3.0.0');
     expect(manifest.writingScripts.map((s) => s.scriptId), ['hiragana', 'katakana', 'kanji']);
     for (final ws in manifest.writingScripts) {
       expect(File('courses/japanese/${ws.file}').existsSync(), isTrue);
@@ -84,7 +84,7 @@ void main() {
     final seenKanjiVariantIds = <String>{};
 
     for (final entry in manifest.levels.first.nodes) {
-      expect(entry.contentVersion, '2.0.0');
+      expect(entry.contentVersion, '3.0.0');
       final nodeFile = File('courses/japanese/${entry.file}');
       expect(nodeFile.existsSync(), isTrue, reason: 'Missing ${entry.file}');
 
@@ -120,6 +120,18 @@ void main() {
           expect(chat.turns, isNotEmpty);
           expect(chat.turns.containsKey(chat.startTurnId), isTrue);
           expect(chat.totalEndings, greaterThanOrEqualTo(2));
+          // Verify every valid path is at least 10 interactive user turns deep.
+          int minDepth(String id) {
+            final t = chat.turns[id]!;
+            if (t.isEnd) return 0;
+            final children = t.options
+                .where((o) => o.isCorrect && o.nextTurnId != null)
+                .map((o) => minDepth(o.nextTurnId!))
+                .toList();
+            return 1 + children.reduce((a, b) => a < b ? a : b);
+          }
+          expect(minDepth(chat.startTurnId), greaterThanOrEqualTo(10),
+              reason: '${chat.chatId} shorter than 10 user turns');
           totalScreens += lesson.screens.length;
         } else {
           expect(lesson.screens, hasLength(15));

@@ -60,7 +60,7 @@
     {
       "lesson_id": "LES-N5-10-L1",
       "lesson_number": 1,
-      "title": "Lost Umbrella in the Classroom",
+      "title": "Lost-and-Found Umbrella & Dictionary",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -69,13 +69,13 @@
         {
           "screen_id": "SCR-N5-10-L1-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Lost Umbrella in the Classroom",
+          "prompt": "Lost-and-Found Umbrella & Dictionary",
           "conversation_chat": {
             "chat_id": "CHAT-N5-10-01",
-            "topic": "Lost Umbrella in the Classroom",
-            "scenario": "Tanaka messages you after class about an umbrella left behind.",
-            "partner_name": "Tanaka",
-            "partner_avatar": "T",
+            "topic": "Lost-and-Found Umbrella & Dictionary",
+            "scenario": "Yuki texts you to sort out whose umbrella, dictionary, and pen were left behind after class.",
+            "partner_name": "Yuki",
+            "partner_avatar": "Y",
             "partner_role": "Classmate",
             "start_turn_id": "t1",
             "turns": {
@@ -83,144 +83,612 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "すみません。この傘はあなたのですか。",
-                    "kana": "すみません。このかさはあなたのですか。",
-                    "romaji": "sumimasen。konokasahaanatanodesuka。",
-                    "translation": "Excuse me. Is this umbrella yours?"
+                    "text": "すみません、ユキです。",
+                    "kana": "すみません、ゆきです。",
+                    "romaji": "sumimasen、yukidesu。",
+                    "translation": "Excuse me, it is Yuki."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "この傘は誰の傘ですか。スミスさんのですか。",
+                    "kana": "このかさはだれのかさですか。すみすさんのですか。",
+                    "romaji": "konokasahadarenokasadesuka。sumisusannodesuka。",
+                    "translation": "Whose umbrella is this? Is it Smith's?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "It's not yours — it belongs to your friend Ken. Reply:",
+                "prompt": "Clarify that it is not Smith's — it is Tanaka-sensei's umbrella:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、私のではありません。友達のケンさんの傘です。",
-                    "kana": "いいえ、わたしのではありません。ともだちのけんさんのかさです。",
-                    "romaji": "iie、watashinodehaarimasen。tomodachinokensannokasadesu。",
-                    "translation": "No, it's not mine. It's my friend Ken's umbrella.",
+                    "text": "いいえ、違います。田中先生のです。",
+                    "kana": "いいえ、ちがいます。たなかせんせいのです。",
+                    "romaji": "iie、chigaimasu。tanakasenseinodesu。",
+                    "translation": "No, that is wrong. It is Tanaka-sensei's.",
                     "quality": "correct",
-                    "next_turn_id": "t2_polite",
-                    "feedback": "Clear possessive の chain and polite negative ではありません.",
-                    "branch_label": "Full polite"
+                    "next_turn_id": "t2_chigai",
+                    "feedback": "Natural correction with 違います and nominalized の.",
+                    "branch_label": "Use 違います"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、違います。ケンさんのです。",
-                    "kana": "いいえ、ちがいます。けんさんのです。",
-                    "romaji": "iie、chigaimasu。kensannodesu。",
-                    "translation": "No, that's wrong. It's Ken's.",
+                    "text": "いいえ、スミスさんのじゃありません。田中先生の傘です。",
+                    "kana": "いいえ、すみすさんのじゃありません。たなかせんせいのかさです。",
+                    "romaji": "iie、sumisusannojaarimasen。tanakasenseinokasadesu。",
+                    "translation": "No, it is not Smith's. It is Tanaka-sensei's umbrella.",
                     "quality": "correct",
-                    "next_turn_id": "t2_casual",
-                    "feedback": "違います + pronoun substitution ケンさんのです sounds very natural.",
-                    "branch_label": "Natural concise"
+                    "next_turn_id": "t2_ja",
+                    "feedback": "Conversational polite denial with じゃありません.",
+                    "branch_label": "Use じゃありません"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、私は傘ではありません。",
-                    "kana": "いいえ、わたしはかさではありません。",
-                    "romaji": "iie、watashihakasadehaarimasen。",
-                    "translation": "No, I am not an umbrella.",
+                    "text": "はい、田中先生の傘です。",
+                    "kana": "はい、たなかせんせいのかさです。",
+                    "romaji": "hai、tanakasenseinokasadesu。",
+                    "translation": "Yes, it is Tanaka-sensei's umbrella.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Missing の! 私のです means 'it's mine', while 私は傘です means 'I am an umbrella.'"
+                    "feedback": "Yuki guessed Smith's, so start with いいえ."
                   }
                 ]
               },
-              "t2_polite": {
+              "t2_chigai": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。ケンさんは図書館ですか。",
-                    "kana": "ああ、そうですか。けんさんはとしょかんですか。",
-                    "romaji": "aa、soudesuka。kensanhatoshokandesuka。",
-                    "translation": "Oh, is that so? Is Ken in the library?"
+                    "text": "本当ですか。私の間違いです。",
+                    "kana": "ほんとうですか。わたしのまちがいです。",
+                    "romaji": "hontoudesuka。watashinomachigaidesu。",
+                    "translation": "Really? That is my mistake."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "では、その辞書は私のですか。",
+                    "kana": "では、そのじしょはわたしのですか。",
+                    "romaji": "deha、sonojishohawatashinodesuka。",
+                    "translation": "Then, is that dictionary (near you) mine?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Confirm Ken is in the library, and add that Yuki is there too:",
+                "prompt": "Confirm that it is NOT Yuki's — it is yours (mine):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、図書館です。ユキさんも図書館です。",
-                    "kana": "はい、としょかんです。ゆきさんもとしょかんです。",
-                    "romaji": "hai、toshokandesu。yukisanmotoshokandesu。",
-                    "translation": "Yes, the library. Yuki is in the library too.",
+                    "text": "いいえ、違います。この辞書は私のです。",
+                    "kana": "いいえ、ちがいます。このじしょはわたしのです。",
+                    "romaji": "iie、chigaimasu。konojishohawatashinodesu。",
+                    "translation": "No, that is wrong. This dictionary is mine.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "も replaces は to mean 'too / also' cleanly.",
-                    "branch_label": "Inclusive も"
+                    "next_turn_id": "t3",
+                    "feedback": "Switches その to この and claims ownership cleanly with 私の."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、そうです。ユキさんもあそこです。",
-                    "kana": "はい、そうです。ゆきさんもあそこです。",
-                    "romaji": "hai、soudesu。yukisanmoasokodesu。",
-                    "translation": "Yes, that's right. Yuki is over there too.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Nice pairing of あそこ with additive も.",
-                    "branch_label": "Spatial あそこ"
+                    "text": "いいえ、ユキさんのもじゃありません。",
+                    "kana": "いいえ、ゆきさんのもじゃありません。",
+                    "romaji": "iie、yukisannomojaarimasen。",
+                    "translation": "No, it is also not Yuki's.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Do not combine も with negative ownership when no previous owner was denied in parallel."
                   },
                   {
                     "id": "o3",
-                    "text": "ユキさんはも図書館です。",
-                    "kana": "ゆきさんはもとしょかんです。",
-                    "romaji": "yukisanhamotoshokandesu。",
-                    "translation": "Yuki [wrong double particle] is in the library too.",
+                    "text": "はい、私のです。",
+                    "kana": "はい、わたしのです。",
+                    "romaji": "hai、watashinodesu。",
+                    "translation": "Yes, it is mine.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "も replaces は — never write はも together."
+                    "feedback": "Yuki asked if it is hers, so start with いいえ."
                   }
                 ]
               },
-              "t2_casual": {
+              "t2_ja": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます。誰の辞書もここですか。",
-                    "kana": "ありがとうございます。だれのじしょもここですか。",
-                    "romaji": "arigatougozaimasu。darenojishomokokodesuka。",
-                    "translation": "Thank you. Is someone's dictionary here too?"
+                    "text": "あっ、本当ですか。すみません、間違いです。",
+                    "kana": "あっ、ほんとうですか。すみません、まちがいです。",
+                    "romaji": "a、hontoudesuka。sumimasen、machigaidesu。",
+                    "translation": "Oh, really? Sorry, my mistake."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "では、この英語の辞書は誰のですか。",
+                    "kana": "では、このえいごのじしょはだれのですか。",
+                    "romaji": "deha、konoeigonojishohadarenodesuka。",
+                    "translation": "Then, whose English dictionary is this?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say that dictionary is Maria's:",
+                "prompt": "Say it is your dictionary:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "それはマリアさんの辞書です。",
-                    "kana": "それはまりあさんのじしょです。",
-                    "romaji": "sorehamariasannojishodesu。",
-                    "translation": "That is Maria's dictionary.",
+                    "text": "その辞書は私のです。",
+                    "kana": "そのじしょはわたしのです。",
+                    "romaji": "sonojishohawatashinodesu。",
+                    "translation": "That dictionary (near you) is mine.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clear possessive [Owner] の [Item].",
-                    "branch_label": "Full noun"
+                    "next_turn_id": "t3",
+                    "feedback": "Switches この to その and answers clearly with 私のです."
                   },
                   {
                     "id": "o2",
-                    "text": "マリアさんのです。",
-                    "kana": "まりあさんのです。",
-                    "romaji": "mariasannodesu。",
-                    "translation": "It's Maria's.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural omission of the repeated noun 辞書.",
-                    "branch_label": "Pronoun の"
+                    "text": "その辞書は私のじゃありません。",
+                    "kana": "そのじしょはわたしのじゃありません。",
+                    "romaji": "sonojishohawatashinojaarimasen。",
+                    "translation": "That dictionary is not mine.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Claim ownership affirmatively since it is yours in this conversation."
                   },
                   {
                     "id": "o3",
-                    "text": "マリアさんです。",
-                    "kana": "まりあさんです。",
-                    "romaji": "mariasandesu。",
-                    "translation": "It is Maria.",
+                    "text": "誰のですか。",
+                    "kana": "だれのですか。",
+                    "romaji": "darenodesuka。",
+                    "translation": "Whose is it?",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Add の after マリアさん to show ownership, not identity."
+                    "feedback": "Yuki just asked you whose it is."
                   }
                 ]
               },
-              "end_a": {
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、英語の辞書はあなたのですか。",
+                    "kana": "ああ、えいごのじしょはあなたのですか。",
+                    "romaji": "aa、eigonojishohaanatanodesuka。",
+                    "translation": "Oh, the English dictionary is yours?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "このペンもあなたのですか。",
+                    "kana": "このぺんもあなたのですか。",
+                    "romaji": "konopenmoanatanodesuka。",
+                    "translation": "Is this pen also yours?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm that the pen is also yours:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そのペンも私のです。",
+                    "kana": "はい、そのぺんもわたしのです。",
+                    "romaji": "hai、sonopenmowatashinodesu。",
+                    "translation": "Yes, that pen is also mine.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Great use of additive も replacing は!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、そのペンはも私のです。",
+                    "kana": "はい、そのぺんはもわたしのです。",
+                    "romaji": "hai、sonopenhamowatashinodesu。",
+                    "translation": "Yes, that pen is also mine.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never stack はも together — も replaces は."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、そのペンも私のです。",
+                    "kana": "いいえ、そのぺんもわたしのです。",
+                    "romaji": "iie、sonopenmowatashinodesu。",
+                    "translation": "No, that pen is also mine.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい when confirming affirmatively."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。辞書もペンもあなたのですか。",
+                    "kana": "なるほど。じしょもぺんもあなたのですか。",
+                    "romaji": "naruhodo。jishomopenmoanatanodesuka。",
+                    "translation": "I see. Both the dictionary and the pen are yours?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "では、あの日本語の本もあなたのですか。",
+                    "kana": "では、あのにほんごのほんもあなたのですか。",
+                    "romaji": "deha、anonihongonohonmoanatanodesuka。",
+                    "translation": "Then, is that Japanese book over there also yours?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify it is NOT yours — it is a friend's book (Anna's):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、違います。あれは友達のです。",
+                    "kana": "いいえ、ちがいます。あれはともだちのです。",
+                    "romaji": "iie、chigaimasu。arehatomodachinodesu。",
+                    "translation": "No, that is wrong. That over there is a friend's.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_friend",
+                    "feedback": "Great use of 友達の.",
+                    "branch_label": "Say 友達の"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、私のではありません。アンナさんの本です。",
+                    "kana": "いいえ、わたしのではありません。あんなさんのほんです。",
+                    "romaji": "iie、watashinodehaarimasen。annasannohondesu。",
+                    "translation": "No, it is not mine. It is Anna's book.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_anna",
+                    "feedback": "Clear denial and owner name.",
+                    "branch_label": "Name Anna"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、私のもじゃありません。",
+                    "kana": "はい、わたしのもじゃありません。",
+                    "romaji": "hai、watashinomojaarimasen。",
+                    "translation": "Yes, it is also not mine.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ to deny ownership."
+                  }
+                ]
+              },
+              "t5_friend": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当ですか。どの友達のですか。アンナさんですか。",
+                    "kana": "ほんとうですか。どのともだちのですか。あんなさんですか。",
+                    "romaji": "hontoudesuka。donotomodachinodesuka。annasandesuka。",
+                    "translation": "Really? Which friend's? Anna's?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm it is Anna's book:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。アンナさんのです。",
+                    "kana": "はい、そうです。あんなさんのです。",
+                    "romaji": "hai、soudesu。annasannodesu。",
+                    "translation": "Yes, that is right. It is Anna's.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Natural confirmation."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、アンナさんのです。",
+                    "kana": "いいえ、あんなさんのです。",
+                    "romaji": "iie、annasannodesu。",
+                    "translation": "No, it is Anna's.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい when agreeing with Yuki's guess."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "アンナさんの間違いです。",
+                    "kana": "あんなさんのまちがいです。",
+                    "romaji": "annasannomachigaidesu。",
+                    "translation": "It is Anna's mistake.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Just confirm the book belongs to Anna."
+                  }
+                ]
+              },
+              "t5_anna": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "アンナさんは私の大学の友達です。",
+                    "kana": "あんなさんはわたしのだいがくのともだちです。",
+                    "romaji": "annasanhawatashinodaigakunotomodachidesu。",
+                    "translation": "Anna is my university friend."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "あそこはアンナさんの教室ですか。",
+                    "kana": "あそこはあんなさんのきょうしつですか。",
+                    "romaji": "asokohaannasannokyoushitsudesuka。",
+                    "translation": "Is that over there Anna's classroom?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Correct Yuki — that is the library, not Anna's classroom:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、違います。あそこは図書館です。",
+                    "kana": "いいえ、ちがいます。あそこはとしょかんです。",
+                    "romaji": "iie、chigaimasu。asokohatoshokandesu。",
+                    "translation": "No, that is wrong. Over there is the library.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Great location correction with あそこ."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、ここは図書館です。",
+                    "kana": "いいえ、ここはとしょかんです。",
+                    "romaji": "iie、kokohatoshokandesu。",
+                    "translation": "No, here is the library.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep あそこ because it is far from both of you."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、図書館です。",
+                    "kana": "はい、としょかんです。",
+                    "romaji": "hai、toshokandesu。",
+                    "translation": "Yes, it is the library.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ since Yuki guessed classroom."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あっ、本当ですか。じゃあ、私の教室はどこですか。",
+                    "kana": "あっ、ほんとうですか。じゃあ、わたしのきょうしつはどこですか。",
+                    "romaji": "a、hontoudesuka。jaa、watashinokyoushitsuhadokodesuka。",
+                    "translation": "Oh, really? Then, where is my classroom?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Point to a classroom near Yuki (そこ):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ユキさんの教室はそこです。",
+                    "kana": "ゆきさんのきょうしつはそこです。",
+                    "romaji": "yukisannokyoushitsuhasokodesu。",
+                    "translation": "Your classroom is there (near you).",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Nice spatial precision with そこ."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "教室は誰ですか。",
+                    "kana": "きょうしつはだれですか。",
+                    "romaji": "kyoushitsuhadaredesuka。",
+                    "translation": "Who is the classroom?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use どこ for places, not 誰."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ユキさんの教室はそれです。",
+                    "kana": "ゆきさんのきょうしつはそれです。",
+                    "romaji": "yukisannokyoushitsuhasoredesu。",
+                    "translation": "Your classroom is that object.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use そこ for a location, not それ."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、ここですか。",
+                    "kana": "ああ、ここですか。",
+                    "romaji": "aa、kokodesuka。",
+                    "translation": "Oh, here?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "田中先生の傘もここですか。",
+                    "kana": "たなかせんせいのかさもここですか。",
+                    "romaji": "tanakasenseinokasamokokodesuka。",
+                    "translation": "Is Tanaka-sensei's umbrella also here?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify that the umbrella is over there, NOT near Yuki:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、そこじゃありません。あそこです。",
+                    "kana": "いいえ、そこじゃありません。あそこです。",
+                    "romaji": "iie、sokojaarimasen。asokodesu。",
+                    "translation": "No, it is not there. It is over there.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Great switch from ここ to そこ + あそこ!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、違います。ここです。",
+                    "kana": "いいえ、ちがいます。ここです。",
+                    "romaji": "iie、chigaimasu。kokodesu。",
+                    "translation": "No, that is wrong. It is here (near me).",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Natural reply if the umbrella is near you."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、あそこです。",
+                    "kana": "はい、あそこです。",
+                    "romaji": "hai、asokodesu。",
+                    "translation": "Yes, it is over there.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Yuki guessed ここ, so deny with いいえ first."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当ですか。また私の間違いですね。",
+                    "kana": "ほんとうですか。またわたしのまちがいですね。",
+                    "romaji": "hontoudesuka。matawatashinomachigaidesune。",
+                    "translation": "Really? My mistake again, right?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "では、この時計も田中先生のですか。",
+                    "kana": "では、このとけいもたなかせんせいのですか。",
+                    "romaji": "deha、konotokeimotanakasenseinodesuka。",
+                    "translation": "Then, is this watch also Tanaka-sensei's?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify that the watch is NOT Tanaka-sensei's — it is Ken's:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、田中先生のじゃありません。ケンさんのです。",
+                    "kana": "いいえ、たなかせんせいのじゃありません。けんさんのです。",
+                    "romaji": "iie、tanakasenseinojaarimasen。kensannodesu。",
+                    "translation": "No, it is not Tanaka-sensei's. It is Ken's.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_ken",
+                    "feedback": "Crisp denial using じゃありません.",
+                    "branch_label": "Direct denial"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、違います。それはケンさんの時計です。",
+                    "kana": "いいえ、ちがいます。それはけんさんのとけいです。",
+                    "romaji": "iie、chigaimasu。sorehakensannotokeidesu。",
+                    "translation": "No, that is wrong. That is Ken's watch.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_sore",
+                    "feedback": "Natural correction with 違います.",
+                    "branch_label": "Use 違います + それ"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、ケンさんのです。",
+                    "kana": "はい、けんさんのです。",
+                    "romaji": "hai、kensannodesu。",
+                    "translation": "Yes, it is Ken's.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ since Yuki guessed Tanaka-sensei."
+                  }
+                ]
+              },
+              "t9_ken": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ケンさんの時計ですか。本当ですね。",
+                    "kana": "けんさんのとけいですか。ほんとうですね。",
+                    "romaji": "kensannotokeidesuka。hontoudesune。",
+                    "translation": "Ken's watch? Really?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "傘は田中先生、辞書とペンはあなた、本はアンナさん、時計はケンさんですね。",
+                    "kana": "かさはたなかせんせい、じしょとぺんはあなた、ほんはあんなさん、とけいはけんさんですね。",
+                    "romaji": "kasahatanakasensei、jishotopenhaanata、honhaannasan、tokeihakensandesune。",
+                    "translation": "Umbrella is Tanaka-sensei's, dictionary and pen are yours, book is Anna's, watch is Ken's, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Yuki got every owner right:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。間違いじゃありません。",
+                    "kana": "はい、そうです。まちがいじゃありません。",
+                    "romaji": "hai、soudesu。machigaijaarimasen。",
+                    "translation": "Yes, that is right. It is not a mistake.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Great use of 間違いじゃありません!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、違います。",
+                    "kana": "いいえ、ちがいます。",
+                    "romaji": "iie、chigaimasu。",
+                    "translation": "No, that is wrong.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Yuki summarized every single owner accurately."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "私の時計です。",
+                    "kana": "わたしのとけいです。",
+                    "romaji": "watashinotokeidesu。",
+                    "translation": "It is my watch.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You just said the watch belongs to Ken."
+                  }
+                ]
+              },
+              "t9_sore": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、よくわかります。ケンさんも学生ですね。",
+                    "kana": "ああ、よくわかります。けんさんもがくせいですね。",
+                    "romaji": "aa、yokuwakarimasu。kensanmogakuseidesune。",
+                    "translation": "Oh, I understand well. Ken is also a student, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Ken is also a student:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ケンさんも学生です。",
+                    "kana": "はい、けんさんもがくせいです。",
+                    "romaji": "hai、kensanmogakuseidesu。",
+                    "translation": "Yes, Ken is also a student.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Nice use of additive も."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、会社員じゃありません。",
+                    "kana": "いいえ、かいしゃいんじゃありません。",
+                    "romaji": "iie、kaishainjaarimasen。",
+                    "translation": "No, he is not a company employee.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい when confirming a yes/no question."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ケンさんはも学生です。",
+                    "kana": "けんさんはもがくせいです。",
+                    "romaji": "kensanhamogakuseidesu。",
+                    "translation": "Ken is also a student.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Do not place は and も together — も replaces は."
+                  }
+                ]
+              },
+              "t10": {
                 "messages": [
                   {
                     "sender": "partner",
@@ -228,29 +696,83 @@
                     "kana": "ありがとうございます！",
                     "romaji": "arigatougozaimasu！",
                     "translation": "Thank you!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "じゃあ、また教室ですね。",
+                    "kana": "じゃあ、またきょうしつですね。",
+                    "romaji": "jaa、matakyoushitsudesune。",
+                    "translation": "Well then, see you in the classroom!"
                   }
                 ],
-                "is_end": true,
-                "end_summary": "You handled possessive の, 違います, and も effortlessly."
+                "is_end": false,
+                "prompt": "Reply warmly and wrap up:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、どういたしまして。また！",
+                    "kana": "はい、どういたしまして。また！",
+                    "romaji": "hai、douitashimashite。mata！",
+                    "translation": "Yes, you are welcome. See you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_friendly",
+                    "feedback": "Natural warm closing.",
+                    "branch_label": "Friendly"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "こちらこそ、ありがとうございます。しつれいします。",
+                    "kana": "こちらこそ、ありがとうございます。しつれいします。",
+                    "romaji": "kochirakoso、arigatougozaimasu。shitsureishimasu。",
+                    "translation": "Thank you too. Excuse me / goodbye.",
+                    "quality": "correct",
+                    "next_turn_id": "end_polite",
+                    "feedback": "Clean polite farewell.",
+                    "branch_label": "Polite"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "どこですか。",
+                    "kana": "どこですか。",
+                    "romaji": "dokodesuka。",
+                    "translation": "Where is it?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You already sorted out where the classroom is."
+                  }
+                ]
               },
-              "end_b": {
+              "end_friendly": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。ありがとうございます。",
-                    "kana": "ああ、そうですか。ありがとうございます。",
-                    "romaji": "aa、soudesuka。arigatougozaimasu。",
-                    "translation": "Oh, I see. Thank you!"
+                    "text": "また！",
+                    "kana": "また！",
+                    "romaji": "mata！",
+                    "translation": "See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Crisp, natural replies using pronoun substitution with の!"
+                "end_summary": "You sorted every lost-and-found owner with Yuki using の, も, 違います, and じゃありません."
+              },
+              "end_polite": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "しつれいします！",
+                    "kana": "しつれいします！",
+                    "romaji": "shitsureishimasu！",
+                    "translation": "Excuse me / bye!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You politely resolved every ownership mix-up with Yuki and wrapped up cleanly."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Tanaka messages you after class about an umbrella left behind.",
+          "grammar_explanation": "Yuki texts you to sort out whose umbrella, dictionary, and pen were left behind after class.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -263,7 +785,7 @@
     {
       "lesson_id": "LES-N5-10-L2",
       "lesson_number": 2,
-      "title": "Finding the Library",
+      "title": "Campus Tour: Finding the Library",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -272,188 +794,673 @@
         {
           "screen_id": "SCR-N5-10-L2-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Finding the Library",
+          "prompt": "Campus Tour: Finding the Library",
           "conversation_chat": {
             "chat_id": "CHAT-N5-10-02",
-            "topic": "Finding the Library",
-            "scenario": "A new student messages you asking where campus places are.",
-            "partner_name": "John",
-            "partner_avatar": "J",
-            "partner_role": "Exchange student",
+            "topic": "Campus Tour: Finding the Library",
+            "scenario": "New student Maria texts you for directions around campus using ここ, そこ, あそこ, and どこ.",
+            "partner_name": "Maria",
+            "partner_avatar": "M",
+            "partner_role": "Exchange Student",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "すみません。図書館はどこですか。",
-                    "kana": "すみません。としょかんはどこですか。",
-                    "romaji": "sumimasen。toshokanhadokodesuka。",
-                    "translation": "Excuse me. Where is the library?"
+                    "text": "すみません、マリアです。",
+                    "kana": "すみません、まりあです。",
+                    "romaji": "sumimasen、mariadesu。",
+                    "translation": "Excuse me, it is Maria."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "ここは大学ですか。図書館はどこですか。",
+                    "kana": "ここはだいがくですか。としょかんはどこですか。",
+                    "romaji": "kokohadaigakudesuka。toshokanhadokodesuka。",
+                    "translation": "Is this the university? Where is the library?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Tell John the library is over there (far from both of you):",
+                "prompt": "Confirm she is at the university and point out the library:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "図書館はあそこです。",
-                    "kana": "としょかんはあそこです。",
-                    "romaji": "toshokanhaasokodesu。",
-                    "translation": "The library is over there.",
+                    "text": "はい、そこは大学です。図書館はあそこです。",
+                    "kana": "はい、そこはだいがくです。としょかんはあそこです。",
+                    "romaji": "hai、sokohadaigakudesu。toshokanhaasokodesu。",
+                    "translation": "Yes, there (where you are) is the university. The library is over there.",
                     "quality": "correct",
-                    "next_turn_id": "t2_class",
-                    "feedback": "あそこ points to a place far from both speaker and listener.",
-                    "branch_label": "Topic + あそこ"
+                    "next_turn_id": "t2_far",
+                    "feedback": "Smooth switch from ここ to そこ + あそこ!",
+                    "branch_label": "Over there (あそこ)"
                   },
                   {
                     "id": "o2",
-                    "text": "あそこです。",
-                    "kana": "あそこです。",
-                    "romaji": "asokodesu。",
-                    "translation": "It's over there.",
+                    "text": "はい、そうです。図書館はここです。",
+                    "kana": "はい、そうです。としょかんはここです。",
+                    "romaji": "hai、soudesu。toshokanhakokodesu。",
+                    "translation": "Yes, that is right. The library is here (near me).",
                     "quality": "correct",
-                    "next_turn_id": "t2_fast",
-                    "feedback": "Quick and accurate location reply.",
-                    "branch_label": "Short"
+                    "next_turn_id": "t2_here",
+                    "feedback": "Natural if you are texting from the library.",
+                    "branch_label": "Near you (ここ)"
                   },
                   {
                     "id": "o3",
-                    "text": "図書館はあれです。",
-                    "kana": "としょかんはあれです。",
-                    "romaji": "toshokanhaaredesu。",
-                    "translation": "The library is that thing over there.",
+                    "text": "はい、ここは誰ですか。",
+                    "kana": "はい、ここはだれですか。",
+                    "romaji": "hai、kokohadaredesuka。",
+                    "translation": "Yes, who is here?",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "For places, use ここ・そこ・あそこ rather than これ・それ・あれ."
+                    "feedback": "Use どこ for places, not 誰."
                   }
                 ]
               },
-              "t2_class": {
+              "t2_far": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "教室もあそこですか。",
-                    "kana": "きょうしつもあそこですか。",
-                    "romaji": "kyoushitsumoasokodesuka。",
-                    "translation": "Is the classroom over there too?"
+                    "text": "ああ、あそこですね。ありがとうございます。",
+                    "kana": "ああ、あそこですね。ありがとうございます。",
+                    "romaji": "aa、asokodesune。arigatougozaimasu。",
+                    "translation": "Oh, over there, right? Thank you."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "あそこは教室ですか。",
+                    "kana": "あそこはきょうしつですか。",
+                    "romaji": "asokohakyoushitsudesuka。",
+                    "translation": "Is that over there the classroom?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — the classroom is right here beside you:",
+                "prompt": "Clarify that it is NOT the classroom — it is the library:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、教室はここです。",
-                    "kana": "いいえ、きょうしつはここです。",
-                    "romaji": "iie、kyoushitsuhakokodesu。",
-                    "translation": "No, the classroom is here.",
+                    "text": "いいえ、違います。あそこは図書館です。",
+                    "kana": "いいえ、ちがいます。あそこはとしょかんです。",
+                    "romaji": "iie、chigaimasu。asokohatoshokandesu。",
+                    "translation": "No, that is wrong. Over there is the library.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "ここ refers to where you are right now.",
-                    "branch_label": "Contrast は"
+                    "next_turn_id": "t3",
+                    "feedback": "Clear denial using 違います."
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、違います。ここです。",
-                    "kana": "いいえ、ちがいます。ここです。",
-                    "romaji": "iie、chigaimasu。kokodesu。",
-                    "translation": "No, that's wrong. It's here.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Polite correction using 違います.",
-                    "branch_label": "Use 違います"
+                    "text": "はい、図書館です。",
+                    "kana": "はい、としょかんです。",
+                    "romaji": "hai、toshokandesu。",
+                    "translation": "Yes, it is the library.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Maria asked if it is the classroom (教室ですか), so answer いいえ first."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、教室はここではありません。",
-                    "kana": "はい、きょうしつはここではありません。",
-                    "romaji": "hai、kyoushitsuhakokodehaarimasen。",
-                    "translation": "Yes, the classroom is not here.",
+                    "text": "あれは図書館です。",
+                    "kana": "あれはとしょかんです。",
+                    "romaji": "arehatoshokandesu。",
+                    "translation": "That object is the library.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Since it's not over there, start with いいえ and state ここです."
+                    "feedback": "Use あそこ for locations, not あれ."
                   }
                 ]
               },
-              "t2_fast": {
+              "t2_here": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "そこですか。",
-                    "kana": "そこですか。",
-                    "romaji": "sokodesuka。",
-                    "translation": "Is it there (near you)?"
+                    "text": "本当ですか。そこが図書館ですか。",
+                    "kana": "ほんとうですか。そこがとしょかんですか。",
+                    "romaji": "hontoudesuka。sokogatoshokandesuka。",
+                    "translation": "Really? Is there (where you are) the library?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Correct John gently — not near you, over there:",
+                "prompt": "Confirm that where you are is indeed the library:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、ここではありません。あそこです。",
-                    "kana": "いいえ、ここではありません。あそこです。",
-                    "romaji": "iie、kokodehaarimasen。asokodesu。",
-                    "translation": "No, not here. Over there.",
+                    "text": "はい、ここが図書館です。",
+                    "kana": "はい、ここがとしょかんです。",
+                    "romaji": "hai、kokogatoshokandesu。",
+                    "translation": "Yes, here (where I am) is the library.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Notice how you reply to そこ (near you) with ここ (here).",
-                    "branch_label": "Full contrast"
+                    "next_turn_id": "t3",
+                    "feedback": "Nice switch from そこ to ここ with が!"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、違います。あそこです。",
-                    "kana": "いいえ、ちがいます。あそこです。",
-                    "romaji": "iie、chigaimasu。asokodesu。",
-                    "translation": "No, that's not it. Over there.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean correction with 違います.",
-                    "branch_label": "Direct"
+                    "text": "はい、そこが図書館です。",
+                    "kana": "はい、そこがとしょかんです。",
+                    "romaji": "hai、sokogatoshokandesu。",
+                    "translation": "Yes, there (where you are) is the library.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "When confirming your own location, use ここ."
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、あそこではありません。",
-                    "kana": "いいえ、あそこではありません。",
-                    "romaji": "iie、asokodehaarimasen。",
-                    "translation": "No, not over there.",
+                    "text": "いいえ、ここが図書館です。",
+                    "kana": "いいえ、ここがとしょかんです。",
+                    "romaji": "iie、kokogatoshokandesu。",
+                    "translation": "No, here is the library.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "That says it's NOT over there — deny ここ instead."
+                    "feedback": "Use はい when confirming a yes/no question."
                   }
                 ]
               },
-              "end_a": {
+              "t3": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thank you!"
+                    "text": "わかりました。では、スミス先生の教室はどこですか。",
+                    "kana": "わかりました。では、すみすせんせいのきょうしつはどこですか。",
+                    "romaji": "wakarimashita。deha、sumisusenseinokyoushitsuhadokodesuka。",
+                    "translation": "Understood. Then, where is Smith-sensei's classroom?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Maria it is over there (あそこ) and clarify it is not Tanaka-sensei's:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "スミス先生の教室はあそこです。",
+                    "kana": "すみすせんせいのきょうしつはあそこです。",
+                    "romaji": "sumisusenseinokyoushitsuhaasokodesu。",
+                    "translation": "Smith-sensei's classroom is over there.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean location sentence with の + あそこ."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "教室は誰のですか。",
+                    "kana": "きょうしつはだれのですか。",
+                    "romaji": "kyoushitsuhadarenodesuka。",
+                    "translation": "Whose is the classroom?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Maria asked where (どこ) the classroom is, not whose."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "スミス先生はあそこじゃありません。",
+                    "kana": "すみすせんせいはあそこじゃありません。",
+                    "romaji": "sumisusenseihaasokojaarimasen。",
+                    "translation": "Smith-sensei is not over there.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "That says where Smith-sensei is NOT, instead of where the classroom is."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、あそこですね。田中先生の教室もあそこですか。",
+                    "kana": "ああ、あそこですね。たなかせんせいのきょうしつもあそこですか。",
+                    "romaji": "aa、asokodesune。tanakasenseinokyoushitsumoasokodesuka。",
+                    "translation": "Oh, over there, right? Is Tanaka-sensei's classroom also over there?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose whether Tanaka-sensei's classroom is ALSO there or NOT there:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、田中先生の教室もあそこです。",
+                    "kana": "はい、たなかせんせいのきょうしつもあそこです。",
+                    "romaji": "hai、tanakasenseinokyoushitsumoasokodesu。",
+                    "translation": "Yes, Tanaka-sensei's classroom is also over there.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_same",
+                    "feedback": "Great affirmative parallelism with も!",
+                    "branch_label": "Same place (も)"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、違います。田中先生の教室はここです。",
+                    "kana": "いいえ、ちがいます。たなかせんせいのきょうしつはここです。",
+                    "romaji": "iie、chigaimasu。tanakasenseinokyoushitsuhakokodesu。",
+                    "translation": "No, that is wrong. Tanaka-sensei's classroom is here.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_diff",
+                    "feedback": "Clear contrast with 違います + ここ.",
+                    "branch_label": "Different place"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、田中先生の教室はもあそこです。",
+                    "kana": "はい、たなかせんせいのきょうしつはもあそこです。",
+                    "romaji": "hai、tanakasenseinokyoushitsuhamoasokodesu。",
+                    "translation": "Yes, Tanaka-sensei's classroom is also over there.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "も replaces は — do not write はも."
+                  }
+                ]
+              },
+              "t5_same": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当ですか。スミス先生のも田中先生のもあそこですね。",
+                    "kana": "ほんとうですか。すみすせんせいのもたなかせんせいのもあそこですね。",
+                    "romaji": "hontoudesuka。sumisusenseinomotanakasenseinomoasokodesune。",
+                    "translation": "Really? Both Smith-sensei's and Tanaka-sensei's are over there, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm that both classrooms are over there:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。間違いじゃありません。",
+                    "kana": "はい、そうです。まちがいじゃありません。",
+                    "romaji": "hai、soudesu。machigaijaarimasen。",
+                    "translation": "Yes, that is right. That is not a mistake.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Great confirmation using 間違いじゃありません."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、間違いです。",
+                    "kana": "いいえ、まちがいです。",
+                    "romaji": "iie、machigaidesu。",
+                    "translation": "No, that is a mistake.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Stay consistent — you just said both are over there."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "あそこは誰ですか。",
+                    "kana": "あそこはだれですか。",
+                    "romaji": "asokohadaredesuka。",
+                    "translation": "Who is over there?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Just confirm Maria's summary."
+                  }
+                ]
+              },
+              "t5_diff": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あっ、私の間違いです。田中先生の教室はそこですね。",
+                    "kana": "あっ、わたしのまちがいです。たなかせんせいのきょうしつはそこですね。",
+                    "romaji": "a、watashinomachigaidesu。tanakasenseinokyoushitsuhasokodesune。",
+                    "translation": "Oh, my mistake. Tanaka-sensei's classroom is there (near you), right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm that Tanaka-sensei's classroom is right here:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ここです。",
+                    "kana": "はい、ここです。",
+                    "romaji": "hai、kokodesu。",
+                    "translation": "Yes, it is here.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Smooth switch from そこ back to ここ."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、ここです。",
+                    "kana": "いいえ、ここです。",
+                    "romaji": "iie、kokodesu。",
+                    "translation": "No, it is here.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい when agreeing with Maria's statement."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、そこです。",
+                    "kana": "はい、そこです。",
+                    "romaji": "hai、sokodesu。",
+                    "translation": "Yes, it is there (near you).",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use ここ for your own location."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。では、銀行はどこですか。ここも大学ですか。",
+                    "kana": "なるほど。では、ぎんこうはどこですか。ここもだいがくですか。",
+                    "romaji": "naruhodo。deha、ginkouhadokodesuka。kokomodaigakudesuka。",
+                    "translation": "I see. Then, where is the bank? Is this also the university?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify that the bank is not there — it is not part of the university:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、そこは銀行じゃありません。大学です。",
+                    "kana": "いいえ、そこはぎんこうじゃありません。だいがくです。",
+                    "romaji": "iie、sokohaginkoujaarimasen。daigakudesu。",
+                    "translation": "No, that is not the bank. It is the university.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clear conversational denial with じゃありません."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、銀行も大学です。",
+                    "kana": "はい、ぎんこうもだいがくです。",
+                    "romaji": "hai、ginkoumodaigakudesu。",
+                    "translation": "Yes, the bank is also the university.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "The bank and the university are different places."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "銀行は誰の専門ですか。",
+                    "kana": "ぎんこうはだれのせんもんですか。",
+                    "romaji": "ginkouhadarenosenmondesuka。",
+                    "translation": "Whose major is the bank?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "That does not match Maria's question."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。ここは大学ですね。",
+                    "kana": "ああ、そうですか。ここはだいがくですね。",
+                    "romaji": "aa、soudesuka。kokohadaigakudesune。",
+                    "translation": "Oh, I see. Here is the university, right?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "では、友達のユキさんはどこですか。",
+                    "kana": "では、ともだちのゆきさんはどこですか。",
+                    "romaji": "deha、tomodachinoyukisanhadokodesuka。",
+                    "translation": "Then, where is my friend Yuki?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say Yuki is at the library:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ユキさんは図書館です。",
+                    "kana": "ゆきさんはとしょかんです。",
+                    "romaji": "yukisanhatoshokandesu。",
+                    "translation": "Yuki is at the library.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Simple and natural location sentence."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ユキさんは銀行員です。",
+                    "kana": "ゆきさんはぎんこういんです。",
+                    "romaji": "yukisanhaginkouindesu。",
+                    "translation": "Yuki is a bank employee.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Maria asked where (どこ) Yuki is, not her job."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "図書館はユキさんの車です。",
+                    "kana": "としょかんはゆきさんのくるまです。",
+                    "romaji": "toshokanhayukisannokurumadesu。",
+                    "translation": "The library is Yuki's car.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "That mixes up buildings and cars."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当ですか。ユキさんは図書館ですか。",
+                    "kana": "ほんとうですか。ゆきさんはとしょかんですか。",
+                    "romaji": "hontoudesuka。yukisanhatoshokandesuka。",
+                    "translation": "Really? Is Yuki at the library?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "ケンさんも図書館ですか。",
+                    "kana": "けんさんもとしょかんですか。",
+                    "romaji": "kensanmotoshokandesuka。",
+                    "translation": "Is Ken also at the library?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Ken is NOT at the library — he is in the classroom:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、違います。ケンさんは教室です。",
+                    "kana": "いいえ、ちがいます。けんさんはきょうしつです。",
+                    "romaji": "iie、chigaimasu。kensanhakyoushitsudesu。",
+                    "translation": "No, that is wrong. Ken is in the classroom.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clear contrast with 違います."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、ケンさんは図書館じゃありません。教室です。",
+                    "kana": "いいえ、けんさんはとしょかんじゃありません。きょうしつです。",
+                    "romaji": "iie、kensanhatoshokanjaarimasen。kyoushitsudesu。",
+                    "translation": "No, Ken is not at the library. He is in the classroom.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Conversational denial with じゃありません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、教室です。",
+                    "kana": "はい、きょうしつです。",
+                    "romaji": "hai、kyoushitsudesu。",
+                    "translation": "Yes, he is in the classroom.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Maria asked if Ken is at the library, so start with いいえ."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よくわかります！ありがとうございます。",
+                    "kana": "よくわかります！ありがとうございます。",
+                    "romaji": "yokuwakarimasu！arigatougozaimasu。",
+                    "translation": "I understand well! Thank you."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "ここは大学、ユキさんは図書館、ケンさんは教室ですね。",
+                    "kana": "ここはだいがく、ゆきさんはとしょかん、けんさんはきょうしつですね。",
+                    "romaji": "kokohadaigaku、yukisanhatoshokan、kensanhakyoushitsudesune。",
+                    "translation": "Here is the university, Yuki is at the library, and Ken is in the classroom, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Maria's recap:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。間違いじゃありません。",
+                    "kana": "はい、そうです。まちがいじゃありません。",
+                    "romaji": "hai、soudesu。machigaijaarimasen。",
+                    "translation": "Yes, that is right. No mistakes.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_a",
+                    "feedback": "Natural use of 間違いじゃありません.",
+                    "branch_label": "Confirm accuracy"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、そうです。どうぞよろしくお願いします。",
+                    "kana": "はい、そうです。どうぞよろしくおねがいします。",
+                    "romaji": "hai、soudesu。douzoyoroshikuonegaishimasu。",
+                    "translation": "Yes, that is right. Pleased to help you / see you around.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_b",
+                    "feedback": "Polite and welcoming.",
+                    "branch_label": "Warm polite"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、違います。",
+                    "kana": "いいえ、ちがいます。",
+                    "romaji": "iie、chigaimasu。",
+                    "translation": "No, that is wrong.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Maria summarized every location accurately."
+                  }
+                ]
+              },
+              "t10_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！じゃあ、また！",
+                    "kana": "ありがとうございます！じゃあ、また！",
+                    "romaji": "arigatougozaimasu！jaa、mata！",
+                    "translation": "Thank you! See you soon!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Wrap up warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、また！",
+                    "kana": "はい、また！",
+                    "romaji": "hai、mata！",
+                    "translation": "Yes, see you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_casual",
+                    "feedback": "Friendly natural farewell."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "それは車です。",
+                    "kana": "それはくるまです。",
+                    "romaji": "sorehakurumadesu。",
+                    "translation": "That is a car.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Reply to Maria's goodbye instead."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "本当ですか。",
+                    "kana": "ほんとうですか。",
+                    "romaji": "hontoudesuka。",
+                    "translation": "Really?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "She is just saying goodbye."
+                  }
+                ]
+              },
+              "t10_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "こちらこそ、よろしくお願いします。しつれいします。",
+                    "kana": "こちらこそ、よろしくおねがいします。しつれいします。",
+                    "romaji": "kochirakoso、yoroshikuonegaishimasu。shitsureishimasu。",
+                    "translation": "Likewise, thank you. Excuse me."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、しつれいします。",
+                    "kana": "はい、しつれいします。",
+                    "romaji": "hai、shitsureishimasu。",
+                    "translation": "Yes, excuse me / goodbye.",
+                    "quality": "correct",
+                    "next_turn_id": "end_polite",
+                    "feedback": "Natural polite farewell."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ここはどこですか。",
+                    "kana": "ここはどこですか。",
+                    "romaji": "kokohadokodesuka。",
+                    "translation": "Where is this?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "The campus tour is finished — close politely."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "誰のですか。",
+                    "kana": "だれのですか。",
+                    "romaji": "darenodesuka。",
+                    "translation": "Whose is it?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Reply to her farewell."
+                  }
+                ]
+              },
+              "end_casual": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "また！",
+                    "kana": "また！",
+                    "romaji": "mata！",
+                    "translation": "See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You kept ここ・そこ・あそこ perspective straight!"
+                "end_summary": "You guided Maria around the university, library, and classrooms using ここ/そこ/あそこ."
               },
-              "end_b": {
+              "end_polite": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。ありがとうございます。",
-                    "kana": "ああ、そうですか。ありがとうございます。",
-                    "romaji": "aa、soudesuka。arigatougozaimasu。",
-                    "translation": "Oh, I see. Thanks!"
+                    "text": "じゃあ、また！",
+                    "kana": "じゃあ、また！",
+                    "romaji": "jaa、mata！",
+                    "translation": "Well then, see you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Clear campus directions with polite corrections."
+                "end_summary": "You gave Maria a clear, polite campus tour and corrected every mix-up smoothly."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "A new student messages you asking where campus places are.",
+          "grammar_explanation": "New student Maria texts you for directions around campus using ここ, そこ, あそこ, and どこ.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -466,7 +1473,7 @@
     {
       "lesson_id": "LES-N5-10-L3",
       "lesson_number": 3,
-      "title": "Jobs & Companies",
+      "title": "Checking Jobs, Majors & Affiliations",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -475,13 +1482,13 @@
         {
           "screen_id": "SCR-N5-10-L3-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Jobs & Companies",
+          "prompt": "Checking Jobs, Majors & Affiliations",
           "conversation_chat": {
             "chat_id": "CHAT-N5-10-03",
-            "topic": "Jobs & Companies",
-            "scenario": "You're catching up with Lisa about where everyone works.",
-            "partner_name": "Lisa",
-            "partner_avatar": "L",
+            "topic": "Checking Jobs, Majors & Affiliations",
+            "scenario": "Ken texts you to confirm your friends' jobs, majors, and university affiliations.",
+            "partner_name": "Ken",
+            "partner_avatar": "K",
             "partner_role": "Friend",
             "start_turn_id": "t1",
             "turns": {
@@ -489,174 +1496,652 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "スミスさんは銀行員ですか。",
-                    "kana": "すみすさんはぎんこういんですか。",
-                    "romaji": "sumisusanhaginkouindesuka。",
-                    "translation": "Is Smith a bank employee?"
+                    "text": "こんにちは、ケンです。",
+                    "kana": "こんにちは、けんです。",
+                    "romaji": "konnichiha、kendesu。",
+                    "translation": "Hello, it is Ken."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "すみません、トムさんは会社員ですか。",
+                    "kana": "すみません、とむさんはかいしゃいんですか。",
+                    "romaji": "sumimasen、tomusanhakaishaindesuka。",
+                    "translation": "Excuse me, is Tom a company employee?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — Smith is a company employee (not a bank employee):",
+                "prompt": "Clarify Tom is a bank employee, not a company employee:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、銀行員じゃありません。会社員です。",
-                    "kana": "いいえ、ぎんこういんじゃありません。かいしゃいんです。",
-                    "romaji": "iie、ginkouinjaarimasen。kaishaindesu。",
-                    "translation": "No, not a bank employee. A company employee.",
+                    "text": "いいえ、違います。銀行員です。",
+                    "kana": "いいえ、ちがいます。ぎんこういんです。",
+                    "romaji": "iie、chigaimasu。ginkouindesu。",
+                    "translation": "No, that is wrong. He is a bank employee.",
                     "quality": "correct",
-                    "next_turn_id": "t2_mo",
-                    "feedback": "じゃありません is the natural everyday spoken form of ではありません.",
-                    "branch_label": "Conversational じゃ"
+                    "next_turn_id": "t2_bank",
+                    "feedback": "Crisp correction using 違います.",
+                    "branch_label": "Use 違います"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、銀行員ではありません。会社員です。",
-                    "kana": "いいえ、ぎんこういんではありません。かいしゃいんです。",
-                    "romaji": "iie、ginkouindehaarimasen。kaishaindesu。",
-                    "translation": "No, not a bank employee. A company employee.",
+                    "text": "いいえ、会社員じゃありません。銀行員です。",
+                    "kana": "いいえ、かいしゃいんじゃありません。ぎんこういんです。",
+                    "romaji": "iie、kaishainjaarimasen。ginkouindesu。",
+                    "translation": "No, he is not a company employee. He is a bank employee.",
                     "quality": "correct",
-                    "next_turn_id": "t2_formal",
-                    "feedback": "ではありません sounds slightly more formal and polished.",
-                    "branch_label": "Polite では"
+                    "next_turn_id": "t2_ja",
+                    "feedback": "Conversational polite denial with じゃありません.",
+                    "branch_label": "Use じゃありません"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、会社員ではありません。",
-                    "kana": "いいえ、かいしゃいんではありません。",
-                    "romaji": "iie、kaishaindehaarimasen。",
-                    "translation": "No, not a company employee.",
+                    "text": "はい、銀行員です。",
+                    "kana": "はい、ぎんこういんです。",
+                    "romaji": "hai、ginkouindesu。",
+                    "translation": "Yes, he is a bank employee.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "This denies the wrong job — deny 銀行員 instead."
+                    "feedback": "Ken asked if Tom is a company employee, so start with いいえ."
                   }
                 ]
               },
-              "t2_mo": {
+              "t2_bank": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ケンさんは会社員ですか。",
-                    "kana": "けんさんはかいしゃいんですか。",
-                    "romaji": "kensanhakaishaindesuka。",
-                    "translation": "Is Ken a company employee?"
+                    "text": "本当ですか。リサさんも銀行員ですか。",
+                    "kana": "ほんとうですか。りささんもぎんこういんですか。",
+                    "romaji": "hontoudesuka。risasanmoginkouindesuka。",
+                    "translation": "Really? Is Lisa also a bank employee?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — Ken is a company employee too:",
+                "prompt": "Confirm that Lisa is also a bank employee:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、ケンさんも会社員です。",
-                    "kana": "はい、けんさんもかいしゃいんです。",
-                    "romaji": "hai、kensanmokaishaindesu。",
-                    "translation": "Yes, Ken is a company employee too.",
+                    "text": "はい、リサさんも銀行員です。",
+                    "kana": "はい、りささんもぎんこういんです。",
+                    "romaji": "hai、risasanmoginkouindesu。",
+                    "translation": "Yes, Lisa is also a bank employee.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean parallel inclusion using も.",
-                    "branch_label": "Additive も"
+                    "next_turn_id": "t3",
+                    "feedback": "Great additive parallelism with も!"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、そうです。ケンさんもです。",
-                    "kana": "はい、そうです。けんさんもです。",
-                    "romaji": "hai、soudesu。kensanmodesu。",
-                    "translation": "Yes, that's right. Ken is too.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Very natural conversational shortcut!",
-                    "branch_label": "Short echo"
+                    "text": "はい、リサさんはも銀行員です。",
+                    "kana": "はい、りささんはもぎんこういんです。",
+                    "romaji": "hai、risasanhamoginkouindesu。",
+                    "translation": "Yes, Lisa is also a bank employee.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never stack は and も together."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、ケンさんは会社員じゃありません。",
-                    "kana": "はい、けんさんはかいしゃいんじゃありません。",
-                    "romaji": "hai、kensanhakaishainjaarimasen。",
-                    "translation": "Yes, Ken is not a company employee.",
+                    "text": "いいえ、銀行員です。",
+                    "kana": "いいえ、ぎんこういんです。",
+                    "romaji": "iie、ginkouindesu。",
+                    "translation": "No, she is a bank employee.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "はい contradicts the negative ending."
+                    "feedback": "Use はい for an affirmative answer."
                   }
                 ]
               },
-              "t2_formal": {
+              "t2_ja": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。スミスさんは学生もじゃありませんね。",
-                    "kana": "ああ、そうですか。すみすさんはがくせいもじゃありませんね。",
-                    "romaji": "aa、soudesuka。sumisusanhagakuseimojaarimasenne。",
-                    "translation": "Oh, I see. Smith isn't a student either, right?"
+                    "text": "ああ、私の間違いですね。では、ジョンさんも会社員じゃありませんか。",
+                    "kana": "ああ、わたしのまちがいですね。では、じょんさんもかいしゃいんじゃありませんか。",
+                    "romaji": "aa、watashinomachigaidesune。deha、jonsanmokaishainjaarimasenka。",
+                    "translation": "Oh, my mistake, right? Then, is John also not a company employee?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Confirm that Smith is neither a bank employee nor a student:",
+                "prompt": "Confirm John is NOT a company employee either (he is a student):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、学生でもありません。",
-                    "kana": "はい、がくせいでもありません。",
-                    "romaji": "hai、gakuseidemoarimasen。",
-                    "translation": "Yes, not a student either.",
+                    "text": "はい、ジョンさんも会社員じゃありません。学生です。",
+                    "kana": "はい、じょんさんもかいしゃいんじゃありません。がくせいです。",
+                    "romaji": "hai、jonsanmokaishainjaarimasen。gakuseidesu。",
+                    "translation": "Yes, John is also not a company employee. He is a student.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "でもありません naturally extends a negative statement.",
-                    "branch_label": "Parallel negative"
+                    "next_turn_id": "t3",
+                    "feedback": "Negative parallelism with も + じゃありません!"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、学生じゃありません。",
-                    "kana": "はい、がくせいじゃありません。",
-                    "romaji": "hai、gakuseijaarimasen。",
-                    "translation": "Yes, not a student.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Simple and clear confirmation.",
-                    "branch_label": "Direct"
+                    "text": "いいえ、ジョンさんは会社員じゃありません。",
+                    "kana": "いいえ、じょんさんはかいしゃいんじゃありません。",
+                    "romaji": "iie、jonsanhakaishainjaarimasen。",
+                    "translation": "No, John is not a company employee.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "To agree with a negative confirmation ('also not, right?'), use はい."
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、学生ではありません。",
-                    "kana": "いいえ、がくせいではありません。",
-                    "romaji": "iie、gakuseidehaarimasen。",
-                    "translation": "No, he is not a student.",
+                    "text": "はい、ジョンさんは学生じゃありません。",
+                    "kana": "はい、じょんさんはがくせいじゃありません。",
+                    "romaji": "hai、jonsanhagakuseijaarimasen。",
+                    "translation": "Yes, John is not a student.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Confirming a negative question in Japanese uses はい (you're agreeing that it's true)."
+                    "feedback": "John is indeed a student."
                   }
                 ]
               },
-              "end_a": {
+              "t3": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。よくわかりました。",
-                    "kana": "ああ、そうですか。よくわかりました。",
-                    "romaji": "aa、soudesuka。yokuwakarimashita。",
-                    "translation": "Oh, I see. Got it!"
+                    "text": "なるほど。では、ジョンさんの専門は何ですか。",
+                    "kana": "なるほど。では、じょんさんのせんもんはなんですか。",
+                    "romaji": "naruhodo。deha、jonsannosenmonhanandesuka。",
+                    "translation": "I see. Then, what is John's major?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say John's major is Japanese:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ジョンさんの専門は日本語です。",
+                    "kana": "じょんさんのせんもんはにほんごです。",
+                    "romaji": "jonsannosenmonhanihongodesu。",
+                    "translation": "John's major is Japanese.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clear affiliation/possession with の."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ジョンさんは会社員です。",
+                    "kana": "じょんさんはかいしゃいんです。",
+                    "romaji": "jonsanhakaishaindesu。",
+                    "translation": "John is a company employee.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Ken asked about John's major (専門), not his job."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "専門は誰ですか。",
+                    "kana": "せんもんはだれですか。",
+                    "romaji": "senmonhadaredesuka。",
+                    "translation": "Who is the major?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 何 for asking what a major is, not 誰."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "日本語ですか。私の専門は英語です。",
+                    "kana": "にほんごですか。わたしのせんもんはえいごです。",
+                    "romaji": "nihongodesuka。watashinosenmonhaeigodesu。",
+                    "translation": "Japanese? My major is English."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "あなたの専門も英語ですか。",
+                    "kana": "あなたのせんもんもえいごですか。",
+                    "romaji": "anatanosenmonmoeigodesuka。",
+                    "translation": "Is your major also English?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Branch: say either yes (also English) or no (Japanese):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、私の専門も英語です。",
+                    "kana": "はい、わたしのせんもんもえいごです。",
+                    "romaji": "hai、watashinosenmonmoeigodesu。",
+                    "translation": "Yes, my major is also English.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_eng",
+                    "feedback": "Smooth use of も replacing は.",
+                    "branch_label": "Also English"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、違います。私の専門は日本語です。",
+                    "kana": "いいえ、ちがいます。わたしのせんもんはにほんごです。",
+                    "romaji": "iie、chigaimasu。watashinosenmonhanihongodesu。",
+                    "translation": "No, that is wrong. My major is Japanese.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_jp",
+                    "feedback": "Clear correction with 違います.",
+                    "branch_label": "Japanese instead"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、私の専門も英語です。",
+                    "kana": "いいえ、わたしのせんもんもえいごです。",
+                    "romaji": "iie、watashinosenmonmoeigodesu。",
+                    "translation": "No, my major is also English.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Pair はい with an affirmative match."
+                  }
+                ]
+              },
+              "t5_eng": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当ですか！英語の友達ですね。",
+                    "kana": "ほんとうですか！えいごのともだちですね。",
+                    "romaji": "hontoudesuka！eigonotomodachidesune。",
+                    "translation": "Really? We are English-major friends!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "では、アンナさんは銀行員ですか。会社員ですか。",
+                    "kana": "では、あんなさんはぎんこういんですか。かいしゃいんですか。",
+                    "romaji": "deha、annasanhaginkouindesuka。kaishaindesuka。",
+                    "translation": "Then, is Anna a bank employee? A company employee?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify Anna is a company employee:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "アンナさんは会社員です。",
+                    "kana": "あんなさんはかいしゃいんです。",
+                    "romaji": "annasanhakaishaindesu。",
+                    "translation": "Anna is a company employee.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Direct answer to an either/or question."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、そうです。",
+                    "kana": "はい、そうです。",
+                    "romaji": "hai、soudesu。",
+                    "translation": "Yes, that is right.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Do not use はい、そうです for an either/or choice."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "アンナさんの専門は車です。",
+                    "kana": "あんなさんのせんもんはくるまです。",
+                    "romaji": "annasannosenmonhakurumadesu。",
+                    "translation": "Anna's major is cars.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Ken asked about Anna's job."
+                  }
+                ]
+              },
+              "t5_jp": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。では、ユキさんの専門も日本語ですか。",
+                    "kana": "ああ、そうですか。では、ゆきさんのせんもんもにほんごですか。",
+                    "romaji": "aa、soudesuka。deha、yukisannosenmonmonihongodesuka。",
+                    "translation": "Oh, I see. Then, is Yuki's major also Japanese?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Yuki's major is NOT Japanese — it is English:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、日本語じゃありません。英語です。",
+                    "kana": "いいえ、にほんごじゃありません。えいごです。",
+                    "romaji": "iie、nihongojaarimasen。eigodesu。",
+                    "translation": "No, it is not Japanese. It is English.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Natural denial with じゃありません."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、英語です。",
+                    "kana": "はい、えいごです。",
+                    "romaji": "hai、eigodesu。",
+                    "translation": "Yes, it is English.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ since Ken asked 日本語ですか."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、そうです。",
+                    "kana": "はい、そうです。",
+                    "romaji": "hai、soudesu。",
+                    "translation": "Yes, that is right.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Yuki's major is English, not Japanese."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。エマさんは大学の友達ですか。",
+                    "kana": "わかりました。えまさんはだいがくのともだちですか。",
+                    "romaji": "wakarimashita。emasanhadaigakunotomodachidesuka。",
+                    "translation": "Got it. Is Emma a university friend?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Emma is a university friend:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。大学の友達です。",
+                    "kana": "はい、そうです。だいがくのともだちです。",
+                    "romaji": "hai、soudesu。daigakunotomodachidesu。",
+                    "translation": "Yes, that is right. She is a university friend.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Great use of の for affiliation."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、大学の友達です。",
+                    "kana": "いいえ、だいがくのともだちです。",
+                    "romaji": "iie、daigakunotomodachidesu。",
+                    "translation": "No, she is a university friend.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい for an affirmative confirmation."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "エマさんは銀行です。",
+                    "kana": "えまさんはぎんこうです。",
+                    "romaji": "emasanhaginkoudesu。",
+                    "translation": "Emma is a bank.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Careful — a person is 銀行員, not 銀行, and here she is a friend."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "では、マリアさんも大学の友達ですか。",
+                    "kana": "では、まりあさんもだいがくのともだちですか。",
+                    "romaji": "deha、mariasanmodaigakunotomodachidesuka。",
+                    "translation": "Then, is Maria also a university friend?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Maria is also a university friend:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、マリアさんも大学の友達です。",
+                    "kana": "はい、まりあさんもだいがくのともだちです。",
+                    "romaji": "hai、mariasanmodaigakunotomodachidesu。",
+                    "translation": "Yes, Maria is also a university friend.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean additive も."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、マリアさんはも大学の友達です。",
+                    "kana": "はい、まりあさんはもだいがくのともだちです。",
+                    "romaji": "hai、mariasanhamodaigakunotomodachidesu。",
+                    "translation": "Yes, Maria is also a university friend.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Do not stack は and も."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、銀行員じゃありません。",
+                    "kana": "いいえ、ぎんこういんじゃありません。",
+                    "romaji": "iie、ginkouinjaarimasen。",
+                    "translation": "No, she is not a bank employee.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Ken asked if she is a university friend."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、よくわかります。スミスさんは会社員ですか。",
+                    "kana": "ああ、よくわかります。すみすさんはかいしゃいんですか。",
+                    "romaji": "aa、yokuwakarimasu。sumisusanhakaishaindesuka。",
+                    "translation": "Oh, I understand well. Is Smith a company employee?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify Smith is a teacher, not a company employee:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、違います。大学の先生です。",
+                    "kana": "いいえ、ちがいます。だいがくのせんせいです。",
+                    "romaji": "iie、chigaimasu。daigakunosenseidesu。",
+                    "translation": "No, that is wrong. He is a university teacher.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Great correction with 違います + 大学の先生."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、会社員じゃありません。先生です。",
+                    "kana": "いいえ、かいしゃいんじゃありません。せんせいです。",
+                    "romaji": "iie、kaishainjaarimasen。senseidesu。",
+                    "translation": "No, he is not a company employee. He is a teacher.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean conversational denial."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、大学の先生です。",
+                    "kana": "はい、だいがくのせんせいです。",
+                    "romaji": "hai、daigakunosenseidesu。",
+                    "translation": "Yes, he is a university teacher.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ since Ken guessed 会社員."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当ですね！私の間違いです。",
+                    "kana": "ほんとうですね！わたしのまちがいです。",
+                    "romaji": "hontoudesune！watashinomachigaidesu。",
+                    "translation": "Really! My mistake."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "トムさんは銀行員ですね。",
+                    "kana": "とむさんはぎんこういんですね。",
+                    "romaji": "tomusanhaginkouindesune。",
+                    "translation": "Tom is a bank employee, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Tom is a bank employee and wrap up:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。ありがとうございます。",
+                    "kana": "はい、そうです。ありがとうございます。",
+                    "romaji": "hai、soudesu。arigatougozaimasu。",
+                    "translation": "Yes, that is right. Thank you.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_a",
+                    "feedback": "Clean confirmation.",
+                    "branch_label": "Confirm & thank"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、間違いじゃありません。",
+                    "kana": "はい、まちがいじゃありません。",
+                    "romaji": "hai、machigaijaarimasen。",
+                    "translation": "Yes, that is not a mistake.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_b",
+                    "feedback": "Natural playful callback to Ken's comment.",
+                    "branch_label": "Use 間違い"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、トムさんは銀行員です。",
+                    "kana": "いいえ、とむさんはぎんこういんです。",
+                    "romaji": "iie、tomusanhaginkouindesu。",
+                    "translation": "No, Tom is a bank employee.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい when confirming."
+                  }
+                ]
+              },
+              "t10_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "こちらこそ。じゃあ、また！",
+                    "kana": "こちらこそ。じゃあ、また！",
+                    "romaji": "kochirakoso。jaa、mata！",
+                    "translation": "Thank you too. See you later!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say goodbye warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、また！",
+                    "kana": "はい、また！",
+                    "romaji": "hai、mata！",
+                    "translation": "Yes, see you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_friendly",
+                    "feedback": "Friendly natural goodbye."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "専門は何ですか。",
+                    "kana": "せんもんはなんですか。",
+                    "romaji": "senmonhanandesuka。",
+                    "translation": "What is your major?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Ken is saying goodbye — reply warmly."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、違います。",
+                    "kana": "いいえ、ちがいます。",
+                    "romaji": "iie、chigaimasu。",
+                    "translation": "No, that is wrong.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Do not negate a farewell."
+                  }
+                ]
+              },
+              "t10_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかった！では、しつれいします。",
+                    "kana": "よかった！では、しつれいします。",
+                    "romaji": "yokatta！deha、shitsureishimasu。",
+                    "translation": "Great! Well then, excuse me."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、しつれいします。また。",
+                    "kana": "はい、しつれいします。また。",
+                    "romaji": "hai、shitsureishimasu。mata。",
+                    "translation": "Yes, excuse me. See you.",
+                    "quality": "correct",
+                    "next_turn_id": "end_polite",
+                    "feedback": "Clean polite farewell."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ここは銀行ですか。",
+                    "kana": "ここはぎんこうですか。",
+                    "romaji": "kokohaginkoudesuka。",
+                    "translation": "Is this the bank?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Wrap up politely instead of opening a new question."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "誰のですか。",
+                    "kana": "だれのですか。",
+                    "romaji": "darenodesuka。",
+                    "translation": "Whose is it?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Reply to Ken's farewell."
+                  }
+                ]
+              },
+              "end_friendly": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "また！",
+                    "kana": "また！",
+                    "romaji": "mata！",
+                    "translation": "See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You switched cleanly between では and じゃ negatives and も."
+                "end_summary": "You checked everyone's jobs, majors, and university affiliations with Ken using の and も."
               },
-              "end_b": {
+              "end_polite": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "じゃあ、また！",
+                    "kana": "じゃあ、また！",
+                    "romaji": "jaa、mata！",
+                    "translation": "Well then, see you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Short, authentic workplace replies!"
+                "end_summary": "You politely clarified every job and major mix-up with Ken."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "You're catching up with Lisa about where everyone works.",
+          "grammar_explanation": "Ken texts you to confirm your friends' jobs, majors, and university affiliations.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -682,9 +2167,9 @@
           "conversation_chat": {
             "chat_id": "CHAT-N5-10-04",
             "topic": "Whose Car Is That?",
-            "scenario": "Tom sees a car outside the university and texts you.",
-            "partner_name": "Tom",
-            "partner_avatar": "T",
+            "scenario": "John texts you wondering whose car is parked over there near the university.",
+            "partner_name": "John",
+            "partner_avatar": "J",
             "partner_role": "Friend",
             "start_turn_id": "t1",
             "turns": {
@@ -692,174 +2177,607 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "あの車は誰のですか。",
-                    "kana": "あのくるまはだれのですか。",
-                    "romaji": "anokurumahadarenodesuka。",
-                    "translation": "Who does that car over there belong to?"
+                    "text": "すみません、ジョンです。",
+                    "kana": "すみません、じょんです。",
+                    "romaji": "sumimasen、jondesu。",
+                    "translation": "Excuse me, it is John."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "あそこの車は誰の車ですか。",
+                    "kana": "あそこのくるまはだれのくるまですか。",
+                    "romaji": "asokonokurumahadarenokurumadesuka。",
+                    "translation": "Whose car is that car over there?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer that it is Tanaka's car:",
+                "prompt": "Respond that you think it is Tanaka-sensei's or ask which one:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "あの車は田中さんのです。",
-                    "kana": "あのくるまはたなかさんのです。",
-                    "romaji": "anokurumahatanakasannodesu。",
-                    "translation": "That car over there is Tanaka's.",
+                    "text": "あそこの車は田中先生のです。",
+                    "kana": "あそこのくるまはたなかせんせいのです。",
+                    "romaji": "asokonokurumahatanakasenseinodesu。",
+                    "translation": "The car over there is Tanaka-sensei's.",
                     "quality": "correct",
-                    "next_turn_id": "t2_uni",
-                    "feedback": "Uses の to avoid repeating 車.",
-                    "branch_label": "Pronoun の"
+                    "next_turn_id": "t2_tanaka",
+                    "feedback": "Clean possessive の phrase.",
+                    "branch_label": "Guess Tanaka-sensei"
                   },
                   {
                     "id": "o2",
-                    "text": "田中さんの車です。",
-                    "kana": "たなかさんのくるまです。",
-                    "romaji": "tanakasannokurumadesu。",
-                    "translation": "It's Tanaka's car.",
+                    "text": "どの車ですか。あれは友達の車です。",
+                    "kana": "どのくるまですか。あれはともだちのくるまです。",
+                    "romaji": "donokurumadesuka。arehatomodachinokurumadesu。",
+                    "translation": "Which car? That one over there is a friend's car.",
                     "quality": "correct",
-                    "next_turn_id": "t2_short",
-                    "feedback": "Direct and unambiguous ownership.",
-                    "branch_label": "Full phrase"
+                    "next_turn_id": "t2_friend",
+                    "feedback": "Natural clarification using どの + 友達の車.",
+                    "branch_label": "Say 友達の車"
                   },
                   {
                     "id": "o3",
-                    "text": "あの車は田中さんのではありません。",
-                    "kana": "あのくるまはたなかさんのではありません。",
-                    "romaji": "anokurumahatanakasannodehaarimasen。",
-                    "translation": "That car isn't Tanaka's.",
+                    "text": "あそこは誰ですか。",
+                    "kana": "あそこはだれですか。",
+                    "romaji": "asokohadaredesuka。",
+                    "translation": "Who is over there?",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Tom wants to know whose car it IS, and the prompt asks you to say it's Tanaka's."
+                    "feedback": "John asked whose car it is, not who is standing there."
                   }
                 ]
               },
-              "t2_uni": {
+              "t2_tanaka": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "田中さんは先生ですか。",
-                    "kana": "たなかさんはせんせいですか。",
-                    "romaji": "tanakasanhasenseidesuka。",
-                    "translation": "Is Tanaka a teacher?"
+                    "text": "本当ですか。スミス先生のじゃありませんか。",
+                    "kana": "ほんとうですか。すみすせんせいのじゃありませんか。",
+                    "romaji": "hontoudesuka。sumisusenseinojaarimasenka。",
+                    "translation": "Really? Isn't it Smith-sensei's?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Correct Tom — Tanaka isn't a teacher, he's a university student:",
+                "prompt": "Confirm it is NOT Smith-sensei's:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、先生じゃありません。大学の学生です。",
-                    "kana": "いいえ、せんせいじゃありません。だいがくのがくせいです。",
-                    "romaji": "iie、senseijaarimasen。daigakunogakuseidesu。",
-                    "translation": "No, not a teacher. A university student.",
+                    "text": "いいえ、スミス先生のじゃありません。",
+                    "kana": "いいえ、すみすせんせいのじゃありません。",
+                    "romaji": "iie、sumisusenseinojaarimasen。",
+                    "translation": "No, it is not Smith-sensei's.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Nice use of 大学の学生 (genitive affiliation).",
-                    "branch_label": "Natural じゃ"
+                    "next_turn_id": "t3",
+                    "feedback": "Clear conversational denial."
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、違います。大学の学生です。",
-                    "kana": "いいえ、ちがいます。だいがくのがくせいです。",
-                    "romaji": "iie、chigaimasu。daigakunogakuseidesu。",
-                    "translation": "No, that's wrong. A university student.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Direct correction followed by affiliation.",
-                    "branch_label": "Use 違います"
+                    "text": "はい、スミス先生のじゃありません。",
+                    "kana": "はい、すみすせんせいのじゃありません。",
+                    "romaji": "hai、sumisusenseinojaarimasen。",
+                    "translation": "Yes, it is not Smith-sensei's.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Wait — let's double-check: はい confirms a negative tag, OR clarify clearly: いいえ、違います is much clearer when correcting a guess."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、大学の学生です。",
-                    "kana": "はい、だいがくのがくせいです。",
-                    "romaji": "hai、daigakunogakuseidesu。",
-                    "translation": "Yes, a university student.",
+                    "text": "はい、スミス先生のです。",
+                    "kana": "はい、すみすせんせいのです。",
+                    "romaji": "hai、sumisusenseinodesu。",
+                    "translation": "Yes, it is Smith-sensei's.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Begin with いいえ since Tom guessed 'teacher.'"
+                    "feedback": "Stay consistent — you just said it is Tanaka-sensei's."
                   }
                 ]
               },
-              "t2_short": {
+              "t2_friend": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "本当ですか。",
-                    "kana": "ほんとうですか。",
-                    "romaji": "hontoudesuka。",
-                    "translation": "Really?"
+                    "text": "ああ、友達のですか。ここですか。",
+                    "kana": "ああ、ともだちのですか。ここですか。",
+                    "romaji": "aa、tomodachinodesuka。kokodesuka。",
+                    "translation": "Oh, a friend's? Here?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Confirm that it really is Tanaka's car:",
+                "prompt": "Clarify it is NOT near John — it is over there (あそこ):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、本当です。田中さんの車です。",
-                    "kana": "はい、ほんとうです。たなかさんのくるまです。",
-                    "romaji": "hai、hontoudesu。tanakasannokurumadesu。",
-                    "translation": "Yes, really. It's Tanaka's car.",
+                    "text": "いいえ、そこじゃありません。あそこです。",
+                    "kana": "いいえ、そこじゃありません。あそこです。",
+                    "romaji": "iie、sokojaarimasen。asokodesu。",
+                    "translation": "No, it is not there. It is over there.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Uses 本当です cleanly to confirm.",
-                    "branch_label": "Emphatic"
+                    "next_turn_id": "t3",
+                    "feedback": "Great switch from ここ to そこ + あそこ."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、そうです。",
-                    "kana": "はい、そうです。",
-                    "romaji": "hai、soudesu。",
-                    "translation": "Yes, that's right.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean, natural confirmation.",
-                    "branch_label": "Concise"
+                    "text": "はい、あそこです。",
+                    "kana": "はい、あそこです。",
+                    "romaji": "hai、asokodesu。",
+                    "translation": "Yes, it is over there.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "John asked ここですか, so deny with いいえ first."
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、間違いです。",
-                    "kana": "いいえ、まちがいです。",
-                    "romaji": "iie、machigaidesu。",
-                    "translation": "No, it's a mistake.",
+                    "text": "いいえ、誰のです。",
+                    "kana": "いいえ、だれのです。",
+                    "romaji": "iie、darenodesu。",
+                    "translation": "No, it is whose.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Confirm it IS true using はい."
+                    "feedback": "誰 cannot be used in a declarative statement."
                   }
                 ]
               },
-              "end_a": {
+              "t3": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか！ありがとうございます。",
-                    "kana": "ああ、そうですか！ありがとうございます。",
-                    "romaji": "aa、soudesuka！arigatougozaimasu。",
-                    "translation": "Oh, really! Thank you!"
+                    "text": "本当ですか。では、その車はあなたの車ですか。",
+                    "kana": "ほんとうですか。では、そのくるまはあなたのくるまですか。",
+                    "romaji": "hontoudesuka。deha、sonokurumahaanatanokurumadesuka。",
+                    "translation": "Really? Then, is that car your car?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify that it is NOT your car either:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、私のもじゃありません。",
+                    "kana": "いいえ、わたしのもじゃありません。",
+                    "romaji": "iie、watashinomojaarimasen。",
+                    "translation": "No, it is not mine either.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Nice denial showing it is not yours."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、私のです。",
+                    "kana": "はい、わたしのです。",
+                    "romaji": "hai、watashinodesu。",
+                    "translation": "Yes, it is mine.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You already ruled out owning that car."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "これはどこですか。",
+                    "kana": "これはどこですか。",
+                    "romaji": "korehadokodesuka。",
+                    "translation": "Where is this?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "John asked if the car is yours."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。ここは大学ですね。",
+                    "kana": "なるほど。ここはだいがくですね。",
+                    "romaji": "naruhodo。kokohadaigakudesune。",
+                    "translation": "I see. Here is the university, right?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "あそこの車は会社の車ですか。",
+                    "kana": "あそこのくるまはかいしゃのくるまですか。",
+                    "romaji": "asokonokurumahakaishanokurumadesuka。",
+                    "translation": "Is the car over there a company car?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify it is NOT a company car — it is a university car or friend's car:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、違います。会社のではありません。",
+                    "kana": "いいえ、ちがいます。かいしゃのではありません。",
+                    "romaji": "iie、chigaimasu。kaishanodehaarimasen。",
+                    "translation": "No, that is wrong. It is not the company's.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_a",
+                    "feedback": "Clear denial using 違います + じゃありません.",
+                    "branch_label": "Deny company"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、違います。友達の車です。",
+                    "kana": "いいえ、ちがいます。ともだちのくるまです。",
+                    "romaji": "iie、chigaimasu。tomodachinokurumadesu。",
+                    "translation": "No, that is wrong. It is a friend's car.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_b",
+                    "feedback": "Clear, natural correction.",
+                    "branch_label": "Claim friend's"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、会社の車です。",
+                    "kana": "はい、かいしゃのくるまです。",
+                    "romaji": "hai、kaishanokurumadesu。",
+                    "translation": "Yes, it is a company car.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "It is not a company car."
+                  }
+                ]
+              },
+              "t5_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当ですか。では、銀行の車ですか。",
+                    "kana": "ほんとうですか。では、ぎんこうのくるまですか。",
+                    "romaji": "hontoudesuka。deha、ginkounokurumadesuka。",
+                    "translation": "Really? Then, is it the bank's car?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say no — it is a friend's car:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、銀行のじゃありません。トムさんの車です。",
+                    "kana": "いいえ、ぎんこうのじゃありません。とむさんのくるまです。",
+                    "romaji": "iie、ginkounojaarimasen。tomusannokurumadesu。",
+                    "translation": "No, it is not the bank's. It is Tom's car.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Nice clear denial and owner."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、銀行の車です。",
+                    "kana": "はい、ぎんこうのくるまです。",
+                    "romaji": "hai、ginkounokurumadesu。",
+                    "translation": "Yes, it is the bank's car.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Stay consistent — it is Tom's car."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "銀行はここです。",
+                    "kana": "ぎんこうはここです。",
+                    "romaji": "ginkouhakokodesu。",
+                    "translation": "The bank is here.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "John asked whose car it is, not where the bank is."
+                  }
+                ]
+              },
+              "t5_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、友達のですか。トムさんの車ですか。",
+                    "kana": "ああ、ともだちのですか。とむさんのくるまですか。",
+                    "romaji": "aa、tomodachinodesuka。tomusannokurumadesuka。",
+                    "translation": "Oh, a friend's? Is it Tom's car?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm it is Tom's car:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。トムさんの車です。",
+                    "kana": "はい、そうです。とむさんのくるまです。",
+                    "romaji": "hai、soudesu。tomusannokurumadesu。",
+                    "translation": "Yes, that is right. It is Tom's car.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clear confirmation."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、トムさんのです。",
+                    "kana": "いいえ、とむさんのです。",
+                    "romaji": "iie、tomusannodesu。",
+                    "translation": "No, it is Tom's.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい when agreeing."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "誰が車ですか。",
+                    "kana": "だれがくるまですか。",
+                    "romaji": "daregakurumadesuka。",
+                    "translation": "Who is a car?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 誰の for ownership, not 誰が."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "トムさんは銀行員ですね。",
+                    "kana": "とむさんはぎんこういんですね。",
+                    "romaji": "tomusanhaginkouindesune。",
+                    "translation": "Tom is a bank employee, right?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "トムさんの車は高い車ですか。",
+                    "kana": "とむさんのくるまはたかいくるまですか。",
+                    "romaji": "tomusannokurumahatakaikurumadesuka。",
+                    "translation": "Is Tom's car an expensive car?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm it is not old — it is an expensive car:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。古い車じゃありません。",
+                    "kana": "はい、そうです。ふるいくるまじゃありません。",
+                    "romaji": "hai、soudesu。furuikurumajaarimasen。",
+                    "translation": "Yes, that is right. It is not an old car.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Nice pairing of affirmative + negative confirmation."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、銀行員です。",
+                    "kana": "いいえ、ぎんこういんです。",
+                    "romaji": "iie、ginkouindesu。",
+                    "translation": "No, he is a bank employee.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "John asked if the car is expensive."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "トムさんは車です。",
+                    "kana": "とむさんはくるまです。",
+                    "romaji": "tomusanhakurumadesu。",
+                    "translation": "Tom is a car.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You must include の: トムさんの車です."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。では、この傘はトムさんのですか。",
+                    "kana": "なるほど。では、このかさはとむさんのですか。",
+                    "romaji": "naruhodo。deha、konokasahatomusannodesuka。",
+                    "translation": "I see. Then, is this umbrella Tom's?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify that the umbrella is yours, not Tom's:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、違います。その傘は私のです。",
+                    "kana": "いいえ、ちがいます。そのかさはわたしのです。",
+                    "romaji": "iie、chigaimasu。sonokasahawatashinodesu。",
+                    "translation": "No, that is wrong. That umbrella is mine.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Nice switch from この to その + 私のです."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、私のです。トムさんの傘じゃありません。",
+                    "kana": "いいえ、わたしのです。とむさんのかさじゃありません。",
+                    "romaji": "iie、watashinodesu。tomusannokasajaarimasen。",
+                    "translation": "No, it is mine. It is not Tom's umbrella.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clear denial and claim."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、私のです。",
+                    "kana": "はい、わたしのです。",
+                    "romaji": "hai、watashinodesu。",
+                    "translation": "Yes, it is mine.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "John guessed Tom's, so start with いいえ."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あっ、また間違いです！",
+                    "kana": "あっ、またまちがいです！",
+                    "romaji": "a、matamachigaidesu！",
+                    "translation": "Oh, my mistake again!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "車はトムさんの、傘はあなたのですね。",
+                    "kana": "くるまはとむさんの、かさはあなたのですね。",
+                    "romaji": "kurumahatomusanno、kasahaanatanodesune。",
+                    "translation": "The car is Tom's, and the umbrella is yours, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm John's summary:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。間違いじゃありません。",
+                    "kana": "はい、そうです。まちがいじゃありません。",
+                    "romaji": "hai、soudesu。machigaijaarimasen。",
+                    "translation": "Yes, that is right. No mistake.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Natural playful confirmation."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、違います。",
+                    "kana": "いいえ、ちがいます。",
+                    "romaji": "iie、chigaimasu。",
+                    "translation": "No, that is wrong.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "John summarized accurately."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "車は誰のですか。",
+                    "kana": "くるまはだれのですか。",
+                    "romaji": "kurumahadarenodesuka。",
+                    "translation": "Whose is the car?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You just agreed the car is Tom's."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかった！トムさんは図書館ですか。",
+                    "kana": "よかった！とむさんはとしょかんですか。",
+                    "romaji": "yokatta！tomusanhatoshokandesuka。",
+                    "translation": "Great! Is Tom at the library?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify Tom is not at the library — he is at the bank:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、図書館じゃありません。銀行です。",
+                    "kana": "いいえ、としょかんじゃありません。ぎんこうです。",
+                    "romaji": "iie、toshokanjaarimasen。ginkoudesu。",
+                    "translation": "No, not at the library. He is at the bank.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean location correction."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、銀行です。",
+                    "kana": "はい、ぎんこうです。",
+                    "romaji": "hai、ginkoudesu。",
+                    "translation": "Yes, at the bank.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ since John guessed 図書館."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "図書館はトムさんのです。",
+                    "kana": "としょかんはとむさんのです。",
+                    "romaji": "toshokanhatomusannodesu。",
+                    "translation": "The library belongs to Tom.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "No need for の when saying where someone is."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！じゃあ、また。",
+                    "kana": "ありがとうございます！じゃあ、また。",
+                    "romaji": "arigatougozaimasu！jaa、mata。",
+                    "translation": "Thank you! Well then, see you."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose your sign-off:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、どういたしまして。また！",
+                    "kana": "はい、どういたしまして。また！",
+                    "romaji": "hai、douitashimashite。mata！",
+                    "translation": "Yes, you are welcome. See you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_warm",
+                    "feedback": "Natural warm closing.",
+                    "branch_label": "Friendly"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "こちらこそ、ありがとうございます。しつれいします。",
+                    "kana": "こちらこそ、ありがとうございます。しつれいします。",
+                    "romaji": "kochirakoso、arigatougozaimasu。shitsureishimasu。",
+                    "translation": "Thank you too. Excuse me / bye.",
+                    "quality": "correct",
+                    "next_turn_id": "end_polite",
+                    "feedback": "Polite closing.",
+                    "branch_label": "Polite"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "誰の車ですか。",
+                    "kana": "だれのくるまですか。",
+                    "romaji": "darenokurumadesuka。",
+                    "translation": "Whose car is it?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You already settled whose car it is."
+                  }
+                ]
+              },
+              "end_warm": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "また！",
+                    "kana": "また！",
+                    "romaji": "mata！",
+                    "translation": "See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You practiced ownership, affiliation, and 本当です!"
+                "end_summary": "You figured out whose car and umbrella were there with John using の, 違います, and じゃありません."
               },
-              "end_b": {
+              "end_polite": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。",
-                    "kana": "ああ、そうですか。",
-                    "romaji": "aa、soudesuka。",
-                    "translation": "Oh, I see."
+                    "text": "しつれいします！",
+                    "kana": "しつれいします！",
+                    "romaji": "shitsureishimasu！",
+                    "translation": "Bye!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Short and natural campus chat!"
+                "end_summary": "You clarified ownership and locations with John cleanly and politely."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Tom sees a car outside the university and texts you.",
+          "grammar_explanation": "John texts you wondering whose car is parked over there near the university.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -872,7 +2790,7 @@
     {
       "lesson_id": "LES-N5-10-L5",
       "lesson_number": 5,
-      "title": "Correcting a Mix-Up",
+      "title": "Correcting Study Notes",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -881,13 +2799,13 @@
         {
           "screen_id": "SCR-N5-10-L5-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Correcting a Mix-Up",
+          "prompt": "Correcting Study Notes",
           "conversation_chat": {
             "chat_id": "CHAT-N5-10-05",
-            "topic": "Correcting a Mix-Up",
-            "scenario": "Yuki mixes up whose dictionary belongs to whom and texts you.",
-            "partner_name": "Yuki",
-            "partner_avatar": "Y",
+            "topic": "Correcting Study Notes",
+            "scenario": "Lisa texts you to double-check mistakes in her class notes about names, majors, and belongings.",
+            "partner_name": "Lisa",
+            "partner_avatar": "L",
             "partner_role": "Classmate",
             "start_turn_id": "t1",
             "turns": {
@@ -895,174 +2813,614 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "これはケンさんの本ですね。",
-                    "kana": "これはけんさんのほんですね。",
-                    "romaji": "korehakensannohondesune。",
-                    "translation": "This is Ken's book, right?"
+                    "text": "すみません、リサです。",
+                    "kana": "すみません、りさです。",
+                    "romaji": "sumimasen、risadesu。",
+                    "translation": "Excuse me, it is Lisa."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "田中先生は英語の先生ですね。",
+                    "kana": "たなかせんせいはえいごのせんせいですね。",
+                    "romaji": "tanakasenseihaeigonosenseidesune。",
+                    "translation": "Tanaka-sensei is an English teacher, right?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Actually, it's not Ken's — it's your friend's dictionary:",
+                "prompt": "Spot the mistake — Tanaka-sensei is a Japanese teacher:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、違います。それは友達の辞書です。",
-                    "kana": "いいえ、ちがいます。それはともだちのじしょです。",
-                    "romaji": "iie、chigaimasu。sorehatomodachinojishodesu。",
-                    "translation": "No, that's wrong. That is my friend's dictionary.",
+                    "text": "いいえ、違います。日本語の先生です。",
+                    "kana": "いいえ、ちがいます。にほんごのせんせいです。",
+                    "romaji": "iie、chigaimasu。nihongonosenseidesu。",
+                    "translation": "No, that is wrong. He is a Japanese teacher.",
                     "quality": "correct",
-                    "next_turn_id": "t2_friend",
-                    "feedback": "Corrects both the owner and the item politely.",
+                    "next_turn_id": "t2_chigai",
+                    "feedback": "Polite correction with 違います.",
                     "branch_label": "Use 違います"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、ケンさんの本じゃありません。友達のです。",
-                    "kana": "いいえ、けんさんのほんじゃありません。ともだちのです。",
-                    "romaji": "iie、kensannohonjaarimasen。tomodachinodesu。",
-                    "translation": "No, it's not Ken's book. It's my friend's.",
+                    "text": "いいえ、英語の先生じゃありません。日本語です。",
+                    "kana": "いいえ、えいごのせんせいじゃありません。にほんごです。",
+                    "romaji": "iie、eigonosenseijaarimasen。nihongodesu。",
+                    "translation": "No, he is not an English teacher. It is Japanese.",
                     "quality": "correct",
-                    "next_turn_id": "t2_short",
-                    "feedback": "Clean denial plus possessive pronoun 友達のです.",
-                    "branch_label": "Full negative"
+                    "next_turn_id": "t2_ja",
+                    "feedback": "Conversational denial with じゃありません.",
+                    "branch_label": "Use じゃありません"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、ケンさんの辞書です。",
-                    "kana": "はい、けんさんのじしょです。",
-                    "romaji": "hai、kensannojishodesu。",
-                    "translation": "Yes, it's Ken's dictionary.",
+                    "text": "はい、英語の先生です。",
+                    "kana": "はい、えいごのせんせいです。",
+                    "romaji": "hai、eigonosenseidesu。",
+                    "translation": "Yes, he is an English teacher.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "It belongs to your friend, not Ken — start with いいえ."
+                    "feedback": "Catch the mistake — Tanaka-sensei teaches Japanese."
                   }
                 ]
               },
-              "t2_friend": {
+              "t2_chigai": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、本当ですか。友達は学生ですか。",
-                    "kana": "ああ、ほんとうですか。ともだちはがくせいですか。",
-                    "romaji": "aa、hontoudesuka。tomodachihagakuseidesuka。",
-                    "translation": "Oh, really? Is your friend a student?"
+                    "text": "本当ですか。間違いです！",
+                    "kana": "ほんとうですか。まちがいです！",
+                    "romaji": "hontoudesuka。machigaidesu！",
+                    "translation": "Really? A mistake!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "では、スミス先生も日本語の先生ですか。",
+                    "kana": "では、すみすせんせいもにほんごのせんせいですか。",
+                    "romaji": "deha、sumisusenseimonihongonosenseidesuka。",
+                    "translation": "Then, is Smith-sensei also a Japanese teacher?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — your friend is a university student, not a bank employee:",
+                "prompt": "Clarify Smith-sensei is NOT a Japanese teacher — he is an English teacher:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、大学の学生です。",
-                    "kana": "はい、だいがくのがくせいです。",
-                    "romaji": "hai、daigakunogakuseidesu。",
-                    "translation": "Yes, a university student.",
+                    "text": "いいえ、違います。スミス先生は英語の先生です。",
+                    "kana": "いいえ、ちがいます。すみすせんせいはえいごのせんせいです。",
+                    "romaji": "iie、chigaimasu。sumisusenseihaeigonosenseidesu。",
+                    "translation": "No, that is wrong. Smith-sensei is an English teacher.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Uses の for school affiliation.",
-                    "branch_label": "Direct"
+                    "next_turn_id": "t3",
+                    "feedback": "Clear contrast between the two teachers."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、そうです。銀行員じゃありません。",
-                    "kana": "はい、そうです。ぎんこういんじゃありません。",
-                    "romaji": "hai、soudesu。ginkouinjaarimasen。",
-                    "translation": "Yes, that's right. Not a bank employee.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Confirms and adds helpful contrast.",
-                    "branch_label": "Clarify"
+                    "text": "はい、英語の先生です。",
+                    "kana": "はい、えいごのせんせいです。",
+                    "romaji": "hai、eigonosenseidesu。",
+                    "translation": "Yes, he is an English teacher.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ because Lisa asked 日本語."
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、大学の学生です。",
-                    "kana": "いいえ、だいがくのがくせいです。",
-                    "romaji": "iie、daigakunogakuseidesu。",
-                    "translation": "No, a university student.",
+                    "text": "はい、スミス先生も日本語の先生です。",
+                    "kana": "はい、すみすせんせいもにほんごのせんせいです。",
+                    "romaji": "hai、sumisusenseimonihongonosenseidesu。",
+                    "translation": "Yes, Smith-sensei is also a Japanese teacher.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use はい when confirming that your friend IS a student."
+                    "feedback": "Smith-sensei is the English teacher."
                   }
                 ]
               },
-              "t2_short": {
+              "t2_ja": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "間違いですか。すみません。",
-                    "kana": "まちがいですか。すみません。",
-                    "romaji": "machigaidesuka。sumimasen。",
-                    "translation": "Was it a mistake? Excuse me / Sorry."
+                    "text": "あっ、また間違いですね。すみません。",
+                    "kana": "あっ、またまちがいですね。すみません。",
+                    "romaji": "a、matamachigaidesune。sumimasen。",
+                    "translation": "Oh, another mistake, right? Sorry."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "では、英語の先生はスミス先生ですか。",
+                    "kana": "では、えいごのせんせいはすみすせんせいですか。",
+                    "romaji": "deha、eigonosenseihasumisusenseidesuka。",
+                    "translation": "Then, is the English teacher Smith-sensei?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Reassure Yuki and say whose book it is (yours):",
+                "prompt": "Confirm Lisa got Smith-sensei right:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ。本は私のです。",
-                    "kana": "いいえ。ほんはわたしのです。",
-                    "romaji": "iie。honhawatashinodesu。",
-                    "translation": "No (no problem). The book is mine.",
+                    "text": "はい、そうです。スミス先生です。",
+                    "kana": "はい、そうです。すみすせんせいです。",
+                    "romaji": "hai、soudesu。sumisusenseidesu。",
+                    "translation": "Yes, that is right. It is Smith-sensei.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Uses は to shift topic to the book and の for ownership.",
-                    "branch_label": "Topic 本は"
+                    "next_turn_id": "t3",
+                    "feedback": "Clear confirmation."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、私のです。ありがとうございます。",
-                    "kana": "はい、わたしのです。ありがとうございます。",
-                    "romaji": "hai、watashinodesu。arigatougozaimasu。",
-                    "translation": "Yes, it's mine. Thank you.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Polite and grateful closure.",
-                    "branch_label": "Warm"
+                    "text": "いいえ、違います。",
+                    "kana": "いいえ、ちがいます。",
+                    "romaji": "iie、chigaimasu。",
+                    "translation": "No, that is wrong.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Lisa got this one right!"
                   },
                   {
                     "id": "o3",
-                    "text": "私を本です。",
-                    "kana": "わたしをほんです。",
-                    "romaji": "watashiohondesu。",
-                    "translation": "I [wrong particle] am a book.",
+                    "text": "誰の専門ですか。",
+                    "kana": "だれのせんもんですか。",
+                    "romaji": "darenosenmondesuka。",
+                    "translation": "Whose major is it?",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Remember 私のです ('mine'), never を."
+                    "feedback": "Stay on the teacher confirmation."
                   }
                 ]
               },
-              "end_a": {
+              "t3": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。ありがとうございます。",
-                    "kana": "ああ、そうですか。ありがとうございます。",
-                    "romaji": "aa、soudesuka。arigatougozaimasu。",
-                    "translation": "Oh, I see. Thank you!"
+                    "text": "ああ、よくわかります。エマさんは会社員ですね。",
+                    "kana": "ああ、よくわかります。えまさんはかいしゃいんですね。",
+                    "romaji": "aa、yokuwakarimasu。emasanhakaishaindesune。",
+                    "translation": "Oh, I understand well. Emma is a company employee, right?"
                   }
                 ],
-                "is_end": true,
-                "end_summary": "You cleared up the mix-up politely and naturally!"
+                "is_end": false,
+                "prompt": "Correct the mistake — Emma is a student:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、会社員じゃありません。学生です。",
+                    "kana": "いいえ、かいしゃいんじゃありません。がくせいです。",
+                    "romaji": "iie、kaishainjaarimasen。gakuseidesu。",
+                    "translation": "No, she is not a company employee. She is a student.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean conversational denial."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、違います。大学の学生です。",
+                    "kana": "いいえ、ちがいます。だいがくのがくせいです。",
+                    "romaji": "iie、chigaimasu。daigakunogakuseidesu。",
+                    "translation": "No, that is wrong. She is a university student.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Nice use of 大学の学生."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、会社員です。",
+                    "kana": "はい、かいしゃいんです。",
+                    "romaji": "hai、kaishaindesu。",
+                    "translation": "Yes, she is a company employee.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Catch the mistake — Emma is a student."
+                  }
+                ]
               },
-              "end_b": {
+              "t4": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "はい、わかりました。",
-                    "kana": "はい、わかりました。",
-                    "romaji": "hai、wakarimashita。",
-                    "translation": "Yes, got it."
+                    "text": "本当ですか。ケンさんも学生ですね。",
+                    "kana": "ほんとうですか。けんさんもがくせいですね。",
+                    "romaji": "hontoudesuka。kensanmogakuseidesune。",
+                    "translation": "Really? Ken is also a student, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Ken is also a student:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ケンさんも学生です。",
+                    "kana": "はい、けんさんもがくせいです。",
+                    "romaji": "hai、kensanmogakuseidesu。",
+                    "translation": "Yes, Ken is also a student.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean additive も."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、ケンさんはも学生です。",
+                    "kana": "はい、けんさんはもがくせいです。",
+                    "romaji": "hai、kensanhamogakuseidesu。",
+                    "translation": "Yes, Ken is also a student.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "も replaces は — do not stack はも."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、学生です。",
+                    "kana": "いいえ、がくせいです。",
+                    "romaji": "iie、gakuseidesu。",
+                    "translation": "No, he is a student.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい when agreeing."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかった！この英語の本はケンさんのですね。",
+                    "kana": "よかった！このえいごのほんはけんさんのですね。",
+                    "romaji": "yokatta！konoeigonohonhakensannodesune。",
+                    "translation": "Great! This English book is Ken's, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose to correct it as Yuki's or Anna's:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、違います。ユキさんのです。",
+                    "kana": "いいえ、ちがいます。ゆきさんのです。",
+                    "romaji": "iie、chigaimasu。yukisannodesu。",
+                    "translation": "No, that is wrong. It is Yuki's.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_yuki",
+                    "feedback": "Natural correction with 違います.",
+                    "branch_label": "Say Yuki's"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、ケンさんのじゃありません。アンナさんのです。",
+                    "kana": "いいえ、けんさんのじゃありません。あんなさんのです。",
+                    "romaji": "iie、kensannojaarimasen。annasannodesu。",
+                    "translation": "No, it is not Ken's. It is Anna's.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_anna",
+                    "feedback": "Polite denial with じゃありません.",
+                    "branch_label": "Say Anna's"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、ユキさんのです。",
+                    "kana": "はい、ゆきさんのです。",
+                    "romaji": "hai、yukisannodesu。",
+                    "translation": "Yes, it is Yuki's.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Lisa guessed Ken's, so start with いいえ."
+                  }
+                ]
+              },
+              "t6_yuki": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、ユキさんの本ですか。ユキさんの専門は英語ですか。",
+                    "kana": "ああ、ゆきさんのほんですか。ゆきさんのせんもんはえいごですか。",
+                    "romaji": "aa、yukisannohondesuka。yukisannosenmonhaeigodesuka。",
+                    "translation": "Oh, Yuki's book? Is Yuki's major English?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Yuki's major is English:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。英語です。",
+                    "kana": "はい、そうです。えいごです。",
+                    "romaji": "hai、soudesu。eigodesu。",
+                    "translation": "Yes, that is right. It is English.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean confirmation."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、英語です。",
+                    "kana": "いいえ、えいごです。",
+                    "romaji": "iie、eigodesu。",
+                    "translation": "No, it is English.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Pair はい with an affirmative match."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ユキさんはどこですか。",
+                    "kana": "ゆきさんはどこですか。",
+                    "romaji": "yukisanhadokodesuka。",
+                    "translation": "Where is Yuki?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Lisa asked about Yuki's major."
+                  }
+                ]
+              },
+              "t6_anna": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "アンナさんのですか。では、アンナさんは銀行員ですか。",
+                    "kana": "あんなさんのですか。では、あんなさんはぎんこういんですか。",
+                    "romaji": "annasannodesuka。deha、annasanhaginkouindesuka。",
+                    "translation": "Anna's? Then, is Anna a bank employee?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify Anna is a company employee, not a bank employee:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、違います。会社員です。",
+                    "kana": "いいえ、ちがいます。かいしゃいんです。",
+                    "romaji": "iie、chigaimasu。kaishaindesu。",
+                    "translation": "No, that is wrong. She is a company employee.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Crisp correction."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、会社員です。",
+                    "kana": "はい、かいしゃいんです。",
+                    "romaji": "hai、kaishaindesu。",
+                    "translation": "Yes, she is a company employee.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ since Lisa asked 銀行員."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "アンナさんは銀行です。",
+                    "kana": "あんなさんはぎんこうです。",
+                    "romaji": "annasanhaginkoudesu。",
+                    "translation": "Anna is a bank.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 銀行員 for a person's job, not 銀行."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あっ、ここも間違いですね。すみません。",
+                    "kana": "あっ、ここもまちがいですね。すみません。",
+                    "romaji": "a、kokomomachigaidesune。sumimasen。",
+                    "translation": "Oh, this spot is also a mistake, right? Sorry."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "では、図書館はどこですか。あそこですか。",
+                    "kana": "では、としょかんはどこですか。あそこですか。",
+                    "romaji": "deha、toshokanhadokodesuka。asokodesuka。",
+                    "translation": "Then, where is the library? Over there?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm the library is over there:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、あそこです。",
+                    "kana": "はい、あそこです。",
+                    "romaji": "hai、asokodesu。",
+                    "translation": "Yes, it is over there.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clear location confirmation."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、あれです。",
+                    "kana": "はい、あれです。",
+                    "romaji": "hai、aredesu。",
+                    "translation": "Yes, it is that object.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use あそこ for locations, not あれ."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、あそこです。",
+                    "kana": "いいえ、あそこです。",
+                    "romaji": "iie、asokodesu。",
+                    "translation": "No, it is over there.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Match はい with an affirmative answer."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当ですか。もう間違いじゃありませんか。",
+                    "kana": "ほんとうですか。もうまちがいじゃありませんか。",
+                    "romaji": "hontoudesuka。moumachigaijaarimasenka。",
+                    "translation": "Really? Is it no longer a mistake?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reassure Lisa her notes are correct now:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、間違いじゃありません。そうです。",
+                    "kana": "はい、まちがいじゃありません。そうです。",
+                    "romaji": "hai、machigaijaarimasen。soudesu。",
+                    "translation": "Yes, no mistake. Yes, that is right.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Warm reassurance using taught vocabulary."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、間違いじゃありません。",
+                    "kana": "いいえ、まちがいじゃありません。",
+                    "romaji": "iie、machigaijaarimasen。",
+                    "translation": "No, it is not a mistake.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Also natural when replying to 'is it a mistake?'."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、間違いです。",
+                    "kana": "はい、まちがいです。",
+                    "romaji": "hai、machigaidesu。",
+                    "translation": "Yes, it is a mistake.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You just confirmed the notes are correct."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当にありがとうございます。",
+                    "kana": "ほんとうにありがとうございます。",
+                    "romaji": "hontouniarigatougozaimasu。",
+                    "translation": "Thank you so much!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "では、この時計は私のですか。",
+                    "kana": "では、このとけいはわたしのですか。",
+                    "romaji": "deha、konotokeihawatashinodesuka。",
+                    "translation": "Then, is this watch mine?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm that yes, the watch is Lisa's:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、その時計はリサさんのです。",
+                    "kana": "はい、そのとけいはりささんのです。",
+                    "romaji": "hai、sonotokeiharisasannodesu。",
+                    "translation": "Yes, that watch is yours, Lisa.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Great switch from この to その + possessive の."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、リサさんのです。",
+                    "kana": "いいえ、りささんのです。",
+                    "romaji": "iie、risasannodesu。",
+                    "translation": "No, it is yours, Lisa.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい when confirming."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "この時計は誰ですか。",
+                    "kana": "このとけいはだれですか。",
+                    "romaji": "konotokeihadaredesuka。",
+                    "translation": "Who is this watch?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Confirm ownership with の."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかった。ありがとうございます。じゃあ、また！",
+                    "kana": "よかった。ありがとうございます。じゃあ、また！",
+                    "romaji": "yokatta。arigatougozaimasu。jaa、mata！",
+                    "translation": "Great. Thank you. See you later!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose your closing reply:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "どういたしまして。また！",
+                    "kana": "どういたしまして。また！",
+                    "romaji": "douitashimashite。mata！",
+                    "translation": "You are welcome. See you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_friendly",
+                    "feedback": "Warm natural closing.",
+                    "branch_label": "Friendly"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "こちらこそ、ありがとうございます。しつれいします。",
+                    "kana": "こちらこそ、ありがとうございます。しつれいします。",
+                    "romaji": "kochirakoso、arigatougozaimasu。shitsureishimasu。",
+                    "translation": "Thank you too. Excuse me.",
+                    "quality": "correct",
+                    "next_turn_id": "end_polite",
+                    "feedback": "Polite closing.",
+                    "branch_label": "Polite"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、違います。",
+                    "kana": "いいえ、ちがいます。",
+                    "romaji": "iie、chigaimasu。",
+                    "translation": "No, that is wrong.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Do not negate a friendly farewell."
+                  }
+                ]
+              },
+              "end_friendly": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "また！",
+                    "kana": "また！",
+                    "romaji": "mata！",
+                    "translation": "See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Clean ownership and negative deixis practice!"
+                "end_summary": "You helped Lisa catch and fix every mistake in her study notes using 違います, じゃありません, and の."
+              },
+              "end_polite": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "しつれいします！",
+                    "kana": "しつれいします！",
+                    "romaji": "shitsureishimasu！",
+                    "translation": "Excuse me / bye!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You politely reviewed and verified Lisa's notes from start to finish."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Yuki mixes up whose dictionary belongs to whom and texts you.",
+          "grammar_explanation": "Lisa texts you to double-check mistakes in her class notes about names, majors, and belongings.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {

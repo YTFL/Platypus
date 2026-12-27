@@ -27,7 +27,7 @@
     "N5-NODE-44"
   ],
   "pacing": {
-    "pedagogical_focus": "5 branching chats synthesizing Nodes 01-44: full 4-cell い-adjective matrix, irregular いい, あまり+neg, and noun modification.",
+    "pedagogical_focus": "5 extended single-topic branching chats (11 turns each) synthesizing Nodes 01-44: full 4-cell い-adjective matrix, irregular いい, あまり+neg, とても, and direct noun modification.",
     "estimated_completion_minutes": 20,
     "base_xp_reward": 200,
     "mastery_threshold_reps": 15,
@@ -43,8 +43,8 @@
     "rule_id": "GR-N5-45",
     "name": "Conversation Lab: Reviews, Weather & Prices",
     "syntax_pattern": "[〜い] です / [〜くない] です / [〜かった] です / [〜くなかった] です",
-    "explanation": "Zero new vocabulary or kanji. 5 branching chats strictly limited to Nodes 01-44.",
-    "particle_mechanics": "Tests irregular いい → よくない/よかった/よくなかった and mandatory あまり + negative pairing."
+    "explanation": "Zero new vocabulary or kanji. 5 extended 11-turn branching chats strictly limited to Nodes 01-44.",
+    "particle_mechanics": "Tests irregular いい → よくない/よかった/よくなかった, mandatory あまり + negative pairing, and zero の before nouns."
   },
   "core_vocabulary": [],
   "unlocked_kanji_variants": [],
@@ -60,7 +60,7 @@
     {
       "lesson_id": "LES-N5-45-L1",
       "lesson_number": 1,
-      "title": "Restaurant Review",
+      "title": "New Restaurant Review",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -69,11 +69,11 @@
         {
           "screen_id": "SCR-N5-45-L1-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Restaurant Review",
+          "prompt": "New Restaurant Review",
           "conversation_chat": {
             "chat_id": "CHAT-N5-45-01",
-            "topic": "Restaurant Review",
-            "scenario": "Maria asks how the new restaurant was last night.",
+            "topic": "New Restaurant Review",
+            "scenario": "Maria texts asking for a detailed review of the new restaurant you tried last night.",
             "partner_name": "Maria",
             "partner_avatar": "M",
             "partner_role": "Friend",
@@ -83,140 +83,718 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "新しいレストランはどうでしたか。",
-                    "kana": "あたらしいれすとらんはどうでしたか。",
-                    "romaji": "atarashiiresutoranhadoudeshitaka。",
-                    "translation": "How was the new restaurant?"
-                  }
-                ],
-                "is_end": false,
-                "prompt": "Say it was delicious and cheap (or not very expensive):",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "美味しかったです。安かったです。",
-                    "kana": "おいしかったです。やすかったです。",
-                    "romaji": "oishikattadesu。yasukattadesu。",
-                    "translation": "It was delicious. It was cheap.",
-                    "quality": "correct",
-                    "next_turn_id": "t2_good",
-                    "feedback": "Drops い and adds かったです for past い-adjectives!",
-                    "branch_label": "Past かった"
+                    "text": "おはよう！",
+                    "kana": "おはよう！",
+                    "romaji": "ohayou！",
+                    "translation": "Morning!"
                   },
-                  {
-                    "id": "o2",
-                    "text": "あまり高くなかったです。",
-                    "kana": "あまりたかくなかったです。",
-                    "romaji": "amaritakakunakattadesu。",
-                    "translation": "It wasn't very expensive.",
-                    "quality": "correct",
-                    "next_turn_id": "t2_neg",
-                    "feedback": "あまり pairs cleanly with past negative 〜くなかったです.",
-                    "branch_label": "あまり + neg"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "美味しいでした。",
-                    "kana": "おいしいでした。",
-                    "romaji": "oishiideshita。",
-                    "translation": "Invalid い-adj past form.",
-                    "quality": "wrong",
-                    "next_turn_id": null,
-                    "feedback": "Never say 美味しいでした — conjugate to 美味しかったです!"
-                  }
-                ]
-              },
-              "t2_good": {
-                "messages": [
                   {
                     "sender": "partner",
-                    "text": "よかったですね！店は広かったですか。",
-                    "kana": "よかったですね！みせはひろかったですか。",
-                    "romaji": "yokattadesune！misehahirokattadesuka。",
-                    "translation": "Nice! Was the shop spacious?"
+                    "text": "昨日、新しいレストランへ行きましたか。",
+                    "kana": "きのう、あたらしいれすとらんへいきましたか。",
+                    "romaji": "kinou、atarashiiresutoranheikimashitaka。",
+                    "translation": "Did you go to the new restaurant yesterday?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — it wasn't spacious, it was small:",
+                "prompt": "Confirm and give a first impression using past い-adjectives:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、広くなかったです。小さかったです。",
-                    "kana": "いいえ、ひろくなかったです。ちいさかったです。",
-                    "romaji": "iie、hirokunakattadesu。chiisakattadesu。",
-                    "translation": "No, it wasn't spacious. It was small.",
-                    "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Both past-negative and past-affirmative い-adj forms accurate.",
-                    "branch_label": "Full contrast"
-                  },
-                  {
-                    "id": "o2",
-                    "text": "いいえ、あまり広くなかったです。",
-                    "kana": "いいえ、あまりひろくなかったです。",
-                    "romaji": "iie、amarihirokunakattadesu。",
-                    "translation": "No, it wasn't very spacious.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural polite softening using あまり.",
-                    "branch_label": "Soft negative"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "いいえ、広くないでした。",
-                    "kana": "いいえ、ひろくないでした。",
-                    "romaji": "iie、hirokunaideshita。",
-                    "translation": "Invalid form.",
-                    "quality": "wrong",
-                    "next_turn_id": null,
-                    "feedback": "Use 広くなかったです (drop い → くなかったです)."
-                  }
-                ]
-              },
-              "t2_neg": {
-                "messages": [
-                  {
-                    "sender": "partner",
-                    "text": "肉は美味しかったですか。",
-                    "kana": "にくはおいしかったですか。",
-                    "romaji": "nikuhaoishikattadesuka。",
-                    "translation": "Was the meat delicious?"
-                  }
-                ],
-                "is_end": false,
-                "prompt": "Yes — it was very good (use irregular いい → よかったです!):",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "はい、とてもよかったです。",
-                    "kana": "はい、とてもよかったです。",
-                    "romaji": "hai、totemoyokattadesu。",
-                    "translation": "Yes, it was very good.",
-                    "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "いい always conjugates from the よ- stem: よかったです!",
-                    "branch_label": "Irregular よかった"
-                  },
-                  {
-                    "id": "o2",
                     "text": "はい、美味しかったです。",
                     "kana": "はい、おいしかったです。",
                     "romaji": "hai、oishikattadesu。",
                     "translation": "Yes, it was delicious.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean past い-adjective.",
-                    "branch_label": "Direct"
+                    "next_turn_id": "t2a",
+                    "feedback": "Past affirmative い-adj: drop い → かったです!",
+                    "branch_label": "Delicious"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、でもあまり美味しくなかったです。",
+                    "kana": "はい、でもあまりおいしくなかったです。",
+                    "romaji": "hai、demoamarioishikunakattadesu。",
+                    "translation": "Yes, but it wasn't very delicious.",
+                    "quality": "correct",
+                    "next_turn_id": "t2b",
+                    "feedback": "あまり pairs cleanly with past negative 〜くなかったです.",
+                    "branch_label": "Not very good"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、いかったです。",
-                    "kana": "はい、いかったです。",
-                    "romaji": "hai、ikattadesu。",
-                    "translation": "Wrong conjugation of いい.",
+                    "text": "はい、美味しいでした。",
+                    "kana": "はい、おいしいでした。",
+                    "romaji": "hai、oishiideshita。",
+                    "translation": "Invalid past い-adj form.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "いい is irregular — always say よかったです, never いかったです."
+                    "feedback": "Never say 美味しいでした — always conjugate to 美味しかったです!"
+                  }
+                ]
+              },
+              "t2a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかったですね！肉や魚はどうでしたか。",
+                    "kana": "よかったですね！にくやさかなはどうでしたか。",
+                    "romaji": "yokattadesune！nikuyasakanahadoudeshitaka。",
+                    "translation": "Nice! How were the meat and fish?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Review the meat or fish using past い-adjectives:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "肉はとても美味しかったです。",
+                    "kana": "にくはとてもおいしかったです。",
+                    "romaji": "nikuhatotemooishikattadesu。",
+                    "translation": "The meat was very delicious.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "とても amplifies affirmative い-adjectives.",
+                    "branch_label": "Very tasty"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "魚はよかったです。",
+                    "kana": "さかなはよかったです。",
+                    "romaji": "sakanahayokattadesu。",
+                    "translation": "The fish was good.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "いい always conjugates from the よ- stem: よかったです!",
+                    "branch_label": "Irregular よかった"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "魚はいかったです。",
+                    "kana": "さかなはいかったです。",
+                    "romaji": "sakanahaikattadesu。",
+                    "translation": "Invalid conjugation of いい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never say いかったです — use よかったです!"
+                  }
+                ]
+              },
+              "t2b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか。スープやサラダはどうでしたか。",
+                    "kana": "そうですか。すーぷやさらだはどうでしたか。",
+                    "romaji": "soudesuka。suーpuyasaradahadoudeshitaka。",
+                    "translation": "Oh, really. How were the soup and salad?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give an honest review using past い-adjective forms:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "スープはあまりよくなかったです。",
+                    "kana": "すーぷはあまりよくなかったです。",
+                    "romaji": "suーpuhaamariyokunakattadesu。",
+                    "translation": "The soup wasn't very good.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Irregular past negative of いい is よくなかったです!",
+                    "branch_label": "Not very good"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "サラダはつめたくて美味しかったです。",
+                    "kana": "さらだはつめたくておいしかったです。",
+                    "romaji": "saradahatsumetakuteoishikattadesu。",
+                    "translation": "Wrong: invalid combined past form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use two clean sentences (冷たかったです。美味しかったです。) since て-form is later."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "サラダは美味しかったです。",
+                    "kana": "さらだはおいしかったです。",
+                    "romaji": "saradahaoishikattadesu。",
+                    "translation": "The salad was delicious.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Clean past い-adjective.",
+                    "branch_label": "Good salad"
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ねだんはどうでしたか。高かったですか。",
+                    "kana": "ねだんはどうでしたか。たかかったですか。",
+                    "romaji": "nedanhadoudeshitaka。takakattadesuka。",
+                    "translation": "How was the price? Was it expensive?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer about the price with past い-adjective forms:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、あまり高くなかったです。安かったです。",
+                    "kana": "いいえ、あまりたかくなかったです。やすかったです。",
+                    "romaji": "iie、amaritakakunakattadesu。yasukattadesu。",
+                    "translation": "No, it wasn't very expensive. It was cheap.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Exact pairing of あまり + 高くなかった and 安かった.",
+                    "branch_label": "Not pricey"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、少し高かったです。",
+                    "kana": "はい、すこしたかかったです。",
+                    "romaji": "hai、sukoshitakakattadesu。",
+                    "translation": "Yes, it was a little expensive.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean past affirmative い-adjective.",
+                    "branch_label": "A bit pricey"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、高くないでした。",
+                    "kana": "いいえ、たかくないでした。",
+                    "romaji": "iie、takakunaideshita。",
+                    "translation": "Invalid past negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop い → くなかったです (高くなかったです)."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "一人いくらでしたか。",
+                    "kana": "ひとりいくらでしたか。",
+                    "romaji": "hitoriikuradeshitaka。",
+                    "translation": "How much was it per person?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give the price using past copula でした:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "千五百円でした。",
+                    "kana": "せんごひゃくえんでした。",
+                    "romaji": "sengohyakuendeshita。",
+                    "translation": "It was 1,500 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t5a",
+                    "feedback": "Clean price + past copula でした.",
+                    "branch_label": "1,500 yen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "三千二百円でした。",
+                    "kana": "さんぜんにひゃくえんでした。",
+                    "romaji": "sanzennihyakuendeshita。",
+                    "translation": "It was 3,200 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t5b",
+                    "feedback": "Notice voicing: 三千 = sanzen.",
+                    "branch_label": "3,200 yen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "千五百円かったです。",
+                    "kana": "せんごひゃくえんかったです。",
+                    "romaji": "sengohyakuenkattadesu。",
+                    "translation": "Adds かった to a noun.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Only い-adjectives take かった; nouns/prices take でした!"
+                  }
+                ]
+              },
+              "t5a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "安かったですね！店は広かったですか。",
+                    "kana": "やすかったですね！みせはひろかったですか。",
+                    "romaji": "yasukattadesune！misehahirokattadesuka。",
+                    "translation": "That was cheap! Was the shop spacious?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Contrast 広い and 狭い in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、広くなかったです。狭かったです。",
+                    "kana": "いいえ、ひろくなかったです。せまかったです。",
+                    "romaji": "iie、hirokunakattadesu。semakattadesu。",
+                    "translation": "No, it wasn't spacious. It was cramped.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Great pair of 広くなかった and 狭かった.",
+                    "branch_label": "Small/cozy"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、とても広かったです。",
+                    "kana": "はい、とてもひろかったです。",
+                    "romaji": "hai、totemohirokattadesu。",
+                    "translation": "Yes, it was very spacious.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean とても + past affirmative.",
+                    "branch_label": "Spacious"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、あまり広かったです。",
+                    "kana": "いいえ、あまりひろかったです。",
+                    "romaji": "iie、amarihirokattadesu。",
+                    "translation": "あまり needs a negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always pair あまり with a negative ending."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "少し高いですね。部屋は大きかったですか。",
+                    "kana": "すこしたかいですね。へやはおおきかったですか。",
+                    "romaji": "sukoshitakaidesune。heyahaookikattadesuka。",
+                    "translation": "A bit expensive. Was the room big?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using past 大きい / 小さい:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、大きかったです。広かったです。",
+                    "kana": "はい、おおきかったです。ひろかったです。",
+                    "romaji": "hai、ookikattadesu。hirokattadesu。",
+                    "translation": "Yes, it was big and spacious.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Accurate past affirmative forms.",
+                    "branch_label": "Big room"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、大きくなかったです。小さかったです。",
+                    "kana": "いいえ、おおきくなかったです。ちいさかったです。",
+                    "romaji": "iie、ookikunakattadesu。chiisakattadesu。",
+                    "translation": "No, it wasn't big. It was small.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean past-negative + past-affirmative contrast.",
+                    "branch_label": "Small room"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、大きないでした。",
+                    "kana": "はい、だいきないでした。",
+                    "romaji": "hai、daikinaideshita。",
+                    "translation": "Invalid form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 大きかったです (aff) or 大きくなかったです (neg)."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "駅から遠かったですか。",
+                    "kana": "えきからとおかったですか。",
+                    "romaji": "ekikaratookattadesuka。",
+                    "translation": "Was it far from the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with 遠い / 近い in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、遠くなかったです。近かったです。",
+                    "kana": "いいえ、とおくなかったです。ちかかったです。",
+                    "romaji": "iie、tookunakattadesu。chikakattadesu。",
+                    "translation": "No, it wasn't far. It was close.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Great pair of 遠くなかった and 近かった.",
+                    "branch_label": "Close"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、少し遠かったです。",
+                    "kana": "はい、すこしとおかったです。",
+                    "romaji": "hai、sukoshitookattadesu。",
+                    "translation": "Yes, it was a little far.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean past affirmative い-adjective.",
+                    "branch_label": "A bit far"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、遠くなかったです。",
+                    "kana": "はい、とおくなかったです。",
+                    "romaji": "hai、tookunakattadesu。",
+                    "translation": "Contradicts はい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Pair いいえ with 遠くなかったです, or はい with 遠かったです."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "待ち時間は長かったですか。",
+                    "kana": "まちじかんはながかったですか。",
+                    "romaji": "machijikanhanagakattadesuka。",
+                    "translation": "Was the wait time long?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Use 長い / 短い in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、長くなかったです。短かったです。",
+                    "kana": "いいえ、ながくなかったです。みじかかったです。",
+                    "romaji": "iie、nagakunakattadesu。mijikakattadesu。",
+                    "translation": "No, it wasn't long. It was short.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "Great contrast of 長くなかった and 短かった.",
+                    "branch_label": "Short wait"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、とても長かったです。",
+                    "kana": "はい、とてもながかったです。",
+                    "romaji": "hai、totemonagakattadesu。",
+                    "translation": "Yes, it was very long.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "Clean とても + past affirmative.",
+                    "branch_label": "Long wait"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、長かったです。",
+                    "kana": "いいえ、ながかったです。",
+                    "romaji": "iie、nagakattadesu。",
+                    "translation": "No, it was long (contradicts いいえ!).",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Pair いいえ with 長くなかったです / 短かったです, or はい with 長かったです."
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "短かったですか。よかったですね！",
+                    "kana": "みじかかったですか。よかったですね！",
+                    "romaji": "mijikakattadesuka。yokattadesune！",
+                    "translation": "Short wait! Nice!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "人は多かったですか。",
+                    "kana": "ひとはたかったですか。",
+                    "romaji": "hitohatakattadesuka。",
+                    "translation": "Were there many people?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with 多い / 少ない in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、多くなかったです。少なかったです。",
+                    "kana": "いいえ、たくなかったです。しょうなかったです。",
+                    "romaji": "iie、takunakattadesu。shounakattadesu。",
+                    "translation": "No, there weren't many. It was few.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Accurate past forms of 多い and 少ない.",
+                    "branch_label": "Quiet crowd"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、多かったです。",
+                    "kana": "はい、たかったです。",
+                    "romaji": "hai、takattadesu。",
+                    "translation": "Yes, there were a lot.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean past affirmative form.",
+                    "branch_label": "Crowded"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、多いでした。",
+                    "kana": "いいえ、おおいでした。",
+                    "romaji": "iie、ooideshita。",
+                    "translation": "Invalid form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 多くなかったです or 多かったです."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "長かったですか。人は多かったですか。",
+                    "kana": "ながかったですか。ひとはたかったですか。",
+                    "romaji": "nagakattadesuka。hitohatakattadesuka。",
+                    "translation": "Long wait! Were there many people?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm there were lots of people in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、とても多かったです。",
+                    "kana": "はい、とてもたかったです。",
+                    "romaji": "hai、totemotakattadesu。",
+                    "translation": "Yes, there were very many.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "とても + past affirmative 多かったです.",
+                    "branch_label": "Very busy"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、多かったです。",
+                    "kana": "はい、たかったです。",
+                    "romaji": "hai、takattadesu。",
+                    "translation": "Yes, there were many.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean past い-adjective.",
+                    "branch_label": "Crowded"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、あまり多かったです。",
+                    "kana": "はい、あまりたかったです。",
+                    "romaji": "hai、amaritakattadesu。",
+                    "translation": "あまり needs negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use とても (not あまり) with affirmative adjectives."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "みせの人はどうでしたか。",
+                    "kana": "みせのひとはどうでしたか。",
+                    "romaji": "misenohitohadoudeshitaka。",
+                    "translation": "How was the restaurant staff?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe them as kind (優しい) in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "とても優しかったです。",
+                    "kana": "とてもやさしかったです。",
+                    "romaji": "totemoyasashikattadesu。",
+                    "translation": "They were very kind.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean とても + 優しかったです.",
+                    "branch_label": "Very kind"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あまり優しくなかったです。",
+                    "kana": "あまりやさしくなかったです。",
+                    "romaji": "amariyasashikunakattadesu。",
+                    "translation": "They weren't very kind.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "あまり + past negative 〜くなかったです.",
+                    "branch_label": "Not very kind"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "とても優しいでした。",
+                    "kana": "とてもやさしいでした。",
+                    "romaji": "totemoyasashiideshita。",
+                    "translation": "Invalid form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Conjugate to 優しかったです, never 優しいでした."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "またあの店へ行きますか。",
+                    "kana": "またあのみせへいきますか。",
+                    "romaji": "mataanomiseheikimasuka。",
+                    "translation": "Will you go to that shop again?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Decide whether you'll go again or not (use prenominal い-adj with NO の!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、いいレストランです。また行きます。",
+                    "kana": "はい、いいれすとらんです。またいきます。",
+                    "romaji": "hai、iiresutorandesu。mataikimasu。",
+                    "translation": "Yes, it's a good restaurant. I'll go again.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Before a noun, use いい directly with NO の!",
+                    "branch_label": "Go again"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、あまりよくないレストランです。",
+                    "kana": "いいえ、あまりよくないれすとらんです。",
+                    "romaji": "iie、amariyokunairesutorandesu。",
+                    "translation": "No, it's not a very good restaurant.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "Irregular negative よくない modifies nouns directly (no の!).",
+                    "branch_label": "Won't return"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、いいのレストランです。",
+                    "kana": "はい、いいのれすとらんです。",
+                    "romaji": "hai、iinoresutorandesu。",
+                    "translation": "Adds の after い-adj.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop の! い-adjectives attach directly before nouns."
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私も行きます！こんどの土曜日はどうですか。",
+                    "kana": "わたしもいきます！こんどのどようびはどうですか。",
+                    "romaji": "watashimoikimasu！kondonodoyoubihadoudesuka。",
+                    "translation": "I'll go too! How about this Saturday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Saturday with time に:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいですね！土曜日の午後六時に行きます。",
+                    "kana": "いいですね！どようびのごごろくじにいきます。",
+                    "romaji": "iidesune！doyoubinogogorokujiniikimasu。",
+                    "translation": "Sounds great! Let's go Saturday at 6:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean weekday + clock time に.",
+                    "branch_label": "Sat 6 PM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、土曜日に会います。",
+                    "kana": "はい、どようびにあいます。",
+                    "romaji": "hai、doyoubiniaimasu。",
+                    "translation": "Yes, let's meet on Saturday.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Specific weekday takes に.",
+                    "branch_label": "Saturday"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、土曜日に午後六時で行きます。",
+                    "kana": "はい、どようびにごごろくじでいきます。",
+                    "romaji": "hai、doyoubinigogorokujideikimasu。",
+                    "translation": "Uses で on clock time.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Clock times always take に, never で."
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。新しいレストランはほかにありますか。",
+                    "kana": "わかりました。あたらしいれすとらんはほかにありますか。",
+                    "romaji": "wakarimashita。atarashiiresutoranhahokaniarimasuka。",
+                    "translation": "Got it. Is there another new restaurant?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest a cheap and delicious shop:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅の近くに安いレストランがあります。",
+                    "kana": "えきのちかくにやすいれすとらんがあります。",
+                    "romaji": "ekinochikakuniyasuiresutorangaarimasu。",
+                    "translation": "There's a cheap restaurant near the station.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Direct prenominal 安い + noun + あります.",
+                    "branch_label": "Cheap spot"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいカレーの店があります。",
+                    "kana": "いいかれーのみせがあります。",
+                    "romaji": "iikareーnomisegaarimasu。",
+                    "translation": "There's a good curry shop.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean direct noun modification with いい.",
+                    "branch_label": "Curry shop"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "駅の近くに安いのレストランがあります。",
+                    "kana": "えきのちかくにやすいのれすとらんがあります。",
+                    "romaji": "ekinochikakuniyasuinoresutorangaarimasu。",
+                    "translation": "Adds の after 安い.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop の before the noun: 安いレストラン."
                   }
                 ]
               },
@@ -224,33 +802,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、いいですね！私も行きます。",
-                    "kana": "ああ、いいですね！わたしもいきます。",
-                    "romaji": "aa、iidesune！watashimoikimasu。",
-                    "translation": "Oh, nice! I'll go too."
+                    "text": "ありがとうございます！土曜日、楽しみです。",
+                    "kana": "ありがとうございます！どようび、らくしみです。",
+                    "romaji": "arigatougozaimasu！doyoubi、rakushimidesu。",
+                    "translation": "Thanks! Looking forward to Saturday!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You nailed all 4 forms of い-adjectives + irregular いい!"
+                "end_summary": "Full restaurant review! You nailed all 4 い-adjective tenses and direct noun modification."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "ありがとうございます！その店に行きます。",
+                    "kana": "ありがとうございます！そのみせにいきます。",
+                    "romaji": "arigatougozaimasu！sonomiseniikimasu。",
+                    "translation": "Thanks! I'll go to that shop."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Natural restaurant review!"
+                "end_summary": "Honest review with irregular いい (よかった / よくない / よくなかった) mastered!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Maria asks how the new restaurant was last night.",
+          "grammar_explanation": "Maria texts asking for a detailed review of the new restaurant you tried last night.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -263,7 +841,7 @@
     {
       "lesson_id": "LES-N5-45-L2",
       "lesson_number": 2,
-      "title": "Weather Small Talk",
+      "title": "Today's vs Yesterday's Weather",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -272,11 +850,11 @@
         {
           "screen_id": "SCR-N5-45-L2-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Weather Small Talk",
+          "prompt": "Today's vs Yesterday's Weather",
           "conversation_chat": {
             "chat_id": "CHAT-N5-45-02",
-            "topic": "Weather Small Talk",
-            "scenario": "Ken asks about today's weather and yesterday's weather.",
+            "topic": "Today's vs Yesterday's Weather",
+            "scenario": "Ken asks about today's weather, yesterday's weather, seasons, and plans for the afternoon.",
             "partner_name": "Ken",
             "partner_avatar": "K",
             "partner_role": "Friend",
@@ -286,6 +864,13 @@
                 "messages": [
                   {
                     "sender": "partner",
+                    "text": "おはようございます。",
+                    "kana": "おはようございます。",
+                    "romaji": "ohayougozaimasu。",
+                    "translation": "Good morning."
+                  },
+                  {
+                    "sender": "partner",
                     "text": "今日は暑いですか。",
                     "kana": "きょうはあついですか。",
                     "romaji": "kyouhaatsuidesuka。",
@@ -293,82 +878,82 @@
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — today isn't hot; it's cold:",
+                "prompt": "Answer about today's weather (non-past い-adj!):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、暑くないです。寒いです。",
-                    "kana": "いいえ、あつくないです。さむいです。",
-                    "romaji": "iie、atsukunaidesu。samuidesu。",
-                    "translation": "No, it's not hot. It's cold.",
+                    "text": "いいえ、あまり暑くないです。寒いです。",
+                    "kana": "いいえ、あまりあつくないです。さむいです。",
+                    "romaji": "iie、amariatsukunaidesu。samuidesu。",
+                    "translation": "No, it's not very hot. It's cold.",
                     "quality": "correct",
-                    "next_turn_id": "t2_cold",
-                    "feedback": "Clean 〜くないです negation.",
-                    "branch_label": "Negative + adj"
+                    "next_turn_id": "t2a",
+                    "feedback": "Exact pairing of あまり + non-past negative 〜くないです.",
+                    "branch_label": "Cold today"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、あまり暑くないです。",
-                    "kana": "いいえ、あまりあつくないです。",
-                    "romaji": "iie、amariatsukunaidesu。",
-                    "translation": "No, it's not very hot.",
+                    "text": "はい、とても暑いです。",
+                    "kana": "はい、とてもあついです。",
+                    "romaji": "hai、totemoatsuidesu。",
+                    "translation": "Yes, it's very hot.",
                     "quality": "correct",
-                    "next_turn_id": "t2_yest",
-                    "feedback": "Natural pairing of あまり + negative.",
-                    "branch_label": "With あまり"
+                    "next_turn_id": "t2b",
+                    "feedback": "Clean とても + non-past affirmative.",
+                    "branch_label": "Hot today"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、暑かったではない。",
-                    "kana": "いいえ、あつかったではない。",
-                    "romaji": "iie、atsukattadehanai。",
-                    "translation": "Wrong form.",
+                    "text": "いいえ、あまり暑くなかったです。",
+                    "kana": "いいえ、あまりあつくなかったです。",
+                    "romaji": "iie、amariatsukunakattadesu。",
+                    "translation": "Past tense for today.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Present negative of 暑い is 暑くないです."
+                    "feedback": "For today right now, use non-past 暑くないです."
                   }
                 ]
               },
-              "t2_cold": {
+              "t2a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "昨日の天気はよかったですか。",
-                    "kana": "きのうのてんきはよかったですか。",
-                    "romaji": "kinounotenkihayokattadesuka。",
-                    "translation": "Was yesterday's weather good?"
+                    "text": "寒いですか。昨日の天気はどうでしたか。",
+                    "kana": "さむいですか。きのうのてんきはどうでしたか。",
+                    "romaji": "samuidesuka。kinounotenkihadoudeshitaka。",
+                    "translation": "It's cold, huh. How was yesterday's weather?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — yesterday's weather wasn't good (irregular よくなかったです!):",
+                "prompt": "Use irregular いい in past tense (よかった / よくなかった):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、よくなかったです。",
-                    "kana": "いいえ、よくなかったです。",
-                    "romaji": "iie、yokunakattadesu。",
-                    "translation": "No, it wasn't good.",
+                    "text": "昨日はよくなかったです。",
+                    "kana": "きのうはよくなかったです。",
+                    "romaji": "kinouhayokunakattadesu。",
+                    "translation": "Yesterday wasn't good.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
+                    "next_turn_id": "t3",
                     "feedback": "Past negative of いい is always よくなかったです!",
-                    "branch_label": "Irregular よくなかった"
+                    "branch_label": "よくなかった"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、悪かったです。",
-                    "kana": "いいえ、わるかったです。",
-                    "romaji": "iie、warukattadesu。",
-                    "translation": "No, it was bad.",
+                    "text": "昨日は悪かったです。",
+                    "kana": "きのうはわるかったです。",
+                    "romaji": "kinouhawarukattadesu。",
+                    "translation": "Yesterday was bad.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural opposite adjective in past tense.",
-                    "branch_label": "Use 悪かった"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean past affirmative of 悪い.",
+                    "branch_label": "悪かった"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、いくなかったです。",
-                    "kana": "いいえ、いくなかったです。",
-                    "romaji": "iie、ikunakattadesu。",
+                    "text": "昨日はいくなかったです。",
+                    "kana": "きのうはいくなかったです。",
+                    "romaji": "kinouhaikunakattadesu。",
                     "translation": "Wrong stem for いい.",
                     "quality": "wrong",
                     "next_turn_id": null,
@@ -376,50 +961,621 @@
                   }
                 ]
               },
-              "t2_yest": {
+              "t2b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "昨日は寒かったですか。",
-                    "kana": "きのうはさむかったですか。",
-                    "romaji": "kinouhasamukattadesuka。",
-                    "translation": "Was it cold yesterday?"
+                    "text": "とても暑いですか！昨日も暑かったですか。",
+                    "kana": "とてもあついですか！きのうもあつかったですか。",
+                    "romaji": "totemoatsuidesuka！kinoumoatsukattadesuka。",
+                    "translation": "Very hot! Was it hot yesterday too?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes, it was very cold:",
+                "prompt": "Confirm or deny using past い-adjective forms:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、とても寒かったです。",
-                    "kana": "はい、とてもさむかったです。",
-                    "romaji": "hai、totemosamukattadesu。",
-                    "translation": "Yes, it was very cold.",
+                    "text": "はい、昨日もとても暑かったです。",
+                    "kana": "はい、きのうもとてもあつかったです。",
+                    "romaji": "hai、kinoumototemoatsukattadesu。",
+                    "translation": "Yes, it was very hot yesterday too.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "とても amplifies affirmative adjectives.",
-                    "branch_label": "Degree とても"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean past affirmative 暑かったです.",
+                    "branch_label": "Hot yesterday"
                   },
                   {
                     "id": "o2",
+                    "text": "いいえ、昨日はあまり暑くなかったです。",
+                    "kana": "いいえ、きのうはあまりあつくなかったです。",
+                    "romaji": "iie、kinouhaamariatsukunakattadesu。",
+                    "translation": "No, it wasn't very hot yesterday.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "あまり + past negative 〜くなかったです.",
+                    "branch_label": "Not hot"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、昨日は暑くないでした。",
+                    "kana": "いいえ、きのうはあつくないでした。",
+                    "romaji": "iie、kinouhaatsukunaideshita。",
+                    "translation": "Invalid form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 暑くなかったです (drop い → くなかったです)."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "昨日は雨でしたか。",
+                    "kana": "きのうはあめでしたか。",
+                    "romaji": "kinouhaamedeshitaka。",
+                    "translation": "Was it rainy yesterday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using past copula でした / ではありませんでした:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、雨ではありませんでした。",
+                    "kana": "いいえ、あめではありませんでした。",
+                    "romaji": "iie、amedehaarimasendeshita。",
+                    "translation": "No, it wasn't rainy.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Nouns take ではありませんでした in past negative!",
+                    "branch_label": "No rain"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、午前は雨でした。",
+                    "kana": "はい、ごぜんはあめでした。",
+                    "romaji": "hai、gozenhaamedeshita。",
+                    "translation": "Yes, it was rainy in the morning.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Past copula でした.",
+                    "branch_label": "Morning rain"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、雨くなかったです。",
+                    "kana": "いいえ、あめくなかったです。",
+                    "romaji": "iie、amekunakattadesu。",
+                    "translation": "Treats noun 雨 as an い-adj.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "雨 is a noun — use ではありませんでした, not くなかった!"
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今朝は寒かったですか。",
+                    "kana": "けさはさむかったですか。",
+                    "romaji": "kesahasamukattadesuka。",
+                    "translation": "Was it cold this morning?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with 寒かったです or 寒くなかったです:",
+                "options": [
+                  {
+                    "id": "o1",
                     "text": "はい、寒かったです。",
                     "kana": "はい、さむかったです。",
                     "romaji": "hai、samukattadesu。",
                     "translation": "Yes, it was cold.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean past い-adjective.",
-                    "branch_label": "Direct"
+                    "next_turn_id": "t5a",
+                    "feedback": "Clean past affirmative form.",
+                    "branch_label": "Cold AM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、寒くなかったです。",
+                    "kana": "いいえ、さむくなかったです。",
+                    "romaji": "iie、samukunakattadesu。",
+                    "translation": "No, it wasn't cold.",
+                    "quality": "correct",
+                    "next_turn_id": "t5b",
+                    "feedback": "Clean past negative form.",
+                    "branch_label": "Not cold AM"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、あまり寒かったです。",
-                    "kana": "はい、あまりさむかったです。",
-                    "romaji": "hai、amarisamukattadesu。",
-                    "translation": "あまり needs negative.",
+                    "text": "はい、寒いでした。",
+                    "kana": "はい、さむいでした。",
+                    "romaji": "hai、samuideshita。",
+                    "translation": "Invalid past い-adj.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always conjugate to 寒かったです."
+                  }
+                ]
+              },
+              "t5a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "冬は本当に寒いですね。",
+                    "kana": "ふゆはほんとうにさむいですね。",
+                    "romaji": "fuyuhahontounisamuidesune。",
+                    "translation": "Winter really is cold, isn't it."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "夏はどうですか。",
+                    "kana": "なつはどうですか。",
+                    "romaji": "natsuhadoudesuka。",
+                    "translation": "How about summer?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe summer with non-past い-adjectives:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "夏はとても暑いです。",
+                    "kana": "なつはとてもあついです。",
+                    "romaji": "natsuhatotemoatsuidesu。",
+                    "translation": "Summer is very hot.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean general truth in non-past とても暑いです.",
+                    "branch_label": "Very hot"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "夏は長いです。暑いです。",
+                    "kana": "なつはながいです。あついです。",
+                    "romaji": "natsuhanagaidesu。atsuidesu。",
+                    "translation": "Summer is long and hot.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Two crisp non-past い-adjectives.",
+                    "branch_label": "Long & hot"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "夏は暑かったです。",
+                    "kana": "なつはあつかったです。",
+                    "romaji": "natsuhaatsukattadesu。",
+                    "translation": "Uses past for a general truth.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use non-past 暑いです for general seasonal facts."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかったですね！夏と冬、夏は暑いですか。",
+                    "kana": "よかったですね！なつとふゆ、なつはあついですか。",
+                    "romaji": "yokattadesune！natsutofuyu、natsuhaatsuidesuka。",
+                    "translation": "Nice! Is summer hot?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm summer is hot (or say your room is cool):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、夏はとても暑いです。",
+                    "kana": "はい、なつはとてもあついです。",
+                    "romaji": "hai、natsuhatotemoatsuidesu。",
+                    "translation": "Yes, summer is very hot.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "とても amplifies affirmative adjectives.",
+                    "branch_label": "Hot summer"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、暑いですが、夜は寒くないです。",
+                    "kana": "はい、あついですが、よるはさむくないです。",
+                    "romaji": "hai、atsuidesuga、yoruhasamukunaidesu。",
+                    "translation": "Yes, it's hot, but nights aren't cold.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Nice contrast with non-past negative.",
+                    "branch_label": "Warm nights"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、あまり暑いです。",
+                    "kana": "はい、あまりあついです。",
+                    "romaji": "hai、amariatsuidesu。",
+                    "translation": "あまり requires negative.",
                     "quality": "wrong",
                     "next_turn_id": null,
                     "feedback": "Use とても (not あまり) with affirmative adjectives."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今日はコートを買いますか。",
+                    "kana": "きょうはこーとをかいますか。",
+                    "romaji": "kyouhakoーtookaimasuka。",
+                    "translation": "Will you buy a coat today?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe a coat directly with an い-adjective (NO の!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、新しいコートを買います。",
+                    "kana": "はい、あたらしいこーとをかいます。",
+                    "romaji": "hai、atarashiikoーtookaimasu。",
+                    "translation": "Yes, I'll buy a new coat.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Direct prenominal modification: 新しいコート.",
+                    "branch_label": "New coat"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、古いコートがあります。",
+                    "kana": "いいえ、ふるいこーとがあります。",
+                    "romaji": "iie、furuikoーtogaarimasu。",
+                    "translation": "No, I have an old coat.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Direct prenominal 古い + noun.",
+                    "branch_label": "Old coat"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、新しいのコートを買います。",
+                    "kana": "はい、あたらしいのこーとをかいます。",
+                    "romaji": "hai、atarashiinokoーtookaimasu。",
+                    "translation": "Adds の after 新しい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop の! い-adjectives attach directly before nouns."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今日の天気はいいですか。",
+                    "kana": "きょうのてんきはいいですか。",
+                    "romaji": "kyounotenkihaiidesuka。",
+                    "translation": "Is today's weather good?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer carefully using いい or よくないです:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、とてもいいです。",
+                    "kana": "はい、とてもいいです。",
+                    "romaji": "hai、totemoiidesu。",
+                    "translation": "Yes, it's very good.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "In non-past affirmative, always keep いい.",
+                    "branch_label": "Very good"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、あまりよくないです。",
+                    "kana": "いいえ、あまりよくないです。",
+                    "romaji": "iie、amariyokunaidesu。",
+                    "translation": "No, it's not very good.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "Irregular non-past negative of いい is よくないです!",
+                    "branch_label": "Not very good"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、いくないです。",
+                    "kana": "いいえ、いくないです。",
+                    "romaji": "iie、ikunaidesu。",
+                    "translation": "Wrong stem for いい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always say よくないです, never いくないです."
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！外は遠いですか。駅まで歩きますか。",
+                    "kana": "いいですね！そとはとおいですか。えきまであるきますか。",
+                    "romaji": "iidesune！sotohatooidesuka。ekimadearukimasuka。",
+                    "translation": "Nice! Will you walk to the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe the walk as close/short or far/long:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、駅は近いです。歩いて行きます。",
+                    "kana": "はい、えきはちかいです。あるいていきます。",
+                    "romaji": "hai、ekihachikaidesu。aruiteikimasu。",
+                    "translation": "Yes, the station is close. I'll walk.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean non-past 近い + 歩いて (no で!).",
+                    "branch_label": "Close walk"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、少し遠いです。バスで行きます。",
+                    "kana": "いいえ、すこしとおいです。ばすでいきます。",
+                    "romaji": "iie、sukoshitooidesu。basudeikimasu。",
+                    "translation": "No, it's a little far. I'll take the bus.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Combines 遠い and vehicle で.",
+                    "branch_label": "Take bus"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、駅は近くないです。",
+                    "kana": "はい、えきはちかくないです。",
+                    "romaji": "hai、ekihachikakunaidesu。",
+                    "translation": "Yes, the station is not close (contradicts はい!).",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい、近いです or いいえ、遠いです."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よくない天気ですね。家で何をしますか。",
+                    "kana": "よくないてんきですね。いえでなにをしますか。",
+                    "romaji": "yokunaitenkidesune。iedenanioshimasuka。",
+                    "translation": "Not good weather. What will you do at home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you'll watch a good movie or drink something cold:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いい映画を見ます。",
+                    "kana": "いいえいがをみます。",
+                    "romaji": "iieigaomimasu。",
+                    "translation": "I'll watch a good movie.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Before a noun, always use いい (いい映画)!",
+                    "branch_label": "Good movie"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "家で冷たいジュースを飲みます。",
+                    "kana": "いえでつめたいじゅーすをのみます。",
+                    "romaji": "iedetsumetaijuーsuonomimasu。",
+                    "translation": "I'll drink cold juice at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean direct noun modification 冷たいジュース.",
+                    "branch_label": "Cold juice"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "よく映画を見ます。",
+                    "kana": "よくえいがをみます。",
+                    "romaji": "yokueigaomimasu。",
+                    "translation": "Wrong form of いい before noun.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use いい (not よく) directly before a noun."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "明日の天気はどうですか。寒くないですか。",
+                    "kana": "あしたのてんきはどうですか。さむくないですか。",
+                    "romaji": "ashitanotenkihadoudesuka。samukunaidesuka。",
+                    "translation": "What about tomorrow's weather? Won't it be cold?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer in non-past for tomorrow:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "明日は寒くないです。",
+                    "kana": "あしたはさむくないです。",
+                    "romaji": "ashitahasamukunaidesu。",
+                    "translation": "Tomorrow won't be cold.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Zero に after 明日 + non-past negative 〜くないです.",
+                    "branch_label": "Not cold"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "明日は少し暑いです。",
+                    "kana": "あしたはすこしあついです。",
+                    "romaji": "ashitahasukoshiatsuidesu。",
+                    "translation": "Tomorrow will be a little hot.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Zero に after 明日 + non-past affirmative.",
+                    "branch_label": "A bit hot"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "明日は寒くなかったです。",
+                    "kana": "あしたはさむくなかったです。",
+                    "romaji": "ashitahasamukunakattadesu。",
+                    "translation": "Past tense for tomorrow.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use non-past 寒くないです for tomorrow."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "土曜日はいい天気ですね。公園へ行きますか。",
+                    "kana": "どようびはいいてんきですね。こうえんへいきますか。",
+                    "romaji": "doyoubihaiitenkidesune。kouenheikimasuka。",
+                    "translation": "Saturday has good weather! Will you go to the park?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Saturday's plan with day に:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、土曜日に行きます。",
+                    "kana": "はい、どようびにいきます。",
+                    "romaji": "hai、doyoubiniikimasu。",
+                    "translation": "Yes, I'll go on Saturday.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Specific weekday takes に.",
+                    "branch_label": "Go Sat"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、土曜日は少し忙しいです。",
+                    "kana": "いいえ、どようびはすこしいそがしいです。",
+                    "romaji": "iie、doyoubihasukoshiisogashiidesu。",
+                    "translation": "No, Saturday is a little busy.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "Natural non-past い-adjective reply.",
+                    "branch_label": "Busy Sat"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、土曜日にいきました。",
+                    "kana": "はい、どようびにいきました。",
+                    "romaji": "hai、doyoubiniikimashita。",
+                    "translation": "Past tense for upcoming Saturday.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use non-past 行きます."
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！何時に会いますか。",
+                    "kana": "いいですね！なんじにあいますか。",
+                    "romaji": "iidesune！nanjiniaimasuka。",
+                    "translation": "Nice! What time shall we meet?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give a meeting time with clock に:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後二時に会います。",
+                    "kana": "ごごにじにあいます。",
+                    "romaji": "gogonijiniaimasu。",
+                    "translation": "Let's meet at 2:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clock time takes に.",
+                    "branch_label": "2:00 PM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午前十時に会います。",
+                    "kana": "ごぜんじゅうじにあいます。",
+                    "romaji": "gozenjuujiniaimasu。",
+                    "translation": "Let's meet at 10:00 AM.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clock time takes に.",
+                    "branch_label": "10:00 AM"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午後二時で会います。",
+                    "kana": "ごごにじであいます。",
+                    "romaji": "gogonijideaimasu。",
+                    "translation": "Uses で instead of に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always use に with clock times."
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "忙しいですか。日曜日も忙しいですか。",
+                    "kana": "いそがしいですか。にちようびもいそがしいですか。",
+                    "romaji": "isogashiidesuka。nichiyoubimoisogashiidesuka。",
+                    "translation": "Busy? Are you busy on Sunday too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say Sunday isn't busy:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、日曜日は忙しくないです。",
+                    "kana": "いいえ、にちようびはいそがしくないです。",
+                    "romaji": "iie、nichiyoubihaisogashikunaidesu。",
+                    "translation": "No, Sunday isn't busy.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean non-past negative 〜くないです.",
+                    "branch_label": "Free Sunday"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、日曜日はあまり忙しくないです。",
+                    "kana": "いいえ、にちようびはあまりいそがしくないです。",
+                    "romaji": "iie、nichiyoubihaamariisogashikunaidesu。",
+                    "translation": "No, Sunday isn't very busy.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural pairing of あまり + 〜くないです.",
+                    "branch_label": "Soft neg"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、日曜日は忙しくなかったです。",
+                    "kana": "いいえ、にちようびはいそがしくなかったです。",
+                    "romaji": "iie、nichiyoubihaisogashikunakattadesu。",
+                    "translation": "Past tense for upcoming Sunday.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use non-past 忙しくないです."
                   }
                 ]
               },
@@ -427,33 +1583,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか！",
-                    "kana": "ああ、そうですか！",
-                    "romaji": "aa、soudesuka！",
-                    "translation": "Oh, I see!"
+                    "text": "ありがとうございます！土曜日、会います。",
+                    "kana": "ありがとうございます！どようび、あいます。",
+                    "romaji": "arigatougozaimasu！doyoubi、aimasu。",
+                    "translation": "Thanks! See you Saturday!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Irregular いい (よくない / よかった / よくなかった) mastered!"
+                "end_summary": "Weather chat complete — irregular いい (よくない/よかった/よくなかった) mastered!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "じゃあ、日曜日に会います！ありがとうございます。",
+                    "kana": "じゃあ、にちようびにあいます！ありがとうございます。",
+                    "romaji": "jaa、nichiyoubiniaimasu！arigatougozaimasu。",
+                    "translation": "Then see you Sunday! Thanks!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Smooth weather chat!"
+                "end_summary": "Clean tense switching across today, yesterday, and the weekend!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Ken asks about today's weather and yesterday's weather.",
+          "grammar_explanation": "Ken asks about today's weather, yesterday's weather, seasons, and plans for the afternoon.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -466,7 +1622,7 @@
     {
       "lesson_id": "LES-N5-45-L3",
       "lesson_number": 3,
-      "title": "Comparing Hotels",
+      "title": "Comparing Two Hotels",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -475,11 +1631,11 @@
         {
           "screen_id": "SCR-N5-45-L3-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Comparing Hotels",
+          "prompt": "Comparing Two Hotels",
           "conversation_chat": {
             "chat_id": "CHAT-N5-45-03",
-            "topic": "Comparing Hotels",
-            "scenario": "Lisa asks about the hotel near the station vs the old hotel.",
+            "topic": "Comparing Two Hotels",
+            "scenario": "Lisa asks you to describe a new hotel near the station and an old hotel by the river so you can choose one.",
             "partner_name": "Lisa",
             "partner_avatar": "L",
             "partner_role": "Travel buddy",
@@ -489,83 +1645,90 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "駅の近くのホテルはどうですか。",
-                    "kana": "えきのちかくのほてるはどうですか。",
-                    "romaji": "ekinochikakunohoteruhadoudesuka。",
-                    "translation": "How is the hotel near the station?"
+                    "text": "こんにちは！ホテルを二つ見ました。",
+                    "kana": "こんにちは！ほてるをふたつみました。",
+                    "romaji": "konnichiha！hoteruofutatsumimashita。",
+                    "translation": "Hi! I looked at two hotels."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "駅の近くのホテルは新しいですか。",
+                    "kana": "えきのちかくのほてるはあたらしいですか。",
+                    "romaji": "ekinochikakunohoteruhaatarashiidesuka。",
+                    "translation": "Is the hotel near the station new?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Describe it as new and close (or old and far):",
+                "prompt": "Describe the station hotel directly with い-adjectives:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "新しいホテルです。近いです。",
-                    "kana": "あたらしいほてるです。ちかいです。",
-                    "romaji": "atarashiihoterudesu。chikaidesu。",
-                    "translation": "It's a new hotel. It's close.",
+                    "text": "はい、新しいホテルです。",
+                    "kana": "はい、あたらしいほてるです。",
+                    "romaji": "hai、atarashiihoterudesu。",
+                    "translation": "Yes, it is a new hotel.",
                     "quality": "correct",
-                    "next_turn_id": "t2_new",
-                    "feedback": "い-adjectives modify nouns directly (no の!).",
-                    "branch_label": "Prenominal adj"
+                    "next_turn_id": "t2a",
+                    "feedback": "Prenominal い-adj attaches directly before ホテル (no の!).",
+                    "branch_label": "New hotel"
                   },
                   {
                     "id": "o2",
-                    "text": "古いですが、安いです。",
-                    "kana": "ふるいですが、やすいです。",
-                    "romaji": "furuidesuga、yasuidesu。",
-                    "translation": "It's old, but cheap.",
+                    "text": "いいえ、あまり新しくないです。",
+                    "kana": "いいえ、あまりあたらしくないです。",
+                    "romaji": "iie、amariatarashikunaidesu。",
+                    "translation": "No, it's not very new.",
                     "quality": "correct",
-                    "next_turn_id": "t2_old",
-                    "feedback": "Natural direct description.",
-                    "branch_label": "Old & cheap"
+                    "next_turn_id": "t2b",
+                    "feedback": "あまり pairs cleanly with 〜くないです.",
+                    "branch_label": "Not very new"
                   },
                   {
                     "id": "o3",
-                    "text": "新しいのホテルです。",
-                    "kana": "あたらしいのほてるです。",
-                    "romaji": "atarashiinohoterudesu。",
-                    "translation": "Adds の after い-adj.",
+                    "text": "はい、新しいのホテルです。",
+                    "kana": "はい、あたらしいのほてるです。",
+                    "romaji": "hai、atarashiinohoterudesu。",
+                    "translation": "Adds の after 新しい.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Drop の! い-adjectives attach directly before nouns: 新しいホテル."
+                    "feedback": "Drop の! い-adjectives modify nouns directly."
                   }
                 ]
               },
-              "t2_new": {
+              "t2a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "部屋は広いですか。",
-                    "kana": "へやはひろいですか。",
-                    "romaji": "heyahahiroidesuka。",
-                    "translation": "Is the room spacious?"
+                    "text": "新しいホテルですね！部屋は広いですか。",
+                    "kana": "あたらしいほてるですね！へやはひろいですか。",
+                    "romaji": "atarashiihoterudesune！heyahahiroidesuka。",
+                    "translation": "A new hotel! Is the room spacious?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes, it's spacious and very good:",
+                "prompt": "Answer about room size using 広い / 狭い:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、広いです。とてもいいです。",
-                    "kana": "はい、ひろいです。とてもいいです。",
-                    "romaji": "hai、hiroidesu。totemoiidesu。",
-                    "translation": "Yes, it's spacious. Very good.",
+                    "text": "はい、とても広いです。",
+                    "kana": "はい、とてもひろいです。",
+                    "romaji": "hai、totemohiroidesu。",
+                    "translation": "Yes, it is very spacious.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean pairing of い-adjectives.",
-                    "branch_label": "Affirmative"
+                    "next_turn_id": "t3",
+                    "feedback": "とても + non-past affirmative.",
+                    "branch_label": "Spacious"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、狭いですが、新しいです。",
-                    "kana": "いいえ、せまいですが、あたらしいです。",
-                    "romaji": "iie、semaidesuga、atarashiidesu。",
-                    "translation": "No, it's small, but it's new.",
+                    "text": "いいえ、少し狭いです。",
+                    "kana": "いいえ、すこしせまいです。",
+                    "romaji": "iie、sukoshisemaidesu。",
+                    "translation": "No, it is a little cramped.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural contrast.",
-                    "branch_label": "Honest review"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean non-past い-adjective.",
+                    "branch_label": "A bit small"
                   },
                   {
                     "id": "o3",
@@ -579,50 +1742,628 @@
                   }
                 ]
               },
-              "t2_old": {
+              "t2b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "駅は遠かったですか。",
-                    "kana": "えきはとおかったですか。",
-                    "romaji": "ekihatookattadesuka。",
-                    "translation": "Was the station far?"
+                    "text": "あまり新しくないですか。部屋は小さいですか。",
+                    "kana": "あまりあたらしくないですか。へやはちいさいですか。",
+                    "romaji": "amariatarashikunaidesuka。heyahachiisaidesuka。",
+                    "translation": "Not very new, huh. Is the room small?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — it wasn't far; it was close:",
+                "prompt": "Contrast 小さい and 大きい:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、遠くなかったです。近かったです。",
-                    "kana": "いいえ、とおくなかったです。ちかかったです。",
-                    "romaji": "iie、tookunakattadesu。chikakattadesu。",
-                    "translation": "No, it wasn't far. It was close.",
+                    "text": "いいえ、小さくないです。大きいです。",
+                    "kana": "いいえ、ちいさくないです。おおきいです。",
+                    "romaji": "iie、chiisakunaidesu。ookiidesu。",
+                    "translation": "No, it's not small. It's big.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean past-negative + past pair.",
-                    "branch_label": "Full contrast"
+                    "next_turn_id": "t3",
+                    "feedback": "Accurate negative + affirmative pair.",
+                    "branch_label": "Big room"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、近かったです。",
-                    "kana": "いいえ、ちかかったです。",
-                    "romaji": "iie、chikakattadesu。",
-                    "translation": "No, it was close.",
+                    "text": "はい、小さいです。",
+                    "kana": "はい、ちいさいです。",
+                    "romaji": "hai、chiisaidesu。",
+                    "translation": "Yes, it's small.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Short, accurate past adjective.",
-                    "branch_label": "Concise"
+                    "next_turn_id": "t3",
+                    "feedback": "Simple non-past い-adjective.",
+                    "branch_label": "Small room"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、遠くないでした。",
-                    "kana": "いいえ、とおくないでした。",
-                    "romaji": "iie、tookunaideshita。",
-                    "translation": "Invalid form.",
+                    "text": "いいえ、小さいではないです。",
+                    "kana": "いいえ、ちいさいではないです。",
+                    "romaji": "iie、chiisaidehanaidesu。",
+                    "translation": "Invalid negation.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 遠くなかったです."
+                    "feedback": "Say 小さくないです, never 小さいではない."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "駅から近いですか。遠いですか。",
+                    "kana": "えきからちかいですか。とおいですか。",
+                    "romaji": "ekikarachikaidesuka。tooidesuka。",
+                    "translation": "Is it close to or far from the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with 近い / 遠い:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "とても近いです。遠くないです。",
+                    "kana": "とてもちかいです。とおくないです。",
+                    "romaji": "totemochikaidesu。tookunaidesu。",
+                    "translation": "It is very close. It's not far.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean affirmative + negative pair.",
+                    "branch_label": "Very close"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "少し遠いです。",
+                    "kana": "すこしとおいです。",
+                    "romaji": "sukoshitooidesu。",
+                    "translation": "It is a little far.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Simple, natural reply.",
+                    "branch_label": "A bit far"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "近いの遠くないです。",
+                    "kana": "ちかいのとおくないです。",
+                    "romaji": "chikainotookunaidesu。",
+                    "translation": "Broken grammar.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use two clean predicates: 近いです。遠くないです。"
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "一晩いくらですか。高いですか。",
+                    "kana": "いちばんいくらですか。たかいですか。",
+                    "romaji": "ichibanikuradesuka。takaidesuka。",
+                    "translation": "How much is one night? Is it expensive?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe the station hotel's price:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "少し高いです。一万五千円です。",
+                    "kana": "すこしたかいです。いちまんごせんえんです。",
+                    "romaji": "sukoshitakaidesu。ichimangosenendesu。",
+                    "translation": "It's a little expensive. 15,000 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t5a",
+                    "feedback": "Clean large number with 万 and 千.",
+                    "branch_label": "15,000 yen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あまり高くないです。一万円です。",
+                    "kana": "あまりたかくないです。いちまんえんです。",
+                    "romaji": "amaritakakunaidesu。ichimanendesu。",
+                    "translation": "It's not very expensive. 10,000 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t5b",
+                    "feedback": "あまり + 〜くないです + exact price.",
+                    "branch_label": "10,000 yen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "高くないで、千五百円です。",
+                    "kana": "たかくないで、せんごひゃくえんです。",
+                    "romaji": "takakunaide、sengohyakuendesu。",
+                    "translation": "Uses で instead of です and wrong price scale.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Split cleanly: 高くないです。一万円です。"
+                  }
+                ]
+              },
+              "t5a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "一万五千円ですね。川の近くのホテルはどうですか。",
+                    "kana": "いちまんごせんえんですね。かわのちかくのほてるはどうですか。",
+                    "romaji": "ichimangosenendesune。kawanochikakunohoteruhadoudesuka。",
+                    "translation": "15,000 yen. How about the hotel near the river?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe the river hotel as old but cheap:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "古いホテルです。でも安いです。",
+                    "kana": "ふるいほてるです。でもやすいです。",
+                    "romaji": "furuihoterudesu。demoyasuidesu。",
+                    "translation": "It's an old hotel. But it's cheap.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Direct prenominal 古い + noun, crisp contrast.",
+                    "branch_label": "Old & cheap"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あまり新しくないです。安いです。",
+                    "kana": "あまりあたらしくないです。やすいです。",
+                    "romaji": "amariatarashikunaidesu。yasuidesu。",
+                    "translation": "It's not very new. It's cheap.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Natural あまり + negative.",
+                    "branch_label": "Budget"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "古いのホテルです。",
+                    "kana": "ふるいのほてるです。",
+                    "romaji": "furuinohoterudesu。",
+                    "translation": "Adds の after 古い.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop の before ホテル: 古いホテル."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "一万円ですか！もう一つの、橋の近くのホテルはどうですか。",
+                    "kana": "いちまんえんですか！もうひとつの、はしのちかくのほてるはどうですか。",
+                    "romaji": "ichimanendesuka！mouhitotsuno、hashinochikakunohoteruhadoudesuka。",
+                    "translation": "10,000 yen! How about the other hotel near the bridge?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe the bridge hotel clearly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "古いですが、安いです。",
+                    "kana": "ふるいですが、やすいです。",
+                    "romaji": "furuidesuga、yasuidesu。",
+                    "translation": "It's old, but it's cheap.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean contrast using ですが.",
+                    "branch_label": "Old & cheap"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "とても古いホテルです。",
+                    "kana": "とてもふるいほてるです。",
+                    "romaji": "totemofuruihoterudesu。",
+                    "translation": "It's a very old hotel.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "とても + prenominal 古いホテル.",
+                    "branch_label": "Very old"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "あまり古いホテルです。",
+                    "kana": "あまりふるいほてるです。",
+                    "romaji": "amarifuruihoterudesu。",
+                    "translation": "あまり needs negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use とても (not あまり) with affirmative 古い."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そのホテルの部屋は広いですか。",
+                    "kana": "そのほてるのへやはひろいですか。",
+                    "romaji": "sonohoterunoheyahahiroidesuka。",
+                    "translation": "Is the room at that hotel spacious?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer honestly about the room size:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、あまり広くないです。",
+                    "kana": "いいえ、あまりひろくないです。",
+                    "romaji": "iie、amarihirokunaidesu。",
+                    "translation": "No, it's not very spacious.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Soft polite negation with あまり.",
+                    "branch_label": "Not spacious"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、狭いです。小さい部屋です。",
+                    "kana": "いいえ、せまいです。ちいさいへやです。",
+                    "romaji": "iie、semaidesu。chiisaiheyadesu。",
+                    "translation": "No, it's cramped. It's a small room.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Direct prenominal 小さい部屋.",
+                    "branch_label": "Small room"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、広くありませんでした。",
+                    "kana": "いいえ、ひろくありませんでした。",
+                    "romaji": "iie、hirokuarimasendeshita。",
+                    "translation": "Uses past tense for a current hotel.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep non-past: 広くないです / 広くありません."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "やすいですね。いくらですか。",
+                    "kana": "やすいですね。いくらですか。",
+                    "romaji": "yasuidesune。ikuradesuka。",
+                    "translation": "It's cheap, right. How much is it?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give the lower price in 千/円:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "七千円です。",
+                    "kana": "ななせんえんです。",
+                    "romaji": "nanasenendesu。",
+                    "translation": "It is 7,000 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "Clean price reading with 千.",
+                    "branch_label": "7,000 yen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "八千五百円です。",
+                    "kana": "はっせんごひゃくえんです。",
+                    "romaji": "hassengohyakuendesu。",
+                    "translation": "It is 8,500 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "Clean combo of 千 and 百.",
+                    "branch_label": "8,500 yen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "七百円です。",
+                    "kana": "ななひゃくえんです。",
+                    "romaji": "nanahyakuendesu。",
+                    "translation": "Says 700 yen.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "千 is 1,000; 百 is 100."
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "七千円！やすいですね。駅までは長いですか。",
+                    "kana": "ななせんえん！やすいですね。えきまではながいですか。",
+                    "romaji": "nanasenen！yasuidesune。ekimadehanagaidesuka。",
+                    "translation": "7,000 yen! Cheap! Is the walk to the station long?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Use 長い / 短い cleanly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、少し長いです。二十分かかります。",
+                    "kana": "はい、すこしながいです。にじゅっぷんかかります。",
+                    "romaji": "hai、sukoshinagaidesu。nijuppunkakarimasu。",
+                    "translation": "Yes, it's a little long. It takes 20 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Combines い-adj and bare duration (no に!).",
+                    "branch_label": "20 min walk"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、長くないです。短いです。",
+                    "kana": "いいえ、ながくないです。みじかいです。",
+                    "romaji": "iie、nagakunaidesu。mijikaidesu。",
+                    "translation": "No, it's not long. It's short.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean negative + affirmative pair.",
+                    "branch_label": "Short walk"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、二十分にかかります。",
+                    "kana": "はい、にじゅっぷんにかかります。",
+                    "romaji": "hai、nijuppunnikakarimasu。",
+                    "translation": "Adds に after duration.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 二十分."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "八千五百円ですね。ばすていから近いですか。",
+                    "kana": "はっせんごひゃくえんですね。ばすていからちかいですか。",
+                    "romaji": "hassengohyakuendesune。basuteikarachikaidesuka。",
+                    "translation": "8,500 yen. Is it close to the bus stop?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm distance from the bus stop:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、とても近いです。",
+                    "kana": "はい、とてもちかいです。",
+                    "romaji": "hai、totemochikaidesu。",
+                    "translation": "Yes, it is very close.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "とても + affirmative 近い.",
+                    "branch_label": "Very close"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、あまり近くないです。",
+                    "kana": "いいえ、あまりちかくないです。",
+                    "romaji": "iie、amarichikakunaidesu。",
+                    "translation": "No, it's not very close.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "あまり + negative 近くないです.",
+                    "branch_label": "Not close"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、あまり近いです。",
+                    "kana": "はい、あまりちかいです。",
+                    "romaji": "hai、amarichikaidesu。",
+                    "translation": "あまり needs negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use とても (not あまり) with affirmative adjectives."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "去年のホテルはよかったですか。",
+                    "kana": "きょねんのほてるはよかったですか。",
+                    "romaji": "kyonennohoteruhayokattadesuka。",
+                    "translation": "Was last year's hotel good?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using irregular いい in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、あまりよくなかったです。",
+                    "kana": "いいえ、あまりよくなかったです。",
+                    "romaji": "iie、amariyokunakattadesu。",
+                    "translation": "No, it wasn't very good.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Past negative of いい is よくなかったです!",
+                    "branch_label": "よくなかった"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、とてもよかったです。",
+                    "kana": "はい、とてもよかったです。",
+                    "romaji": "hai、totemoyokattadesu。",
+                    "translation": "Yes, it was very good.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Past affirmative of いい is よかったです!",
+                    "branch_label": "よかった"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、とてもいかったです。",
+                    "kana": "はい、とてもいかったです。",
+                    "romaji": "hai、totemoikattadesu。",
+                    "translation": "Invalid stem for いい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always say よかったです, never いかったです."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "じゃあ、今回はどちらがいいですか。",
+                    "kana": "じゃあ、いまかいはどちらがいいですか。",
+                    "romaji": "jaa、imakaihadochiragaiidesuka。",
+                    "translation": "So which one is good this time?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "新しいホテルですか。安いホテルですか。",
+                    "kana": "あたらしいほてるですか。やすいほてるですか。",
+                    "romaji": "atarashiihoterudesuka。yasuihoterudesuka。",
+                    "translation": "The new hotel? Or the cheap hotel?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose one hotel using direct noun modification:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "新しいホテルがいいです。",
+                    "kana": "あたらしいほてるがいいです。",
+                    "romaji": "atarashiihoterugaiidesu。",
+                    "translation": "The new hotel is good.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Direct prenominal 新しいホテル + がいいです.",
+                    "branch_label": "New hotel"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "安いホテルがいいです。",
+                    "kana": "やすいほてるがいいです。",
+                    "romaji": "yasuihoterugaiidesu。",
+                    "translation": "The cheap hotel is good.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "Direct prenominal 安いホテル + がいいです.",
+                    "branch_label": "Cheap hotel"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "新しいのホテルがいいです。",
+                    "kana": "あたらしいのほてるがいいです。",
+                    "romaji": "atarashiinohoterugaiidesu。",
+                    "translation": "Adds の after 新しい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop の before ホテル!"
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！広い部屋が二つありますね。",
+                    "kana": "いいですね！ひろいへやがふたつありますね。",
+                    "romaji": "iidesune！hiroiheyagafutatsuarimasune。",
+                    "translation": "Nice! Two spacious rooms are available."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "何日いますか。",
+                    "kana": "なんにちいますか。",
+                    "romaji": "nannichiimasuka。",
+                    "translation": "How many days will you stay?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say two or three days (or nights) using zero に:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "土曜日と日曜日、二日います。",
+                    "kana": "どようびとにちようび、ふつかいます。",
+                    "romaji": "doyoubitonichiyoubi、futsukaimasu。",
+                    "translation": "Saturday and Sunday — two days.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Bare duration takes no に.",
+                    "branch_label": "Two days"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "三日います。",
+                    "kana": "みっかいます。",
+                    "romaji": "mikkaimasu。",
+                    "translation": "We'll stay three days.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean duration reply.",
+                    "branch_label": "Three days"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "二日にいます。",
+                    "kana": "ふつかにいます。",
+                    "romaji": "futsukaniimasu。",
+                    "translation": "Adds に after duration.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after duration words."
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "安いホテルですね！いい旅行になります。",
+                    "kana": "やすいほてるですね！いいりょこうになります。",
+                    "romaji": "yasuihoterudesune！iiryokouninarimasu。",
+                    "translation": "The cheap hotel! Nice trip ahead."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank Lisa and confirm when you leave:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ありがとうございます。金曜日の午後に行きます。",
+                    "kana": "ありがとうございます。きんようびのごごにいきます。",
+                    "romaji": "arigatougozaimasu。kinyoubinogogoniikimasu。",
+                    "translation": "Thanks. Let's go Friday afternoon.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Specific weekday takes に.",
+                    "branch_label": "Friday PM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、ありがとうございます。安くて、いいです。",
+                    "kana": "はい、ありがとうございます。やすくて、いいです。",
+                    "romaji": "hai、arigatougozaimasu。yasukute、iidesu。",
+                    "translation": "Watch out — avoid て-form!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Split cleanly: 安いです。いいです。"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ありがとうございます。いいホテルです。",
+                    "kana": "ありがとうございます。いいほてるです。",
+                    "romaji": "arigatougozaimasu。iihoterudesu。",
+                    "translation": "Thanks. It's a good hotel.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean direct noun modification いいホテル.",
+                    "branch_label": "Good hotel"
                   }
                 ]
               },
@@ -630,33 +2371,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、いいですね！",
-                    "kana": "ああ、いいですね！",
-                    "romaji": "aa、iidesune！",
-                    "translation": "Oh, nice!"
+                    "text": "ありがとうございます！新しいホテル、楽しみです。",
+                    "kana": "ありがとうございます！あたらしいほてる、らくしみです。",
+                    "romaji": "arigatougozaimasu！atarashiihoteru、rakushimidesu。",
+                    "translation": "Thanks! Looking forward to the new hotel!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You used prenominal い-adjectives cleanly without の!"
+                "end_summary": "Hotel picked! You mastered direct い-adj noun modification and 4-cell conjugations."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "ありがとうございます！お金もあまり高くないですね。",
+                    "kana": "ありがとうございます！おかねもあまりたかくないですね。",
+                    "romaji": "arigatougozaimasu！okanemoamaritakakunaidesune。",
+                    "translation": "Thanks! And it's not too expensive either!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Clear hotel comparison!"
+                "end_summary": "Budget hotel locked in — irregular いい, あまり+neg, and prices nailed!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Lisa asks about the hotel near the station vs the old hotel.",
+          "grammar_explanation": "Lisa asks you to describe a new hotel near the station and an old hotel by the river so you can choose one.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -669,7 +2410,7 @@
     {
       "lesson_id": "LES-N5-45-L4",
       "lesson_number": 4,
-      "title": "How Was the Class?",
+      "title": "Debriefing a Difficult Test",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -678,11 +2419,11 @@
         {
           "screen_id": "SCR-N5-45-L4-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "How Was the Class?",
+          "prompt": "Debriefing a Difficult Test",
           "conversation_chat": {
             "chat_id": "CHAT-N5-45-04",
-            "topic": "How Was the Class?",
-            "scenario": "Tom asks if today's Japanese test/study was difficult.",
+            "topic": "Debriefing a Difficult Test",
+            "scenario": "Tom texts right after class to debrief today's Japanese test and talk about the teacher and next week.",
             "partner_name": "Tom",
             "partner_avatar": "T",
             "partner_role": "Classmate",
@@ -692,6 +2433,13 @@
                 "messages": [
                   {
                     "sender": "partner",
+                    "text": "おつかれさま！",
+                    "kana": "おつかれさま！",
+                    "romaji": "otsukaresama！",
+                    "translation": "Good job today!"
+                  },
+                  {
+                    "sender": "partner",
                     "text": "今日のテストは難しかったですか。",
                     "kana": "きょうのてすとはむずかしかったですか。",
                     "romaji": "kyounotesutohamuzukashikattadesuka。",
@@ -699,29 +2447,29 @@
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say it wasn't very difficult — or it was very difficult:",
+                "prompt": "Answer using past い-adjective forms:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、あまり難しくなかったです。",
-                    "kana": "いいえ、あまりむずかしくなかったです。",
-                    "romaji": "iie、amarimuzukashikunakattadesu。",
-                    "translation": "No, it wasn't very difficult.",
-                    "quality": "correct",
-                    "next_turn_id": "t2_easy",
-                    "feedback": "Exact あまり + past negative 〜くなかったです.",
-                    "branch_label": "Not very hard"
-                  },
-                  {
-                    "id": "o2",
                     "text": "はい、とても難しかったです。",
                     "kana": "はい、とてもむずかしかったです。",
                     "romaji": "hai、totemomuzukashikattadesu。",
                     "translation": "Yes, it was very difficult.",
                     "quality": "correct",
-                    "next_turn_id": "t2_hard",
-                    "feedback": "Clean affirmative とても + 〜かったです.",
+                    "next_turn_id": "t2a",
+                    "feedback": "とても + past affirmative 〜かったです.",
                     "branch_label": "Very hard"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、あまり難しくなかったです。",
+                    "kana": "いいえ、あまりむずかしくなかったです。",
+                    "romaji": "iie、amarimuzukashikunakattadesu。",
+                    "translation": "No, it wasn't very difficult.",
+                    "quality": "correct",
+                    "next_turn_id": "t2b",
+                    "feedback": "あまり + past negative 〜くなかったです.",
+                    "branch_label": "Not very hard"
                   },
                   {
                     "id": "o3",
@@ -735,76 +2483,499 @@
                   }
                 ]
               },
-              "t2_easy": {
+              "t2a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "よかったですね！長かったですか。",
-                    "kana": "よかったですね！ながかったですか。",
-                    "romaji": "yokattadesune！nagakattadesuka。",
-                    "translation": "Nice! Was it long?"
+                    "text": "本当に難しかったですね！長かったですか。",
+                    "kana": "ほんとうにむずかしかったですね！ながかったですか。",
+                    "romaji": "hontounimuzukashikattadesune！nagakattadesuka。",
+                    "translation": "It really was hard! Was it long?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say no, it wasn't long — it was short:",
+                "prompt": "Use 長い / 短い in past tense:",
                 "options": [
                   {
                     "id": "o1",
+                    "text": "はい、とても長かったです。",
+                    "kana": "はい、とてもながかったです。",
+                    "romaji": "hai、totemonagakattadesu。",
+                    "translation": "Yes, it was very long.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Clean past affirmative 長かったです.",
+                    "branch_label": "Very long"
+                  },
+                  {
+                    "id": "o2",
                     "text": "いいえ、長くなかったです。短かったです。",
                     "kana": "いいえ、ながくなかったです。みじかかったです。",
                     "romaji": "iie、nagakunakattadesu。mijikakattadesu。",
                     "translation": "No, it wasn't long. It was short.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Great pair of 長い → 長くなかった and 短い → 短かった!",
-                    "branch_label": "Contrast"
-                  },
-                  {
-                    "id": "o2",
-                    "text": "いいえ、短かったです。",
-                    "kana": "いいえ、みじかかったです。",
-                    "romaji": "iie、mijikakattadesu。",
-                    "translation": "No, it was short.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Short, accurate past adjective.",
-                    "branch_label": "Concise"
+                    "next_turn_id": "t3",
+                    "feedback": "Great pair of 長くなかった and 短かった.",
+                    "branch_label": "Short"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、短かったです。",
-                    "kana": "はい、みじかかったです。",
-                    "romaji": "hai、mijikakattadesu。",
-                    "translation": "はい contradicts 'long?'.",
+                    "text": "はい、長いでした。",
+                    "kana": "はい、ながいでした。",
+                    "romaji": "hai、nagaideshita。",
+                    "translation": "Invalid past い-adj.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Begin with いいえ since it wasn't long."
+                    "feedback": "Conjugate to 長かったです, never 長いでした."
                   }
                 ]
               },
-              "t2_hard": {
+              "t2b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "テストは楽しかったですか。",
-                    "kana": "てすとはたのしかったですか。",
-                    "romaji": "tesutohatanoshikattadesuka。",
-                    "translation": "Was the test fun?"
+                    "text": "よかったですね！短かったですか。",
+                    "kana": "よかったですね！みじかかったですか。",
+                    "romaji": "yokattadesune！mijikakattadesuka。",
+                    "translation": "Nice! Was it short?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say no, it wasn't fun:",
+                "prompt": "Confirm or deny with 短い / 長い in past tense:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、楽しくなかったです。",
-                    "kana": "いいえ、たのしくなかったです。",
-                    "romaji": "iie、tanoshikunakattadesu。",
-                    "translation": "No, it wasn't fun.",
+                    "text": "はい、短かったです。",
+                    "kana": "はい、みじかかったです。",
+                    "romaji": "hai、mijikakattadesu。",
+                    "translation": "Yes, it was short.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact conjugation of 楽しい.",
-                    "branch_label": "Past negative"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean past affirmative 短かったです.",
+                    "branch_label": "Short"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、少し長かったです。",
+                    "kana": "いいえ、すこしながかったです。",
+                    "romaji": "iie、sukoshinagakattadesu。",
+                    "translation": "No, it was a little long.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Clean past affirmative.",
+                    "branch_label": "A bit long"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、長かったです。",
+                    "kana": "はい、ながかったです。",
+                    "romaji": "hai、nagakattadesu。",
+                    "translation": "Yes, it was long (doesn't match 'was it short?').",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Match はい with 短かったです, or いいえ with 長かったです."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "紙は何枚でしたか。",
+                    "kana": "かみはなんまいでしたか。",
+                    "romaji": "kamihananmaideshitaka。",
+                    "translation": "How many sheets of paper was it?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using flat counter 枚 + past copula でした:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "五枚でした。",
+                    "kana": "ごまいでした。",
+                    "romaji": "gomaideshita。",
+                    "translation": "It was five sheets.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Flat sheets take 枚 + noun past copula でした.",
+                    "branch_label": "5 sheets"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "八枚でした。",
+                    "kana": "はちまいでした。",
+                    "romaji": "hachimaideshita。",
+                    "translation": "It was eight sheets.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean counter 枚 + でした.",
+                    "branch_label": "8 sheets"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "五冊でした。",
+                    "kana": "ごさつでした。",
+                    "romaji": "gosatsudeshita。",
+                    "translation": "Uses 冊 for loose test sheets.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Loose sheets of paper take 枚, not 冊."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "日本語を読むところは難しかったですか。",
+                    "kana": "にほんごをよむところはむずかしかったですか。",
+                    "romaji": "nihongooyomutokorohamuzukashikattadesuka。",
+                    "translation": "Was the Japanese reading part difficult?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Review your reading part in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、少し難しかったです。",
+                    "kana": "はい、すこしむずかしかったです。",
+                    "romaji": "hai、sukoshimuzukashikattadesu。",
+                    "translation": "Yes, it was a little difficult.",
+                    "quality": "correct",
+                    "next_turn_id": "t5a",
+                    "feedback": "Clean past affirmative い-adjective.",
+                    "branch_label": "Bit hard"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、難しくないでした。",
+                    "kana": "いいえ、むずかしくないでした。",
+                    "romaji": "iie、muzukashikunaideshita。",
+                    "translation": "Invalid past negative form of 難しい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use いいえ、難しくなかったです (never 〜ないでした)."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、難しくなかったです。",
+                    "kana": "いいえ、むずかしくなかったです。",
+                    "romaji": "iie、muzukashikunakattadesu。",
+                    "translation": "No, it wasn't difficult.",
+                    "quality": "correct",
+                    "next_turn_id": "t5b",
+                    "feedback": "Clean past negative 〜くなかったです.",
+                    "branch_label": "Easy"
+                  }
+                ]
+              },
+              "t5a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私もです。昨日、長く勉強しましたか。",
+                    "kana": "わたしもです。きのう、ながくべんきょうしましたか。",
+                    "romaji": "watashimodesu。kinou、nagakubenkyoushimashitaka。",
+                    "translation": "Me too. Did you study long yesterday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with duration (no に!) + past verb:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、三時間勉強しました。",
+                    "kana": "はい、さんじかんべんきょうしました。",
+                    "romaji": "hai、sanjikanbenkyoushimashita。",
+                    "translation": "Yes, I studied for three hours.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Zero に after duration 三時間.",
+                    "branch_label": "3 hours"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、あまり勉強しませんでした。",
+                    "kana": "いいえ、あまりべんきょうしませんでした。",
+                    "romaji": "iie、amaribenkyoushimasendeshita。",
+                    "translation": "No, I didn't study very much.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "あまり + past negative ませんでした!",
+                    "branch_label": "Not much"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、三時間に勉強しました。",
+                    "kana": "はい、さんじかんにべんきょうしました。",
+                    "romaji": "hai、sanjikannibenkyoushimashita。",
+                    "translation": "Adds に after duration.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after duration words."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "すごいですね！昨日、どのくらい勉強しましたか。",
+                    "kana": "すごいですね！きのう、どのくらいべんきょうしましたか。",
+                    "romaji": "sugoidesune！kinou、donokuraibenkyoushimashitaka。",
+                    "translation": "Amazing! How long did you study yesterday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give a study duration with NO に:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "二時間半勉強しました。",
+                    "kana": "にじかんはんべんきょうしました。",
+                    "romaji": "nijikanhanbenkyoushimashita。",
+                    "translation": "I studied for 2.5 hours.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Zero に after duration 二時間半.",
+                    "branch_label": "2.5 hours"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一時間だけ勉強しました。",
+                    "kana": "いちじかんだけべんきょうしました。",
+                    "romaji": "ichijikandakebenkyoushimashita。",
+                    "translation": "I studied for only one hour.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean duration + だけ.",
+                    "branch_label": "1 hour only"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "二時間半に勉強しました。",
+                    "kana": "にじかんはんにべんきょうしました。",
+                    "romaji": "nijikanhannibenkyoushimashita。",
+                    "translation": "Adds に after duration.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never add に after durations."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "教室はどうでしたか。寒かったですか。",
+                    "kana": "きょうしつはどうでしたか。さむかったですか。",
+                    "romaji": "kyoushitsuhadoudeshitaka。samukattadesuka。",
+                    "translation": "How was the classroom? Was it cold?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe the classroom temperature in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、少し寒かったです。",
+                    "kana": "はい、すこしさむかったです。",
+                    "romaji": "hai、sukoshisamukattadesu。",
+                    "translation": "Yes, it was a little cold.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean past affirmative 寒かったです.",
+                    "branch_label": "Cold room"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、寒くなかったです。暑かったです。",
+                    "kana": "いいえ、さむくなかったです。あつかったです。",
+                    "romaji": "iie、samukunakattadesu。atsukattadesu。",
+                    "translation": "No, it wasn't cold. It was hot.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Great pair of 寒くなかった and 暑かった.",
+                    "branch_label": "Hot room"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、寒いじゃなかったです。",
+                    "kana": "いいえ、さむいじゃなかったです。",
+                    "romaji": "iie、samuijanakattadesu。",
+                    "translation": "Invalid negation.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 寒くなかったです for い-adjectives."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "教室は広かったですか。",
+                    "kana": "きょうしつはひろかったですか。",
+                    "romaji": "kyoushitsuhahirokattadesuka。",
+                    "translation": "Was the classroom spacious?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Contrast 広い and 狭い in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、狭かったです。",
+                    "kana": "いいえ、せまかったです。",
+                    "romaji": "iie、semakattadesu。",
+                    "translation": "No, it was cramped.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "Clean past affirmative 狭かったです.",
+                    "branch_label": "Cramped"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、広かったです。",
+                    "kana": "はい、ひろかったです。",
+                    "romaji": "hai、hirokattadesu。",
+                    "translation": "Yes, it was spacious.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "Clean past affirmative 広かったです.",
+                    "branch_label": "Spacious"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、広いなかったです。",
+                    "kana": "いいえ、ひろいなかったです。",
+                    "romaji": "iie、hiroinakattadesu。",
+                    "translation": "Forgot to drop い.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop い → 広くなかったです (or 狭かったです)."
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "狭い教室はたいへんですね。先生は優しかったですか。",
+                    "kana": "せまいきょうしつはたいへんですね。せんせいはやさしかったですか。",
+                    "romaji": "semaikyoushitsuhataihendesune。senseihayasashikattadesuka。",
+                    "translation": "A cramped room is tough. Was the teacher kind?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using 優しかったです or 優しくなかったです:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、とても優しかったです。",
+                    "kana": "はい、とてもやさしかったです。",
+                    "romaji": "hai、totemoyasashikattadesu。",
+                    "translation": "Yes, the teacher was very kind.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "とても + past affirmative 優しかったです.",
+                    "branch_label": "Very kind"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、いい先生でした。",
+                    "kana": "はい、いいせんせいでした。",
+                    "romaji": "hai、iisenseideshita。",
+                    "translation": "Yes, a good teacher.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Direct prenominal いい + noun + past copula でした!",
+                    "branch_label": "Good teacher"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、優しいでした。",
+                    "kana": "はい、やさしいでした。",
+                    "romaji": "hai、yasashiideshita。",
+                    "translation": "Invalid form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Conjugate to 優しかったです."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "広い教室、いいですね！先生も優しかったですか。",
+                    "kana": "ひろいきょうしつ、いいですね！せんせいもやさしかったですか。",
+                    "romaji": "hiroikyoushitsu、iidesune！senseimoyasashikattadesuka。",
+                    "translation": "Spacious classroom, nice! Was the teacher kind too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm the teacher was kind:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、とても優しかったです。",
+                    "kana": "はい、とてもやさしかったです。",
+                    "romaji": "hai、totemoyasashikattadesu。",
+                    "translation": "Yes, very kind.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Accurate past affirmative form.",
+                    "branch_label": "Very kind"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、優しかったです。",
+                    "kana": "はい、やさしかったです。",
+                    "romaji": "hai、yasashikattadesu。",
+                    "translation": "Yes, kind.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean past い-adjective.",
+                    "branch_label": "Kind"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、あまり優しかったです。",
+                    "kana": "はい、あまりやさしかったです。",
+                    "romaji": "hai、amariyasashikattadesu。",
+                    "translation": "あまり needs negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use とても (not あまり) with affirmative adjectives."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今日のクラスは楽しかったですか。",
+                    "kana": "きょうのくらすはたのしかったですか。",
+                    "romaji": "kyounokurasuhatanoshikattadesuka。",
+                    "translation": "Was today's class fun?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with 楽しかったです or 楽しくなかったです:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、楽しかったです。",
+                    "kana": "はい、たのしかったです。",
+                    "romaji": "hai、tanoshikattadesu。",
+                    "translation": "Yes, it was fun.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean past affirmative 楽しかったです.",
+                    "branch_label": "Fun"
                   },
                   {
                     "id": "o2",
@@ -813,9 +2984,9 @@
                     "romaji": "iie、amaritanoshikunakattadesu。",
                     "translation": "No, it wasn't very fun.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural polite tone with あまり.",
-                    "branch_label": "Softened"
+                    "next_turn_id": "t10",
+                    "feedback": "あまり + past negative 〜くなかったです.",
+                    "branch_label": "Not very fun"
                   },
                   {
                     "id": "o3",
@@ -825,7 +2996,148 @@
                     "translation": "Non-past tense.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Keep past tense: 楽しくなかったです."
+                    "feedback": "Keep today's finished class in past tense: 楽しくなかったです."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "てすとのけっか、よかったですか。",
+                    "kana": "てすとのけっか、よかったですか。",
+                    "romaji": "tesutonokekka、yokattadesuka。",
+                    "translation": "Was your test result good?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using irregular いい in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、よかったです。",
+                    "kana": "はい、よかったです。",
+                    "romaji": "hai、yokattadesu。",
+                    "translation": "Yes, it was good.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Irregular past affirmative of いい is よかったです!",
+                    "branch_label": "よかった"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、あまりよくなかったです。",
+                    "kana": "いいえ、あまりよくなかったです。",
+                    "romaji": "iie、amariyokunakattadesu。",
+                    "translation": "No, it wasn't very good.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "Irregular past negative of いい is よくなかったです!",
+                    "branch_label": "よくなかった"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、いくなかったです。",
+                    "kana": "いいえ、いくなかったです。",
+                    "romaji": "iie、ikunakattadesu。",
+                    "translation": "Invalid stem for いい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always use よくなかったです, never いくなかったです."
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "おめでとう！来週のテストも長いですか。",
+                    "kana": "おめでとう！らいしゅうのてすともながいですか。",
+                    "romaji": "omedetou！raishuunotesutomonagaidesuka。",
+                    "translation": "Congrats! Is next week's test long too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Shift cleanly back to non-past for next week:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、短いです。",
+                    "kana": "いいえ、みじかいです。",
+                    "romaji": "iie、mijikaidesu。",
+                    "translation": "No, it's short.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean shift to non-past 短い for 来週.",
+                    "branch_label": "Short"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、あまり長くないです。",
+                    "kana": "いいえ、あまりながくないです。",
+                    "romaji": "iie、amarinagakunaidesu。",
+                    "translation": "No, it's not very long.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "あまり + non-past negative 〜くないです.",
+                    "branch_label": "Not long"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、長くなかったです。",
+                    "kana": "いいえ、ながくなかったです。",
+                    "romaji": "iie、nagakunakattadesu。",
+                    "translation": "Past tense for next week.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use non-past 長くないです for next week."
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "だいじょうぶです！来週、図書館で勉強しますか。",
+                    "kana": "だいじょうぶです！らいしゅう、としょかんでべんきょうしますか。",
+                    "romaji": "daijoubudesu！raishuu、toshokandebenkyoushimasuka。",
+                    "translation": "It's okay! Shall we study at the library next week?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm studying together next week (zero に on 来週!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、来週、二時間勉強します。",
+                    "kana": "はい、らいしゅう、にじかんべんきょうします。",
+                    "romaji": "hai、raishuu、nijikanbenkyoushimasu。",
+                    "translation": "Yes, let's study for two hours next week.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Zero に on both 来週 and 二時間!",
+                    "branch_label": "Study 2 hr"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、月曜日の午後に会います。",
+                    "kana": "はい、げつようびのごごにあいます。",
+                    "romaji": "hai、getsuyoubinogogoniaimasu。",
+                    "translation": "Yes, let's meet Monday afternoon.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Specific day + に.",
+                    "branch_label": "Monday PM"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、来週に勉強しました。",
+                    "kana": "はい、らいしゅうにべんきょうしました。",
+                    "romaji": "hai、raishuunibenkyoushimashita。",
+                    "translation": "Wrong に and past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 来週 and use non-past 勉強します."
                   }
                 ]
               },
@@ -833,33 +3145,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか！",
-                    "kana": "ああ、そうですか！",
-                    "romaji": "aa、soudesuka！",
-                    "translation": "Oh, I see!"
+                    "text": "よかったですね！おつかれさま！",
+                    "kana": "よかったですね！おつかれさま！",
+                    "romaji": "yokattadesune！otsukaresama！",
+                    "translation": "Nice! Good job today!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You switched cleanly across all 4 い-adjective tenses!"
+                "end_summary": "Great test debrief — all 4 い-adjective tenses and irregular いい nailed!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "ありがとうございます！また来週！",
+                    "kana": "ありがとうございます！またらいしゅう！",
+                    "romaji": "arigatougozaimasu！mataraishuu！",
+                    "translation": "Thanks! See you next week!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Great school review chat!"
+                "end_summary": "Next study session locked in — past & non-past adjectives mastered!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Tom asks if today's Japanese test/study was difficult.",
+          "grammar_explanation": "Tom texts right after class to debrief today's Japanese test and talk about the teacher and next week.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -872,7 +3184,7 @@
     {
       "lesson_id": "LES-N5-45-L5",
       "lesson_number": 5,
-      "title": "Busy Week?",
+      "title": "Busy Week & Tomorrow's Schedule",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -881,11 +3193,11 @@
         {
           "screen_id": "SCR-N5-45-L5-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Busy Week?",
+          "prompt": "Busy Week & Tomorrow's Schedule",
           "conversation_chat": {
             "chat_id": "CHAT-N5-45-05",
-            "topic": "Busy Week?",
-            "scenario": "Emma checks in asking if you were busy this week.",
+            "topic": "Busy Week & Tomorrow's Schedule",
+            "scenario": "Emma checks in on your busy week, its highlights, and how tomorrow's schedule looks.",
             "partner_name": "Emma",
             "partner_avatar": "E",
             "partner_role": "Friend",
@@ -895,14 +3207,14 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "今週は忙しかったですか。",
-                    "kana": "こんしゅうはいそがしかったですか。",
-                    "romaji": "konshuuhaisogashikattadesuka。",
-                    "translation": "Were you busy this week?"
+                    "text": "こんにちは！今週は忙しかったですか。",
+                    "kana": "こんにちは！こんしゅうはいそがしかったですか。",
+                    "romaji": "konnichiha！konshuuhaisogashikattadesuka。",
+                    "translation": "Hi! Were you busy this week?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Reply honestly (yes, very busy OR no, not very busy):",
+                "prompt": "Answer honestly using past い-adjective forms:",
                 "options": [
                   {
                     "id": "o1",
@@ -911,8 +3223,8 @@
                     "romaji": "hai、totemoisogashikattadesu。",
                     "translation": "Yes, I was very busy.",
                     "quality": "correct",
-                    "next_turn_id": "t2_busy",
-                    "feedback": "Clear past affirmative い-adjective.",
+                    "next_turn_id": "t2a",
+                    "feedback": "とても + past affirmative 忙しかったです.",
                     "branch_label": "Very busy"
                   },
                   {
@@ -922,8 +3234,8 @@
                     "romaji": "iie、amariisogashikunakattadesu。",
                     "translation": "No, I wasn't very busy.",
                     "quality": "correct",
-                    "next_turn_id": "t2_free",
-                    "feedback": "Natural あまり + negative.",
+                    "next_turn_id": "t2b",
+                    "feedback": "あまり + past negative 〜くなかったです.",
                     "branch_label": "Not busy"
                   },
                   {
@@ -938,97 +3250,661 @@
                   }
                 ]
               },
-              "t2_busy": {
+              "t2a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "そうですか。明日は忙しいですか。",
-                    "kana": "そうですか。あしたはいそがしいですか。",
-                    "romaji": "soudesuka。ashitahaisogashiidesuka。",
-                    "translation": "I see. Are you busy tomorrow?"
+                    "text": "忙しかったですか！何曜日が忙しかったですか。",
+                    "kana": "いそがしかったですか！なんようびがいそがしかったですか。",
+                    "romaji": "isogashikattadesuka！nanyoubigaisogashikattadesuka。",
+                    "translation": "So busy! Which day was busy?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — tomorrow isn't busy:",
+                "prompt": "Name a weekday and confirm with past tense:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、明日は忙しくないです。",
-                    "kana": "いいえ、あしたはいそがしくないです。",
-                    "romaji": "iie、ashitahaisogashikunaidesu。",
-                    "translation": "No, tomorrow isn't busy.",
+                    "text": "月曜日がとても忙しかったです。",
+                    "kana": "げつようびがとてもいそがしかったです。",
+                    "romaji": "getsuyoubigatotemoisogashikattadesu。",
+                    "translation": "Monday was very busy.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Correct shift back to non-past 〜くないです for tomorrow!",
-                    "branch_label": "Present neg"
+                    "next_turn_id": "t3",
+                    "feedback": "Focus が + とても + past affirmative.",
+                    "branch_label": "Monday"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、明日は休みです。",
-                    "kana": "いいえ、あしたはやすみです。",
-                    "romaji": "iie、ashitahayasumidesu。",
-                    "translation": "No, tomorrow is a day off.",
+                    "text": "火曜日と水曜日が忙しかったです。",
+                    "kana": "かようびとすいようびがいそがしかったです。",
+                    "romaji": "kayoubitosuiyoubigaisogashikattadesu。",
+                    "translation": "Tuesday and Wednesday were busy.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural alternative reply.",
+                    "next_turn_id": "t3",
+                    "feedback": "Exhaustive と + past affirmative.",
+                    "branch_label": "Tue & Wed"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "月曜日に忙しいでした。",
+                    "kana": "げつようびにいそがしいでした。",
+                    "romaji": "getsuyoubiniisogashiideshita。",
+                    "translation": "Wrong particle and invalid past い-adj.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use が and conjugate to 忙しかったです."
+                  }
+                ]
+              },
+              "t2b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかったですね！仕事は少なかったですか。",
+                    "kana": "よかったですね！しごとはしょうなかったですか。",
+                    "romaji": "yokattadesune！shigotohashounakattadesuka。",
+                    "translation": "Nice! Was there little work?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm with 少ない / 多い in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、仕事は少なかったです。",
+                    "kana": "はい、しごとはしょうなかったです。",
+                    "romaji": "hai、shigotohashounakattadesu。",
+                    "translation": "Yes, there was little work.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Clean past affirmative 少なかったです.",
+                    "branch_label": "Little work"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、あまり多くなかったです。",
+                    "kana": "はい、あまりたくなかったです。",
+                    "romaji": "hai、amaritakunakattadesu。",
+                    "translation": "Yes, there wasn't very much.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "あまり + past negative 〜くなかったです.",
+                    "branch_label": "Not much"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、少なかったでした。",
+                    "kana": "はい、しょうなかったでした。",
+                    "romaji": "hai、shounakattadeshita。",
+                    "translation": "Redundant でした after かった.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use です (not でした) after 〜かった!"
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "毎日、仕事や勉強は長かったですか。",
+                    "kana": "まいにち、しごとやべんきょうはながかったですか。",
+                    "romaji": "mainichi、shigotoyabenkyouhanagakattadesuka。",
+                    "translation": "Were work or study long each day?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Use 長い / 短い in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、長かったです。十時間でした。",
+                    "kana": "はい、ながかったです。じゅうじかんでした。",
+                    "romaji": "hai、nagakattadesu。juujikandeshita。",
+                    "translation": "Yes, long. Ten hours.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Great pair: い-adj 〜かったです + noun でした!",
+                    "branch_label": "10 hours"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、あまり長くなかったです。",
+                    "kana": "いいえ、あまりながくなかったです。",
+                    "romaji": "iie、amarinagakunakattadesu。",
+                    "translation": "No, not very long.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Soft polite past negative.",
+                    "branch_label": "Not long"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、長かったでした。",
+                    "kana": "はい、ながかったでした。",
+                    "romaji": "hai、nagakattadeshita。",
+                    "translation": "Redundant でした.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say 長かったです, never 長かったでした."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今週の天気はどうでしたか。",
+                    "kana": "こんしゅうのてんきはどうでしたか。",
+                    "romaji": "konshuunotenkihadoudeshitaka。",
+                    "translation": "How was this week's weather?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using irregular いい in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "とてもよかったです。",
+                    "kana": "とてもよかったです。",
+                    "romaji": "totemoyokattadesu。",
+                    "translation": "It was very good.",
+                    "quality": "correct",
+                    "next_turn_id": "t5a",
+                    "feedback": "Past affirmative of いい is よかったです!",
+                    "branch_label": "よかった"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あまりよくなかったです。",
+                    "kana": "あまりよくなかったです。",
+                    "romaji": "amariyokunakattadesu。",
+                    "translation": "It wasn't very good.",
+                    "quality": "correct",
+                    "next_turn_id": "t5b",
+                    "feedback": "Past negative of いい is よくなかったです!",
+                    "branch_label": "よくなかった"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "あまり悪かったです。",
+                    "kana": "あまりわるかったです。",
+                    "romaji": "amariwarukattadesu。",
+                    "translation": "あまり needs negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Pair あまり with negative よくなかったです."
+                  }
+                ]
+              },
+              "t5a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかったですね！寒かったですか。",
+                    "kana": "よかったですね！さむかったですか。",
+                    "romaji": "yokattadesune！samukattadesuka。",
+                    "translation": "Nice! Was it cold?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Contrast 寒い and 暑い in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、寒くなかったです。",
+                    "kana": "いいえ、さむくなかったです。",
+                    "romaji": "iie、samukunakattadesu。",
+                    "translation": "No, it wasn't cold.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean past negative 〜くなかったです.",
+                    "branch_label": "Not cold"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、朝は寒かったです。",
+                    "kana": "はい、あさはさむかったです。",
+                    "romaji": "hai、asahasamukattadesu。",
+                    "translation": "Yes, the mornings were cold.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean past affirmative 寒かったです.",
+                    "branch_label": "Cold AM"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、寒いじゃありませんでした。",
+                    "kana": "いいえ、さむいじゃありませんでした。",
+                    "romaji": "iie、samuijaarimasendeshita。",
+                    "translation": "Invalid い-adj negation.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always conjugate to 寒くなかったです."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よくなかったですか。雨の日が多かったですか。",
+                    "kana": "よくなかったですか。あめのひがたかったですか。",
+                    "romaji": "yokunakattadesuka。amenohigatakattadesuka。",
+                    "translation": "Not good, huh. Were there many rainy days?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm with 多い / 少ない in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、多かったです。",
+                    "kana": "はい、たかったです。",
+                    "romaji": "hai、takattadesu。",
+                    "translation": "Yes, there were many.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean past affirmative 多かったです.",
+                    "branch_label": "Many"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、多くなかったです。",
+                    "kana": "いいえ、たくなかったです。",
+                    "romaji": "iie、takunakattadesu。",
+                    "translation": "No, there weren't many.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean past negative 多くなかったです.",
+                    "branch_label": "Not many"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、多くないでした。",
+                    "kana": "はい、たくないでした。",
+                    "romaji": "hai、takunaideshita。",
+                    "translation": "Contradicts はい and invalid form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい、多かったです or いいえ、多くなかったです."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今週、楽しいこともありましたか。",
+                    "kana": "こんしゅう、たのしいこともありましたか。",
+                    "romaji": "konshuu、tanoshiikotomoarimashitaka。",
+                    "translation": "Did you have fun things this week too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Share a fun movie or tasty dinner in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、いい映画を見ました。楽しかったです。",
+                    "kana": "はい、いいえいがをみました。たのしかったです。",
+                    "romaji": "hai、iieigaomimashita。tanoshikattadesu。",
+                    "translation": "Yes, I watched a good movie. It was fun.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Direct prenominal いい映画 + past 楽しかったです.",
+                    "branch_label": "Good movie"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、美味しいレストランへ行きました。",
+                    "kana": "はい、おいしいれすとらんへいきました。",
+                    "romaji": "hai、oishiiresutoranheikimashita。",
+                    "translation": "Yes, I went to a delicious restaurant.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Direct prenominal 美味しい + noun.",
+                    "branch_label": "Tasty meal"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、楽しいの映画を見ました。",
+                    "kana": "はい、たのしいのえいがをみました。",
+                    "romaji": "hai、tanoshiinoeigaomimashita。",
+                    "translation": "Adds の after 楽しい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop の! い-adjectives attach directly before nouns."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今日はどうですか。忙しいですか。",
+                    "kana": "きょうはどうですか。いそがしいですか。",
+                    "romaji": "kyouhadoudesuka。isogashiidesuka。",
+                    "translation": "How about today? Are you busy?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Shift cleanly back to non-past for today:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、今日は忙しくないです。",
+                    "kana": "いいえ、きょうはいそがしくないです。",
+                    "romaji": "iie、kyouhaisogashikunaidesu。",
+                    "translation": "No, I'm not busy today.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "Zero に after 今日 + non-past negative 〜くないです.",
+                    "branch_label": "Not busy today"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、今日も少し忙しいです。",
+                    "kana": "はい、きょうもすこしいそがしいです。",
+                    "romaji": "hai、kyoumosukoshiisogashiidesu。",
+                    "translation": "Yes, I'm a little busy today too.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "Natural additive も + non-past affirmative.",
+                    "branch_label": "Busy today"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、今日は忙しくなかったです。",
+                    "kana": "いいえ、きょうはいそがしくなかったです。",
+                    "romaji": "iie、kyouhaisogashikunakattadesu。",
+                    "translation": "Past tense for today.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use non-past 忙しくないです for today."
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかったですね！明日はどうですか。",
+                    "kana": "よかったですね！あしたはどうですか。",
+                    "romaji": "yokattadesune！ashitahadoudesuka。",
+                    "translation": "Nice! How about tomorrow?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer about tomorrow in non-past:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "明日は休みです。忙しくないです。",
+                    "kana": "あしたはやすみです。いそがしくないです。",
+                    "romaji": "ashitahayasumidesu。isogashikunaidesu。",
+                    "translation": "Tomorrow is a day off. I'm not busy.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Zero に after 明日 + clean non-past.",
+                    "branch_label": "Free tomorrow"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "明日はあまり忙しくないです。",
+                    "kana": "あしたはあまりいそがしくないです。",
+                    "romaji": "ashitahaamariisogashikunaidesu。",
+                    "translation": "Tomorrow isn't very busy.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "あまり + non-past negative 〜くないです.",
+                    "branch_label": "Light day"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "明日は忙しくなかったです。",
+                    "kana": "あしたはいそがしくなかったです。",
+                    "romaji": "ashitahaisogashikunakattadesu。",
+                    "translation": "Past tense for tomorrow.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use non-past 忙しくないです for tomorrow."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "おつかれさま。明日は休みですか。",
+                    "kana": "おつかれさま。あしたはやすみですか。",
+                    "romaji": "otsukaresama。ashitahayasumidesuka。",
+                    "translation": "Good work. Is tomorrow a day off?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm tomorrow is free or not very busy:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、休みです。とても楽しいでした。",
+                    "kana": "はい、やすみです。とてもたのしいでした。",
+                    "romaji": "hai、yasumidesu。totemotanoshiideshita。",
+                    "translation": "Invalid past form 楽しいでした.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never say 〜いでした — conjugate to 楽しかったです / いいです."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、明日は休みです。",
+                    "kana": "はい、あしたはやすみです。",
+                    "romaji": "hai、ashitahayasumidesu。",
+                    "translation": "Yes, tomorrow is a day off.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Zero に after 明日 + present です.",
                     "branch_label": "Day off"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、明日は忙しくなかったです。",
-                    "kana": "いいえ、あしたはいそがしくなかったです。",
-                    "romaji": "iie、ashitahaisogashikunakattadesu。",
-                    "translation": "Past tense for tomorrow.",
-                    "quality": "wrong",
-                    "next_turn_id": null,
-                    "feedback": "For tomorrow, use non-past 忙しくないです."
+                    "text": "はい、明日は忙しくないです。",
+                    "kana": "はい、あしたはいそがしくないです。",
+                    "romaji": "hai、ashitahaisogashikunaidesu。",
+                    "translation": "Yes, tomorrow isn't busy.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean non-past negative.",
+                    "branch_label": "Not busy"
                   }
                 ]
               },
-              "t2_free": {
+              "t9": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "映画を見ますか。楽しいですか。",
-                    "kana": "えいがをみますか。たのしいですか。",
-                    "romaji": "eigaomimasuka。tanoshiidesuka。",
-                    "translation": "Will you watch a movie? Is it fun?"
+                    "text": "明日、午後三時に駅前のカフェで会いますか。",
+                    "kana": "あした、ごごさんじにえきまえのかふぇであいますか。",
+                    "romaji": "ashita、gogosanjiniekimaenokafuedeaimasuka。",
+                    "translation": "Tomorrow, shall we meet at the cafe in front of the station at 3:00 PM?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — it's very fun:",
+                "prompt": "Accept using time に and location:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、とても楽しいです。",
-                    "kana": "はい、とてもたのしいです。",
-                    "romaji": "hai、totemotanoshiidesu。",
-                    "translation": "Yes, it's very fun.",
+                    "text": "はい、いいカフェです。三時に会います。",
+                    "kana": "はい、いいかふぇです。さんじにあいます。",
+                    "romaji": "hai、iikafuedesu。sanjiniaimasu。",
+                    "translation": "Yes, it's a good cafe. See you at 3:00.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean とても + い-adjective.",
-                    "branch_label": "Affirmative"
+                    "next_turn_id": "t10",
+                    "feedback": "Prenominal いいカフェ + clock time に.",
+                    "branch_label": "At 3:00"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、いい映画です。",
-                    "kana": "はい、いいえいがです。",
-                    "romaji": "hai、iieigadesu。",
-                    "translation": "Yes, it's a good movie.",
+                    "text": "はい、午後三時に行きます。",
+                    "kana": "はい、ごごさんじにいきます。",
+                    "romaji": "hai、gogosanjiniikimasu。",
+                    "translation": "Yes, I'll go at 3:00 PM.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Direct prenominal いい + noun.",
-                    "branch_label": "Noun mod"
+                    "next_turn_id": "t10",
+                    "feedback": "Clock time takes に.",
+                    "branch_label": "I'll go"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、よく映画です。",
-                    "kana": "はい、よくえいがです。",
-                    "romaji": "hai、yokueigadesu。",
-                    "translation": "Wrong form of いい before noun.",
+                    "text": "はい、午後三時で行きます。",
+                    "kana": "はい、ごごさんじでいきます。",
+                    "romaji": "hai、gogosanjideikimasu。",
+                    "translation": "Uses で instead of に.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Before a noun, always use いい (いい映画)."
+                    "feedback": "Clock times always take に, never で."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "明日の天気は暑くないですね。",
+                    "kana": "あしたのてんきはあつくないですね。",
+                    "romaji": "ashitanotenkihaatsukunaidesune。",
+                    "translation": "Tomorrow's weather won't be hot, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Agree or describe tomorrow's weather:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、寒くないです。いい天気です。",
+                    "kana": "はい、さむくないです。いいてんきです。",
+                    "romaji": "hai、samukunaidesu。iitenkidesu。",
+                    "translation": "Yes, not cold. Good weather.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Direct prenominal いい天気.",
+                    "branch_label": "Nice weather"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、少し寒いです。",
+                    "kana": "いいえ、すこしさむいです。",
+                    "romaji": "iie、sukoshisamuidesu。",
+                    "translation": "No, it's a little cold.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "Clear correction with non-past 寒い.",
+                    "branch_label": "A bit cold"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、よくない天気です。",
+                    "kana": "はい、よくないてんきです。",
+                    "romaji": "hai、yokunaitenkidesu。",
+                    "translation": "Contradicts saying it's pleasant.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Match はい with positive weather, or いいえ with negative."
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！新しいカメラも持って行きますか。",
+                    "kana": "いいですね！あたらしいかめらももっていきますか。",
+                    "romaji": "iidesune！atarashiikameramomotteikimasuka。",
+                    "translation": "Nice! Will you bring your new camera too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reply about bringing the new camera (watch 持!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、新しいカメラで行きます。",
+                    "kana": "はい、あたらしいかめらでいきます。",
+                    "romaji": "hai、atarashiikameradeikimasu。",
+                    "translation": "Yes, I'll go with my new camera.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Direct prenominal 新しいカメラ.",
+                    "branch_label": "Bring camera"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、いいカメラです。持って行きます。",
+                    "kana": "はい、いいかめらです。もっていきます。",
+                    "romaji": "hai、iikameradesu。motteikimasu。",
+                    "translation": "Yes, it's a good camera. I'll bring it.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Direct prenominal いいカメラ.",
+                    "branch_label": "Good camera"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、新しいのカメラです。",
+                    "kana": "はい、あたらしいのかめらです。",
+                    "romaji": "hai、atarashiinokameradesu。",
+                    "translation": "Adds の after 新しい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop の before カメラ!"
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "じゃあ、冷たいジュースではなく、あたたかいコーヒーを飲みますか。",
+                    "kana": "じゃあ、つめたいじゅーすではなく、あたたかいこーひーをのみますか。",
+                    "romaji": "jaa、tsumetaijuーsudehanaku、atatakaikoーhiーonomimasuka。",
+                    "translation": "Then let's drink hot coffee instead of cold juice?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Agree warmly for tomorrow's cafe trip:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、あたたかいコーヒーがいいです。",
+                    "kana": "はい、あたたかいこーひーがいいです。",
+                    "romaji": "hai、atatakaikoーhiーgaiidesu。",
+                    "translation": "Yes, hot coffee is good.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural direct い-adj + がいいです.",
+                    "branch_label": "Hot coffee"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、あたたかいコーヒーを飲みます。",
+                    "kana": "はい、あたたかいこーひーをのみます。",
+                    "romaji": "hai、atatakaikoーhiーonomimasu。",
+                    "translation": "Yes, I'll drink hot coffee.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean non-past object + verb.",
+                    "branch_label": "Sounds good"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、冷たいコーヒーが寒いです。",
+                    "kana": "はい、つめたいこーひーがさむいです。",
+                    "romaji": "hai、tsumetaikoーhiーgasamuidesu。",
+                    "translation": "Awkward phrasing.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use あたたかいコーヒーがいいです."
                   }
                 ]
               },
@@ -1036,33 +3912,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、いいですね！",
-                    "kana": "ああ、いいですね！",
-                    "romaji": "aa、iidesune！",
-                    "translation": "Oh, nice!"
+                    "text": "ありがとうございます！明日、会います。",
+                    "kana": "ありがとうございます！あした、あいます。",
+                    "romaji": "arigatougozaimasu！ashita、aimasu。",
+                    "translation": "Thanks! See you tomorrow!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Ready for Gateway Exam 03 — Batch 07–09 mastered!"
+                "end_summary": "Tomorrow's cafe hangout set — full 4-cell い-adjective matrix mastered!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "ありがとうございます！カフェで会います。",
+                    "kana": "ありがとうございます！かふぇであいます。",
+                    "romaji": "arigatougozaimasu！kafuedeaimasu。",
+                    "translation": "Thanks! See you at the cafe!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Full 4-cell い-adjective matrix locked in!"
+                "end_summary": "Batch 09 complete — ready for Gateway Exam 03!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Emma checks in asking if you were busy this week.",
+          "grammar_explanation": "Emma checks in on your busy week, its highlights, and how tomorrow's schedule looks.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {

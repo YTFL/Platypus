@@ -1990,7 +1990,11 @@ _CONTEXT_PRE_REPLACEMENTS: List[Tuple[str, str]] = [
     ("食事", "しょくじ"),
     ("一日", "いちにち"),
     ("日本", "にほん"),
+    ("午前は", "ごぜんは"),
+    ("午後は", "ごごは"),
     ("午前", "ごぜん"),
+    ("曇り", "くもり"),
+    ("晴れ", "はれ"),
     ("午後", "ごご"),
     ("名前", "なまえ"),
     ("住所", "じゅうしょ"),
@@ -3174,8 +3178,10 @@ def _validate_chat_line(filename: str, ctx: str, text: str, kana: str, romaji: s
     assert romaji and romaji.strip(), f"[CHAT QA FAIL] Empty romaji in {filename} {ctx}"
     assert not MACRON_RE.search(romaji), f"[CHAT QA FAIL] Macron in romaji {filename} {ctx}: '{romaji}'"
     assert translation and translation.strip(), f"[CHAT QA FAIL] Empty translation in {filename} {ctx}"
-    for bad in ("TODO", "FIXME", "TBD", "PLACEHOLDER", "???"):
-        assert bad not in text and bad not in translation, f"[CHAT QA FAIL] Placeholder in {filename} {ctx}"
+    for bad in ("TODO", "FIXME", "TBD", "PLACEHOLDER", "???", "…あ", " — ", "—", "じゃなくて—"):
+        assert bad not in text, f"[CHAT QA FAIL] Draft/placeholder '{bad}' in text {filename} {ctx}: '{text}'"
+    for bad in ("TODO", "FIXME", "TBD", "PLACEHOLDER", "???", "Wait —", "wait —", "Wait—", "(wait", "I mean,"):
+        assert bad not in translation, f"[CHAT QA FAIL] Draft/placeholder '{bad}' in translation {filename} {ctx}: '{translation}'"
 
 
 def validate_conversation_chat(filename: str, sid: str, chat: Dict[str, Any]) -> None:
@@ -3206,7 +3212,7 @@ def validate_conversation_chat(filename: str, sid: str, chat: Dict[str, Any]) ->
     assert not unreachable, f"[CHAT QA FAIL] Unreachable turns {unreachable} in {filename} {sid}"
 
     end_count = 0
-    has_branch = False
+    branch_turns = 0
     for tid, t in turns.items():
         msgs = t.get("messages", [])
         assert msgs, f"[CHAT QA FAIL] Empty messages in {filename} {sid}.{tid}"
@@ -3267,26 +3273,49 @@ def validate_conversation_chat(filename: str, sid: str, chat: Dict[str, Any]) ->
             if len(correct_opts) >= 2:
                 nexts = {o["next_turn_id"] for o in correct_opts}
                 if len(nexts) >= 2:
-                    has_branch = True
+                    branch_turns += 1
 
     assert end_count >= 1, f"[CHAT QA FAIL] No end turn in {filename} {sid}"
-    assert has_branch, f"[CHAT QA FAIL] Chat {filename} {sid} must have >=1 multi-correct branching turn"
+    assert branch_turns >= 2, (
+        f"[CHAT QA FAIL] Chat {filename} {sid} needs >=2 multi-correct branching turns (got {branch_turns})"
+    )
 
-    # Acyclicity check (DAG ensures every path terminates)
+    # Acyclicity check (DAG ensures every path terminates) + min/max turn depth check
     color: Dict[str, int] = {}
+    memo_min: Dict[str, int] = {}
+    memo_max: Dict[str, int] = {}
 
     def dfs(u: str) -> None:
         color[u] = 1
-        for opt in turns[u].get("options", []):
-            nxt = opt.get("next_turn_id")
-            if nxt is None:
-                continue
-            assert color.get(nxt, 0) != 1, f"[CHAT QA FAIL] Cycle at {u}->{nxt} in {filename} {sid}"
-            if color.get(nxt, 0) == 0:
-                dfs(nxt)
+        t = turns[u]
+        if t.get("is_end"):
+            memo_min[u] = 0
+            memo_max[u] = 0
+        else:
+            child_mins: List[int] = []
+            child_maxs: List[int] = []
+            for opt in t.get("options", []):
+                nxt = opt.get("next_turn_id")
+                if nxt is None:
+                    continue
+                assert color.get(nxt, 0) != 1, f"[CHAT QA FAIL] Cycle at {u}->{nxt} in {filename} {sid}"
+                if color.get(nxt, 0) == 0:
+                    dfs(nxt)
+                child_mins.append(memo_min[nxt])
+                child_maxs.append(memo_max[nxt])
+            memo_min[u] = 1 + min(child_mins)
+            memo_max[u] = 1 + max(child_maxs)
         color[u] = 2
 
     dfs(start)
+    min_depth = memo_min[start]
+    max_depth = memo_max[start]
+    assert min_depth >= 10, (
+        f"[CHAT QA FAIL] Chat {filename} {sid} shortest path has {min_depth} user turns (expected >=10)"
+    )
+    assert max_depth <= 18, (
+        f"[CHAT QA FAIL] Chat {filename} {sid} longest path has {max_depth} user turns (expected <=18)"
+    )
 
 
 def chat_msg(

@@ -60,7 +60,7 @@
     {
       "lesson_id": "LES-N5-60-L1",
       "lesson_number": 1,
-      "title": "Museum Rules",
+      "title": "Touring the Art Museum",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -69,11 +69,11 @@
         {
           "screen_id": "SCR-N5-60-L1-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Museum Rules",
+          "prompt": "Touring the Art Museum",
           "conversation_chat": {
             "chat_id": "CHAT-N5-60-01",
-            "topic": "Museum Rules",
-            "scenario": "You're visiting a museum and asking a staff member what's allowed.",
+            "topic": "Touring the Art Museum",
+            "scenario": "You tour an art museum and check every rule politely with a staff member — entry, photos, touching art, running, sitting, phone use, food, and restrooms.",
             "partner_name": "Staff",
             "partner_avatar": "館",
             "partner_role": "Museum staff",
@@ -83,140 +83,523 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "はい、質問ですか。",
-                    "kana": "はい、しつもんですか。",
-                    "romaji": "hai、shitsumondesuka。",
-                    "translation": "Yes, do you have a question?"
+                    "text": "こんにちは。美術館へようこそ。",
+                    "kana": "こんにちは。びじゅつかんへようこそ。",
+                    "romaji": "konnichiha。bijutsukanheyoukoso。",
+                    "translation": "Hello. Welcome to the art museum."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "何か質問がありますか。",
+                    "kana": "なにかしつもんがありますか。",
+                    "romaji": "nanikashitsumongaarimasuka。",
+                    "translation": "Do you have any questions?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Ask politely if you may take photos (〜てもいいですか):",
+                "prompt": "Ask politely if you may enter (〜てもいいですか):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "写真を撮ってもいいですか。",
-                    "kana": "しゃしんをとってもいいですか。",
-                    "romaji": "shashinotottemoiidesuka。",
-                    "translation": "May I take photos?",
+                    "text": "こんにちは。ここに入ってもいいですか。",
+                    "kana": "こんにちは。ここにはいってもいいですか。",
+                    "romaji": "konnichiha。kokonihaittemoiidesuka。",
+                    "translation": "Hello. May I enter here?",
                     "quality": "correct",
-                    "next_turn_id": "t2_photo",
-                    "feedback": "Exact permission question [V-て] もいいですか.",
-                    "branch_label": "Permission"
-                  },
-                  {
-                    "id": "o2",
-                    "text": "ここに入ってもいいですか。",
-                    "kana": "ここにはいってもいいですか。",
-                    "romaji": "kokonihaittemoiidesuka。",
-                    "translation": "May I enter here?",
-                    "quality": "correct",
-                    "next_turn_id": "t2_enter",
-                    "feedback": "Clean permission request with 入る → 入って.",
+                    "next_turn_id": "t2",
+                    "feedback": "Clean Godan る→って: 入ってもいいですか!",
                     "branch_label": "Ask entry"
                   },
                   {
+                    "id": "o2",
+                    "text": "こんにちは。この部屋を見てもいいですか。",
+                    "kana": "こんにちは。このへやをみてもいいですか。",
+                    "romaji": "konnichiha。konoheyaomitemoiidesuka。",
+                    "translation": "Hello. May I view this room?",
+                    "quality": "correct",
+                    "next_turn_id": "t2",
+                    "feedback": "Clean Ichidan 見る → 見てもいいですか!",
+                    "branch_label": "Ask to view"
+                  },
+                  {
                     "id": "o3",
-                    "text": "写真を撮りてもいいですか。",
-                    "kana": "しゃしんをとりてもいいですか。",
-                    "romaji": "shashinotoritemoiidesuka。",
-                    "translation": "Wrong て-form of 撮る.",
+                    "text": "こんにちは。ここに入りてもいいですか。",
+                    "kana": "こんにちは。ここにはいりてもいいですか。",
+                    "romaji": "konnichiha。kokonihairitemoiidesuka。",
+                    "translation": "Wrong て-form of 入る.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "撮る is Godan る → って: 撮ってもいいですか."
+                    "feedback": "入る is Godan る→って: 入ってもいいですか."
                   }
                 ]
               },
-              "t2_photo": {
+              "t2": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "いいえ、ここで写真を撮ってはいけません。",
-                    "kana": "いいえ、ここでしゃしんをとってはいけません。",
-                    "romaji": "iie、kokodeshashinotottehaikemasen。",
-                    "translation": "No, you must not take photos here."
+                    "text": "はい、どうぞ。入ってもいいです。でも、この部屋で走ってはいけません。",
+                    "kana": "はい、どうぞ。はいってもいいです。でも、このへやではしってはいけません。",
+                    "romaji": "hai、douzo。haittemoiidesu。demo、konoheyadehashittehaikemasen。",
+                    "translation": "Yes, please go ahead. You may enter. But you must not run in this room."
                   }
                 ],
                 "is_end": false,
-                "prompt": "Ask if you may sit here instead:",
+                "prompt": "Acknowledge the no-running rule politely:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "わかりました。ここに座ってもいいですか。",
-                    "kana": "わかりました。ここにすわってもいいですか。",
-                    "romaji": "wakarimashita。kokonisuwattemoiidesuka。",
-                    "translation": "Got it. May I sit here?",
+                    "text": "分かりました。走ってはいけませんね。",
+                    "kana": "わかりました。はしってはいけませんね。",
+                    "romaji": "wakarimashita。hashittehaikemasenne。",
+                    "translation": "Understood. No running, right?",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Accurate permission question with 座って.",
-                    "branch_label": "座る→座って"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean echo of the prohibition 〜てはいけません!",
+                    "branch_label": "Confirm rule"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、わかりました。スマホを使ってもいいですか。",
-                    "kana": "はい、わかりました。すまほをつかってもいいですか。",
-                    "romaji": "hai、wakarimashita。sumahootsukattemoiidesuka。",
-                    "translation": "Understood. May I use my phone?",
+                    "text": "はい、ゆっくり歩きます。",
+                    "kana": "はい、ゆっくりあるきます。",
+                    "romaji": "hai、yukkuriarukimasu。",
+                    "translation": "Yes, I will walk slowly.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural follow-up rule check.",
-                    "branch_label": "使う→使って"
+                    "next_turn_id": "t3",
+                    "feedback": "Polite, practical acknowledgement!",
+                    "branch_label": "Walk slowly"
                   },
                   {
                     "id": "o3",
-                    "text": "ここに座ってはいいですか。",
-                    "kana": "ここにすわってはいいですか。",
-                    "romaji": "kokonisuwattehaiidesuka。",
-                    "translation": "Mixes prohibition は with いい.",
+                    "text": "分かりました。走ってもいいです。",
+                    "kana": "わかりました。はしってもいいです。",
+                    "romaji": "wakarimashita。hashittemoiidesu。",
+                    "translation": "Contradicts the rule.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "The staff said 走ってはいけません (must NOT run)!"
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます。ほかに質問がありますか。",
+                    "kana": "ありがとうございます。ほかにしつもんがありますか。",
+                    "romaji": "arigatougozaimasu。hokanishitsumongaarimasuka。",
+                    "translation": "Thank you. Do you have any other questions?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask if you may take photos or use your camera:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "すみません、ここで写真を撮ってもいいですか。",
+                    "kana": "すみません、ここでしゃしんをとってもいいですか。",
+                    "romaji": "sumimasen、kokodeshashinotottemoiidesuka。",
+                    "translation": "Excuse me, may I take photos here?",
+                    "quality": "correct",
+                    "next_turn_id": "t4_photo",
+                    "feedback": "Clean Godan る→って: 撮ってもいいですか!",
+                    "branch_label": "Ask photo"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "すみません、ここでカメラを使ってもいいですか。",
+                    "kana": "すみません、ここでかめらをつかってもいいですか。",
+                    "romaji": "sumimasen、kokodekameraotsukattemoiidesuka。",
+                    "translation": "Excuse me, may I use a camera here?",
+                    "quality": "correct",
+                    "next_turn_id": "t4_cam",
+                    "feedback": "Clean Godan う→って: 使ってもいいですか!",
+                    "branch_label": "Ask camera"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "すみません、写真を撮ってはいいですか。",
+                    "kana": "すみません、しゃしんをとってはいいですか。",
+                    "romaji": "sumimasen、shashinotottehaiidesuka。",
+                    "translation": "Mixes は with いい.",
                     "quality": "wrong",
                     "next_turn_id": null,
                     "feedback": "Use も for permission (〜てもいいですか), は for prohibition (〜てはいけません)."
                   }
                 ]
               },
-              "t2_enter": {
+              "t4_photo": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "はい、入ってもいいです。でも走ってはいけません。",
-                    "kana": "はい、はいってもいいです。でもはしってはいけません。",
-                    "romaji": "hai、haittemoiidesu。demohashittehaikemasen。",
-                    "translation": "Yes, you may enter. But you must not run."
+                    "text": "いいえ、ここで写真を撮ってはいけません。絵が古いです。",
+                    "kana": "いいえ、ここでしゃしんをとってはいけません。えがふるいです。",
+                    "romaji": "iie、kokodeshashinotottehaikemasen。egafuruidesu。",
+                    "translation": "No, you must not take photos here. The paintings are old."
                   }
                 ],
                 "is_end": false,
-                "prompt": "Acknowledge the rule politely:",
+                "prompt": "Acknowledge and ask about using your phone:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、走ってはいけませんね。わかりました。",
-                    "kana": "はい、はしってはいけませんね。わかりました。",
-                    "romaji": "hai、hashittehaikemasenne。wakarimashita。",
-                    "translation": "Yes, no running. Understood.",
+                    "text": "分かりました。では、スマホを使ってもいいですか。",
+                    "kana": "わかりました。では、すまほをつかってもいいですか。",
+                    "romaji": "wakarimashita。deha、sumahootsukattemoiidesuka。",
+                    "translation": "Got it. Then may I use my phone?",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean echo of the prohibition rule.",
-                    "branch_label": "Confirm rule"
+                    "next_turn_id": "t5",
+                    "feedback": "Clean follow-up permission check!",
+                    "branch_label": "Ask phone"
                   },
                   {
                     "id": "o2",
-                    "text": "ありがとうございます。",
-                    "kana": "ありがとうございます。",
-                    "romaji": "arigatougozaimasu。",
-                    "translation": "Thank you.",
+                    "text": "分かりました。写真は撮りません。",
+                    "kana": "わかりました。しゃしんはとりません。",
+                    "romaji": "wakarimashita。shashinhatorimasen。",
+                    "translation": "Got it. I won't take photos.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Polite acknowledgement.",
-                    "branch_label": "Short"
+                    "next_turn_id": "t5",
+                    "feedback": "Clean polite compliance!",
+                    "branch_label": "Won't take"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、走ってもいいです。",
-                    "kana": "はい、はしってもいいです。",
-                    "romaji": "hai、hashittemoiidesu。",
+                    "text": "はい、撮ってもいいのですね。",
+                    "kana": "はい、とってもいいのですね。",
+                    "romaji": "hai、tottemoiinodesune。",
+                    "translation": "Ignores the prohibition.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "They said 撮ってはいけません (must NOT take photos)!"
+                  }
+                ]
+              },
+              "t4_cam": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいえ、カメラを使ってはいけません。スマホもいけません。",
+                    "kana": "いいえ、かめらをつかってはいけません。すまほもいけません。",
+                    "romaji": "iie、kameraotsukattehaikemasen。sumahomoikemasen。",
+                    "translation": "No, you must not use a camera. Phones are not allowed either."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Acknowledge politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "分かりました。バッグに持っていてもいいですか。",
+                    "kana": "わかりました。ばっぐにもっていてもいいですか。",
+                    "romaji": "wakarimashita。baggunimotteitemoiidesuka。",
+                    "translation": "Got it. May I keep it in my bag?",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean resultant state + permission 持っていてもいいですか!",
+                    "branch_label": "Keep in bag"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "分かりました。カメラは使いません。",
+                    "kana": "わかりました。かめらはつかいません。",
+                    "romaji": "wakarimashita。kamerahatsukaimasen。",
+                    "translation": "Got it. I won't use the camera.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clear compliance!",
+                    "branch_label": "Won't use"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、カメラを使ってもいいです。",
+                    "kana": "いいえ、かめらをつかってもいいです。",
+                    "romaji": "iie、kameraotsukattemoiidesu。",
                     "translation": "Contradicts the rule.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "They said 走ってはいけません (must NOT run)."
+                    "feedback": "Staff prohibited camera use!"
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あの有名な絵の近くですよ。気をつけてください。",
+                    "kana": "あのゆうめいなえのちかくですよ。きをつけてください。",
+                    "romaji": "anoyuumeinaenochikakudesuyo。kiotsuketekudasai。",
+                    "translation": "You're near that famous painting. Please be careful."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask if you may touch the painting or stand close:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "すみません、この絵に触ってもいいですか。",
+                    "kana": "すみません、このえにさわってもいいですか。",
+                    "romaji": "sumimasen、konoenisawattemoiidesuka。",
+                    "translation": "Excuse me, may I touch this painting?",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean Godan る→って: 触ってもいいですか!",
+                    "branch_label": "Ask touch"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "すみません、ここに立って見てもいいですか。",
+                    "kana": "すみません、ここにたってみてもいいですか。",
+                    "romaji": "sumimasen、kokonitattemitemoiidesuka。",
+                    "translation": "Excuse me, may I stand here and look?",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean て-chain permission!",
+                    "branch_label": "Ask stand"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "すみません、この絵に触りてもいいですか。",
+                    "kana": "すみません、このえにさわりてもいいですか。",
+                    "romaji": "sumimasen、konoenisawaritemoiidesuka。",
+                    "translation": "Wrong て-form of 触る.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "触る is Godan る→って: 触ってもいいですか."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "絵には触ってはいけません！でも、静かに見てもいいですよ。",
+                    "kana": "えにはさわってはいけません！でも、しずかにみてもいいですよ。",
+                    "romaji": "enihasawattehaikemasen！demo、shizukanimitemoiidesuyo。",
+                    "translation": "You must not touch the painting! But you may view it quietly."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Apologize politely and acknowledge the rule:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "失礼しました。触ってはいけませんね。",
+                    "kana": "しつれいしました。さわってはいけませんね。",
+                    "romaji": "shitsureishimashita。sawattehaikemasenne。",
+                    "translation": "Excuse me. I must not touch it.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Polite apology + prohibition echo!",
+                    "branch_label": "Apologize"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "分かりました。静かに見ます。",
+                    "kana": "わかりました。しずかにみます。",
+                    "romaji": "wakarimashita。shizukanimimasu。",
+                    "translation": "Understood. I will look quietly.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean な-adv 静かに!",
+                    "branch_label": "View quietly"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、触ってもいいのですね。",
+                    "kana": "はい、さわってもいいのですね。",
+                    "romaji": "hai、sawattemoiinodesune。",
+                    "translation": "Contradicts the staff.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "触ってはいけません means DO NOT touch!"
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "椅子がありますね。少し疲れましたか。",
+                    "kana": "いすがありますね。すこしつかれましたか。",
+                    "romaji": "isugaarimasune。sukoshitsukaremashitaka。",
+                    "translation": "There are chairs there. Are you a little tired?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask if you may sit on the chair:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、少し疲れました。ここに座ってもいいですか。",
+                    "kana": "はい、すこしつかれました。ここにすわってもいいですか。",
+                    "romaji": "hai、sukoshitsukaremashita。kokonisuwattemoiidesuka。",
+                    "translation": "Yes, I'm a bit tired. May I sit here?",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean Godan る→って: 座ってもいいですか!",
+                    "branch_label": "Ask sit"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、少し座って休んでもいいですか。",
+                    "kana": "はい、すこしすわってやすんでもいいですか。",
+                    "romaji": "hai、sukoshisuwatteyasundemoiidesuka。",
+                    "translation": "Yes, may I sit and rest a bit?",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Smooth permission request!",
+                    "branch_label": "Sit & rest"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、ここに座りてもいいですか。",
+                    "kana": "はい、ここにすわりてもいいですか。",
+                    "romaji": "hai、kokonisuwaritemoiidesuka。",
+                    "translation": "Wrong て-form of 座る.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "座る is Godan る→って: 座ってもいいですか."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、座ってもいいですよ。でも、ここで食べてはいけません。",
+                    "kana": "はい、すわってもいいですよ。でも、ここでたべてはいけません。",
+                    "romaji": "hai、suwattemoiidesuyo。demo、kokodetabetehaikemasen。",
+                    "translation": "Yes, you may sit. But you must not eat here."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask if you may drink water here or where to eat:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "分かりました。水も飲んではいけませんか。",
+                    "kana": "わかりました。みずものんではいけませんか。",
+                    "romaji": "wakarimashita。mizumonondehaikemasenka。",
+                    "translation": "Got it. May I not drink water either?",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean Godan む→んで: 飲んではいけませんか!",
+                    "branch_label": "Check water"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "分かりました。食べ物はどこで食べてもいいですか。",
+                    "kana": "わかりました。たべものはどこでたべてもいいですか。",
+                    "romaji": "wakarimashita。tabemonohadokodetabetemoiidesuka。",
+                    "translation": "Got it. Where may I eat food?",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Great practical question using 〜てもいいですか!",
+                    "branch_label": "Where to eat"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "分かりました。ここで食べてもいいのですね。",
+                    "kana": "わかりました。ここでたべてもいいのですね。",
+                    "romaji": "wakarimashita。kokodetabetemoiinodesune。",
+                    "translation": "Contradicts the rule.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "They said 食べてはいけません (no eating here)!"
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "一階のカフェで食べてもいいですよ。トイレも一階にあります。",
+                    "kana": "いっかいのかふぇでたべてもいいですよ。といれもいっかいにあります。",
+                    "romaji": "ikkainokafuedetabetemoiidesuyo。toiremoikkainiarimasu。",
+                    "translation": "You may eat at the first-floor cafe. The restroom is also on the first floor."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask one final museum question (restroom / smoking):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ありがとうございます。ここは禁煙ですか。",
+                    "kana": "ありがとうございます。ここはきんえんですか。",
+                    "romaji": "arigatougozaimasu。kokohakinendesuka。",
+                    "translation": "Thank you. Is it non-smoking here?",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Natural use of 禁煙!",
+                    "branch_label": "Ask smoking"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "分かりました。カフェへ行って、トイレを使ってもいいですか。",
+                    "kana": "わかりました。かふぇへいって、といれをつかってもいいですか。",
+                    "romaji": "wakarimashita。kafueheitte、toireotsukattemoiidesuka。",
+                    "translation": "Got it. May I go to the cafe and use the restroom?",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean て-chain + 使ってもいいですか!",
+                    "branch_label": "Cafe & restroom"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、ここで吸ってもいいですか。",
+                    "kana": "はい、ここですってもいいですか。",
+                    "romaji": "hai、kokodesuttemoiidesuka。",
+                    "translation": "Inappropriate inside an art museum room.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Check 禁煙 or ask where the cafe is politely."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、美術館の中は禁煙です。吸ってはいけません。ゆっくり見てください。",
+                    "kana": "はい、びじゅつかんのなかはきんえんです。すってはいけません。ゆっくりみてください。",
+                    "romaji": "hai、bijutsukannonakahakinendesu。suttehaikemasen。yukkurimitekudasai。",
+                    "translation": "Yes, it is non-smoking inside the museum. You must not smoke. Please enjoy your visit."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank the staff and wrap up:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ありがとうございました！静かに見ます。",
+                    "kana": "ありがとうございました！しずかにみます。",
+                    "romaji": "arigatougozaimashita！shizukanimimasu。",
+                    "translation": "Thank you very much! I will look quietly.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Polite, natural museum wrap-up!",
+                    "branch_label": "Warm close"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "たくさん質問して、失礼しました。ありがとうございます！",
+                    "kana": "たくさんしつもんして、しつれいしました。ありがとうございます！",
+                    "romaji": "takusanshitsumonshite、shitsureishimashita。arigatougozaimasu！",
+                    "translation": "Sorry for asking so many questions. Thank you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Very natural Japanese politeness!",
+                    "branch_label": "Polite close"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、吸ってもいいのですね。ありがとう！",
+                    "kana": "はい、すってもいいのですね。ありがとう！",
+                    "romaji": "hai、suttemoiinodesune。arigatou！",
+                    "translation": "Contradicts 禁煙.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "吸ってはいけません means smoking is prohibited."
                   }
                 ]
               },
@@ -224,33 +607,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "はい、いいですよ。",
-                    "kana": "はい、いいですよ。",
-                    "romaji": "hai、iidesuyo。",
-                    "translation": "Yes, that's fine."
+                    "text": "いいえ、どういたしまして！",
+                    "kana": "いいえ、どういたしまして！",
+                    "romaji": "iie、douitashimashite！",
+                    "translation": "You're very welcome!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You kept permission 〜てもいい and prohibition 〜てはいけません sharp!"
+                "end_summary": "You navigated museum permissions (〜てもいい) and prohibitions (〜てはいけない) cleanly!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "いいえ、いつでも質問してくださいね。",
+                    "kana": "いいえ、いつでもしつもんしてくださいね。",
+                    "romaji": "iie、itsudemoshitsumonshitekudasaine。",
+                    "translation": "Not at all, please ask anytime."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Polite museum rule check!"
+                "end_summary": "Complete polite museum-tour dialogue strictly within Nodes 01-59!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "You're visiting a museum and asking a staff member what's allowed.",
+          "grammar_explanation": "You tour an art museum and check every rule politely with a staff member — entry, photos, touching art, running, sitting, phone use, food, and restrooms.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -263,7 +646,7 @@
     {
       "lesson_id": "LES-N5-60-L2",
       "lesson_number": 2,
-      "title": "What Are You Doing Now?",
+      "title": "Live Check-In: Right Now",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -272,11 +655,11 @@
         {
           "screen_id": "SCR-N5-60-L2-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "What Are You Doing Now?",
+          "prompt": "Live Check-In: Right Now",
           "conversation_chat": {
             "chat_id": "CHAT-N5-60-02",
-            "topic": "What Are You Doing Now?",
-            "scenario": "Maria texts asking what you're doing right this second.",
+            "topic": "Live Check-In: Right Now",
+            "scenario": "Maria texts you for a live back-and-forth check-in about what each of you is doing at this exact moment using progressive 〜ています.",
             "partner_name": "Maria",
             "partner_avatar": "M",
             "partner_role": "Friend",
@@ -286,14 +669,21 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "今、何をしていますか。",
-                    "kana": "いま、なにをしていますか。",
-                    "romaji": "ima、nanioshiteimasuka。",
-                    "translation": "What are you doing right now?"
+                    "text": "スミスさん、今、何をしていますか。",
+                    "kana": "すみすさん、いま、なにをしていますか。",
+                    "romaji": "sumisusan、ima、nanioshiteimasuka。",
+                    "translation": "Smith, what are you doing right now?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "私はコーヒーを飲んでいます。",
+                    "kana": "わたしはこーひーをのんでいます。",
+                    "romaji": "watashihakoーhiーonondeimasu。",
+                    "translation": "I'm drinking coffee."
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you are cooking/making food or washing dishes right now:",
+                "prompt": "Say what you are doing right now (〜ています):",
                 "options": [
                   {
                     "id": "o1",
@@ -303,29 +693,29 @@
                     "translation": "I'm making food right now.",
                     "quality": "correct",
                     "next_turn_id": "t2_cook",
-                    "feedback": "Progressive 〜ています marks an ongoing action right now!",
-                    "branch_label": "作る→作って"
+                    "feedback": "Clean progressive 〜ています for an ongoing action!",
+                    "branch_label": "Cooking"
                   },
                   {
                     "id": "o2",
-                    "text": "音楽を聞いています。",
-                    "kana": "おんがくをきいています。",
-                    "romaji": "ongakuokiiteimasu。",
-                    "translation": "I'm listening to music.",
+                    "text": "今、音楽を聞いています。",
+                    "kana": "いま、おんがくをきいています。",
+                    "romaji": "ima、ongakuokiiteimasu。",
+                    "translation": "I'm listening to music right now.",
                     "quality": "correct",
                     "next_turn_id": "t2_music",
-                    "feedback": "Exact ongoing aspect with 聞いて + います.",
-                    "branch_label": "Listening"
+                    "feedback": "Clean progressive 聞いて + います!",
+                    "branch_label": "Music"
                   },
                   {
                     "id": "o3",
                     "text": "今、料理を作ります。",
                     "kana": "いま、りょうりをつくります。",
                     "romaji": "ima、ryouriotsukurimasu。",
-                    "translation": "Non-past habitual instead of ongoing.",
+                    "translation": "Non-past habitual instead of right now.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "For an action happening right now, use 〜ています."
+                    "feedback": "For an action happening RIGHT NOW, use 〜ています."
                   }
                 ]
               },
@@ -340,29 +730,29 @@
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer curry or salad with progressive form:",
+                "prompt": "Tell Maria what dish you are cooking right now:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "カレーを作っています。",
-                    "kana": "かれーをつくっています。",
-                    "romaji": "kareーotsukutteimasu。",
-                    "translation": "I'm making curry.",
+                    "text": "カレーとサラダを作っています。",
+                    "kana": "かれーとさらだをつくっています。",
+                    "romaji": "kareーtosaradaotsukutteimasu。",
+                    "translation": "I'm making curry and salad.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean ongoing aspect.",
-                    "branch_label": "Curry"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean ongoing 〜ています!",
+                    "branch_label": "Curry & salad"
                   },
                   {
                     "id": "o2",
-                    "text": "肉とサラダを作っています。",
-                    "kana": "にくとさらだをつくっています。",
-                    "romaji": "nikutosaradaotsukutteimasu。",
-                    "translation": "I'm making meat and salad.",
+                    "text": "魚と野菜を洗っています。これから作ります。",
+                    "kana": "さかなとやさいをあらっています。これからつくります。",
+                    "romaji": "sakanatoyasaioaratteimasu。korekaratsukurimasu。",
+                    "translation": "I'm washing fish and vegetables. I'll cook next.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural reply with と.",
-                    "branch_label": "List"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean Godan う→って (洗っています)!",
+                    "branch_label": "Washing"
                   },
                   {
                     "id": "o3",
@@ -380,46 +770,422 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "日本語も練習していますか。",
-                    "kana": "にほんごもれんしゅうしていますか。",
-                    "romaji": "nihongomorenshuushiteimasuka。",
-                    "translation": "Are you practicing Japanese too?"
+                    "text": "いいですね！どんな音楽を聞いていますか。",
+                    "kana": "いいですね！どんなおんがくをきいていますか。",
+                    "romaji": "iidesune！donnaongakuokiiteimasuka。",
+                    "translation": "Nice! What kind of music are you listening to?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — you are practicing kanji:",
+                "prompt": "Describe the music or singing right now:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、漢字を練習しています。",
-                    "kana": "はい、かんじをれんしゅうしています。",
-                    "romaji": "hai、kanjiorenshuushiteimasu。",
-                    "translation": "Yes, I'm practicing kanji.",
+                    "text": "日本の歌を聞いています。少し歌っています。",
+                    "kana": "にほんのうたをきいています。すこしうたっています。",
+                    "romaji": "nihonnoutaokiiteimasu。sukoshiutatteimasu。",
+                    "translation": "I'm listening to Japanese songs. I'm singing a little.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean 〜ています.",
-                    "branch_label": "Practice"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean 聞いて + 歌っています!",
+                    "branch_label": "Songs"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、歌も歌っています。",
-                    "kana": "はい、うたもうたっています。",
-                    "romaji": "hai、utamoutatteimasu。",
-                    "translation": "Yes, I'm singing songs too.",
+                    "text": "有名なピアノの曲を聞いています。",
+                    "kana": "ゆうめいなぴあののきょくをきいています。",
+                    "romaji": "yuumeinapianonokyokuokiiteimasu。",
+                    "translation": "I'm listening to a famous piano piece.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Uses 歌う → 歌っています cleanly.",
-                    "branch_label": "Singing"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean 有名な + 聞いています!",
+                    "branch_label": "Piano"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、漢字を練習してはいけません。",
-                    "kana": "はい、かんじをれんしゅうしてはいけません。",
-                    "romaji": "hai、kanjiorenshuushitehaikemasen。",
-                    "translation": "Prohibition instead of progress.",
+                    "text": "日本の歌を聞きています。",
+                    "kana": "にほんのうたをききています。",
+                    "romaji": "nihonnoutaokikiteimasu。",
+                    "translation": "Wrong て-form of 聞く.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 〜ています."
+                    "feedback": "Godan く changes to いて: 聞いています."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私は今、部屋で漢字を練習しています。難しいですね。",
+                    "kana": "わたしはいま、へやでかんじをれんしゅうしています。むずかしいですね。",
+                    "romaji": "watashihaima、heyadekanjiorenshuushiteimasu。muzukashiidesune。",
+                    "translation": "I'm practicing kanji in my room right now. It's hard."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Comment warmly about her studying right now:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "どの漢字を練習していますか。",
+                    "kana": "どのかんじをれんしゅうしていますか。",
+                    "romaji": "donokanjiorenshuushiteimasuka。",
+                    "translation": "Which kanji are you practicing?",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Natural progressive question!",
+                    "branch_label": "Which kanji"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "レポートも書いていますか。",
+                    "kana": "れぽーともかいていますか。",
+                    "romaji": "repoーtomokaiteimasuka。",
+                    "translation": "Are you writing a report too?",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Natural 〜ています question!",
+                    "branch_label": "Report?"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "漢字を練習してはいけませんね。",
+                    "kana": "かんじをれんしゅうしてはいけませんね。",
+                    "romaji": "kanjiorenshuushitehaikemasenne。",
+                    "translation": "Prohibition doesn't fit!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Encourage her — use 〜ています."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "「禁煙」と「駐車」を練習しています。犬が隣で寝ています。",
+                    "kana": "「きんえん」と「ちゅうしゃ」をれんしゅうしています。いぬがとなりでねています。",
+                    "romaji": "「kinen」to「chuusha」orenshuushiteimasu。inugatonarideneteimasu。",
+                    "translation": "I'm practicing 'no smoking' and 'parking'. My dog is sleeping next to me."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "React warmly to the dog and mention what someone else is doing:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "かわいいですね！私の猫も椅子の上で寝ています。",
+                    "kana": "かわいいですね！わたしのねこもいすのうえでねています。",
+                    "romaji": "kawaiidesune！watashinonekomoisunouedeneteimasu。",
+                    "translation": "Cute! My cat is sleeping on the chair too.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean Ichidan 寝る → 寝ています!",
+                    "branch_label": "Cat sleeping"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいですね！今、家族はテレビを見ています。",
+                    "kana": "いいですね！いま、かぞくはてれびをみています。",
+                    "romaji": "iidesune！ima、kazokuhaterebiomiteimasu。",
+                    "translation": "Nice! My family is watching TV right now.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean Ichidan 見る → 見ています!",
+                    "branch_label": "Family TV"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "犬は椅子の上で寝りています。",
+                    "kana": "いぬはいすのうえでねりています。",
+                    "romaji": "inuhaisunouedeneriteimasu。",
+                    "translation": "Wrong て-form of 寝る.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "寝る is Ichidan: drop る + ています → 寝ています."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "外は雨が降っていますか。",
+                    "kana": "そとはあめがふっていますか。",
+                    "romaji": "sotohaamegafutteimasuka。",
+                    "translation": "Is it raining outside right now?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe the current weather using 降っています:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、少し雨が降っています。",
+                    "kana": "はい、すこしあめがふっています。",
+                    "romaji": "hai、sukoshiamegafutteimasu。",
+                    "translation": "Yes, it's raining a little right now.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Weather happening right now uses 降っています!",
+                    "branch_label": "Raining"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、今は降っていません。晴れています。",
+                    "kana": "いいえ、いまはふっていません。はれています。",
+                    "romaji": "iie、imahafutteimasen。hareteimasu。",
+                    "translation": "No, it's not raining now. It's sunny.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean negative ongoing aspect 降っていません!",
+                    "branch_label": "Not raining"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、雨が降ります。",
+                    "kana": "はい、あめがふります。",
+                    "romaji": "hai、amegafurimasu。",
+                    "translation": "Sounds like future forecast, not right now.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 降っています for rain falling right now."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか。今、家族は何をしていますか。",
+                    "kana": "そうですか。いま、かぞくはなにをしていますか。",
+                    "romaji": "soudesuka。ima、kazokuhananioshiteimasuka。",
+                    "translation": "I see. What is your family doing right now?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe what your family is doing right now:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "母は皿を洗っています。父は本を読んでいます。",
+                    "kana": "はははさらをあらっています。ちちはほんをよんでいます。",
+                    "romaji": "hahahasaraoaratteimasu。chichihahonoyondeimasu。",
+                    "translation": "My mom is washing dishes. My dad is reading a book.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Great pair of progressive verbs: 洗っています + 読んでいます!",
+                    "branch_label": "Mom & dad"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "兄はギターを練習しています。私は歌を歌っています。",
+                    "kana": "あにはぎたーをれんしゅうしています。わたしはうたをうたっています。",
+                    "romaji": "anihagitaーorenshuushiteimasu。watashihautaoutatteimasu。",
+                    "translation": "My brother is practicing guitar. I'm singing a song.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean progressive verbs with 練習しています + 歌っています!",
+                    "branch_label": "Brother guitar"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "父は本を読みています。",
+                    "kana": "ちちはほんをよみています。",
+                    "romaji": "chichihahonoyomiteimasu。",
+                    "translation": "Wrong て-form of 読む.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Godan む changes to んで: 読んでいます."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "賑やかな家ですね！私の兄も電話で話しています。",
+                    "kana": "にぎやかないえですね！わたしのあにもでんわではなしています。",
+                    "romaji": "nigiyakanaiedesune！watashinoanimodenwadehanashiteimasu。",
+                    "translation": "What a lively house! My brother is talking on the phone too."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask who he's talking to or share what you're writing:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "そうですか。友達と話していますか。",
+                    "kana": "そうですか。ともだちとはなしていますか。",
+                    "romaji": "soudesuka。tomodachitohanashiteimasuka。",
+                    "translation": "I see. Is he talking with a friend?",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean Godan す→しています: 話しています!",
+                    "branch_label": "Talking to friend"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "今、私も友達にメールを書いています。",
+                    "kana": "いま、わたしもともだちにめーるをかいています。",
+                    "romaji": "ima、watashimotomodachinimeーruokaiteimasu。",
+                    "translation": "I'm writing an email to a friend right now too.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean Godan く→いています: 書いています!",
+                    "branch_label": "Writing email"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "友達と話していませんか。",
+                    "kana": "ともだちとはなしていませんか。",
+                    "romaji": "tomodachitohanashiteimasenka。",
+                    "translation": "Odd negative question here.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Ask affirmatively: 話していますか."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、話しています！スミスさんはもうご飯を食べていますか。",
+                    "kana": "はい、はなしています！すみすさんはもうごはんをたべていますか。",
+                    "romaji": "hai、hanashiteimasu！sumisusanhamougohanotabeteimasuka。",
+                    "translation": "Yes, he's talking! Are you eating already, Smith?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with progressive / negative progressive:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、まだ作っていません。これから作ります。",
+                    "kana": "いいえ、まだつくっていません。これからつくります。",
+                    "romaji": "iie、madatsukutteimasen。korekaratsukurimasu。",
+                    "translation": "No, I haven't made it yet. I'll make it now.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Natural まだ + 作っていません!",
+                    "branch_label": "Not yet"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、今、美味しいサラダを食べています。",
+                    "kana": "はい、いま、おいしいさらだをたべています。",
+                    "romaji": "hai、ima、oishiisaradaotabeteimasu。",
+                    "translation": "Yes, I'm eating a delicious salad right now.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean ongoing progressive 食べています!",
+                    "branch_label": "Eating now"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、もう食べてはいけません。",
+                    "kana": "いいえ、もうたべてはいけません。",
+                    "romaji": "iie、moutabetehaikemasen。",
+                    "translation": "Prohibition instead of status.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 食べていません for 'not eating'."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私も今、晩ご飯を作っています！",
+                    "kana": "わたしもいま、ばんごはんをつくっています！",
+                    "romaji": "watashimoima、bangohanotsukutteimasu！",
+                    "translation": "I'm making dinner right now too!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask what Maria is making or mention listening to music:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいですね！今、音楽を聞いて、作っています。",
+                    "kana": "いいですね！いま、おんがくをきいて、つくっています。",
+                    "romaji": "iidesune！ima、ongakuokiite、tsukutteimasu。",
+                    "translation": "Nice! I'm listening to music and cooking right now.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean て-chaining with 作っています!",
+                    "branch_label": "Cook & music"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいですね！何を作っていますか。",
+                    "kana": "いいですね！なにをつくっていますか。",
+                    "romaji": "iidesune！naniotsukutteimasuka。",
+                    "translation": "Nice! What are you making?",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Natural ongoing question!",
+                    "branch_label": "Ask meal"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "晩ご飯を作ってはいけません。",
+                    "kana": "ばんごはんをつくってはいけません。",
+                    "romaji": "bangohanotsukuttehaikemasen。",
+                    "translation": "Prohibition doesn't fit!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep the check-in friendly!"
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ラーメンを作っています！またあとで話しましょう。",
+                    "kana": "らーめんをつくっています！またあとではなしましょう。",
+                    "romaji": "raーmenotsukutteimasu！mataatodehanashimashou。",
+                    "translation": "I'm making ramen! Let's talk again later."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close the check-in warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい！美味しいラーメンを食べてください。またあとで！",
+                    "kana": "はい！おいしいらーめんをたべてください。またあとで！",
+                    "romaji": "hai！oishiiraーmenotabetekudasai。mataatode！",
+                    "translation": "Yes! Enjoy your delicious ramen. Talk later!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Warm natural wrap-up!",
+                    "branch_label": "Enjoy ramen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいですね！またあとでメールしますね。",
+                    "kana": "いいですね！またあとでめーるしますね。",
+                    "romaji": "iidesune！mataatodemeーrushimasune。",
+                    "translation": "Nice! I'll email you later!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Friendly live-chat ending!",
+                    "branch_label": "Email later"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ラーメンを食べてはいけません！",
+                    "kana": "らーめんをたべてはいけません！",
+                    "romaji": "raーmenotabetehaikemasen！",
+                    "translation": "Random prohibition.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Wish Maria a good meal!"
                   }
                 ]
               },
@@ -427,33 +1193,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、いいですね！",
-                    "kana": "ああ、いいですね！",
-                    "romaji": "aa、iidesune！",
-                    "translation": "Oh, nice!"
+                    "text": "ありがとうございます！またね。",
+                    "kana": "ありがとうございます！またね。",
+                    "romaji": "arigatougozaimasu！matane。",
+                    "translation": "Thanks! See you."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You nailed ongoing progressive 〜ています!"
+                "end_summary": "You nailed live progressive actions using 〜ています across everyday verbs!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "はい、またあとで！",
+                    "kana": "はい、またあとで！",
+                    "romaji": "hai、mataatode！",
+                    "translation": "Yes, talk later!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Natural live check-in!"
+                "end_summary": "Natural real-time texting check-in strictly within Nodes 01-59!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Maria texts asking what you're doing right this second.",
+          "grammar_explanation": "Maria texts you for a live back-and-forth check-in about what each of you is doing at this exact moment using progressive 〜ています.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -466,7 +1232,7 @@
     {
       "lesson_id": "LES-N5-60-L3",
       "lesson_number": 3,
-      "title": "Life Updates & Status",
+      "title": "Catching Up with an Old Friend",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -475,11 +1241,11 @@
         {
           "screen_id": "SCR-N5-60-L3-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Life Updates & Status",
+          "prompt": "Catching Up with an Old Friend",
           "conversation_chat": {
             "chat_id": "CHAT-N5-60-03",
-            "topic": "Life Updates & Status",
-            "scenario": "Ken asks where you live and if you know Tanaka.",
+            "topic": "Catching Up with an Old Friend",
+            "scenario": "You catch up with your old friend Ken — talking about where you live, work, marriage, owning pets/cars, and mutual friends (知っています ↔ 知りません).",
             "partner_name": "Ken",
             "partner_avatar": "K",
             "partner_role": "Old friend",
@@ -489,6 +1255,13 @@
                 "messages": [
                   {
                     "sender": "partner",
+                    "text": "スミスさん、おひさしぶりです！元気ですか。",
+                    "kana": "すみすさん、おひさしぶりです！げんきですか。",
+                    "romaji": "sumisusan、ohisashiburidesu！genkidesuka。",
+                    "translation": "Long time no see, Smith! Are you well?"
+                  },
+                  {
+                    "sender": "partner",
                     "text": "今、どこに住んでいますか。",
                     "kana": "いま、どこにすんでいますか。",
                     "romaji": "ima、dokonisundeimasuka。",
@@ -496,133 +1269,509 @@
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer using resultant state 〜ています (Tokyo / near the station):",
+                "prompt": "Answer where you currently live (resultant state 住んでいます):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "東京に住んでいます。",
-                    "kana": "とうきょうにすんでいます。",
-                    "romaji": "toukyounisundeimasu。",
-                    "translation": "I live in Tokyo.",
+                    "text": "おひさしぶりです！今、東京に住んでいます。",
+                    "kana": "おひさしぶりです！いま、とうきょうにすんでいます。",
+                    "romaji": "ohisashiburidesu！ima、toukyounisundeimasu。",
+                    "translation": "Long time no see! I live in Tokyo now.",
                     "quality": "correct",
-                    "next_turn_id": "t2_know",
-                    "feedback": "Living somewhere is a continuing state expressed with 〜ています.",
-                    "branch_label": "State 住んでいます"
+                    "next_turn_id": "t2",
+                    "feedback": "Current residence ALWAYS uses 住んでいます!",
+                    "branch_label": "Tokyo"
                   },
                   {
                     "id": "o2",
-                    "text": "駅の近くに住んでいます。",
-                    "kana": "えきのちかくにすんでいます。",
-                    "romaji": "ekinochikakunisundeimasu。",
-                    "translation": "I live near the station.",
+                    "text": "元気ですよ！駅の近くに住んでいます。",
+                    "kana": "げんきですよ！えきのちかくにすんでいます。",
+                    "romaji": "genkidesuyo！ekinochikakunisundeimasu。",
+                    "translation": "I'm well! I live near the station.",
                     "quality": "correct",
-                    "next_turn_id": "t2_near",
-                    "feedback": "Clean location に + 住んでいます.",
+                    "next_turn_id": "t2",
+                    "feedback": "Clean location に + 住んでいます!",
                     "branch_label": "Near station"
                   },
                   {
                     "id": "o3",
-                    "text": "東京に住みます。",
-                    "kana": "とうきょうにすみます。",
-                    "romaji": "toukyounisumimasu。",
-                    "translation": "Sounds like future intent, not current residence.",
+                    "text": "今、東京に住みます。",
+                    "kana": "いま、とうきょうにすみます。",
+                    "romaji": "ima、toukyounisumimasu。",
+                    "translation": "Sounds like future intent, not current state.",
                     "quality": "wrong",
                     "next_turn_id": null,
                     "feedback": "Use 住んでいます for where you currently live."
                   }
                 ]
               },
-              "t2_know": {
+              "t2": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "田中さんを知っていますか。",
-                    "kana": "たなかさんをしっていますか。",
-                    "romaji": "tanakasanoshitteimasuka。",
-                    "translation": "Do you know Mr. Tanaka?"
+                    "text": "東京ですか！いいですね。私は大阪に住んでいます。",
+                    "kana": "とうきょうですか！いいですね。わたしはおおさかにすんでいます。",
+                    "romaji": "toukyoudesuka！iidesune。watashihaoosakanisundeimasu。",
+                    "translation": "Tokyo! Nice. I live in Osaka."
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say NO — remember the negative exception of 知っています!",
+                "prompt": "Ask Ken about his work (働いています):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、知りません。",
-                    "kana": "いいえ、しりません。",
-                    "romaji": "iie、shirimasen。",
-                    "translation": "No, I don't know him.",
+                    "text": "大阪は賑やかですね。今、どこで働いていますか。",
+                    "kana": "おおさかはにぎやかですね。いま、どこではたらいていますか。",
+                    "romaji": "oosakahanigiyakadesune。ima、dokodehataraiteimasuka。",
+                    "translation": "Osaka is lively. Where are you working now?",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
+                    "next_turn_id": "t3",
+                    "feedback": "Clean action location で + 働いています!",
+                    "branch_label": "Ask work"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "そうですか！ケンさんはまだ会社で働いていますか。",
+                    "kana": "そうですか！けんさんはまだかいしゃではたらいていますか。",
+                    "romaji": "soudesuka！kensanhamadakaishadehataraiteimasuka。",
+                    "translation": "I see! Are you still working at the company, Ken?",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Natural resultant state check!",
+                    "branch_label": "Still there?"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "大阪に働いていますか。",
+                    "kana": "おおさかにはたらいていますか。",
+                    "romaji": "oosakanihataraiteimasuka。",
+                    "translation": "Uses に for work location.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Actions like working take で: 大阪で働いていますか."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、銀行で働いています。スミスさんは？",
+                    "kana": "はい、ぎんこうではたらいています。すみすさんは？",
+                    "romaji": "hai、ginkoudehataraiteimasu。sumisusanha？",
+                    "translation": "Yes, I work at a bank. How about you, Smith?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken where you work or study right now:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "私は東京の会社で働いています。",
+                    "kana": "わたしはとうきょうのかいしゃではたらいています。",
+                    "romaji": "watashihatoukyounokaishadehataraiteimasu。",
+                    "translation": "I work at a company in Tokyo.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean で + 働いています!",
+                    "branch_label": "Company"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "私は大学で日本語を勉強しています。",
+                    "kana": "わたしはだいがくでにほんごをべんきょうしています。",
+                    "romaji": "watashihadaigakudenihongoobenkyoushiteimasu。",
+                    "translation": "I'm studying Japanese at university.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean ongoing status 勉強しています!",
+                    "branch_label": "University"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "私は東京の会社で働きています。",
+                    "kana": "わたしはとうきょうのかいしゃではたらきています。",
+                    "romaji": "watashihatoukyounokaishadehatarakiteimasu。",
+                    "translation": "Wrong て-form of 働く.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Godan く changes to いて: 働いています."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "すごいですね！スミスさんは車を持っていますか。",
+                    "kana": "すごいですね！すみすさんはくるまをもっていますか。",
+                    "romaji": "sugoidesune！sumisusanhakurumaomotteimasuka。",
+                    "translation": "Awesome! Do you own a car, Smith?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with 持っています / 持っていません:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、車は持っていません。電車が便利です。",
+                    "kana": "いいえ、くるまはもっていません。でんしゃがべんりです。",
+                    "romaji": "iie、kurumahamotteimasen。denshagabenridesu。",
+                    "translation": "No, I don't own a car. Trains are convenient.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean negative state 持っていません!",
+                    "branch_label": "No car"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、小さい車を持っています。",
+                    "kana": "はい、ちいさいくるまをもっています。",
+                    "romaji": "hai、chiisaikurumaomotteimasu。",
+                    "translation": "Yes, I own a small car.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Possession state uses 持っています!",
+                    "branch_label": "Small car"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、車を待ちません。",
+                    "kana": "いいえ、くるまをまちません。",
+                    "romaji": "iie、kurumaomachimasen。",
+                    "translation": "No, I don't wait for a car.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Confuses 待つ (wait) with 持つ (own). Use 持っていません (do not own/have)."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか！犬や猫はいますか。",
+                    "kana": "そうですか！いぬやねこはいますか。",
+                    "romaji": "soudesuka！inuyanekohaimasuka。",
+                    "translation": "I see! Do you have a dog or a cat?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer about pets using います / いません:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、白い猫がいます。とても静かです。",
+                    "kana": "はい、しろいねこがいます。とてもしずかです。",
+                    "romaji": "hai、shiroinekogaimasu。totemoshizukadesu。",
+                    "translation": "Yes, I have a white cat. Very quiet.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean animate existence います!",
+                    "branch_label": "White cat"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、小さい犬がいます。とても元気です。",
+                    "kana": "はい、ちいさいいぬがいます。とてもげんきです。",
+                    "romaji": "hai、chiisaiinugaimasu。totemogenkidesu。",
+                    "translation": "Yes, I have a small dog. Very energetic.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Animate existence います + 元気です!",
+                    "branch_label": "Dog"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、ありません。",
+                    "kana": "いいえ、ありません。",
+                    "romaji": "iie、arimasen。",
+                    "translation": "Uses ありません for animals.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use いません for animate beings (dogs/cats)!"
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ところで、田中さんを知っていますか。",
+                    "kana": "ところで、たなかさんをしっていますか。",
+                    "romaji": "tokorode、tanakasanoshitteimasuka。",
+                    "translation": "By the way, do you know Tanaka-san?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using 知っています or its critical negative exception 知りません!",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、知りません。どんな方ですか。",
+                    "kana": "いいえ、しりません。どんなかたですか。",
+                    "romaji": "iie、shirimasen。donnakatadesuka。",
+                    "translation": "No, I don't know them. What kind of person are they?",
+                    "quality": "correct",
+                    "next_turn_id": "t7_no",
                     "feedback": "Critical N5 rule: negative of 知っています is ALWAYS 知りません!",
                     "branch_label": "Exception 知りません"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、知っています。",
-                    "kana": "はい、しっています。",
-                    "romaji": "hai、shitteimasu。",
-                    "translation": "Yes, I know him.",
+                    "text": "はい、知っています。大学の友達です。",
+                    "kana": "はい、しっています。だいがくのともだちです。",
+                    "romaji": "hai、shitteimasu。daigakunotomodachidesu。",
+                    "translation": "Yes, I know them. They're a university friend.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean resultant state 知っています.",
-                    "branch_label": "Affirmative"
+                    "next_turn_id": "t7_yes",
+                    "feedback": "Clean affirmative resultant state 知っています!",
+                    "branch_label": "Know them"
                   },
                   {
                     "id": "o3",
                     "text": "いいえ、知っていません。",
                     "kana": "いいえ、しっていません。",
                     "romaji": "iie、shitteimasen。",
-                    "translation": "Common textbook error.",
+                    "translation": "Classic textbook error!",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Never say 知っていません — always use 知りません!"
+                    "feedback": "NEVER say 知っていません — always use 知りません!"
                   }
                 ]
               },
-              "t2_near": {
+              "t7_no": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "田中さんは結婚していますか。",
-                    "kana": "たなかさんはけっこんしていますか。",
-                    "romaji": "tanakasanhakekkonshiteimasuka。",
-                    "translation": "Is Tanaka married?"
+                    "text": "大学の友達です。今、結婚しています。",
+                    "kana": "だいがくのともだちです。いま、けっこんしています。",
+                    "romaji": "daigakunotomodachidesu。ima、kekkonshiteimasu。",
+                    "translation": "A university friend. They're married now."
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer using 結婚しています (yes or no):",
+                "prompt": "React with surprise and ask about children or marriage:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、結婚しています。",
-                    "kana": "はい、けっこんしています。",
-                    "romaji": "hai、kekkonshiteimasu。",
-                    "translation": "Yes, they are married.",
+                    "text": "本当ですか！子供がいますか。",
+                    "kana": "ほんとうですか！こどもがいますか。",
+                    "romaji": "hontoudesuka！kodomogaimasuka。",
+                    "translation": "Really! Do they have children?",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Marital status always uses 結婚しています.",
-                    "branch_label": "State"
+                    "next_turn_id": "t8",
+                    "feedback": "Natural catch-up question!",
+                    "branch_label": "Ask kids"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、結婚していません。",
-                    "kana": "いいえ、けっこんしていません。",
-                    "romaji": "iie、kekkonshiteimasen。",
-                    "translation": "No, they aren't married.",
+                    "text": "本当ですか！もう結婚していますか。",
+                    "kana": "ほんとうですか！もうけっこんしていますか。",
+                    "romaji": "hontoudesuka！moukekkonshiteimasuka。",
+                    "translation": "Really! Are they already married?",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean negative resultant state.",
-                    "branch_label": "Negative state"
+                    "next_turn_id": "t8",
+                    "feedback": "Clean resultant state 結婚しています!",
+                    "branch_label": "Confirm married"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、結婚します。",
-                    "kana": "はい、けっこんします。",
-                    "romaji": "hai、kekkonshimasu。",
-                    "translation": "Means 'will get married' instead of 'is married.'",
+                    "text": "本当ですか！もう結婚しますか。",
+                    "kana": "ほんとうですか！もうけっこんしますか。",
+                    "romaji": "hontoudesuka！moukekkonshimasuka。",
+                    "translation": "Means 'will get married' instead of 'is married'.",
                     "quality": "wrong",
                     "next_turn_id": null,
                     "feedback": "Use 結婚しています for current marital status."
+                  }
+                ]
+              },
+              "t7_yes": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "すごい！田中さんは今、結婚していますよ。知っていましたか。",
+                    "kana": "すごい！たなかさんはいま、けっこんしていますよ。しっていましたか。",
+                    "romaji": "sugoi！tanakasanhaima、kekkonshiteimasuyo。shitteimashitaka。",
+                    "translation": "Awesome! Tanaka-san is married now. Did you know?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reply whether you knew (知っていました / 知りませんでした):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、知りませんでした！いいですね。",
+                    "kana": "いいえ、しりませんでした！いいですね。",
+                    "romaji": "iie、shirimasendeshita！iidesune。",
+                    "translation": "No, I didn't know! That's nice.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean past negative exception: 知りませんでした!",
+                    "branch_label": "Didn't know"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、知っていました。大阪に住んでいますか。",
+                    "kana": "はい、しっていました。おおさかにすんでいますか。",
+                    "romaji": "hai、shitteimashita。oosakanisundeimasuka。",
+                    "translation": "Yes, I knew. Do they live in Osaka?",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Natural follow-up with 住んでいますか!",
+                    "branch_label": "Knew"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、知っていませんでした。",
+                    "kana": "いいえ、しっていませんでした。",
+                    "romaji": "iie、shitteimasendeshita。",
+                    "translation": "Classic textbook error!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always use 知りませんでした, NEVER 知っていませんでした!"
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、子供が一人います。スミスさんは結婚していますか。",
+                    "kana": "はい、こどもがひとりいます。すみすさんはけっこんしていますか。",
+                    "romaji": "hai、kodomogahitoriimasu。sumisusanhakekkonshiteimasuka。",
+                    "translation": "Yes, they have one child. Are you married, Smith?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer honestly using 結婚しています / 結婚していません:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、まだ結婚していません。",
+                    "kana": "いいえ、まだけっこんしていません。",
+                    "romaji": "iie、madakekkonshiteimasen。",
+                    "translation": "No, I'm not married yet.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean negative resultant state 結婚していません!",
+                    "branch_label": "Not married"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、結婚しています。去年の夏に結婚しました。",
+                    "kana": "はい、けっこんしています。きょねんのなつにけっこんしました。",
+                    "romaji": "hai、kekkonshiteimasu。kyonennonatsunikekkonshimashita。",
+                    "translation": "Yes, I'm married. I got married last summer.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Great contrast: state 結婚しています vs event 結婚しました!",
+                    "branch_label": "Married"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、まだ結婚しません。",
+                    "kana": "いいえ、まだけっこんしません。",
+                    "romaji": "iie、madakekkonshimasen。",
+                    "translation": "Future negation instead of current state.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 結婚していません for current marital status."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか！ジョンさんの住所を知っていますか。",
+                    "kana": "そうですか！じょんさんのじゅうしょをしっていますか。",
+                    "romaji": "soudesuka！jonsannojuushooshitteimasuka。",
+                    "translation": "I see! Do you know John's address?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reply using 知っています or 知りません:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、知りません。電話番号も知りません。",
+                    "kana": "いいえ、しりません。でんわばんごうもしりません。",
+                    "romaji": "iie、shirimasen。denwabangoumoshirimasen。",
+                    "translation": "No, I don't know it. I don't know his phone number either.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Spot-on double 知りません!",
+                    "branch_label": "Don't know"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、知っています。あとでメールで教えます。",
+                    "kana": "はい、しっています。あとでめーるでおしえます。",
+                    "romaji": "hai、shitteimasu。atodemeーrudeoshiemasu。",
+                    "translation": "Yes, I know it. I'll tell you by email later.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean 知っています + follow-up!",
+                    "branch_label": "Know address"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、知っていません。",
+                    "kana": "いいえ、しっていません。",
+                    "romaji": "iie、shitteimasen。",
+                    "translation": "Classic textbook error!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "NEVER say 知っていません — always say 知りません!"
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！こんど、東京で会いましょう。",
+                    "kana": "ありがとうございます！こんど、とうきょうであいましょう。",
+                    "romaji": "arigatougozaimasu！kondo、toukyoudeaimashou。",
+                    "translation": "Thanks! Let's meet in Tokyo sometime."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Accept warmly and wrap up the catch-up:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ぜひ！田中さんとも会いたいですね。",
+                    "kana": "はい、ぜひ！たなかさんともあいたいですね。",
+                    "romaji": "hai、zehi！tanakasantomoaitaidesune。",
+                    "translation": "Yes, definitely! I'd love to meet Tanaka-san too.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Warm natural catch-up ending!",
+                    "branch_label": "Meet all"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、東京で待っています！またメールをください。",
+                    "kana": "はい、とうきょうでまっています！まためーるをください。",
+                    "romaji": "hai、toukyoudematteimasu！matameーruokudasai。",
+                    "translation": "Yes, I'll be waiting in Tokyo! Please email me.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean resultant state 待っています!",
+                    "branch_label": "Waiting in Tokyo"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、東京に住んでいません。",
+                    "kana": "いいえ、とうきょうにすんでいません。",
+                    "romaji": "iie、toukyounisundeimasen。",
+                    "translation": "Contradicts your first message!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Stay consistent — you live in Tokyo!"
                   }
                 ]
               },
@@ -630,33 +1779,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか！",
-                    "kana": "ああ、そうですか！",
-                    "romaji": "aa、soudesuka！",
-                    "translation": "Oh, I see!"
+                    "text": "はい！楽しみにしています。",
+                    "kana": "はい！らくしみにしています。",
+                    "romaji": "hai！rakushiminishiteimasu。",
+                    "translation": "Yes! I'm looking forward to it."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You nailed 知っています ↔ 知りません and state 〜ています!"
+                "end_summary": "You nailed 住んでいます, 結婚しています, 持っています, and 知っています ↔ 知りません!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "分かりました！すぐメールします。",
+                    "kana": "わかりました！すぐめーるします。",
+                    "romaji": "wakarimashita！sugumeーrushimasu。",
+                    "translation": "Got it! I'll email you soon."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Great life-update chat!"
+                "end_summary": "Great life-update dialogue strictly within Nodes 01-59!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Ken asks where you live and if you know Tanaka.",
+          "grammar_explanation": "You catch up with your old friend Ken — talking about where you live, work, marriage, owning pets/cars, and mutual friends (知っています ↔ 知りません).",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -669,7 +1818,7 @@
     {
       "lesson_id": "LES-N5-60-L4",
       "lesson_number": 4,
-      "title": "Parking & Smoking Signs",
+      "title": "Parking, Smoking & Street Rules",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -678,11 +1827,11 @@
         {
           "screen_id": "SCR-N5-60-L4-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Parking & Smoking Signs",
+          "prompt": "Parking, Smoking & Street Rules",
           "conversation_chat": {
             "chat_id": "CHAT-N5-60-04",
-            "topic": "Parking & Smoking Signs",
-            "scenario": "Tom asks if he can park or smoke in front of the shop.",
+            "topic": "Parking, Smoking & Street Rules",
+            "scenario": "You and Tom drive to a busy shop area and carefully check parking, smoking, eating, sitting, entering, and waiting rules.",
             "partner_name": "Tom",
             "partner_avatar": "T",
             "partner_role": "Friend",
@@ -692,6 +1841,13 @@
                 "messages": [
                   {
                     "sender": "partner",
+                    "text": "スミスさん、ここに着きました！",
+                    "kana": "すみすさん、ここにちゃくきました！",
+                    "romaji": "sumisusan、kokonichakukimashita！",
+                    "translation": "Smith, we arrived here!"
+                  },
+                  {
+                    "sender": "partner",
                     "text": "ここに車を止めてもいいですか。",
                     "kana": "ここにくるまをとめてもいいですか。",
                     "romaji": "kokonikurumaotometemoiidesuka。",
@@ -699,29 +1855,29 @@
                   }
                 ],
                 "is_end": false,
-                "prompt": "Tell Tom no, parking isn't allowed here:",
+                "prompt": "Tell Tom no — parking is prohibited here:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、止めてはいけません。",
-                    "kana": "いいえ、とめてはいけません。",
-                    "romaji": "iie、tometehaikemasen。",
-                    "translation": "No, you must not park here.",
+                    "text": "いいえ、止めてはいけません。ここは駐車禁止です。",
+                    "kana": "いいえ、とめてはいけません。ここはちゅうしゃきんしです。",
+                    "romaji": "iie、tometehaikemasen。kokohachuushakinshidesu。",
+                    "translation": "No, you must not park here. Parking is prohibited here.",
                     "quality": "correct",
-                    "next_turn_id": "t2_no",
-                    "feedback": "Direct refusal matching the 〜てもいい question!",
-                    "branch_label": "Prohibition"
+                    "next_turn_id": "t2",
+                    "feedback": "Direct prohibition + 駐車禁止!",
+                    "branch_label": "Cite sign"
                   },
                   {
                     "id": "o2",
-                    "text": "ここは駐車禁止です。止めてはいけません。",
-                    "kana": "ここはちゅうしゃきんしです。とめてはいけません。",
-                    "romaji": "kokohachuushakinshidesu。tometehaikemasen。",
-                    "translation": "Parking is prohibited here. You must not park.",
+                    "text": "いいえ、ここに止めてはいけません。",
+                    "kana": "いいえ、ここにとめてはいけません。",
+                    "romaji": "iie、kokonitometehaikemasen。",
+                    "translation": "No, you must not park here.",
                     "quality": "correct",
-                    "next_turn_id": "t2_sign",
-                    "feedback": "Uses 駐車禁止 clearly.",
-                    "branch_label": "Cite sign"
+                    "next_turn_id": "t2",
+                    "feedback": "Matches the 〜てもいいですか question cleanly!",
+                    "branch_label": "Direct refusal"
                   },
                   {
                     "id": "o3",
@@ -731,44 +1887,91 @@
                     "translation": "Contradicts はい.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use いいえ to refuse permission."
+                    "feedback": "Use いいえ to refuse permission!"
                   }
                 ]
               },
-              "t2_no": {
+              "t2": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました。ここは禁煙ですか。",
-                    "kana": "わかりました。ここはきんえんですか。",
-                    "romaji": "wakarimashita。kokohakinendesuka。",
-                    "translation": "Got it. Is this area non-smoking?"
+                    "text": "そうですか！店の後ろに止めてもいいですか。",
+                    "kana": "そうですか！みせのうしろにとめてもいいですか。",
+                    "romaji": "soudesuka！misenoushironitometemoiidesuka。",
+                    "translation": "Oh! May I park behind the shop?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — you must not smoke here:",
+                "prompt": "Grant permission politely:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、吸ってはいけません。",
-                    "kana": "はい、すってはいけません。",
-                    "romaji": "hai、suttehaikemasen。",
-                    "translation": "Yes, you must not smoke.",
+                    "text": "はい、店の後ろは止めてもいいです。",
+                    "kana": "はい、みせのうしろはとめてもいいです。",
+                    "romaji": "hai、misenoushirohatometemoiidesu。",
+                    "translation": "Yes, you may park behind the shop.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "吸う → 吸ってはいけません!",
+                    "next_turn_id": "t3",
+                    "feedback": "Clean permission grant 〜てもいいです!",
+                    "branch_label": "Grant behind"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、いいですよ。あそこに止めてもいいです。",
+                    "kana": "はい、いいですよ。あそこにとめてもいいです。",
+                    "romaji": "hai、iidesuyo。asokonitometemoiidesu。",
+                    "translation": "Yes, that's fine. You may park over there.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Clean permission grant 〜てもいいです!",
+                    "branch_label": "Allow there"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、止めてはいけません。",
+                    "kana": "はい、とめてはいけません。",
+                    "romaji": "hai、tometehaikemasen。",
+                    "translation": "Contradicts はい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 〜てもいいです when granting permission!"
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、止めました！ここは禁煙ですか。",
+                    "kana": "はい、とめました！ここはきんえんですか。",
+                    "romaji": "hai、tomemashita！kokohakinendesuka。",
+                    "translation": "Yes, parked! Is this area non-smoking?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm it is non-smoking and smoking is prohibited:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、禁煙です。吸ってはいけません。",
+                    "kana": "はい、きんえんです。すってはいけません。",
+                    "romaji": "hai、kinendesu。suttehaikemasen。",
+                    "translation": "Yes, it's non-smoking. You must not smoke.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean Godan う→って: 吸ってはいけません!",
                     "branch_label": "No smoking"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、禁煙です。",
-                    "kana": "はい、きんえんです。",
-                    "romaji": "hai、kinendesu。",
-                    "translation": "Yes, it's non-smoking.",
+                    "text": "はい、ここで吸ってはいけませんよ。",
+                    "kana": "はい、ここですってはいけませんよ。",
+                    "romaji": "hai、kokodesuttehaikemasenyo。",
+                    "translation": "Yes, you must not smoke here.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clear and accurate.",
-                    "branch_label": "Short"
+                    "next_turn_id": "t4",
+                    "feedback": "Direct, polite rule reminder!",
+                    "branch_label": "Prohibition"
                   },
                   {
                     "id": "o3",
@@ -778,54 +1981,383 @@
                     "translation": "Contradicts いいえ.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Agree with はい since it IS non-smoking."
+                    "feedback": "Start with はい since it IS non-smoking."
                   }
                 ]
               },
-              "t2_sign": {
+              "t4": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "あそこに立ってもいいですか。",
-                    "kana": "あそこにたってもいいですか。",
-                    "romaji": "asokonitattemoiidesuka。",
-                    "translation": "May I stand over there?"
+                    "text": "分かりました。煙はよくないですね。あの店の前に立ってもいいですか。",
+                    "kana": "わかりました。けむりはよくないですね。あのみせのまえにたってもいいですか。",
+                    "romaji": "wakarimashita。kemurihayokunaidesune。anomisenomaenitattemoiidesuka。",
+                    "translation": "Got it. Smoke isn't good. May I stand in front of that shop?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Grant permission politely:",
+                "prompt": "Grant permission or remind him not to block the door:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、立ってもいいです。",
-                    "kana": "はい、たってもいいです。",
-                    "romaji": "hai、tattemoiidesu。",
-                    "translation": "Yes, you may stand there.",
+                    "text": "はい、立ってもいいです。でも、ドアの前に立ってはいけません。",
+                    "kana": "はい、たってもいいです。でも、どあのまえにたってはいけません。",
+                    "romaji": "hai、tattemoiidesu。demo、doanomaenitattehaikemasen。",
+                    "translation": "Yes, you may stand. But you must not stand right in front of the door.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean permission grant.",
-                    "branch_label": "Grant 〜てもいい"
+                    "next_turn_id": "t5",
+                    "feedback": "Great contrast of 〜てもいい and 〜てはいけません!",
+                    "branch_label": "Allow + nuance"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、いいですよ。",
-                    "kana": "はい、いいですよ。",
-                    "romaji": "hai、iidesuyo。",
-                    "translation": "Yes, that's fine.",
+                    "text": "はい、いいですよ。右に立ってもいいです。",
+                    "kana": "はい、いいですよ。みぎにたってもいいです。",
+                    "romaji": "hai、iidesuyo。miginitattemoiidesu。",
+                    "translation": "Yes, that's fine. You may stand on the right.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural friendly reply.",
-                    "branch_label": "Short"
+                    "next_turn_id": "t5",
+                    "feedback": "Polite, practical permission!",
+                    "branch_label": "Stand right"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、立ってはいけません。",
-                    "kana": "はい、たってはいけません。",
-                    "romaji": "hai、tattehaikemasen。",
-                    "translation": "Contradicts はい.",
+                    "text": "はい、立ちてもいいです。",
+                    "kana": "はい、たちてもいいです。",
+                    "romaji": "hai、tachitemoiidesu。",
+                    "translation": "Wrong て-form of 立つ.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 〜てもいいです to grant permission."
+                    "feedback": "立つ is Godan つ→って: 立ってもいいです."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "分かりました。ここで走ってもいいですか。",
+                    "kana": "わかりました。ここではしってもいいですか。",
+                    "romaji": "wakarimashita。kokodehashittemoiidesuka。",
+                    "translation": "Got it. May I run here?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Tom no running on the crowded street:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、人が多いです。走ってはいけません。",
+                    "kana": "いいえ、ひとがおおいです。はしってはいけません。",
+                    "romaji": "iie、hitogaooidesu。hashittehaikemasen。",
+                    "translation": "No, there are lots of people. You must not run.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean 人が多い + 走ってはいけません!",
+                    "branch_label": "No running"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、危ないです。走ってはいけません。",
+                    "kana": "いいえ、あぶないです。はしってはいけません。",
+                    "romaji": "iie、abunaidesu。hashittehaikemasen。",
+                    "translation": "No, it's dangerous. You must not run.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean 危ない + prohibition!",
+                    "branch_label": "Dangerous"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、走りてはいけません。",
+                    "kana": "いいえ、はしりてはいけません。",
+                    "romaji": "iie、hashiritehaikemasen。",
+                    "translation": "Wrong て-form of 走る.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "走る is Godan る→って: 走ってはいけません."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、ゆっくり歩きます。店の前の椅子に座ってもいいですか。",
+                    "kana": "はい、ゆっくりあるきます。みせのまえのいすにすわってもいいですか。",
+                    "romaji": "hai、yukkuriarukimasu。misenomaenoisunisuwattemoiidesuka。",
+                    "translation": "Yes, I'll walk slowly. May I sit on the chair in front of the shop?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm he may sit on the chair:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、どうぞ。座ってもいいです。",
+                    "kana": "はい、どうぞ。すわってもいいです。",
+                    "romaji": "hai、douzo。suwattemoiidesu。",
+                    "translation": "Yes, please. You may sit.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_sit",
+                    "feedback": "Clean permission grant with 座ってもいいです!",
+                    "branch_label": "May sit"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、でも品物に触ってはいけませんよ。",
+                    "kana": "はい、でもしなものにさわってはいけませんよ。",
+                    "romaji": "hai、demoshinamononisawattehaikemasenyo。",
+                    "translation": "Yes, but you must not touch the goods.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_goods",
+                    "feedback": "Great combo of permission + prohibition!",
+                    "branch_label": "Sit, no touch"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、座ってはいけません。",
+                    "kana": "はい、すわってはいけません。",
+                    "romaji": "hai、suwattehaikemasen。",
+                    "translation": "Yes, you must not sit.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Contradicts はい — use 座ってもいいです to allow sitting."
+                  }
+                ]
+              },
+              "t7_sit": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！ここで飲み物を飲んでもいいですか。",
+                    "kana": "ありがとうございます！ここでのみものをのんでもいいですか。",
+                    "romaji": "arigatougozaimasu！kokodenomimonoonondemoiidesuka。",
+                    "translation": "Thanks! May I drink something here?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reply about drinking outside vs inside the shop:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "外はいいです。でも、店の中で飲んではいけません。",
+                    "kana": "そとはいいです。でも、みせのなかでのんではいけません。",
+                    "romaji": "sotohaiidesu。demo、misenonakadenondehaikemasen。",
+                    "translation": "Outside is fine. But you must not drink inside the shop.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean Godan む→んで: 飲んではいけません!",
+                    "branch_label": "Outside OK"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、水は飲んでもいいです。",
+                    "kana": "はい、みずはのんでもいいです。",
+                    "romaji": "hai、mizuhanondemoiidesu。",
+                    "translation": "Yes, you may drink water.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean permission grant!",
+                    "branch_label": "Water OK"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "店の中で飲みてはいけません。",
+                    "kana": "みせのなかでのみてはいけません。",
+                    "romaji": "misenonakadenomitehaikemasen。",
+                    "translation": "Wrong て-form of 飲む.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Godan む changes to んで: 飲んではいけません."
+                  }
+                ]
+              },
+              "t7_goods": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "分かりました。品物に触ってはいけませんね！飲み物は飲んでもいいですか。",
+                    "kana": "わかりました。しなものにさわってはいけませんね！のみものはのんでもいいですか。",
+                    "romaji": "wakarimashita。shinamononisawattehaikemasenne！nomimonohanondemoiidesuka。",
+                    "translation": "Got it. No touching the goods! May I drink something?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reply about drinking outside vs inside the shop:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "外はいいです。でも、店の中で飲んではいけません。",
+                    "kana": "そとはいいです。でも、みせのなかでのんではいけません。",
+                    "romaji": "sotohaiidesu。demo、misenonakadenondehaikemasen。",
+                    "translation": "Outside is fine. But you must not drink inside the shop.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean Godan む→んで: 飲んではいけません!",
+                    "branch_label": "Outside OK"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、水は飲んでもいいです。",
+                    "kana": "はい、みずはのんでもいいです。",
+                    "romaji": "hai、mizuhanondemoiidesu。",
+                    "translation": "Yes, you may drink water.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean permission grant!",
+                    "branch_label": "Water OK"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "店の中で飲みてはいけません。",
+                    "kana": "みせのなかでのみてはいけません。",
+                    "romaji": "misenonakadenomitehaikemasen。",
+                    "translation": "Wrong て-form of 飲む.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Godan む changes to んで: 飲んではいけません."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "分かりました！店で写真を撮ってもいいですか。",
+                    "kana": "わかりました！みせでしゃしんをとってもいいですか。",
+                    "romaji": "wakarimashita！misedeshashinotottemoiidesuka。",
+                    "translation": "Got it! May I take photos at the shop?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say photos are NOT allowed or ask the staff first:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、店の中で写真を撮ってはいけません。",
+                    "kana": "いいえ、みせのなかでしゃしんをとってはいけません。",
+                    "romaji": "iie、misenonakadeshashinotottehaikemasen。",
+                    "translation": "No, you must not take photos inside the shop.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean prohibition 撮ってはいけません!",
+                    "branch_label": "No photos"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "分かりません。店の人に質問してもいいですか。",
+                    "kana": "わかりません。みせのひとにしつもんしてもいいですか。",
+                    "romaji": "wakarimasen。misenohitonishitsumonshitemoiidesuka。",
+                    "translation": "I don't know. May I ask the shop staff?",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Smart, polite use of 質問してもいいですか!",
+                    "branch_label": "Ask staff"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、撮ってもいいです。",
+                    "kana": "いいえ、とってもいいです。",
+                    "romaji": "iie、tottemoiidesu。",
+                    "translation": "Contradicts いいえ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Pair いいえ with 〜てはいけません."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "店の人が来ました。「どうぞ入ってください」と言っています！",
+                    "kana": "みせのひとがきました。「どうぞはいってください」といっています！",
+                    "romaji": "misenohitogakimashita。「douzohaittekudasai」toitteimasu！",
+                    "translation": "The staff came. They say 'Please come in!'"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Acknowledge politely and remind about one rule:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "分かりました！静かに入りましょう。",
+                    "kana": "わかりました！しずかにいりましょう。",
+                    "romaji": "wakarimashita！shizukaniirimashou。",
+                    "translation": "Got it! Let's go in quietly.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Natural, polite wrap-up!",
+                    "branch_label": "Enter quietly"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "よかったですね！スマホをバッグに入れて、入りましょう。",
+                    "kana": "よかったですね！すまほをばっぐにいれて、いりましょう。",
+                    "romaji": "yokattadesune！sumahoobagguniirete、irimashou。",
+                    "translation": "Great! Let's put our phones in our bags and go in.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean て-chain following shop etiquette!",
+                    "branch_label": "Put away phone"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、入ってはいけません！",
+                    "kana": "いいえ、はいってはいけません！",
+                    "romaji": "iie、haittehaikemasen！",
+                    "translation": "Contradicts the staff's invitation!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "The staff invited you in!"
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今日はたくさん分かりました。ありがとうございます！",
+                    "kana": "きょうはたくさんわかりました。ありがとうございます！",
+                    "romaji": "kyouhatakusanwakarimashita。arigatougozaimasu！",
+                    "translation": "I learned a lot today. Thanks!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close warmly with Tom:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、どういたしまして。買い物を楽しみましょう！",
+                    "kana": "いいえ、どういたしまして。かいものをらくしみましょう！",
+                    "romaji": "iie、douitashimashite。kaimonoorakushimimashou！",
+                    "translation": "You're welcome. Let's enjoy shopping!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Warm, friendly close!",
+                    "branch_label": "Shop close"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、気をつけて入りましょう！",
+                    "kana": "はい、きをつけていりましょう！",
+                    "romaji": "hai、kiotsuketeirimashou！",
+                    "translation": "Yes, let's go in carefully!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural wrap-up!",
+                    "branch_label": "Enter close"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、知りませんでした。",
+                    "kana": "いいえ、しりませんでした。",
+                    "romaji": "iie、shirimasendeshita。",
+                    "translation": "Random reply.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Accept Tom's thanks warmly!"
                   }
                 ]
               },
@@ -833,33 +2365,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "はい！入りましょう。",
+                    "kana": "はい！いりましょう。",
+                    "romaji": "hai！irimashou。",
+                    "translation": "Yes! Let's go in."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You handled signs, prohibitions, and permissions cleanly!"
+                "end_summary": "You kept parking, smoking, standing, running, and photo rules crystal clear!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました。",
-                    "kana": "わかりました。",
-                    "romaji": "wakarimashita。",
-                    "translation": "Got it."
+                    "text": "はい！ありがとうございました。",
+                    "kana": "はい！ありがとうございました。",
+                    "romaji": "hai！arigatougozaimashita。",
+                    "translation": "Yes! Thank you."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Crisp street-rules chat!"
+                "end_summary": "Clean everyday rules dialogue strictly within Nodes 01-59!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Tom asks if he can park or smoke in front of the shop.",
+          "grammar_explanation": "You and Tom drive to a busy shop area and carefully check parking, smoking, eating, sitting, entering, and waiting rules.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -872,7 +2404,7 @@
     {
       "lesson_id": "LES-N5-60-L5",
       "lesson_number": 5,
-      "title": "What Are You Wearing?",
+      "title": "Spotting a Friend in the Crowd",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -881,11 +2413,11 @@
         {
           "screen_id": "SCR-N5-60-L5-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "What Are You Wearing?",
+          "prompt": "Spotting a Friend in the Crowd",
           "conversation_chat": {
             "chat_id": "CHAT-N5-60-05",
-            "topic": "What Are You Wearing?",
-            "scenario": "Lisa spots you in a crowd and texts what you're wearing.",
+            "topic": "Spotting a Friend in the Crowd",
+            "scenario": "You and Lisa try to find each other in a crowded station plaza by describing what each person is wearing, carrying, and doing right now.",
             "partner_name": "Lisa",
             "partner_avatar": "L",
             "partner_role": "Friend",
@@ -895,14 +2427,21 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "今、何を着ていますか。",
-                    "kana": "いま、なにをきていますか。",
-                    "romaji": "ima、naniokiteimasuka。",
-                    "translation": "What are you wearing right now?"
+                    "text": "スミスさん、こんにちは！今、駅の前です。",
+                    "kana": "すみすさん、こんにちは！いま、えきのまえです。",
+                    "romaji": "sumisusan、konnichiha！ima、ekinomaedesu。",
+                    "translation": "Hi, Smith! I'm in front of the station right now."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "人がたくさんいますね。今、何を着ていますか。",
+                    "kana": "ひとがたくさんいますね。いま、なにをきていますか。",
+                    "romaji": "hitogatakusanimasune。ima、naniokiteimasuka。",
+                    "translation": "There are lots of people. What are you wearing right now?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you are wearing a white shirt or suit (着ています!):",
+                "prompt": "Describe your upper-body clothing using 着ています:",
                 "options": [
                   {
                     "id": "o1",
@@ -912,8 +2451,8 @@
                     "translation": "I'm wearing a white shirt.",
                     "quality": "correct",
                     "next_turn_id": "t2_shirt",
-                    "feedback": "Wearing state always uses 〜ています!",
-                    "branch_label": "着ています"
+                    "feedback": "Upper-body clothes ALWAYS use 着ています for current state!",
+                    "branch_label": "White shirt"
                   },
                   {
                     "id": "o2",
@@ -923,7 +2462,7 @@
                     "translation": "I'm wearing a black suit.",
                     "quality": "correct",
                     "next_turn_id": "t2_suit",
-                    "feedback": "Clean color + clothing + 着ています.",
+                    "feedback": "Clean color + clothing + 着ています!",
                     "branch_label": "Black suit"
                   },
                   {
@@ -931,7 +2470,7 @@
                     "text": "白いシャツを着ます。",
                     "kana": "しろいしゃつをきます。",
                     "romaji": "shiroishatsuokimasu。",
-                    "translation": "Sounds like future action.",
+                    "translation": "Sounds like future action ('I will put on').",
                     "quality": "wrong",
                     "next_turn_id": null,
                     "feedback": "Use 着ています for what you are currently wearing."
@@ -942,46 +2481,46 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "見えました！帽子もかぶっていますか。",
-                    "kana": "けんえました！ぼうしもかぶっていますか。",
-                    "romaji": "kenemashita！boushimokabutteimasuka。",
-                    "translation": "I see you! Wearing a hat too?"
+                    "text": "白いシャツの人が三人います！コートも着ていますか。",
+                    "kana": "しろいしゃつのひとがさんにんいます！こーともきていますか。",
+                    "romaji": "shiroishatsunohitogasanninimasu！koーtomokiteimasuka。",
+                    "translation": "There are three people in white shirts! Are you wearing a coat too?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you're carrying a bag or wearing shoes:",
+                "prompt": "Answer about wearing a coat (着ています / 着ていません):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ。赤い靴を履いています。",
-                    "kana": "いいえ。あかいくつをはいています。",
-                    "romaji": "iie。akaikutsuohaiteimasu。",
-                    "translation": "No. I'm wearing red shoes.",
+                    "text": "はい、青いコートを着ています。",
+                    "kana": "はい、あおいこーとをきています。",
+                    "romaji": "hai、aoikoーtookiteimasu。",
+                    "translation": "Yes, I'm wearing a blue coat.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Notice Japanese uses 履く for shoes!",
-                    "branch_label": "Shoes 履いて"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean color 青い + 着ています!",
+                    "branch_label": "Blue coat"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、白いバッグを持っています。",
-                    "kana": "はい、しろいばっぐをもっています。",
-                    "romaji": "hai、shiroibagguomotteimasu。",
-                    "translation": "Yes, I'm carrying a white bag.",
+                    "text": "いいえ、コートは着ていません。少し暑いです。",
+                    "kana": "いいえ、こーとはきていません。すこしあついです。",
+                    "romaji": "iie、koーtohakiteimasen。sukoshiatsuidesu。",
+                    "translation": "No, I'm not wearing a coat. It's a bit warm.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Holding/carrying state uses 持っています.",
-                    "branch_label": "Carrying 持って"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean negative state 着ていません!",
+                    "branch_label": "No coat"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、靴を着ています。",
-                    "kana": "はい、くつをきています。",
-                    "romaji": "hai、kutsuokiteimasu。",
-                    "translation": "Uses 着る for shoes.",
+                    "text": "はい、青いコートを着りています。",
+                    "kana": "はい、あおいこーとをきりています。",
+                    "romaji": "hai、aoikoーtookiriteimasu。",
+                    "translation": "Wrong て-form of 着る.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 着る for upper-body clothes and 履く for shoes!"
+                    "feedback": "着る is Ichidan: drop る + ています → 着ています."
                   }
                 ]
               },
@@ -989,46 +2528,469 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、分かりました！すぐ行きます。",
-                    "kana": "ああ、わかりました！すぐいきます。",
-                    "romaji": "aa、wakarimashita！suguikimasu。",
-                    "translation": "Oh, got it! Coming right over."
+                    "text": "黒いスーツですね！どんなシャツを着ていますか。",
+                    "kana": "くろいすーつですね！どんなしゃつをきていますか。",
+                    "romaji": "kuroisuーtsudesune！donnashatsuokiteimasuka。",
+                    "translation": "A black suit! What kind of shirt are you wearing?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Confirm you'll sit and wait:",
+                "prompt": "Specify the shirt color using 着ています:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、座って待っています。",
-                    "kana": "はい、すわってまっています。",
-                    "romaji": "hai、suwattematteimasu。",
-                    "translation": "Yes, I'm sitting and waiting.",
+                    "text": "青いシャツを着ています。",
+                    "kana": "あおいしゃつをきています。",
+                    "romaji": "aoishatsuokiteimasu。",
+                    "translation": "I'm wearing a blue shirt.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Combines 座って + 待っています naturally!",
-                    "branch_label": "Sit & wait"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean color + 着ています!",
+                    "branch_label": "Blue shirt"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、ここで待っています。",
-                    "kana": "はい、ここでまっています。",
-                    "romaji": "hai、kokodematteimasu。",
-                    "translation": "Yes, I'm waiting here.",
+                    "text": "白いシャツを着ています。ボタンは赤いです。",
+                    "kana": "しろいしゃつをきています。ぼたんはあかいです。",
+                    "romaji": "shiroishatsuokiteimasu。botanhaakaidesu。",
+                    "translation": "I'm wearing a white shirt. The buttons are red.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural state 〜ています.",
-                    "branch_label": "Waiting"
+                    "next_turn_id": "t3",
+                    "feedback": "Super clear identifying detail!",
+                    "branch_label": "White + red buttons"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、座ってはいけません。",
-                    "kana": "はい、すわってはいけません。",
-                    "romaji": "hai、suwattehaikemasen。",
-                    "translation": "Wrong grammar.",
+                    "text": "青いシャツを履いています。",
+                    "kana": "あおいしゃつをはいています。",
+                    "romaji": "aoishatsuohaiteimasu。",
+                    "translation": "Wrong wearing verb for shirts!",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 待っています."
+                    "feedback": "Use 着る (着ています) for upper-body clothes, NOT 履く (shoes/pants)!"
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "分かりました！靴は何ですか。どんな靴を履いていますか。",
+                    "kana": "わかりました！くつはなんですか。どんなくつをはいていますか。",
+                    "romaji": "wakarimashita！kutsuhanandesuka。donnakutsuohaiteimasuka。",
+                    "translation": "Got it! What shoes are you wearing?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe your shoes using 履いています (NOT 着ています!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "赤い靴を履いています。",
+                    "kana": "あかいくつをはいています。",
+                    "romaji": "akaikutsuohaiteimasu。",
+                    "translation": "I'm wearing red shoes.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Exact N5 rule: shoes take 履く → 履いています!",
+                    "branch_label": "Red shoes"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "黒い靴を履いています。",
+                    "kana": "くろいくつをはいています。",
+                    "romaji": "kuroikutsuohaiteimasu。",
+                    "translation": "I'm wearing black shoes.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean color + 履いています!",
+                    "branch_label": "Black shoes"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "赤い靴を着ています。",
+                    "kana": "あかいくつをきています。",
+                    "romaji": "akaikutsuokiteimasu。",
+                    "translation": "Uses 着る for shoes!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Japanese separates wearing verbs: 着る (upper body) vs 履く (shoes/feet)!"
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！バッグは何を持っていますか。",
+                    "kana": "いいですね！ばっぐはなにをもっていますか。",
+                    "romaji": "iidesune！bagguhananiomotteimasuka。",
+                    "translation": "Nice! What bag are you carrying?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe the bag you're carrying (持っています):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "大きい白いバッグを持っています。",
+                    "kana": "おおきいしろいばっぐをもっています。",
+                    "romaji": "ookiishiroibagguomotteimasu。",
+                    "translation": "I'm carrying a big white bag.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean carrying state 持っています!",
+                    "branch_label": "White bag"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "黒いバッグを持っています。傘も持っています。",
+                    "kana": "くろいばっぐをもっています。かさももっています。",
+                    "romaji": "kuroibagguomotteimasu。kasamomotteimasu。",
+                    "translation": "I'm carrying a black bag. I'm carrying an umbrella too.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Double 持っています makes you easy to spot!",
+                    "branch_label": "Bag & umbrella"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "黒いバッグを着ています。",
+                    "kana": "くろいばっぐをきています。",
+                    "romaji": "kuroibagguokiteimasu。",
+                    "translation": "Uses 着る for bags!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 持っています for carrying bags or umbrellas."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私は今、赤いシャツを着ています。スミスさんは帽子を持っていますか。",
+                    "kana": "わたしはいま、あかいしゃつをきています。すみすさんはぼうしをもっていますか。",
+                    "romaji": "watashihaima、akaishatsuokiteimasu。sumisusanhaboushiomotteimasuka。",
+                    "translation": "I'm wearing a red shirt right now. Do you have a hat, Smith?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer about your hat or glasses politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、帽子は持っていません。眼鏡もありません。",
+                    "kana": "いいえ、ぼうしはもっていません。めがねもありません。",
+                    "romaji": "iie、boushihamotteimasen。meganemoarimasen。",
+                    "translation": "No, I don't have a hat. No glasses either.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clear identifying detail!",
+                    "branch_label": "No hat/glasses"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、黒い帽子を持っています。手に持っています。",
+                    "kana": "はい、くろいぼうしをもっています。てにもっています。",
+                    "romaji": "hai、kuroiboushiomotteimasu。tenimotteimasu。",
+                    "translation": "Yes, I have a black hat. I'm holding it in my hand.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Natural use of 手に持っています!",
+                    "branch_label": "Holding hat"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、黒い眼鏡を履いています。",
+                    "kana": "はい、くろいめがねをはいています。",
+                    "romaji": "hai、kuroimeganeohaiteimasu。",
+                    "translation": "Uses 履く for glasses!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 履く only for shoes/lower-body wear!"
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "どこにいますか。今、立っていますか、座っていますか。",
+                    "kana": "どこにいますか。いま、たっていますか、すわっていますか。",
+                    "romaji": "dokoniimasuka。ima、tatteimasuka、suwatteimasuka。",
+                    "translation": "Where are you? Are you standing or sitting right now?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Lisa whether you are standing or sitting (立っています / 座っています):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "時計の下に立っています。",
+                    "kana": "とけいのしたにたっています。",
+                    "romaji": "tokeinoshitanitatteimasu。",
+                    "translation": "I'm standing under the clock.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_stand",
+                    "feedback": "Clean spatial 下に + 立っています!",
+                    "branch_label": "Standing"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "カフェの前の椅子に座っています。",
+                    "kana": "かふぇのまえのいすにすわっています。",
+                    "romaji": "kafuenomaenoisunisuwatteimasu。",
+                    "translation": "I'm sitting on the chair in front of the cafe.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_sit",
+                    "feedback": "Clean spatial + 座っています!",
+                    "branch_label": "Sitting"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "時計の下に立ちています。",
+                    "kana": "とけいのしたにたちています。",
+                    "romaji": "tokeinoshitanitachiteimasu。",
+                    "translation": "Wrong て-form of 立つ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "立つ is Godan つ→って: 立っています."
+                  }
+                ]
+              },
+              "t7_stand": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "時計の下ですね！スマホを見ていますか。",
+                    "kana": "とけいのしたですね！すまほをみていますか。",
+                    "romaji": "tokeinoshitadesune！sumahoomiteimasuka。",
+                    "translation": "Under the clock! Are you looking at your phone?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm what you're looking at and waiting:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、スマホを見ています。リサさんを待っています。",
+                    "kana": "はい、すまほをみています。りささんをまっています。",
+                    "romaji": "hai、sumahoomiteimasu。risasanomatteimasu。",
+                    "translation": "Yes, I'm looking at my phone. I'm waiting for you, Lisa.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean progressive 見ています + 待っています!",
+                    "branch_label": "Phone & wait"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、今、いりぐちを見ています。",
+                    "kana": "いいえ、いま、いりぐちをみています。",
+                    "romaji": "iie、ima、iriguchiomiteimasu。",
+                    "translation": "No, I'm looking at the entrance right now.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean 見ています!",
+                    "branch_label": "Looking at entrance"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、リサさんを待ちています。",
+                    "kana": "はい、りささんをまちています。",
+                    "romaji": "hai、risasanomachiteimasu。",
+                    "translation": "Wrong て-form of 待つ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "待つ is Godan つ→って: 待っています."
+                  }
+                ]
+              },
+              "t7_sit": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "椅子に座っていますね！隣に誰かいますか。",
+                    "kana": "いすにすわっていますね！となりにだれかいますか。",
+                    "romaji": "isunisuwatteimasune！tonarinidarekaimasuka。",
+                    "translation": "Sitting on the chair! Is someone next to you?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Lisa who is next to you (or nobody):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、隣に誰もいません。一人で待っています。",
+                    "kana": "いいえ、となりにだれもいません。ひとりでまっています。",
+                    "romaji": "iie、tonarinidaremoimasen。hitoridematteimasu。",
+                    "translation": "No, nobody is next to me. I'm waiting alone.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean 誰もいません + 一人で待っています!",
+                    "branch_label": "Alone"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、小さい犬が隣に座っています。",
+                    "kana": "はい、ちいさいいぬがとなりにすわっています。",
+                    "romaji": "hai、chiisaiinugatonarinisuwatteimasu。",
+                    "translation": "Yes, a small dog is sitting next to me.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean 座っています!",
+                    "branch_label": "Dog next to me"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、一人で座ってはいけません。",
+                    "kana": "はい、ひとりですわってはいけません。",
+                    "romaji": "hai、hitoridesuwattehaikemasen。",
+                    "translation": "Wrong grammar (prohibition).",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Just state who is next to you using います/いません."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "見えました！白いシャツで赤い靴の人ですね！",
+                    "kana": "けんえました！しろいしゃつであかいくつのひとですね！",
+                    "romaji": "kenemashita！shiroishatsudeakaikutsunohitodesune！",
+                    "translation": "I see you! White shirt and red shoes, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm warmly and say you see her too:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです！赤いシャツのリサさんも見えました。",
+                    "kana": "はい、そうです！あかいしゃつのりささんもけんえました。",
+                    "romaji": "hai、soudesu！akaishatsunorisasanmokenemashita。",
+                    "translation": "Yes, that's right! I see you in the red shirt too, Lisa.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Natural confirmation!",
+                    "branch_label": "See each other"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、今ここで待っています！",
+                    "kana": "はい、いまここでまっています！",
+                    "romaji": "hai、imakokodematteimasu！",
+                    "translation": "Yes, I'm waiting right here!",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean resultant/progressive 待っています!",
+                    "branch_label": "Wait here"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、赤い靴を着ていません。",
+                    "kana": "いいえ、あかいくつをきていません。",
+                    "romaji": "iie、akaikutsuokiteimasen。",
+                    "translation": "Wrong verb & contradicts!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Stay consistent and use 履いています for shoes!"
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今、そっちへ走ってもいいですか。すぐ行きます！",
+                    "kana": "いま、そっちへはしってもいいですか。すぐいきます！",
+                    "romaji": "ima、socchihehashittemoiidesuka。suguikimasu！",
+                    "translation": "May I run over there? I'll come right over!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Respond politely about running in the crowd:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、走ってはいけません。ゆっくり来てください！",
+                    "kana": "いいえ、はしってはいけません。ゆっくりきてください！",
+                    "romaji": "iie、hashittehaikemasen。yukkurikitekudasai！",
+                    "translation": "No, you must not run. Please come slowly!",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Great combination of 走ってはいけません + 来てください!",
+                    "branch_label": "Don't run"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、危ないです。歩いて来てください！",
+                    "kana": "いいえ、あぶないです。あるいてきてください！",
+                    "romaji": "iie、abunaidesu。aruitekitekudasai！",
+                    "translation": "No, it's dangerous. Please walk over!",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean 危ない + 歩いて + 来てください!",
+                    "branch_label": "Walk over"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、もっと早く走ってはいけません。",
+                    "kana": "はい、もっとはやくはしってはいけません。",
+                    "romaji": "hai、mottohayakuhashittehaikemasen。",
+                    "translation": "Contradicts はい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Pair いいえ with 〜てはいけません!"
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "分かりました！歩いて行きます。待っていてね！",
+                    "kana": "わかりました！あるいていきます。まっていてね！",
+                    "romaji": "wakarimashita！aruiteikimasu。matteitene！",
+                    "translation": "Got it! I'll walk over. Wait for me!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close warmly as Lisa walks up:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ここで待っています！",
+                    "kana": "はい、ここでまっています！",
+                    "romaji": "hai、kokodematteimasu！",
+                    "translation": "Yes, I'll be waiting right here!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean, natural closing!",
+                    "branch_label": "Waiting"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、ありがとうございます！ゆっくりどうぞ。",
+                    "kana": "はい、ありがとうございます！ゆっくりどうぞ。",
+                    "romaji": "hai、arigatougozaimasu！yukkuridouzo。",
+                    "translation": "Yes, thank you! Take your time.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Warm, friendly wrap-up!",
+                    "branch_label": "Take your time"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、もう帰っています。",
+                    "kana": "いいえ、もうかえっています。",
+                    "romaji": "iie、moukaetteimasu。",
+                    "translation": "Contradicts meeting up!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Wait for Lisa!"
                   }
                 ]
               },
@@ -1036,33 +2998,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "はい！",
-                    "kana": "はい！",
-                    "romaji": "hai！",
-                    "translation": "See you!"
+                    "text": "お待たせしました！会えてうれしいです。",
+                    "kana": "おまたせしました！かいえてうれしいです。",
+                    "romaji": "omataseshimashita！kaieteureshiidesu。",
+                    "translation": "Sorry to keep you waiting! So glad to see you."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Ready for Gateway Exam 04 — Batch 10–12 mastered!"
+                "end_summary": "You nailed wearing/carrying states (着ています・履いています・持っています) and crowd spotting!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "こんにちは！じゃあ、行きましょう。",
+                    "kana": "こんにちは！じゃあ、いきましょう。",
+                    "romaji": "konnichiha！jaa、ikimashou。",
+                    "translation": "Hi! Let's go then."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Awesome clothing & state verbs!"
+                "end_summary": "Batch 12 complete — permission, prohibition, progressive, and resultant states mastered!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Lisa spots you in a crowd and texts what you're wearing.",
+          "grammar_explanation": "You and Lisa try to find each other in a crowded station plaza by describing what each person is wearing, carrying, and doing right now.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {

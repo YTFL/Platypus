@@ -27,7 +27,7 @@
     "N5-NODE-64"
   ],
   "pacing": {
-    "pedagogical_focus": "5 branching chats synthesizing Nodes 01-64: ない-form, 〜ないでください, 〜なければなりません vs 〜なくてもいい, and から/ので/が.",
+    "pedagogical_focus": "5 extended 10-12 turn branching chats synthesizing Nodes 01-64: ない-form, 〜ないでください, 〜なければなりません vs 〜なくてもいい, and から/ので/が.",
     "estimated_completion_minutes": 20,
     "base_xp_reward": 200,
     "mastery_threshold_reps": 15,
@@ -43,8 +43,8 @@
     "rule_id": "GR-N5-65",
     "name": "Conversation Lab: Health, Rules & Making Excuses",
     "syntax_pattern": "[V-ない] でください / [V-なく] てもいい・なければなりません / [Clause] から・ので・が",
-    "explanation": "Zero new vocabulary or kanji. 5 branching chats strictly limited to Nodes 01-64.",
-    "particle_mechanics": "Tests irregular ある→ない, する→しない, 来る→こない, and polite contrast が."
+    "explanation": "Zero new vocabulary or kanji. 5 extended single-topic branching chats strictly limited to Nodes 01-64.",
+    "particle_mechanics": "Tests irregular ある→ない, する→しない, 来る→こない, Godan う→わ, and polite contrast が across sustained dialogues."
   },
   "core_vocabulary": [],
   "unlocked_kanji_variants": [],
@@ -60,7 +60,7 @@
     {
       "lesson_id": "LES-N5-65-L1",
       "lesson_number": 1,
-      "title": "Clinic Check-In",
+      "title": "Clinic Visit & Check-In",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -69,188 +69,752 @@
         {
           "screen_id": "SCR-N5-65-L1-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Clinic Check-In",
+          "prompt": "Clinic Visit & Check-In",
           "conversation_chat": {
             "chat_id": "CHAT-N5-65-01",
-            "topic": "Clinic Check-In",
-            "scenario": "You're messaging the clinic because you have a headache.",
-            "partner_name": "Nurse",
-            "partner_avatar": "看",
-            "partner_role": "Clinic",
+            "topic": "Clinic Visit & Check-In",
+            "scenario": "You are not feeling well and message the clinic from check-in through medicine rules and your follow-up visit.",
+            "partner_name": "Tanaka-san",
+            "partner_avatar": "院",
+            "partner_role": "Clinic staff",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "どうしましたか。",
-                    "kana": "どうしましたか。",
-                    "romaji": "doushimashitaka。",
-                    "translation": "What's wrong?"
+                    "text": "こんにちは。今日はどうしましたか。",
+                    "kana": "こんにちは。きょうはどうしましたか。",
+                    "romaji": "konnichiha。kyouhadoushimashitaka。",
+                    "translation": "Hello. What is wrong today?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Explain that you have a headache (use ので or から):",
+                "prompt": "Greet and explain your symptoms using ので or から:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "頭が痛いので、薬が欲しいです。",
-                    "kana": "あたまがいたいので、くすりがほしいです。",
-                    "romaji": "atamagaitainode、kusurigahoshiidesu。",
-                    "translation": "Because my head hurts, I want medicine.",
+                    "text": "頭が痛いので、病院に来ました。",
+                    "kana": "あたまがいたいので、びょういんにきました。",
+                    "romaji": "atamagaitainode、byouinnikimashita。",
+                    "translation": "Because my head hurts, I came to the hospital.",
                     "quality": "correct",
-                    "next_turn_id": "t2_pain",
-                    "feedback": "ので gives a polite, objective reason!",
-                    "branch_label": "Reason ので"
+                    "next_turn_id": "t2_head",
+                    "feedback": "Clean polite reason using ので!",
+                    "branch_label": "Headache (ので)"
                   },
                   {
                     "id": "o2",
-                    "text": "頭が痛いですから、今日は休みます。",
-                    "kana": "あたまがいたいですから、きょうはやすみます。",
-                    "romaji": "atamagaitaidesukara、kyouhayasumimasu。",
-                    "translation": "Because my head hurts, I'm resting today.",
+                    "text": "ねつがあって、かぜですから、来ました。",
+                    "kana": "ねつがあって、かぜですから、きました。",
+                    "romaji": "netsugaatte、kazedesukara、kimashita。",
+                    "translation": "Because I have a fever and a cold, I came.",
                     "quality": "correct",
-                    "next_turn_id": "t2_rest",
-                    "feedback": "から clearly connects cause and result.",
-                    "branch_label": "Reason から"
+                    "next_turn_id": "t2_fever",
+                    "feedback": "Natural symptom chaining with て-form + から.",
+                    "branch_label": "Fever/cold (から)"
                   },
                   {
                     "id": "o3",
-                    "text": "頭を痛いです。",
-                    "kana": "あたまをいたいです。",
-                    "romaji": "atamaoitaidesu。",
-                    "translation": "Uses を instead of が.",
+                    "text": "頭を痛いですから、来ました。",
+                    "kana": "あたまをいたいですから、きました。",
+                    "romaji": "atamaoitaidesukara、kimashita。",
+                    "translation": "Because my head hurts, I came. (incorrect particle)",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Sensations like 痛い take が: 頭が痛いです."
+                    "feedback": "Sensations like 痛い take が, not を: 頭が痛いです."
                   }
                 ]
               },
-              "t2_pain": {
+              "t2_head": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "この薬を飲んでください。今日は出かけてはいけません。",
-                    "kana": "このくすりをのんでください。きょうはでかけてはいけません。",
-                    "romaji": "konokusurionondekudasai。kyouhadekaketehaikemasen。",
-                    "translation": "Please take this medicine. Don't go out today."
+                    "text": "それはたいへんですね。いつから頭が痛いですか。",
+                    "kana": "それはたいへんですね。いつからあたまがいたいですか。",
+                    "romaji": "sorehataihendesune。itsukaraatamagaitaidesuka。",
+                    "translation": "That sounds tough. Since when has your head hurt?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Acknowledge gently and confirm whether you must take off your shoes:",
+                "prompt": "Say since yesterday or this morning:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、分かりました。薬を飲まなくてもいいです。",
-                    "kana": "はい、わかりました。くすりをのまなくてもいいです。",
-                    "romaji": "hai、wakarimashita。kusurionomanakutemoiidesu。",
-                    "translation": "Yes, got it. I don't have to take the medicine (wrong!).",
-                    "quality": "wrong",
-                    "next_turn_id": null,
-                    "feedback": "The nurse asked you to take it — 〜なくてもいい means 'don't have to'. Reassure them you won't forget it!"
+                    "text": "昨日からです。",
+                    "kana": "きのうからです。",
+                    "romaji": "kinoukaradesu。",
+                    "translation": "Since yesterday.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_card",
+                    "feedback": "Crisp, natural reply with から!",
+                    "branch_label": "Since yesterday"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、ありがとうございます。薬を忘れません。",
-                    "kana": "はい、ありがとうございます。くすりをぼうれません。",
-                    "romaji": "hai、arigatougozaimasu。kusuriobouremasen。",
-                    "translation": "Yes, thank you. I won't forget the medicine.",
+                    "text": "今朝から頭が痛いです。",
+                    "kana": "けさからあたまがいたいです。",
+                    "romaji": "kesakaraatamagaitaidesu。",
+                    "translation": "My head has hurt since this morning.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Natural polite close.",
-                    "branch_label": "Reassure"
+                    "next_turn_id": "t3_card",
+                    "feedback": "Accurate starting point with から.",
+                    "branch_label": "Since morning"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、ありがとうございます。心配しないでください。",
-                    "kana": "はい、ありがとうございます。しんぱいしないでください。",
-                    "romaji": "hai、arigatougozaimasu。shinpaishinaidekudasai。",
-                    "translation": "Yes, thank you. Please don't worry.",
+                    "text": "昨日まで頭が痛いです。",
+                    "kana": "きのうまであたまがいたいです。",
+                    "romaji": "kinoumadeatamagaitaidesu。",
+                    "translation": "Until yesterday my head hurts. (wrong particle)",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use から for a starting point ('since'): 昨日からです."
+                  }
+                ]
+              },
+              "t2_fever": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ねつがありますか。いつからですか。",
+                    "kana": "ねつがありますか。いつからですか。",
+                    "romaji": "netsugaarimasuka。itsukaradesuka。",
+                    "translation": "You have a fever? Since when?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say since last night:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "昨日の夜からです。",
+                    "kana": "きのうのよるからです。",
+                    "romaji": "kinounoyorukaradesu。",
+                    "translation": "Since last night.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
+                    "next_turn_id": "t3_card",
+                    "feedback": "Natural possessive の + から!",
+                    "branch_label": "Last night"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "昨日の夜からねつがあります。",
+                    "kana": "きのうのよるからねつがあります。",
+                    "romaji": "kinounoyorukaranetsugaarimasu。",
+                    "translation": "I've had a fever since last night.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_card",
+                    "feedback": "Clear symptom sentence with から.",
+                    "branch_label": "Full sentence"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "昨日の夜にからです。",
+                    "kana": "きのうのよるにからです。",
+                    "romaji": "kinounoyorunikaradesu。",
+                    "translation": "From at last night. (extra particle)",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Do not put に before から: 昨日の夜からです."
+                  }
+                ]
+              },
+              "t3_card": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "分かりました。カードと名前を書いてください。",
+                    "kana": "わかりました。かーどとなまえをかいてください。",
+                    "romaji": "wakarimashita。kaーdotonamaeokaitekudasai。",
+                    "translation": "Understood. Please write your name and show your card."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Check whether you must take off your shoes or turn off your phone:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ここで靴をぬがなければなりませんか。",
+                    "kana": "ここでくつをぬがなければなりませんか。",
+                    "romaji": "kokodekutsuonuganakerebanarimasenka。",
+                    "translation": "Do I have to take off my shoes here?",
+                    "quality": "correct",
+                    "next_turn_id": "t4_shoes",
+                    "feedback": "Exact obligation question using ぬぐ → ぬがない → ぬがなければなりませんか!",
+                    "branch_label": "Ask shoes rule"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "スマホをけさなければなりませんか。",
+                    "kana": "すまほをけさなければなりませんか。",
+                    "romaji": "sumahookesanakerebanarimasenka。",
+                    "translation": "Do I have to turn off my phone?",
+                    "quality": "correct",
+                    "next_turn_id": "t4_phone",
+                    "feedback": "Clean Godan す → さ stem: けさなければなりませんか!",
+                    "branch_label": "Ask phone rule"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ここで靴をぬぎなければなりませんか。",
+                    "kana": "ここでくつをぬぎなければなりませんか。",
+                    "romaji": "kokodekutsuonuginakerebanarimasenka。",
+                    "translation": "Wrong stem before なければ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Build なければ from the ない-form stem (a-row): ぬがない → ぬがなければ."
+                  }
+                ]
+              },
+              "t4_shoes": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいえ、ここで靴をぬがなくてもいいです。でも、中は静かにしてください。",
+                    "kana": "いいえ、ここでくつをぬがなくてもいいです。でも、なかはしずかにしてください。",
+                    "romaji": "iie、kokodekutsuonuganakutemoiidesu。demo、nakahashizukanishitekudasai。",
+                    "translation": "No, you don't have to take off your shoes here. Please be quiet inside, though."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Acknowledge politely and confirm you won't use your phone:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "分かりました。ここで電話は使いません。",
+                    "kana": "わかりました。ここででんはなしはつかいません。",
+                    "romaji": "wakarimashita。kokodedenhanashihatsukaimasen。",
+                    "translation": "Got it. I won't use the phone here.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_wait",
+                    "feedback": "Clear polite negative 使いません!",
+                    "branch_label": "Won't use phone"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、分かりました。心配しないでください。",
+                    "kana": "はい、わかりました。しんぱいしないでください。",
+                    "romaji": "hai、wakarimashita。shinpaishinaidekudasai。",
+                    "translation": "Yes, understood. Please don't worry.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_wait",
                     "feedback": "Clean negative request with 〜ないでください!",
-                    "branch_label": "〜ないでください"
-                  }
-                ]
-              },
-              "t2_rest": {
-                "messages": [
-                  {
-                    "sender": "partner",
-                    "text": "明日は病院に来なければなりませんか。",
-                    "kana": "あしたはびょういんにこなければなりませんか。",
-                    "romaji": "ashitahabyouinnikonakerebanarimasenka。",
-                    "translation": "Do I have to come to the hospital tomorrow?"
-                  }
-                ],
-                "is_end": false,
-                "prompt": "Tell the patient they DON'T have to come tomorrow (〜なくてもいいです):",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "いいえ、来なくてもいいです。",
-                    "kana": "いいえ、こなくてもいいです。",
-                    "romaji": "iie、konakutemoiidesu。",
-                    "translation": "No, you don't have to come.",
-                    "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "来る → こない → こなくてもいいです (irregular!).",
-                    "branch_label": "Non-obligation"
-                  },
-                  {
-                    "id": "o2",
-                    "text": "はい、来なければなりません。",
-                    "kana": "はい、こなければなりません。",
-                    "romaji": "hai、konakerebanarimasen。",
-                    "translation": "Yes, you must come.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Exact obligation form 〜なければなりません.",
-                    "branch_label": "Obligation"
+                    "branch_label": "Don't worry"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、きなくてもいいです。",
-                    "kana": "いいえ、きなくてもいいです。",
-                    "romaji": "iie、kinakutemoiidesu。",
-                    "translation": "Wrong stem for 来る.",
+                    "text": "分かりました。電話は使うないでください。",
+                    "kana": "わかりました。でんはなしはつかうないでください。",
+                    "romaji": "wakarimashita。denhanashihatsukaunaidekudasai。",
+                    "translation": "Wrong conjugation before ないでください.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "来る's ない-form is こない → こなくてもいいです."
+                    "feedback": "Godan う shifts to わ before ない: 使わないでください (or simply 使いません)."
                   }
                 ]
               },
-              "end_a": {
+              "t4_phone": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "お大事にしてください。",
-                    "kana": "おだいじにしてください。",
-                    "romaji": "odaijinishitekudasai。",
-                    "translation": "Take care!"
+                    "text": "いいえ、けさなくてもいいです。でも、ここで話さないでください。",
+                    "kana": "いいえ、けさなくてもいいです。でも、ここではなさないでください。",
+                    "romaji": "iie、kesanakutemoiidesu。demo、kokodehanasanaidekudasai。",
+                    "translation": "No, you don't have to turn it off. Please don't talk on it here, though."
                   }
                 ],
-                "is_end": true,
-                "end_summary": "You handled health symptoms, reasons, and irregular 来る!"
+                "is_end": false,
+                "prompt": "Confirm politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、分かりました。話しません。",
+                    "kana": "はい、わかりました。はなしません。",
+                    "romaji": "hai、wakarimashita。hanashimasen。",
+                    "translation": "Yes, understood. I won't talk on it.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_wait",
+                    "feedback": "Matches the 〜ないでください request naturally.",
+                    "branch_label": "Confirm quiet"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、大丈夫です。静かに待ちます。",
+                    "kana": "はい、だいじょうぶです。しずかにまちます。",
+                    "romaji": "hai、daijoubudesu。shizukanimachimasu。",
+                    "translation": "Yes, all right. I'll wait quietly.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_wait",
+                    "feedback": "Clean adverbial 静かに + 待ちます!",
+                    "branch_label": "Wait quietly"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、話してはいけませんです。",
+                    "kana": "はい、はなしてはいけませんです。",
+                    "romaji": "hai、hanashitehaikemasendesu。",
+                    "translation": "Incorrect politeness ending.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never add です after いけません. Reply with 話しません or 静かに待ちます."
+                  }
+                ]
               },
-              "end_b": {
+              "t5_wait": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "はい、あの白い椅子に座って待ってください。ここは禁煙ですから、タバコをすわないでください。",
+                    "kana": "はい、あのしろいいすにすわってまってください。ここはきんえんですから、たばこをすわないでください。",
+                    "romaji": "hai、anoshiroiisunisuwattemattekudasai。kokohakinendesukara、tabakoosuwanaidekudasai。",
+                    "translation": "Yes, please sit on that white chair and wait. It's non-smoking here, so please don't smoke."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say okay and note that you don't smoke anyway:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい。私はタバコをすいませんから、大丈夫です。",
+                    "kana": "はい。わたしはたばこをすいませんから、だいじょうぶです。",
+                    "romaji": "hai。watashihatabakoosuimasenkara、daijoubudesu。",
+                    "translation": "Yes. I don't smoke, so it's fine.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_med",
+                    "feedback": "Natural reason から with negative すいません!",
+                    "branch_label": "Don't smoke"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "分かりました。ありがとうございます。",
+                    "kana": "わかりました。ありがとうございます。",
+                    "romaji": "wakarimashita。arigatougozaimasu。",
+                    "translation": "Understood. Thank you.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_med",
+                    "feedback": "Warm, concise clinic reply.",
+                    "branch_label": "Polite thanks"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、すわないでいいです。",
+                    "kana": "はい、すわないでいいです。",
+                    "romaji": "hai、suwanaideiidesu。",
+                    "translation": "Mixes ないで and いいです.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use すいませんから大丈夫です for yourself, or 〜なくてもいいです for exemption."
+                  }
+                ]
+              },
+              "t6_med": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい。この薬を毎日三回飲んでください。",
+                    "kana": "はい。このくすりをまいにちさんかいのんでください。",
+                    "romaji": "hai。konokusuriomainichisankainondekudasai。",
+                    "translation": "All right. Please take this medicine three times a day."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Check whether you must take it after eating:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ご飯の後で飲まなければなりませんか。",
+                    "kana": "ごはんのあとでのまなければなりませんか。",
+                    "romaji": "gohannoatodenomanakerebanarimasenka。",
+                    "translation": "Do I have to take it after meals?",
+                    "quality": "correct",
+                    "next_turn_id": "t7_food",
+                    "feedback": "Clean 飲む → 飲まない → 飲まなければなりませんか!",
+                    "branch_label": "Ask meal timing"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "朝、昼、夜に飲まなければなりませんか。",
+                    "kana": "あさ、ひる、よるにのまなければなりませんか。",
+                    "romaji": "asa、hiru、yoruninomanakerebanarimasenka。",
+                    "translation": "Do I have to take it morning, noon, and night?",
+                    "quality": "correct",
+                    "next_turn_id": "t7_food",
+                    "feedback": "Clear time-of-day check with obligation form.",
+                    "branch_label": "Ask 3 times"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ご飯の後で飲みなければなりませんか。",
+                    "kana": "ごはんのあとでいんみなければなりませんか。",
+                    "romaji": "gohannoatodeinminakerebanarimasenka。",
+                    "translation": "Uses ます stem before なければ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Shift 飲み to the ない-form stem 飲ま: 飲まなければなりませんか."
+                  }
+                ]
+              },
+              "t7_food": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、食べてから飲んでください。今日は冷たい飲み物を飲まないでください。",
+                    "kana": "はい、たべてからのんでください。きょうはつめたいのみものをのまないでください。",
+                    "romaji": "hai、tabetekaranondekudasai。kyouhatsumetainomimonoonomanaidekudasai。",
+                    "translation": "Yes, please take it after eating. Today, please don't drink cold drinks."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask if you must stay home and rest today:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "今日は出かけないで、家で休まなければなりませんか。",
+                    "kana": "きょうはでかけないで、いえでやすみまなければなりませんか。",
+                    "romaji": "kyouhadekakenaide、iedeyasumimanakerebanarimasenka。",
+                    "translation": "Should I stay inside and rest at home today?",
+                    "quality": "correct",
+                    "next_turn_id": "t8_rest",
+                    "feedback": "Clean 〜ないで + 休まなければなりませんか!",
+                    "branch_label": "Stay home rule"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "今日は仕事がありますが、出かけなくてもいいですか。",
+                    "kana": "きょうはしごとがありますが、でかけなくてもいいですか。",
+                    "romaji": "kyouhashigotogaarimasuga、dekakenakutemoiidesuka。",
+                    "translation": "I have work today, though. Is it all right if I don't go out?",
+                    "quality": "correct",
+                    "next_turn_id": "t8_work",
+                    "feedback": "Great polite contrast が + 〜なくてもいいですか!",
+                    "branch_label": "Work contrast (が)"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "今日は出かけなくて、休まなければなりません。",
+                    "kana": "きょうはでかけなくて、やすみまなければなりません。",
+                    "romaji": "kyouhadekakenakute、yasumimanakerebanarimasen。",
+                    "translation": "Wrong connective form for 'without going out'.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "To say 'without doing' / 'stay inside and', use 〜ないで: 出かけないで、家で休まなければなりませんか."
+                  }
+                ]
+              },
+              "t8_rest": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、ねつがありますから、今日は出かけないでください。明日は仕事に行ってもいいですが、むりはしないでください。",
+                    "kana": "はい、ねつがありますから、きょうはでかけないでください。あしたはしごとにいってもいいですが、むりはしないでください。",
+                    "romaji": "hai、netsugaarimasukara、kyouhadekakenaidekudasai。ashitahashigotoniittemoiidesuga、murihashinaidekudasai。",
+                    "translation": "Yes, because you have a fever, please don't go out today. You may go to work tomorrow, but please don't overdo it."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reassure the staff you won't go out today:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "分かりました。今日は出かけません。",
+                    "kana": "わかりました。きょうはでかけません。",
+                    "romaji": "wakarimashita。kyouhadekakemasen。",
+                    "translation": "Got it. I won't go out today.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_pay",
+                    "feedback": "Direct, reassuring negative reply!",
+                    "branch_label": "Won't go out"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、薬を飲んで、ゆっくり寝ます。",
+                    "kana": "はい、くすりをのんで、ゆっくりねます。",
+                    "romaji": "hai、kusuriononde、yukkurinemasu。",
+                    "translation": "Yes, I'll take the medicine and sleep well.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_pay",
+                    "feedback": "Smooth て-form chaining!",
+                    "branch_label": "Rest plan"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、出かけなくてもいいです。",
+                    "kana": "はい、でかけなくてもいいです。",
+                    "romaji": "hai、dekakenakutemoiidesu。",
+                    "translation": "Misplaced exemption pattern.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Respond about your own action: 今日は出かけません / 家で休みます."
+                  }
+                ]
+              },
+              "t8_work": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいえ、今日は休んでください。病気ですから、会社に行かなくてもいいです。",
+                    "kana": "いいえ、きょうはやすんでください。びょうきですから、かいしゃにいかなくてもいいです。",
+                    "romaji": "iie、kyouhayasundekudasai。byoukidesukara、kaishaniikanakutemoiidesu。",
+                    "translation": "No, please rest today. Because you are sick, you don't have to go to the company."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Agree and say you will contact your company:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "分かりました。会社にれんらくします。",
+                    "kana": "わかりました。かいしゃにれんらくします。",
+                    "romaji": "wakarimashita。kaishanirenrakushimasu。",
+                    "translation": "Got it. I will contact my company.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_pay",
+                    "feedback": "Natural follow-up action using れんらくします!",
+                    "branch_label": "Contact company"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、今日は仕事を休みます。",
+                    "kana": "はい、きょうはしごとをやすみます。",
+                    "romaji": "hai、kyouhashigotooyasumimasu。",
+                    "translation": "Yes, I will take off work today.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_pay",
+                    "feedback": "Clean, natural Japanese phrasing.",
+                    "branch_label": "Take day off"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、会社に行かないでください。",
+                    "kana": "はい、かいしゃにいかないでください。",
+                    "romaji": "hai、kaishaniikanaidekudasai。",
+                    "translation": "Tells the clinic not to go to your company.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "State your own plan: 仕事を休みます or 会社にれんらくします."
+                  }
+                ]
+              },
+              "t9_pay": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今、薬を払わなければなりません。カードも使えますよ。",
+                    "kana": "いま、くすりをはらわなければなりません。かーどもしえますよ。",
+                    "romaji": "ima、kusurioharawanakerebanarimasen。kaーdomoshiemasuyo。",
+                    "translation": "Now you have to pay for the medicine. You can use a card too."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask how much it is and say how you'll pay:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いくらですか。カードで払います。",
+                    "kana": "いくらですか。かーどではらいます。",
+                    "romaji": "ikuradesuka。kaーdodeharaimasu。",
+                    "translation": "How much is it? I'll pay by card.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_next",
+                    "feedback": "Instrumental で with カード + 払います!",
+                    "branch_label": "Pay by card"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いくらですか。今、お金で払います。",
+                    "kana": "いくらですか。いま、おかねではらいます。",
+                    "romaji": "ikuradesuka。ima、okanedeharaimasu。",
+                    "translation": "How much is it? I'll pay in cash now.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_next",
+                    "feedback": "Clear price check + payment method!",
+                    "branch_label": "Pay cash"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いくらですか。カードで払あなければなりません。",
+                    "kana": "いくらですか。かーどではらあなければなりません。",
+                    "romaji": "ikuradesuka。kaーdodeharaanakerebanarimasen。",
+                    "translation": "Wrong vowel shift for 払う.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Verbs ending in う shift to わ before ない: 払います / 払わなければなりません."
+                  }
+                ]
+              },
+              "t10_next": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "二千円です。ありがとうございます。ほかに質問はありますか。",
+                    "kana": "にせんえんです。ありがとうございます。ほかにしつもんはありますか。",
+                    "romaji": "nisenendesu。arigatougozaimasu。hokanishitsumonhaarimasuka。",
+                    "translation": "It's 2,000 yen. Thank you. Do you have any other questions?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask whether you must come back tomorrow or Friday:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "明日も来なければなりませんか。",
+                    "kana": "あしたもこなければなりませんか。",
+                    "romaji": "ashitamokonakerebanarimasenka。",
+                    "translation": "Do I have to come tomorrow too?",
+                    "quality": "correct",
+                    "next_turn_id": "t11_close_a",
+                    "feedback": "Irregular 来る → こない → こなければなりませんか!",
+                    "branch_label": "Ask tomorrow"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "金曜日に来なくてもいいですか。",
+                    "kana": "きんようびにこなくてもいいですか。",
+                    "romaji": "kinyoubinikonakutemoiidesuka。",
+                    "translation": "Is it okay if I don't come on Friday?",
+                    "quality": "correct",
+                    "next_turn_id": "t11_close_b",
+                    "feedback": "Clean non-obligation question with 来なくてもいいですか!",
+                    "branch_label": "Ask Friday"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、私は明日も来なければなりませんか。",
+                    "kana": "いいえ、わたしはあしたもこなければなりませんか。",
+                    "romaji": "iie、watashihaashitamokonakerebanarimasenka。",
+                    "translation": "Contradictory いいえ before a question.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Remove いいえ before asking your question: 明日も来なければなりませんか."
+                  }
+                ]
+              },
+              "t11_close_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいえ、明日は来なくてもいいです。ねつがまだ高い時は、金曜日に来てください。",
+                    "kana": "いいえ、あしたはこなくてもいいです。ねつがまだたかいときは、きんようびにきてください。",
+                    "romaji": "iie、ashitahakonakutemoiidesu。netsugamadatakaitokiha、kinyoubinikitekudasai。",
+                    "translation": "No, you don't have to come tomorrow. If your fever is still high, please come on Friday."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank the staff and say goodbye:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "分かりました。ありがとうございます。",
+                    "kana": "わかりました。ありがとうございます。",
+                    "romaji": "wakarimashita。arigatougozaimasu。",
+                    "translation": "Understood. Thank you.",
+                    "quality": "correct",
+                    "next_turn_id": "end_rest",
+                    "feedback": "Clean, polite clinic closing!",
+                    "branch_label": "Warm thanks"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、薬を忘れません。ありがとうございます。",
+                    "kana": "はい、くすりをぼうれません。ありがとうございます。",
+                    "romaji": "hai、kusuriobouremasen。arigatougozaimasu。",
+                    "translation": "Yes, I won't forget the medicine. Thank you.",
+                    "quality": "correct",
+                    "next_turn_id": "end_rest",
+                    "feedback": "Reinforces 忘れる in polite negative!",
+                    "branch_label": "Won't forget"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、忘れらないでください。",
+                    "kana": "いいえ、ぼうれらないでください。",
+                    "romaji": "iie、boureranaidekudasai。",
+                    "translation": "Wrong conjugation of 忘れる.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "忘れる is Ichidan: 忘れません or 忘れないでください."
+                  }
+                ]
+              },
+              "t11_close_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、元気な時は、金曜日は来なくてもいいですよ。",
+                    "kana": "はい、げんきなときは、きんようびはこなくてもいいですよ。",
+                    "romaji": "hai、genkinatokiha、kinyoubihakonakutemoiidesuyo。",
+                    "translation": "Yes, when you are feeling better, you don't have to come on Friday."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank them warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ありがとうございます。家でゆっくり休みます。",
+                    "kana": "ありがとうございます。いえでゆっくりやすみます。",
+                    "romaji": "arigatougozaimasu。iedeyukkuriyasumimasu。",
+                    "translation": "Thank you. I'll rest well at home.",
+                    "quality": "correct",
+                    "next_turn_id": "end_followup",
+                    "feedback": "Natural polite wrap-up!",
+                    "branch_label": "Rest at home"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "分かりました。どうもありがとうございます。",
+                    "kana": "わかりました。どうもありがとうございます。",
+                    "romaji": "wakarimashita。doumoarigatougozaimasu。",
+                    "translation": "Understood. Thank you very much.",
+                    "quality": "correct",
+                    "next_turn_id": "end_followup",
+                    "feedback": "Respectful closing phrase.",
+                    "branch_label": "Short polite"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、薬を飲まなければ。",
+                    "kana": "はい、くすりをのまなければ。",
+                    "romaji": "hai、kusurionomanakereba。",
+                    "translation": "Incomplete sentence.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Complete your polite reply with ありがとうございます."
+                  }
+                ]
+              },
+              "end_rest": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "お大事にしてください。しつれいします。",
+                    "kana": "おだいじにしてください。しつれいします。",
+                    "romaji": "odaijinishitekudasai。shitsureishimasu。",
+                    "translation": "Please take care of yourself. Goodbye."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Clean clinic check-in!"
+                "end_summary": "You completed a full clinic visit using ので/から, 〜ないでください, 〜なければなりません, and 〜なくてもいいです!"
+              },
+              "end_followup": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、お大事に！",
+                    "kana": "はい、おだいじに！",
+                    "romaji": "hai、odaijini！",
+                    "translation": "Yes, take care!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Great job confirming exemption rules and closing politely!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "You're messaging the clinic because you have a headache.",
+          "grammar_explanation": "You are not feeling well and message the clinic from check-in through medicine rules and your follow-up visit.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -263,7 +827,7 @@
     {
       "lesson_id": "LES-N5-65-L2",
       "lesson_number": 2,
-      "title": "Passport & Shoe Reminders",
+      "title": "Pre-Trip Checklist & Reminders",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -272,11 +836,11 @@
         {
           "screen_id": "SCR-N5-65-L2-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Passport & Shoe Reminders",
+          "prompt": "Pre-Trip Checklist & Reminders",
           "conversation_chat": {
             "chat_id": "CHAT-N5-65-02",
-            "topic": "Passport & Shoe Reminders",
-            "scenario": "Emma reminds you not to forget important items before your trip.",
+            "topic": "Pre-Trip Checklist & Reminders",
+            "scenario": "You and Emma are double-checking documents, packing rules, train timing, and hotel policies before tomorrow's trip.",
             "partner_name": "Emma",
             "partner_avatar": "E",
             "partner_role": "Travel partner",
@@ -286,36 +850,36 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "パスポートを忘れないでください。",
-                    "kana": "ぱすぽーとをわすれないでください。",
-                    "romaji": "pasupoーtoowasurenaidekudasai。",
-                    "translation": "Please don't forget your passport."
+                    "text": "明日の旅行、楽しみですね。パスポートを忘れないでください。",
+                    "kana": "あしたのりょこう、らくしみですね。ぱすぽーとをわすれないでください。",
+                    "romaji": "ashitanoryokou、rakushimidesune。pasupoーtoowasurenaidekudasai。",
+                    "translation": "I'm excited for tomorrow's trip! Please don't forget your passport."
                   }
                 ],
                 "is_end": false,
-                "prompt": "Reassure Emma you won't forget it (and add a reminder back!):",
+                "prompt": "Reassure Emma you already have it and remind her too:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、忘れません。靴も忘れないでください。",
-                    "kana": "はい、ぼうれません。くつもわすれないでください。",
-                    "romaji": "hai、bouremasen。kutsumowasurenaidekudasai。",
-                    "translation": "Yes, I won't forget. Don't forget shoes either.",
+                    "text": "はい、もう鞄の中にあります。エマさんも忘れないでください。",
+                    "kana": "はい、もうかばんのなかにあります。えまさんもわすれないでください。",
+                    "romaji": "hai、moukabannonakaniarimasu。emasanmowasurenaidekudasai。",
+                    "translation": "Yes, it's already in my bag. Don't forget yours either, Emma.",
                     "quality": "correct",
-                    "next_turn_id": "t2_ok",
-                    "feedback": "Clean negative request back!",
-                    "branch_label": "Echo 〜ないで"
+                    "next_turn_id": "t2_pack",
+                    "feedback": "Clean location + polite negative reminder 〜ないでください!",
+                    "branch_label": "Already packed"
                   },
                   {
                     "id": "o2",
-                    "text": "心配しないでください。持っています。",
-                    "kana": "しんぱいしないでください。もっています。",
-                    "romaji": "shinpaishinaidekudasai。motteimasu。",
-                    "translation": "Please don't worry. I have it.",
+                    "text": "心配しないでください。机の上に置いています。",
+                    "kana": "しんぱいしないでください。つくえのうえにおいています。",
+                    "romaji": "shinpaishinaidekudasai。tsukuenouenioiteimasu。",
+                    "translation": "Please don't worry. I have it on my desk.",
                     "quality": "correct",
-                    "next_turn_id": "t2_have",
-                    "feedback": "Natural use of 心配しないでください + 持っています.",
-                    "branch_label": "Reassure"
+                    "next_turn_id": "t2_pack",
+                    "feedback": "Natural use of 心配しないでください + resultant state 置いています!",
+                    "branch_label": "On desk"
                   },
                   {
                     "id": "o3",
@@ -325,135 +889,652 @@
                     "translation": "Wrong conjugation of 忘れる.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "忘れる is Ichidan → 忘れないでください."
+                    "feedback": "忘れる is Ichidan: drop る and add ないでください → 忘れないでください."
                   }
                 ]
               },
-              "t2_ok": {
+              "t2_pack": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "はい！ホテルでお金を払わなければなりませんか。",
-                    "kana": "はい！ほてるでおかねをはらわなければなりませんか。",
-                    "romaji": "hai！hoterudeokaneoharawanakerebanarimasenka。",
-                    "translation": "Yes! Do we have to pay money at the hotel?"
+                    "text": "ありがとうございます。紙のチケットも持たなければなりませんか。",
+                    "kana": "ありがとうございます。かみのちけっとももたなければなりませんか。",
+                    "romaji": "arigatougozaimasu。kaminochikettomomotanakerebanarimasenka。",
+                    "translation": "Thanks. Do we have to carry paper tickets too?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Confirm yes, you must pay (〜なければなりません):",
+                "prompt": "Say either yes (must bring) or no (phone is enough):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、払わなければなりません。",
-                    "kana": "はい、はらわなければなりません。",
-                    "romaji": "hai、harawanakerebanarimasen。",
-                    "translation": "Yes, we must pay.",
+                    "text": "いいえ、スマホにあるので、紙は持たなくてもいいです。",
+                    "kana": "いいえ、すまほにあるので、かみはもたなくてもいいです。",
+                    "romaji": "iie、sumahoniarunode、kamihamotanakutemoiidesu。",
+                    "translation": "No, it's on our phones, so we don't have to bring paper.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Notice Godan う → わない: 払わない → 払わなければ!",
-                    "branch_label": "払う→払わ-"
+                    "next_turn_id": "t3_phone",
+                    "feedback": "Clean reason ので + exemption 〜なくてもいいです!",
+                    "branch_label": "Phone ticket"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、払わなくてもいいです。",
-                    "kana": "いいえ、はらわなくてもいいです。",
-                    "romaji": "iie、harawanakutemoiidesu。",
-                    "translation": "No, we don't have to pay.",
+                    "text": "はい、スマホが危ないですから、紙も持たなければなりません。",
+                    "kana": "はい、すまほがあぶないですから、かみももたなければなりません。",
+                    "romaji": "hai、sumahogaabunaidesukara、kamimomotanakerebanarimasen。",
+                    "translation": "Yes, in case our phones have trouble, we must bring paper too.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Exact non-obligation form.",
-                    "branch_label": "Exemption"
+                    "next_turn_id": "t3_paper",
+                    "feedback": "Solid reason から + 持つ → 持たなければなりません!",
+                    "branch_label": "Bring paper"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、持ちなくてもいいです。",
+                    "kana": "いいえ、もちなくてもいいです。",
+                    "romaji": "iie、mochinakutemoiidesu。",
+                    "translation": "Uses ます stem before なくても.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Godan つ shifts to た before ない: 持たなくてもいいです."
+                  }
+                ]
+              },
+              "t3_phone": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、便利ですね！でも、スマホをなくさないでくださいね。",
+                    "kana": "ああ、べんりですね！でも、すまほをなくさないでくださいね。",
+                    "romaji": "aa、benridesune！demo、sumahoonakusanaidekudasaine。",
+                    "translation": "Oh, convenient! Just don't lose your phone, okay?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Promise not to lose it and mention bringing a camera too:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、なくしません。カメラも持って行きます。",
+                    "kana": "はい、なくしません。かめらももっていきます。",
+                    "romaji": "hai、nakushimasen。kameramomotteikimasu。",
+                    "translation": "Yes, I won't lose it. I'll bring my camera too.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_clothes",
+                    "feedback": "Polite negative なくしません + 持って行きます!",
+                    "branch_label": "Won't lose it"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "心配しないでください。鞄の中に入れています。",
+                    "kana": "しんぱいしないでください。かばんのなかにいれています。",
+                    "romaji": "shinpaishinaidekudasai。kabannonakaniireteimasu。",
+                    "translation": "Don't worry. I keep it inside my bag.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_clothes",
+                    "feedback": "Natural reassurance!",
+                    "branch_label": "In bag"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、なくさないでいます。",
+                    "kana": "はい、なくさないでいます。",
+                    "romaji": "hai、nakusanaideimasu。",
+                    "translation": "Unnatural progressive for a promise.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use plain polite negative: なくしません."
+                  }
+                ]
+              },
+              "t3_paper": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "分かりました。鞄の中に入れて、なくさないでください。",
+                    "kana": "わかりました。かばんのなかにいれて、なくさないでください。",
+                    "romaji": "wakarimashita。kabannonakaniirete、nakusanaidekudasai。",
+                    "translation": "Got it. Put it inside your bag and don't lose it."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm and ask if Emma has her card:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、分かりました。カードも忘れていませんか。",
+                    "kana": "はい、わかりました。かーどもわすれていませんか。",
+                    "romaji": "hai、wakarimashita。kaーdomowasureteimasenka。",
+                    "translation": "Yes, got it. You haven't forgotten your card either, right?",
+                    "quality": "correct",
+                    "next_turn_id": "t4_clothes",
+                    "feedback": "Natural caring follow-up!",
+                    "branch_label": "Check card"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、もう入れています。お金も持っています。",
+                    "kana": "はい、もういれています。おかねももっています。",
+                    "romaji": "hai、mouireteimasu。okanemomotteimasu。",
+                    "translation": "Yes, it's already inside. I have money too.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_clothes",
+                    "feedback": "Clear resultant state 入れています!",
+                    "branch_label": "Have cash"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、鞄をなくします。",
+                    "kana": "はい、かばんをなくします。",
+                    "romaji": "hai、kabanonakushimasu。",
+                    "translation": "Says you will lose your bag.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use negative: なくしません."
+                  }
+                ]
+              },
+              "t4_clothes": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "明日は寒いので、コートも持って行きますか。",
+                    "kana": "あしたはさむいので、こーとももっていきますか。",
+                    "romaji": "ashitahasamuinode、koーtomomotteikimasuka。",
+                    "translation": "It's cold tomorrow, so will you bring a coat too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer about clothes and rain gear using ので or から:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "寒いので、コートと靴を持って行きます。",
+                    "kana": "さむいので、こーととくつをもっていきます。",
+                    "romaji": "samuinode、koーtotokutsuomotteikimasu。",
+                    "translation": "Because it's cold, I'll bring a coat and shoes.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_med",
+                    "feedback": "Clean reason ので + 持って行きます!",
+                    "branch_label": "Bring coat"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "雨ですから、傘も忘れないでください。",
+                    "kana": "あめですから、かさもわすれないでください。",
+                    "romaji": "amedesukara、kasamowasurenaidekudasai。",
+                    "translation": "Because it's going to rain, don't forget an umbrella either.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_med",
+                    "feedback": "Clean reason から + 〜ないでください!",
+                    "branch_label": "Rain reminder"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "寒いから、コートを持たないでください。",
+                    "kana": "さむいから、こーとをもたないでください。",
+                    "romaji": "samuikara、koーtoomotanaidekudasai。",
+                    "translation": "Tells Emma not to bring a coat because it's cold.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Logically backwards: bring a coat when it's cold (持って行きます)."
+                  }
+                ]
+              },
+              "t5_med": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、いいですね。私は少しかぜなので、薬を持って行かなければなりません。",
+                    "kana": "ああ、いいですね。わたしはすこしかぜなので、くすりをもっていかなければなりません。",
+                    "romaji": "aa、iidesune。watashihasukoshikazenanode、kusuriomotteikanakerebanarimasen。",
+                    "translation": "Oh, good idea. I have a bit of a cold, so I must bring medicine."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Express concern and remind her to rest:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "大丈夫ですか。今日は遅くまで起きないで、早く寝てください。",
+                    "kana": "だいじょうぶですか。きょうはおそくまでおきないで、はやくねてください。",
+                    "romaji": "daijoubudesuka。kyouhaosokumadeokinaide、hayakunetekudasai。",
+                    "translation": "Are you okay? Don't stay up late today; please sleep early.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_train",
+                    "feedback": "Great combination of 〜ないで and 〜てください!",
+                    "branch_label": "Sleep early"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "心配ですね。心配しないでください。私も薬を持っています。",
+                    "kana": "しんぱいですね。しんぱいしないでください。わたしもくすりをもっています。",
+                    "romaji": "shinpaidesune。shinpaishinaidekudasai。watashimokusuriomotteimasu。",
+                    "translation": "That's concerning. Please don't worry; I have medicine too.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_train",
+                    "feedback": "Warm reassurance with 〜ないでください!",
+                    "branch_label": "Have medicine"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "薬を飲まないで、早く寝てください。",
+                    "kana": "くすりをのまないで、はやくねてください。",
+                    "romaji": "kusurionomanaide、hayakunetekudasai。",
+                    "translation": "Tells her not to take medicine.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Encourage her to take medicine and rest: 薬を飲んで、早く寝てください."
+                  }
+                ]
+              },
+              "t6_train": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます。明日、何時の電車にのらなければなりませんか。",
+                    "kana": "ありがとうございます。あした、なんじのでんしゃにのらなければなりませんか。",
+                    "romaji": "arigatougozaimasu。ashita、nanjinodenshaninoranakerebanarimasenka。",
+                    "translation": "Thank you. What time train do we have to take tomorrow?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest a train time (early morning vs relaxed):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午前七時の電車にのらなければなりません。",
+                    "kana": "ごぜんしちじのでんしゃにのらなければなりません。",
+                    "romaji": "gozenshichijinodenshaninoranakerebanarimasen。",
+                    "translation": "We have to catch the 7:00 AM train.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_early",
+                    "feedback": "Exact obligation form のる → のらない → のらなければなりません!",
+                    "branch_label": "Early 7:00 AM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "九時の電車でもいいですから、急がなくてもいいです。",
+                    "kana": "くじのでんしゃでもいいですから、いそがなくてもいいです。",
+                    "romaji": "kujinodenshademoiidesukara、isoganakutemoiidesu。",
+                    "translation": "The 9:00 train is fine too, so we don't have to rush.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_relaxed",
+                    "feedback": "Clean reason から + 急ぐ → 急がなくてもいいです!",
+                    "branch_label": "Relaxed 9:00 AM"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "七時の電車にのりますなければなりません。",
+                    "kana": "しちじのでんしゃにのりますなければなりません。",
+                    "romaji": "shichijinodenshaninorimasunakerebanarimasen。",
+                    "translation": "Uses ます before なければ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Shift り to ら: のらなければなりません."
+                  }
+                ]
+              },
+              "t7_early": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "七時は早いですね。朝ご飯は駅で買いますか。",
+                    "kana": "しちじははやいですね。あさごはんはえきでかいますか。",
+                    "romaji": "shichijihahayaidesune。asagohanhaekidekaimasuka。",
+                    "translation": "7:00 is early! Shall we buy breakfast at the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Agree and explain why with ので or が:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、時間がないので、駅のコンビニでパンを買います。",
+                    "kana": "はい、じかんがないので、えきのこんびにでぱんをかいます。",
+                    "romaji": "hai、jikanganainode、ekinokonbinidepanokaimasu。",
+                    "translation": "Yes, because we don't have time, we'll buy bread at the station store.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_hotel",
+                    "feedback": "Clean plain negative ある → ない + ので!",
+                    "branch_label": "Buy at station"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、朝ご飯は食べなくてもいいですが、コーヒーを飲みます。",
+                    "kana": "はい、あさごはんはたべなくてもいいですが、こーひーをのみます。",
+                    "romaji": "hai、asagohanhatabenakutemoiidesuga、koーhiーonomimasu。",
+                    "translation": "We don't have to eat breakfast, though I'll drink coffee.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_hotel",
+                    "feedback": "Natural contrast が + exemption!",
+                    "branch_label": "Just coffee"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、時間がないで、買います。",
+                    "kana": "はい、じかんがないで、かいます。",
+                    "romaji": "hai、jikanganaide、kaimasu。",
+                    "translation": "Invalid particle after ない.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use ので or から for reasons: 時間がないので."
+                  }
+                ]
+              },
+              "t7_relaxed": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかった！じゃあ、家で朝ご飯を食べてから行きますね。",
+                    "kana": "よかった！じゃあ、いえであさごはんをたべてからいきますね。",
+                    "romaji": "yokatta！jaa、iedeasagohanotabetekaraikimasune。",
+                    "translation": "Great! Then I'll eat breakfast at home before going."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm and remind her not to forget the hotel address:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ゆっくり食べてください。ホテルの住所を忘れないでください。",
+                    "kana": "はい、ゆっくりたべてください。ほてるのじゅうしょをわすれないでください。",
+                    "romaji": "hai、yukkuritabetekudasai。hoterunojuushoowasurenaidekudasai。",
+                    "translation": "Yes, please eat slowly. Don't forget the hotel address.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_hotel",
+                    "feedback": "Natural warm reminder with 〜ないでください!",
+                    "branch_label": "Hotel address"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいですね。私も家で食べてから、駅へ行きます。",
+                    "kana": "いいですね。わたしもいえでたべてから、えきへいきます。",
+                    "romaji": "iidesune。watashimoiedetabetekara、ekiheikimasu。",
+                    "translation": "Nice. I'll also eat at home and go to the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_hotel",
+                    "feedback": "Clean sequence with てから!",
+                    "branch_label": "Eat at home"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、ホテルの住所を忘れますください。",
+                    "kana": "はい、ほてるのじゅうしょをわすれますください。",
+                    "romaji": "hai、hoterunojuushoowasuremasukudasai。",
+                    "translation": "Uses ます before ください.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use ない-form before でください: 忘れないでください."
+                  }
+                ]
+              },
+              "t8_hotel": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ところで、ホテルでお金を払わなければなりませんか。",
+                    "kana": "ところで、ほてるでおかねをはらわなければなりませんか。",
+                    "romaji": "tokorode、hoterudeokaneoharawanakerebanarimasenka。",
+                    "translation": "By the way, do we have to pay money at the hotel?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm whether you must pay there or already paid:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ホテルでカードで払わなければなりません。",
+                    "kana": "はい、ほてるでかーどではらわなければなりません。",
+                    "romaji": "hai、hoterudekaーdodeharawanakerebanarimasen。",
+                    "translation": "Yes, we have to pay by card at the hotel.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_rules",
+                    "feedback": "Key Godan う → わ shift: 払わない → 払わなければなりません!",
+                    "branch_label": "Must pay (払う)"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、もう払いましたから、払わなくてもいいです。",
+                    "kana": "いいえ、もうはらいましたから、はらわなくてもいいです。",
+                    "romaji": "iie、mouharaimashitakara、harawanakutemoiidesu。",
+                    "translation": "No, we already paid, so we don't have to pay.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_rules",
+                    "feedback": "Clean polite past + から + exemption!",
+                    "branch_label": "Already paid"
                   },
                   {
                     "id": "o3",
                     "text": "はい、払あなければなりません。",
                     "kana": "はい、はらあなければなりません。",
                     "romaji": "hai、haraanakerebanarimasen。",
-                    "translation": "Wrong vowel shift for う.",
+                    "translation": "Wrong vowel shift for 払う.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Verbs ending in う become わ- (not あ-): 払わなければ."
+                    "feedback": "Verbs ending in う become わ (never あ): 払わなければなりません."
                   }
                 ]
               },
-              "t2_have": {
+              "t9_rules": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、よかったです。急がなくてもいいですか。",
-                    "kana": "ああ、よかったです。いそがなくてもいいですか。",
-                    "romaji": "aa、yokattadesu。isoganakutemoiidesuka。",
-                    "translation": "Oh, good. Do we not need to rush?"
+                    "text": "分かりました。ホテルの部屋でタバコをすってはいけませんか。",
+                    "kana": "わかりました。ほてるのへやでたばこをすってはいけませんか。",
+                    "romaji": "wakarimashita。hoterunoheyadetabakoosuttehaikemasenka。",
+                    "translation": "Got it. Must we not smoke in the hotel room?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say no, no need to rush — we have time:",
+                "prompt": "Confirm the hotel rules clearly:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、急がなくてもいいです。",
-                    "kana": "はい、いそがなくてもいいです。",
-                    "romaji": "hai、isoganakutemoiidesu。",
-                    "translation": "Yes, no need to hurry.",
+                    "text": "はい、禁煙ですから、部屋ですってはいけません。",
+                    "kana": "はい、きんえんですから、へやですってはいけません。",
+                    "romaji": "hai、kinendesukara、heyadesuttehaikemasen。",
+                    "translation": "Yes, it's non-smoking, so you must not smoke in the room.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact 〜なくてもいいです!",
-                    "branch_label": "No rush"
+                    "next_turn_id": "t10_meet",
+                    "feedback": "Clean reason から + prohibition 〜てはいけません!",
+                    "branch_label": "No smoking"
                   },
                   {
                     "id": "o2",
-                    "text": "時間があるので、急がなくてもいいです。",
-                    "kana": "じかんがあるので、いそがなくてもいいです。",
-                    "romaji": "jikangaarunode、isoganakutemoiidesu。",
-                    "translation": "Because we have time, we don't have to rush.",
+                    "text": "はい、部屋ですわないでください。あと、鍵をなくさないでください。",
+                    "kana": "はい、へやですわないでください。あと、かぎをなくさないでください。",
+                    "romaji": "hai、heyadesuwanaidekudasai。ato、kagionakusanaidekudasai。",
+                    "translation": "Yes, please don't smoke in the room. Also, don't lose the key.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Smooth combo of reason ので + exemption.",
-                    "branch_label": "With ので"
+                    "next_turn_id": "t10_meet",
+                    "feedback": "Stacks two natural 〜ないでください reminders!",
+                    "branch_label": "Key reminder"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、急がないであります。",
-                    "kana": "はい、いそがないであります。",
-                    "romaji": "hai、isoganaidearimasu。",
-                    "translation": "Broken pattern.",
+                    "text": "はい、部屋ですわなくてもいいです。",
+                    "kana": "はい、へやですわなくてもいいです。",
+                    "romaji": "hai、heyadesuwanakutemoiidesu。",
+                    "translation": "Means 'don't have to smoke' instead of 'must not'.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 急がなくてもいいです."
+                    "feedback": "Use てはいけません or ないでください for rules prohibiting smoking."
                   }
                 ]
               },
-              "end_a": {
+              "t10_meet": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "分かりました。明日、駅のどこで会いますか。",
+                    "kana": "わかりました。あした、えきのどこであいますか。",
+                    "romaji": "wakarimashita。ashita、ekinodokodeaimasuka。",
+                    "translation": "Got it. Where at the station shall we meet tomorrow?"
                   }
                 ],
-                "is_end": true,
-                "end_summary": "You nailed 〜ないでください and う→わ- ない-form!"
+                "is_end": false,
+                "prompt": "Pick the exact meeting spot and remind her not to be late:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅の前で会います。遅れないでください。",
+                    "kana": "えきのまえであいます。おくれないでください。",
+                    "romaji": "ekinomaedeaimasu。okurenaidekudasai。",
+                    "translation": "Let's meet in front of the station. Please don't be late.",
+                    "quality": "correct",
+                    "next_turn_id": "t11_bye_early",
+                    "feedback": "Clean spatial 前で + 遅れないでください!",
+                    "branch_label": "Station front"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "駅のカフェの前で会います。着きますから、れんらくします。",
+                    "kana": "えきのかふぇのまえであいます。ちゃくきますから、れんらくします。",
+                    "romaji": "ekinokafuenomaedeaimasu。chakukimasukara、renrakushimasu。",
+                    "translation": "We'll meet in front of the station cafe. I'll message you when I get there.",
+                    "quality": "correct",
+                    "next_turn_id": "t11_bye_relaxed",
+                    "feedback": "Natural meeting spot + polite future action!",
+                    "branch_label": "Station cafe"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "駅の前で会いません。",
+                    "kana": "えきのまえであいません。",
+                    "romaji": "ekinomaedeaimasen。",
+                    "translation": "Says you will not meet.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use affirmative 会います!"
+                  }
+                ]
               },
-              "end_b": {
+              "t11_bye_early": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました！",
-                    "kana": "わかりました！",
-                    "romaji": "wakarimashita！",
-                    "translation": "Got it!"
+                    "text": "はい！遅れません。今夜、早く寝ます。",
+                    "kana": "はい！おそれません。こんや、はやくねます。",
+                    "romaji": "hai！osoremasen。konya、hayakunemasu。",
+                    "translation": "Yes! I won't be late. I'll sleep early tonight."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Wish her good rest and say see you tomorrow:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、おやすみなさい。また明日。",
+                    "kana": "はい、おやすみなさい。またあした。",
+                    "romaji": "hai、oyasuminasai。mataashita。",
+                    "translation": "Yes, good night. See you tomorrow.",
+                    "quality": "correct",
+                    "next_turn_id": "end_early",
+                    "feedback": "Warm, natural closing!",
+                    "branch_label": "Good night"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、薬を忘れないでください。おやすみなさい。",
+                    "kana": "はい、くすりをわすれないでください。おやすみなさい。",
+                    "romaji": "hai、kusuriowasurenaidekudasai。oyasuminasai。",
+                    "translation": "Yes, don't forget your medicine. Good night.",
+                    "quality": "correct",
+                    "next_turn_id": "end_early",
+                    "feedback": "Ties back nicely to Emma's cold!",
+                    "branch_label": "Final reminder"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、早く寝らないでください。",
+                    "kana": "はい、はやくねらないでください。",
+                    "romaji": "hai、hayakuneranaidekudasai。",
+                    "translation": "Wrong conjugation and opposite meaning.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say おやすみなさい or ゆっくり休んでください."
+                  }
+                ]
+              },
+              "t11_bye_relaxed": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！とても楽しみです。",
+                    "kana": "ありがとうございます！とてもらくしみです。",
+                    "romaji": "arigatougozaimasu！totemorakushimidesu。",
+                    "translation": "Thanks! I'm really looking forward to it."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close the chat warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "私も楽しみです。また明日。",
+                    "kana": "わたしもらくしみです。またあした。",
+                    "romaji": "watashimorakushimidesu。mataashita。",
+                    "translation": "Me too! See you tomorrow.",
+                    "quality": "correct",
+                    "next_turn_id": "end_relaxed",
+                    "feedback": "Warm sign-off!",
+                    "branch_label": "Excited"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、では明日れんらくします。",
+                    "kana": "はい、ではあしたれんらくします。",
+                    "romaji": "hai、dehaashitarenrakushimasu。",
+                    "translation": "Yes, I'll message you tomorrow then.",
+                    "quality": "correct",
+                    "next_turn_id": "end_relaxed",
+                    "feedback": "Natural polite wrap-up.",
+                    "branch_label": "Message tomorrow"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、明日は行きません。",
+                    "kana": "はい、あしたはいきません。",
+                    "romaji": "hai、ashitahaikimasen。",
+                    "translation": "Cancels the trip!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep it enthusiastic: また明日!"
+                  }
+                ]
+              },
+              "end_early": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい！明日、駅の前で会いますね。",
+                    "kana": "はい！あした、えきのまえであいますね。",
+                    "romaji": "hai！ashita、ekinomaedeaimasune。",
+                    "translation": "Yes! See you in front of the station tomorrow."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Great trip prep chat!"
+                "end_summary": "You nailed trip reminders using 〜ないでください, 払わなければ, and 〜なくてもいい!"
+              },
+              "end_relaxed": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、おやすみなさい！",
+                    "kana": "はい、おやすみなさい！",
+                    "romaji": "hai、oyasuminasai！",
+                    "translation": "Yes, good night!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Smooth pre-trip planning with zero untaught grammar!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Emma reminds you not to forget important items before your trip.",
+          "grammar_explanation": "You and Emma are double-checking documents, packing rules, train timing, and hotel policies before tomorrow's trip.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -466,7 +1547,7 @@
     {
       "lesson_id": "LES-N5-65-L3",
       "lesson_number": 3,
-      "title": "Explaining Being Late",
+      "title": "Running Late & Homework Deadline",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -475,11 +1556,11 @@
         {
           "screen_id": "SCR-N5-65-L3-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Explaining Being Late",
+          "prompt": "Running Late & Homework Deadline",
           "conversation_chat": {
             "chat_id": "CHAT-N5-65-03",
-            "topic": "Explaining Being Late",
-            "scenario": "You're running late and texting your classmate.",
+            "topic": "Running Late & Homework Deadline",
+            "scenario": "You are running late for class and texting Ken about your excuse, the homework deadline, and borrowing notes.",
             "partner_name": "Ken",
             "partner_avatar": "K",
             "partner_role": "Classmate",
@@ -489,174 +1570,691 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "どうして遅れましたか。",
-                    "kana": "どうしておくれましたか。",
-                    "romaji": "doushiteokuremashitaka。",
-                    "translation": "Why were you late?"
+                    "text": "今、どこにいますか。もうクラスがはじまりますよ。",
+                    "kana": "いま、どこにいますか。もうくらすがはじまりますよ。",
+                    "romaji": "ima、dokoniimasuka。moukurasugahajimarimasuyo。",
+                    "translation": "Where are you right now? Class is starting soon!"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Give a reason using から or ので:",
+                "prompt": "Apologize and explain why you're late using ので or から:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "バスが来ますので、遅れます。",
-                    "kana": "ばすがきますので、おくれます。",
-                    "romaji": "basugakimasunode、okuremasu。",
-                    "translation": "Because the bus is coming, I'll be late (contradicts excuse!).",
-                    "quality": "wrong",
-                    "next_turn_id": null,
-                    "feedback": "Use negative こない before ので to explain being late: バスが来ないので."
+                    "text": "すみません、電車が遅れているので、遅れます。",
+                    "kana": "すみません、でんしゃがおくれているので、おくれます。",
+                    "romaji": "sumimasen、denshagaokureteirunode、okuremasu。",
+                    "translation": "Sorry, because the train is delayed, I'll be late.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_train",
+                    "feedback": "Classic polite excuse with 〜ているので!",
+                    "branch_label": "Train delay (ので)"
                   },
                   {
                     "id": "o2",
-                    "text": "バスが来ないので、遅れます。",
-                    "kana": "ばすがこないので、おくれます。",
-                    "romaji": "basugakonainode、okuremasu。",
-                    "translation": "Because the bus isn't coming, I'll be late.",
+                    "text": "すみません、朝、遅く起きましたから、遅れます。",
+                    "kana": "すみません、あさ、おそくおきましたから、おくれます。",
+                    "romaji": "sumimasen、asa、osokuokimashitakara、okuremasu。",
+                    "translation": "Sorry, because I woke up late this morning, I'll be late.",
                     "quality": "correct",
-                    "next_turn_id": "t2_bus",
-                    "feedback": "Uses irregular 来る → こない cleanly before ので!",
-                    "branch_label": "Reason ので"
+                    "next_turn_id": "t2_sleep",
+                    "feedback": "Honest excuse using から cleanly!",
+                    "branch_label": "Overslept (から)"
                   },
                   {
                     "id": "o3",
-                    "text": "病気ですから、今日は休みます。",
-                    "kana": "びょうきですから、きょうはやすみます。",
-                    "romaji": "byoukidesukara、kyouhayasumimasu。",
-                    "translation": "Because I'm sick, I'm resting today.",
-                    "quality": "correct",
-                    "next_turn_id": "t2_sick",
-                    "feedback": "Polite reason clause with から.",
-                    "branch_label": "With から"
+                    "text": "すみません、電車が遅れるが、遅れます。",
+                    "kana": "すみません、でんしゃがおくれるが、おくれます。",
+                    "romaji": "sumimasen、denshagaokureruga、okuremasu。",
+                    "translation": "Uses contrast が instead of reason.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "A cause needs ので or から, not が: 遅れているので."
                   }
                 ]
               },
-              "t2_bus": {
+              "t2_train": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "そうですか。宿題は今日出さなければなりませんか。",
-                    "kana": "そうですか。しゅくだいはきょうださなければなりませんか。",
-                    "romaji": "soudesuka。shukudaihakyoudasanakerebanarimasenka。",
-                    "translation": "I see. Must we turn in homework today?"
+                    "text": "そうですか。あとどのくらいかかりますか。",
+                    "kana": "そうですか。あとどのくらいかかりますか。",
+                    "romaji": "soudesuka。atodonokuraikakarimasuka。",
+                    "translation": "I see. How much longer will it take?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say no, tomorrow is fine (no need today):",
+                "prompt": "Say how many minutes from here:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、今日出さなくてもいいです。",
-                    "kana": "いいえ、きょうださなくてもいいです。",
-                    "romaji": "iie、kyoudasanakutemoiidesu。",
-                    "translation": "No, we don't have to turn it in today.",
+                    "text": "あと十分ぐらいかかります。",
+                    "kana": "あとじゅっぷんぐらいかかります。",
+                    "romaji": "atojuppunguraikakarimasu。",
+                    "translation": "It will take about ten more minutes.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact 〜なくてもいいです!",
-                    "branch_label": "Exemption"
+                    "next_turn_id": "t3_teach",
+                    "feedback": "Natural duration with かかります!",
+                    "branch_label": "10 min"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、明日出してください。",
-                    "kana": "いいえ、あしただしてください。",
-                    "romaji": "iie、ashitadashitekudasai。",
-                    "translation": "No, please turn it in tomorrow.",
+                    "text": "駅から大学まで十五分ぐらいかかります。",
+                    "kana": "えきからだいがくまでじゅうごふんぐらいかかります。",
+                    "romaji": "ekikaradaigakumadejuugofunguraikakarimasu。",
+                    "translation": "From the station to university it takes about 15 minutes.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clear polite instruction.",
-                    "branch_label": "Tomorrow"
+                    "next_turn_id": "t3_teach",
+                    "feedback": "Clear origin-terminus から〜まで!",
+                    "branch_label": "15 min"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、出さなければなりません。",
-                    "kana": "いいえ、ださなければなりません。",
-                    "romaji": "iie、dasanakerebanarimasen。",
-                    "translation": "Contradicts いいえ.",
+                    "text": "あと十分でかかります。",
+                    "kana": "あとじゅっぷんでかかります。",
+                    "romaji": "atojuppundekakarimasu。",
+                    "translation": "Extra で before かかります.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 出さなくてもいいです to exempt today."
+                    "feedback": "Do not put で after a duration before かかります: 十分かかります."
                   }
                 ]
               },
-              "t2_sick": {
+              "t2_sleep": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "心配しないでください。明日来てください。",
-                    "kana": "しんぱいしないでください。あしたきてください。",
-                    "romaji": "shinpaishinaidekudasai。ashitakitekudasai。",
-                    "translation": "Please don't worry. Come tomorrow."
+                    "text": "朝、忙しいですね。今、バスですか。電車ですか。",
+                    "kana": "あさ、いそがしいですね。いま、ばすですか。でんしゃですか。",
+                    "romaji": "asa、isogashiidesune。ima、basudesuka。denshadesuka。",
+                    "translation": "Busy morning! Are you on the bus or train right now?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Thank Ken politely:",
+                "prompt": "Tell Ken your transport:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "ありがとうございます。明日行きます。",
-                    "kana": "ありがとうございます。あしたいきます。",
-                    "romaji": "arigatougozaimasu。ashitaikimasu。",
-                    "translation": "Thank you. I'll go tomorrow.",
+                    "text": "今、電車にのっています。",
+                    "kana": "いま、でんしゃにのっています。",
+                    "romaji": "ima、denshaninotteimasu。",
+                    "translation": "I'm on the train right now.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Polite and appreciative.",
-                    "branch_label": "Warm"
+                    "next_turn_id": "t3_teach",
+                    "feedback": "Accurate resultant state のっています!",
+                    "branch_label": "On train"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、すみません。ありがとうございます。",
-                    "kana": "はい、すみません。ありがとうございます。",
-                    "romaji": "hai、sumimasen。arigatougozaimasu。",
-                    "translation": "Yes, sorry. Thank you.",
+                    "text": "バスは遅いので、歩いて行っています。",
+                    "kana": "ばすはおそいので、あるいていっています。",
+                    "romaji": "basuhaosoinode、aruiteitteimasu。",
+                    "translation": "The bus is slow, so I'm walking there.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural polite Japanese tone.",
-                    "branch_label": "Apologetic"
+                    "next_turn_id": "t3_teach",
+                    "feedback": "Natural reason ので + 歩いて!",
+                    "branch_label": "Walking"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、明日来ますません。",
-                    "kana": "はい、あしたきますません。",
-                    "romaji": "hai、ashitakimasumasen。",
-                    "translation": "Invalid verb ending.",
+                    "text": "今、電車でのっています。",
+                    "kana": "いま、でんしゃでのっています。",
+                    "romaji": "ima、denshadenotteimasu。",
+                    "translation": "Uses で instead of に with のる.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 行きます / 行きません."
+                    "feedback": "のる takes に: 電車にのっています."
                   }
                 ]
               },
-              "end_a": {
+              "t3_teach": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました！",
-                    "kana": "わかりました！",
-                    "romaji": "wakarimashita！",
-                    "translation": "Got it!"
+                    "text": "分かりました。先生に何と言いますか。",
+                    "kana": "わかりました。せんせいになんといいますか。",
+                    "romaji": "wakarimashita。senseininantoiimasuka。",
+                    "translation": "Got it. What should I tell the teacher?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask Ken to tell the teacher your excuse politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "「十分遅れます」と言ってください。",
+                    "kana": "「じゅっぷんおくれます」といってください。",
+                    "romaji": "「juppunokuremasu」toittekudasai。",
+                    "translation": "Please say, 'I will be ten minutes late.'",
+                    "quality": "correct",
+                    "next_turn_id": "t4_hw",
+                    "feedback": "Clean quotation と + 言ってください!",
+                    "branch_label": "Quote + 言ってください"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "心配しないでください、と言ってください。",
+                    "kana": "しんぱいしないでください、といってください。",
+                    "romaji": "shinpaishinaidekudasai、toittekudasai。",
+                    "translation": "Please say not to worry.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_hw",
+                    "feedback": "Polite message relay with 〜ないでください!",
+                    "branch_label": "Don't worry"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "「遅れます」と言いってください。",
+                    "kana": "「おくれます」とげんいってください。",
+                    "romaji": "「okuremasu」togenittekudasai。",
+                    "translation": "Wrong て-form of 言う.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "言う is Godan う → って: 言ってください."
+                  }
+                ]
+              },
+              "t4_hw": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、言いますよ。ところで、今日の宿題、持っていますか。",
+                    "kana": "はい、いいますよ。ところで、きょうのしゅくだい、もっていますか。",
+                    "romaji": "hai、iimasuyo。tokorode、kyounoshukudai、motteimasuka。",
+                    "translation": "Yes, I'll tell them. By the way, do you have today's homework?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confess you forgot it at home or haven't finished yet:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "すみません、家に忘れました。",
+                    "kana": "すみません、いえにわすれました。",
+                    "romaji": "sumimasen、ieniwasuremashita。",
+                    "translation": "Sorry, I forgot it at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_forgot",
+                    "feedback": "Accurate location に with 忘れる!",
+                    "branch_label": "Forgot at home"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "少し忙しいですが、まだ終わっていません。",
+                    "kana": "すこしいそがしいですが、まだおわっていません。",
+                    "romaji": "sukoshiisogashiidesuga、madaowatteimasen。",
+                    "translation": "I've been a bit busy, and it's not finished yet.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_unfin",
+                    "feedback": "Natural polite contrast が + resultant negative 終わっていません!",
+                    "branch_label": "Not finished"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、宿題を忘れないでください。",
+                    "kana": "いいえ、しゅくだいをわすれないでください。",
+                    "romaji": "iie、shukudaiowasurenaidekudasai。",
+                    "translation": "Tells Ken not to forget homework.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Report what happened to yours: 家に忘れました."
+                  }
+                ]
+              },
+              "t5_forgot": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "えっ、本当ですか。今日出さなければなりませんか。",
+                    "kana": "えっ、ほんとうですか。きょうださなければなりませんか。",
+                    "romaji": "e、hontoudesuka。kyoudasanakerebanarimasenka。",
+                    "translation": "Oh, really? Do you have to turn it in today?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say whether it must be turned in today or ask for an exemption:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "分かりませんが、今日出さなければなりません。",
+                    "kana": "わかりませんが、きょうださなければなりません。",
+                    "romaji": "wakarimasenga、kyoudasanakerebanarimasen。",
+                    "translation": "I'm not sure, though I think I must turn it in today.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_rule",
+                    "feedback": "Clean contrast が + 出す → 出さない → 出さなければなりません!",
+                    "branch_label": "Must turn in today"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "今日出さなくてもいいですか。先生に聞いてください。",
+                    "kana": "きょうださなくてもいいですか。せんせいにきいてください。",
+                    "romaji": "kyoudasanakutemoiidesuka。senseinikiitekudasai。",
+                    "translation": "Is it okay not to turn it in today? Please ask the teacher.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_ask",
+                    "feedback": "Exact exemption question 〜なくてもいいですか!",
+                    "branch_label": "Ask exemption"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "今日出しなければなりません。",
+                    "kana": "きょうでしなければなりません。",
+                    "romaji": "kyoudeshinakerebanarimasen。",
+                    "translation": "Uses ます stem before なければ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Godan す shifts to さ: 出さなければなりません."
+                  }
+                ]
+              },
+              "t5_unfin": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "まだですか。先生はこまりませんか。",
+                    "kana": "まだですか。せんせいはこまりませんか。",
+                    "romaji": "madadesuka。senseihakomarimasenka。",
+                    "translation": "Not yet? Won't the teacher be troubled?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Explain you will finish after class and turn it in:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "クラスの後に終わりますから、今日出します。",
+                    "kana": "くらすのあとにおわりますから、きょうだします。",
+                    "romaji": "kurasunoatoniowarimasukara、kyoudashimasu。",
+                    "translation": "It'll be done after class, so I'll turn it in today.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_rule",
+                    "feedback": "Clear cause から + action!",
+                    "branch_label": "Turn in after class"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "今日は忙しいですが、夜までに終わります。",
+                    "kana": "きょうはいそがしいですが、よるまでにおわります。",
+                    "romaji": "kyouhaisogashiidesuga、yorumadeniowarimasu。",
+                    "translation": "Today is busy, but I'll finish by tonight.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_ask",
+                    "feedback": "Clean deadline までに + が contrast!",
+                    "branch_label": "By tonight"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "まだ終わってはいけません。",
+                    "kana": "まだおわってはいけません。",
+                    "romaji": "madaowattehaikemasen。",
+                    "translation": "Uses prohibition instead of progress.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say 終わります or 出します."
+                  }
+                ]
+              },
+              "t6_rule": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今、先生に聞きました。今日出さなくてもいいですが、明日忘れないでくださいと言っていましたよ。",
+                    "kana": "いま、せんせいにききました。きょうださなくてもいいですが、あしたわすれないでくださいといっていましたよ。",
+                    "romaji": "ima、senseinikikimashita。kyoudasanakutemoiidesuga、ashitawasurenaidekudasaitoitteimashitayo。",
+                    "translation": "I just asked the teacher. They said you don't have to turn it in today, but don't forget tomorrow."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Express relief and thank Ken:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ああ、よかったです！明日は忘れません。",
+                    "kana": "ああ、よかったです！あしたはぼうれません。",
+                    "romaji": "aa、yokattadesu！ashitahabouremasen。",
+                    "translation": "Oh, I'm so glad! I won't forget tomorrow.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_notes",
+                    "feedback": "Irregular past よかった + polite negative 忘れません!",
+                    "branch_label": "Relieved"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます。明日、朝早く出します。",
+                    "kana": "ありがとうございます。あした、あさはやくだします。",
+                    "romaji": "arigatougozaimasu。ashita、asahayakudashimasu。",
+                    "translation": "Thank you. Tomorrow I'll hand it in early in the morning.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_notes",
+                    "feedback": "Polite, responsible promise!",
+                    "branch_label": "Promise tomorrow"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ああ、いいでした。",
+                    "kana": "ああ、いいでした。",
+                    "romaji": "aa、iideshita。",
+                    "translation": "Wrong past form of いい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Past of いい is always よかったです!"
+                  }
+                ]
+              },
+              "t6_ask": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "先生は「明日の午前までに出さなければなりません」と言っていました。",
+                    "kana": "せんせいは「あしたのごぜんまでにださなければなりません」といっていました。",
+                    "romaji": "senseiha「ashitanogozenmadenidasanakerebanarimasen」toitteimashita。",
+                    "translation": "The teacher said you must submit it by tomorrow morning."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm you got the deadline:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "分かりました。明日までに出します。",
+                    "kana": "わかりました。あしたまでにだします。",
+                    "romaji": "wakarimashita。ashitamadenidashimasu。",
+                    "translation": "Got it. I'll hand it in by tomorrow.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_notes",
+                    "feedback": "Accurate deadline particle までに!",
+                    "branch_label": "By tomorrow"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます。今日、家ですぐします。",
+                    "kana": "ありがとうございます。きょう、いえですぐします。",
+                    "romaji": "arigatougozaimasu。kyou、iedesugushimasu。",
+                    "translation": "Thank you. I'll do it right away at home today.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_notes",
+                    "feedback": "Polite, responsible reply.",
+                    "branch_label": "Do it today"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "分かりました。明日までに出さなくてもいいです。",
+                    "kana": "わかりました。あしたまでにださなくてもいいです。",
+                    "romaji": "wakarimashita。ashitamadenidasanakutemoiidesu。",
+                    "translation": "Contradicts the teacher's deadline.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "The teacher said 出さなければなりません (must submit)!"
+                  }
+                ]
+              },
+              "t7_notes": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今、ノートを書いていますよ。後でコピーしますか。",
+                    "kana": "いま、のーとをかいていますよ。あとでこぴーしますか。",
+                    "romaji": "ima、noーtookaiteimasuyo。atodekopiーshimasuka。",
+                    "translation": "I'm writing notes right now. Do you want to copy them later?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank Ken and ask to copy or borrow the notebook:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "すみません、後でノートをかしてください。",
+                    "kana": "すみません、あとでのーとをかしてください。",
+                    "romaji": "sumimasen、atodenoーtookashitekudasai。",
+                    "translation": "Sorry to bother you, please lend me your notebook later.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_loan",
+                    "feedback": "Clean Godan す → して: かしてください!",
+                    "branch_label": "Borrow notebook"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます。後でコピーをしてもいいですか。",
+                    "kana": "ありがとうございます。あとでこぴーをしてもいいですか。",
+                    "romaji": "arigatougozaimasu。atodekopiーoshitemoiidesuka。",
+                    "translation": "Thank you. May I make a copy later?",
+                    "quality": "correct",
+                    "next_turn_id": "t8_loan",
+                    "feedback": "Exact permission question 〜てもいいですか!",
+                    "branch_label": "Ask to copy"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "後でノートをかってください。",
+                    "kana": "あとでのーとをかってください。",
+                    "romaji": "atodenoーtookattekudasai。",
+                    "translation": "Wrong て-form of かす.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "す changes to して: かしてください."
+                  }
+                ]
+              },
+              "t8_loan": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですよ！でも、ノートをなくさないでくださいね。",
+                    "kana": "いいですよ！でも、のーとをなくさないでくださいね。",
+                    "romaji": "iidesuyo！demo、noーtoonakusanaidekudasaine。",
+                    "translation": "Sure! Just don't lose my notebook, okay?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Promise not to lose it and to return it soon:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、心配しないでください。明日返します。",
+                    "kana": "はい、しんぱいしないでください。あしたかえします。",
+                    "romaji": "hai、shinpaishinaidekudasai。ashitakaeshimasu。",
+                    "translation": "Yes, please don't worry. I'll return it tomorrow.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_lunch",
+                    "feedback": "Natural pairing of 心配しないでください + 返します!",
+                    "branch_label": "Return tomorrow"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、今日コピーして、すぐ返します。",
+                    "kana": "はい、きょうこぴーして、すぐかえします。",
+                    "romaji": "hai、kyoukopiーshite、sugukaeshimasu。",
+                    "translation": "Yes, I'll copy it today and return it right away.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_lunch",
+                    "feedback": "Smooth て-form chaining!",
+                    "branch_label": "Return today"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、ノートを返さなくてもいいです。",
+                    "kana": "はい、のーとをかえさなくてもいいです。",
+                    "romaji": "hai、noーtookaesanakutemoiidesu。",
+                    "translation": "Says you don't have to return Ken's notebook.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Promise to return it: 返します."
+                  }
+                ]
+              },
+              "t9_lunch": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます。昼ご飯はもう食べましたか。後でカフェへ行きますか。",
+                    "kana": "ありがとうございます。ひるごはんはもうたべましたか。あとでかふぇへいきますか。",
+                    "romaji": "arigatougozaimasu。hirugohanhamoutabemashitaka。atodekafueheikimasuka。",
+                    "translation": "Thanks. Did you eat lunch yet? Will you go to the cafe later?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer politely (accept or decline with が):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "行きたいですが、宿題をしなければなりません。",
+                    "kana": "いきたいですが、しゅくだいをしなければなりません。",
+                    "romaji": "ikitaidesuga、shukudaioshinakerebanarimasen。",
+                    "translation": "I'd like to go, but I have to do homework.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_end_hw",
+                    "feedback": "Classic polite refusal with が + しなければなりません!",
+                    "branch_label": "Decline (が)"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、食べましたが、コーヒーを飲みに行きます。",
+                    "kana": "はい、たべましたが、こーひーをいんみにいきます。",
+                    "romaji": "hai、tabemashitaga、koーhiーoinminiikimasu。",
+                    "translation": "Yes, I ate, though I'll go drink coffee.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_end_cafe",
+                    "feedback": "Natural contrast が + purpose 飲みに!",
+                    "branch_label": "Join for coffee"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、行きません。",
+                    "kana": "はい、いきません。",
+                    "romaji": "hai、ikimasen。",
+                    "translation": "Contradicts はい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Match はい with 行きます, or decline with 行きたいですが."
+                  }
+                ]
+              },
+              "t10_end_hw": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。宿題、大丈夫ですか。",
+                    "kana": "ああ、そうですか。しゅくだい、だいじょうぶですか。",
+                    "romaji": "aa、soudesuka。shukudai、daijoubudesuka。",
+                    "translation": "Oh, I see. Will your homework be okay?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Wrap up and confirm you'll stay in touch:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、大丈夫です。ありがとうございます。",
+                    "kana": "はい、だいじょうぶです。ありがとうございます。",
+                    "romaji": "hai、daijoubudesu。arigatougozaimasu。",
+                    "translation": "Yes, I'll be fine. Thank you.",
+                    "quality": "correct",
+                    "next_turn_id": "end_submit",
+                    "feedback": "Clean, natural closing!",
+                    "branch_label": "Fine, thanks"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、終わってかられんらくします。",
+                    "kana": "はい、おわってかられんらくします。",
+                    "romaji": "hai、owattekararenrakushimasu。",
+                    "translation": "Yes, I'll contact you after I finish.",
+                    "quality": "correct",
+                    "next_turn_id": "end_submit",
+                    "feedback": "Uses れんらくします naturally!",
+                    "branch_label": "Message later"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、おわらなくてもれんらくしません。",
+                    "kana": "はい、おわらなくてもれんらくしません。",
+                    "romaji": "hai、owaranakutemorenrakushimasen。",
+                    "translation": "Blunt and confusing.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Close warmly with ありがとうございます or れんらくします."
+                  }
+                ]
+              },
+              "t10_end_cafe": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "やった！じゃあ、クラスの後に廊下で会いますか。",
+                    "kana": "やった！じゃあ、くらすのあとにろうかであいますか。",
+                    "romaji": "yatta！jaa、kurasunoatoniroukadeaimasuka。",
+                    "translation": "Awesome! Then shall we meet in the hallway after class?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm and say you're almost there:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、分かりました。もうすぐ着きます。",
+                    "kana": "はい、わかりました。もうすぐちゃくきます。",
+                    "romaji": "hai、wakarimashita。mousuguchakukimasu。",
+                    "translation": "Yes, got it. I'll arrive soon.",
+                    "quality": "correct",
+                    "next_turn_id": "end_copy",
+                    "feedback": "Polite, natural reply!",
+                    "branch_label": "Almost there"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、廊下で待っていてください。",
+                    "kana": "はい、ろうかでまっていてください。",
+                    "romaji": "hai、roukadematteitekudasai。",
+                    "translation": "Yes, please wait in the hallway.",
+                    "quality": "correct",
+                    "next_turn_id": "end_copy",
+                    "feedback": "Clean request using ていてください!",
+                    "branch_label": "Wait in hall"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、廊下で会いません。",
+                    "kana": "はい、ろうかであいません。",
+                    "romaji": "hai、roukadeaimasen。",
+                    "translation": "Says you will not meet.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use affirmative 分かりました / 会います."
+                  }
+                ]
+              },
+              "end_submit": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい！急がなくてもいいですから、気をつけて来てくださいね。",
+                    "kana": "はい！いそがなくてもいいですから、きをつけてきてくださいね。",
+                    "romaji": "hai！isoganakutemoiidesukara、kiotsuketekitekudasaine。",
+                    "translation": "Yes! You don't have to rush, so come carefully."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You gave smooth excuses with から/ので and irregular こない!"
+                "end_summary": "You handled running late, excuses with ので/から, and homework rules smoothly!"
               },
-              "end_b": {
+              "end_copy": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "はい、待っていますよ！",
+                    "kana": "はい、まっていますよ！",
+                    "romaji": "hai、matteimasuyo！",
+                    "translation": "Okay, I'm waiting!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Polite excuse & deadline check!"
+                "end_summary": "Great classmate check-in using ない-form obligations and contrast が!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "You're running late and texting your classmate.",
+          "grammar_explanation": "You are running late for class and texting Ken about your excuse, the homework deadline, and borrowing notes.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -669,7 +2267,7 @@
     {
       "lesson_id": "LES-N5-65-L4",
       "lesson_number": 4,
-      "title": "Deadline Reminders",
+      "title": "Returning Library Books & Rules",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -678,188 +2276,752 @@
         {
           "screen_id": "SCR-N5-65-L4-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Deadline Reminders",
+          "prompt": "Returning Library Books & Rules",
           "conversation_chat": {
             "chat_id": "CHAT-N5-65-04",
-            "topic": "Deadline Reminders",
-            "scenario": "Yuki asks if she has to return the library book today.",
+            "topic": "Returning Library Books & Rules",
+            "scenario": "You visit the library counter to return overdue books, check lost-book payment rules, and borrow something new.",
             "partner_name": "Yuki",
-            "partner_avatar": "Y",
-            "partner_role": "Friend",
+            "partner_avatar": "図",
+            "partner_role": "Library staff",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "今日、本を返さなければなりませんか。",
-                    "kana": "きょう、ほんをかえさなければなりませんか。",
-                    "romaji": "kyou、honokaesanakerebanarimasenka。",
-                    "translation": "Must I return the book today?"
+                    "text": "こんにちは。図書館へようこそ。どうしましたか。",
+                    "kana": "こんにちは。としょかんへようこそ。どうしましたか。",
+                    "romaji": "konnichiha。toshokanheyoukoso。doushimashitaka。",
+                    "translation": "Hello, welcome to the library. How can I help you?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer either yes (must) or no (don't have to):",
+                "prompt": "Explain you came to return borrowed books:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、返さなければなりません。",
-                    "kana": "はい、かえさなければなりません。",
-                    "romaji": "hai、kaesanakerebanarimasen。",
-                    "translation": "Yes, you must return it.",
+                    "text": "本を返しに来ました。",
+                    "kana": "ほんをへんしにきました。",
+                    "romaji": "honohenshinikimashita。",
+                    "translation": "I came to return books.",
                     "quality": "correct",
-                    "next_turn_id": "t2_must",
-                    "feedback": "Exact obligation form 返す → 返さない → 返さなければ!",
-                    "branch_label": "Must return"
+                    "next_turn_id": "t2_count",
+                    "feedback": "Clean purpose に + 来ました!",
+                    "branch_label": "Return books"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、返さなくてもいいです。",
-                    "kana": "いいえ、かえさなくてもいいです。",
-                    "romaji": "iie、kaesanakutemoiidesu。",
-                    "translation": "No, you don't have to return it.",
+                    "text": "すみません、遅くなりましたが、本を返しに来ました。",
+                    "kana": "すみません、おそくなりましたが、ほんをへんしにきました。",
+                    "romaji": "sumimasen、osokunarimashitaga、honohenshinikimashita。",
+                    "translation": "Sorry I'm late, I came to return books.",
                     "quality": "correct",
-                    "next_turn_id": "t2_opt",
-                    "feedback": "Exact non-obligation form 〜なくてもいいです.",
-                    "branch_label": "Not required"
+                    "next_turn_id": "t2_late",
+                    "feedback": "Natural polite contrast が + purpose!",
+                    "branch_label": "Apologize late"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、返してはいけません。",
-                    "kana": "はい、かえしてはいけません。",
-                    "romaji": "hai、kaeshitehaikemasen。",
-                    "translation": "Means 'must NOT return'!",
+                    "text": "本を返すに来ました。",
+                    "kana": "ほんをかえすにきました。",
+                    "romaji": "honokaesunikimashita。",
+                    "translation": "Uses dictionary form before に.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "〜てはいけません forbids returning; use 〜なければなりません."
+                    "feedback": "Use ます stem before に + 来ます: 返しに来ました."
                   }
                 ]
               },
-              "t2_must": {
+              "t2_count": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。忘れません。",
-                    "kana": "ああ、そうですか。ぼうれません。",
-                    "romaji": "aa、soudesuka。bouremasen。",
-                    "translation": "Oh, I see. I won't forget."
+                    "text": "ありがとうございます。何冊ありますか。",
+                    "kana": "ありがとうございます。なんさつありますか。",
+                    "romaji": "arigatougozaimasu。nansatsuarimasuka。",
+                    "translation": "Thank you. How many books are there?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Remind Yuki not to lose it:",
+                "prompt": "Answer with the book counter 冊:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、なくさないでください。",
-                    "kana": "はい、なくさないでください。",
-                    "romaji": "hai、nakusanaidekudasai。",
-                    "translation": "Yes, please don't lose it.",
+                    "text": "三冊あります。",
+                    "kana": "さんさつあります。",
+                    "romaji": "sansatsuarimasu。",
+                    "translation": "There are three books.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean negative request.",
-                    "branch_label": "なくす→なくさない"
+                    "next_turn_id": "t3_card",
+                    "feedback": "Exact classifier counter 冊 for bound books!",
+                    "branch_label": "3 books (三冊)"
                   },
                   {
                     "id": "o2",
-                    "text": "忘れないでください。",
-                    "kana": "わすれないでください。",
-                    "romaji": "wasurenaidekudasai。",
-                    "translation": "Please don't forget.",
+                    "text": "日本語の本が二冊と英語の本が一冊あります。",
+                    "kana": "にほんごのほんがにさつとえいごのほんがいっさつあります。",
+                    "romaji": "nihongonohonganisatsutoeigonohongaissatsuarimasu。",
+                    "translation": "Two Japanese books and one English book.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Warm reminder with 〜ないでください.",
-                    "branch_label": "忘れる→忘れない"
+                    "next_turn_id": "t3_card",
+                    "feedback": "Clean combination of と + 冊!",
+                    "branch_label": "2 JP + 1 EN"
                   },
                   {
                     "id": "o3",
-                    "text": "なくしてもいいです。",
-                    "kana": "なくしてもいいです。",
-                    "romaji": "nakushitemoiidesu。",
-                    "translation": "Says 'it's okay to lose it.'",
+                    "text": "三枚あります。",
+                    "kana": "さんまいあります。",
+                    "romaji": "sanmaiarimasu。",
+                    "translation": "Uses 枚 (flat items) instead of 冊 (books).",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use なくさないでください!"
+                    "feedback": "Books use the counter 冊 (さつ): 三冊です."
                   }
                 ]
               },
-              "t2_opt": {
+              "t2_late": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "よかった！でも、お金はかかりますか。",
-                    "kana": "よかった！でも、おかねはかかりますか。",
-                    "romaji": "yokatta！demo、okanehakakarimasuka。",
-                    "translation": "Great! Wait — does it cost money?"
+                    "text": "はい、見ますね。どうして遅れましたか。",
+                    "kana": "はい、みますね。どうしておくれましたか。",
+                    "romaji": "hai、mimasune。doushiteokuremashitaka。",
+                    "translation": "Yes, I'll check them. Why were they late?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say no, it doesn't cost money because it's a library:",
+                "prompt": "Give a polite reason with から:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "図書館ですから、かかりません。",
-                    "kana": "としょかんですから、かかりません。",
-                    "romaji": "toshokandesukara、kakarimasen。",
-                    "translation": "Because it's a library, it doesn't cost anything.",
+                    "text": "先週、病気でしたから、来ませんでした。",
+                    "kana": "せんしゅう、びょうきでしたから、きませんでした。",
+                    "romaji": "senshuu、byoukideshitakara、kimasendeshita。",
+                    "translation": "Because I was sick last week, I didn't come.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean reason clause.",
-                    "branch_label": "With から"
+                    "next_turn_id": "t3_card",
+                    "feedback": "Clean past copula + から reason!",
+                    "branch_label": "Sick (から)"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、払わなくてもいいです。",
-                    "kana": "いいえ、はらわなくてもいいです。",
-                    "romaji": "iie、harawanakutemoiidesu。",
-                    "translation": "No, you don't have to pay.",
+                    "text": "先週、仕事が忙しかったですから、忘れました。",
+                    "kana": "せんしゅう、しごとがいそがしかったですから、わすれました。",
+                    "romaji": "senshuu、shigotogaisogashikattadesukara、wasuremashita。",
+                    "translation": "Because work was busy last week, I forgot.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural non-obligation reply.",
-                    "branch_label": "No pay needed"
+                    "next_turn_id": "t3_card",
+                    "feedback": "Accurate past い-adj + から!",
+                    "branch_label": "Busy work"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、払わなければなりません。",
-                    "kana": "はい、はらわなければなりません。",
-                    "romaji": "hai、harawanakerebanarimasen。",
-                    "translation": "Contradicts 'no cost'.",
+                    "text": "先週、病気でしたが、来ませんでした。",
+                    "kana": "せんしゅう、びょうきでしたが、きませんでした。",
+                    "romaji": "senshuu、byoukideshitaga、kimasendeshita。",
+                    "translation": "Uses contrast が instead of reason から.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 払わなくてもいいです."
+                    "feedback": "Give a reason with から or ので: 病気でしたから."
                   }
                 ]
               },
-              "end_a": {
+              "t3_card": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "分かりました。カードはありますか。",
+                    "kana": "わかりました。かーどはありますか。",
+                    "romaji": "wakarimashita。kaーdohaarimasuka。",
+                    "translation": "Got it. Do you have your library card?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Check if you must show the card to return books:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "返す時も、カードを見せなければなりませんか。",
+                    "kana": "かえすときも、かーどをけんせなければなりませんか。",
+                    "romaji": "kaesutokimo、kaーdookensenakerebanarimasenka。",
+                    "translation": "When returning too, do I have to show my card?",
+                    "quality": "correct",
+                    "next_turn_id": "t4_card_rule",
+                    "feedback": "Exact obligation form 見せる → 見せない → 見せなければなりませんか!",
+                    "branch_label": "Ask card rule"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "すみません、家に忘れましたが、大丈夫ですか。",
+                    "kana": "すみません、いえにわすれましたが、だいじょうぶですか。",
+                    "romaji": "sumimasen、ieniwasuremashitaga、daijoubudesuka。",
+                    "translation": "Sorry, I forgot it at home, is that okay?",
+                    "quality": "correct",
+                    "next_turn_id": "t4_forgot_card",
+                    "feedback": "Natural polite contrast が!",
+                    "branch_label": "Forgot card"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "カードを見せないなければなりません。",
+                    "kana": "かーどをけんせないなければなりません。",
+                    "romaji": "kaーdookensenainakerebanarimasen。",
+                    "translation": "Double negative error.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop い of ない and add ければ: 見せなければなりません."
+                  }
+                ]
+              },
+              "t4_card_rule": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいえ、返す時はカードを見せなくてもいいです。かりる時は使わなければなりません。",
+                    "kana": "いいえ、かえすときはかーどをけんせなくてもいいです。かりるときはしわなければなりません。",
+                    "romaji": "iie、kaesutokihakaーdookensenakutemoiidesu。karirutokihashiwanakerebanarimasen。",
+                    "translation": "No, you don't have to show your card when returning. When borrowing, you must use it."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Acknowledge the rule and ask about lost-book payment:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "分かりました。一冊なくしましたが、お金を払わなければなりませんか。",
+                    "kana": "わかりました。いっさつなくしましたが、おかねをはらわなければなりませんか。",
+                    "romaji": "wakarimashita。issatsunakushimashitaga、okaneoharawanakerebanarimasenka。",
+                    "translation": "Got it. I lost one book, do I have to pay money?",
+                    "quality": "correct",
+                    "next_turn_id": "t5_lost",
+                    "feedback": "Clean contrast が + 払わなければなりませんか!",
+                    "branch_label": "Lost book rule"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "分かりました。紙に名前と住所を書かなければなりませんか。",
+                    "kana": "わかりました。かみになまえとじゅうしょをかかなければなりませんか。",
+                    "romaji": "wakarimashita。kamininamaetojuushookakanakerebanarimasenka。",
+                    "translation": "Got it. Do I have to write my name and address on paper?",
+                    "quality": "correct",
+                    "next_turn_id": "t5_policy",
+                    "feedback": "Polite question using 書く → 書かなければなりませんか!",
+                    "branch_label": "Ask form rule"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "分かりました。カードを見せなければなりませんか。",
+                    "kana": "わかりました。かーどをけんせなければなりませんか。",
+                    "romaji": "wakarimashita。kaーdookensenakerebanarimasenka。",
+                    "translation": "Repeats a question she just answered.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "She already answered about the card. Ask about lost books or writing your name!"
+                  }
+                ]
+              },
+              "t4_forgot_card": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、返すだけですから、見せなくてもいいですよ。",
+                    "kana": "はい、かえすだけですから、けんせなくてもいいですよ。",
+                    "romaji": "hai、kaesudakedesukara、kensenakutemoiidesuyo。",
+                    "translation": "Yes, since you're just returning them, you don't have to show it."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Express relief and ask about next steps:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "よかったです。紙に名前と住所を書かなければなりませんか。",
+                    "kana": "よかったです。かみになまえとじゅうしょをかかなければなりませんか。",
+                    "romaji": "yokattadesu。kamininamaetojuushookakanakerebanarimasenka。",
+                    "translation": "I'm glad. Do I have to write my name and address on paper?",
+                    "quality": "correct",
+                    "next_turn_id": "t5_policy",
+                    "feedback": "Clean 書く → 書かない → 書かなければなりませんか!",
+                    "branch_label": "Ask form rule"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "安心しました。でも、一冊なくしましたが、払わなければなりませんか。",
+                    "kana": "あんこころしました。でも、いっさつなくしましたが、はらわなければなりませんか。",
+                    "romaji": "ankokoroshimashita。demo、issatsunakushimashitaga、harawanakerebanarimasenka。",
+                    "translation": "I'm relieved. I lost one book though; do I have to pay?",
+                    "quality": "correct",
+                    "next_turn_id": "t5_lost",
+                    "feedback": "Clean contrast が + 払わなければなりませんか!",
+                    "branch_label": "Ask lost rule"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、カードを見せないであります。",
+                    "kana": "はい、かーどをけんせないであります。",
+                    "romaji": "hai、kaーdookensenaidearimasu。",
+                    "translation": "Broken grammar.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say よかったです or ask 書かなければなりませんか."
+                  }
+                ]
+              },
+              "t5_lost": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、同じ本を買うか、お金を払わなければなりません。でも、少しきたない時は払わなくてもいいです。",
+                    "kana": "はい、おなじほんをかうか、おかねをはらわなければなりません。でも、すこしきたないときははらわなくてもいいです。",
+                    "romaji": "hai、onajihonokauka、okaneoharawanakerebanarimasen。demo、sukoshikitanaitokihaharawanakutemoiidesu。",
+                    "translation": "Yes, you must buy the same book or pay money. When it's just a little dirty, you don't have to pay."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reassure her or ask when to pay:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "分かりました。これから気をつけます。なくしません。",
+                    "kana": "わかりました。これからきをつけます。なくしません。",
+                    "romaji": "wakarimashita。korekarakiotsukemasu。nakushimasen。",
+                    "translation": "Got it. I'll be careful from now on and won't lose any.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_rules",
+                    "feedback": "Natural polite promise!",
+                    "branch_label": "Be careful"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "分かりました。お金は今日払わなくてもいいですか。",
+                    "kana": "わかりました。おかねはきょうはらわなくてもいいですか。",
+                    "romaji": "wakarimashita。okanehakyouharawanakutemoiidesuka。",
+                    "translation": "Got it. Do I not have to pay today?",
+                    "quality": "correct",
+                    "next_turn_id": "t6_rules",
+                    "feedback": "Exact exemption check 払わなくてもいいですか!",
+                    "branch_label": "Pay later?"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、お金を払わなければ。",
+                    "kana": "はい、おかねをはらわなければ。",
+                    "romaji": "hai、okaneoharawanakereba。",
+                    "translation": "Incomplete sentence.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Complete it cleanly: 払わなければなりません or 今日払わなくてもいいですか."
+                  }
+                ]
+              },
+              "t5_policy": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいえ、書かなくてもいいです。大丈夫ですよ。",
+                    "kana": "いいえ、かかなくてもいいです。だいじょうぶですよ。",
+                    "romaji": "iie、kakanakutemoiidesu。daijoubudesuyo。",
+                    "translation": "No, you don't have to write anything. It's fine."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank her and ask if you may read or study inside:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ありがとうございます。ここで本を読んでもいいですか。",
+                    "kana": "ありがとうございます。ここでほんをよんでもいいですか。",
+                    "romaji": "arigatougozaimasu。kokodehonoyondemoiidesuka。",
+                    "translation": "Thank you. May I read books here?",
+                    "quality": "correct",
+                    "next_turn_id": "t6_rules",
+                    "feedback": "Clean permission question 読んでもいいですか!",
+                    "branch_label": "Ask to read"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "よかったです。二かいで勉強してもいいですか。",
+                    "kana": "よかったです。にかいでべんきょうしてもいいですか。",
+                    "romaji": "yokattadesu。nikaidebenkyoushitemoiidesuka。",
+                    "translation": "I'm glad. May I study on the second floor?",
+                    "quality": "correct",
+                    "next_turn_id": "t6_rules",
+                    "feedback": "Clean floor counter 二かい + permission 〜てもいいですか!",
+                    "branch_label": "Ask to study"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ここで本を読んでませんか。",
+                    "kana": "ここでほんをよんでませんか。",
+                    "romaji": "kokodehonoyondemasenka。",
+                    "translation": "Broken permission pattern.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 〜てもいいですか to ask permission."
+                  }
+                ]
+              },
+              "t6_rules": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、いいですよ。でも、中では大きい声で話さないでください。食べ物も食べてはいけません。",
+                    "kana": "はい、いいですよ。でも、なかではおおきいこえではなさないでください。たべものもたべてはいけません。",
+                    "romaji": "hai、iidesuyo。demo、nakadehaookiikoedehanasanaidekudasai。tabemonomotabetehaikemasen。",
+                    "translation": "Yes, that's fine. Please don't speak loudly inside, and you must not eat food."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask about drinks (water/coffee):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "飲み物も飲んではいけませんか。",
+                    "kana": "のみものものんではいけませんか。",
+                    "romaji": "nomimonomonondehaikemasenka。",
+                    "translation": "Must we not drink beverages either?",
+                    "quality": "correct",
+                    "next_turn_id": "t7_drink",
+                    "feedback": "Clean 飲む → 飲んで + はいけませんか!",
+                    "branch_label": "Ask drink rule"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "水も飲んではいけませんか。",
+                    "kana": "みずものんではいけませんか。",
+                    "romaji": "mizumonondehaikemasenka。",
+                    "translation": "May we not drink water either?",
+                    "quality": "correct",
+                    "next_turn_id": "t7_drink",
+                    "feedback": "Accurate prohibition question!",
+                    "branch_label": "Ask water rule"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "飲み物を飲まないでいいですか。",
+                    "kana": "のみものをのまないでいいですか。",
+                    "romaji": "nomimonoonomanaideiidesuka。",
+                    "translation": "Unnatural phrasing here.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Ask 飲んではいけませんか or 飲んでもいいですか."
+                  }
+                ]
+              },
+              "t7_drink": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "水は大丈夫ですが、コーヒーは飲まないでください。",
+                    "kana": "みずはだいじょうぶですが、こーひーはのまないでください。",
+                    "romaji": "mizuhadaijoubudesuga、koーhiーhanomanaidekudasai。",
+                    "translation": "Water is fine, but please don't drink coffee."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Acknowledge clearly and decide whether to borrow a new book:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "分かりました。新しい本を一冊かりたいです。",
+                    "kana": "わかりました。あたらしいほんをいっさつかりたいです。",
+                    "romaji": "wakarimashita。atarashiihonoissatsukaritaidesu。",
+                    "translation": "Got it. I'd like to borrow one new book.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_borrow",
+                    "feedback": "Clean counter 一冊 + 〜たいです!",
+                    "branch_label": "Borrow 1 book"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、水だけ飲みます。今日は本をかりなくてもいいです。",
+                    "kana": "はい、みずだけのみます。きょうはほんをかりなくてもいいです。",
+                    "romaji": "hai、mizudakenomimasu。kyouhahonokarinakutemoiidesu。",
+                    "translation": "Yes, I'll only drink water. I don't need to borrow a book today.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_no_borrow",
+                    "feedback": "Natural だけ + 〜なくてもいいです!",
+                    "branch_label": "Skip borrowing"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、コーヒーを飲まなければなりません。",
+                    "kana": "はい、こーひーをのまなければなりません。",
+                    "romaji": "hai、koーhiーonomanakerebanarimasen。",
+                    "translation": "Contradicts the rule!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "She said コーヒーは飲まないでください (please don't drink coffee)."
+                  }
+                ]
+              },
+              "t8_borrow": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですよ！二週間までですよ。",
+                    "kana": "いいですよ！にしゅうかんまでですよ。",
+                    "romaji": "iidesuyo！nishuukanmadedesuyo。",
+                    "translation": "Sure! You can borrow it for up to two weeks."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm the due date rule:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "二週間後に返さなければなりませんね。分かりました。",
+                    "kana": "にしゅうかんあとにかえさなければなりませんね。わかりました。",
+                    "romaji": "nishuukanatonikaesanakerebanarimasenne。wakarimashita。",
+                    "translation": "I must return it after two weeks, right? Got it.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_contact",
+                    "feedback": "Clean 返す → 返さない → 返さなければなりません!",
+                    "branch_label": "Confirm 2 weeks"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、遅れません。カードを見せます。",
+                    "kana": "はい、おそれません。かーどをみせます。",
+                    "romaji": "hai、osoremasen。kaーdoomisemasu。",
+                    "translation": "Yes, I won't be late. Here is my card.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_contact",
+                    "feedback": "Polite commitment using 遅れません!",
+                    "branch_label": "Won't be late"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、二週間後に返さなくてもいいです。",
+                    "kana": "はい、にしゅうかんあとにかえさなくてもいいです。",
+                    "romaji": "hai、nishuukanatonikaesanakutemoiidesu。",
+                    "translation": "Misunderstands the due date.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Books must be returned within two weeks: 返さなければなりません."
+                  }
+                ]
+              },
+              "t8_no_borrow": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか。忘れ物をしないでくださいね。",
+                    "kana": "そうですか。ぼうれものをしないでくださいね。",
+                    "romaji": "soudesuka。bouremonooshinaidekudasaine。",
+                    "translation": "I see. Please don't forget any belongings."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank her and say you checked your bag:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、全部鞄の中にあります。ありがとうございます。",
+                    "kana": "はい、ぜんぶかばんのなかにあります。ありがとうございます。",
+                    "romaji": "hai、zenbukabannonakaniarimasu。arigatougozaimasu。",
+                    "translation": "Yes, everything is in my bag. Thank you.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_contact",
+                    "feedback": "Natural, polite confirmation!",
+                    "branch_label": "Checked bag"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "心配しないでください。傘も持っています。",
+                    "kana": "しんぱいしないでください。かさももっています。",
+                    "romaji": "shinpaishinaidekudasai。kasamomotteimasu。",
+                    "translation": "Don't worry. I have my umbrella too.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_contact",
+                    "feedback": "Clean 〜ないでください!",
+                    "branch_label": "Have umbrella"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、鞄を忘れなければなりません。",
+                    "kana": "はい、かばんをわすれなければなりません。",
+                    "romaji": "hai、kabanowasurenakerebanarimasen。",
+                    "translation": "Says you must forget your bag.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 忘れません or 持っています."
+                  }
+                ]
+              },
+              "t9_contact": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "質問がありますから、メールか電話でれんらくしてください。",
+                    "kana": "しつもんがありますから、めーるかでんわでれんらくしてください。",
+                    "romaji": "shitsumongaarimasukara、meーrukadenwaderenrakushitekudasai。",
+                    "translation": "If you have questions, please contact us by email or phone."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank her and ask the closing hours:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ありがとうございます。今日は何時まで開いていますか。",
+                    "kana": "ありがとうございます。きょうはなんじまであいていますか。",
+                    "romaji": "arigatougozaimasu。kyouhananjimadeaiteimasuka。",
+                    "translation": "Thank you. Until what time is it open today?",
+                    "quality": "correct",
+                    "next_turn_id": "t10_close_a",
+                    "feedback": "Clean まで + 開いています!",
+                    "branch_label": "Ask closing time"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます。また来週来ます。",
+                    "kana": "ありがとうございます。またらいしゅうきます。",
+                    "romaji": "arigatougozaimasu。mataraishuukimasu。",
+                    "translation": "Thank you. I'll come again next week.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_close_b",
+                    "feedback": "Natural closing statement!",
+                    "branch_label": "Come next week"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ありがとうございます。何時で開いていますか。",
+                    "kana": "ありがとうございます。なんじであいていますか。",
+                    "romaji": "arigatougozaimasu。nanjideaiteimasuka。",
+                    "translation": "Uses で instead of まで.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "For 'until what time', use まで: 何時まで."
+                  }
+                ]
+              },
+              "t10_close_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今日は午後八時まで開いています。",
+                    "kana": "きょうはごごはちじまであいています。",
+                    "romaji": "kyouhagogohachijimadeaiteimasu。",
+                    "translation": "Today we are open until 8:00 PM."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say goodbye warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "分かりました。ありがとうございます。しつれいします。",
+                    "kana": "わかりました。ありがとうございます。しつれいします。",
+                    "romaji": "wakarimashita。arigatougozaimasu。shitsureishimasu。",
+                    "translation": "Got it. Thank you. Excuse me.",
+                    "quality": "correct",
+                    "next_turn_id": "end_borrowed",
+                    "feedback": "Textbook-perfect polite Japanese closing!",
+                    "branch_label": "Polite goodbye"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "八時までですね。急がなくてもいいですから、ゆっくり読みます。",
+                    "kana": "はちじまでですね。いそがなくてもいいですから、ゆっくりよみます。",
+                    "romaji": "hachijimadedesune。isoganakutemoiidesukara、yukkuriyomimasu。",
+                    "translation": "Until 8:00, right? I don't have to rush, so I'll read slowly.",
+                    "quality": "correct",
+                    "next_turn_id": "end_borrowed",
+                    "feedback": "Great reuse of 〜なくてもいいです!",
+                    "branch_label": "Read slowly"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "八時までに帰らないでください。",
+                    "kana": "はちじまでにかえらないでください。",
+                    "romaji": "hachijimadenikaeranaidekudasai。",
+                    "translation": "Tells staff not to leave.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep it polite about yourself: ありがとうございます."
+                  }
+                ]
+              },
+              "t10_close_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、待っています！お気をつけて。",
+                    "kana": "はい、まっています！おきをつけて。",
+                    "romaji": "hai、matteimasu！okiotsukete。",
+                    "translation": "Yes, we'll be waiting for you! Take care."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say thank you and goodbye:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ありがとうございます。",
+                    "kana": "はい、ありがとうございます。",
+                    "romaji": "hai、arigatougozaimasu。",
+                    "translation": "Yes, thank you.",
+                    "quality": "correct",
+                    "next_turn_id": "end_returned",
+                    "feedback": "Simple and polite.",
+                    "branch_label": "Warm thanks"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "さようなら。今日は本当にありがとうございました。",
+                    "kana": "さようなら。きょうはほんとうにありがとうございました。",
+                    "romaji": "sayounara。kyouhahontouniarigatougozaimashita。",
+                    "translation": "Goodbye. Thank you very much for today.",
+                    "quality": "correct",
+                    "next_turn_id": "end_returned",
+                    "feedback": "Warm, respectful sign-off!",
+                    "branch_label": "Full polite"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、来ません。",
+                    "kana": "いいえ、きません。",
+                    "romaji": "iie、kimasen。",
+                    "translation": "Contradicts saying you'll come next week.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep it polite: ありがとうございます!"
+                  }
+                ]
+              },
+              "end_borrowed": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、どうぞゆっくり！",
+                    "kana": "はい、どうぞゆっくり！",
+                    "romaji": "hai、douzoyukkuri！",
+                    "translation": "Yes, please enjoy your time!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You contrasted must / must not / don't have to cleanly!"
+                "end_summary": "You handled library rules, counters, and borrowing obligations cleanly!"
               },
-              "end_b": {
+              "end_returned": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました！",
-                    "kana": "わかりました！",
-                    "romaji": "wakarimashita！",
-                    "translation": "Got it!"
+                    "text": "さようなら！",
+                    "kana": "さようなら！",
+                    "romaji": "sayounara！",
+                    "translation": "Goodbye!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Crisp deadline reminder chat!"
+                "end_summary": "Smooth library return and rules conversation!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Yuki asks if she has to return the library book today.",
+          "grammar_explanation": "You visit the library counter to return overdue books, check lost-book payment rules, and borrow something new.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -872,7 +3034,7 @@
     {
       "lesson_id": "LES-N5-65-L5",
       "lesson_number": 5,
-      "title": "Polite Contrast with が",
+      "title": "Declining & Rescheduling Dinner",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -881,11 +3043,11 @@
         {
           "screen_id": "SCR-N5-65-L5-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Polite Contrast with が",
+          "prompt": "Declining & Rescheduling Dinner",
           "conversation_chat": {
             "chat_id": "CHAT-N5-65-05",
-            "topic": "Polite Contrast with が",
-            "scenario": "Tom invites you to dinner, and you explain politely with が.",
+            "topic": "Declining & Rescheduling Dinner",
+            "scenario": "Tom invites you to dinner tonight, so you politely decline with が/から/ので and reschedule for a better day.",
             "partner_name": "Tom",
             "partner_avatar": "T",
             "partner_role": "Friend",
@@ -895,174 +3057,644 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "今日、レストランへ行きますか。",
-                    "kana": "きょう、れすとらんへいきますか。",
-                    "romaji": "kyou、resutoranheikimasuka。",
-                    "translation": "Will you go to the restaurant today?"
+                    "text": "今日、夜ご飯を食べにレストランへ行きませんか。",
+                    "kana": "きょう、よるごはんをしょくべにれすとらんへいきませんか。",
+                    "romaji": "kyou、yorugohanoshokubeniresutoranheikimasenka。",
+                    "translation": "Do you want to go to a restaurant for dinner tonight?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Accept politely, or give a gentle contrast using が:",
+                "prompt": "Politely decline tonight using contrast が or から:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "行きたいですが、今日は仕事があります。",
-                    "kana": "いきたいですが、きょうはしごとがあります。",
-                    "romaji": "ikitaidesuga、kyouhashigotogaarimasu。",
-                    "translation": "I want to go, but I have work today.",
+                    "text": "行きたいですが、今日は仕事がたくさんあります。",
+                    "kana": "いきたいですが、きょうはしごとがたくさんあります。",
+                    "romaji": "ikitaidesuga、kyouhashigotogatakusanarimasu。",
+                    "translation": "I want to go, but I have a lot of work today.",
                     "quality": "correct",
-                    "next_turn_id": "t2_busy",
-                    "feedback": "Polite clause connector が softens declining!",
-                    "branch_label": "Contrast が"
+                    "next_turn_id": "t2_work",
+                    "feedback": "Classic polite refusal pattern: [wish] ですが、[reason]!",
+                    "branch_label": "Work (が)"
                   },
                   {
                     "id": "o2",
-                    "text": "すみません、宿題があるので、行きません。",
-                    "kana": "すみません、しゅくだいがあるので、いきません。",
-                    "romaji": "sumimasen、shukudaigaarunode、ikimasen。",
-                    "translation": "Sorry, I have homework so I won't go (uses ので without softening).",
-                    "quality": "wrong",
-                    "next_turn_id": null,
-                    "feedback": "Here try using polite contrast が: 行きたいですが、仕事があります / 忙しいですが、行きます."
+                    "text": "すみません、少しかぜですから、今日は家で休みます。",
+                    "kana": "すみません、すこしかぜですから、きょうはいえでやすみます。",
+                    "romaji": "sumimasen、sukoshikazedesukara、kyouhaiedeyasumimasu。",
+                    "translation": "Sorry, because I have a slight cold, I'll rest at home today.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_sick",
+                    "feedback": "Clean polite reason から + plan!",
+                    "branch_label": "Cold (から)"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、少し忙しいですが、行きます。",
-                    "kana": "はい、すこしいそがしいですが、いきます。",
-                    "romaji": "hai、sukoshiisogashiidesuga、ikimasu。",
-                    "translation": "Yes, I'm a bit busy, but I'll go.",
-                    "quality": "correct",
-                    "next_turn_id": "t2_go",
-                    "feedback": "Nice natural contrast with が.",
-                    "branch_label": "Busy but yes"
+                    "text": "すみません、頭が痛いから、行きません。",
+                    "kana": "すみません、あたまがいたいから、いきません。",
+                    "romaji": "sumimasen、atamagaitaikara、ikimasen。",
+                    "translation": "Blunt refusal.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Soften refusals politely with 行きたいですが or 今日は家で休みます."
                   }
                 ]
               },
-              "t2_busy": {
+              "t2_work": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。明日は？",
-                    "kana": "ああ、そうですか。あしたは？",
-                    "romaji": "aa、soudesuka。ashitaha？",
-                    "translation": "Oh, I see. What about tomorrow?"
+                    "text": "そうですか。何時まで働かなければなりませんか。",
+                    "kana": "そうですか。なんじまではたらかなければなりませんか。",
+                    "romaji": "soudesuka。nanjimadehatarakanakerebanarimasenka。",
+                    "translation": "I see. Until what time do you have to work?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Accept tomorrow:",
+                "prompt": "Say until 9:00 PM or 8:00 PM:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、明日は大丈夫です。",
-                    "kana": "はい、あしたはだいじょうぶです。",
-                    "romaji": "hai、ashitahadaijoubudesu。",
-                    "translation": "Yes, tomorrow is fine.",
+                    "text": "午後九時まで働かなければなりません。",
+                    "kana": "ごごくじまではたらかなければなりません。",
+                    "romaji": "gogokujimadehatarakanakerebanarimasen。",
+                    "translation": "I have to work until 9:00 PM.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Natural, polite reply.",
-                    "branch_label": "Accept"
+                    "next_turn_id": "t3_check",
+                    "feedback": "Exact 働く → 働かない → 働かなければなりません!",
+                    "branch_label": "Until 9 PM"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、明日は急がなくてもいいですから、行きます。",
-                    "kana": "はい、あしたはいそがなくてもいいですから、いきます。",
-                    "romaji": "hai、ashitahaisoganakutemoiidesukara、ikimasu。",
-                    "translation": "Yes, tomorrow I don't have to rush, so I'll go.",
+                    "text": "八時ごろまでですが、とてもつかれました。",
+                    "kana": "はちじごろまでですが、とてもつかれました。",
+                    "romaji": "hachijigoromadedesuga、totemotsukaremashita。",
+                    "translation": "Until around 8:00, and I'm very tired.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural reason + acceptance.",
-                    "branch_label": "With から"
+                    "next_turn_id": "t3_check",
+                    "feedback": "Natural contrast が + past つかれました!",
+                    "branch_label": "Until 8 PM"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、明日は行きません。",
-                    "kana": "はい、あしたはいきません。",
-                    "romaji": "hai、ashitahaikimasen。",
-                    "translation": "Contradicts accepting.",
+                    "text": "九時まで働きなければなりません。",
+                    "kana": "くじまでどうきなければなりません。",
+                    "romaji": "kujimadedoukinakerebanarimasen。",
+                    "translation": "Uses ます stem before なければ.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use affirmative 行きます / 大丈夫です."
+                    "feedback": "Shift き to か: 働かなければなりません."
                   }
                 ]
               },
-              "t2_go": {
+              "t2_sick": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "よかった！何時に会いますか。",
-                    "kana": "よかった！なんじにあいますか。",
-                    "romaji": "yokatta！nanjiniaimasuka。",
-                    "translation": "Great! What time shall we meet?"
+                    "text": "ええ、大丈夫ですか。もう薬を飲みましたか。",
+                    "kana": "ええ、だいじょうぶですか。もうくすりをのみましたか。",
+                    "romaji": "ee、daijoubudesuka。moukusurionomimashitaka。",
+                    "translation": "Oh no, are you okay? Did you take medicine already?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Suggest 7:00 PM:",
+                "prompt": "Answer about medicine and resting:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "午後七時に会います。",
-                    "kana": "ごごしちじにあいます。",
-                    "romaji": "gogoshichijiniaimasu。",
-                    "translation": "Let's meet at 7:00 PM.",
+                    "text": "はい、飲みましたから、心配しないでください。",
+                    "kana": "はい、のみましたから、しんぱいしないでください。",
+                    "romaji": "hai、nomimashitakara、shinpaishinaidekudasai。",
+                    "translation": "Yes, I took it, so please don't worry.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean clock time に.",
+                    "next_turn_id": "t3_check",
+                    "feedback": "Clean reason から + 心配しないでください!",
+                    "branch_label": "Took medicine"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "まだですが、これから飲んで寝ます。",
+                    "kana": "まだですが、これからのんでねます。",
+                    "romaji": "madadesuga、korekaranondenemasu。",
+                    "translation": "Not yet, though I'll take it now and sleep.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_check",
+                    "feedback": "Natural contrast が + て-form chaining!",
+                    "branch_label": "Take it soon"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、飲まないでください。",
+                    "kana": "はい、のまないでください。",
+                    "romaji": "hai、nomanaidekudasai。",
+                    "translation": "Tells Tom not to take medicine.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Reply about yourself: 飲みましたから、心配しないでください."
+                  }
+                ]
+              },
+              "t3_check": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "むりしないでくださいね。明日はどうですか。明日は急がなくてもいいですか。",
+                    "kana": "むりしないでくださいね。あしたはどうですか。あしたはいそがなくてもいいですか。",
+                    "romaji": "murishinaidekudasaine。ashitahadoudesuka。ashitahaisoganakutemoiidesuka。",
+                    "translation": "Please don't overdo it. How about tomorrow? Don't you have to rush tomorrow?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Respond about tomorrow (accept or suggest the weekend):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、明日は大丈夫です。急がなくてもいいです。",
+                    "kana": "はい、あしたはだいじょうぶです。いそがなくてもいいです。",
+                    "romaji": "hai、ashitahadaijoubudesu。isoganakutemoiidesu。",
+                    "translation": "Yes, tomorrow is fine. I don't have to rush.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_tomorrow",
+                    "feedback": "Natural echo of 〜なくてもいいです!",
+                    "branch_label": "Accept tomorrow"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "明日も忙しいですが、土曜日はどうですか。",
+                    "kana": "あしたもいそがしいですが、どようびはどうですか。",
+                    "romaji": "ashitamoisogashiidesuga、doyoubihadoudesuka。",
+                    "translation": "Tomorrow is busy too, though how about Saturday?",
+                    "quality": "correct",
+                    "next_turn_id": "t4_sat",
+                    "feedback": "Very natural Japanese rescheduling with が!",
+                    "branch_label": "Suggest Saturday"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、明日は急がなければなりません。",
+                    "kana": "はい、あしたはいそがなければなりません。",
+                    "romaji": "hai、ashitahaisoganakerebanarimasen。",
+                    "translation": "Contradicts saying tomorrow is relaxed.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say 大丈夫です or suggest another day with が."
+                  }
+                ]
+              },
+              "t4_tomorrow": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかった！何を食べたいですか。カレーですか、ラーメンですか。",
+                    "kana": "よかった！なにをたべたいですか。かれーですか、らーめんですか。",
+                    "romaji": "yokatta！naniotabetaidesuka。kareーdesuka、raーmendesuka。",
+                    "translation": "Great! What do you want to eat? Curry or ramen?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Pick what you want to eat and give a reason:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ラーメンがいいです。大好きですから。",
+                    "kana": "らーめんがいいです。だいすきですから。",
+                    "romaji": "raーmengaiidesu。daisukidesukara。",
+                    "translation": "Ramen sounds good, because I love it.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_place",
+                    "feedback": "Clean preference + reason から!",
+                    "branch_label": "Ramen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "カレーがいいですが、あまり高くない店がいいです。",
+                    "kana": "かれーがいいですが、あまりたかくないみせがいいです。",
+                    "romaji": "kareーgaiidesuga、amaritakakunaimisegaiidesu。",
+                    "translation": "Curry sounds good, though a shop that isn't too expensive is best.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_place",
+                    "feedback": "Nice contrast が + negative い-adj 高くない!",
+                    "branch_label": "Curry (budget)"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ラーメンを食べないたいです。",
+                    "kana": "らーめんをたべないたいです。",
+                    "romaji": "raーmenotabenaitaidesu。",
+                    "translation": "Incorrect negative with たい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use affirmative 食べたいです or ラーメンがいいです."
+                  }
+                ]
+              },
+              "t4_sat": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "土曜日は大丈夫です！私も休みですから、ゆっくり話しますね。",
+                    "kana": "どようびはだいじょうぶです！わたしもやすみですから、ゆっくりはなしますね。",
+                    "romaji": "doyoubihadaijoubudesu！watashimoyasumidesukara、yukkurihanashimasune。",
+                    "translation": "Saturday works! I'm off too, so we can talk without rushing."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Agree and suggest a type of food:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいですね！魚と野菜の美味しい店はどうですか。",
+                    "kana": "いいですね！さかなとやさいのおいしいみせはどうですか。",
+                    "romaji": "iidesune！sakanatoyasainooishiimisehadoudesuka。",
+                    "translation": "Nice! How about a delicious fish and vegetable restaurant?",
+                    "quality": "correct",
+                    "next_turn_id": "t5_place",
+                    "feedback": "Natural noun modification!",
+                    "branch_label": "Fish & veg"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいですね！カレーかラーメンがいいです。",
+                    "kana": "いいですね！かれーからーめんがいいです。",
+                    "romaji": "iidesune！kareーkaraーmengaiidesu。",
+                    "translation": "Nice! Curry or ramen would be great.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_place",
+                    "feedback": "Clean alternative particle か!",
+                    "branch_label": "Curry or ramen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、土曜日に行きたいです。",
+                    "kana": "いいえ、どようびにいきたいです。",
+                    "romaji": "iie、doyoubiniikitaidesu。",
+                    "translation": "Contradicts いいえ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Agree enthusiastically with いいですね!"
+                  }
+                ]
+              },
+              "t5_place": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！駅の近くの店がいいですか。静かな店がいいですか。",
+                    "kana": "いいですね！えきのちかくのみせがいいですか。しずかなみせがいいですか。",
+                    "romaji": "iidesune！ekinochikakunomisegaiidesuka。shizukanamisegaiidesuka。",
+                    "translation": "Sounds good! Do you prefer a place near the station or a quiet place?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer your preference with ので or から:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "歩きたくないので、駅の近くの店がいいです。",
+                    "kana": "ほきたくないので、えきのちかくのみせがいいです。",
+                    "romaji": "hokitakunainode、ekinochikakunomisegaiidesu。",
+                    "translation": "I don't want to walk, so near the station is good.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_reserve",
+                    "feedback": "Clean たい negative: 歩きたくない + ので!",
+                    "branch_label": "Near station"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ゆっくり話したいですから、静かな店がいいです。",
+                    "kana": "ゆっくりはなしたいですから、しずかなみせがいいです。",
+                    "romaji": "yukkurihanashitaidesukara、shizukanamisegaiidesu。",
+                    "translation": "I want to talk calmly, so a quiet place is good.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_reserve",
+                    "feedback": "Natural な-adj 静かな + から!",
+                    "branch_label": "Quiet place"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "静かい店がいいです。",
+                    "kana": "しずかいみせがいいです。",
+                    "romaji": "shizukaimisegaiidesu。",
+                    "translation": "Treats 静か as an い-adjective.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "静か is a な-adjective: 静かな店."
+                  }
+                ]
+              },
+              "t6_reserve": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "分かりました。じゃあ、私が電話します。",
+                    "kana": "わかりました。じゃあ、わたしがでんはなします。",
+                    "romaji": "wakarimashita。jaa、watashigadenhanashimasu。",
+                    "translation": "Got it. I'll call them then."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask whether you need to pay by cash or card there:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "あそこはお金で払わなければなりませんか。",
+                    "kana": "あそこはおかねではらわなければなりませんか。",
+                    "romaji": "asokohaokanedeharawanakerebanarimasenka。",
+                    "translation": "Do we have to pay in cash there?",
+                    "quality": "correct",
+                    "next_turn_id": "t7_pay",
+                    "feedback": "Clean Godan う → わ: 払わなければなりませんか!",
+                    "branch_label": "Ask cash rule"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "カードで払ってもいいですか。",
+                    "kana": "かーどではらってもいいですか。",
+                    "romaji": "kaーdodeharattemoiidesuka。",
+                    "translation": "May we pay by card?",
+                    "quality": "correct",
+                    "next_turn_id": "t7_pay",
+                    "feedback": "Clean permission question 〜てもいいですか!",
+                    "branch_label": "Ask card rule"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "お金で払あなければなりませんか。",
+                    "kana": "おかねではらあなければなりませんか。",
+                    "romaji": "okanedeharaanakerebanarimasenka。",
+                    "translation": "Wrong vowel shift.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "う shifts to わ (not あ): 払わなければなりませんか."
+                  }
+                ]
+              },
+              "t7_pay": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいえ、カードで払ってもいいですから、心配しないでください。",
+                    "kana": "いいえ、かーどではらってもいいですから、しんぱいしないでください。",
+                    "romaji": "iie、kaーdodeharattemoiidesukara、shinpaishinaidekudasai。",
+                    "translation": "No, paying by card is fine too, so don't worry."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Check the meeting time:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "何時に会いますか。午後七時はどうですか。",
+                    "kana": "なんじにあいますか。ごごしちじはどうですか。",
+                    "romaji": "nanjiniaimasuka。gogoshichijihadoudesuka。",
+                    "translation": "What time shall we meet? How about 7:00 PM?",
+                    "quality": "correct",
+                    "next_turn_id": "t8_time",
+                    "feedback": "Exact clock-time に!",
                     "branch_label": "7:00 PM"
                   },
                   {
                     "id": "o2",
-                    "text": "七時で大丈夫です。",
-                    "kana": "しちじでだいじょうぶです。",
-                    "romaji": "shichijidedaijoubudesu。",
-                    "translation": "7:00 works for me.",
+                    "text": "少し早いですが、六時半はどうですか。",
+                    "kana": "すこしはやいですが、ろくじはんはどうですか。",
+                    "romaji": "sukoshihayaidesuga、rokujihanhadoudesuka。",
+                    "translation": "A bit early, though how about 6:30?",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural casual-polite scheduling.",
-                    "branch_label": "Flexible"
+                    "next_turn_id": "t8_time",
+                    "feedback": "Natural polite contrast が + 半!",
+                    "branch_label": "6:30 PM"
                   },
                   {
                     "id": "o3",
-                    "text": "七時に会いません。",
-                    "kana": "しちじにあいません。",
-                    "romaji": "shichijiniaimasen。",
-                    "translation": "Says you won't meet.",
+                    "text": "午後七時で会いますか。",
+                    "kana": "ごごしちじであいますか。",
+                    "romaji": "gogoshichijideaimasuka。",
+                    "translation": "Uses で instead of に with clock time.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use affirmative 会います."
+                    "feedback": "Clock times always take に: 七時に."
                   }
                 ]
               },
-              "end_a": {
+              "t8_time": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "いいですね！その時間に駅の前で会いますね。",
+                    "kana": "いいですね！そのじかんにえきのまえであいますね。",
+                    "romaji": "iidesune！sonojikanniekinomaedeaimasune。",
+                    "translation": "Sounds great! I'll meet you in front of the station then."
                   }
                 ],
-                "is_end": true,
-                "end_summary": "You nailed polite excuses using が, から, and ので!"
+                "is_end": false,
+                "prompt": "Add a friendly reminder not to be late or forget items:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい！遅れないでくださいね。",
+                    "kana": "はい！おくれないでくださいね。",
+                    "romaji": "hai！okurenaidekudasaine。",
+                    "translation": "Yes! Please don't be late, okay?",
+                    "quality": "correct",
+                    "next_turn_id": "t9_remind",
+                    "feedback": "Clean Ichidan 遅れる → 遅れないでください!",
+                    "branch_label": "Don't be late"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい！スマホを忘れないでください。",
+                    "kana": "はい！すまほをわすれないでください。",
+                    "romaji": "hai！sumahoowasurenaidekudasai。",
+                    "translation": "Yes! Don't forget your phone.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_remind",
+                    "feedback": "Natural friendly reminder!",
+                    "branch_label": "Phone reminder"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、遅れらないでください。",
+                    "kana": "はい、おそれらないでください。",
+                    "romaji": "hai、osoreranaidekudasai。",
+                    "translation": "Wrong conjugation of 遅れる.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "遅れる is Ichidan: 遅れないでください."
+                  }
+                ]
               },
-              "end_b": {
+              "t9_remind": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "いいですね！",
-                    "kana": "いいですね！",
-                    "romaji": "iidesune！",
-                    "translation": "Nice!"
+                    "text": "ははは、大丈夫です。今日は遅くまで働かないで、早く帰ってくださいね。",
+                    "kana": "ははは、だいじょうぶです。きょうはおそくまではたらかないで、はやくかえってくださいね。",
+                    "romaji": "hahaha、daijoubudesu。kyouhaosokumadehatarakanaide、hayakukaettekudasaine。",
+                    "translation": "Hahaha, I'll be fine. Don't work late today, go home early, okay?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank Tom and tell him you'll stay in touch:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ありがとうございます。またれんらくします。",
+                    "kana": "ありがとうございます。またれんらくします。",
+                    "romaji": "arigatougozaimasu。matarenrakushimasu。",
+                    "translation": "Thank you. I'll message you again.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_close_a",
+                    "feedback": "Polite gratitude!",
+                    "branch_label": "Stay in touch"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、仕事が早く終わりますから、すぐ帰ります。",
+                    "kana": "はい、しごとがはやくおわりますから、すぐかえります。",
+                    "romaji": "hai、shigotogahayakuowarimasukara、sugukaerimasu。",
+                    "translation": "Yes, work will finish early, so I'll go home soon.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_close_b",
+                    "feedback": "Clean reason から + plan!",
+                    "branch_label": "Go home soon"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、早く帰らないでください。",
+                    "kana": "はい、はやくかえらないでください。",
+                    "romaji": "hai、hayakukaeranaidekudasai。",
+                    "translation": "Tells Tom not to go home early.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Reply about your own plan: 帰ります / ありがとうございます."
+                  }
+                ]
+              },
+              "t10_close_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい！またれんらくしてくださいね。",
+                    "kana": "はい！またれんらくしてくださいね。",
+                    "romaji": "hai！matarenrakushitekudasaine。",
+                    "translation": "Yes! Let me know anytime."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close the chat warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "分かりました。ありがとうございます！",
+                    "kana": "わかりました。ありがとうございます！",
+                    "romaji": "wakarimashita。arigatougozaimasu！",
+                    "translation": "Got it. Thank you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_tomorrow",
+                    "feedback": "Clean closing!",
+                    "branch_label": "Warm thanks"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、楽しみにしています。",
+                    "kana": "はい、らくしみにしています。",
+                    "romaji": "hai、rakushiminishiteimasu。",
+                    "translation": "Yes, I'm looking forward to it.",
+                    "quality": "correct",
+                    "next_turn_id": "end_tomorrow",
+                    "feedback": "Natural friendly sign-off!",
+                    "branch_label": "Looking forward"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、行きません。",
+                    "kana": "いいえ、いきません。",
+                    "romaji": "iie、ikimasen。",
+                    "translation": "Cancels the rescheduled dinner.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep it warm: ありがとうございます!"
+                  }
+                ]
+              },
+              "t10_close_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですよ！じゃあ、ゆっくり休んでくださいね。",
+                    "kana": "いいですよ！じゃあ、ゆっくりやすんでくださいね。",
+                    "romaji": "iidesuyo！jaa、yukkuriyasundekudasaine。",
+                    "translation": "Sounds good! Rest well tonight then."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say goodbye warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ありがとうございます。おやすみなさい。",
+                    "kana": "はい、ありがとうございます。おやすみなさい。",
+                    "romaji": "hai、arigatougozaimasu。oyasuminasai。",
+                    "translation": "Yes, thank you. Good night.",
+                    "quality": "correct",
+                    "next_turn_id": "end_weekend",
+                    "feedback": "Natural polite wrap-up!",
+                    "branch_label": "Good night"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "トムさんも元気でいてください。ありがとうございます。",
+                    "kana": "とむさんもげんきでいてください。ありがとうございます。",
+                    "romaji": "tomusanmogenkideitekudasai。arigatougozaimasu。",
+                    "translation": "You stay healthy too, Tom. Thanks.",
+                    "quality": "correct",
+                    "next_turn_id": "end_weekend",
+                    "feedback": "Warm friend-to-friend closing!",
+                    "branch_label": "Stay well"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、休みません。",
+                    "kana": "はい、やすみません。",
+                    "romaji": "hai、yasumimasen。",
+                    "translation": "Refuses to rest.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say ありがとうございます / おやすみなさい."
+                  }
+                ]
+              },
+              "end_tomorrow": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "じゃあ、またね！",
+                    "kana": "じゃあ、またね！",
+                    "romaji": "jaa、matane！",
+                    "translation": "See you soon!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Batch 13 complete — plain negative, obligation & reasons mastered!"
+                "end_summary": "You politely declined and rescheduled using が, から, ので, and obligation forms!"
+              },
+              "end_weekend": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、またこんど！",
+                    "kana": "はい、またこんど！",
+                    "romaji": "hai、matakondo！",
+                    "translation": "Yes, see you next time!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Lab 65 complete — plain negative, obligations & reasons mastered!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Tom invites you to dinner, and you explain politely with が.",
+          "grammar_explanation": "Tom invites you to dinner tonight, so you politely decline with が/から/ので and reschedule for a better day.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {

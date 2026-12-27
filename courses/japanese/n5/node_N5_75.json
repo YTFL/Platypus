@@ -27,7 +27,7 @@
     "N5-NODE-74"
   ],
   "pacing": {
-    "pedagogical_focus": "Capstone: 5 branching chats synthesizing all of JLPT N5 (Nodes 01-74) including た-form, experience, 〜たり〜たり, comparisons, invitations, and giving/receiving.",
+    "pedagogical_focus": "Capstone: 5 extended 11-12 turn branching chats synthesizing all of JLPT N5 (Nodes 01-74) including た-form, experience, 〜たり〜たり, comparisons, invitations, and giving/receiving.",
     "estimated_completion_minutes": 20,
     "base_xp_reward": 200,
     "mastery_threshold_reps": 15,
@@ -43,8 +43,8 @@
     "rule_id": "GR-N5-75",
     "name": "Conversation Lab: Full N5 Real-World Fluency",
     "syntax_pattern": "[V-た] ことがある / [V-た] り〜たり / より・一番 / 〜ませんか・ましょう / あげる・くれる・もらう",
-    "explanation": "Zero new vocabulary or kanji. 5 branching capstone chats strictly limited to Nodes 01-74.",
-    "particle_mechanics": "Full integration of all N5 particles, verb forms, adjective tenses, and polite discourse."
+    "explanation": "Zero new vocabulary or kanji. 5 extended single-topic capstone chats strictly limited to Nodes 01-74.",
+    "particle_mechanics": "Full integration of all N5 particles, verb forms, adjective tenses, directionality, and polite discourse across sustained conversations."
   },
   "core_vocabulary": [],
   "unlocked_kanji_variants": [],
@@ -60,7 +60,7 @@
     {
       "lesson_id": "LES-N5-75-L1",
       "lesson_number": 1,
-      "title": "Travel Experiences",
+      "title": "Travel Experiences & Weekend Recaps",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -69,11 +69,11 @@
         {
           "screen_id": "SCR-N5-75-L1-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Travel Experiences",
+          "prompt": "Travel Experiences & Weekend Recaps",
           "conversation_chat": {
             "chat_id": "CHAT-N5-75-01",
-            "topic": "Travel Experiences",
-            "scenario": "Maria asks if you've ever climbed Mt. Fuji or been to Japan.",
+            "topic": "Travel Experiences & Weekend Recaps",
+            "scenario": "Maria and you catch up on Mt. Fuji, hot springs, weekend 〜たり〜たり activities, and favorite travel spots.",
             "partner_name": "Maria",
             "partner_avatar": "M",
             "partner_role": "Friend",
@@ -83,10 +83,10 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "富士山に登ったことがありますか。",
-                    "kana": "ふじさんにのぼったことがありますか。",
-                    "romaji": "fujisanninobottakotogaarimasuka。",
-                    "translation": "Have you ever climbed Mt. Fuji?"
+                    "text": "こんにちは！富士山に登ったことがありますか。",
+                    "kana": "こんにちは！ふじさんにのぼったことがありますか。",
+                    "romaji": "konnichiha！fujisanninobottakotogaarimasuka。",
+                    "translation": "Hello! Have you ever climbed Mt. Fuji?"
                   }
                 ],
                 "is_end": false,
@@ -99,9 +99,9 @@
                     "romaji": "hai、ichidonobottakotogaarimasu。",
                     "translation": "Yes, I've climbed it once.",
                     "quality": "correct",
-                    "next_turn_id": "t2_yes",
+                    "next_turn_id": "t2_fuji",
                     "feedback": "Exact pattern [V-た] ことがあります!",
-                    "branch_label": "Experience た-form"
+                    "branch_label": "Climbed Fuji"
                   },
                   {
                     "id": "o2",
@@ -111,8 +111,8 @@
                     "translation": "No, I haven't. But I've been to a hot spring.",
                     "quality": "correct",
                     "next_turn_id": "t2_onsen",
-                    "feedback": "Natural pivot using ったことがある!",
-                    "branch_label": "Different exp"
+                    "feedback": "Smooth pivot using 入ったことがあります!",
+                    "branch_label": "Hot spring exp"
                   },
                   {
                     "id": "o3",
@@ -126,18 +126,159 @@
                   }
                 ]
               },
-              "t2_yes": {
+              "t2_fuji": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "すごいですね！昨日は何をしましたか。",
-                    "kana": "すごいですね！きのうはなにをしましたか。",
-                    "romaji": "sugoidesune！kinouhananioshimashitaka。",
-                    "translation": "Awesome! What did you do yesterday?"
+                    "text": "すごいですね！いつ登りましたか。たいへんでしたか。",
+                    "kana": "すごいですね！いつのぼりましたか。たいへんでしたか。",
+                    "romaji": "sugoidesune！itsunoborimashitaka。taihendeshitaka。",
+                    "translation": "Awesome! When did you climb it? Was it tough?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Use 〜たり〜たりします to list sample actions:",
+                "prompt": "Share when and use a plain past modifier or past い-adj:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "去年の夏に登りました。寒かったですが、とても楽しかったです。",
+                    "kana": "きょねんのなつにのぼりました。さむかったですが、とてもたのしかったです。",
+                    "romaji": "kyonennonatsuninoborimashita。samukattadesuga、totemotanoshikattadesu。",
+                    "translation": "I climbed it last summer. It was cold, though very fun.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_photo",
+                    "feedback": "Clean past い-adj + contrast が!",
+                    "branch_label": "Last summer"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "上から見た山は一番きれいでした。",
+                    "kana": "うえからみたやまはいちばんきれいでした。",
+                    "romaji": "uekaramitayamahaichibankireideshita。",
+                    "translation": "The mountain I saw from the top was the prettiest!",
+                    "quality": "correct",
+                    "next_turn_id": "t3_photo",
+                    "feedback": "Clean plain past modifier 見た山 + 一番!",
+                    "branch_label": "View from top"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "去年登ったことがありました。",
+                    "kana": "きょねんのぼったことがありました。",
+                    "romaji": "kyonennobottakotogaarimashita。",
+                    "translation": "Unnatural past ありました for a specific year.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "For a specific past event (last year), use plain past 登りました."
+                  }
+                ]
+              },
+              "t2_onsen": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "温泉、いいですね！どこの温泉に行きましたか。",
+                    "kana": "おんせん、いいですね！どこのおんせんにいきましたか。",
+                    "romaji": "onsen、iidesune！dokonoonsenniikimashitaka。",
+                    "translation": "Hot springs sound lovely! Which hot spring did you go to?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with a past trip memory:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "去年の冬に山の温泉に行きました。とてもあたたかかったです。",
+                    "kana": "きょねんのふゆにやまのおんせんにいきました。とてもあたたかかったです。",
+                    "romaji": "kyonennofuyuniyamanoonsenniikimashita。totemoatatakakattadesu。",
+                    "translation": "I went to a mountain hot spring last winter. It was very warm.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_photo",
+                    "feedback": "Clean past い-adj あたたかかったです!",
+                    "branch_label": "Mountain onsen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "静かな島の温泉に入りました。雪も見ました。",
+                    "kana": "しずかなしまのおんせんにはいりました。ゆきもみました。",
+                    "romaji": "shizukanashimanoonsennihairimashita。yukimomimashita。",
+                    "translation": "I bathed in a quiet island hot spring and saw snow too.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_photo",
+                    "feedback": "Natural past travel storytelling!",
+                    "branch_label": "Island onsen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "とてもあたたかいでした。",
+                    "kana": "とてもあたたかいでした。",
+                    "romaji": "totemoatatakaideshita。",
+                    "translation": "Invalid past い-adj form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always say あたたかかったです!"
+                  }
+                ]
+              },
+              "t3_photo": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "その時の写真、ありますか。",
+                    "kana": "そのときのしゃしん、ありますか。",
+                    "romaji": "sonotokinoshashin、arimasuka。",
+                    "translation": "Do you have photos from that time?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using a plain past た-form noun modifier:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、撮った写真をスマホで見せましょうか。",
+                    "kana": "はい、とったしゃしんをすまほでけんせましょうか。",
+                    "romaji": "hai、tottashashinosumahodekensemashouka。",
+                    "translation": "Yes, shall I show you the photos I took on my phone?",
+                    "quality": "correct",
+                    "next_turn_id": "t4_weekend",
+                    "feedback": "Plain past modifier 撮った写真 + polite offer 〜ましょうか!",
+                    "branch_label": "Show photos (ましょうか)"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、友達が撮ってくれた写真があります。",
+                    "kana": "はい、ともだちがとってくれたしゃしんがあります。",
+                    "romaji": "hai、tomodachigatottekuretashashingaarimasu。",
+                    "translation": "Yes, I have photos my friend took for me.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_weekend",
+                    "feedback": "Great combo of 〜てくれた + modifier!",
+                    "branch_label": "Friend's photos"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、撮りました写真があります。",
+                    "kana": "はい、とりましたしゃしんがあります。",
+                    "romaji": "hai、torimashitashashingaarimasu。",
+                    "translation": "Uses polite ました inside noun modifier.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use plain past た-form before a noun: 撮った写真."
+                  }
+                ]
+              },
+              "t4_weekend": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わあ、きれいですね！ところで、せんしゅうまつは何をしましたか。",
+                    "kana": "わあ、きれいですね！ところで、せんしゅうまつはなにをしましたか。",
+                    "romaji": "waa、kireidesune！tokorode、senshuumatsuhananioshimashitaka。",
+                    "translation": "Whoa, pretty! By the way, what did you do last weekend?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "List sample weekend actions using 〜たり〜たりしました:",
                 "options": [
                   {
                     "id": "o1",
@@ -146,111 +287,487 @@
                     "romaji": "soujioshitari、sentakuoshitarishimashita。",
                     "translation": "I did things like cleaning and laundry.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact tense goes on final しました!",
-                    "branch_label": "〜たり〜たり"
+                    "next_turn_id": "t5_chore",
+                    "feedback": "Exact pattern: tense lives ONLY on final しました!",
+                    "branch_label": "Chores (たり〜たり)"
                   },
                   {
                     "id": "o2",
-                    "text": "本を読んだり、音楽を聞いたりしました。",
-                    "kana": "ほんをよんだり、おんがくをきいたりしました。",
-                    "romaji": "honoyondari、ongakuokiitarishimashita。",
-                    "translation": "I read books, listened to music, etc.",
+                    "text": "カフェで本を読んだり、友達に会ったりしました。",
+                    "kana": "かふぇでほんをよんだり、ともだちにあったりしました。",
+                    "romaji": "kafuedehonoyondari、tomodachiniattarishimashita。",
+                    "translation": "I read books at a cafe, met friends, and so on.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Nice voiced んだ / いた patterns!",
-                    "branch_label": "Relaxing day"
+                    "next_turn_id": "t5_hangout",
+                    "feedback": "Clean んだ / ったた-form endings!",
+                    "branch_label": "Relaxing (たり〜たり)"
                   },
                   {
                     "id": "o3",
-                    "text": "掃除をしてり、洗濯をしてり。",
-                    "kana": "そうじをしてり、せんたくをしてり。",
-                    "romaji": "soujioshiteri、sentakuoshiteri。",
+                    "text": "掃除をしてり、洗濯をしてりしました。",
+                    "kana": "そうじをしてり、せんたくをしてりしました。",
+                    "romaji": "soujioshiteri、sentakuoshiterishimashita。",
                     "translation": "Uses てり instead of たり.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Always build 〜たり from た-form: したり, 読んだり."
+                    "feedback": "Always build 〜たり from た-form: したり, 読んだり, 会ったり."
                   }
                 ]
               },
-              "t2_onsen": {
+              "t5_chore": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "いいですね！冬と夏とどちらが好きですか。",
-                    "kana": "いいですね！ふゆとなつとどちらがすきですか。",
-                    "romaji": "iidesune！fuyutonatsutodochiragasukidesuka。",
-                    "translation": "Nice! Which do you prefer, winter or summer?"
+                    "text": "家の仕事もえらいですね！その後で出かけましたか。",
+                    "kana": "いえのしごともえらいですね！そのあとででかけましたか。",
+                    "romaji": "ienoshigotomoeraidesune！sonoatodedekakemashitaka。",
+                    "translation": "Nice job doing housework! Did you go out after that?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Compare two seasons using 〜のほうが or 〜より:",
+                "prompt": "Answer using plain past or 〜たり〜たり:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "夏より冬の方が好きです。",
-                    "kana": "なつよりふゆのかたがすきです。",
-                    "romaji": "natsuyorifuyunokatagasukidesu。",
-                    "translation": "I like winter more than summer.",
+                    "text": "はい、スーパーで買い物をしたり、映画を見たりしました。",
+                    "kana": "はい、すーぱーでかいものをしたり、えいがをみたりしました。",
+                    "romaji": "hai、suーpaーdekaimonooshitari、eigaomitarishimashita。",
+                    "translation": "Yes, I shopped at the supermarket, watched a movie, and so on.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact A より B の方が pattern!",
-                    "branch_label": "Comparison より"
+                    "next_turn_id": "t6_food",
+                    "feedback": "Clean 〜たり〜たりしました!",
+                    "branch_label": "Shop & movie"
                   },
                   {
                     "id": "o2",
-                    "text": "どちらも好きです。",
-                    "kana": "どちらもすきです。",
-                    "romaji": "dochiramosukidesu。",
-                    "translation": "I like both.",
+                    "text": "いいえ、つかれていましたから、家で休みました。",
+                    "kana": "いいえ、つかれていましたから、いえでやすみました。",
+                    "romaji": "iie、tsukareteimashitakara、iedeyasumimashita。",
+                    "translation": "No, I was tired, so I rested at home.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural reply meaning 'both'!",
-                    "branch_label": "Both どちらも"
+                    "next_turn_id": "t6_food",
+                    "feedback": "Natural reason から + past 休みました!",
+                    "branch_label": "Rested home"
                   },
                   {
                     "id": "o3",
-                    "text": "冬のより夏が好き。",
-                    "kana": "ふゆのよりなつがすき。",
-                    "romaji": "fuyunoyorinatsugasuki。",
-                    "translation": "Unnatural particle cluster のより.",
+                    "text": "はい、映画を見たしたりしました。",
+                    "kana": "はい、えいがをみたしたりしました。",
+                    "romaji": "hai、eigaomitashitarishimashita。",
+                    "translation": "Wrong extra し after 見た.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Say 夏より冬の方が好きです."
+                    "feedback": "Use たり right after た-form: 見たりしました."
                   }
                 ]
               },
-              "end_a": {
+              "t5_hangout": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、いいですね！",
-                    "kana": "ああ、いいですね！",
-                    "romaji": "aa、iidesune！",
-                    "translation": "Oh, wonderful!"
+                    "text": "楽しそうですね！友達と何を食べましたか。",
+                    "kana": "らくしそうですね！ともだちとなにをたべましたか。",
+                    "romaji": "rakushisoudesune！tomodachitonaniotabemashitaka。",
+                    "translation": "Sounds fun! What did you eat with your friend?"
                   }
                 ],
-                "is_end": true,
-                "end_summary": "You nailed た-form experience, 〜たり〜たり, and comparisons!"
+                "is_end": false,
+                "prompt": "Mention food and compare with 〜より or 〜の方が:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ラーメンとすしを食べました。すしの方が美味しかったです。",
+                    "kana": "らーめんとすしをたべました。すしのかたがおいしかったです。",
+                    "romaji": "raーmentosushiotabemashita。sushinokatagaoishikattadesu。",
+                    "translation": "We ate ramen and sushi. The sushi was tastier.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_food",
+                    "feedback": "Exact comparison の方が + past い-adj!",
+                    "branch_label": "Ramen vs sushi"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "カレーを食べました。前の店より安かったです。",
+                    "kana": "かれーをたべました。まえのみせよりやすかったです。",
+                    "romaji": "kareーotabemashita。maenomiseyoriyasukattadesu。",
+                    "translation": "We ate curry. It was cheaper than the previous shop.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_food",
+                    "feedback": "Accurate comparison 〜より + 安かったです!",
+                    "branch_label": "Cheaper (より)"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ラーメンのよりすしが美味しいです。",
+                    "kana": "らーめんのよりすしがおいしいです。",
+                    "romaji": "raーmennoyorisushigaoishiidesu。",
+                    "translation": "Unnatural particle のより.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Put より directly after the noun: ラーメンよりすしの方が美味しいです."
+                  }
+                ]
               },
-              "end_b": {
+              "t6_food": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "日本料理の中で、一番好きな食べ物はどれですか。",
+                    "kana": "にほんりょうりのなかで、いちばんすきなたべものはどれですか。",
+                    "romaji": "nihonryourinonakade、ichibansukinatabemonohadoredesuka。",
+                    "translation": "Among Japanese foods, which food do you like the best?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using 一番〜です:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "すしが一番好きです。",
+                    "kana": "すしがいちばんすきです。",
+                    "romaji": "sushigaichibansukidesu。",
+                    "translation": "I like sushi the best.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_season",
+                    "feedback": "Clean superlative 一番!",
+                    "branch_label": "Sushi #1"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ラーメンが一番好きです。寒い冬にとても美味しいです。",
+                    "kana": "らーめんがいちばんすきです。さむいふゆにとてもおいしいです。",
+                    "romaji": "raーmengaichibansukidesu。samuifuyunitotemooishiidesu。",
+                    "translation": "I like ramen the best. It's delicious in cold winter.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_season",
+                    "feedback": "Natural superlative + detail!",
+                    "branch_label": "Ramen #1"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "すしより一番好きです。",
+                    "kana": "すしよりいちばんすきです。",
+                    "romaji": "sushiyoriichibansukidesu。",
+                    "translation": "Mixes より and 一番.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 一番 without より for superlatives: すしが一番好きです."
+                  }
+                ]
+              },
+              "t7_season": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "旅行は春と秋とどちらが好きですか。",
+                    "kana": "りょこうははるとあきとどちらがすきですか。",
+                    "romaji": "ryokouhaharutoakitodochiragasukidesuka。",
+                    "translation": "For traveling, which do you prefer, spring or autumn?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Compare using 〜より / の方が or どちらも:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "春より秋の方が好きです。涼しいですから。",
+                    "kana": "はるよりあきのかたがすきです。すずしいですから。",
+                    "romaji": "haruyoriakinokatagasukidesu。suzushiidesukara。",
+                    "translation": "I like autumn more than spring, because it's cool.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_trans",
+                    "feedback": "Exact A より B の方が pattern!",
+                    "branch_label": "Autumn > spring"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "どちらも好きです。春はさくらがきれいですから。",
+                    "kana": "どちらもすきです。はるはさくらがきれいですから。",
+                    "romaji": "dochiramosukidesu。haruhasakuragakireidesukara。",
+                    "translation": "I like both, since spring has pretty cherry blossoms.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_trans",
+                    "feedback": "Natural どちらも reply!",
+                    "branch_label": "Both"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "秋の方が春がより好きです。",
+                    "kana": "あきのかたがはるがよりすきです。",
+                    "romaji": "akinokatagaharugayorisukidesu。",
+                    "translation": "Double が and broken より.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say 春より秋の方が好きです."
+                  }
+                ]
+              },
+              "t8_trans": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "新幹線にのったことがありますか。",
+                    "kana": "しんかんせんにのったことがありますか。",
+                    "romaji": "shinkansenninottakotogaarimasuka。",
+                    "translation": "Have you ever ridden the bullet train?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with 〜たことがあります / ことがありません:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、東京から京都までのったことがあります。",
+                    "kana": "はい、とうきょうからきょうとまでのったことがあります。",
+                    "romaji": "hai、toukyoukarakyoutomadenottakotogaarimasu。",
+                    "translation": "Yes, I've ridden it from Tokyo to Kyoto.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_compare",
+                    "feedback": "Clean のる → のったことがあります!",
+                    "branch_label": "Ridden Shinkansen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、まだのったことがありません。",
+                    "kana": "いいえ、まだのったことがありません。",
+                    "romaji": "iie、madanottakotogaarimasen。",
+                    "translation": "No, I haven't ridden it yet.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_compare",
+                    "feedback": "Exact negative experience ことがありません!",
+                    "branch_label": "Not yet"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、のりたことがあります。",
+                    "kana": "はい、のりたことがあります。",
+                    "romaji": "hai、noritakotogaarimasu。",
+                    "translation": "Uses ます stem before た.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Godan る → った: のったことがあります."
+                  }
+                ]
+              },
+              "t9_compare": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "新幹線とバスとどちらが速いですか。",
+                    "kana": "しんかんせんとばすとどちらがはやいですか。",
+                    "romaji": "shinkansentobasutodochiragahayaidesuka。",
+                    "translation": "Which is faster, the bullet train or the bus?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Compare speed using 〜より:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "新幹線はバスより速いです。",
+                    "kana": "しんかんせんはばすよりはやいです。",
+                    "romaji": "shinkansenhabasuyorihayaidesu。",
+                    "translation": "The bullet train is faster than the bus.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_invite",
+                    "feedback": "Accurate A は B より 速い!",
+                    "branch_label": "Train faster"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "バスは新幹線より遅いですが、安いです。",
+                    "kana": "ばすはしんかんせんよりおそいですが、やすいです。",
+                    "romaji": "basuhashinkansenyoriosoidesuga、yasuidesu。",
+                    "translation": "The bus is slower than the bullet train, though cheaper.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_invite",
+                    "feedback": "Clean reverse より + contrast が!",
+                    "branch_label": "Bus slower/cheaper"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "新幹線よりバスが速いです。",
+                    "kana": "しんかんせんよりばすがはやいです。",
+                    "romaji": "shinkansenyoribasugahayaidesu。",
+                    "translation": "Factually flipped comparison.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say 新幹線はバスより速いです!"
+                  }
+                ]
+              },
+              "t10_invite": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "つぎの休みに、一緒に温泉か海へ行きませんか。",
+                    "kana": "つぎのやすみに、いっしょにおんせんかうみへいきませんか。",
+                    "romaji": "tsuginoyasumini、isshonionsenkaumiheikimasenka。",
+                    "translation": "On our next day off, won't you go to a hot spring or the sea together?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Accept warmly with 〜ましょう:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいですね！行きましょう！美味しい物を食べたり、温泉に入ったりしたいです。",
+                    "kana": "いいですね！いきましょう！おいしいものをたべたり、おんせんにはいったりしたいです。",
+                    "romaji": "iidesune！ikimashou！oishiimonootabetari、onsennihaittarishitaidesu。",
+                    "translation": "Sounds great! Let's go! I want to eat great food and visit hot springs.",
+                    "quality": "correct",
+                    "next_turn_id": "t11_close_a",
+                    "feedback": "Capstone combo: ましょう + たり〜たり + たい!",
+                    "branch_label": "Accept (温泉)"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ぜひ行きましょう！海で泳いだり、写真を撮ったりしましょう。",
+                    "kana": "ぜひいきましょう！うみでおよいだり、しゃしんをとったりしましょう。",
+                    "romaji": "zehiikimashou！umideoyoidari、shashinotottarishimashou。",
+                    "translation": "Definitely let's go! Let's swim in the sea and take photos.",
+                    "quality": "correct",
+                    "next_turn_id": "t11_close_b",
+                    "feedback": "Clean voiced いだ / った in たり〜たり!",
+                    "branch_label": "Accept (海)"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、行きましょう。",
+                    "kana": "いいえ、いきましょう。",
+                    "romaji": "iie、ikimashou。",
+                    "translation": "Contradicts いいえ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Accept warmly with いいですね、行きましょう!"
+                  }
+                ]
+              },
+              "t11_close_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "やった！じゃあ、ホテルを一緒に見ましょうね。",
+                    "kana": "やった！じゃあ、ほてるをいっしょにみましょうね。",
+                    "romaji": "yatta！jaa、hoteruoisshonimimashoune。",
+                    "translation": "Yay! Let's look at hotels together then."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close enthusiastically:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、楽しみにしています。またれんらくします！",
+                    "kana": "はい、らくしみにしています。またれんらくします！",
+                    "romaji": "hai、rakushiminishiteimasu。matarenrakushimasu！",
+                    "translation": "Yes, I'm looking forward to it. I'll message you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_onsen",
+                    "feedback": "Warm capstone close!",
+                    "branch_label": "Contact soon"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、ありがとうございます！",
+                    "kana": "はい、ありがとうございます！",
+                    "romaji": "hai、arigatougozaimasu！",
+                    "translation": "Yes, thank you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_onsen",
+                    "feedback": "Simple, friendly wrap-up.",
+                    "branch_label": "Warm thanks"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、行きません。",
+                    "kana": "はい、いきません。",
+                    "romaji": "hai、ikimasen。",
+                    "translation": "Cancels right after accepting.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Stay consistent: 楽しみにしています!"
+                  }
+                ]
+              },
+              "t11_close_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！じゃあ、またしゅうまつに話しましょう。",
+                    "kana": "いいですね！じゃあ、またしゅうまつにはなしましょう。",
+                    "romaji": "iidesune！jaa、matashuumatsunihanashimashou。",
+                    "translation": "That sounds great! Let's talk again on the weekend."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Agree with 〜ましょう:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、話しましょう！またね。",
+                    "kana": "はい、はなしましょう！またね。",
+                    "romaji": "hai、hanashimashou！matane。",
+                    "translation": "Yes, let's talk! See you.",
+                    "quality": "correct",
+                    "next_turn_id": "end_fuji",
+                    "feedback": "Natural 〜ましょう echo!",
+                    "branch_label": "Let's talk"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "分かりました！楽しみにしています。",
+                    "kana": "わかりました！らくしみにしています。",
+                    "romaji": "wakarimashita！rakushiminishiteimasu。",
+                    "translation": "Got it! I'm looking forward to it.",
+                    "quality": "correct",
+                    "next_turn_id": "end_fuji",
+                    "feedback": "Friendly sign-off!",
+                    "branch_label": "Excited"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、話しません。",
+                    "kana": "はい、はなしません。",
+                    "romaji": "hai、hanashimasen。",
+                    "translation": "Contradicts agreeing.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 話しましょう!"
+                  }
+                ]
+              },
+              "end_onsen": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "またね！",
+                    "kana": "またね！",
+                    "romaji": "matane！",
+                    "translation": "See you soon!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Natural N5 fluency in action!"
+                "end_summary": "You nailed 〜たことがある, 〜たり〜たり, より/一番 comparisons, and 〜ませんか/ましょう!"
+              },
+              "end_fuji": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、またしゅうまつに！",
+                    "kana": "はい、またしゅうまつに！",
+                    "romaji": "hai、matashuumatsuni！",
+                    "translation": "Yes, see you this weekend!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Full N5 capstone travel conversation mastered!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Maria asks if you've ever climbed Mt. Fuji or been to Japan.",
+          "grammar_explanation": "Maria and you catch up on Mt. Fuji, hot springs, weekend 〜たり〜たり activities, and favorite travel spots.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -263,7 +780,7 @@
     {
       "lesson_id": "LES-N5-75-L2",
       "lesson_number": 2,
-      "title": "Invitations & Weekend Plans",
+      "title": "Weekend Movie & Dinner Outing",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -272,11 +789,11 @@
         {
           "screen_id": "SCR-N5-75-L2-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Invitations & Weekend Plans",
+          "prompt": "Weekend Movie & Dinner Outing",
           "conversation_chat": {
             "chat_id": "CHAT-N5-75-02",
-            "topic": "Invitations & Weekend Plans",
-            "scenario": "Ken invites you to see a movie together.",
+            "topic": "Weekend Movie & Dinner Outing",
+            "scenario": "Ken invites you out for a movie and dinner. You negotiate days, compare theaters and foods, offer help, and finalize logistics.",
             "partner_name": "Ken",
             "partner_avatar": "K",
             "partner_role": "Friend",
@@ -286,36 +803,36 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "一緒に映画を見ませんか。",
-                    "kana": "いっしょにえいがをみませんか。",
-                    "romaji": "isshonieigaomimasenka。",
-                    "translation": "Won't you watch a movie together?"
+                    "text": "こんしゅうまつ、一緒に映画を見ませんか。",
+                    "kana": "こんしゅうまつ、いっしょにえいがをみませんか。",
+                    "romaji": "konshuumatsu、isshonieigaomimasenka。",
+                    "translation": "This weekend, won't you watch a movie together?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Accept enthusiastically with 〜ましょう or suggest an alternative:",
+                "prompt": "Accept with 〜ましょう or reschedule using contrast が:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいですね、見ましょう！",
-                    "kana": "いいですね、みましょう！",
-                    "romaji": "iidesune、mimashou！",
-                    "translation": "Sounds great, let's watch it!",
+                    "text": "いいですね、見ましょう！土曜日がいいですか。",
+                    "kana": "いいですね、みましょう！どようびがいいですか。",
+                    "romaji": "iidesune、mimashou！doyoubigaiidesuka。",
+                    "translation": "Sounds great, let's watch one! Is Saturday good?",
                     "quality": "correct",
-                    "next_turn_id": "t2_yes",
-                    "feedback": "Warm polite acceptance with 〜ましょう!",
-                    "branch_label": "Accept ましょう"
+                    "next_turn_id": "t2_sat",
+                    "feedback": "Warm acceptance with 〜ましょう!",
+                    "branch_label": "Accept Saturday"
                   },
                   {
                     "id": "o2",
                     "text": "すみません、土曜日は忙しいですが、日曜日はどうですか。",
                     "kana": "すみません、どようびはいそがしいですが、にちようびはどうですか。",
                     "romaji": "sumimasen、doyoubihaisogashiidesuga、nichiyoubihadoudesuka。",
-                    "translation": "Sorry, Saturday is busy, how about Sunday?",
+                    "translation": "Sorry, Saturday is busy, though how about Sunday?",
                     "quality": "correct",
                     "next_turn_id": "t2_sun",
-                    "feedback": "Very natural polite Japanese rescheduling with が!",
-                    "branch_label": "Reschedule"
+                    "feedback": "Textbook polite rescheduling with が!",
+                    "branch_label": "Reschedule Sunday"
                   },
                   {
                     "id": "o3",
@@ -325,54 +842,54 @@
                     "translation": "Contradicts いいえ.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Pair いいですね with 見ましょう."
+                    "feedback": "Pair acceptance with いいですね / はい."
                   }
                 ]
               },
-              "t2_yes": {
+              "t2_sat": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "重いですか。持ちましょうか。",
-                    "kana": "おもいですか。もちましょうか。",
-                    "romaji": "omoidesuka。mochimashouka。",
-                    "translation": "Is it heavy? Shall I carry it for you?"
+                    "text": "土曜日は大丈夫です！東京駅の近くと静かな町、どちらがいいですか。",
+                    "kana": "どようびはだいじょうぶです！とうきょうえきのちかくとしずかなまち、どちらがいいですか。",
+                    "romaji": "doyoubihadaijoubudesu！toukyouekinochikakutoshizukanamachi、dochiragaiidesuka。",
+                    "translation": "Saturday works! Near Tokyo Station or a quiet town, which is better?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Accept or decline the offer politely:",
+                "prompt": "Compare two places using より / の方が:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "ありがとうございます。お願いします。",
-                    "kana": "ありがとうございます。おねがいします。",
-                    "romaji": "arigatougozaimasu。onegaishimasu。",
-                    "translation": "Thank you. Yes, please.",
+                    "text": "東京駅の近くの方が近いですから、いいですね。",
+                    "kana": "とうきょうえきのちかくのかたがちかいですから、いいですね。",
+                    "romaji": "toukyouekinochikakunokatagachikaidesukara、iidesune。",
+                    "translation": "Near Tokyo Station is closer, so that's good.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Polite way to accept a 〜ましょうか offer.",
-                    "branch_label": "Accept help"
+                    "next_turn_id": "t3_movie",
+                    "feedback": "Exact comparison 〜の方が!",
+                    "branch_label": "Closer (の方が)"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、軽いですから、大丈夫です。",
-                    "kana": "いいえ、かるいですから、だいじょうぶです。",
-                    "romaji": "iie、karuidesukara、daijoubudesu。",
-                    "translation": "No, it's light, so I'm fine.",
+                    "text": "賑やかな所より静かな所の方が好きです。",
+                    "kana": "にぎやかなところよりしずかなところのかたがすきです。",
+                    "romaji": "nigiyakanatokoroyorishizukanatokoronokatagasukidesu。",
+                    "translation": "I like quiet places more than lively ones.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural reason using 軽い (light)!",
-                    "branch_label": "Decline politely"
+                    "next_turn_id": "t3_movie",
+                    "feedback": "Accurate A より B の方が!",
+                    "branch_label": "Quiet > lively"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、持ちません。",
-                    "kana": "はい、もちません。",
-                    "romaji": "hai、mochimasen。",
-                    "translation": "Awkward reply.",
+                    "text": "東京駅の方がより近いです。",
+                    "kana": "とうきょうえきのかたがよりちかいです。",
+                    "romaji": "toukyouekinokatagayorichikaidesu。",
+                    "translation": "Double comparison marker.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Accept with お願いします or decline politely with 大丈夫です."
+                    "feedback": "Use either B の方が OR A より B の方が, not の方がより."
                   }
                 ]
               },
@@ -380,80 +897,550 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "日曜日は大丈夫です！何時に会いますか。",
-                    "kana": "にちようびはだいじょうぶです！なんじにあいますか。",
-                    "romaji": "nichiyoubihadaijoubudesu！nanjiniaimasuka。",
-                    "translation": "Sunday works! What time shall we meet?"
+                    "text": "日曜日も大丈夫です！日曜日は午後がいいですか。",
+                    "kana": "にちようびもだいじょうぶです！にちようびはごごがいいですか。",
+                    "romaji": "nichiyoubimodaijoubudesu！nichiyoubihagogogaiidesuka。",
+                    "translation": "Sunday works too! Is Sunday afternoon good?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Suggest 2:00 PM at Tokyo Station:",
+                "prompt": "Confirm Sunday afternoon:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "午後二時に東京駅で会いましょう。",
-                    "kana": "ごごにじにとうきょうえきであいましょう。",
-                    "romaji": "gogonijinitoukyouekideaimashou。",
-                    "translation": "Let's meet at Tokyo Station at 2:00 PM.",
+                    "text": "はい、午後は大丈夫です。何時に会いますか。",
+                    "kana": "はい、ごごはだいじょうぶです。なんじにあいますか。",
+                    "romaji": "hai、gogohadaijoubudesu。nanjiniaimasuka。",
+                    "translation": "Yes, afternoon works. What time shall we meet?",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Combines time に, place で, and 〜ましょう!",
-                    "branch_label": "Let's meet"
+                    "next_turn_id": "t3_movie",
+                    "feedback": "Natural scheduling question!",
+                    "branch_label": "Afternoon ok"
                   },
                   {
                     "id": "o2",
-                    "text": "二時はどうですか。",
-                    "kana": "にじはどうですか。",
-                    "romaji": "nijihadoudesuka。",
-                    "translation": "How about 2:00?",
+                    "text": "朝より午後の方がいいですから、午後に行きましょう。",
+                    "kana": "あさよりごごのかたがいいですから、ごごにいきましょう。",
+                    "romaji": "asayorigogonokatagaiidesukara、gogoniikimashou。",
+                    "translation": "Afternoon is better than morning, so let's go then.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural suggestion.",
-                    "branch_label": "Soft ask"
+                    "next_turn_id": "t3_movie",
+                    "feedback": "Clean combo of より + の方が + ましょう!",
+                    "branch_label": "PM > AM"
                   },
                   {
                     "id": "o3",
-                    "text": "二時で会いましょうか。",
-                    "kana": "にじであいましょうか。",
-                    "romaji": "nijideaimashouka。",
-                    "translation": "Uses で on clock time.",
+                    "text": "はい、午後に行きません。",
+                    "kana": "はい、ごごにいきません。",
+                    "romaji": "hai、gogoniikimasen。",
+                    "translation": "Contradicts はい.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Always use に for clock time: 二時に."
+                    "feedback": "Match はい with affirmative: 大丈夫です / 行きましょう."
                   }
                 ]
               },
-              "end_a": {
+              "t3_movie": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "もう新しい映画を見ましたか。どの映画が一番面白いですか。",
+                    "kana": "もうあたらしいえいがをみましたか。どのえいががいちばんおもしろいですか。",
+                    "romaji": "mouatarashiieigaomimashitaka。donoeigagaichibanomoshiroidesuka。",
+                    "translation": "Have you seen the new movie yet? Which movie is most interesting?"
                   }
                 ],
-                "is_end": true,
-                "end_summary": "You handled 〜ませんか, 〜ましょう, and 〜ましょうか naturally!"
+                "is_end": false,
+                "prompt": "Answer using 〜たことがある or 一番:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、まだ見たことがありません。それを見ましょう。",
+                    "kana": "いいえ、まだみたことがありません。それをみましょう。",
+                    "romaji": "iie、madamitakotogaarimasen。soreomimashou。",
+                    "translation": "No, I haven't seen it yet. Let's watch that one.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_time",
+                    "feedback": "Clean negative experience + 〜ましょう!",
+                    "branch_label": "Haven't seen yet"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "先週見た映画は一番面白かったですよ。",
+                    "kana": "せんしゅうみたえいがはいちばんおもしろかったですよ。",
+                    "romaji": "senshuumitaeigahaichibanomoshirokattadesuyo。",
+                    "translation": "The movie I saw last week was the most interesting!",
+                    "quality": "correct",
+                    "next_turn_id": "t4_time",
+                    "feedback": "Plain past modifier 見た映画 + 一番 + かったです!",
+                    "branch_label": "Past modifier + #1"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "先週見ました映画が一番です。",
+                    "kana": "せんしゅうみましたえいががいちばんです。",
+                    "romaji": "senshuumimashitaeigagaichibandesu。",
+                    "translation": "Uses polite ました inside noun modifier.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use plain past た-form before a noun: 見た映画."
+                  }
+                ]
               },
-              "end_b": {
+              "t4_time": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました！",
-                    "kana": "わかりました！",
-                    "romaji": "wakarimashita！",
-                    "translation": "Sounds good!"
+                    "text": "いいですね！映画は午後二時からです。何時に駅で会いましょうか。",
+                    "kana": "いいですね！えいがはごごにじからです。なんじにえきであいましょうか。",
+                    "romaji": "iidesune！eigahagogonijikaradesu。nanjiniekideaimashouka。",
+                    "translation": "Great! The movie starts at 2:00 PM. What time shall we meet at the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest a meeting time using に:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "一時半に東京駅で会いましょう。",
+                    "kana": "いちじはんにとうきょうえきであいましょう。",
+                    "romaji": "ichijihannitoukyouekideaimashou。",
+                    "translation": "Let's meet at Tokyo Station at 1:30.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_ticket",
+                    "feedback": "Clock time に + place で + 〜ましょう!",
+                    "branch_label": "1:30 PM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一時ごろに会って、コーヒーを飲みませんか。",
+                    "kana": "いちじごろにあって、こーひーをのみませんか。",
+                    "romaji": "ichijigoroniatte、koーhiーonomimasenka。",
+                    "translation": "Won't we meet around 1:00 and grab coffee?",
+                    "quality": "correct",
+                    "next_turn_id": "t5_ticket",
+                    "feedback": "Natural て-chain + invitation 〜ませんか!",
+                    "branch_label": "1:00 + coffee"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "一時半で会いましょう。",
+                    "kana": "いちじはんであいましょう。",
+                    "romaji": "ichijihandeaimashou。",
+                    "translation": "Uses で on clock time.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Clock times always take に: 一時半に."
+                  }
+                ]
+              },
+              "t5_ticket": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "チケットはどうしますか。私が先に買いましょうか。",
+                    "kana": "ちけっとはどうしますか。わたしがさきにかいましょうか。",
+                    "romaji": "chikettohadoushimasuka。watashigasakinikaimashouka。",
+                    "translation": "What about tickets? Shall I buy them first?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Respond politely to Ken's 〜ましょうか offer:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ありがとうございます！お願いします。後でお金を払います。",
+                    "kana": "ありがとうございます！おねがいします。あとでおかねをはらいます。",
+                    "romaji": "arigatougozaimasu！onegaishimasu。atodeokaneoharaimasu。",
+                    "translation": "Thank you! Yes, please. I'll pay you later.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_dinner",
+                    "feedback": "Warm, polite way to accept 〜ましょうか!",
+                    "branch_label": "Accept offer"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、一緒に買いましょう。すぐ着きますから。",
+                    "kana": "いいえ、いっしょにかいましょう。すぐちゃくきますから。",
+                    "romaji": "iie、isshonikaimashou。suguchakukimasukara。",
+                    "translation": "No, let's buy them together. I'll arrive soon.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_dinner",
+                    "feedback": "Clean 一緒に + 〜ましょう!",
+                    "branch_label": "Buy together"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、買わないでください。",
+                    "kana": "はい、かわないでください。",
+                    "romaji": "hai、kawanaidekudasai。",
+                    "translation": "Contradicts accepting with はい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Accept with お願いします, or suggest 買いましょう."
+                  }
+                ]
+              },
+              "t6_dinner": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "分かりました！映画の後は、すしとラーメンとどちらが食べたいですか。",
+                    "kana": "わかりました！えいがのあとは、すしとらーめんとどちらがたべたいですか。",
+                    "romaji": "wakarimashita！eiganoatoha、sushitoraーmentodochiragatabetaidesuka。",
+                    "translation": "Got it! After the movie, which do you want to eat, sushi or ramen?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Compare using どちら / より / の方が:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ラーメンよりすしの方が食べたいです。",
+                    "kana": "らーめんよりすしのかたがたべたいです。",
+                    "romaji": "raーmenyorisushinokatagatabetaidesu。",
+                    "translation": "I want to eat sushi more than ramen.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_place",
+                    "feedback": "Exact comparison with 食べたいです!",
+                    "branch_label": "Sushi > ramen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "どちらもいいですが、あついラーメンがいいです。",
+                    "kana": "どちらもいいですが、あついらーめんがいいです。",
+                    "romaji": "dochiramoiidesuga、atsuiraーmengaiidesu。",
+                    "translation": "Either is fine, though hot ramen sounds good.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_place",
+                    "feedback": "Clean どちらも + contrast が!",
+                    "branch_label": "Ramen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "すしのよりラーメンがいい。",
+                    "kana": "すしのよりらーめんがいい。",
+                    "romaji": "sushinoyoriraーmengaii。",
+                    "translation": "Unnatural particle のより.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say すしよりラーメンの方がいいです."
+                  }
+                ]
+              },
+              "t7_place": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！駅の近くの店は、安くて美味しいです。でも、雨がふりますね。",
+                    "kana": "いいですね！えきのちかくのみせは、やすくておいしいです。でも、あめがふりますね。",
+                    "romaji": "iidesune！ekinochikakunomiseha、yasukuteoishiidesu。demo、amegafurimasune。",
+                    "translation": "Great! The shop near the station is cheap and delicious. It's going to rain, though."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Respond about how to get there and umbrellas:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "歩いて行きますから、傘を持って行きましょう。",
+                    "kana": "あるいていきますから、かさをもっていきましょう。",
+                    "romaji": "aruiteikimasukara、kasaomotteikimashou。",
+                    "translation": "We'll walk there, so let's bring umbrellas.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_bag",
+                    "feedback": "Natural suggestion with 〜ましょう!",
+                    "branch_label": "Walk + umbrella"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "雨の時は、バスより電車の方が便利ですね。",
+                    "kana": "あめのときは、ばすよりでんしゃのかたがべんりですね。",
+                    "romaji": "amenotokiha、basuyoridenshanokatagabenridesune。",
+                    "translation": "When it rains, the train is more convenient than the bus.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_bag",
+                    "feedback": "Clean comparison with より!",
+                    "branch_label": "Train > bus"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "雨の時、傘を忘れないましょう。",
+                    "kana": "あめのとき、かさをわすれないましょう。",
+                    "romaji": "amenotoki、kasaowasurenaimashou。",
+                    "translation": "Invalid negative ましょう.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 持って行きましょう or 忘れないでください."
+                  }
+                ]
+              },
+              "t8_bag": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あなたの鞄、重いですか。持ちましょうか。",
+                    "kana": "あなたのかばん、おもいですか。もちましょうか。",
+                    "romaji": "anatanokaban、omoidesuka。mochimashouka。",
+                    "translation": "Is your bag heavy? Shall I carry it?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Accept or politely decline using 軽い / 重い:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、軽いですから、大丈夫です。ありがとうございます。",
+                    "kana": "いいえ、かるいですから、だいじょうぶです。ありがとうございます。",
+                    "romaji": "iie、karuidesukara、daijoubudesu。arigatougozaimasu。",
+                    "translation": "No, it's light, so I'm fine. Thank you.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_after",
+                    "feedback": "Clean reason から using 軽い!",
+                    "branch_label": "Light, decline"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "少し重いですから、お願いします。ありがとうございます。",
+                    "kana": "すこしおもいですから、おねがいします。ありがとうございます。",
+                    "romaji": "sukoshiomoidesukara、onegaishimasu。arigatougozaimasu。",
+                    "translation": "It's a bit heavy, so yes please. Thank you.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_after",
+                    "feedback": "Polite acceptance with 重い!",
+                    "branch_label": "Heavy, accept"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、持ちません。",
+                    "kana": "はい、もちません。",
+                    "romaji": "hai、mochimasen。",
+                    "translation": "Awkward refusal.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Politely decline with 大丈夫です or accept with お願いします."
+                  }
+                ]
+              },
+              "t9_after": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ご飯の後で、カフェへ行ったり、カラオケへ行ったりしませんか。",
+                    "kana": "ごはんのあとで、かふぇへいったり、からおけへいったりしませんか。",
+                    "romaji": "gohannoatode、kafueheittari、karaokeheittarishimasenka。",
+                    "translation": "After dinner, won't we go to a cafe or karaoke?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Accept with 〜ましょう or suggest an activity:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいですね！歌ったり、ケーキを食べたりしましょう。",
+                    "kana": "いいですね！うたったり、けーきをたべたりしましょう。",
+                    "romaji": "iidesune！utattari、keーkiotabetarishimashou。",
+                    "translation": "Sounds great! Let's sing, eat cake, and so on.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_remind",
+                    "feedback": "Capstone combo: たり〜たり + ましょう!",
+                    "branch_label": "Sing & cake"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "カフェでお茶を飲んだり、ゆっくり話したりしたいです。",
+                    "kana": "かふぇでおちゃをのんだり、ゆっくりはなしたりしたいです。",
+                    "romaji": "kafuedeochaonondari、yukkurihanashitarishitaidesu。",
+                    "translation": "I want to drink tea at a cafe and talk calmly.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_remind",
+                    "feedback": "Clean たり〜たり + たい!",
+                    "branch_label": "Cafe chat"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "歌ってり、食べてりしましょう。",
+                    "kana": "うたってり、たべてりしましょう。",
+                    "romaji": "utatteri、tabeterishimashou。",
+                    "translation": "Uses てり instead of たり.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Build 〜たり from た-form: 歌ったり, 食べたり."
+                  }
+                ]
+              },
+              "t10_remind": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "楽しみですね！遅れないでくださいね。",
+                    "kana": "らくしみですね！おくれないでくださいね。",
+                    "romaji": "rakushimidesune！okurenaidekudasaine。",
+                    "translation": "Exciting! Please don't be late, okay?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Promise warmly and confirm which day you're meeting:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、土曜日は遅れません！またれんらくします。",
+                    "kana": "はい、どようびはおそれません！またれんらくします。",
+                    "romaji": "hai、doyoubihaosoremasen！matarenrakushimasu。",
+                    "translation": "Yes, I won't be late on Saturday! I'll message you.",
+                    "quality": "correct",
+                    "next_turn_id": "t11_bye_a",
+                    "feedback": "Clean polite negative!",
+                    "branch_label": "Saturday ok"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、日曜日に東京駅で会いましょう！",
+                    "kana": "はい、にちようびにとうきょうえきであいましょう！",
+                    "romaji": "hai、nichiyoubinitoukyouekideaimashou！",
+                    "translation": "Yes, let's meet at Tokyo Station on Sunday!",
+                    "quality": "correct",
+                    "next_turn_id": "t11_bye_b",
+                    "feedback": "Consistent scheduling + 〜ましょう!",
+                    "branch_label": "Sunday ok"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、遅れますから、待ってください。",
+                    "kana": "はい、おくれますから、まってください。",
+                    "romaji": "hai、okuremasukara、mattekudasai。",
+                    "translation": "Says you will be late.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Promise to be on time: 遅れません / 会いましょう!"
+                  }
+                ]
+              },
+              "t11_bye_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい！土曜日が楽しみですね。",
+                    "kana": "はい！どようびがらくしみですね。",
+                    "romaji": "hai！doyoubigarakushimidesune。",
+                    "translation": "Yes! I'm excited for Saturday."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Sign off warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "私もです！では、また土曜日。",
+                    "kana": "わたしもです！では、またどようび。",
+                    "romaji": "watashimodesu！deha、matadoyoubi。",
+                    "translation": "Me too! See you Saturday then.",
+                    "quality": "correct",
+                    "next_turn_id": "end_saturday",
+                    "feedback": "Warm, natural goodbye!",
+                    "branch_label": "See you Sat"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます！またね。",
+                    "kana": "ありがとうございます！またね。",
+                    "romaji": "arigatougozaimasu！matane。",
+                    "translation": "Thanks! See you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_saturday",
+                    "feedback": "Friendly sign-off.",
+                    "branch_label": "Short"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、行きません。",
+                    "kana": "いいえ、いきません。",
+                    "romaji": "iie、ikimasen。",
+                    "translation": "Cancels right at the end.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep it warm: 私もです / また土曜日!"
+                  }
+                ]
+              },
+              "t11_bye_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい！日曜日、よろしくお願いします。",
+                    "kana": "はい！にちようび、よろしくおねがいします。",
+                    "romaji": "hai！nichiyoubi、yoroshikuonegaishimasu。",
+                    "translation": "Yes! Looking forward to Sunday."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Sign off politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、楽しみにしています！また日曜日。",
+                    "kana": "はい、らくしみにしています！またにちようび。",
+                    "romaji": "hai、rakushiminishiteimasu！matanichiyoubi。",
+                    "translation": "Yes, looking forward to it! See you Sunday.",
+                    "quality": "correct",
+                    "next_turn_id": "end_sunday",
+                    "feedback": "Warm wrap-up!",
+                    "branch_label": "See you Sun"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます！気をつけて来てくださいね。",
+                    "kana": "ありがとうございます！きをつけてきてくださいね。",
+                    "romaji": "arigatougozaimasu！kiotsuketekitekudasaine。",
+                    "translation": "Thanks! Take care coming over.",
+                    "quality": "correct",
+                    "next_turn_id": "end_sunday",
+                    "feedback": "Natural friendly reminder.",
+                    "branch_label": "Warm care"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、日曜日に行きません。",
+                    "kana": "はい、にちようびにいきません。",
+                    "romaji": "hai、nichiyoubiniikimasen。",
+                    "translation": "Contradicts meeting Sunday.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say また日曜日 / 楽しみにしています!"
+                  }
+                ]
+              },
+              "end_saturday": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "またね！",
+                    "kana": "またね！",
+                    "romaji": "matane！",
+                    "translation": "See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Smooth invitation & scheduling chat!"
+                "end_summary": "You nailed 〜ませんか, 〜ましょう, 〜ましょうか, and comparisons while planning an outing!"
+              },
+              "end_sunday": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、またね！",
+                    "kana": "はい、またね！",
+                    "romaji": "hai、matane！",
+                    "translation": "Yes, see you!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Smooth rescheduling and full N5 logistics chat!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Ken invites you to see a movie together.",
+          "grammar_explanation": "Ken invites you out for a movie and dinner. You negotiate days, compare theaters and foods, offer help, and finalize logistics.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -466,7 +1453,7 @@
     {
       "lesson_id": "LES-N5-75-L3",
       "lesson_number": 3,
-      "title": "Giving & Receiving Gifts",
+      "title": "Birthday Gifts & Giving/Receiving",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -475,11 +1462,11 @@
         {
           "screen_id": "SCR-N5-75-L3-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Giving & Receiving Gifts",
+          "prompt": "Birthday Gifts & Giving/Receiving",
           "conversation_chat": {
             "chat_id": "CHAT-N5-75-03",
-            "topic": "Giving & Receiving Gifts",
-            "scenario": "Lisa asks who gave you that present.",
+            "topic": "Birthday Gifts & Giving/Receiving",
+            "scenario": "Lisa admires your gift and chats about who gave what to whom, party prep, and comparing presents.",
             "partner_name": "Lisa",
             "partner_avatar": "L",
             "partner_role": "Friend",
@@ -489,93 +1476,93 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "そのプレゼントはきれいですね。",
-                    "kana": "そのぷれぜんとはきれいですね。",
-                    "romaji": "sonopurezentohakireidesune。",
-                    "translation": "That present is pretty!"
+                    "text": "その時計、とてもきれいですね！誕生日のプレゼントですか。",
+                    "kana": "そのとけい、とてもきれいですね！たんじょうびのぷれぜんとですか。",
+                    "romaji": "sonotokei、totemokireidesune！tanjoubinopurezentodesuka。",
+                    "translation": "That watch is so pretty! Is it a birthday present?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Tell Lisa your friend gave it to you (use くれました or もらいました!):",
+                "prompt": "Tell Lisa a friend gave it TO YOU (use くれました or もらいました):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "友達がくれました。",
-                    "kana": "ともだちがくれました。",
-                    "romaji": "tomodachigakuremashita。",
-                    "translation": "My friend gave it to me.",
+                    "text": "はい、友達がくれました。",
+                    "kana": "はい、ともだちがくれました。",
+                    "romaji": "hai、tomodachigakuremashita。",
+                    "translation": "Yes, my friend gave it to me.",
                     "quality": "correct",
-                    "next_turn_id": "t2_gave",
+                    "next_turn_id": "t2_friend",
                     "feedback": "Use くれる when someone gives something TO YOU!",
                     "branch_label": "くれる direction"
                   },
                   {
                     "id": "o2",
-                    "text": "友達にもらいました。",
-                    "kana": "ともだちにもらいました。",
-                    "romaji": "tomodachinimoraimashita。",
-                    "translation": "I received it from my friend.",
+                    "text": "はい、友達にもらいました。",
+                    "kana": "はい、ともだちにもらいました。",
+                    "romaji": "hai、tomodachinimoraimashita。",
+                    "translation": "Yes, I received it from my friend.",
                     "quality": "correct",
                     "next_turn_id": "t2_got",
-                    "feedback": "Use もらう with に/から when you receive from someone!",
+                    "feedback": "Use もらう with に/から when YOU are the receiver!",
                     "branch_label": "もらう direction"
                   },
                   {
                     "id": "o3",
-                    "text": "友達が私にあげました。",
-                    "kana": "ともだちがわたしにあげました。",
-                    "romaji": "tomodachigawatashiniagemashita。",
+                    "text": "はい、友達が私にあげました。",
+                    "kana": "はい、ともだちがわたしにあげました。",
+                    "romaji": "hai、tomodachigawatashiniagemashita。",
                     "translation": "Wrong giving direction.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "NEVER use あげる when YOU are the receiver — use くれる or もらう!"
+                    "feedback": "Never use あげる when YOU receive — use くれる or もらう!"
                   }
                 ]
               },
-              "t2_gave": {
+              "t2_friend": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "いいですね！何のプレゼントですか。",
-                    "kana": "いいですね！なんのぷれぜんとですか。",
-                    "romaji": "iidesune！nannopurezentodesuka。",
-                    "translation": "Nice! What kind of present is it?"
+                    "text": "わあ、優しい友達ですね！軽いですか。重いですか。",
+                    "kana": "わあ、やさしいともだちですね！かるいですか。おもいですか。",
+                    "romaji": "waa、yasashiitomodachidesune！karuidesuka。omoidesuka。",
+                    "translation": "Whoa, what a kind friend! Is it light or heavy?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you gave flowers to your mother too:",
+                "prompt": "Describe the gift using 軽い or 重い:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "私は母に花をあげました。",
-                    "kana": "わたしはははにはなをあげました。",
-                    "romaji": "watashihahahanihanaoagemashita。",
-                    "translation": "I gave flowers to my mother.",
+                    "text": "とても軽くて、使いやすいです。",
+                    "kana": "とてもかるくて、しいやすいです。",
+                    "romaji": "totemokarukute、shiiyasuidesu。",
+                    "translation": "It's very light and easy to use.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact directionality: I give → someone = あげる!",
-                    "branch_label": "あげる direction"
+                    "next_turn_id": "t3_mom",
+                    "feedback": "Clean い-adj て-form 軽くて!",
+                    "branch_label": "Light"
                   },
                   {
                     "id": "o2",
-                    "text": "赤い花をもらいました。",
-                    "kana": "あかいはなをもらいました。",
-                    "romaji": "akaihanaomoraimashita。",
-                    "translation": "I received red flowers.",
+                    "text": "少し重いですが、いろがとてもきれいです。",
+                    "kana": "すこしおもいですが、いろがとてもきれいです。",
+                    "romaji": "sukoshiomoidesuga、irogatotemokireidesu。",
+                    "translation": "It's a bit heavy, though the color is very pretty.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Color 赤い + もらいました.",
-                    "branch_label": "Red flowers"
+                    "next_turn_id": "t3_mom",
+                    "feedback": "Natural contrast が + 重い!",
+                    "branch_label": "Heavy, pretty"
                   },
                   {
                     "id": "o3",
-                    "text": "私は母に花をくれました。",
-                    "kana": "わたしはははにはなをくれました。",
-                    "romaji": "watashihahahanihanaokuremashita。",
-                    "translation": "Wrong direction for 'I gave mom'.",
+                    "text": "軽いじゃありません。",
+                    "kana": "かるいじゃありません。",
+                    "romaji": "karuijaarimasen。",
+                    "translation": "Invalid negative for い-adj.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "When YOU give to someone else, always use あげる!"
+                    "feedback": "Say 軽くて or 軽くないです."
                   }
                 ]
               },
@@ -583,80 +1570,597 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "青いシャツですね。昨日見た映画はどうでしたか。",
-                    "kana": "あおいしゃつですね。きのうみたえいがはどうでしたか。",
-                    "romaji": "aoishatsudesune。kinoumitaeigahadoudeshitaka。",
-                    "translation": "It's a blue shirt. How was the movie you saw yesterday?"
+                    "text": "どこの店で買ったか知っていますか。",
+                    "kana": "どこのみせでかったかしっていますか。",
+                    "romaji": "dokonomisedekattakashitteimasuka。",
+                    "translation": "Do you know which shop they bought it at?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer using plain past modifier + comparison:",
+                "prompt": "Answer using 知っています / 知りません (remember the exception!):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "昨日見た映画は一番よかったです。",
-                    "kana": "きのうみたえいがはいちばんよかったです。",
-                    "romaji": "kinoumitaeigahaichibanyokattadesu。",
-                    "translation": "The movie I saw yesterday was the best.",
+                    "text": "いいえ、知りません。",
+                    "kana": "いいえ、しりません。",
+                    "romaji": "iie、shirimasen。",
+                    "translation": "No, I don't know.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "昨日見た映画 modifies 映画 cleanly + 一番よかった!",
-                    "branch_label": "Plain past mod"
+                    "next_turn_id": "t3_mom",
+                    "feedback": "Critical N5 rule: negative of 知っています is ALWAYS 知りません!",
+                    "branch_label": "知りません"
                   },
                   {
                     "id": "o2",
-                    "text": "とても楽しかったです。",
-                    "kana": "とてもたのしかったです。",
-                    "romaji": "totemotanoshikattadesu。",
-                    "translation": "It was very fun.",
+                    "text": "はい、知っています。駅の近くのデパートの時計です。",
+                    "kana": "はい、しっています。えきのちかくのでぱーとのとけいです。",
+                    "romaji": "hai、shitteimasu。ekinochikakunodepaーtonotokeidesu。",
+                    "translation": "Yes, I know. It's a watch from the department store near the station.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean past い-adjective.",
-                    "branch_label": "Simple"
+                    "next_turn_id": "t3_mom",
+                    "feedback": "Accurate resultant state 知っています!",
+                    "branch_label": "知っています"
                   },
                   {
                     "id": "o3",
-                    "text": "昨日見ました映画はよかった。",
-                    "kana": "きのうみましたえいがはよかった。",
-                    "romaji": "kinoumimashitaeigahayokatta。",
-                    "translation": "Polite verb inside noun mod.",
+                    "text": "いいえ、知っていません。",
+                    "kana": "いいえ、しっていません。",
+                    "romaji": "iie、shitteimasen。",
+                    "translation": "Common error.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use plain past た-form before a noun: 見た映画."
+                    "feedback": "NEVER say 知っていません — always 知りません!"
                   }
                 ]
               },
-              "end_a": {
+              "t3_mom": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、いいですね！",
-                    "kana": "ああ、いいですね！",
-                    "romaji": "aa、iidesune！",
-                    "translation": "Oh, wonderful!"
+                    "text": "ほかの人からもプレゼントをもらいましたか。",
+                    "kana": "ほかのひとからもぷれぜんとをもらいましたか。",
+                    "romaji": "hokanohitokaramopurezentoomoraimashitaka。",
+                    "translation": "Did you receive presents from other people too?"
                   }
                 ],
-                "is_end": true,
-                "end_summary": "You nailed あげる / くれる / もらう directionality!"
+                "is_end": false,
+                "prompt": "Answer with からもらいました or くれました:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、母からもらいました。青いシャツをくれました。",
+                    "kana": "はい、ははからもらいました。あおいしゃつをくれました。",
+                    "romaji": "hai、hahakaramoraimashita。aoishatsuokuremashita。",
+                    "translation": "Yes, from my mother too. She gave me a blue shirt.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_gave",
+                    "feedback": "Great combo of もらいました and くれました!",
+                    "branch_label": "From mom"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、父が新しい鞄をくれました。",
+                    "kana": "はい、ちちがあたらしいかばんをくれました。",
+                    "romaji": "hai、chichigaatarashiikabanokuremashita。",
+                    "translation": "Yes, my father gave me a new bag.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_gave",
+                    "feedback": "Exact directionality: father → me = くれました!",
+                    "branch_label": "From dad"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、父が私に鞄をあげました。",
+                    "kana": "はい、ちちがわたしにかばんをあげました。",
+                    "romaji": "hai、chichigawatashinikabanoagemashita。",
+                    "translation": "Wrong direction for receiving.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use くれました (or もらいました) when family gives TO YOU!"
+                  }
+                ]
               },
-              "end_b": {
+              "t4_gave": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "いいですね！あなたは家族に何かあげましたか。",
+                    "kana": "いいですね！あなたはかぞくになにかあげましたか。",
+                    "romaji": "iidesune！anatahakazokuninanikaagemashitaka。",
+                    "translation": "Nice! Did you give anything to your family?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say what you gave using あげました:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、母の日に母に赤い花をあげました。",
+                    "kana": "はい、ははのにちにははにあかいはなをあげました。",
+                    "romaji": "hai、hahanonichinihahaniakaihanaoagemashita。",
+                    "translation": "Yes, on Mother's Day I gave red flowers to my mom.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_lisa_gift",
+                    "feedback": "Exact directionality: I → mom = あげました!",
+                    "branch_label": "Gave mom flowers"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "父にコーヒーと本をあげました。",
+                    "kana": "ちちにこーひーとほんをあげました。",
+                    "romaji": "chichinikoーhiーtohonoagemashita。",
+                    "translation": "I gave coffee and a book to my father.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_lisa_gift",
+                    "feedback": "Clean recipient に + あげました!",
+                    "branch_label": "Gave dad book"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "母に赤い花をくれました。",
+                    "kana": "ははにあかいはなをくれました。",
+                    "romaji": "hahaniakaihanaokuremashita。",
+                    "translation": "Wrong direction for 'I gave mom'.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "When YOU give to someone else, always use あげました!"
+                  }
+                ]
+              },
+              "t5_lisa_gift": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！来週、ケンさんの誕生日があります。一緒にプレゼントを買いませんか。",
+                    "kana": "いいですね！らいしゅう、けんさんのたんじょうびがあります。いっしょにぷれぜんとをかいませんか。",
+                    "romaji": "iidesune！raishuu、kensannotanjoubigaarimasu。isshonipurezentookaimasenka。",
+                    "translation": "Nice! Next week is Ken's birthday. Won't you buy a present together?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Accept with 〜ましょう:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいですね、一緒に買いましょう！何がいいですか。",
+                    "kana": "いいですね、いっしょにかいましょう！なにがいいですか。",
+                    "romaji": "iidesune、isshonikaimashou！nanigaiidesuka。",
+                    "translation": "Sounds great, let's buy one together! What would be good?",
+                    "quality": "correct",
+                    "next_turn_id": "t6_compare",
+                    "feedback": "Clean 一緒に + 〜ましょう!",
+                    "branch_label": "Accept shopping"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ぜひ買いましょう！ケンさんは何が一番好きですか。",
+                    "kana": "ぜひかいましょう！けんさんはなにがいちばんすきですか。",
+                    "romaji": "zehikaimashou！kensanhananigaichibansukidesuka。",
+                    "translation": "Definitely let's buy one! What does Ken like best?",
+                    "quality": "correct",
+                    "next_turn_id": "t6_compare",
+                    "feedback": "Natural superlative 一番!",
+                    "branch_label": "Ask #1 like"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、買いましょう。",
+                    "kana": "いいえ、かいましょう。",
+                    "romaji": "iie、kaimashou。",
+                    "translation": "Contradicts いいえ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Accept with いいですね / ぜひ買いましょう!"
+                  }
+                ]
+              },
+              "t6_compare": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本とシャツとどちらがいいですか。",
+                    "kana": "ほんとしゃつとどちらがいいですか。",
+                    "romaji": "hontoshatsutodochiragaiidesuka。",
+                    "translation": "Which is better, a book or a shirt?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Compare using 〜より / の方が:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "シャツより本の方がいいですよ。ケンさんは読むことが好きですから。",
+                    "kana": "しゃつよりほんのかたがいいですよ。けんさんはよむことがすきですから。",
+                    "romaji": "shatsuyorihonnokatagaiidesuyo。kensanhayomukotogasukidesukara。",
+                    "translation": "A book is better than a shirt, since Ken likes reading.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_book",
+                    "feedback": "Combines より/の方が + nominalization 読むこと!",
+                    "branch_label": "Book > shirt"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "本よりシャツの方がいいです。毎日着ることができますから。",
+                    "kana": "ほんよりしゃつのかたがいいです。まいにちきることができますから。",
+                    "romaji": "honyorishatsunokatagaiidesu。mainichikirukotogadekimasukara。",
+                    "translation": "A shirt is better than a book, since he can wear it every day.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_shirt",
+                    "feedback": "Combines より/の方が + ことができます!",
+                    "branch_label": "Shirt > book"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "本のよりシャツがいいです。",
+                    "kana": "ほんのよりしゃつがいいです。",
+                    "romaji": "honnoyorishatsugaiidesu。",
+                    "translation": "Unnatural particle のより.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say 本よりシャツの方がいいです."
+                  }
+                ]
+              },
+              "t7_book": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですね！私が前に読んだ面白い本があります。それをあげましょうか。",
+                    "kana": "そうですね！わたしがまえによんだおもしろいほんがあります。それをあげましょうか。",
+                    "romaji": "soudesune！watashigamaeniyondaomoshiroihongaarimasu。soreoagemashouka。",
+                    "translation": "True! There's an interesting book I read before. Shall I give him that?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Respond politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいですね！ケンさんはきっと好きですよ。",
+                    "kana": "いいですね！けんさんはきっとすきですよ。",
+                    "romaji": "iidesune！kensanhakittosukidesuyo。",
+                    "translation": "Nice! Ken will surely like it!",
+                    "quality": "correct",
+                    "next_turn_id": "t8_party",
+                    "feedback": "Warm agreement!",
+                    "branch_label": "Great idea"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "新しい本の方がいいですから、一緒に本屋で買いましょう。",
+                    "kana": "あたらしいほんのかたがいいですから、いっしょにほんやでかいましょう。",
+                    "romaji": "atarashiihonnokatagaiidesukara、isshonihonyadekaimashou。",
+                    "translation": "A new book is better, so let's buy one together at the bookstore.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_party",
+                    "feedback": "Clean の方が + 〜ましょう!",
+                    "branch_label": "Buy new book"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "それをくれましょう。",
+                    "kana": "それをくれましょう。",
+                    "romaji": "soreokuremashou。",
+                    "translation": "Invalid use of くれる.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep it simple: いいですね / 一緒に買いましょう."
+                  }
+                ]
+              },
+              "t7_shirt": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "青と白と、どちらのいろが一番好きですか。",
+                    "kana": "あおとしろと、どちらのいろがいちばんすきですか。",
+                    "romaji": "aotoshiroto、dochiranoirogaichibansukidesuka。",
+                    "translation": "Blue or white, which color does he like best?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose and suggest shopping together:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "白より青の方が好きですから、青いシャツをあげましょう。",
+                    "kana": "しろよりあおのかたがすきですから、あおいしゃつをあげましょう。",
+                    "romaji": "shiroyoriaonokatagasukidesukara、aoishatsuoagemashou。",
+                    "translation": "He likes blue more than white, so let's give a blue shirt.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_party",
+                    "feedback": "Combines より/の方が + あげましょう!",
+                    "branch_label": "Blue shirt"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "どちらもいいですから、デパートでえらびましょう。",
+                    "kana": "どちらもいいですから、でぱーとでえらびましょう。",
+                    "romaji": "dochiramoiidesukara、depaーtodeerabimashou。",
+                    "translation": "Either is fine, so let's choose at the department store.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_party",
+                    "feedback": "Natural どちらも + 〜ましょう!",
+                    "branch_label": "Choose at store"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "青いシャツをくれましょう。",
+                    "kana": "あおいしゃつをくれましょう。",
+                    "romaji": "aoishatsuokuremashou。",
+                    "translation": "Wrong direction for giving to Ken.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Giving to someone else uses あげる: あげましょう!"
+                  }
+                ]
+              },
+              "t8_party": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "パーティーもしますよ！誰をよびますか。",
+                    "kana": "ぱーてぃーもしますよ！だれをよびますか。",
+                    "romaji": "paーteiーmoshimasuyo！dareoyobimasuka。",
+                    "translation": "We're having a party too! Who should we invite?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest inviting friends with よびませんか / よびましょう:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "トムさんとマリアさんもよびませんか。",
+                    "kana": "とむさんとまりあさんもよびませんか。",
+                    "romaji": "tomusantomariasanmoyobimasenka。",
+                    "translation": "Won't we invite Tom and Maria too?",
+                    "quality": "correct",
+                    "next_turn_id": "t9_cake",
+                    "feedback": "Clean invitation 〜ませんか!",
+                    "branch_label": "Invite friends"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "クラスの友達をみんなよびましょう！賑やかになります。",
+                    "kana": "くらすのともだちをみんなよびましょう！にぎやかになります。",
+                    "romaji": "kurasunotomodachiominnayobimashou！nigiyakaninarimasu。",
+                    "translation": "Let's invite all our classmates! It'll get lively.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_cake",
+                    "feedback": "Combines 〜ましょう + な-adj change 賑やかになります!",
+                    "branch_label": "Invite class"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "友達をよんではいけません。",
+                    "kana": "ともだちをよんではいけません。",
+                    "romaji": "tomodachioyondehaikemasen。",
+                    "translation": "Says you must not invite friends.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use よびませんか or よびましょう."
+                  }
+                ]
+              },
+              "t9_cake": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！ケーキとリンゴと飲み物は誰が買いますか。",
+                    "kana": "いいですね！けーきとりんごとのみものはだれがかいますか。",
+                    "romaji": "iidesune！keーkitoringotonomimonohadaregakaimasuka。",
+                    "translation": "Great! Who will buy the cake, apples, and drinks?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Offer to help using 〜ましょうか:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "私がケーキと飲み物を買いましょうか。",
+                    "kana": "わたしがけーきとのみものをかいましょうか。",
+                    "romaji": "watashigakeーkitonomimonookaimashouka。",
+                    "translation": "Shall I buy the cake and drinks?",
+                    "quality": "correct",
+                    "next_turn_id": "t10_prep",
+                    "feedback": "Clean polite offer 〜ましょうか!",
+                    "branch_label": "Buy cake (ましょうか)"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "重い飲み物は私が持ちましょうか。",
+                    "kana": "おもいのみものはわたしがもちましょうか。",
+                    "romaji": "omoinomimonohawatashigamochimashouka。",
+                    "translation": "Shall I carry the heavy drinks?",
+                    "quality": "correct",
+                    "next_turn_id": "t10_prep",
+                    "feedback": "Great use of 重い + 持ちましょうか!",
+                    "branch_label": "Carry drinks"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "私が買いませんか。",
+                    "kana": "わたしがかいませんか。",
+                    "romaji": "watashigakaimasenka。",
+                    "translation": "Awkward to ask 'won't I buy?' instead of offering.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "For offering to do something yourself, use 〜ましょうか!"
+                  }
+                ]
+              },
+              "t10_prep": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！パーティーの前に、掃除をしたり、料理を作ったりしますね。",
+                    "kana": "ありがとうございます！ぱーてぃーのまえに、そうじをしたり、りょうりをつくったりしますね。",
+                    "romaji": "arigatougozaimasu！paーteiーnomaeni、soujioshitari、ryouriotsukuttarishimasune。",
+                    "translation": "Thank you! Before the party, I'll clean and cook."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Offer to help with prep:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "私も早く行って、手伝いましょうか。",
+                    "kana": "わたしもはやくいって、てつだいましょうか。",
+                    "romaji": "watashimohayakuitte、tetsudaimashouka。",
+                    "translation": "Shall I come early and help too?",
+                    "quality": "correct",
+                    "next_turn_id": "t11_bye_a",
+                    "feedback": "Polite offer 〜ましょうか!",
+                    "branch_label": "Offer help"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます！テーブルをきれいにしたり、椅子をおいたりします。",
+                    "kana": "ありがとうございます！てーぶるをきれいにしたり、いすをおいたりします。",
+                    "romaji": "arigatougozaimasu！teーburuokireinishitari、isuooitarishimasu。",
+                    "translation": "Thanks! I'll clean the table and put out chairs.",
+                    "quality": "correct",
+                    "next_turn_id": "t11_bye_b",
+                    "feedback": "Natural 〜たり〜たり!",
+                    "branch_label": "Set table"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "パーティーの前に掃除をしてりします。",
+                    "kana": "ぱーてぃーのまえにそうじをしてりします。",
+                    "romaji": "paーteiーnomaenisoujioshiterishimasu。",
+                    "translation": "Uses てり instead of たり.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use た-form + り: したり, 作ったり."
+                  }
+                ]
+              },
+              "t11_bye_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "お願いします！じゃあ、一緒に掃除しましょう。",
+                    "kana": "おねがいします！じゃあ、いっしょにそうじしましょう。",
+                    "romaji": "onegaishimasu！jaa、isshonisoujishimashou。",
+                    "translation": "Yes please! Let's clean together then."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Warm closing:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、分かりました！またれんらくします。",
+                    "kana": "はい、わかりました！またれんらくします。",
+                    "romaji": "hai、wakarimashita！matarenrakushimasu。",
+                    "translation": "Yes, got it! I'll message you again.",
+                    "quality": "correct",
+                    "next_turn_id": "end_gift_given",
+                    "feedback": "Warm, natural wrap-up!",
+                    "branch_label": "Message soon"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、楽しみにしています！",
+                    "kana": "はい、らくしみにしています！",
+                    "romaji": "hai、rakushiminishiteimasu！",
+                    "translation": "Yes, I'm looking forward to it!",
+                    "quality": "correct",
+                    "next_turn_id": "end_gift_given",
+                    "feedback": "Friendly ending.",
+                    "branch_label": "Excited"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、てつだいません。",
+                    "kana": "いいえ、てつだいません。",
+                    "romaji": "iie、tetsudaimasen。",
+                    "translation": "Contradicts offering help.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Close warmly: 分かりました!"
+                  }
+                ]
+              },
+              "t11_bye_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わあ、たすかります！ケンさんもきっとうれしいですよ。",
+                    "kana": "わあ、たすかります！けんさんもきっとうれしいですよ。",
+                    "romaji": "waa、tasukarimasu！kensanmokittoureshiidesuyo。",
+                    "translation": "Whoa, that helps so much! Ken will surely be happy too."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close the chat warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、いいパーティーにしましょう！",
+                    "kana": "はい、いいぱーてぃーにしましょう！",
+                    "romaji": "hai、iipaーteiーnishimashou！",
+                    "translation": "Yes, let's make it a great party!",
+                    "quality": "correct",
+                    "next_turn_id": "end_party_plan",
+                    "feedback": "Capstone noun + にしましょう!",
+                    "branch_label": "Great party"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます！また明日。",
+                    "kana": "ありがとうございます！またあした。",
+                    "romaji": "arigatougozaimasu！mataashita。",
+                    "translation": "Thanks! See you tomorrow.",
+                    "quality": "correct",
+                    "next_turn_id": "end_party_plan",
+                    "feedback": "Polite friend sign-off.",
+                    "branch_label": "See you"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、パーティーに行きません。",
+                    "kana": "はい、ぱーてぃーにいきません。",
+                    "romaji": "hai、paーteiーniikimasen。",
+                    "translation": "Contradicts planning the party.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep it warm: いいパーティーにしましょう!"
+                  }
+                ]
+              },
+              "end_gift_given": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "またね！ありがとうございます。",
+                    "kana": "またね！ありがとうございます。",
+                    "romaji": "matane！arigatougozaimasu。",
+                    "translation": "See you! Thank you."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Natural gift & movie conversation!"
+                "end_summary": "You nailed あげる / くれる / もらう directionality with zero mix-ups!"
+              },
+              "end_party_plan": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい！また明日ね。",
+                    "kana": "はい！またあしたね。",
+                    "romaji": "hai！mataashitane。",
+                    "translation": "Yes! See you tomorrow."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Awesome birthday planning with comparisons, offers, and 〜たり〜たり!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Lisa asks who gave you that present.",
+          "grammar_explanation": "Lisa admires your gift and chats about who gave what to whom, party prep, and comparing presents.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -669,7 +2173,7 @@
     {
       "lesson_id": "LES-N5-75-L4",
       "lesson_number": 4,
-      "title": "Comparing Things & Superlatives",
+      "title": "Comparing Seasons, Cities & Transport",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -678,11 +2182,11 @@
         {
           "screen_id": "SCR-N5-75-L4-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Comparing Things & Superlatives",
+          "prompt": "Comparing Seasons, Cities & Transport",
           "conversation_chat": {
             "chat_id": "CHAT-N5-75-04",
-            "topic": "Comparing Things & Superlatives",
-            "scenario": "Tom asks which season and transport you think are best.",
+            "topic": "Comparing Seasons, Cities & Transport",
+            "scenario": "You and Tom have a lively friendly debate comparing seasons, Japanese cities, food, and ways to get around.",
             "partner_name": "Tom",
             "partner_avatar": "T",
             "partner_role": "Friend",
@@ -692,36 +2196,36 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "季節の中で一番好きなのはどれですか。",
-                    "kana": "きせつのなかでいちばんすきなのはどれですか。",
-                    "romaji": "kisetsunonakadeichibansukinanohadoredesuka。",
-                    "translation": "Out of the seasons, which do you like best?"
+                    "text": "季節の中で、一番好きなのはどれですか。",
+                    "kana": "きせつのなかで、いちばんすきなのはどれですか。",
+                    "romaji": "kisetsunonakade、ichibansukinanohadoredesuka。",
+                    "translation": "Out of the seasons, which one do you like the best?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer with 〜で一番〜です:",
+                "prompt": "Answer using 一番〜です:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "春が一番好きです。",
-                    "kana": "はるがいちばんすきです。",
-                    "romaji": "harugaichibansukidesu。",
-                    "translation": "I like spring the best.",
+                    "text": "春が一番好きです。さくらがとてもきれいですから。",
+                    "kana": "はるがいちばんすきです。さくらがとてもきれいですから。",
+                    "romaji": "harugaichibansukidesu。sakuragatotemokireidesukara。",
+                    "translation": "I like spring the best, because cherry blossoms are very pretty.",
                     "quality": "correct",
-                    "next_turn_id": "t2_trans",
-                    "feedback": "Exact superlative marker 一番!",
-                    "branch_label": "Superlative"
+                    "next_turn_id": "t2_spring",
+                    "feedback": "Clean superlative 一番 + reason から!",
+                    "branch_label": "Spring #1"
                   },
                   {
                     "id": "o2",
-                    "text": "秋が一番好きです。",
-                    "kana": "あきがいちばんすきです。",
-                    "romaji": "akigaichibansukidesu。",
-                    "translation": "I like autumn the best.",
+                    "text": "秋が一番好きです。涼しくて、食べ物が美味しいですから。",
+                    "kana": "あきがいちばんすきです。すずしくて、たべものがおいしいですから。",
+                    "romaji": "akigaichibansukidesu。suzushikute、tabemonogaoishiidesukara。",
+                    "translation": "I like autumn the best, because it's cool and food is delicious.",
                     "quality": "correct",
-                    "next_turn_id": "t2_aut",
-                    "feedback": "Clean superlative reply.",
-                    "branch_label": "Autumn"
+                    "next_turn_id": "t2_autumn",
+                    "feedback": "Clean い-adj て-form 涼しくて + 一番!",
+                    "branch_label": "Autumn #1"
                   },
                   {
                     "id": "o3",
@@ -735,131 +2239,648 @@
                   }
                 ]
               },
-              "t2_trans": {
+              "t2_spring": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "新幹線とバスとどちらが速いですか。",
-                    "kana": "しんかんせんとばすとどちらがはやいですか。",
-                    "romaji": "shinkansentobasutodochiragahayaidesuka。",
-                    "translation": "Which is faster, bullet train or bus?"
+                    "text": "春はいいですね！夏と冬とどちらが好きですか。",
+                    "kana": "はるはいいですね！なつとふゆとどちらがすきですか。",
+                    "romaji": "haruhaiidesune！natsutofuyutodochiragasukidesuka。",
+                    "translation": "Spring is nice! Between summer and winter, which do you like?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say the train is faster than the bus (using より):",
+                "prompt": "Compare two seasons using より / の方が:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "電車はバスより速いです。",
-                    "kana": "でんしゃはばすよりはやいです。",
-                    "romaji": "denshahabasuyorihayaidesu。",
-                    "translation": "The train is faster than the bus.",
+                    "text": "夏より冬の方が好きです。温泉に入ることができますから。",
+                    "kana": "なつよりふゆのかたがすきです。おんせんにはいることができますから。",
+                    "romaji": "natsuyorifuyunokatagasukidesu。onsennihairukotogadekimasukara。",
+                    "translation": "I like winter more than summer, because I can go to hot springs.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact comparison structure!",
-                    "branch_label": "A は B より"
+                    "next_turn_id": "t3_city",
+                    "feedback": "Clean A より B の方が + potential!",
+                    "branch_label": "Winter > summer"
                   },
                   {
                     "id": "o2",
-                    "text": "バスは電車より遅いです。",
-                    "kana": "ばすはでんしゃよりおそいです。",
-                    "romaji": "basuhadenshayoriosoidesu。",
-                    "translation": "The bus is slower than the train.",
+                    "text": "冬より夏の方が好きです。海で泳ぐことができますから。",
+                    "kana": "ふゆよりなつのかたがすきです。うみでおよぐことができますから。",
+                    "romaji": "fuyuyorinatsunokatagasukidesu。umideoyogukotogadekimasukara。",
+                    "translation": "I like summer more than winter, because I can swim in the sea.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Accurate comparison using 遅い.",
-                    "branch_label": "Reverse より"
+                    "next_turn_id": "t3_city",
+                    "feedback": "Natural comparison + ことができます!",
+                    "branch_label": "Summer > winter"
                   },
                   {
                     "id": "o3",
-                    "text": "電車よりバスが速い。",
-                    "kana": "でんしゃよりばすがはやい。",
-                    "romaji": "denshayoribasugahayai。",
+                    "text": "夏のより冬が好き。",
+                    "kana": "なつのよりふゆがすき。",
+                    "romaji": "natsunoyorifuyugasuki。",
+                    "translation": "Unnatural のより.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say 夏より冬の方が好きです."
+                  }
+                ]
+              },
+              "t2_autumn": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですね！夏と冬、どちらの方が好きですか。",
+                    "kana": "そうですね！なつとふゆ、どちらのかたがすきですか。",
+                    "romaji": "soudesune！natsutofuyu、dochiranokatagasukidesuka。",
+                    "translation": "True! Which do you prefer, summer or winter?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Compare using 〜より / の方が or どちらも:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "どちらも好きですが、冬の方が好きです。",
+                    "kana": "どちらもすきですが、ふゆのかたがすきです。",
+                    "romaji": "dochiramosukidesuga、fuyunokatagasukidesu。",
+                    "translation": "I like both, though I prefer winter.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_city",
+                    "feedback": "Natural どちらも + contrast が + の方が!",
+                    "branch_label": "Both, winter"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "冬はとても寒いですから、夏の方が好きです。",
+                    "kana": "ふゆはとてもさむいですから、なつのかたがすきです。",
+                    "romaji": "fuyuhatotemosamuidesukara、natsunokatagasukidesu。",
+                    "translation": "Winter is very cold, so I prefer summer.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_city",
+                    "feedback": "Clean reason から + の方が!",
+                    "branch_label": "Summer"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "冬の方がより好きです。",
+                    "kana": "ふゆのかたがよりすきです。",
+                    "romaji": "fuyunokatagayorisukidesu。",
+                    "translation": "Double comparison marker.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop より after の方が: 冬の方が好きです."
+                  }
+                ]
+              },
+              "t3_city": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "日本の町で、東京と京都とどちらが好きですか。",
+                    "kana": "にほんのまちで、とうきょうときょうととどちらがすきですか。",
+                    "romaji": "nihonnomachide、toukyoutokyoutotodochiragasukidesuka。",
+                    "translation": "Among Japanese cities, which do you like, Tokyo or Kyoto?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Compare Tokyo and Kyoto:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "京都は東京より静かですから、京都の方が好きです。",
+                    "kana": "きょうとはとうきょうよりしずかですから、きょうとのかたがすきです。",
+                    "romaji": "kyoutohatoukyouyorishizukadesukara、kyoutonokatagasukidesu。",
+                    "translation": "Kyoto is quieter than Tokyo, so I like Kyoto more.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_kyoto",
+                    "feedback": "Clean な-adj 静か + より + の方が!",
+                    "branch_label": "Kyoto > Tokyo"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "東京は京都より賑やかで便利ですから、東京の方が好きです。",
+                    "kana": "とうきょうはきょうとよりにぎやかでべんりですから、とうきょうのかたがすきです。",
+                    "romaji": "toukyouhakyoutoyorinigiyakadebenridesukara、toukyounokatagasukidesu。",
+                    "translation": "Tokyo is livelier and more convenient than Kyoto, so I prefer Tokyo.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_tokyo",
+                    "feedback": "Accurate な-adj chaining 賑やかで便利!",
+                    "branch_label": "Tokyo > Kyoto"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "京都は東京より静かなです。",
+                    "kana": "きょうとはとうきょうよりしずかなです。",
+                    "romaji": "kyoutohatoukyouyorishizukanadesu。",
+                    "translation": "Extra な before です.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never put な before です: 静かです!"
+                  }
+                ]
+              },
+              "t4_kyoto": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "京都の古いてらはきれいですね。大阪にも行ったことがありますか。",
+                    "kana": "きょうとのふるいてらはきれいですね。おおさかにもいったことがありますか。",
+                    "romaji": "kyoutonofuruiterahakireidesune。oosakanimoittakotogaarimasuka。",
+                    "translation": "Kyoto's old temples are pretty. Have you been to Osaka too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with 〜たことがあります / ことがありません:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、一度行ったことがあります。食べ物が一番美味しい町です。",
+                    "kana": "はい、いちどいったことがあります。たべものがいちばんおいしいまちです。",
+                    "romaji": "hai、ichidoittakotogaarimasu。tabemonogaichibanoishiimachidesu。",
+                    "translation": "Yes, I've been once. It's the town with the most delicious food.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_region",
+                    "feedback": "Irregular 行ったことがあります + 一番!",
+                    "branch_label": "Been to Osaka"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、まだありませんが、行きたいです。",
+                    "kana": "いいえ、まだありませんが、いきたいです。",
+                    "romaji": "iie、madaarimasenga、ikitaidesu。",
+                    "translation": "No, not yet, though I want to go.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_region",
+                    "feedback": "Clean negative experience + 行きたいです!",
+                    "branch_label": "Not yet"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、行きたことがあります。",
+                    "kana": "はい、ぎょうきたことがあります。",
+                    "romaji": "hai、gyoukitakotogaarimasu。",
+                    "translation": "Wrong た-form of 行く.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "行く is irregular: always 行ったことがあります!"
+                  }
+                ]
+              },
+              "t4_tokyo": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "東京は大きいですよね！夜も、星はあまり見えませんね。",
+                    "kana": "とうきょうはおおきいですよね！よるも、ほしはあまりけんえませんね。",
+                    "romaji": "toukyouhaookiidesuyone！yorumo、hoshihaamarikenemasenne。",
+                    "translation": "Tokyo is huge! You can't really see stars at night either."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Respond comparing Tokyo to a smaller town or island:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "でも、島の夜は東京より星がとてもきれいです。",
+                    "kana": "でも、しまのよるはとうきょうよりほしがとてもきれいです。",
+                    "romaji": "demo、shimanoyoruhatoukyouyorihoshigatotemokireidesu。",
+                    "translation": "Still, at night on an island the stars are much prettier than in Tokyo.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_region",
+                    "feedback": "Clean comparison with より!",
+                    "branch_label": "Island stars"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、静かな町の方が東京より空が広いです。",
+                    "kana": "はい、しずかなまちのかたがとうきょうよりそらがひろいです。",
+                    "romaji": "hai、shizukanamachinokatagatoukyouyorisoragahiroidesu。",
+                    "translation": "Yes, in a quiet town the sky is wider than in Tokyo.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_region",
+                    "feedback": "Clean の方が + より!",
+                    "branch_label": "Wide sky"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "東京より島の星がきれいくないですか。",
+                    "kana": "とうきょうよりしまのほしがきれいくないですか。",
+                    "romaji": "toukyouyorishimanohoshigakireikunaidesuka。",
+                    "translation": "Confusing negative question.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "State the comparison cleanly: 島は東京より星がきれいです."
+                  }
+                ]
+              },
+              "t5_region": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "日本の東と西、北と南、どこへ一番行きたいですか。",
+                    "kana": "にほんのひがしとにし、きたとみなみ、どこへいちばんいきたいですか。",
+                    "romaji": "nihonnohigashitonishi、kitatominami、dokoheichibanikitaidesuka。",
+                    "translation": "East, west, north, or south of Japan: where do you want to go most?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose a compass direction cleanly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "南の島へ一番行きたいです。海が青いですから。",
+                    "kana": "みなみのしまへいちばんいきたいです。うみがあおいですから。",
+                    "romaji": "minaminoshimaheichibanikitaidesu。umigaaoidesukara。",
+                    "translation": "I want to go to a southern island most, because the sea is blue.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_food",
+                    "feedback": "Clean compass direction + 一番!",
+                    "branch_label": "South island"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "北の町へ行きたいです。冬の雪を見たいですから。",
+                    "kana": "きたのまちへいきたいです。ふゆのゆきをみたいですから。",
+                    "romaji": "kitanomachiheikitaidesu。fuyunoyukiomitaidesukara。",
+                    "translation": "I want to go to a northern town, because I want to see winter snow.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_food",
+                    "feedback": "Clean compass direction 北!",
+                    "branch_label": "North snow"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "南の島を一番行きたいです。",
+                    "kana": "みなみのしまをいちばんいきたいです。",
+                    "romaji": "minaminoshimaoichibanikitaidesu。",
+                    "translation": "Uses を instead of へ/に with 行く.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Motion verbs take へ or に: 南の島へ行きたいです."
+                  }
+                ]
+              },
+              "t6_food": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "食べ物で、カレーとラーメンとすし、どれが一番好きですか。",
+                    "kana": "たべもので、かれーとらーめんとすし、どれがいちばんすきですか。",
+                    "romaji": "tabemonode、kareーtoraーmentosushi、doregaichibansukidesuka。",
+                    "translation": "Between curry, ramen, and sushi, which do you like best?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Use 一番 for 3+ items:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "三つの中で、すしが一番好きです。",
+                    "kana": "みっつのなかで、すしがいちばんすきです。",
+                    "romaji": "mittsunonakade、sushigaichibansukidesu。",
+                    "translation": "Out of the three, I like sushi the best.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_fruit",
+                    "feedback": "Exact 〜の中で一番 pattern!",
+                    "branch_label": "Sushi #1"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ラーメンが一番好きです。カレーより好きです。",
+                    "kana": "らーめんがいちばんすきです。かれーよりすきです。",
+                    "romaji": "raーmengaichibansukidesu。kareーyorisukidesu。",
+                    "translation": "I like ramen best. More than curry.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_fruit",
+                    "feedback": "Combines superlative 一番 + comparison より!",
+                    "branch_label": "Ramen #1"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "三つの中で、すしの方が好きです。",
+                    "kana": "みっつのなかで、すしのかたがすきです。",
+                    "romaji": "mittsunonakade、sushinokatagasukidesu。",
+                    "translation": "Uses の方が (for 2 items) with 3 items.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "For 3+ items, always use 一番: すしが一番好きです."
+                  }
+                ]
+              },
+              "t7_fruit": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "果物は何が一番好きですか。リンゴですか、バナナですか。",
+                    "kana": "くだものはなにがいちばんすきですか。りんごですか、ばななですか。",
+                    "romaji": "kudamonohananigaichibansukidesuka。ringodesuka、bananadesuka。",
+                    "translation": "What fruit do you like best? Apples or bananas?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer comparing fruit:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "バナナよりリンゴの方が好きです。",
+                    "kana": "ばななよりりんごのかたがすきです。",
+                    "romaji": "bananayoriringonokatagasukidesu。",
+                    "translation": "I like apples more than bananas.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_trans",
+                    "feedback": "Clean リンゴ + より/の方が!",
+                    "branch_label": "Apples > bananas"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "リンゴが一番好きです。毎日一つ食べます。",
+                    "kana": "りんごがいちばんすきです。まいにちひとつたべます。",
+                    "romaji": "ringogaichibansukidesu。mainichihitotsutabemasu。",
+                    "translation": "I like apples best. I eat one every day.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_trans",
+                    "feedback": "Clean counter 一つ + 一番!",
+                    "branch_label": "Apple a day"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "バナナのよりリンゴがいい。",
+                    "kana": "ばななのよりりんごがいい。",
+                    "romaji": "banananoyoriringogaii。",
+                    "translation": "Unnatural のより.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say バナナよりリンゴの方がいいです."
+                  }
+                ]
+              },
+              "t8_trans": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "遠くへ旅行する時、新幹線とバスと飛行機、どれが一番いいですか。",
+                    "kana": "とおくへりょこうするとき、しんかんせんとばすとひこうき、どれがいちばんいいですか。",
+                    "romaji": "tookuheryokousurutoki、shinkansentobasutohikouki、doregaichibaniidesuka。",
+                    "translation": "When traveling far, which is best: bullet train, bus, or plane?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Compare speed or price using より / 一番:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "飛行機が一番速いです。でも、新幹線も便利です。",
+                    "kana": "ひこうきがいちばんはやいです。でも、しんかんせんもべんりです。",
+                    "romaji": "hikoukigaichibanhayaidesu。demo、shinkansenmobenridesu。",
+                    "translation": "Planes are the fastest. Though the bullet train is also convenient.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_luggage",
+                    "feedback": "Accurate superlative 一番速い!",
+                    "branch_label": "Plane fastest"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "バスは新幹線より遅いですが、一番安いです。",
+                    "kana": "ばすはしんかんせんよりおそいですが、いちばんやすいです。",
+                    "romaji": "basuhashinkansenyoriosoidesuga、ichibanyasuidesu。",
+                    "translation": "The bus is slower than the bullet train, though the cheapest.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_luggage",
+                    "feedback": "Combines より + 一番!",
+                    "branch_label": "Bus cheapest"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "バスは新幹線より速いです。",
+                    "kana": "ばすはしんかんせんよりはやいです。",
+                    "romaji": "basuhashinkansenyorihayaidesu。",
                     "translation": "Factually flipped.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Say 電車はバスより速いです."
+                    "feedback": "Say バスは新幹線より遅いです (or 新幹線はバスより速いです)."
                   }
                 ]
               },
-              "t2_aut": {
+              "t9_luggage": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "東と西とどちらへ行きますか。",
-                    "kana": "ひがしとにしとどちらへいきますか。",
-                    "romaji": "higashitonishitodochiraheikimasuka。",
-                    "translation": "Will you go east or west?"
+                    "text": "旅行の鞄、軽い方が便利ですか。",
+                    "kana": "りょこうのかばん、かるいかたがべんりですか。",
+                    "romaji": "ryokounokaban、karuikatagabenridesuka。",
+                    "translation": "Is a lighter travel bag more convenient?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Choose one direction cleanly:",
+                "prompt": "Agree using 軽い / 重い:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "西へ行きます。",
-                    "kana": "にしへいきます。",
-                    "romaji": "nishiheikimasu。",
-                    "translation": "I'll go west.",
+                    "text": "はい、重い鞄より軽い鞄の方がとても便利です。",
+                    "kana": "はい、おもいかばんよりかるいかばんのかたがとてもべんりです。",
+                    "romaji": "hai、omoikabanyorikaruikabannokatagatotemobenridesu。",
+                    "translation": "Yes, a light bag is much more convenient than a heavy bag.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clear compass direction.",
-                    "branch_label": "West"
+                    "next_turn_id": "t10_invite",
+                    "feedback": "Clean comparison of 重い vs 軽い!",
+                    "branch_label": "Light > heavy"
                   },
                   {
                     "id": "o2",
-                    "text": "南と北も行きます。",
-                    "kana": "みなみときたもいきます。",
-                    "romaji": "minamitokitamoikimasu。",
-                    "translation": "I'll go south and north too.",
+                    "text": "はい、軽いと歩くのが楽になりますから、軽い方が一番です。",
+                    "kana": "はい、かるいとあるくのがらくになりますから、かるいかたがいちばんです。",
+                    "romaji": "hai、karuitoarukunogarakuninarimasukara、karuikatagaichibandesu。",
+                    "translation": "Yes, lighter is easier to walk with, so lighter is best.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Combines compass kanji cleanly.",
-                    "branch_label": "Multi"
+                    "next_turn_id": "t10_invite",
+                    "feedback": "Clean 〜なります + の方が!",
+                    "branch_label": "Lighter is best"
                   },
                   {
                     "id": "o3",
-                    "text": "東を行きます。",
-                    "kana": "ひがしをいきます。",
-                    "romaji": "higashioikimasu。",
-                    "translation": "Uses を instead of へ.",
+                    "text": "はい、軽いのより重いが便利です。",
+                    "kana": "はい、かるいのよりおもいがべんりです。",
+                    "romaji": "hai、karuinoyoriomoigabenridesu。",
+                    "translation": "Backwards logic and のより.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Direction takes へ or に."
+                    "feedback": "Say 重いより軽い方が便利です."
                   }
                 ]
               },
-              "end_a": {
+              "t10_invite": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですね！",
-                    "kana": "ああ、そうですね！",
-                    "romaji": "aa、soudesune！",
-                    "translation": "Oh, that's true!"
+                    "text": "つぎの休み、一緒にどこかへ行きませんか。ふねにものりましょう。",
+                    "kana": "つぎのやすみ、いっしょにどこかへいきませんか。ふねにものりましょう。",
+                    "romaji": "tsuginoyasumi、isshonidokokaheikimasenka。funenimonorimashou。",
+                    "translation": "On our next holiday, won't we go somewhere together? Let's ride a boat too!"
                   }
                 ],
-                "is_end": true,
-                "end_summary": "You nailed より comparisons and 一番 superlatives!"
+                "is_end": false,
+                "prompt": "Accept warmly with 〜ましょう:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいですね！ふねにのって、南の島へ行きましょう。",
+                    "kana": "いいですね！ふねにのって、みなみのしまへいきましょう。",
+                    "romaji": "iidesune！funeninotte、minaminoshimaheikimashou。",
+                    "translation": "Sounds great! Let's take a boat and go to a southern island.",
+                    "quality": "correct",
+                    "next_turn_id": "t11_bye_a",
+                    "feedback": "Clean て-chain + ふね + 〜ましょう!",
+                    "branch_label": "Southern island"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ぜひ行きましょう！静かな町を散歩したり、写真を撮ったりしたいです。",
+                    "kana": "ぜひいきましょう！しずかなまちをさんぽしたり、しゃしんをとったりしたいです。",
+                    "romaji": "zehiikimashou！shizukanamachiosanposhitari、shashinotottarishitaidesu。",
+                    "translation": "Definitely let's go! I want to stroll in a quiet town and take photos.",
+                    "quality": "correct",
+                    "next_turn_id": "t11_bye_b",
+                    "feedback": "Capstone combo: ましょう + たり〜たり + たい!",
+                    "branch_label": "Quiet town"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、行きましょう。",
+                    "kana": "いいえ、いきましょう。",
+                    "romaji": "iie、ikimashou。",
+                    "translation": "Contradicts いいえ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Accept warmly with いいですね、行きましょう!"
+                  }
+                ]
               },
-              "end_b": {
+              "t11_bye_a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "いいですね！話すのが楽しみです。",
+                    "kana": "いいですね！はなすのがらくしみです。",
+                    "romaji": "iidesune！hanasunogarakushimidesu。",
+                    "translation": "Awesome! I'm excited to talk more about it."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close the debate warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、私もです！またれんらくします。",
+                    "kana": "はい、わたしもです！またれんらくします。",
+                    "romaji": "hai、watashimodesu！matarenrakushimasu。",
+                    "translation": "Yes, me too! I'll message you.",
+                    "quality": "correct",
+                    "next_turn_id": "end_nature",
+                    "feedback": "Natural friendly ending!",
+                    "branch_label": "Message soon"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます！またね。",
+                    "kana": "ありがとうございます！またね。",
+                    "romaji": "arigatougozaimasu！matane。",
+                    "translation": "Thanks! See you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_nature",
+                    "feedback": "Clean sign-off.",
+                    "branch_label": "Short"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、ふねにのりません。",
+                    "kana": "いいえ、ふねにのりません。",
+                    "romaji": "iie、funeninorimasen。",
+                    "translation": "Cancels right at the end.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep it consistent: 私もです!"
+                  }
+                ]
+              },
+              "t11_bye_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今日、たくさん話して楽しかったですね。",
+                    "kana": "きょう、たくさんはなしてたのしかったですね。",
+                    "romaji": "kyou、takusanhanashitetanoshikattadesune。",
+                    "translation": "Talking so much today was fun, wasn't it?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Agree using past い-adj 楽しかったです:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、とても楽しかったです！また話しましょう。",
+                    "kana": "はい、とてもたのしかったです！またはなしましょう。",
+                    "romaji": "hai、totemotanoshikattadesu！matahanashimashou。",
+                    "translation": "Yes, it was very fun! Let's talk again.",
+                    "quality": "correct",
+                    "next_turn_id": "end_city",
+                    "feedback": "Exact past い-adj + 〜ましょう!",
+                    "branch_label": "Fun + ましょう"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、面白かったです。ありがとうございます。",
+                    "kana": "はい、おもしろかったです。ありがとうございます。",
+                    "romaji": "hai、omoshirokattadesu。arigatougozaimasu。",
+                    "translation": "Yes, it was interesting. Thank you.",
+                    "quality": "correct",
+                    "next_turn_id": "end_city",
+                    "feedback": "Natural wrap-up!",
+                    "branch_label": "Interesting"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、楽しいでした。",
+                    "kana": "はい、たのしいでした。",
+                    "romaji": "hai、tanoshiideshita。",
+                    "translation": "Invalid past い-adj form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always say 楽しかったです!"
+                  }
+                ]
+              },
+              "end_nature": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい！またね。",
+                    "kana": "はい！またね。",
+                    "romaji": "hai！matane。",
+                    "translation": "Yes! See you."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Clean comparison chat!"
+                "end_summary": "You nailed より comparisons, どちらが, 一番 superlatives, and compass/transport fluency!"
+              },
+              "end_city": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、また話しましょう！",
+                    "kana": "はい、またはなしましょう！",
+                    "romaji": "hai、matahanashimashou！",
+                    "translation": "Yes, let's talk again!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Great lively debate synthesizing all N5 comparison patterns!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Tom asks which season and transport you think are best.",
+          "grammar_explanation": "You and Tom have a lively friendly debate comparing seasons, Japanese cities, food, and ways to get around.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -872,7 +2893,7 @@
     {
       "lesson_id": "LES-N5-75-L5",
       "lesson_number": 5,
-      "title": "Full N5 Wrap-Up",
+      "title": "Celebrating N5 & Planning Japan",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -881,11 +2902,11 @@
         {
           "screen_id": "SCR-N5-75-L5-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Full N5 Wrap-Up",
+          "prompt": "Celebrating N5 & Planning Japan",
           "conversation_chat": {
             "chat_id": "CHAT-N5-75-05",
-            "topic": "Full N5 Wrap-Up",
-            "scenario": "Emma celebrates finishing N5 with you and chats about future plans.",
+            "topic": "Celebrating N5 & Planning Japan",
+            "scenario": "You and Emma celebrate finishing all of JLPT N5, reflect on how far you've come, thank each other, and plan a real trip to Japan together!",
             "partner_name": "Emma",
             "partner_avatar": "E",
             "partner_role": "Study partner",
@@ -895,83 +2916,271 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "日本語の勉強は楽しかったですか。",
-                    "kana": "にほんごのべんきょうはたのしかったですか。",
-                    "romaji": "nihongonobenkyouhatanoshikattadesuka。",
-                    "translation": "Was studying Japanese fun?"
+                    "text": "おめでとうございます！日本語の勉強が終わりましたね。どうでしたか。",
+                    "kana": "おめでとうございます！にほんごのべんきょうがおわりましたね。どうでしたか。",
+                    "romaji": "omedetougozaimasu！nihongonobenkyougaowarimashitane。doudeshitaka。",
+                    "translation": "Congratulations! Our Japanese studies are finished! How was it?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Share your reflection using past tense and future plans:",
+                "prompt": "Reflect using past い-adjectives and future plans:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、とても楽しかったです。これからも勉強するつもりです。",
-                    "kana": "はい、とてもたのしかったです。これからもべんきょうするつもりです。",
-                    "romaji": "hai、totemotanoshikattadesu。korekaramobenkyousurutsumoridesu。",
-                    "translation": "Yes, it was very fun. I plan to keep studying.",
+                    "text": "とても楽しかったです。これからも勉強するつもりです。",
+                    "kana": "とてもたのしかったです。これからもべんきょうするつもりです。",
+                    "romaji": "totemotanoshikattadesu。korekaramobenkyousurutsumoridesu。",
+                    "translation": "It was very fun. I plan to keep studying from here too.",
                     "quality": "correct",
-                    "next_turn_id": "t2_plan",
-                    "feedback": "Combines past い-adj and 〜つもりです seamlessly!",
-                    "branch_label": "Reflect + plan"
+                    "next_turn_id": "t2_fun",
+                    "feedback": "Clean past い-adj + 〜つもりです!",
+                    "branch_label": "Fun + keep going"
                   },
                   {
                     "id": "o2",
-                    "text": "少し難しかったですが、よかったです。",
-                    "kana": "すこしむずかしかったですが、よかったです。",
-                    "romaji": "sukoshimuzukashikattadesuga、yokattadesu。",
-                    "translation": "It was a little hard, but it was good.",
+                    "text": "少し難しかったですが、とてもよかったです。",
+                    "kana": "すこしむずかしかったですが、とてもよかったです。",
+                    "romaji": "sukoshimuzukashikattadesuga、totemoyokattadesu。",
+                    "translation": "It was a little hard, though very good.",
                     "quality": "correct",
                     "next_turn_id": "t2_hard",
-                    "feedback": "Natural contrast が + irregular よかった!",
-                    "branch_label": "Honest reflection"
+                    "feedback": "Natural contrast が + irregular past よかった!",
+                    "branch_label": "Hard but good"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、楽しいでした。",
-                    "kana": "はい、たのしいでした。",
-                    "romaji": "hai、tanoshiideshita。",
-                    "translation": "Invalid い-adj past form.",
+                    "text": "はい、楽しいでした。よかったです。",
+                    "kana": "はい、たのしいでした。よかったです。",
+                    "romaji": "hai、tanoshiideshita。yokattadesu。",
+                    "translation": "Invalid past い-adj form.",
                     "quality": "wrong",
                     "next_turn_id": null,
                     "feedback": "Always say 楽しかったです!"
                   }
                 ]
               },
-              "t2_plan": {
+              "t2_fun": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "一緒に日本へ旅行しませんか。",
-                    "kana": "いっしょににほんへりょこうしませんか。",
-                    "romaji": "isshoninihonheryokoushimasenka。",
-                    "translation": "Won't you travel to Japan together?"
+                    "text": "私も楽しかったです！一番上手になったことは何ですか。",
+                    "kana": "わたしもたのしかったです！いちばんじょうずになったことはなんですか。",
+                    "romaji": "watashimotanoshikattadesu！ichibanjouzuninattakotohanandesuka。",
+                    "translation": "I had fun too! What improved the most?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Accept warmly with 〜ましょう:",
+                "prompt": "Answer using 〜こと or 〜ようになりました:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、行きましょう！温泉に入ったり、美味しい食べ物を食べたりしたいです。",
-                    "kana": "はい、いきましょう！おんせんにはいったり、おいしいたべものをたべたりしたいです。",
-                    "romaji": "hai、ikimashou！onsennihaittari、oishiitabemonootabetarishitaidesu。",
-                    "translation": "Yes, let's go! I want to go to hot springs and eat great food.",
+                    "text": "日本語で話すことが一番上手になりました。",
+                    "kana": "にほんごではなすことがいちばんじょうずになりました。",
+                    "romaji": "nihongodehanasukotogaichibanjouzuninarimashita。",
+                    "translation": "Speaking in Japanese improved the most.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Amazing N5 capstone sentence combining ましょう + たり〜たり + たい!",
-                    "branch_label": "Full capstone"
+                    "next_turn_id": "t3_habit",
+                    "feedback": "Clean nominalization こと + 一番 + なりました!",
+                    "branch_label": "Speaking #1"
                   },
                   {
                     "id": "o2",
-                    "text": "いいですね、ぜひ行きましょう！",
-                    "kana": "いいですね、ぜひいきましょう！",
-                    "romaji": "iidesune、zehiikimashou！",
-                    "translation": "Sounds great, let's definitely go!",
+                    "text": "漢字をたくさん読むことができるようになりました。",
+                    "kana": "かんじをたくさんよむことができるようになりました。",
+                    "romaji": "kanjiotakusanyomukotogadekiruyouninarimashita。",
+                    "translation": "I became able to read lots of kanji.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural invitation acceptance.",
-                    "branch_label": "Enthusiastic"
+                    "next_turn_id": "t3_habit",
+                    "feedback": "Capstone combo: 読むことができる + なりました!",
+                    "branch_label": "Reading kanji"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "日本語で話すは一番上手になりました。",
+                    "kana": "にほんごではなすはいちばんじょうずになりました。",
+                    "romaji": "nihongodehanasuhaichibanjouzuninarimashita。",
+                    "translation": "Missing こと nominalizer.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Add こと: 話すことは / 話すことが."
+                  }
+                ]
+              },
+              "t2_hard": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "漢字は難しかったですね。でも、もうたくさん話すことができますね。",
+                    "kana": "かんじはむずかしかったですね。でも、もうたくさんはなすことができますね。",
+                    "romaji": "kanjihamuzukashikattadesune。demo、moutakusanhanasukotogadekimasune。",
+                    "translation": "Kanji were hard, right? Still, you can speak a lot now!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Agree warmly using 〜ことができる or 〜から:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、前より速く読むことができます。",
+                    "kana": "はい、まえよりはやくよむことができます。",
+                    "romaji": "hai、maeyorihayakuyomukotogadekimasu。",
+                    "translation": "Yes, I can read faster than before.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_habit",
+                    "feedback": "Combines 前より + 速く + ことができます!",
+                    "branch_label": "Read faster"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、一緒に勉強しましたから、上手になりました。",
+                    "kana": "はい、いっしょにべんきょうしましたから、じょうずになりました。",
+                    "romaji": "hai、isshonibenkyoushimashitakara、jouzuninarimashita。",
+                    "translation": "Yes, because we studied together, I got better.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_habit",
+                    "feedback": "Warm teamwork reply using 一緒に + から!",
+                    "branch_label": "Studied together"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、速く読みますことができます。",
+                    "kana": "はい、はやくよみますことができます。",
+                    "romaji": "hai、hayakuyomimasukotogadekimasu。",
+                    "translation": "Uses ます before こと.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use plain dictionary form: 読むことができます."
+                  }
+                ]
+              },
+              "t3_habit": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "どうやって毎日勉強しましたか。",
+                    "kana": "どうやってまいにちべんきょうしましたか。",
+                    "romaji": "douyattemainichibenkyoushimashitaka。",
+                    "translation": "How did you study every day?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Share study habits using 〜たり〜たりしました:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "漢字を書いたり、日本語の歌を聞いたりしました。",
+                    "kana": "かんじをかいたり、にほんごのうたをきいたりしました。",
+                    "romaji": "kanjiokaitari、nihongonoutaokiitarishimashita。",
+                    "translation": "I wrote kanji, listened to Japanese songs, and so on.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_thanks",
+                    "feedback": "Clean た-form たり〜たりしました!",
+                    "branch_label": "Write & listen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "寝る前に本を読んだり、友達と話したりしました。",
+                    "kana": "ねるまえにほんをよんだり、ともだちとはなしたりしました。",
+                    "romaji": "nerumaenihonoyondari、tomodachitohanashitarishimashita。",
+                    "translation": "Before sleeping I read books, talked with friends, and so on.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_thanks",
+                    "feedback": "Combines 寝る前に + たり〜たり!",
+                    "branch_label": "Read & talk"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "漢字を書いてり、歌を聞いてりしました。",
+                    "kana": "かんじをかいてり、うたをきいてりしました。",
+                    "romaji": "kanjiokaiteri、utaokiiterishimashita。",
+                    "translation": "Uses てり instead of たり.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Build 〜たり from た-form: 書いたり, 聞いたり."
+                  }
+                ]
+              },
+              "t4_thanks": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私もあなたにノートをもらいました。ありがとうございます！",
+                    "kana": "わたしもあなたにのーとをもらいました。ありがとうございます！",
+                    "romaji": "watashimoanataninoーtoomoraimashita。arigatougozaimasu！",
+                    "translation": "I received lots of notes from you too. Thank you!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank Emma back using くれました or もらいました:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "こちらこそ、いつも分かりやすく教えてくれました。ありがとうございます。",
+                    "kana": "こちらこそ、いつもふんかりやすくおしえてくれました。ありがとうございます。",
+                    "romaji": "kochirakoso、itsumofunkariyasukuoshietekuremashita。arigatougozaimasu。",
+                    "translation": "Likewise, you always explained clearly to me. Thank you.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_invite",
+                    "feedback": "Exact directionality: you → me = くれました!",
+                    "branch_label": "教えてくれました"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "私もエマさんからいい本をもらいました。本当にありがとうございます。",
+                    "kana": "わたしもえまさんからいいほんをもらいました。ほんとうにありがとうございます。",
+                    "romaji": "watashimoemasankaraiihonomoraimashita。hontouniarigatougozaimasu。",
+                    "translation": "I also received good books from you, Emma. Thank you so much.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_invite",
+                    "feedback": "Clean receiving pattern から + もらいました!",
+                    "branch_label": "からもらいました"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "エマさんは私にノートをあげました。",
+                    "kana": "えまさんはわたしにのーとをあげました。",
+                    "romaji": "emasanhawatashininoーtooagemashita。",
+                    "translation": "Wrong giving direction.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never use あげる when YOU receive — use くれました or もらいました!"
+                  }
+                ]
+              },
+              "t5_invite": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ねえ、一緒に日本へ旅行しませんか。",
+                    "kana": "ねえ、いっしょににほんへりょこうしませんか。",
+                    "romaji": "nee、isshoninihonheryokoushimasenka。",
+                    "translation": "Hey, won't you travel to Japan together?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Accept enthusiastically with 〜ましょう:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ぜひ行きましょう！日本で温泉に入ったり、美味しい物を食べたりしたいです。",
+                    "kana": "ぜひいきましょう！にほんでおんせんにはいったり、おいしいものをたべたりしたいです。",
+                    "romaji": "zehiikimashou！nihondeonsennihaittari、oishiimonootabetarishitaidesu。",
+                    "translation": "Definitely let's go! I want to visit hot springs and eat great food.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_onsen",
+                    "feedback": "Capstone combo: ましょう + たり〜たり + たい!",
+                    "branch_label": "Accept (温泉)"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいですね、行きましょう！東京や京都をたくさん見たいです。",
+                    "kana": "いいですね、いきましょう！とうきょうやきょうとをたくさんみたいです。",
+                    "romaji": "iidesune、ikimashou！toukyouyakyoutootakusanmitaidesu。",
+                    "translation": "Sounds great, let's go! I want to see lots of Tokyo and Kyoto.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_cities",
+                    "feedback": "Warm, natural invitation acceptance!",
+                    "branch_label": "Accept (東京・京都)"
                   },
                   {
                     "id": "o3",
@@ -981,88 +3190,417 @@
                     "translation": "Contradicts いいえ.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Accept with いいですね / はい."
+                    "feedback": "Accept warmly with ぜひ / いいですね!"
                   }
                 ]
               },
-              "t2_hard": {
+              "t6_onsen": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "これからは何をしたいですか。",
-                    "kana": "これからはなにをしたいですか。",
-                    "romaji": "korekarahananioshitaidesuka。",
-                    "translation": "What do you want to do from here?"
+                    "text": "いいですね！富士山も見たことがありますか。",
+                    "kana": "いいですね！ふじさんもみたことがありますか。",
+                    "romaji": "iidesune！fujisanmomitakotogaarimasuka。",
+                    "translation": "Awesome! Have you ever seen Mt. Fuji too?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Share a wish or experience goal:",
+                "prompt": "Answer using 〜たことがある / がありません:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "日本へ行って、友達に会いたいです。",
-                    "kana": "にほんへいって、ともだちにあいたいです。",
-                    "romaji": "nihonheitte、tomodachiniaitaidesu。",
-                    "translation": "I want to go to Japan and meet friends.",
+                    "text": "いいえ、まだ見たことがありません。一緒に見ましょう！",
+                    "kana": "いいえ、まだみたことがありません。いっしょにみましょう！",
+                    "romaji": "iie、madamitakotogaarimasen。isshonimimashou！",
+                    "translation": "No, I haven't seen it yet. Let's see it together!",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean て-form + に会いたい!",
-                    "branch_label": "て-chain + たい"
+                    "next_turn_id": "t7_season",
+                    "feedback": "Clean negative experience + 〜ましょう!",
+                    "branch_label": "See together"
                   },
                   {
                     "id": "o2",
-                    "text": "日本の本をたくさん読むことができます。",
-                    "kana": "にほんのほんをたくさんよむことができます。",
-                    "romaji": "nihonnohonotakusanyomukotogadekimasu。",
-                    "translation": "I can read lots of Japanese books.",
+                    "text": "写真だけ見たことがありますが、近くで見たいです。",
+                    "kana": "しゃしんだけみたことがありますが、ちかくでみたいです。",
+                    "romaji": "shashindakemitakotogaarimasuga、chikakudemitaidesu。",
+                    "translation": "I've only seen it in photos, though I want to see it up close.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Exact 〜ことができます.",
-                    "branch_label": "Potential"
+                    "next_turn_id": "t7_season",
+                    "feedback": "Natural contrast が + たいです!",
+                    "branch_label": "Seen in photos"
                   },
                   {
                     "id": "o3",
-                    "text": "日本へ行いて、会いたいです。",
-                    "kana": "にほんへぎょういて、あいたいです。",
-                    "romaji": "nihonhegyouite、aitaidesu。",
-                    "translation": "Wrong て-form of 行く.",
+                    "text": "いいえ、見ましたことがありません。",
+                    "kana": "いいえ、みましたことがありません。",
+                    "romaji": "iie、mimashitakotogaarimasen。",
+                    "translation": "Uses polite ました before こと.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Always use 行って!"
+                    "feedback": "Use plain past た-form: 見たことがありません."
                   }
                 ]
               },
-              "end_a": {
+              "t6_cities": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！どうぞよろしくお願いします。",
-                    "kana": "ありがとうございます！どうぞよろしくおねがいします。",
-                    "romaji": "arigatougozaimasu！douzoyoroshikuonegaishimasu。",
-                    "translation": "Thank you! Here's to our journey ahead!"
+                    "text": "京都のてらもとてもきれいですね。いつごろ行くのが一番いいですか。",
+                    "kana": "きょうとのてらもとてもきれいですね。いつごろいくのがいちばんいいですか。",
+                    "romaji": "kyoutonoteramototemokireidesune。itsugoroikunogaichibaniidesuka。",
+                    "translation": "Kyoto's temples are so pretty too. When is the best time to go?"
                   }
                 ],
-                "is_end": true,
-                "end_summary": "Congratulations! You completed all 15 branching Conversation Labs across JLPT N5!"
+                "is_end": false,
+                "prompt": "Recommend a season with 一番 / より:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "夏より春か秋の方がいいですよ。春はさくらが一番きれいですから。",
+                    "kana": "なつよりはるかあきのかたがいいですよ。はるはさくらがいちばんきれいですから。",
+                    "romaji": "natsuyoriharukaakinokatagaiidesuyo。haruhasakuragaichibankireidesukara。",
+                    "translation": "Spring or autumn is better than summer. Cherry blossoms are prettiest in spring.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_season",
+                    "feedback": "Combines より/の方が + 一番!",
+                    "branch_label": "Spring/Autumn"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "秋が一番好きです。涼しくて歩きやすいですから。",
+                    "kana": "あきがいちばんすきです。すずしくてほきやすいですから。",
+                    "romaji": "akigaichibansukidesu。suzushikutehokiyasuidesukara。",
+                    "translation": "I like autumn best. It's cool and easy to walk around.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_season",
+                    "feedback": "Clean superlative + reason から!",
+                    "branch_label": "Autumn"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "春は夏より一番いいです。",
+                    "kana": "はるはなつよりいちばんいいです。",
+                    "romaji": "haruhanatsuyoriichibaniidesu。",
+                    "translation": "Mixes より and 一番.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use より for 2-item comparison, 一番 for superlative."
+                  }
+                ]
               },
-              "end_b": {
+              "t7_season": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "はい！",
-                    "kana": "はい！",
-                    "romaji": "hai！",
-                    "translation": "Yes!"
+                    "text": "東京から京都まで、新幹線とバスとどちらで行きましょうか。",
+                    "kana": "とうきょうからきょうとまで、しんかんせんとばすとどちらでいきましょうか。",
+                    "romaji": "toukyoukarakyoutomade、shinkansentobasutodochiradeikimashouka。",
+                    "translation": "From Tokyo to Kyoto, shall we go by bullet train or bus?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Compare transport using より / 速い:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "バスより新幹線の方が速いですから、新幹線にのりましょう。",
+                    "kana": "ばすよりしんかんせんのかたがはやいですから、しんかんせんにのりましょう。",
+                    "romaji": "basuyorishinkansennokatagahayaidesukara、shinkansenninorimashou。",
+                    "translation": "The bullet train is faster than the bus, so let's take it.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_gift",
+                    "feedback": "Combines より + の方が + ましょう!",
+                    "branch_label": "Take Shinkansen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "時間はかかりますが、バスの方が安いです。",
+                    "kana": "じかんはかかりますが、ばすのかたがやすいです。",
+                    "romaji": "jikanhakakarimasuga、basunokatagayasuidesu。",
+                    "translation": "It takes time, though the bus is cheaper.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_gift",
+                    "feedback": "Natural contrast が + の方が!",
+                    "branch_label": "Take bus"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "バスは新幹線より速いです。",
+                    "kana": "ばすはしんかんせんよりはやいです。",
+                    "romaji": "basuhashinkansenyorihayaidesu。",
+                    "translation": "Factually flipped.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say 新幹線はバスより速いです!"
+                  }
+                ]
+              },
+              "t8_gift": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "日本で家族にプレゼントも買いたいですね。何を買いますか。",
+                    "kana": "にほんでかぞくにぷれぜんともかいたいですね。なにをかいますか。",
+                    "romaji": "nihondekazokunipurezentomokaitaidesune。naniokaimasuka。",
+                    "translation": "We'll want to buy presents for family in Japan too! What will you buy?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Share who you'll give gifts to using あげます:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "母にお茶と花をあげたいです。",
+                    "kana": "ははにおちゃとはなをあげたいです。",
+                    "romaji": "hahaniochatohanaoagetaidesu。",
+                    "translation": "I want to give tea and flowers to my mother.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_prep",
+                    "feedback": "Exact directionality: I → mom = あげる!",
+                    "branch_label": "Gift for mom"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "友達に日本のリンゴや本をあげます。",
+                    "kana": "ともだちににほんのりんごやほんをあげます。",
+                    "romaji": "tomodachininihonnoringoyahonoagemasu。",
+                    "translation": "I'll give Japanese apples and books to my friends.",
+                    "quality": "correct",
+                    "next_turn_id": "t9_prep",
+                    "feedback": "Clean あげます!",
+                    "branch_label": "Gifts for friends"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "家族にプレゼントをくれます。",
+                    "kana": "かぞくにぷれぜんとをくれます。",
+                    "romaji": "kazokunipurezentookuremasu。",
+                    "translation": "Wrong direction for 'I give to family'.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "When YOU give to family, always use あげる!"
+                  }
+                ]
+              },
+              "t9_prep": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！旅行の前に、パスポートを忘れないでくださいね。",
+                    "kana": "いいですね！りょこうのまえに、ぱすぽーとをわすれないでくださいね。",
+                    "romaji": "iidesune！ryokounomaeni、pasupoーtoowasurenaidekudasaine。",
+                    "translation": "Nice! Before the trip, please don't forget your passport, okay?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm and add a cheerful reminder back:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、忘れません！お金もカードも持たなければなりませんね。",
+                    "kana": "はい、ぼうれません！おかねもかーどももたなければなりませんね。",
+                    "romaji": "hai、bouremasen！okanemokaーdomomotanakerebanarimasenne。",
+                    "translation": "Yes, I won't forget! We must bring cash and cards too.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_day1",
+                    "feedback": "Recycles 〜なければなりません!",
+                    "branch_label": "Checklist ok"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "心配しないでください！軽い鞄を持って行くつもりです。",
+                    "kana": "しんぱいしないでください！かるいかばんをもっていくつもりです。",
+                    "romaji": "shinpaishinaidekudasai！karuikabanomotteikutsumoridesu。",
+                    "translation": "Please don't worry! I plan to bring a light bag.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_day1",
+                    "feedback": "Recycles ないでください + 軽い + つもりです!",
+                    "branch_label": "Light bag"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、パスポートを忘れらないでください。",
+                    "kana": "はい、ぱすぽーとをぼうれらないでください。",
+                    "romaji": "hai、pasupoーtooboureranaidekudasai。",
+                    "translation": "Wrong conjugation of 忘れる.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "忘れる is Ichidan → 忘れないでください."
+                  }
+                ]
+              },
+              "t10_day1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はじめの日、東京で何をしましょうか。",
+                    "kana": "はじめのひ、とうきょうでなにをしましょうか。",
+                    "romaji": "hajimenohi、toukyoudenanioshimashouka。",
+                    "translation": "On the first day, what shall we do in Tokyo?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Plan Day 1 using 〜たり〜たり + 〜ましょう:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ラーメンを食べたり、写真を撮ったり、買い物をしたりしましょう！",
+                    "kana": "らーめんをたべたり、しゃしんをとったり、かいものをしたりしましょう！",
+                    "romaji": "raーmenotabetari、shashinotottari、kaimonooshitarishimashou！",
+                    "translation": "Let's eat ramen, take photos, go shopping, and so on!",
+                    "quality": "correct",
+                    "next_turn_id": "t11_bye_a",
+                    "feedback": "Ultimate N5 sentence: 3x 〜たり + ましょう!",
+                    "branch_label": "Tokyo fun"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "静かなてらを見たり、温泉に入ったりしたいです。",
+                    "kana": "しずかなてらをみたり、おんせんにはいったりしたいです。",
+                    "romaji": "shizukanateraomitari、onsennihaittarishitaidesu。",
+                    "translation": "I want to see quiet temples and visit hot springs.",
+                    "quality": "correct",
+                    "next_turn_id": "t11_bye_b",
+                    "feedback": "Natural capstone 〜たり〜たり + たい!",
+                    "branch_label": "Temples & onsen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ラーメンを食べてり、撮ってりしましょう。",
+                    "kana": "らーめんをたべてり、とってりしましょう。",
+                    "romaji": "raーmenotabeteri、totterishimashou。",
+                    "translation": "Uses てり instead of たり.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always use た-form + り: 食べたり, 撮ったり."
+                  }
+                ]
+              },
+              "t11_bye_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いい旅行になりますね！これからも一緒にがんばりましょう。",
+                    "kana": "いいりょこうになりますね！これからもいっしょにがんばりましょう。",
+                    "romaji": "iiryokouninarimasune！korekaramoisshoniganbarimashou。",
+                    "translation": "It'll be a great trip! Let's keep doing our best together."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Celebrate and close warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、がんばりましょう！本当にありがとうございました。",
+                    "kana": "はい、がんばりましょう！ほんとうにありがとうございました。",
+                    "romaji": "hai、ganbarimashou！hontouniarigatougozaimashita。",
+                    "translation": "Yes, let's do our best! Thank you so much.",
+                    "quality": "correct",
+                    "next_turn_id": "end_tokyo_kyoto",
+                    "feedback": "Heartfelt, natural N5 capstone sign-off!",
+                    "branch_label": "Celebrate!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、どうぞよろしくお願いします！",
+                    "kana": "はい、どうぞよろしくおねがいします！",
+                    "romaji": "hai、douzoyoroshikuonegaishimasu！",
+                    "translation": "Yes, I look forward to our journey ahead!",
+                    "quality": "correct",
+                    "next_turn_id": "end_tokyo_kyoto",
+                    "feedback": "Classic respectful Japanese closing!",
+                    "branch_label": "Polite wrap"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、がんばりません。",
+                    "kana": "いいえ、がんばりません。",
+                    "romaji": "iie、ganbarimasen。",
+                    "translation": "Blunt negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Close warmly: がんばりましょう / ありがとうございました!"
+                  }
+                ]
+              },
+              "t11_bye_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "とても楽しみです！またれんらくしますね。",
+                    "kana": "とてもらくしみです！またれんらくしますね。",
+                    "romaji": "totemorakushimidesu！matarenrakushimasune。",
+                    "translation": "I'm so excited! I'll message you again soon."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close the capstone chat warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、またれんらくしてください。おやすみなさい！",
+                    "kana": "はい、またれんらくしてください。おやすみなさい！",
+                    "romaji": "hai、matarenrakushitekudasai。oyasuminasai！",
+                    "translation": "Yes, message me anytime. Good night!",
+                    "quality": "correct",
+                    "next_turn_id": "end_nature_onsen",
+                    "feedback": "Warm, natural wrap-up!",
+                    "branch_label": "Keep in touch"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、ありがとうございます！またね。",
+                    "kana": "はい、ありがとうございます！またね。",
+                    "romaji": "hai、arigatougozaimasu！matane。",
+                    "translation": "Yes, thank you! See you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_nature_onsen",
+                    "feedback": "Simple and sincere.",
+                    "branch_label": "Warm goodbye"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、旅行に行きません。",
+                    "kana": "はい、りょこうにいきません。",
+                    "romaji": "hai、ryokouniikimasen。",
+                    "translation": "Cancels the trip!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Stay cheerful: ありがとうございます / またね!"
+                  }
+                ]
+              },
+              "end_tokyo_kyoto": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "またね！日本へ行く日、楽しみですね。",
+                    "kana": "またね！にほんへいくひ、らくしみですね。",
+                    "romaji": "matane！nihonheikuhi、rakushimidesune。",
+                    "translation": "See you! I can't wait for the day we go to Japan."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Ready for Gateway Exam 05 & the Full JLPT N5 Mock Exam!"
+                "end_summary": "Congratulations! You completed all 15 extended Conversation Labs across JLPT N5!"
+              },
+              "end_nature_onsen": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "おやすみなさい！本当にありがとう。",
+                    "kana": "おやすみなさい！ほんとうにありがとう。",
+                    "romaji": "oyasuminasai！hontouniarigatou。",
+                    "translation": "Good night! Thank you so much."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Full N5 mastery achieved — ready for Gateway Exam 05 & the Full JLPT N5 Mock Exam!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Emma celebrates finishing N5 with you and chats about future plans.",
+          "grammar_explanation": "You and Emma celebrate finishing all of JLPT N5, reflect on how far you've come, thank each other, and plan a real trip to Japan together!",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {

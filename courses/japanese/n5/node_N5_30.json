@@ -60,7 +60,7 @@
     {
       "lesson_id": "LES-N5-30-L1",
       "lesson_number": 1,
-      "title": "Morning Routine",
+      "title": "Morning-to-Night Daily Routines",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -69,11 +69,11 @@
         {
           "screen_id": "SCR-N5-30-L1-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Morning Routine",
+          "prompt": "Morning-to-Night Daily Routines",
           "conversation_chat": {
             "chat_id": "CHAT-N5-30-01",
-            "topic": "Morning Routine",
-            "scenario": "Ken asks what time you wake up and leave home.",
+            "topic": "Morning-to-Night Daily Routines",
+            "scenario": "Your classmate Ken messages you to compare your full daily schedules from waking up in the morning to going to bed at night.",
             "partner_name": "Ken",
             "partner_avatar": "K",
             "partner_role": "Classmate",
@@ -83,46 +83,91 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "毎日何時に起きますか。",
-                    "kana": "まいにちなんじにおきますか。",
-                    "romaji": "mainichinanjiniokimasuka。",
-                    "translation": "What time do you wake up every day?"
+                    "text": "こんにちは！毎朝、何時に起きますか。",
+                    "kana": "こんにちは！まいあさ、なんじにおきますか。",
+                    "romaji": "konnichiha！maiasa、nanjiniokimasuka。",
+                    "translation": "Hello! What time do you wake up every morning?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Tell Ken you wake up at 7:00 or 6:30:",
+                "prompt": "Tell Ken what time you wake up every morning:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "七時に起きます。",
-                    "kana": "しちじにおきます。",
-                    "romaji": "shichijiniokimasu。",
-                    "translation": "I wake up at 7:00.",
+                    "text": "毎朝、六時半に起きます。",
+                    "kana": "まいあさ、ろくじはんにおきます。",
+                    "romaji": "maiasa、rokujihanniokimasu。",
+                    "translation": "I wake up at 6:30 every morning.",
                     "quality": "correct",
-                    "next_turn_id": "t2_seven",
-                    "feedback": "Specific clock time takes に before 起きます.",
-                    "branch_label": "7:00"
+                    "next_turn_id": "t2_early",
+                    "feedback": "No に after 毎朝, and clock time 六時半 takes に before 起きます.",
+                    "branch_label": "6:30 AM"
                   },
                   {
                     "id": "o2",
-                    "text": "六時半に起きます。",
-                    "kana": "ろくじはんにおきます。",
-                    "romaji": "rokujihanniokimasu。",
-                    "translation": "I wake up at 6:30.",
+                    "text": "毎朝、七時十五分に起きます。",
+                    "kana": "まいあさ、しちじじゅうごふんにおきます。",
+                    "romaji": "maiasa、shichijijuugofunniokimasu。",
+                    "translation": "I wake up at 7:15 every morning.",
                     "quality": "correct",
-                    "next_turn_id": "t2_half",
-                    "feedback": "半 means 'half past' (30 minutes).",
-                    "branch_label": "With 半"
+                    "next_turn_id": "t2_seven",
+                    "feedback": "Clean pairing of relative 毎朝 (no に) and specific time に.",
+                    "branch_label": "7:15 AM"
                   },
                   {
                     "id": "o3",
-                    "text": "毎日七時で起きます。",
-                    "kana": "まいにちしちじでおきます。",
-                    "romaji": "mainichishichijideokimasu。",
-                    "translation": "Uses で instead of に.",
+                    "text": "毎朝に、七時で起きます。",
+                    "kana": "まいあさに、しちじでおきます。",
+                    "romaji": "maiasani、shichijideokimasu。",
+                    "translation": "Adds に after 毎朝 and uses で on the clock time.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Specific clock times take に, never で."
+                    "feedback": "Relative time words like 毎朝 never take に, and clock times take に (not で)."
+                  }
+                ]
+              },
+              "t2_early": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "六時半ですか！毎朝、朝ご飯を食べますか。",
+                    "kana": "ろくじはんですか！まいあさ、あさごはんをたべますか。",
+                    "romaji": "rokujihandesuka！maiasa、asagohanotabemasuka。",
+                    "translation": "6:30! Do you eat breakfast every morning?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken what you eat for breakfast and at what time:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、七時にパンとバナナを食べます。",
+                    "kana": "はい、しちじにぱんとばななをたべます。",
+                    "romaji": "hai、shichijinipantobananaotabemasu。",
+                    "translation": "Yes, I eat bread and bananas at 7:00.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Exact clock time 七時に + direct objects with と."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、七時ごろコーヒーを飲みます。パンも食べます。",
+                    "kana": "はい、しちじごろこーひーをのみます。ぱんもたべます。",
+                    "romaji": "hai、shichijigorokoーhiーonomimasu。panmotabemasu。",
+                    "translation": "Yes, I drink coffee around 7:00. I eat bread too.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Natural approximate time ごろ + additive も."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、毎朝にパンを食べます。",
+                    "kana": "はい、まいあさにぱんをたべます。",
+                    "romaji": "hai、maiasanipanotabemasu。",
+                    "translation": "Adds に after 毎朝.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after relative time words like 毎朝・毎日."
                   }
                 ]
               },
@@ -130,36 +175,450 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "いいですね！何時に寝ますか。",
-                    "kana": "いいですね！なんじにねますか。",
-                    "romaji": "iidesune！nanjininemasuka。",
-                    "translation": "Nice! What time do you go to sleep?"
+                    "text": "七時十五分ですね！朝、何を飲みますか。",
+                    "kana": "しちじじゅうごふんですね！あさ、なにをのみますか。",
+                    "romaji": "shichijijuugofundesune！asa、nanionomimasuka。",
+                    "translation": "7:15! What do you drink in the morning?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer that you go to sleep at 11:00 PM:",
+                "prompt": "Tell Ken what you drink every morning:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "午後十一時に寝ます。",
-                    "kana": "ごごじゅういちじにねます。",
-                    "romaji": "gogojuuichijininemasu。",
-                    "translation": "I go to sleep at 11:00 PM.",
+                    "text": "毎朝、コーヒーとミルクを飲みます。",
+                    "kana": "まいあさ、こーひーとみるくをのみます。",
+                    "romaji": "maiasa、koーhiーtomirukuonomimasu。",
+                    "translation": "I drink coffee and milk every morning.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "午後 clearly marks PM before the time.",
-                    "branch_label": "With 午後"
+                    "next_turn_id": "t3",
+                    "feedback": "Relative 毎朝 (no に) + と + を + 飲みます."
                   },
                   {
                     "id": "o2",
-                    "text": "夜の十一時に寝ます。",
-                    "kana": "よるのじゅういちじにねます。",
-                    "romaji": "yorunojuuichijininemasu。",
-                    "translation": "I go to sleep at 11 at night.",
+                    "text": "七時半にお茶を飲みます。コーヒーは飲みません。",
+                    "kana": "しちじはんにおちゃをのみます。こーひーはのみません。",
+                    "romaji": "shichijihanniochaonomimasu。koーhiーhanomimasen。",
+                    "translation": "I drink tea at 7:30. I don't drink coffee.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "夜の十一時 sounds very natural in everyday speech.",
-                    "branch_label": "With 夜"
+                    "next_turn_id": "t3",
+                    "feedback": "Clock time に + contrastive negative は飲みません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "七時半でコーヒーを飲みます。",
+                    "kana": "しちじはんでこーひーをのみます。",
+                    "romaji": "shichijihandekoーhiーonomimasu。",
+                    "translation": "Uses で instead of に for clock time.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Specific clock times take に (七時半に), not で."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！何時に家から出ますか。",
+                    "kana": "いいですね！なんじにいえからでますか。",
+                    "romaji": "iidesune！nanjiniiekarademasuka。",
+                    "translation": "Nice! What time do you leave home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken what time you head to university from home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "八時に大学へ行きます。",
+                    "kana": "はちじにだいがくへいきます。",
+                    "romaji": "hachijinidaigakuheikimasu。",
+                    "translation": "I go to university at 8:00.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean clock time に + destination へ + 行きます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午前八時二十分に家を出ます。電車で行きます。",
+                    "kana": "ごぜんはちじにじゅっぷんにいえをでます。でんしゃでいきます。",
+                    "romaji": "gozenhachijinijuppunniieodemasu。denshadeikimasu。",
+                    "translation": "I leave home at 8:20 AM. I go by train.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "午前 clearly marks AM + origin を出ます + vehicle で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "八時ごろに、歩いてで行きます。",
+                    "kana": "はちじごろに、あるいてでいきます。",
+                    "romaji": "hachijigoroni、aruitedeikimasu。",
+                    "translation": "Adds で after 歩いて.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "歩いて takes NO で! Simply say 歩いて行きます."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私は午前八時半に電車で大学へ行きます。",
+                    "kana": "わたしはごぜんはちじはんにでんしゃでだいがくへいきます。",
+                    "romaji": "watashihagozenhachijihannidenshadedaigakuheikimasu。",
+                    "translation": "I go to university by train at 8:30 AM."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "大学の午前は何時から何時までですか。",
+                    "kana": "だいがくのごぜんはなんじからなんじまでですか。",
+                    "romaji": "daigakunogozenhananjikarananjimadedesuka。",
+                    "translation": "When are your morning classes?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give the start and end time of your morning classes:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午前九時から十二時までです。",
+                    "kana": "ごぜんくじからじゅうにじまでです。",
+                    "romaji": "gozenkujikarajuunijimadedesu。",
+                    "translation": "From 9:00 AM to 12:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean 午前 + から〜まで temporal range."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "九時十分から十一時五十分まで勉強します。",
+                    "kana": "くじじゅっぷんからじゅういちじごじゅっぷんまでべんきょうします。",
+                    "romaji": "kujijuppunkarajuuichijigojuppunmadebenkyoushimasu。",
+                    "translation": "I study from 9:10 to 11:50.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Accurate minutes with から〜まで + 勉強します."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午前九時まで十二時から勉強します。",
+                    "kana": "ごぜんくじまでじゅうにじからべんきょうします。",
+                    "romaji": "gozenkujimadejuunijikarabenkyoushimasu。",
+                    "translation": "Swapped から and まで.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Mark the start time with から and the end time with まで."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "昼ご飯は、何時にどこで食べますか。",
+                    "kana": "ひるごはんは、なんじにどこでたべますか。",
+                    "romaji": "hirugohanha、nanjinidokodetabemasuka。",
+                    "translation": "What time and where do you eat lunch?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken your lunch time and spot:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "昼の十二時半にカフェで食べます。",
+                    "kana": "ひるのじゅうにじはんにかふぇでたべます。",
+                    "romaji": "hirunojuunijihannikafuedetabemasu。",
+                    "translation": "I eat at the cafe at 12:30 at noon.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_cafe",
+                    "feedback": "Combines clock time に with action location で.",
+                    "branch_label": "Cafe lunch"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午後一時ごろ、大学のレストランで食べます。",
+                    "kana": "ごごいちじごろ、だいがくのれすとらんでたべます。",
+                    "romaji": "gogoichijigoro、daigakunoresutorandetabemasu。",
+                    "translation": "I eat at the university restaurant around 1:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_rest",
+                    "feedback": "Natural 午後 + ごろ + action location で.",
+                    "branch_label": "Restaurant lunch"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "十二時半でカフェに食べます。",
+                    "kana": "じゅうにじはんでかふぇにたべます。",
+                    "romaji": "juunijihandekafuenitabemasu。",
+                    "translation": "Swapped に and で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Clock time takes に (十二時半に) and action location takes で (カフェで)."
+                  }
+                ]
+              },
+              "t6_cafe": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "カフェですか！午後の何時までカフェにいますか。",
+                    "kana": "かふぇですか！ごごのなんじまでかふぇにいますか。",
+                    "romaji": "kafuedesuka！gogononanjimadekafueniimasuka。",
+                    "translation": "A cafe! Until what time in the afternoon are you at the cafe?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken when you leave the cafe for afternoon study:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後一時半までいます。",
+                    "kana": "ごごいちじはんまでいます。",
+                    "romaji": "gogoichijihanmadeimasu。",
+                    "translation": "I'm there until 1:30 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean 午後 + まで + animate います."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一時十五分までカフェにいます。それから図書館へ行きます。",
+                    "kana": "いちじじゅうごふんまでかふぇにいます。それからとしょかんへいきます。",
+                    "romaji": "ichijijuugofunmadekafueniimasu。sorekaratoshokanheikimasu。",
+                    "translation": "I'm at the cafe until 1:15. Then I go to the library.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Great contrast of animate います and motion 行きます."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午後一時半まであります。",
+                    "kana": "ごごいちじはんまであります。",
+                    "romaji": "gogoichijihanmadearimasu。",
+                    "translation": "Uses あります for yourself.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "People are animate — use います, never あります."
+                  }
+                ]
+              },
+              "t6_rest": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "レストランですね！午後は何時から何時まで勉強しますか。",
+                    "kana": "れすとらんですね！ごごはなんじからなんじまでべんきょうしますか。",
+                    "romaji": "resutorandesune！gogohananjikarananjimadebenkyoushimasuka。",
+                    "translation": "A restaurant! What time do you study in the afternoon?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give your afternoon study window:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後二時から五時まで勉強します。",
+                    "kana": "ごごにじからごじまでべんきょうします。",
+                    "romaji": "gogonijikaragojimadebenkyoushimasu。",
+                    "translation": "I study from 2:00 PM to 5:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Exact 午後 + から〜まで + 勉強します."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "二時から四時半まで図書館で勉強します。",
+                    "kana": "にじからよじはんまでとしょかんでべんきょうします。",
+                    "romaji": "nijikarayojihanmadetoshokandebenkyoushimasu。",
+                    "translation": "I study at the library from 2:00 to 4:30.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean time range + action location で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午後二時で五時まで図書館に勉強します。",
+                    "kana": "ごごにじでごじまでとしょかんにべんきょうします。",
+                    "romaji": "gogonijidegojimadetoshokannibenkyoushimasu。",
+                    "translation": "Wrong particles on time and place.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use から on start time (二時から) and で on place (図書館で)."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。毎日、何時に家へ帰りますか。",
+                    "kana": "なるほど。まいにち、なんじにいえへかえりますか。",
+                    "romaji": "naruhodo。mainichi、nanjiniiehekaerimasuka。",
+                    "translation": "I see. What time do you go back home every day?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken when you return home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "毎日、午後六時ごろ家へ帰ります。",
+                    "kana": "まいにち、ごごろくじごろいえへかえります。",
+                    "romaji": "mainichi、gogorokujigoroiehekaerimasu。",
+                    "translation": "I go back home around 6:00 PM every day.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "No に after 毎日; natural ごろ + 帰ります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午後五時半に電車で家へ帰ります。",
+                    "kana": "ごごごじはんにでんしゃでいえへかえります。",
+                    "romaji": "gogogojihannidenshadeiehekaerimasu。",
+                    "translation": "I go back home by train at 5:30 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clock time に + vehicle で + home へ + 帰ります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "毎日に、午後六時に家へ行きます。",
+                    "kana": "まいにちに、ごごろくじにいえへいきます。",
+                    "romaji": "mainichini、gogorokujiniieheikimasu。",
+                    "translation": "Adds に after 毎日 and uses 行きます for home.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 毎日 and use 帰ります for returning to your own home."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "夜は何時に夜ご飯を食べますか。",
+                    "kana": "よるはなんじによるごはんをたべますか。",
+                    "romaji": "yoruhananjiniyorugohanotabemasuka。",
+                    "translation": "What time do you eat dinner at night?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer when and with whom you eat dinner:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "夜の七時に家族と食べます。",
+                    "kana": "よるのしちじにかぞくとたべます。",
+                    "romaji": "yorunoshichijinikazokutotabemasu。",
+                    "translation": "I eat with my family at 7:00 at night.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Natural 夜の七時に + accompaniment と."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午後七時半に一人で食べます。",
+                    "kana": "ごごしちじはんにひとりでたべます。",
+                    "romaji": "gogoshichijihannihitoridetabemasu。",
+                    "translation": "I eat alone at 7:30 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean 午後 + に + 一人で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午前七時に夜ご飯を食べます。",
+                    "kana": "ごぜんしちじによるごはんをたべます。",
+                    "romaji": "gozenshichijiniyorugohanotabemasu。",
+                    "translation": "Says 7:00 AM for dinner.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "午前 means AM! Use 午後 or 夜 for evening dinner."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "それから、夜は何をしますか。",
+                    "kana": "それから、よるはなにをしますか。",
+                    "romaji": "sorekara、yoruhananioshimasuka。",
+                    "translation": "Then, what do you do at night?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken your evening wind-down routine:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "八時から十時まで日本語を勉強します。テレビも見ます。",
+                    "kana": "はちじからじゅうじまでにほんごをべんきょうします。てれびもみます。",
+                    "romaji": "hachijikarajuujimadenihongoobenkyoushimasu。terebimomimasu。",
+                    "translation": "I study Japanese from 8:00 to 10:00. I watch TV too.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_study",
+                    "feedback": "Time span から〜まで + を + additive も.",
+                    "branch_label": "Study & TV"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "部屋でラジオを聞きます。九時半に本を読みます。",
+                    "kana": "へやでらじおをききます。くじはんにほんをよみます。",
+                    "romaji": "heyaderajiookikimasu。kujihannihonoyomimasu。",
+                    "translation": "I listen to the radio in my room. I read a book at 9:30.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_relax",
+                    "feedback": "Action location で + clock time に + を.",
+                    "branch_label": "Radio & book"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "夜にテレビを聞きます。",
+                    "kana": "よるにてれびをききます。",
+                    "romaji": "yoruniterebiokikimasu。",
+                    "translation": "Uses 聞きます instead of 見ます for TV.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 見ます (watch) for TV and 聞きます (listen) for radio."
+                  }
+                ]
+              },
+              "t10_study": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "毎日二時間も勉強しますか！何時に寝ますか。",
+                    "kana": "まいにちにじかんもべんきょうしますか！なんじにねますか。",
+                    "romaji": "mainichinijikanmobenkyoushimasuka！nanjininemasuka。",
+                    "translation": "You study 2 hours every day! What time do you go to bed?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken your bedtime:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "夜、十一時に寝ます。",
+                    "kana": "よる、じゅういちじにねます。",
+                    "romaji": "yoru、juuichijininemasu。",
+                    "translation": "I go to bed at 11:00 at night.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Specific clock time 十一時に + 寝ます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午後十一時半に寝ます。十二時には寝ません。",
+                    "kana": "ごごじゅういちじはんにねます。じゅうにじにはねません。",
+                    "romaji": "gogojuuichijihanninemasu。juunijinihanemasen。",
+                    "translation": "I go to bed at 11:30 PM. I don't go to bed at 12:00.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Sharp contrast with には寝ません."
                   },
                   {
                     "id": "o3",
@@ -169,54 +628,99 @@
                     "translation": "Says 11:00 AM.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "午前 means AM; use 午後 or 夜 for PM."
+                    "feedback": "午前 means AM; use 午後 or 夜 for nighttime bedtime."
                   }
                 ]
               },
-              "t2_half": {
+              "t10_relax": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "朝、いいですね！朝ごはんは食べますか。",
-                    "kana": "あさ、いいですね！あさごはんはたべますか。",
-                    "romaji": "asa、iidesune！asagohanhatabemasuka。",
-                    "translation": "Morning, nice! Do you eat breakfast?"
+                    "text": "いいですね！何時に寝ますか。",
+                    "kana": "いいですね！なんじにねますか。",
+                    "romaji": "iidesune！nanjininemasuka。",
+                    "translation": "Nice! What time do you go to bed?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you eat bread and coffee at 7:00:",
+                "prompt": "Tell Ken what time you go to sleep:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、七時にパンを食べます。",
-                    "kana": "はい、しちじにぱんをたべます。",
-                    "romaji": "hai、shichijinipanotabemasu。",
-                    "translation": "Yes, I eat bread at 7:00.",
+                    "text": "午後十時半に寝ます。",
+                    "kana": "ごごじゅうじはんにねます。",
+                    "romaji": "gogojuujihanninemasu。",
+                    "translation": "I go to bed at 10:30 PM.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clock time 七時に + object を.",
-                    "branch_label": "Clock に"
+                    "next_turn_id": "t11",
+                    "feedback": "Clean 午後 + 半 + に + 寝ます."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、毎朝コーヒーを飲みます。",
-                    "kana": "はい、まいあさこーひーをのみます。",
-                    "romaji": "hai、maiasakoーhiーonomimasu。",
-                    "translation": "Yes, I drink coffee every morning.",
+                    "text": "夜の十一時ごろ寝ます。",
+                    "kana": "よるのじゅういちじごろねます。",
+                    "romaji": "yorunojuuichijigoronemasu。",
+                    "translation": "I go to bed around 11:00 at night.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Notice 毎朝 takes NO に!",
-                    "branch_label": "Relative 毎朝"
+                    "next_turn_id": "t11",
+                    "feedback": "Natural ごろ estimate with 寝ます."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、毎朝にコーヒーを飲みます。",
-                    "kana": "はい、まいあさにこーひーをのみます。",
-                    "romaji": "hai、maiasanikoーhiーonomimasu。",
-                    "translation": "Adds に after 毎朝.",
+                    "text": "夜十時半で寝ます。",
+                    "kana": "よるじゅうじはんでねます。",
+                    "romaji": "yorujuujihandenemasu。",
+                    "translation": "Uses で instead of に for clock time.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Relative time words like 毎朝・毎日 never take に."
+                    "feedback": "Clock times take に (十時半に), never で."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今、何時ですか。あ、もう十一時ですね！",
+                    "kana": "いま、なんじですか。あ、もうじゅういちじですね！",
+                    "romaji": "ima、nanjidesuka。a、moujuuichijidesune！",
+                    "translation": "What time is it now? Oh, it's already 11:00!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say goodnight and wrap up the daily routine chat:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "本当ですね！また明日、大学で会います！",
+                    "kana": "ほんとうですね！またあした、だいがくであいます！",
+                    "romaji": "hontoudesune！mataashita、daigakudeaimasu！",
+                    "translation": "It really is! See you at university tomorrow!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "No に after 明日 + action location で + 会います.",
+                    "branch_label": "See you tomorrow"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、十一時です！ありがとうございます、また明日！",
+                    "kana": "はい、じゅういちじです！ありがとうございます、またあした！",
+                    "romaji": "hai、juuichijidesu！arigatougozaimasu、mataashita！",
+                    "translation": "Yes, it's 11:00! Thanks, see you tomorrow!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural polite wrap-up with relative 明日.",
+                    "branch_label": "Warm goodnight"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、明日に大学で会います。",
+                    "kana": "はい、あかにちにだいがくであいます。",
+                    "romaji": "hai、akanichinidaigakudeaimasu。",
+                    "translation": "Adds に after 明日.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Relative time words like 明日 take NO に!"
                   }
                 ]
               },
@@ -224,33 +728,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。ありがとうございます！",
-                    "kana": "ああ、そうですか。ありがとうございます！",
-                    "romaji": "aa、soudesuka。arigatougozaimasu！",
-                    "translation": "Oh, I see. Thanks!"
+                    "text": "はい！また明日、教室で会います！",
+                    "kana": "はい！またあした、きょうしつであいます！",
+                    "romaji": "hai！mataashita、kyoushitsudeaimasu！",
+                    "translation": "Yes! See you in the classroom tomorrow!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You kept specific clock に distinct from relative time words!"
+                "end_summary": "You compared full morning-to-night routines using clock に, relative time (no に), 午前/午後, and から〜まで."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "いいですね！",
-                    "kana": "いいですね！",
-                    "romaji": "iidesune！",
-                    "translation": "Nice!"
+                    "text": "また明日！ありがとうございます！",
+                    "kana": "またあした！ありがとうございます！",
+                    "romaji": "mataashita！arigatougozaimasu！",
+                    "translation": "See you tomorrow! Thank you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Natural morning routine check-in!"
+                "end_summary": "Clean daily-schedule wrap-up distinguishing AM/PM, ごろ, and specific vs relative time words."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Ken asks what time you wake up and leave home.",
+          "grammar_explanation": "Your classmate Ken messages you to compare your full daily schedules from waking up in the morning to going to bed at night.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -263,7 +767,7 @@
     {
       "lesson_id": "LES-N5-30-L2",
       "lesson_number": 2,
-      "title": "Setting Up a Study Meeting",
+      "title": "Scheduling a Library Study Session",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -272,11 +776,11 @@
         {
           "screen_id": "SCR-N5-30-L2-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Setting Up a Study Meeting",
+          "prompt": "Scheduling a Library Study Session",
           "conversation_chat": {
             "chat_id": "CHAT-N5-30-02",
-            "topic": "Setting Up a Study Meeting",
-            "scenario": "Maria wants to study together tomorrow afternoon.",
+            "topic": "Scheduling a Library Study Session",
+            "scenario": "Study partner Maria wants to book a time this week to study Japanese together at the library: day, AM/PM, start/end, and lunch.",
             "partner_name": "Maria",
             "partner_avatar": "M",
             "partner_role": "Study partner",
@@ -286,83 +790,223 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "明日、図書館で勉強しますか。",
-                    "kana": "あした、としょかんでべんきょうしますか。",
-                    "romaji": "ashita、toshokandebenkyoushimasuka。",
-                    "translation": "Will you study at the library tomorrow?"
+                    "text": "こんにちは！今週、図書館で勉強しますか。",
+                    "kana": "こんにちは！こんしゅう、としょかんでべんきょうしますか。",
+                    "romaji": "konnichiha！konshuu、toshokandebenkyoushimasuka。",
+                    "translation": "Hello! Will you study at the library this week?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Agree and suggest meeting at 2:00 PM:",
+                "prompt": "Agree and suggest a day this week:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい。午後二時に会います。",
-                    "kana": "はい。ごごにじにあいます。",
-                    "romaji": "hai。gogonijiniaimasu。",
-                    "translation": "Yes. Let's meet at 2:00 PM.",
+                    "text": "はい！木曜日に勉強しますか。",
+                    "kana": "はい！もくようびにべんきょうしますか。",
+                    "romaji": "hai！mokuyoubinibenkyoushimasuka。",
+                    "translation": "Yes! Shall we study on Thursday?",
                     "quality": "correct",
-                    "next_turn_id": "t2_two",
-                    "feedback": "Notice 明日 takes no に, while 二時 takes に.",
-                    "branch_label": "Exact time"
+                    "next_turn_id": "t2_thu",
+                    "feedback": "Weekdays take に before action verbs: 木曜日に.",
+                    "branch_label": "Thursday"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、明日の午後に会います。",
-                    "kana": "はい、あしたのごごにあいます。",
-                    "romaji": "hai、ashitanogogoniaimasu。",
-                    "translation": "Yes, let's meet tomorrow afternoon.",
+                    "text": "はい！土曜日に図書館で勉強しますか。",
+                    "kana": "はい！どようびにとしょかんでべんきょうしますか。",
+                    "romaji": "hai！doyoubinitoshokandebenkyoushimasuka。",
+                    "translation": "Yes! Shall we study at the library on Saturday?",
                     "quality": "correct",
-                    "next_turn_id": "t2_pm",
-                    "feedback": "Natural pairing of 明日の午後.",
-                    "branch_label": "Afternoon"
+                    "next_turn_id": "t2_sat",
+                    "feedback": "Weekday に + action location で + 勉強します.",
+                    "branch_label": "Saturday"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、明日に二時で会います。",
-                    "kana": "はい、あかにちににじであいます。",
-                    "romaji": "hai、akanichininijideaimasu。",
-                    "translation": "Wrong particles on both time words.",
+                    "text": "はい！今週に木曜日で勉強します。",
+                    "kana": "はい！こんしゅうにもくようびでべんきょうします。",
+                    "romaji": "hai！konshuunimokuyoubidebenkyoushimasu。",
+                    "translation": "Adds に after 今週 and uses で after 木曜日.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Drop に after 明日 and use に (not で) after 二時."
+                    "feedback": "今週 takes NO に, and weekdays take に (not で)."
                   }
                 ]
               },
-              "t2_two": {
+              "t2_thu": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "二時から何時まで勉強しますか。",
-                    "kana": "にじからなんじまでべんきょうしますか。",
-                    "romaji": "nijikarananjimadebenkyoushimasuka。",
-                    "translation": "From 2:00 until what time will we study?"
+                    "text": "木曜日ですか！私は木曜日の午前、大学があります。",
+                    "kana": "もくようにちですか！わたしはもくようびのごぜん、だいがくがあります。",
+                    "romaji": "mokuyounichidesuka！watashihamokuyoubinogozen、daigakugaarimasu。",
+                    "translation": "Thursday! I have university on Thursday morning."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "木曜日の午後は、どうですか。",
+                    "kana": "もくようびのごごは、どうですか。",
+                    "romaji": "mokuyoubinogogoha、doudesuka。",
+                    "translation": "How about Thursday afternoon?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say from 2:00 until 5:00:",
+                "prompt": "Confirm whether Thursday afternoon works:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "二時から五時までです。",
-                    "kana": "にじからごじまでです。",
-                    "romaji": "nijikaragojimadedesu。",
-                    "translation": "From 2:00 until 5:00.",
+                    "text": "はい、木曜日の午後は休みです。",
+                    "kana": "はい、もくようびのごごはやすみです。",
+                    "romaji": "hai、mokuyoubinogogohayasumidesu。",
+                    "translation": "Yes, Thursday afternoon is free (off).",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean から〜まで schedule window.",
-                    "branch_label": "Time range"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean possessive の + 休みです."
                   },
                   {
                     "id": "o2",
-                    "text": "五時まで勉強します。",
-                    "kana": "ごじまでべんきょうします。",
-                    "romaji": "gojimadebenkyoushimasu。",
-                    "translation": "We'll study until 5:00.",
+                    "text": "はい、午後は大学がありません。",
+                    "kana": "はい、ごごはだいがくがありません。",
+                    "romaji": "hai、gogohadaigakugaarimasen。",
+                    "translation": "Yes, I don't have university in the afternoon.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Omitting the repeated starting time sounds natural.",
-                    "branch_label": "Concise"
+                    "next_turn_id": "t3",
+                    "feedback": "Accurate negative existence ありません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、木曜日の午後に休みです。",
+                    "kana": "はい、もくようびのごごにやすみです。",
+                    "romaji": "hai、mokuyoubinogogoniyasumidesu。",
+                    "translation": "Uses に before です instead of は.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Mark the topic with は before 休みです: 木曜日の午後は休みです."
+                  }
+                ]
+              },
+              "t2_sat": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "土曜日ですか！土曜日は店は休みですか。",
+                    "kana": "どようびですか！どようびはみせはやすみですか。",
+                    "romaji": "doyoubidesuka！doyoubihamisehayasumidesuka。",
+                    "translation": "Saturday! Is your shop off on Saturday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm you are off on Saturday morning or all day:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、土曜日は休みです。午前も午後も休みです。",
+                    "kana": "はい、どようびはやすみです。ごぜんもごごもやすみです。",
+                    "romaji": "hai、doyoubihayasumidesu。gozenmogogomoyasumidesu。",
+                    "translation": "Yes, Saturday is my day off. Both morning and afternoon are free.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Clean double も with 午前 and 午後."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、今週の土曜日は働きません。",
+                    "kana": "はい、こんしゅうのどようびははたらきません。",
+                    "romaji": "hai、konshuunodoyoubihahatarakimasen。",
+                    "translation": "Yes, I don't work this Saturday.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Clean 今週の土曜日 + negative 働きません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、土曜日は働きません。休みではありません。",
+                    "kana": "はい、どようびははたらきません。やすみではありません。",
+                    "romaji": "hai、doyoubihahatarakimasen。yasumidehaarimasen。",
+                    "translation": "Contradicts yourself.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "If you don't work, Saturday IS a day off: 休みです."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！何時に図書館で会いますか。",
+                    "kana": "いいですね！なんじにとしょかんであいますか。",
+                    "romaji": "iidesune！nanjinitoshokandeaimasuka。",
+                    "translation": "Nice! What time shall we meet at the library?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Propose a specific start time:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後二時に会いますか。",
+                    "kana": "ごごにじにあいますか。",
+                    "romaji": "gogonijiniaimasuka。",
+                    "translation": "Shall we meet at 2:00 PM?",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "午後 + specific clock time に + 会います."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一時半に図書館の前で会います。",
+                    "kana": "いちじはんにとしょかんのまえであいます。",
+                    "romaji": "ichijihannitoshokannomaedeaimasu。",
+                    "translation": "Let's meet in front of the library at 1:30.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clock time に + place で + 会います."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午後二時で図書館に会います。",
+                    "kana": "ごごにじでとしょかんにあいます。",
+                    "romaji": "gogonijidetoshokanniaimasu。",
+                    "translation": "Swapped に and で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use に for clock time (二時に) and で for meeting place (図書館で)."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！何時から何時まで勉強しますか。",
+                    "kana": "いいですね！なんじからなんじまでべんきょうしますか。",
+                    "romaji": "iidesune！nanjikarananjimadebenkyoushimasuka。",
+                    "translation": "Nice! From what time until what time will we study?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Set the start and end time of the session:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "二時から五時まで勉強します。",
+                    "kana": "にじからごじまでべんきょうします。",
+                    "romaji": "nijikaragojimadebenkyoushimasu。",
+                    "translation": "We'll study from 2:00 until 5:00.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean から〜まで schedule window."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一時半から四時半までです。三時間勉強します。",
+                    "kana": "いちじはんからよじはんまでです。さんじかんべんきょうします。",
+                    "romaji": "ichijihankarayojihanmadedesu。sanjikanbenkyoushimasu。",
+                    "translation": "From 1:30 until 4:30. We'll study for 3 hours.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Accurate range から〜まで + duration 三時間."
                   },
                   {
                     "id": "o3",
@@ -372,54 +1016,418 @@
                     "translation": "Swapped から and まで.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use から on the start time and まで on the end time."
+                    "feedback": "Put から on the start time and まで on the end time."
                   }
                 ]
               },
-              "t2_pm": {
+              "t5": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "今日は何時ですか。",
-                    "kana": "きょうはなんじですか。",
-                    "romaji": "kyouhananjidesuka。",
-                    "translation": "What time is it right now? / Today?"
+                    "text": "図書館の前で会いますね。昼ご飯かコーヒーはどうですか。",
+                    "kana": "としょかんのまえであいますね。ひるごはんかこーひーはどうですか。",
+                    "romaji": "toshokannomaedeaimasune。hirugohankakoーhiーhadoudesuka。",
+                    "translation": "We'll meet in front of the library. How about lunch or coffee?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Check the time and say it's 4:15:",
+                "prompt": "Choose whether to meet earlier for lunch or take a coffee break after:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "今、四時十五分です。",
-                    "kana": "いま、よじじゅうごふんです。",
-                    "romaji": "ima、yojijuugofundesu。",
-                    "translation": "It's 4:15 now.",
+                    "text": "十二時半にカフェで昼ご飯を食べます。",
+                    "kana": "じゅうにじはんにかふぇでひるごはんをたべます。",
+                    "romaji": "juunijihannikafuedehirugohanotabemasu。",
+                    "translation": "Let's eat lunch at the cafe at 12:30.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Accurate clock reading with 今.",
-                    "branch_label": "四時 (yo-ji)"
+                    "next_turn_id": "t6_lunch",
+                    "feedback": "Clock time に + action location で + を.",
+                    "branch_label": "Lunch first"
                   },
                   {
                     "id": "o2",
-                    "text": "四時十五分です。",
-                    "kana": "よじじゅうごふんです。",
-                    "romaji": "yojijuugofundesu。",
-                    "translation": "It's 4:15.",
+                    "text": "勉強の後、五時にカフェでコーヒーを飲みます。",
+                    "kana": "べんきょうのあと、ごじにかふぇでこーひーをのみます。",
+                    "romaji": "benkyounoato、gojinikafuedekoーhiーonomimasu。",
+                    "translation": "After studying, let's drink coffee at the cafe at 5:00.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean and concise clock reply.",
-                    "branch_label": "Direct"
+                    "next_turn_id": "t6_after",
+                    "feedback": "Clean 後 + clock time に + action location で.",
+                    "branch_label": "Coffee after"
                   },
                   {
                     "id": "o3",
-                    "text": "今に四時十五分です。",
-                    "kana": "いまによじじゅうごふんです。",
-                    "romaji": "imaniyojijuugofundesu。",
-                    "translation": "Adds に after 今.",
+                    "text": "十二時半でカフェにパンを食べます。",
+                    "kana": "じゅうにじはんでかふぇにぱんをたべます。",
+                    "romaji": "juunijihandekafuenipanotabemasu。",
+                    "translation": "Swapped に and で.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "今 (now) is a relative time word — never add に."
+                    "feedback": "Time takes に (十二時半に) and cafe takes で (カフェで)."
+                  }
+                ]
+              },
+              "t6_lunch": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！何時に駅のカフェへ行きますか。",
+                    "kana": "いいですね！なんじにえきのかふぇへいきますか。",
+                    "romaji": "iidesune！nanjiniekinokafueheikimasuka。",
+                    "translation": "Nice! What time should we go to the station cafe?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm the cafe meetup time:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "十二時二十分にカフェへ行きます。",
+                    "kana": "じゅうにじにじゅっぷんにかふぇへいきます。",
+                    "romaji": "juunijinijuppunnikafueheikimasu。",
+                    "translation": "Let's go to the cafe at 12:20.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Exact minute clock time に + へ + 行きます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "昼の十二時ごろ会います。サンドイッチを食べます。",
+                    "kana": "ひるのじゅうにじごろあいます。さんどいっちをたべます。",
+                    "romaji": "hirunojuunijigoroaimasu。sandoicchiotabemasu。",
+                    "translation": "Let's meet around 12:00 noon. We'll eat sandwiches.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Natural ごろ + object を + 食べます."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "十二時二十分でカフェへ行きます。",
+                    "kana": "じゅうにじにじゅっぷんでかふぇへいきます。",
+                    "romaji": "juunijinijuppundekafueheikimasu。",
+                    "translation": "Uses で instead of に after clock time.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use に (not で) after specific clock times."
+                  }
+                ]
+              },
+              "t6_after": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "五時のコーヒー、いいですね！何時までカフェにいますか。",
+                    "kana": "ごじのこーひー、いいですね！なんじまでかふぇにいますか。",
+                    "romaji": "gojinokoーhiー、iidesune！nanjimadekafueniimasuka。",
+                    "translation": "Coffee at 5:00 sounds nice! Until what time will we stay at the cafe?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say how long you'll stay at the cafe:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "六時までカフェにいます。六時半に家へ帰ります。",
+                    "kana": "ろくじまでかふぇにいます。ろくじはんにいえへかえります。",
+                    "romaji": "rokujimadekafueniimasu。rokujihanniiehekaerimasu。",
+                    "translation": "We'll stay at the cafe until 6:00. I'll go home at 6:30.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean まで + animate います + に + 帰ります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午後五時五十分までいます。",
+                    "kana": "ごごごじごじゅっぷんまでいます。",
+                    "romaji": "gogogojigojuppunmadeimasu。",
+                    "translation": "I'll be there until 5:50 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Exact 午後 + minute + まで."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午後五時五十分から帰ります。",
+                    "kana": "ごごごじごじゅっぷんからかえります。",
+                    "romaji": "gogogojigojuppunkarakaerimasu。",
+                    "translation": "Uses から instead of まで for staying until.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use まで to express 'until' what time you stay."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あ、今日は何曜日ですか。メモを見ます。",
+                    "kana": "あ、きょうはなんようびですか。めもをみます。",
+                    "romaji": "a、kyouhananyoubidesuka。memoomimasu。",
+                    "translation": "Oh, what day is today? Let me check my memo."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Maria what day today and tomorrow are:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "今日は水曜日です。明日は木曜日です。",
+                    "kana": "きょうはすいようにちです。あしたはもくようにちです。",
+                    "romaji": "kyouhasuiyounichidesu。ashitahamokuyounichidesu。",
+                    "translation": "Today is Wednesday. Tomorrow is Thursday.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Relative time words 今日/明日 take は (no に) before です."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "今日は月曜日です。明日は火曜日です。",
+                    "kana": "きょうはげつようにちです。あしたはかようにちです。",
+                    "romaji": "kyouhagetsuyounichidesu。ashitahakayounichidesu。",
+                    "translation": "Today is Monday. Tomorrow is Tuesday.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Accurate weekday names with zero に."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "今日には水曜日です。",
+                    "kana": "きょうにはすいようにちです。",
+                    "romaji": "kyounihasuiyounichidesu。",
+                    "translation": "Adds に after 今日.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never add に after relative time words like 今日・明日!"
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！あ、来週も勉強しますか。",
+                    "kana": "ありがとうございます！あ、らいしゅうもべんきょうしますか。",
+                    "romaji": "arigatougozaimasu！a、raishuumobenkyoushimasuka。",
+                    "translation": "Thank you! Oh, will we study next week too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm next week's day:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、来週の水曜日も勉強します。",
+                    "kana": "はい、らいしゅうのすいようびもべんきょうします。",
+                    "romaji": "hai、raishuunosuiyoubimobenkyoushimasu。",
+                    "translation": "Yes, let's study next Wednesday too.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "No に after 来週; clean additive も."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、毎週木曜日に勉強しますか。",
+                    "kana": "はい、まいしゅうもくようびにべんきょうしますか。",
+                    "romaji": "hai、maishuumokuyoubinibenkyoushimasuka。",
+                    "translation": "Yes, shall we study every Thursday?",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean 毎週 + weekday に."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、来週に水曜日を勉強します。",
+                    "kana": "はい、らいしゅうにすいようびをべんきょうします。",
+                    "romaji": "hai、raishuunisuiyoubiobenkyoushimasu。",
+                    "translation": "Adds に after 来週 and uses を.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 来週, and don't put を on a day of the week."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！明日は、何で図書館へ行きますか。",
+                    "kana": "いいですね！あしたは、なんでとしょかんへいきますか。",
+                    "romaji": "iidesune！ashitaha、nandetoshokanheikimasuka。",
+                    "translation": "Nice! How will you go to the library next time?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Maria your transit mode and travel time:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "自転車で行きます。十五分かかります。",
+                    "kana": "じてんしゃでいきます。じゅうごふんかかります。",
+                    "romaji": "jitenshadeikimasu。juugofunkakarimasu。",
+                    "translation": "I'll go by bicycle. It takes 15 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_bike",
+                    "feedback": "Vehicle で + duration + かかります.",
+                    "branch_label": "Bicycle"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "電車で駅まで行きます。それから歩いて行きます。",
+                    "kana": "でんしゃでえきまでいきます。それからあるいていきます。",
+                    "romaji": "denshadeekimadeikimasu。sorekaraaruiteikimasu。",
+                    "translation": "I'll go to the station by train. Then I'll walk.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_train",
+                    "feedback": "Vehicle で + まで + 歩いて (no で).",
+                    "branch_label": "Train & walk"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "歩いてで行きます。",
+                    "kana": "あるいてでいきます。",
+                    "romaji": "aruitedeikimasu。",
+                    "translation": "Adds で after 歩いて.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never add で after 歩いて!"
+                  }
+                ]
+              },
+              "t10_bike": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "自転車ですか！本と辞書も図書館にありますか。",
+                    "kana": "じてんしゃですか！ほんとじしょもとしょかんにありますか。",
+                    "romaji": "jitenshadesuka！hontojishomotoshokanniarimasuka。",
+                    "translation": "By bike! Are there books and dictionaries at the library too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm what study items you use at the library:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ノートとペンと辞書があります。",
+                    "kana": "はい、のーととぺんとじしょがあります。",
+                    "romaji": "hai、noーtotopentojishogaarimasu。",
+                    "translation": "Yes, I have a notebook, pen, and dictionary.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clean と list + あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、図書館で日本語の辞書を読みます。メモも書きます。",
+                    "kana": "はい、としょかんでにほんごのじしょをよみます。めももかきます。",
+                    "romaji": "hai、toshokandenihongonojishooyomimasu。memomokakimasu。",
+                    "translation": "Yes, I'll read a Japanese dictionary at the library and write memos too.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Action location で + を + additive も."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、図書館にノートを勉強します。",
+                    "kana": "はい、としょかんにのーとをべんきょうします。",
+                    "romaji": "hai、toshokanninoーtoobenkyoushimasu。",
+                    "translation": "Wrong particle and verb.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use で for the study location (図書館で) and 読みます/書きます for notebooks."
+                  }
+                ]
+              },
+              "t10_train": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "駅から図書館まで、どのくらいかかりますか。",
+                    "kana": "えきからとしょかんまで、どのくらいかかりますか。",
+                    "romaji": "ekikaratoshokanmade、donokuraikakarimasuka。",
+                    "translation": "How long does it take from the station to the library?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Maria the walking time from the station:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅から図書館まで歩いて十分かかります。",
+                    "kana": "えきからとしょかんまであるいてじゅっぷんかかります。",
+                    "romaji": "ekikaratoshokanmadearuitejuppunkakarimasu。",
+                    "translation": "It takes 10 minutes walking from the station to the library.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Full から〜まで + 歩いて + かかります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "五分くらいかかります。十分はかかりません。",
+                    "kana": "ごふんくらいかかります。じゅっぷんはかかりません。",
+                    "romaji": "gofunkuraikakarimasu。juppunhakakarimasen。",
+                    "translation": "It takes about 5 minutes. It doesn't take 10 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clean affirmative/negative duration contrast."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "駅まで図書館から歩いて十分です。",
+                    "kana": "えきまでとしょかんからあるいてじゅうぶんです。",
+                    "romaji": "ekimadetoshokankaraaruitejuubundesu。",
+                    "translation": "Swapped から and まで.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Origin takes から (駅から) and terminus takes まで (図書館まで)."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今、何時ですか。あ、二時ですね！メモに書きます。ありがとうございます！",
+                    "kana": "いま、なんじですか。あ、にじですね！めもにかきます。ありがとうございます！",
+                    "romaji": "ima、nanjidesuka。a、nijidesune！memonikakimasu。arigatougozaimasu！",
+                    "translation": "I'll write the schedule in my memo! Thank you!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm the appointment and say goodbye:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、また今週、図書館でマリアさんに会います！",
+                    "kana": "はい、またこんしゅう、としょかんでまりあさんにあいます！",
+                    "romaji": "hai、matakonshuu、toshokandemariasanniaimasu！",
+                    "translation": "Yes, I'll meet you at the library this week, Maria!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "No に after 今週; action site で + person に + 会います.",
+                    "branch_label": "Confirm meetup"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "こちらこそ！午後二時に図書館の前ですね！",
+                    "kana": "こちらこそ！ごごにじにとしょかんのまえですね！",
+                    "romaji": "kochirakoso！gogonijinitoshokannomaedesune！",
+                    "translation": "Likewise! 2:00 PM in front of the library!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Exact 午後 + に + の前.",
+                    "branch_label": "Confirm time"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午後二時で図書館に会います。",
+                    "kana": "ごごにじでとしょかんにあいます。",
+                    "romaji": "gogonijidetoshokanniaimasu。",
+                    "translation": "Swapped に and で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use に for time (二時に) and で for location (図書館で)."
                   }
                 ]
               },
@@ -427,33 +1435,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました。明日会います！",
-                    "kana": "わかりました。あしたあいます！",
-                    "romaji": "wakarimashita。ashitaaimasu！",
-                    "translation": "Got it. See you tomorrow!"
+                    "text": "はい！図書館の前で会います！",
+                    "kana": "はい！としょかんのまえであいます！",
+                    "romaji": "hai！toshokannomaedeaimasu！",
+                    "translation": "Yes! See you in front of the library!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You scheduled a meeting using から〜まで and time に cleanly!"
+                "end_summary": "You scheduled a complete library study session with weekday に, 今週/来週 (no に), 午前/午後, and から〜まで."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "はい！ありがとうございます！",
+                    "kana": "はい！ありがとうございます！",
+                    "romaji": "hai！arigatougozaimasu！",
+                    "translation": "Yes! Thank you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Crisp appointment texting!"
+                "end_summary": "Clean appointment wrap-up combining exact times, transit durations, and に会います."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Maria wants to study together tomorrow afternoon.",
+          "grammar_explanation": "Study partner Maria wants to book a time this week to study Japanese together at the library: day, AM/PM, start/end, and lunch.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -466,7 +1474,7 @@
     {
       "lesson_id": "LES-N5-30-L3",
       "lesson_number": 3,
-      "title": "Shop Opening Hours",
+      "title": "Checking Shop & Bank Opening Hours and Closed Days",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -475,13 +1483,13 @@
         {
           "screen_id": "SCR-N5-30-L3-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Shop Opening Hours",
+          "prompt": "Checking Shop & Bank Opening Hours and Closed Days",
           "conversation_chat": {
             "chat_id": "CHAT-N5-30-03",
-            "topic": "Shop Opening Hours",
-            "scenario": "Tom asks what days the shop is closed and when it opens.",
-            "partner_name": "Tom",
-            "partner_avatar": "T",
+            "topic": "Checking Shop & Bank Opening Hours and Closed Days",
+            "scenario": "Your friend Yuki needs to visit the bank, a cafe, and the neighborhood shop, and asks you about their hours and closed days.",
+            "partner_name": "Yuki",
+            "partner_avatar": "Y",
             "partner_role": "Friend",
             "start_turn_id": "t1",
             "turns": {
@@ -489,140 +1497,658 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "その店は何曜日が休みですか。",
-                    "kana": "そのみせはなんようびがやすみですか。",
-                    "romaji": "sonomisehananyoubigayasumidesuka。",
-                    "translation": "What day of the week is that shop closed?"
+                    "text": "こんにちは！駅の近くの銀行は、何時から何時までですか。",
+                    "kana": "こんにちは！えきのちかくのぎんこうは、なんじからなんじまでですか。",
+                    "romaji": "konnichiha！ekinochikakunoginkouha、nanjikarananjimadedesuka。",
+                    "translation": "Hello! What are the hours for the bank near the station?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Tell Tom it is closed on Mondays (or Wednesdays):",
+                "prompt": "Tell Yuki the bank's opening hours:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "月曜日が休みです。",
-                    "kana": "げつようびがやすみです。",
-                    "romaji": "getsuyoubigayasumidesu。",
-                    "translation": "It is closed on Monday.",
+                    "text": "午前九時から午後三時までです。",
+                    "kana": "ごぜんくじからごごさんじまでです。",
+                    "romaji": "gozenkujikaragogosanjimadedesu。",
+                    "translation": "From 9:00 AM to 3:00 PM.",
                     "quality": "correct",
-                    "next_turn_id": "t2_mon",
-                    "feedback": "Focus が naturally answers 何曜日が〜.",
-                    "branch_label": "Monday"
+                    "next_turn_id": "t2_am",
+                    "feedback": "Exact 午前/午後 + から〜まで range.",
+                    "branch_label": "9 AM - 3 PM"
                   },
                   {
                     "id": "o2",
-                    "text": "休みは水曜日です。",
-                    "kana": "やすみはすいようにちです。",
-                    "romaji": "yasumihasuiyounichidesu。",
-                    "translation": "Its day off is Wednesday.",
+                    "text": "九時から三時半までです。",
+                    "kana": "くじからさんじはんまでです。",
+                    "romaji": "kujikarasanjihanmadedesu。",
+                    "translation": "From 9:00 to 3:30.",
                     "quality": "correct",
-                    "next_turn_id": "t2_wed",
-                    "feedback": "Sets 休み as topic before naming 水曜日.",
-                    "branch_label": "Topic 休みは"
+                    "next_turn_id": "t2_half",
+                    "feedback": "Clean 半 + から〜まで range.",
+                    "branch_label": "9:00 - 3:30"
                   },
                   {
                     "id": "o3",
-                    "text": "月曜に休みです。",
-                    "kana": "げつようにやすみです。",
-                    "romaji": "getsuyouniyasumidesu。",
-                    "translation": "Drops 日 from 月曜日.",
+                    "text": "午前九時まで午後三時からですよ。",
+                    "kana": "ごぜんくじまでごごさんじからですよ。",
+                    "romaji": "gozenkujimadegogosanjikaradesuyo。",
+                    "translation": "Swapped から and まで.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Keep the full day name 月曜日."
+                    "feedback": "Put から on the opening time and まで on the closing time."
                   }
                 ]
               },
-              "t2_mon": {
+              "t2_am": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "午前は何時からですか。",
-                    "kana": "ごまえはなんじからですか。",
-                    "romaji": "gomaehananjikaradesuka。",
-                    "translation": "What time does it open in the morning?"
+                    "text": "午前九時からですね！今、何時ですか。",
+                    "kana": "ごぜんくじからですね！いま、なんじですか。",
+                    "romaji": "gozenkujikaradesune！ima、nanjidesuka。",
+                    "translation": "From 9:00 AM! What time is it now?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say it opens from 9:00 AM to 6:00 PM:",
+                "prompt": "Tell Yuki the current time:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "午前九時から午後六時までです。",
-                    "kana": "ごぜんくじからごごろくじまでです。",
-                    "romaji": "gozenkujikaragogorokujimadedesu。",
-                    "translation": "From 9:00 AM to 6:00 PM.",
+                    "text": "今、午前八時四十五分です。",
+                    "kana": "いま、ごぜんはちじよんじゅうごふんです。",
+                    "romaji": "ima、gozenhachijiyonjuugofundesu。",
+                    "translation": "It's 8:45 AM right now.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Complete AM/PM span with から〜まで.",
-                    "branch_label": "Full hours"
+                    "next_turn_id": "t3",
+                    "feedback": "Accurate 午前 + minute readout with 今."
                   },
                   {
                     "id": "o2",
-                    "text": "九時から六時までです。",
-                    "kana": "くじからろくじまでです。",
-                    "romaji": "kujikararokujimadedesu。",
-                    "translation": "From 9 to 6.",
+                    "text": "今、午後二時五十分です。",
+                    "kana": "いま、ごごにじごじゅうぶんです。",
+                    "romaji": "ima、gogonijigojuubundesu。",
+                    "translation": "It's 2:50 PM right now.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Short, practical reply.",
-                    "branch_label": "Concise"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean 午後 + minute readout with 今."
                   },
                   {
                     "id": "o3",
-                    "text": "午前九時に午後六時です。",
-                    "kana": "ごぜんくじにごごろくじです。",
-                    "romaji": "gozenkujinigogorokujidesu。",
-                    "translation": "Missing から and まで.",
+                    "text": "今、八時四十五分にです。",
+                    "kana": "いま、はちじよんじゅうごふんにです。",
+                    "romaji": "ima、hachijiyonjuugofunnidesu。",
+                    "translation": "Inserts に before です.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use から〜まで for opening hour spans."
+                    "feedback": "Do not add に before です when stating the current time."
                   }
                 ]
               },
-              "t2_wed": {
+              "t2_half": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "土曜日も行きますか。",
-                    "kana": "どようびもいきますか。",
-                    "romaji": "doyoubimoikimasuka。",
-                    "translation": "Will you go on Saturday too?"
+                    "text": "三時半までですね！銀行は、昼休みがありますか。",
+                    "kana": "さんじはんまでですね！ぎんこうは、ひるやすみがありますか。",
+                    "romaji": "sanjihanmadedesune！ginkouha、hiruyasumigaarimasuka。",
+                    "translation": "Until 3:30! Does the bank have a lunch break?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say yes, you go on Saturdays:",
+                "prompt": "Answer whether there is a lunch break:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、土曜日に行きます。",
-                    "kana": "はい、どようびにいきます。",
-                    "romaji": "hai、doyoubiniikimasu。",
-                    "translation": "Yes, I go on Saturday.",
+                    "text": "はい、昼の十二時から一時まで休みです。",
+                    "kana": "はい、ひるのじゅうにじからいちじまでやすみです。",
+                    "romaji": "hai、hirunojuunijikaraichijimadeyasumidesu。",
+                    "translation": "Yes, it's closed for break from 12:00 to 1:00 noon.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Specific days of the week take に before verbs.",
-                    "branch_label": "Specific day に"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean 昼の + から〜まで + 休みです."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、日曜日に友達と行きます。",
-                    "kana": "はい、にちようびにともだちといきます。",
-                    "romaji": "hai、nichiyoubinitomodachitoikimasu。",
-                    "translation": "Yes, I go with a friend on Sunday.",
+                    "text": "いいえ、昼休みはありません。三時半までです。",
+                    "kana": "いいえ、ひるやすみはありません。さんじはんまでです。",
+                    "romaji": "iie、hiruyasumihaarimasen。sanjihanmadedesu。",
+                    "translation": "No, there's no lunch break. It's open until 3:30.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Combines day に and companion と.",
-                    "branch_label": "Sunday + friend"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean negative ありません + までです."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、毎日に行きます。",
-                    "kana": "はい、まいにちにいきます。",
-                    "romaji": "hai、mainichiniikimasu。",
+                    "text": "いいえ、昼休みはいません。",
+                    "kana": "いいえ、ひるやすみはいません。",
+                    "romaji": "iie、hiruyasumihaimasen。",
+                    "translation": "Uses いません for a lunch break.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "昼休み (lunch break) is inanimate — use ありません, not いません."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。銀行は、何曜日が休みですか。",
+                    "kana": "なるほど。ぎんこうは、なんようびがやすみですか。",
+                    "romaji": "naruhodo。ginkouha、nanyoubigayasumidesuka。",
+                    "translation": "I see. What days is the bank closed?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Yuki the bank's closed days:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "土曜日と日曜日が休みです。",
+                    "kana": "どようびとにちようびがやすみです。",
+                    "romaji": "doyoubitonichiyoubigayasumidesu。",
+                    "translation": "It's closed on Saturday and Sunday.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean と pairing + が + 休みです."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "月曜日から金曜日までです。土曜日と日曜日は休みです。",
+                    "kana": "げつようびからきんようびまでです。どようびとにちようびはやすみです。",
+                    "romaji": "getsuyoubikarakinyoubimadedesu。doyoubitonichiyoubihayasumidesu。",
+                    "translation": "From Monday to Friday. Saturday and Sunday are off.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Great pairing of から〜まで and contrastive は休みです."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "土曜日と日曜日で休みです。",
+                    "kana": "どようびとにちようびでやすみです。",
+                    "romaji": "doyoubitonichiyoubideyasumidesu。",
+                    "translation": "Uses で instead of が/は before 休みです.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use が or は before 休みです: 土曜日と日曜日は休みです."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか！隣のカフェは、毎日何時からですか。",
+                    "kana": "そうですか！となりのかふぇは、まいにちなんじからですか。",
+                    "romaji": "soudesuka！tonarinokafueha、mainichinanjikaradesuka。",
+                    "translation": "I see! What time does the cafe next door open every day?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Yuki the cafe's daily hours:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "毎朝、七時から夜の九時までです。",
+                    "kana": "まいあさ、しちじからよるのくじまでです。",
+                    "romaji": "maiasa、shichijikarayorunokujimadedesu。",
+                    "translation": "Every morning, from 7:00 until 9:00 at night.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "No に after 毎朝; clean から〜まで."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午前八時から午後八時までです。",
+                    "kana": "ごぜんはちじからごごはちじまでです。",
+                    "romaji": "gozenhachijikaragogohachijimadedesu。",
+                    "translation": "From 8:00 AM until 8:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clear 午前/午後 contrast with から〜まで."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "毎朝に、七時から九時までです。",
+                    "kana": "まいあさに、しちじからくじまでです。",
+                    "romaji": "maiasani、shichijikarakujimadedesu。",
+                    "translation": "Adds に after 毎朝.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Relative time words like 毎朝・毎日 take NO に!"
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "カフェは、水曜日が休みですか。",
+                    "kana": "かふぇは、すいようびがやすみですか。",
+                    "romaji": "kafueha、suiyoubigayasumidesuka。",
+                    "translation": "Is the cafe closed on Wednesday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Yuki whether the cafe is closed on Wednesday or Tuesday:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、水曜日ではありません。火曜日が休みです。",
+                    "kana": "いいえ、すいようびではありません。かようびがやすみです。",
+                    "romaji": "iie、suiyoubidehaarimasen。kayoubigayasumidesu。",
+                    "translation": "No, not Wednesday. It's closed on Tuesday.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_tue",
+                    "feedback": "Clean denial + right weekday.",
+                    "branch_label": "Closed Tuesday"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、毎週水曜日が休みです。",
+                    "kana": "はい、まいしゅうすいようびがやすみです。",
+                    "romaji": "hai、maishuusuiyoubigayasumidesu。",
+                    "translation": "Yes, it's closed every Wednesday.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_wed",
+                    "feedback": "Clean 毎週 + weekday.",
+                    "branch_label": "Closed Wednesday"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、水曜日は休みです。",
+                    "kana": "いいえ、すいようびはやすみです。",
+                    "romaji": "iie、suiyoubihayasumidesu。",
+                    "translation": "Contradicts いいえ with affirmative 休みです.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Match いいえ with a denial (休みではありません) or a different day."
+                  }
+                ]
+              },
+              "t6_tue": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "火曜日が休みですか！今日は火曜日じゃありませんね。",
+                    "kana": "かようびがやすみですか！きょうはかようびじゃありませんね。",
+                    "romaji": "kayoubigayasumidesuka！kyouhakayoubijaarimasenne。",
+                    "translation": "Closed Tuesday! Today isn't Tuesday."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "明日の水曜日は、カフェでコーヒーを飲みますか。",
+                    "kana": "あしたのすいようびは、かふぇでこーひーをのみますか。",
+                    "romaji": "ashitanosuiyoubiha、kafuedekoーhiーonomimasuka。",
+                    "translation": "Will we drink coffee at the cafe tomorrow, Wednesday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Agree or suggest a time tomorrow:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、明日、午後三時にカフェへ行きます。",
+                    "kana": "はい、あした、ごごさんじにかふぇへいきます。",
+                    "romaji": "hai、ashita、gogosanjinikafueheikimasu。",
+                    "translation": "Yes, let's go to the cafe at 3:00 PM tomorrow.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "No に after 明日; clock time に + へ."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、午後の二時半に会います。",
+                    "kana": "はい、ごごのにじはんにあいます。",
+                    "romaji": "hai、gogononijihanniaimasu。",
+                    "translation": "Yes, let's meet at 2:30 in the afternoon.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Exact 午後 + clock time に + 会います."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、明日に、三時でカフェへ行きます。",
+                    "kana": "はい、あかにちに、さんじでかふぇへいきます。",
+                    "romaji": "hai、akanichini、sanjidekafueheikimasu。",
+                    "translation": "Wrong particles on both time words.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 明日 and use に (not で) on 三時."
+                  }
+                ]
+              },
+              "t6_wed": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "水曜日が休みですか！じゃあ、木曜日はどうですか。",
+                    "kana": "すいようびがやすみですか！じゃあ、もくようびはどうですか。",
+                    "romaji": "suiyoubigayasumidesuka！jaa、mokuyoubihadoudesuka。",
+                    "translation": "Closed Wednesday! Then how about Thursday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Thursday at the cafe:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、木曜日は休みではありません。行きます！",
+                    "kana": "はい、もくようびはやすみではありません。いきます！",
+                    "romaji": "hai、mokuyoubihayasumidehaarimasen。ikimasu！",
+                    "translation": "Yes, it's not closed Thursday. Let's go!",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean negative ではありません + affirmative 行きます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、木曜日の午前十時に会いますか。",
+                    "kana": "はい、もくようびのごぜんじゅうじにあいますか。",
+                    "romaji": "hai、mokuyoubinogozenjuujiniaimasuka。",
+                    "translation": "Yes, shall we meet at 10:00 AM Thursday?",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean possessive の + 午前十時に + 会います."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、木曜日の午前十時で会います。",
+                    "kana": "はい、もくようびのごぜんじゅうじであいます。",
+                    "romaji": "hai、mokuyoubinogozenjuujideaimasu。",
+                    "translation": "Uses で instead of に on clock time.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Clock times take に (十時に), never で."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あ、コンビニも休みがありますか。",
+                    "kana": "あ、こんびにもやすみがありますか。",
+                    "romaji": "a、konbinimoyasumigaarimasuka。",
+                    "translation": "Oh, does the convenience store also have a closed day?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Yuki that the convenience store is open every day:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、休みはありません。毎日です。",
+                    "kana": "いいえ、やすみはありません。まいにちです。",
+                    "romaji": "iie、yasumihaarimasen。mainichidesu。",
+                    "translation": "No, there's no closed day. It's every day.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Inanimate negation ありません + relative 毎日."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、月曜日から日曜日まで休みはありません。",
+                    "kana": "いいえ、げつようびからにちようびまでやすみはありません。",
+                    "romaji": "iie、getsuyoubikaranichiyoubimadeyasumihaarimasen。",
+                    "translation": "No, from Monday to Sunday there's no closed day.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean から〜まで span across the whole week."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、毎日に休みはありません。",
+                    "kana": "いいえ、まいにちにやすみはありません。",
+                    "romaji": "iie、mainichiniyasumihaarimasen。",
                     "translation": "Adds に after 毎日.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Never add に after 毎日."
+                    "feedback": "Relative time word 毎日 takes NO に!"
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "すごい！パンの店は何時までですか。",
+                    "kana": "すごい！ぱんのみせはなんじまでですか。",
+                    "romaji": "sugoi！pannomisehananjimadedesuka。",
+                    "translation": "Nice! Until what time is the bread shop?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give the bread shop's closing time:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後六時までです。夜は休みです。",
+                    "kana": "ごごろくじまでです。よるはやすみです。",
+                    "romaji": "gogorokujimadedesu。yoruhayasumidesu。",
+                    "translation": "Until 6:00 PM. It's closed at night.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean 午後 + まで + 夜は休みです."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午前十時から午後七時までです。",
+                    "kana": "ごぜんじゅうじからごごしちじまでです。",
+                    "romaji": "gozenjuujikaragogoshichijimadedesu。",
+                    "translation": "From 10:00 AM until 7:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clear から〜まで window."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午後六時から夜にです。",
+                    "kana": "ごごろくじからよるにです。",
+                    "romaji": "gogorokujikarayorunidesu。",
+                    "translation": "Uses から instead of まで and に before です.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use まで for 'until' and drop に before です: 午後六時までです."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "じゃあ、ユキは銀行の後、パンの店へ行きます。何時ごろがいいですか。",
+                    "kana": "じゃあ、ゆきはぎんこうのあと、ぱんのみせへいきます。なんじごろがいいですか。",
+                    "romaji": "jaa、yukihaginkounoato、pannomiseheikimasu。nanjigorogaiidesuka。",
+                    "translation": "Okay, after the bank I'll go to the bread shop. What time is good?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest a time to stop by the bread shop:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後四時にパンを買います。",
+                    "kana": "ごごよじにぱんをかいます。",
+                    "romaji": "gogoyojinipanokaimasu。",
+                    "translation": "Buy bread at 4:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_four",
+                    "feedback": "Clock time に + object を + 買います.",
+                    "branch_label": "4:00 PM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午後二時ごろに行きます。",
+                    "kana": "ごごにじごろにいきます。",
+                    "romaji": "gogonijigoroniikimasu。",
+                    "translation": "Go around 2:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_two",
+                    "feedback": "Natural 午後 + ごろ + 行きます.",
+                    "branch_label": "2:00 PM"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "夜の十時にパンを買います。",
+                    "kana": "よるのじゅうじにぱんをかいます。",
+                    "romaji": "yorunojuujinipanokaimasu。",
+                    "translation": "Suggests 10:00 PM after closing.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "The bread shop closes at 6:00 or 7:00 PM! Suggest an afternoon time."
+                  }
+                ]
+              },
+              "t10_four": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "午後四時ですね！銀行は三時半までですね。",
+                    "kana": "ごごよじですね！ぎんこうはさんじはんまでですね。",
+                    "romaji": "gogoyojidesune！ginkouhasanjihanmadedesune。",
+                    "translation": "4:00 PM! Right, the bank is until 3:30."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "銀行からパンの店まで、どのくらいかかりますか。",
+                    "kana": "ぎんこうからぱんのみせまで、どのくらいかかりますか。",
+                    "romaji": "ginkoukarapannomisemade、donokuraikakarimasuka。",
+                    "translation": "How long does it take from the bank to the bread shop?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give the short walking time between them:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "歩いて五分かかりません。隣です。",
+                    "kana": "あるいてごふんかかりません。となりです。",
+                    "romaji": "aruitegofunkakarimasen。tonaridesu。",
+                    "translation": "It takes less than 5 minutes on foot. It's next door.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "歩いて (no で) + negative かかりません."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "銀行の隣にあります。歩いて二分です。",
+                    "kana": "ぎんこうのとなりにあります。あるいてにふんです。",
+                    "romaji": "ginkounotonariniarimasu。aruitenifundesu。",
+                    "translation": "It's next to the bank. It's 2 minutes on foot.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clean の隣に + 歩いて."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "歩いてで五分です。",
+                    "kana": "あるいてでごふんです。",
+                    "romaji": "aruitedegofundesu。",
+                    "translation": "Adds で after 歩いて.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never add で after 歩いて!"
+                  }
+                ]
+              },
+              "t10_two": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "午後二時ごろですね！銀行もパンの店も休みではありません。",
+                    "kana": "ごごにじごろですね！ぎんこうもぱんのみせもやすみではありません。",
+                    "romaji": "gogonijigorodesune！ginkoumopannomisemoyasumidehaarimasen。",
+                    "translation": "Around 2:00 PM! Neither the bank nor the bread shop is closed."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "駅から銀行までバスですか。",
+                    "kana": "えきからぎんこうまでばすですか。",
+                    "romaji": "ekikaraginkoumadebasudesuka。",
+                    "translation": "Is it a bus from the station to the bank?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Yuki how to reach the bank from the station:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、歩いて行きます。駅の前にあります。",
+                    "kana": "いいえ、あるいていきます。えきのまえにあります。",
+                    "romaji": "iie、aruiteikimasu。ekinomaeniarimasu。",
+                    "translation": "No, walk there. It's in front of the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "歩いて (no で) + 駅の前にあります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、五分です。バスで行きません。",
+                    "kana": "いいえ、ごふんです。ばすでいきません。",
+                    "romaji": "iie、gofundesu。basudeikimasen。",
+                    "translation": "No, it's 5 minutes. Don't take the bus.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clean negative vehicle で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、駅の前にバスであります。",
+                    "kana": "いいえ、えきのまえにばすであります。",
+                    "romaji": "iie、ekinomaenibasudearimasu。",
+                    "translation": "Uses で with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Existence あります always takes に, not で."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "メモに書きます！本当にありがとうございます！",
+                    "kana": "めもにかきます！ほんとうにありがとうございます！",
+                    "romaji": "memonikakimasu！hontouniarigatougozaimasu！",
+                    "translation": "I'll write it in a memo! Thank you so much!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Wrap up the hours check warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "どういたしまして！またカフェで話します！",
+                    "kana": "どういたしまして！またかふぇではなします！",
+                    "romaji": "douitashimashite！matakafuedehanashimasu！",
+                    "translation": "You're welcome! We'll talk at the cafe again!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean action location で + 話します.",
+                    "branch_label": "See you at cafe"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "こちらこそ！銀行と店の時間、メモですね！",
+                    "kana": "こちらこそ！ぎんこうとみせのじかん、めもですね！",
+                    "romaji": "kochirakoso！ginkoutomisenojikan、memodesune！",
+                    "translation": "Likewise! Glad you have the bank and shop hours noted!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Ties neatly back to the conversation topic.",
+                    "branch_label": "Confirm memo"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "銀行は毎日休みです。",
+                    "kana": "ぎんこうはまいにちやすみです。",
+                    "romaji": "ginkouhamainichiyasumidesu。",
+                    "translation": "Contradicts everything you told Yuki.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Close politely and consistently with the schedule you shared!"
                   }
                 ]
               },
@@ -630,33 +2156,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "はい！またね！",
+                    "kana": "はい！またね！",
+                    "romaji": "hai！matane！",
+                    "translation": "Yes! See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You handled days of the week and opening hours cleanly!"
+                "end_summary": "You checked bank, cafe, and shop opening hours and closed days using から〜まで, 午前/午後, and weekdays."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。ありがとうございます。",
-                    "kana": "ああ、そうですか。ありがとうございます。",
-                    "romaji": "aa、soudesuka。arigatougozaimasu。",
-                    "translation": "Oh, I see. Thanks!"
+                    "text": "はい！ありがとうございます！",
+                    "kana": "はい！ありがとうございます！",
+                    "romaji": "hai！arigatougozaimasu！",
+                    "translation": "Yes! Thank you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Great schedule check!"
+                "end_summary": "Natural wrap-up contrasting 休みです, ありません, and relative time words without に."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Tom asks what days the shop is closed and when it opens.",
+          "grammar_explanation": "Your friend Yuki needs to visit the bank, a cafe, and the neighborhood shop, and asks you about their hours and closed days.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -669,7 +2195,7 @@
     {
       "lesson_id": "LES-N5-30-L4",
       "lesson_number": 4,
-      "title": "Yesterday vs Tomorrow",
+      "title": "Sorting Out a Calendar Mix-Up Across the Week",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -678,154 +2204,679 @@
         {
           "screen_id": "SCR-N5-30-L4-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Yesterday vs Tomorrow",
+          "prompt": "Sorting Out a Calendar Mix-Up Across the Week",
           "conversation_chat": {
             "chat_id": "CHAT-N5-30-04",
-            "topic": "Yesterday vs Tomorrow",
-            "scenario": "Yuki mixes up the day of the week and texts you.",
-            "partner_name": "Yuki",
-            "partner_avatar": "Y",
-            "partner_role": "Classmate",
+            "topic": "Sorting Out a Calendar Mix-Up Across the Week",
+            "scenario": "Colleague Tom thinks you are meeting on the wrong day and week. Sort out 先週, 今週, 来週, 昨日, 今日, 明日, and weekdays together.",
+            "partner_name": "Tom",
+            "partner_avatar": "T",
+            "partner_role": "Colleague",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "今日は木曜日ですか。",
-                    "kana": "きょうはもくようにちですか。",
-                    "romaji": "kyouhamokuyounichidesuka。",
-                    "translation": "Is today Thursday?"
+                    "text": "こんにちは！スミスさん、今日は水曜日ですね。",
+                    "kana": "こんにちは！すみすさん、きょうはすいようにちですね。",
+                    "romaji": "konnichiha！sumisusan、kyouhasuiyounichidesune。",
+                    "translation": "Hello! Smith, today is Wednesday, right?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Correct Yuki — today is Friday (so tomorrow is Saturday):",
+                "prompt": "Correct Tom politely about what day today is:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、今日は金曜日です。",
-                    "kana": "いいえ、きょうはきんようにちです。",
-                    "romaji": "iie、kyouhakinyounichidesu。",
-                    "translation": "No, today is Friday.",
+                    "text": "いいえ、違います。今日は木曜日です。",
+                    "kana": "いいえ、ちがいます。きょうはもくようにちです。",
+                    "romaji": "iie、chigaimasu。kyouhamokuyounichidesu。",
+                    "translation": "No, that's wrong. Today is Thursday.",
                     "quality": "correct",
-                    "next_turn_id": "t2_fri",
-                    "feedback": "Zero に after 今日, clear weekday 金曜日.",
-                    "branch_label": "Direct fix"
+                    "next_turn_id": "t2_thu",
+                    "feedback": "Clean 違います + relative 今日 (no に).",
+                    "branch_label": "Thursday"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、違います。金曜日です。明日は土曜日です。",
-                    "kana": "いいえ、ちがいます。きんようにちです。あしたはどようびです。",
-                    "romaji": "iie、chigaimasu。kinyounichidesu。ashitahadoyoubidesu。",
-                    "translation": "No, that's wrong. It's Friday. Tomorrow is Saturday.",
+                    "text": "いいえ、水曜日ではありません。今日は火曜日です。",
+                    "kana": "いいえ、すいようびではありません。きょうはかようにちです。",
+                    "romaji": "iie、suiyoubidehaarimasen。kyouhakayounichidesu。",
+                    "translation": "No, it's not Wednesday. Today is Tuesday.",
                     "quality": "correct",
-                    "next_turn_id": "t2_sat",
-                    "feedback": "Connects 今日, 明日, and weekdays naturally.",
-                    "branch_label": "Add tomorrow"
+                    "next_turn_id": "t2_tue",
+                    "feedback": "Clear negative denial + right day.",
+                    "branch_label": "Tuesday"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、今日に金曜日です。",
-                    "kana": "いいえ、きょうにきんようにちです。",
-                    "romaji": "iie、kyounikinyounichidesu。",
+                    "text": "いいえ、今日に水曜日ではありません。",
+                    "kana": "いいえ、きょうにすいようびではありません。",
+                    "romaji": "iie、kyounisuiyoubidehaarimasen。",
                     "translation": "Adds に after 今日.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Never put に after relative time word 今日."
+                    "feedback": "Relative time words like 今日 never take に!"
                   }
                 ]
               },
-              "t2_fri": {
+              "t2_thu": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "昨日は水曜日でしたね。",
-                    "kana": "きのうはすいようびでしたね。",
-                    "romaji": "kinouhasuiyoubideshitane。",
-                    "translation": "Yesterday was Wednesday, right?"
+                    "text": "えっ、本当ですか！じゃあ、昨日は水曜日ですか。",
+                    "kana": "えっ、ほんとうですか！じゃあ、きのうはすいようにちですか。",
+                    "romaji": "e、hontoudesuka！jaa、kinouhasuiyounichidesuka。",
+                    "translation": "Oh, really! Then yesterday was Wednesday?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — yesterday was Thursday:",
+                "prompt": "Confirm yesterday and tomorrow:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、木曜日です。",
-                    "kana": "いいえ、もくようにちです。",
-                    "romaji": "iie、mokuyounichidesu。",
-                    "translation": "No, Thursday.",
+                    "text": "はい、昨日は水曜日、明日は金曜日です。",
+                    "kana": "はい、きのうはすいようび、あしたはきんようにちです。",
+                    "romaji": "hai、kinouhasuiyoubi、ashitahakinyounichidesu。",
+                    "translation": "Yes, yesterday is Wednesday and tomorrow is Friday.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean correction.",
-                    "branch_label": "Concise"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean relative time words 昨日・明日 with no に."
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、昨日は木曜日です。",
-                    "kana": "いいえ、きのうはもくようにちです。",
-                    "romaji": "iie、kinouhamokuyounichidesu。",
-                    "translation": "No, yesterday was Thursday.",
+                    "text": "はい、そうです。水曜日です。",
+                    "kana": "はい、そうです。すいようにちです。",
+                    "romaji": "hai、soudesu。suiyounichidesu。",
+                    "translation": "Yes, that's right. Wednesday.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Uses 昨日 without に.",
-                    "branch_label": "Full sentence"
+                    "next_turn_id": "t3",
+                    "feedback": "Short, natural confirmation."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、木曜日です。",
-                    "kana": "はい、もくようにちです。",
-                    "romaji": "hai、mokuyounichidesu。",
-                    "translation": "Uses はい while correcting.",
+                    "text": "いいえ、昨日は月曜日です。",
+                    "kana": "いいえ、きのうはげつようにちです。",
+                    "romaji": "iie、kinouhagetsuyounichidesu。",
+                    "translation": "Math mismatch for Thursday.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Start with いいえ when correcting a wrong day."
+                    "feedback": "If today is Thursday (木曜日), yesterday is Wednesday (水曜日)!"
                   }
                 ]
               },
-              "t2_sat": {
+              "t2_tue": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "土曜日は休みですか。",
-                    "kana": "どようびはやすみですか。",
-                    "romaji": "doyoubihayasumidesuka。",
-                    "translation": "Is Saturday a day off?"
+                    "text": "本当ですか！じゃあ、明日は水曜日ですね。",
+                    "kana": "ほんとうですか！じゃあ、あしたはすいようにちですね。",
+                    "romaji": "hontoudesuka！jaa、ashitahasuiyounichidesune。",
+                    "translation": "Really! Then tomorrow is Wednesday."
                   }
                 ],
                 "is_end": false,
-                "prompt": "Confirm that Saturday and Sunday are days off:",
+                "prompt": "Confirm tomorrow and yesterday:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、土曜日と日曜日は休みです。",
-                    "kana": "はい、どようびとにちようびはやすみです。",
-                    "romaji": "hai、doyoubitonichiyoubihayasumidesu。",
-                    "translation": "Yes, Saturday and Sunday are days off.",
+                    "text": "はい、明日は水曜日です。昨日は月曜日です。",
+                    "kana": "はい、あしたはすいようにちです。きのうはげつようにちです。",
+                    "romaji": "hai、ashitahasuiyounichidesu。kinouhagetsuyounichidesu。",
+                    "translation": "Yes, tomorrow is Wednesday. Yesterday is Monday.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact pairing with と.",
-                    "branch_label": "Weekend"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean calendar alignment with 昨日/明日 (no に)."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、休みです。",
-                    "kana": "はい、やすみです。",
-                    "romaji": "hai、yasumidesu。",
-                    "translation": "Yes, it's a day off.",
+                    "text": "はい、そうです！明日は水曜日です。",
+                    "kana": "はい、そうです！あしたはすいようにちです。",
+                    "romaji": "hai、soudesu！ashitahasuiyounichidesu。",
+                    "translation": "Yes, that's right! Tomorrow is Wednesday.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural confirmation.",
-                    "branch_label": "Short"
+                    "next_turn_id": "t3",
+                    "feedback": "Concise confirmation."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、休みではありません。",
-                    "kana": "はい、やすみではありません。",
-                    "romaji": "hai、yasumidehaarimasen。",
-                    "translation": "Contradicts はい.",
+                    "text": "はい、明日に水曜日です。",
+                    "kana": "はい、あかにちにすいようにちです。",
+                    "romaji": "hai、akanichinisuiyounichidesu。",
+                    "translation": "Adds に after 明日.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use affirmative です to confirm it's a day off."
+                    "feedback": "Drop に after 明日!"
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、すみません！田中さんに会います。",
+                    "kana": "ああ、すみません！たなかさんにあいます。",
+                    "romaji": "aa、sumimasen！tanakasanniaimasu。",
+                    "translation": "Oh, sorry! I'm meeting Tanaka-san."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "田中さんに会うのは、今週の金曜日ですか。来週の金曜日ですか。",
+                    "kana": "たなかさんにあうのは、こんしゅうのきんようにちですか。らいしゅうのきんようにちですか。",
+                    "romaji": "tanakasanniaunoha、konshuunokinyounichidesuka。raishuunokinyounichidesuka。",
+                    "translation": "Is the meeting with Tanaka this Friday or next Friday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify whether the meeting is this week or next week:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "今週の金曜日ではありません。来週の金曜日です。",
+                    "kana": "こんしゅうのきんようびではありません。らいしゅうのきんようにちです。",
+                    "romaji": "konshuunokinyoubidehaarimasen。raishuunokinyounichidesu。",
+                    "translation": "Not this Friday. It's next Friday.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Sharp contrast between 今週の and 来週の."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、来週の金曜日です。",
+                    "kana": "いいえ、らいしゅうのきんようにちです。",
+                    "romaji": "iie、raishuunokinyounichidesu。",
+                    "translation": "No, it's next Friday.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Concise correction using 来週の."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "来週に金曜日で会います。",
+                    "kana": "らいしゅうにきんようびであいます。",
+                    "romaji": "raishuunikinyoubideaimasu。",
+                    "translation": "Adds に after 来週 and uses で on weekday.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "来週 takes NO に, and weekdays take に (not で)."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "来週ですか！先週のメモは、間違いですね。",
+                    "kana": "らいしゅうですか！せんしゅうのめもは、まちがいですね。",
+                    "romaji": "raishuudesuka！senshuunomemoha、machigaidesune。",
+                    "translation": "Next week! My memo from last week is a mistake."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "来週の金曜日、午前ですか。午後ですか。",
+                    "kana": "らいしゅうのきんようび、ごぜんですか。ごごですか。",
+                    "romaji": "raishuunokinyoubi、gozendesuka。gogodesuka。",
+                    "translation": "Next Friday, AM or PM?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm AM or PM and the hour:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後三時です。午前ではありません。",
+                    "kana": "ごごさんじです。ごぜんではありません。",
+                    "romaji": "gogosanjidesu。gozendehaarimasen。",
+                    "translation": "It's 3:00 PM. Not AM.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clear 午後/午前 contrast."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午前十時半です。",
+                    "kana": "ごぜんじゅうじはんです。",
+                    "romaji": "gozenjuujihandesu。",
+                    "translation": "It's 10:30 AM.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Accurate 午前 + 半."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午前午後三時です。",
+                    "kana": "ごぜんごごさんじです。",
+                    "romaji": "gozengogosanjidesu。",
+                    "translation": "Puts both 午前 and 午後 together.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use either 午前 (AM) OR 午後 (PM), never both."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、ありがとうございます！どこで会いますか。",
+                    "kana": "ああ、ありがとうございます！どこであいますか。",
+                    "romaji": "aa、arigatougozaimasu！dokodeaimasuka。",
+                    "translation": "Thank you! Where do we meet?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify whether it's at the company office or the station cafe:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "会社ではありません。駅の前のカフェです。",
+                    "kana": "かいしゃではありません。えきのまえのかふぇです。",
+                    "romaji": "kaishadehaarimasen。ekinomaenokafuedesu。",
+                    "translation": "Not the company. It's the cafe in front of the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_cafe",
+                    "feedback": "Clean denial + の前 + です.",
+                    "branch_label": "Station cafe"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "会社で会います。会社の部屋です。",
+                    "kana": "かいしゃであいます。かいしゃのへやです。",
+                    "romaji": "kaishadeaimasu。kaishanoheyadesu。",
+                    "translation": "We meet at the company. In the company room.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_office",
+                    "feedback": "Action location で + 会います.",
+                    "branch_label": "Company office"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "会社に会います。",
+                    "kana": "かいしゃにあいます。",
+                    "romaji": "kaishaniaimasu。",
+                    "translation": "Uses に instead of で for the meeting place.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "With 会います, mark the PLACE with で (会社で) and the PERSON with に."
+                  }
+                ]
+              },
+              "t6_cafe": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "カフェですか！何時から何時までですか。",
+                    "kana": "かふぇですか！なんじからなんじまでですか。",
+                    "romaji": "kafuedesuka！nanjikarananjimadedesuka。",
+                    "translation": "The cafe! From what time until what time?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give the time window for the meeting:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "三時から四時半までです。",
+                    "kana": "さんじからよじはんまでです。",
+                    "romaji": "sanjikarayojihanmadedesu。",
+                    "translation": "From 3:00 until 4:30.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean から〜まで span."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "十時半から十二時までです。",
+                    "kana": "じゅうじはんからじゅうにじまでです。",
+                    "romaji": "juujihankarajuunijimadedesu。",
+                    "translation": "From 10:30 until 12:00.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Exact 半 + から〜まで."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "三時まで四時半からです。",
+                    "kana": "さんじまでよじはんからです。",
+                    "romaji": "sanjimadeyojihankaradesu。",
+                    "translation": "Swapped から and まで.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Put から on the start time and まで on the end time."
+                  }
+                ]
+              },
+              "t6_office": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "会社の部屋ですね！その部屋に机と椅子はありますか。",
+                    "kana": "かいしゃのへやですね！そのへやにつくえといすはありますか。",
+                    "romaji": "kaishanoheyadesune！sonoheyanitsukuetoisuhaarimasuka。",
+                    "translation": "The company room! Are there a desk and chairs in that room?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm what's in the meeting room:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、机と椅子があります。時計もあります。",
+                    "kana": "はい、つくえといすがあります。とけいもあります。",
+                    "romaji": "hai、tsukuetoisugaarimasu。tokeimoarimasu。",
+                    "translation": "Yes, there is a desk and chairs. There's a clock too.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean と + が/も あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、その部屋の中に机と椅子があります。",
+                    "kana": "はい、そのへやのなかにつくえといすがあります。",
+                    "romaji": "hai、sonoheyanonakanitsukuetoisugaarimasu。",
+                    "translation": "Yes, inside that room there are a desk and chairs.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Accurate の中に + あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、その部屋で机があります。",
+                    "kana": "はい、そのへやでつくえがあります。",
+                    "romaji": "hai、sonoheyadetsukuegaarimasu。",
+                    "translation": "Uses で instead of に with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Existence あります always uses に, never で."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。田中さんにもメールを書きますか。",
+                    "kana": "なるほど。たなかさんにもめーるをかきますか。",
+                    "romaji": "naruhodo。tanakasannimomeーruokakimasuka。",
+                    "translation": "I see. Should I write an email to Tanaka-san too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Tom whether to write an email or call by phone:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、日本語でメールを書きます。",
+                    "kana": "はい、にほんごでめーるをかきます。",
+                    "romaji": "hai、nihongodemeーruokakimasu。",
+                    "translation": "Yes, write an email in Japanese.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Language で + object を + 書きます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、メールを書きます。電話でも話します。",
+                    "kana": "はい、めーるをかきます。でんわでもはなします。",
+                    "romaji": "hai、meーruokakimasu。denwademohanashimasu。",
+                    "translation": "Yes, write an email. Talk by phone too.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean pairing of を and medium で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、日本語をメールで書きます。",
+                    "kana": "はい、にほんごをめーるでかきます。",
+                    "romaji": "hai、nihongoomeーrudekakimasu。",
+                    "translation": "Swapped を and で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Mark the language with で and the object with を: 日本語でメールを書きます."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "トムのメモ、先週のメモに間違いがあります。",
+                    "kana": "とむのめも、せんしゅうのめもにまちがいがあります。",
+                    "romaji": "tomunomemo、senshuunomemonimachigaigaarimasu。",
+                    "translation": "Tom's memo from last week has a mistake."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "今、何曜日が会社は休みですか。",
+                    "kana": "いま、なんようびがかいしゃはやすみですか。",
+                    "romaji": "ima、nanyoubigakaishahayasumidesuka。",
+                    "translation": "What day is the company closed?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify the company's closed days:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "土曜日と日曜日が休みです。月曜日から金曜日まで働きます。",
+                    "kana": "どようびとにちようびがやすみです。げつようびからきんようびまではたらきます。",
+                    "romaji": "doyoubitonichiyoubigayasumidesu。getsuyoubikarakinyoubimadehatarakimasu。",
+                    "translation": "Saturday and Sunday are off. We work Monday to Friday.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean weekday range から〜まで + 働きます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "日曜日は休みです。木曜日は休みではありません。",
+                    "kana": "にちようびはやすみです。もくようびはやすみではありません。",
+                    "romaji": "nichiyoubihayasumidesu。mokuyoubihayasumidehaarimasen。",
+                    "translation": "Sunday is off. Thursday is not off.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Accurate contrast with ではありません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "月曜日に金曜日まで働きます。",
+                    "kana": "げつようびにきんようびまではたらきます。",
+                    "romaji": "getsuyoubinikinyoubimadehatarakimasu。",
+                    "translation": "Uses に instead of から for start day.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "To give a range, use から (月曜日から) and まで (金曜日まで)."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！あ、今週の土曜日、会社へ行きますか。",
+                    "kana": "ありがとうございます！あ、こんしゅうのどようび、かいしゃへいきますか。",
+                    "romaji": "arigatougozaimasu！a、konshuunodoyoubi、kaishaheikimasuka。",
+                    "translation": "Thank you! Oh, do you go to the company this Saturday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify your plan for this Saturday:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、今週の土曜日は行きません。家にいます。",
+                    "kana": "いいえ、こんしゅうのどようびはいきません。いえにいます。",
+                    "romaji": "iie、konshuunodoyoubihaikimasen。ieniimasu。",
+                    "translation": "No, I won't go this Saturday. I'll be at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_home",
+                    "feedback": "No に after 今週; clean negative + animate います.",
+                    "branch_label": "Stay home"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、友達と図書館へ行きます。休みです。",
+                    "kana": "いいえ、ともだちととしょかんへいきます。やすみです。",
+                    "romaji": "iie、tomodachitotoshokanheikimasu。yasumidesu。",
+                    "translation": "No, I'm going to the library with a friend. It's a day off.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_lib",
+                    "feedback": "Accompaniment と + destination へ + 行きます.",
+                    "branch_label": "Library"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、今週の土曜日は会社へ行きます。",
+                    "kana": "いいえ、こんしゅうのどようびはかいしゃへいきます。",
+                    "romaji": "iie、konshuunodoyoubihakaishaheikimasu。",
+                    "translation": "Contradicts いいえ with affirmative 行きます.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Match いいえ with negative 行きません."
+                  }
+                ]
+              },
+              "t10_home": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですね！土曜日は休みですね。",
+                    "kana": "そうですね！どようびはやすみですね。",
+                    "romaji": "soudesune！doyoubihayasumidesune。",
+                    "translation": "Right! Saturday is a day off."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "日曜日は家族と公園へ行きますか。",
+                    "kana": "にちようびはかぞくとこうえんへいきますか。",
+                    "romaji": "nichiyoubihakazokutokouenheikimasuka。",
+                    "translation": "Will you go to the park with your family on Sunday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm your Sunday plan:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、日曜日に家族と行きます。",
+                    "kana": "はい、にちようびにかぞくといきます。",
+                    "romaji": "hai、nichiyoubinikazokutoikimasu。",
+                    "translation": "Yes, I'm going with my family on Sunday.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Weekday に + accompaniment と + 行きます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、日曜日は家で本を読みます。",
+                    "kana": "いいえ、にちようびはいえでほんをよみます。",
+                    "romaji": "iie、nichiyoubihaiedehonoyomimasu。",
+                    "translation": "No, on Sunday I'll read books at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Action location で + を + 読みます."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、日曜日に家族で行きます。",
+                    "kana": "はい、にちようびにかぞくでいきます。",
+                    "romaji": "hai、nichiyoubinikazokudeikimasu。",
+                    "translation": "Uses で instead of と for family.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Accompaniment with people uses と (家族と), not で."
+                  }
+                ]
+              },
+              "t10_lib": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "図書館ですか！日曜日は何時に起きますか。",
+                    "kana": "としょかんですか！にちようびはなんじにおきますか。",
+                    "romaji": "toshokandesuka！nichiyoubihananjiniokimasuka。",
+                    "translation": "The library! What time do you wake up on Sunday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Tom your Sunday wake-up time:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "日曜日は八時半に起きます。",
+                    "kana": "にちようびははちじはんにおきます。",
+                    "romaji": "nichiyoubihahachijihanniokimasu。",
+                    "translation": "On Sunday I wake up at 8:30.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Contrastive は + clock time に + 起きます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "九時ごろに起きます。毎日は七時です。",
+                    "kana": "くじごろにおきます。まいにちはしちじです。",
+                    "romaji": "kujigoroniokimasu。mainichihashichijidesu。",
+                    "translation": "I wake up around 9:00. Every day it's 7:00.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Sharp contrast with 毎日 (no に)."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "日曜日は八時半で起きます。",
+                    "kana": "にちようびははちじはんでおきます。",
+                    "romaji": "nichiyoubihahachijihandeokimasu。",
+                    "translation": "Uses で instead of に on clock time.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Clock times take に (八時半に), never で."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "これで間違いはありませんね！来週の金曜日、ありがとうございます！",
+                    "kana": "これでまちがいはありませんね！らいしゅうのきんようび、ありがとうございます！",
+                    "romaji": "koredemachigaihaarimasenne！raishuunokinyoubi、arigatougozaimasu！",
+                    "translation": "No mistakes now! Thanks for clarifying next Friday!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close the chat with Tom politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、来週の金曜日に田中さんに会います！",
+                    "kana": "はい、らいしゅうのきんようびにたなかさんにあいます！",
+                    "romaji": "hai、raishuunokinyoubinitanakasanniaimasu！",
+                    "translation": "Yes, next Friday we'll meet Tanaka-san!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Accurate weekday に + person に + 会います.",
+                    "branch_label": "Confirm Tanaka"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "どういたしまして！また来週、話します！",
+                    "kana": "どういたしまして！またらいしゅう、はなします！",
+                    "romaji": "douitashimashite！mataraishuu、hanashimasu！",
+                    "translation": "You're welcome! We'll talk again next week!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "No に after 来週 — clean polite closing.",
+                    "branch_label": "See you next week"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、来週に会社は休みです。",
+                    "kana": "はい、らいしゅうにかいしゃはやすみです。",
+                    "romaji": "hai、raishuunikaishahayasumidesu。",
+                    "translation": "Adds に after 来週 and contradicts the plan.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 来週 and close cleanly!"
                   }
                 ]
               },
@@ -833,33 +2884,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。ありがとうございます！",
-                    "kana": "ああ、そうですか。ありがとうございます！",
-                    "romaji": "aa、soudesuka。arigatougozaimasu！",
-                    "translation": "Oh, I see. Thanks!"
+                    "text": "はい！本当にありがとうございます！",
+                    "kana": "はい！ほんとうにありがとうございます！",
+                    "romaji": "hai！hontouniarigatougozaimasu！",
+                    "translation": "Yes! Thank you so much!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You kept all 7 weekdays and relative time rules straight!"
+                "end_summary": "You fixed a week-wide calendar mix-up using 先週/今週/来週, 昨日/今日/明日, and weekdays accurately."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました。",
-                    "kana": "わかりました。",
-                    "romaji": "wakarimashita。",
-                    "translation": "Got it."
+                    "text": "はい！また来週！",
+                    "kana": "はい！またらいしゅう！",
+                    "romaji": "hai！mataraishuu！",
+                    "translation": "Yes! See you next week!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Clean calendar check!"
+                "end_summary": "Natural polite wrap-up separating relative time words (no に) from specific days and clock times (に)."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Yuki mixes up the day of the week and texts you.",
+          "grammar_explanation": "Colleague Tom thinks you are meeting on the wrong day and week. Sort out 先週, 今週, 来週, 昨日, 今日, 明日, and weekdays together.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -872,7 +2923,7 @@
     {
       "lesson_id": "LES-N5-30-L5",
       "lesson_number": 5,
-      "title": "This Week's Plans",
+      "title": "Planning a Full Weekly Schedule",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -881,13 +2932,13 @@
         {
           "screen_id": "SCR-N5-30-L5-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "This Week's Plans",
+          "prompt": "Planning a Full Weekly Schedule",
           "conversation_chat": {
             "chat_id": "CHAT-N5-30-05",
-            "topic": "This Week's Plans",
-            "scenario": "Lisa asks about your week and next week's class day.",
-            "partner_name": "Lisa",
-            "partner_avatar": "L",
+            "topic": "Planning a Full Weekly Schedule",
+            "scenario": "Your friend Anna asks about your entire week: classes, part-time work days, study blocks, and days off from Monday to Sunday.",
+            "partner_name": "Anna",
+            "partner_avatar": "A",
             "partner_role": "Friend",
             "start_turn_id": "t1",
             "turns": {
@@ -895,140 +2946,651 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "今週、何曜日に大学へ行きますか。",
-                    "kana": "こんしゅう、なんようびにだいがくへいきますか。",
-                    "romaji": "konshuu、nanyoubinidaigakuheikimasuka。",
-                    "translation": "What day this week are you going to university?"
+                    "text": "こんにちは！毎週、何曜日に大学へ行きますか。",
+                    "kana": "こんにちは！まいしゅう、なんようびにだいがくへいきますか。",
+                    "romaji": "konnichiha！maishuu、nanyoubinidaigakuheikimasuka。",
+                    "translation": "Hello! Every week, which days do you go to university?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Tell Lisa you go on Tuesday and Thursday:",
+                "prompt": "Tell Anna which weekdays you have university:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "火曜日と木曜日に行きます。",
-                    "kana": "かようびともくようびにいきます。",
-                    "romaji": "kayoubitomokuyoubiniikimasu。",
-                    "translation": "I go on Tuesday and Thursday.",
+                    "text": "月曜日と水曜日と金曜日に行きます。",
+                    "kana": "げつようびとすいようびときんようびにいきます。",
+                    "romaji": "getsuyoubitosuiyoubitokinyoubiniikimasu。",
+                    "translation": "I go on Monday, Wednesday, and Friday.",
                     "quality": "correct",
-                    "next_turn_id": "t2_tue",
-                    "feedback": "Specific weekdays take に before 行きます.",
-                    "branch_label": "Two days に"
+                    "next_turn_id": "t2_mwf",
+                    "feedback": "Clean と list + に + 行きます.",
+                    "branch_label": "Mon / Wed / Fri"
                   },
                   {
                     "id": "o2",
-                    "text": "火曜日に行きます。木曜日も行きます。",
-                    "kana": "かようびにいきます。もくようびもいきます。",
-                    "romaji": "kayoubiniikimasu。mokuyoubimoikimasu。",
-                    "translation": "I go on Tuesday. I go on Thursday too.",
+                    "text": "月曜日から木曜日まで毎日行きます。",
+                    "kana": "げつようびからもくようびまでまいにちいきます。",
+                    "romaji": "getsuyoubikaramokuyoubimademainichiikimasu。",
+                    "translation": "I go every day from Monday to Thursday.",
                     "quality": "correct",
-                    "next_turn_id": "t2_mo",
-                    "feedback": "も cleanly replaces に/は when adding a second day.",
-                    "branch_label": "With も"
+                    "next_turn_id": "t2_mt",
+                    "feedback": "Exact から〜まで span + 毎日 (no に).",
+                    "branch_label": "Mon - Thu"
                   },
                   {
                     "id": "o3",
-                    "text": "今週に火曜日で行きます。",
-                    "kana": "こんしゅうにかようびでいきます。",
-                    "romaji": "konshuunikayoubideikimasu。",
-                    "translation": "Adds に to 今週 and で to day.",
+                    "text": "毎週に月曜日で行きます。",
+                    "kana": "まいしゅうにげつようびでいきます。",
+                    "romaji": "maishuunigetsuyoubideikimasu。",
+                    "translation": "Adds に after 毎週 and uses で after 月曜日.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Drop に after 今週 and use に after 火曜日."
+                    "feedback": "Drop に after 毎週, and use に (not で) on weekdays."
                   }
                 ]
               },
-              "t2_tue": {
+              "t2_mwf": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "昼休みは何時からですか。",
-                    "kana": "ひるやすみはなんじからですか。",
-                    "romaji": "hiruyasumihananjikaradesuka。",
-                    "translation": "What time does lunch break start?"
+                    "text": "なるほど！火曜日と木曜日は、何をしますか。",
+                    "kana": "なるほど！かようびともくようびは、なにをしますか。",
+                    "romaji": "naruhodo！kayoubitomokuyoubiha、nanioshimasuka。",
+                    "translation": "I see! What do you do on Tuesday and Thursday?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say lunch break is from 12:00 to 1:00:",
+                "prompt": "Tell Anna about your part-time job on Tuesday and Thursday:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "十二時から一時までです。",
-                    "kana": "じゅうにじからいちじまでです。",
-                    "romaji": "juunijikaraichijimadedesu。",
-                    "translation": "From 12:00 to 1:00.",
+                    "text": "火曜日と木曜日にカフェで働きます。",
+                    "kana": "かようびともくようびにかふぇではたらきます。",
+                    "romaji": "kayoubitomokuyoubinikafuedehatarakimasu。",
+                    "translation": "I work at a cafe on Tuesday and Thursday.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean から〜まで schedule.",
-                    "branch_label": "Span"
+                    "next_turn_id": "t3",
+                    "feedback": "Weekday に + action location で + 働きます."
                   },
                   {
                     "id": "o2",
-                    "text": "昼の十二時からです。",
-                    "kana": "ひるのじゅうにじからです。",
-                    "romaji": "hirunojuunijikaradesu。",
-                    "translation": "From 12:00 noon.",
+                    "text": "駅の近くのコンビニで働きます。",
+                    "kana": "えきのちかくのこんびにではたらきます。",
+                    "romaji": "ekinochikakunokonbinidehatarakimasu。",
+                    "translation": "I work at the convenience store near the station.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Uses 昼 naturally.",
-                    "branch_label": "Start time"
+                    "next_turn_id": "t3",
+                    "feedback": "Action location で + 働きます."
                   },
                   {
                     "id": "o3",
-                    "text": "十二時まで一時からです。",
-                    "kana": "じゅうにじまでいちじからです。",
-                    "romaji": "juunijimadeichijikaradesu。",
-                    "translation": "Reversed から and まで.",
+                    "text": "火曜日でカフェに働きます。",
+                    "kana": "かようびでかふぇにはたらきます。",
+                    "romaji": "kayoubidekafuenihatarakimasu。",
+                    "translation": "Swapped に and で.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Start with 十二時から and end with 一時まで."
+                    "feedback": "Weekday takes に (火曜日に) and workplace takes で (カフェで)."
                   }
                 ]
               },
-              "t2_mo": {
+              "t2_mt": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "来週の月曜日に会いますか。",
-                    "kana": "らいしゅうのげつようびにあいますか。",
-                    "romaji": "raishuunogetsuyoubiniaimasuka。",
-                    "translation": "Shall we meet next Monday?"
+                    "text": "月曜日から木曜日までですか！金曜日は休みですか。",
+                    "kana": "げつようびからもくようびまでですか！きんようびはやすみですか。",
+                    "romaji": "getsuyoubikaramokuyoubimadedesuka！kinyoubihayasumidesuka。",
+                    "translation": "Monday to Thursday! Is Friday off?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Confirm meeting at 10:00 AM:",
+                "prompt": "Tell Anna whether you work or study on Friday:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、午前十時に会います。",
-                    "kana": "はい、ごぜんじゅうじにあいます。",
-                    "romaji": "hai、gozenjuujiniaimasu。",
-                    "translation": "Yes, let's meet at 10:00 AM.",
+                    "text": "いいえ、金曜日に店で働きます。",
+                    "kana": "いいえ、きんようびにみせではたらきます。",
+                    "romaji": "iie、kinyoubinimisedehatarakimasu。",
+                    "translation": "No, I work at the shop on Friday.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Specific time takes に.",
-                    "branch_label": "AM time"
+                    "next_turn_id": "t3",
+                    "feedback": "Weekday に + workplace で + 働きます."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、月曜日の十時に会います。",
-                    "kana": "はい、げつようびのじゅうじにあいます。",
-                    "romaji": "hai、getsuyoubinojuujiniaimasu。",
-                    "translation": "Yes, Monday at 10:00.",
+                    "text": "はい、金曜日は大学がありません。図書館で勉強します。",
+                    "kana": "はい、きんようびはだいがくがありません。としょかんでべんきょうします。",
+                    "romaji": "hai、kinyoubihadaigakugaarimasen。toshokandebenkyoushimasu。",
+                    "translation": "Yes, I don't have university Friday. I study at the library.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural の connector between day and time.",
-                    "branch_label": "Day + time"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean negative ありません + location で."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、午前十時で会います。",
-                    "kana": "はい、ごぜんじゅうじであいます。",
-                    "romaji": "hai、gozenjuujideaimasu。",
-                    "translation": "Uses で instead of に.",
+                    "text": "はい、金曜日は大学がいません。",
+                    "kana": "はい、きんようびはだいがくがいません。",
+                    "romaji": "hai、kinyoubihadaigakugaimasen。",
+                    "translation": "Uses いません for university classes.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Always use に with clock times."
+                    "feedback": "大学 (university) is inanimate — use ありません, not いません."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "働きますね！何時から何時まで働きますか。",
+                    "kana": "はたらきますね！なんじからなんじまではたらきますか。",
+                    "romaji": "hatarakimasune！nanjikarananjimadehatarakimasuka。",
+                    "translation": "You work! From what time until what time?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give your work shift hours:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後一時から五時まで働きます。",
+                    "kana": "ごごいちじからごじまではたらきます。",
+                    "romaji": "gogoichijikaragojimadehatarakimasu。",
+                    "translation": "I work from 1:00 PM to 5:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean 午後 + から〜まで + 働きます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午前九時から昼の一時までです。",
+                    "kana": "ごぜんくじからひるのいちじまでです。",
+                    "romaji": "gozenkujikarahirunoichijimadedesu。",
+                    "translation": "From 9:00 AM to 1:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Exact 午前/昼 + から〜まで."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午後一時まで五時から働きます。",
+                    "kana": "ごごいちじまでごじからはたらきます。",
+                    "romaji": "gogoichijimadegojikarahatarakimasu。",
+                    "translation": "Swapped から and まで.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start time takes から and end time takes まで."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか！何曜日に家で勉強しますか。",
+                    "kana": "そうですか！なんようびにいえでべんきょうしますか。",
+                    "romaji": "soudesuka！nanyoubiniiedebenkyoushimasuka。",
+                    "translation": "I see! Which day do you study at home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Anna when you study Japanese:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "毎日、夜に日本語を勉強します。",
+                    "kana": "まいにち、よるににほんごをべんきょうします。",
+                    "romaji": "mainichi、yoruninihongoobenkyoushimasu。",
+                    "translation": "I study Japanese at night every day.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "No に after 毎日; clean 夜に + を + 勉強します."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "水曜日の夜と土曜日の午前に勉強します。",
+                    "kana": "すいようびのよるとどようびのごまえにべんきょうします。",
+                    "romaji": "suiyoubinoyorutodoyoubinogomaenibenkyoushimasu。",
+                    "translation": "I study Wednesday night and Saturday morning.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean possessive の connecting weekday and time of day."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "毎日に、部屋で日本語を勉強します。",
+                    "kana": "まいにちに、へやでにほんごをべんきょうします。",
+                    "romaji": "mainichini、heyadenihongoobenkyoushimasu。",
+                    "translation": "Adds に after 毎日.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 毎日!"
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！何曜日が休みですか。",
+                    "kana": "いいですね！なんようびがやすみですか。",
+                    "romaji": "iidesune！nanyoubigayasumidesuka。",
+                    "translation": "Nice! Which day is your day off?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Anna which day(s) you take off:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "日曜日が休みです。どこへも行きません。",
+                    "kana": "にちようびがやすみです。どこへもいきません。",
+                    "romaji": "nichiyoubigayasumidesu。dokohemoikimasen。",
+                    "translation": "Sunday is my day off. I don't go anywhere.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_sun",
+                    "feedback": "Clean が + 休みです + どこへも行きません.",
+                    "branch_label": "Sunday rest"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "土曜日と日曜日が休みです。",
+                    "kana": "どようびとにちようびがやすみです。",
+                    "romaji": "doyoubitonichiyoubigayasumidesu。",
+                    "translation": "Saturday and Sunday are my days off.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_we",
+                    "feedback": "Clean と pair + が + 休みです.",
+                    "branch_label": "Sat & Sun off"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "日曜日はどこも行きます。",
+                    "kana": "にちようびはどこもいきます。",
+                    "romaji": "nichiyoubihadokomoikimasu。",
+                    "translation": "Pairs どこも with affirmative 行きます.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "どこへも pairs with NEGATIVE 行きません to mean 'nowhere'."
+                  }
+                ]
+              },
+              "t6_sun": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "日曜日は家ですね！家で何をしますか。",
+                    "kana": "にちようびはいえですね！いえでなにをしますか。",
+                    "romaji": "nichiyoubihaiedesune！iedenanioshimasuka。",
+                    "translation": "Sunday is at home! What do you do at home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Anna your relaxing Sunday routine:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午前十時に起きます。それからテレビを見ます。",
+                    "kana": "ごぜんじゅうじにおきます。それからてれびをみます。",
+                    "romaji": "gozenjuujiniokimasu。sorekaraterebiomimasu。",
+                    "translation": "I wake up at 10:00 AM. Then I watch TV.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clock time に + 起きます + を + 見ます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ラジオを聞きます。日本語の雑誌も読みます。",
+                    "kana": "らじおをききます。にほんごのざっしもよみます。",
+                    "romaji": "rajiookikimasu。nihongonozasshimoyomimasu。",
+                    "translation": "I listen to the radio. I read a Japanese magazine too.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean を + additive も."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "家の中にラジオを聞きます。",
+                    "kana": "いえのなかにらじおをききます。",
+                    "romaji": "ienonakanirajiookikimasu。",
+                    "translation": "Uses に instead of で for action location.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Action verbs like 聞きます take で (家で), not に."
+                  }
+                ]
+              },
+              "t6_we": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "土曜日と日曜日ですか！土曜日は誰に会いますか。",
+                    "kana": "どようびとひようにちですか！どようびはだれにあいますか。",
+                    "romaji": "doyoubitohiyounichidesuka！doyoubihadareniaimasuka。",
+                    "translation": "Saturday and Sunday! Who do you meet on Saturday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Anna who you meet on Saturday:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後に家族とレストランへ行きます。",
+                    "kana": "ごごにかぞくとれすとらんへいきます。",
+                    "romaji": "gogonikazokutoresutoranheikimasu。",
+                    "translation": "In the afternoon I go to a restaurant with my family.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Accompaniment と + destination へ + 行きます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "駅で友達のケンさんに会います。",
+                    "kana": "えきでともだちのけんさんにあいます。",
+                    "romaji": "ekidetomodachinokensanniaimasu。",
+                    "translation": "I meet my friend Ken at the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Action site で + person に + 会います."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "駅で友達のケンさんを会います。",
+                    "kana": "えきでともだちのけんさんをあいます。",
+                    "romaji": "ekidetomodachinokensanoaimasu。",
+                    "translation": "Uses を instead of に with 会います.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "会います ALWAYS takes に: ケンさんに会います."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。アンナは月曜日から金曜日まで会社へ行きます。",
+                    "kana": "なるほど。あんなはげつようびからきんようびまでかいしゃへいきます。",
+                    "romaji": "naruhodo。annahagetsuyoubikarakinyoubimadekaishaheikimasu。",
+                    "translation": "I see. I go to the company from Monday to Friday."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "私は午前八時に家から出ます。月曜日は何時に起きますか。",
+                    "kana": "わたしはごぜんはちじにいえからでます。げつようびはなんじにおきますか。",
+                    "romaji": "watashihagozenhachijiniiekarademasu。getsuyoubihananjiniokimasuka。",
+                    "translation": "I leave home at 8:00 AM. What time do you wake up on Monday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer when you wake up on weekdays:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "月曜日の朝は六時半に起きます。",
+                    "kana": "げつようびのあさはろくじはんにおきます。",
+                    "romaji": "getsuyoubinoasaharokujihanniokimasu。",
+                    "translation": "On Monday morning I wake up at 6:30.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean の + は + clock time に + 起きます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "毎朝、七時に起きます。",
+                    "kana": "まいあさ、しちじにおきます。",
+                    "romaji": "maiasa、shichijiniokimasu。",
+                    "translation": "I wake up at 7:00 every morning.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "No に after 毎朝; clock time に before 起きます."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "毎朝に七時で起きます。",
+                    "kana": "まいあさにしちじでおきます。",
+                    "romaji": "maiasanishichijideokimasu。",
+                    "translation": "Adds に after 毎朝 and uses で on time.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 毎朝 and use に (not で) on 七時."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今週は木曜日も金曜日も休みではありませんね。",
+                    "kana": "こんしゅうはもくようびもきんようびもやすみではありませんね。",
+                    "romaji": "konshuuhamokuyoubimokinyoubimoyasumidehaarimasenne。",
+                    "translation": "This week neither Thursday nor Friday is a day off."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "来週、カフェへ行きますか。",
+                    "kana": "らいしゅう、かふぇへいきますか。",
+                    "romaji": "raishuu、kafueheikimasuka。",
+                    "translation": "Next week, shall we go to a cafe?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest a day and time next week:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい！来週の土曜日の午後はどうですか。",
+                    "kana": "はい！らいしゅうのどようびのごごはどうですか。",
+                    "romaji": "hai！raishuunodoyoubinogogohadoudesuka。",
+                    "translation": "Yes! How about next Saturday afternoon?",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "No に after 来週; clean の chain."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい！来週の日曜日、午後二時に会いますか。",
+                    "kana": "はい！らいしゅうのにちようび、ごごにじにあいますか。",
+                    "romaji": "hai！raishuunonichiyoubi、gogonijiniaimasuka。",
+                    "translation": "Yes! Shall we meet next Sunday at 2:00 PM?",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean 来週 + clock time に + 会います."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい！来週に日曜日で会います。",
+                    "kana": "はい！らいしゅうににちようびであいます。",
+                    "romaji": "hai！raishuuninichiyoubideaimasu。",
+                    "translation": "Adds に after 来週 and uses で on weekday.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 来週, and use に (not で) on 日曜日."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！何でカフェへ行きますか。",
+                    "kana": "いいですね！なんでかふぇへいきますか。",
+                    "romaji": "iidesune！nandekafueheikimasuka。",
+                    "translation": "Nice! How will we go to the cafe?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose your transport to the cafe:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "電車かバスで行きます。",
+                    "kana": "でんしゃかばすでいきます。",
+                    "romaji": "denshakabasudeikimasu。",
+                    "translation": "I'll go by train or bus.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_bus",
+                    "feedback": "Vehicle で + 行きます.",
+                    "branch_label": "Train / bus"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "家から歩いて行きます。",
+                    "kana": "いえからあるいていきます。",
+                    "romaji": "iekaraaruiteikimasu。",
+                    "translation": "I'll walk from home.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_walk",
+                    "feedback": "Origin から + 歩いて (no で).",
+                    "branch_label": "Walk"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "電車に歩いてで行きます。",
+                    "kana": "でんしゃにあるいてでいきます。",
+                    "romaji": "denshaniaruitedeikimasu。",
+                    "translation": "Mixes vehicle に and 歩いてで.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use either 電車で (by train) OR 歩いて (on foot, no で)."
+                  }
+                ]
+              },
+              "t10_bus": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！カフェは何時から何時までですか。",
+                    "kana": "いいですね！かふぇはなんじからなんじまでですか。",
+                    "romaji": "iidesune！kafuehananjikarananjimadedesuka。",
+                    "translation": "Nice! What are the cafe's hours?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reconfirm the cafe hours:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午前九時から午後八時までです。",
+                    "kana": "ごぜんくじからごごはちじまでです。",
+                    "romaji": "gozenkujikaragogohachijimadedesu。",
+                    "translation": "From 9:00 AM to 8:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clean 午前/午後 + から〜まで."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "夜の九時までです。",
+                    "kana": "よるのくじまでです。",
+                    "romaji": "yorunokujimadedesu。",
+                    "translation": "Until 9:00 at night.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Exact 夜の九時までです."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午前九時まで午後八時から。",
+                    "kana": "ごぜんくじまでごごはちじから。",
+                    "romaji": "gozenkujimadegogohachijikara。",
+                    "translation": "Swapped から and まで.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use から on the opening time and まで on the closing time."
+                  }
+                ]
+              },
+              "t10_walk": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "歩いてですか！何分かかりますか。",
+                    "kana": "あるいてですか！なんぷんかかりますか。",
+                    "romaji": "aruitedesuka！nanpunkakarimasuka。",
+                    "translation": "On foot! How many minutes does it take?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give the walking time:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "歩いて十分かかります。",
+                    "kana": "あるいてじゅっぷんかかります。",
+                    "romaji": "aruitejuppunkakarimasu。",
+                    "translation": "It takes 10 minutes on foot.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "歩いて (no で) + duration + かかります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "十五分くらいかかります。",
+                    "kana": "じゅうごふんくらいかかります。",
+                    "romaji": "juugofunkuraikakarimasu。",
+                    "translation": "It takes about 15 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clean estimate with くらい + かかります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "歩いてで十分かかります。",
+                    "kana": "あるいてでじゅっぷんかかります。",
+                    "romaji": "aruitedejuppunkakarimasu。",
+                    "translation": "Adds で after 歩いて.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never add で after 歩いて!"
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今週も来週も、いいですね！ありがとうございます！",
+                    "kana": "こんしゅうもらいしゅうも、いいですね！ありがとうございます！",
+                    "romaji": "konshuumoraishuumo、iidesune！arigatougozaimasu！",
+                    "translation": "Both this week and next week sound great! Thank you!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Wrap up the weekly planning chat:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "こちらこそ！来週、カフェでアンナさんに会います！",
+                    "kana": "こちらこそ！らいしゅう、かふぇであんなさんにあいます！",
+                    "romaji": "kochirakoso！raishuu、kafuedeannasanniaimasu！",
+                    "translation": "Likewise! I'll meet you at the cafe next week, Anna!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "No に after 来週; place で + person に + 会います.",
+                    "branch_label": "See you next week"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます！また明日、話します！",
+                    "kana": "ありがとうございます！またあした、はなします！",
+                    "romaji": "arigatougozaimasu！mataashita、hanashimasu！",
+                    "translation": "Thank you! We'll talk again tomorrow!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "No に after 明日 — natural polite closing.",
+                    "branch_label": "Talk tomorrow"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "来週にカフェへ行きません。",
+                    "kana": "らいしゅうにかふぇへいきません。",
+                    "romaji": "raishuunikafueheikimasen。",
+                    "translation": "Adds に after 来週 and cancels the plan.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 来週 and close warmly matching the agreed plan!"
                   }
                 ]
               },
@@ -1036,33 +3598,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "はい！また来週！",
+                    "kana": "はい！またらいしゅう！",
+                    "romaji": "hai！mataraishuu！",
+                    "translation": "Yes! See you next week!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "All Batch 06 time & calendar rules mastered — ready for Gateway Exam 02!"
+                "end_summary": "You planned a complete weekly schedule across weekdays, work shifts, study blocks, and days off."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました。来週会います。",
-                    "kana": "わかりました。らいしゅうあいます。",
-                    "romaji": "wakarimashita。raishuuaimasu。",
-                    "translation": "Got it. See you next week!"
+                    "text": "はい！また明日！",
+                    "kana": "はい！またあした！",
+                    "romaji": "hai！mataashita！",
+                    "translation": "Yes! See you tomorrow!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Great weekly scheduling chat!"
+                "end_summary": "Clean wrap-up reinforcing 来週/今週/明日 (no に) vs weekday/clock time に."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Lisa asks about your week and next week's class day.",
+          "grammar_explanation": "Your friend Anna asks about your entire week: classes, part-time work days, study blocks, and days off from Monday to Sunday.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {

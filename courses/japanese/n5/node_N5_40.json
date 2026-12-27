@@ -27,7 +27,7 @@
     "N5-NODE-39"
   ],
   "pacing": {
-    "pedagogical_focus": "5 branching chats synthesizing Nodes 01-39: 〜ました, 〜ませんでした, 〜でした/ではありませんでした, and lists with と vs や〜など.",
+    "pedagogical_focus": "5 extended single-topic branching chats (11 turns each) synthesizing Nodes 01-39: 〜ました, 〜ませんでした, 〜でした/ではありませんでした, and lists with と vs や〜など.",
     "estimated_completion_minutes": 20,
     "base_xp_reward": 200,
     "mastery_threshold_reps": 15,
@@ -43,8 +43,8 @@
     "rule_id": "GR-N5-40",
     "name": "Conversation Lab: Weekend Recaps & Past Events",
     "syntax_pattern": "[V-ました / ませんでした] / [N] でした・ではありませんでした / [A] や [B] など",
-    "explanation": "Zero new vocabulary or kanji. 5 branching chats strictly limited to Nodes 01-39.",
-    "particle_mechanics": "Pairs 何も/どこへも with past negatives and contrasts exhaustive と with partial や〜など."
+    "explanation": "Zero new vocabulary or kanji. 5 extended 11-turn branching chats strictly limited to Nodes 01-39.",
+    "particle_mechanics": "Pairs 何も/どこへも/誰にも with past negatives and contrasts exhaustive と with partial や〜など."
   },
   "core_vocabulary": [],
   "unlocked_kanji_variants": [],
@@ -60,7 +60,7 @@
     {
       "lesson_id": "LES-N5-40-L1",
       "lesson_number": 1,
-      "title": "Yesterday's Movie",
+      "title": "Last Night's Movie & Dinner",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -69,11 +69,11 @@
         {
           "screen_id": "SCR-N5-40-L1-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Yesterday's Movie",
+          "prompt": "Last Night's Movie & Dinner",
           "conversation_chat": {
             "chat_id": "CHAT-N5-40-01",
-            "topic": "Yesterday's Movie",
-            "scenario": "Tanaka asks what you did yesterday evening.",
+            "topic": "Last Night's Movie & Dinner",
+            "scenario": "Tanaka texts asking you to walk through last night's movie and dinner from evening to bedtime.",
             "partner_name": "Tanaka",
             "partner_avatar": "T",
             "partner_role": "Friend",
@@ -83,14 +83,21 @@
                 "messages": [
                   {
                     "sender": "partner",
+                    "text": "おはようございます。",
+                    "kana": "おはようございます。",
+                    "romaji": "ohayougozaimasu。",
+                    "translation": "Good morning."
+                  },
+                  {
+                    "sender": "partner",
                     "text": "昨日、何をしましたか。",
                     "kana": "きのう、なにをしましたか。",
                     "romaji": "kinou、nanioshimashitaka。",
-                    "translation": "What did you do yesterday?"
+                    "translation": "What did you do yesterday evening?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you watched a movie (or ate dinner with a friend):",
+                "prompt": "Tell Tanaka you watched a movie or met a friend (past tense!):",
                 "options": [
                   {
                     "id": "o1",
@@ -99,120 +106,73 @@
                     "romaji": "eigaomimashita。",
                     "translation": "I watched a movie.",
                     "quality": "correct",
-                    "next_turn_id": "t2_movie",
-                    "feedback": "Converts 見ます → 見ました cleanly.",
-                    "branch_label": "Past ました"
+                    "next_turn_id": "t2a",
+                    "feedback": "Past affirmative converts 見ます → 見ました.",
+                    "branch_label": "Movie"
                   },
                   {
                     "id": "o2",
-                    "text": "友達と晩ごはんを食べました。",
-                    "kana": "ともだちとばんごはんをたべました。",
-                    "romaji": "tomodachitobangohanotabemashita。",
-                    "translation": "I ate dinner with a friend.",
+                    "text": "友達に会いました。",
+                    "kana": "ともだちにあいました。",
+                    "romaji": "tomodachiniaimashita。",
+                    "translation": "I met a friend.",
                     "quality": "correct",
-                    "next_turn_id": "t2_food",
-                    "feedback": "Pairs companion と with past verb 食べました.",
-                    "branch_label": "With friend"
+                    "next_turn_id": "t2b",
+                    "feedback": "会います takes に for the person met, plus past ました.",
+                    "branch_label": "Met friend"
                   },
                   {
                     "id": "o3",
                     "text": "映画を見ます。",
                     "kana": "えいがをみます。",
                     "romaji": "eigaomimasu。",
-                    "translation": "Present tense for yesterday.",
+                    "translation": "Uses non-past for yesterday.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "昨日 requires past tense ました!"
+                    "feedback": "昨日 requires past tense 〜ました!"
                   }
                 ]
               },
-              "t2_movie": {
+              "t2a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "いいですね！本も読みましたか。",
-                    "kana": "いいですね！ほんもよみましたか。",
-                    "romaji": "iidesune！honmoyomimashitaka。",
-                    "translation": "Nice! Did you read a book too?"
+                    "text": "いいですね！どこで映画を見ましたか。",
+                    "kana": "いいですね！どこでえいがをみましたか。",
+                    "romaji": "iidesune！dokodeeigaomimashitaka。",
+                    "translation": "Nice! Where did you watch the movie?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — you didn't read a book:",
+                "prompt": "Answer where you watched it (action site takes で!):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、読みませんでした。",
-                    "kana": "いいえ、よみませんでした。",
-                    "romaji": "iie、yomimasendeshita。",
-                    "translation": "No, I didn't read.",
+                    "text": "家で映画を見ました。",
+                    "kana": "いえでえいがをみました。",
+                    "romaji": "iedeeigaomimashita。",
+                    "translation": "I watched the movie at home.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact polite past negative 〜ませんでした.",
-                    "branch_label": "Past negative"
-                  },
-                  {
-                    "id": "o2",
-                    "text": "いいえ、何も読みませんでした。",
-                    "kana": "いいえ、なにもよみませんでした。",
-                    "romaji": "iie、nanimoyomimasendeshita。",
-                    "translation": "No, I didn't read anything.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "何も pairs cleanly with past negative ませんでした!",
-                    "branch_label": "何も + neg"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "いいえ、読みません。",
-                    "kana": "いいえ、よみません。",
-                    "romaji": "iie、yomimasen。",
-                    "translation": "Present negative instead of past.",
-                    "quality": "wrong",
-                    "next_turn_id": null,
-                    "feedback": "For yesterday, use 読みませんでした."
-                  }
-                ]
-              },
-              "t2_food": {
-                "messages": [
-                  {
-                    "sender": "partner",
-                    "text": "どこで食べましたか。",
-                    "kana": "どこでたべましたか。",
-                    "romaji": "dokodetabemashitaka。",
-                    "translation": "Where did you eat?"
-                  }
-                ],
-                "is_end": false,
-                "prompt": "Answer at a restaurant near the station:",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "駅の近くのレストランで食べました。",
-                    "kana": "えきのちかくのれすとらんでたべました。",
-                    "romaji": "ekinochikakunoresutorandetabemashita。",
-                    "translation": "I ate at a restaurant near the station.",
-                    "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Action site で + past ました.",
-                    "branch_label": "Location で"
-                  },
-                  {
-                    "id": "o2",
-                    "text": "家で食べました。",
-                    "kana": "いえでたべました。",
-                    "romaji": "iedetabemashita。",
-                    "translation": "I ate at home.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Simple and natural.",
+                    "next_turn_id": "t3",
+                    "feedback": "Location of an action takes で.",
                     "branch_label": "At home"
                   },
                   {
+                    "id": "o2",
+                    "text": "駅の近くで見ました。",
+                    "kana": "えきのちかくでみました。",
+                    "romaji": "ekinochikakudemimashita。",
+                    "translation": "I watched it near the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Clean location で + past 見ました.",
+                    "branch_label": "Near station"
+                  },
+                  {
                     "id": "o3",
-                    "text": "家に食べました。",
-                    "kana": "いえにたべました。",
-                    "romaji": "ienitabemashita。",
+                    "text": "家に見ました。",
+                    "kana": "いえにみました。",
+                    "romaji": "ienimimashita。",
                     "translation": "Uses に instead of で.",
                     "quality": "wrong",
                     "next_turn_id": null,
@@ -220,37 +180,655 @@
                   }
                 ]
               },
+              "t2b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "誰に会いましたか。映画も見ましたか。",
+                    "kana": "だれにあいましたか。えいがもみましたか。",
+                    "romaji": "dareniaimashitaka。eigamomimashitaka。",
+                    "translation": "Who did you meet? Did you watch a movie too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you met a friend and watched a movie together:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ケンさんに会いました。映画も見ました。",
+                    "kana": "けんさんにあいました。えいがもみました。",
+                    "romaji": "kensanniaimashita。eigamomimashita。",
+                    "translation": "I met Ken. We watched a movie too.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Great combo of に会いました and additive も.",
+                    "branch_label": "Met Ken"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "友達と映画を見ました。",
+                    "kana": "ともだちとえいがをみました。",
+                    "romaji": "tomodachitoeigaomimashita。",
+                    "translation": "I watched a movie with a friend.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Companion particle と + past 見ました.",
+                    "branch_label": "With friend"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "友達に映画を見ます。",
+                    "kana": "ともだちにえいがをみます。",
+                    "romaji": "tomodachinieigaomimasu。",
+                    "translation": "Wrong particle and tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use と (with) and past tense 見ました."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "何時に見ましたか。",
+                    "kana": "なんじにみましたか。",
+                    "romaji": "nanjinimimashitaka。",
+                    "translation": "What time did you watch it?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with a clock time に + past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後七時に見ました。",
+                    "kana": "ごごしちじにみました。",
+                    "romaji": "gogoshichijinimimashita。",
+                    "translation": "I watched it at 7:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Specific clock time takes に + past 見ました.",
+                    "branch_label": "7:00 PM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "夜の八時に見ました。",
+                    "kana": "よるのはちじにみました。",
+                    "romaji": "yorunohachijinimimashita。",
+                    "translation": "I watched it at 8:00 at night.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Natural evening time expression.",
+                    "branch_label": "8:00 PM"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午後七時で見ました。",
+                    "kana": "ごごしちじでみました。",
+                    "romaji": "gogoshichijidemimashita。",
+                    "translation": "Uses で instead of に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Clock times always take に."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そのあと、晩ごはんを食べましたか。",
+                    "kana": "そのあと、ばんごはんをたべましたか。",
+                    "romaji": "sonoato、bangohanotabemashitaka。",
+                    "translation": "After that, did you eat dinner?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer whether you ate out or at home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、レストランで食べました。",
+                    "kana": "はい、れすとらんでたべました。",
+                    "romaji": "hai、resutorandetabemashita。",
+                    "translation": "Yes, I ate at a restaurant.",
+                    "quality": "correct",
+                    "next_turn_id": "t5a",
+                    "feedback": "Action site で + past 食べました.",
+                    "branch_label": "Restaurant"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、家で食べました。",
+                    "kana": "はい、いえでたべました。",
+                    "romaji": "hai、iedetabemashita。",
+                    "translation": "Yes, I ate at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t5b",
+                    "feedback": "Simple, accurate past reply.",
+                    "branch_label": "At home"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、食べます。",
+                    "kana": "はい、たべます。",
+                    "romaji": "hai、tabemasu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep last night's recap in past tense: 食べました."
+                  }
+                ]
+              },
+              "t5a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "何を食べましたか。",
+                    "kana": "なにをたべましたか。",
+                    "romaji": "naniotabemashitaka。",
+                    "translation": "What did you eat?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give a partial list using や〜など or an exhaustive list with と:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "肉やサラダなどを食べました。",
+                    "kana": "にくやさらだなどをたべました。",
+                    "romaji": "nikuyasaradanadootabemashita。",
+                    "translation": "I ate meat, salad, and so on.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "や〜など shows these are examples among other dishes.",
+                    "branch_label": "Partial や〜など"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "魚と野菜を食べました。",
+                    "kana": "さかなとやさいをたべました。",
+                    "romaji": "sakanatoyasaiotabemashita。",
+                    "translation": "I ate fish and vegetables.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "と indicates the complete list of what you ate.",
+                    "branch_label": "Exhaustive と"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "肉やサラダを食べます。",
+                    "kana": "にくやさらだをたべます。",
+                    "romaji": "nikuyasaradaotabemasu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use past tense 食べました for last night."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "何を食べましたか。",
+                    "kana": "なにをたべましたか。",
+                    "romaji": "naniotabemashitaka。",
+                    "translation": "What did you eat?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Tanaka what you ate using や〜など or と:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "カレーとサラダを食べました。",
+                    "kana": "かれーとさらだをたべました。",
+                    "romaji": "kareーtosaradaotabemashita。",
+                    "translation": "I ate curry and salad.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Exact exhaustive pairing with と.",
+                    "branch_label": "Exhaustive と"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "パンや果物などを食べました。",
+                    "kana": "ぱんやくだものなどをたべました。",
+                    "romaji": "panyakudamononadootabemashita。",
+                    "translation": "I ate bread, fruit, and so on.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Partial example list with や〜など.",
+                    "branch_label": "Partial や〜など"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "カレーとサラダを食べませんでした。",
+                    "kana": "かれーとさらだをたべませんでした。",
+                    "romaji": "kareーtosaradaotabemasendeshita。",
+                    "translation": "Contradicts saying you ate at home.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use affirmative 食べました."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "コーヒーやジュースも飲みましたか。",
+                    "kana": "こーひーやじゅーすものみましたか。",
+                    "romaji": "koーhiーyajuーsumonomimashitaka。",
+                    "translation": "Did you drink coffee or juice too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer yes or no using past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、コーヒーを飲みました。",
+                    "kana": "はい、こーひーをのみました。",
+                    "romaji": "hai、koーhiーonomimashita。",
+                    "translation": "Yes, I drank coffee.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clear past tense 飲みました.",
+                    "branch_label": "Drank coffee"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、何も飲みませんでした。",
+                    "kana": "いいえ、なにものみませんでした。",
+                    "romaji": "iie、nanimonomimasendeshita。",
+                    "translation": "No, I didn't drink anything.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "何も pairs cleanly with past negative 〜ませんでした!",
+                    "branch_label": "Nothing"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、飲みません。",
+                    "kana": "いいえ、のみません。",
+                    "romaji": "iie、nomimasen。",
+                    "translation": "Non-past negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use past negative 飲みませんでした for last night."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "晩ごはんはいくらでしたか。",
+                    "kana": "ばんごはんはいくらでしたか。",
+                    "romaji": "bangohanhaikuradeshitaka。",
+                    "translation": "How much was dinner?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say the price with past copula でした:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "千二百円でした。",
+                    "kana": "せんにひゃくえんでした。",
+                    "romaji": "sennihyakuendeshita。",
+                    "translation": "It was 1,200 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "Nouns and prices shift to past tense with でした!",
+                    "branch_label": "1,200 yen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "二千円でした。",
+                    "kana": "にせんえんでした。",
+                    "romaji": "nisenendeshita。",
+                    "translation": "It was 2,000 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "Clean past copula でした.",
+                    "branch_label": "2,000 yen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "千二百円です。",
+                    "kana": "せんにひゃくえんです。",
+                    "romaji": "sennihyakuendesu。",
+                    "translation": "Uses non-past です.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "For last night's bill, use past copula でした."
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "千二百円でしたか！いいですね。",
+                    "kana": "せんにひゃくえんでしたか！いいですね。",
+                    "romaji": "sennihyakuendeshitaka！iidesune。",
+                    "translation": "It was 1,200 yen! Nice."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "あとで、本も読みましたか。",
+                    "kana": "あとで、ほんもよみましたか。",
+                    "romaji": "atode、honmoyomimashitaka。",
+                    "translation": "Later, did you read a book too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you didn't read anything:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、何も読みませんでした。",
+                    "kana": "いいえ、なにもよみませんでした。",
+                    "romaji": "iie、nanimoyomimasendeshita。",
+                    "translation": "No, I didn't read anything.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Exact idiom 何も + past negative ませんでした.",
+                    "branch_label": "何も + neg"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、本は読みませんでした。",
+                    "kana": "いいえ、ほんはよみませんでした。",
+                    "romaji": "iie、honhayomimasendeshita。",
+                    "translation": "No, I didn't read a book.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Contrastive は works smoothly with negative past.",
+                    "branch_label": "Contrast は"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、何も読みました。",
+                    "kana": "いいえ、なにもよみました。",
+                    "romaji": "iie、nanimoyomimashita。",
+                    "translation": "何も requires a negative verb.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always pair 何も with negative 読みませんでした."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "二千円でしたか。写真を撮りませんでしたか。",
+                    "kana": "にせんえんでしたか。しゃしんをとりませんでしたか。",
+                    "romaji": "nisenendeshitaka。shashinotorimasendeshitaka。",
+                    "translation": "2,000 yen. Didn't you take photos?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer yes or no about taking photos:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、少し撮りました。",
+                    "kana": "はい、すこしとりました。",
+                    "romaji": "hai、sukoshitorimashita。",
+                    "translation": "Yes, I took a few.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Past affirmative 撮りました.",
+                    "branch_label": "Took some"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、撮りませんでした。",
+                    "kana": "いいえ、とりませんでした。",
+                    "romaji": "iie、torimasendeshita。",
+                    "translation": "No, I didn't take any.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean past negative 撮りませんでした.",
+                    "branch_label": "None"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、写真を見ませんでした。",
+                    "kana": "はい、しゃしんをみませんでした。",
+                    "romaji": "hai、shashinomimasendeshita。",
+                    "translation": "Wrong verb.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 撮りました (took) or 撮りませんでした."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "何時に寝ましたか。",
+                    "kana": "なんじにねましたか。",
+                    "romaji": "nanjininemashitaka。",
+                    "translation": "What time did you go to sleep?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with clock time に + 寝ました:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "十一時半に寝ました。",
+                    "kana": "じゅういちじはんにねました。",
+                    "romaji": "juuichijihanninemashita。",
+                    "translation": "I went to sleep at 11:30.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Specific clock time に + past 寝ました.",
+                    "branch_label": "11:30"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "十二時に寝ました。",
+                    "kana": "じゅうにじにねました。",
+                    "romaji": "juunijininemashita。",
+                    "translation": "I went to sleep at 12:00.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean past routine reply.",
+                    "branch_label": "12:00"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "十一時半に寝ます。",
+                    "kana": "じゅういちじはんにねます。",
+                    "romaji": "juuichijihanninemasu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use past tense 寝ました for last night."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "昨日は仕事でしたか。休みでしたか。",
+                    "kana": "きのうはしごとでしたか。やすみでしたか。",
+                    "romaji": "kinouhashigotodeshitaka。yasumideshitaka。",
+                    "translation": "Was yesterday work? Or a day off?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using past copula でした / ではありませんでした:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "仕事ではありませんでした。休みでした。",
+                    "kana": "しごとではありませんでした。やすみでした。",
+                    "romaji": "shigotodehaarimasendeshita。yasumideshita。",
+                    "translation": "It wasn't work. It was a day off.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Great contrast of ではありませんでした and でした.",
+                    "branch_label": "Day off"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "仕事でした。",
+                    "kana": "しごとでした。",
+                    "romaji": "shigotodeshita。",
+                    "translation": "It was work.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "Simple, accurate past copula.",
+                    "branch_label": "Work day"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "仕事ではありません。",
+                    "kana": "しごとではありません。",
+                    "romaji": "shigotodehaarimasen。",
+                    "translation": "Non-past negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "For yesterday, use ではありませんでした."
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "休みでしたか！いいですね。また映画を見ますか。",
+                    "kana": "やすみでしたか！いいですね。またえいがをみますか。",
+                    "romaji": "yasumideshitaka！iidesune。mataeigaomimasuka。",
+                    "translation": "A day off! Nice. Will you watch a movie again?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reply about next weekend using non-past:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、来週も友達と見ます。",
+                    "kana": "はい、らいしゅうもともだちとみます。",
+                    "romaji": "hai、raishuumotomodachitomimasu。",
+                    "translation": "Yes, I'll watch one with a friend next week too.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean switch back to non-past for 来週 (no に!).",
+                    "branch_label": "Next week"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、日曜日に見ます。",
+                    "kana": "はい、にちようびにみます。",
+                    "romaji": "hai、nichiyoubinimimasu。",
+                    "translation": "Yes, I'll watch one on Sunday.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Specific weekday takes に.",
+                    "branch_label": "Sunday"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、来週に見ました。",
+                    "kana": "はい、らいしゅうにみました。",
+                    "romaji": "hai、raishuunimimashita。",
+                    "translation": "Past tense for next week.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use non-past 見ます and drop に after 来週."
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "仕事のあと、映画と晩ごはん！よかったですね。",
+                    "kana": "しごとのあと、えいがとばんごはん！よかったですね。",
+                    "romaji": "shigotonoato、eigatobangohan！yokattadesune。",
+                    "translation": "Movie and dinner after work! Sounds nice."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Agree and say thank you:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ありがとうございました。こんどいっしょに行きましょう。",
+                    "kana": "はい、ありがとうございました。こんどいっしょにいきましょう。",
+                    "romaji": "hai、arigatougozaimashita。kondoisshoniikimashou。",
+                    "translation": "Yes, thank you. Let's go together next time (uses untaught 〜ましょう).",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use known forms like いっしょに行きます / ありがとうございます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、ありがとうございます。田中さんはどうでしたか。",
+                    "kana": "はい、ありがとうございます。たなかさんはどうでしたか。",
+                    "romaji": "hai、arigatougozaimasu。tanakasanhadoudeshitaka。",
+                    "translation": "Yes, thank you. How about you, Tanaka?",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural past-tense check-in back to Tanaka!",
+                    "branch_label": "Ask back"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、ありがとうございます。",
+                    "kana": "はい、ありがとうございます。",
+                    "romaji": "hai、arigatougozaimasu。",
+                    "translation": "Yes, thank you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean, polite wrap-up.",
+                    "branch_label": "Warm thanks"
+                  }
+                ]
+              },
               "end_a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか！いいですね。",
-                    "kana": "ああ、そうですか！いいですね。",
-                    "romaji": "aa、soudesuka！iidesune。",
-                    "translation": "Oh, really! Nice."
+                    "text": "いいですね！また話します。",
+                    "kana": "いいですね！またはなします。",
+                    "romaji": "iidesune！matahanashimasu。",
+                    "translation": "Nice! Let's talk again soon!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You nailed 〜ました and 〜ませんでした cleanly!"
+                "end_summary": "Great movie-night recap — 〜ました, 〜ませんでした, and でした/ではありませんでした mastered!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました。ありがとうございます。",
-                    "kana": "わかりました。ありがとうございます。",
-                    "romaji": "wakarimashita。arigatougozaimasu。",
-                    "translation": "Got it. Thanks!"
+                    "text": "私は家で音楽を聞きました。ありがとうございます！",
+                    "kana": "わたしはいえでおんがくをききました。ありがとうございます！",
+                    "romaji": "watashihaiedeongakuokikimashita。arigatougozaimasu！",
+                    "translation": "I listened to music at home. Thanks!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Natural past-tense recap!"
+                "end_summary": "Natural evening recap switching smoothly between past tense and future plans!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Tanaka asks what you did yesterday evening.",
+          "grammar_explanation": "Tanaka texts asking you to walk through last night's movie and dinner from evening to bedtime.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -263,7 +841,7 @@
     {
       "lesson_id": "LES-N5-40-L2",
       "lesson_number": 2,
-      "title": "Yesterday's Weather",
+      "title": "Rainy vs Clear Sunday",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -272,11 +850,11 @@
         {
           "screen_id": "SCR-N5-40-L2-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Yesterday's Weather",
+          "prompt": "Rainy vs Clear Sunday",
           "conversation_chat": {
             "chat_id": "CHAT-N5-40-02",
-            "topic": "Yesterday's Weather",
-            "scenario": "Lisa asks how the weather was on Sunday.",
+            "topic": "Rainy vs Clear Sunday",
+            "scenario": "Lisa asks how the weather was on Sunday and walks through your rainy or sunny day.",
             "partner_name": "Lisa",
             "partner_avatar": "L",
             "partner_role": "Friend",
@@ -286,6 +864,13 @@
                 "messages": [
                   {
                     "sender": "partner",
+                    "text": "おはようございます。",
+                    "kana": "おはようございます。",
+                    "romaji": "ohayougozaimasu。",
+                    "translation": "Good morning."
+                  },
+                  {
+                    "sender": "partner",
                     "text": "日曜日の天気はどうでしたか。",
                     "kana": "にちようびのてんきはどうでしたか。",
                     "romaji": "nichiyoubinotenkihadoudeshitaka。",
@@ -293,7 +878,7 @@
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say it was rainy (or NOT rainy):",
+                "prompt": "Answer using past copula でした or ではありませんでした:",
                 "options": [
                   {
                     "id": "o1",
@@ -302,45 +887,45 @@
                     "romaji": "amedeshita。",
                     "translation": "It was rainy.",
                     "quality": "correct",
-                    "next_turn_id": "t2_rain",
-                    "feedback": "Nouns become past tense with でした.",
-                    "branch_label": "Past でした"
+                    "next_turn_id": "t2a",
+                    "feedback": "Past affirmative copula for nouns is でした.",
+                    "branch_label": "Rainy"
                   },
                   {
                     "id": "o2",
-                    "text": "雨ではありませんでした。",
-                    "kana": "あめではありませんでした。",
-                    "romaji": "amedehaarimasendeshita。",
-                    "translation": "It was not rainy.",
+                    "text": "雨ではありませんでした。はれでした。",
+                    "kana": "あめではありませんでした。はれでした。",
+                    "romaji": "amedehaarimasendeshita。haredeshita。",
+                    "translation": "It wasn't rainy. It was sunny.",
                     "quality": "correct",
-                    "next_turn_id": "t2_clear",
-                    "feedback": "Exact polite past negative copula.",
-                    "branch_label": "Past negative"
+                    "next_turn_id": "t2b",
+                    "feedback": "Great pair of ではありませんでした and でした.",
+                    "branch_label": "Sunny"
                   },
                   {
                     "id": "o3",
                     "text": "雨です。",
                     "kana": "あめです。",
                     "romaji": "amedesu。",
-                    "translation": "Non-past for Sunday.",
+                    "translation": "Non-past tense for Sunday.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Since Sunday is over, use でした."
+                    "feedback": "Since Sunday has passed, use でした."
                   }
                 ]
               },
-              "t2_rain": {
+              "t2a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。どこへ行きましたか。",
-                    "kana": "ああ、そうですか。どこへいきましたか。",
-                    "romaji": "aa、soudesuka。dokoheikimashitaka。",
-                    "translation": "Oh, I see. Where did you go?"
+                    "text": "雨でしたか。どこへ行きましたか。",
+                    "kana": "あめでしたか。どこへいきましたか。",
+                    "romaji": "amedeshitaka。dokoheikimashitaka。",
+                    "translation": "Oh, it was rainy. Where did you go?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you didn't go anywhere:",
+                "prompt": "Say you didn't go anywhere (どこへも〜ませんでした):",
                 "options": [
                   {
                     "id": "o1",
@@ -349,8 +934,8 @@
                     "romaji": "dokohemoikimasendeshita。",
                     "translation": "I didn't go anywhere.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Full negative idiom どこへも〜ませんでした!",
+                    "next_turn_id": "t3",
+                    "feedback": "Exact negative idiom: どこへも + past negative!",
                     "branch_label": "どこへも + neg"
                   },
                   {
@@ -360,8 +945,8 @@
                     "romaji": "dokonimoikimasendeshita。",
                     "translation": "I didn't go anywhere.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "どこにも works just like どこへも with negatives.",
+                    "next_turn_id": "t3",
+                    "feedback": "どこにも works cleanly with past negatives too.",
                     "branch_label": "どこにも + neg"
                   },
                   {
@@ -376,50 +961,614 @@
                   }
                 ]
               },
-              "t2_clear": {
+              "t2b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "よかったですね！写真を撮りませんでしたか。",
-                    "kana": "よかったですね！しゃしんをとりませんでしたか。",
-                    "romaji": "yokattadesune！shashinotorimasendeshitaka。",
-                    "translation": "Nice! Didn't you take photos?"
+                    "text": "はれでしたか！いいですね。どこへ行きましたか。",
+                    "kana": "はれでしたか！いいですね。どこへいきましたか。",
+                    "romaji": "haredeshitaka！iidesune。dokoheikimashitaka。",
+                    "translation": "Sunny! Nice. Where did you go?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — you took photos at the park:",
+                "prompt": "Tell Lisa you went to the park with past 行きました:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、公園で写真を撮りました。",
-                    "kana": "はい、こうえんでしゃしんをとりました。",
-                    "romaji": "hai、kouendeshashinotorimashita。",
-                    "translation": "Yes, I took photos at the park.",
+                    "text": "公園へ行きました。",
+                    "kana": "こうえんへいきました。",
+                    "romaji": "kouenheikimashita。",
+                    "translation": "I went to the park.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean location で + 写真を撮りました.",
-                    "branch_label": "Take photos"
+                    "next_turn_id": "t3",
+                    "feedback": "Motion vector へ + past 行きました.",
+                    "branch_label": "Park"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、撮りませんでした。",
-                    "kana": "いいえ、とりませんでした。",
-                    "romaji": "iie、torimasendeshita。",
-                    "translation": "No, I didn't take any.",
+                    "text": "友達と公園へ行きました。",
+                    "kana": "ともだちとこうえんへいきました。",
+                    "romaji": "tomodachitokouenheikimashita。",
+                    "translation": "I went to the park with a friend.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clear polite denial.",
-                    "branch_label": "Negative past"
+                    "next_turn_id": "t3",
+                    "feedback": "Combines companion と with past 行きました.",
+                    "branch_label": "With friend"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、写真を見ませんでした。",
-                    "kana": "はい、しゃしんをみませんでした。",
-                    "romaji": "hai、shashinomimasendeshita。",
-                    "translation": "Wrong verb.",
+                    "text": "公園へ行きます。",
+                    "kana": "こうえんへいきます。",
+                    "romaji": "kouenheikimasu。",
+                    "translation": "Non-past tense.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 撮りました (took) or 撮りませんでした."
+                    "feedback": "Use past tense 行きました for Sunday."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "午前はどうでしたか。はれでしたか。くもりでしたか。",
+                    "kana": "ごぜんはどうでしたか。はれでしたか。くもりでしたか。",
+                    "romaji": "gozenhadoudeshitaka。haredeshitaka。kumorideshitaka。",
+                    "translation": "How was the morning? Sunny or cloudy?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say whether the morning was cloudy or sunny:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午前は曇りでした。",
+                    "kana": "ごぜんはくもりでした。",
+                    "romaji": "gozenhakumorideshita。",
+                    "translation": "The morning was cloudy.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Past copula でした with 曇り.",
+                    "branch_label": "Cloudy"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午前は雨ではありませんでした。",
+                    "kana": "ごぜんはあめではありませんでした。",
+                    "romaji": "gozenhaamedehaarimasendeshita。",
+                    "translation": "It wasn't rainy in the morning.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Accurate past negative copula.",
+                    "branch_label": "Not rainy"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午前は曇りです。",
+                    "kana": "ごぜんはくもりです。",
+                    "romaji": "gozenhakumoridesu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep the Sunday recap in past tense: でした."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "午前、何をしましたか。",
+                    "kana": "ごぜん、なにをしましたか。",
+                    "romaji": "gozen、nanioshimashitaka。",
+                    "translation": "What did you do in the morning?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say what you did in the morning (past 〜ました):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "家で音楽を聞きました。",
+                    "kana": "いえでおんがくをききました。",
+                    "romaji": "iedeongakuokikimashita。",
+                    "translation": "I listened to music at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t5a",
+                    "feedback": "Action site で + past 聞きました.",
+                    "branch_label": "Music"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "公園で写真を撮りました。",
+                    "kana": "こうえんでしゃしんをとりました。",
+                    "romaji": "kouendeshashinotorimashita。",
+                    "translation": "I took photos at the park.",
+                    "quality": "correct",
+                    "next_turn_id": "t5b",
+                    "feedback": "Clean 写真を撮りました.",
+                    "branch_label": "Photos"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "家で音楽を見ました。",
+                    "kana": "いえでおんがくをみました。",
+                    "romaji": "iedeongakuomimashita。",
+                    "translation": "Uses 見ました for music.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 聞きました for listening to music."
+                  }
+                ]
+              },
+              "t5a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "音楽、いいですね！テレビも見ましたか。",
+                    "kana": "おんがく、いいですね！てれびもみましたか。",
+                    "romaji": "ongaku、iidesune！terebimomimashitaka。",
+                    "translation": "Music, nice! Did you watch TV too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer yes or no in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、見ませんでした。",
+                    "kana": "いいえ、みませんでした。",
+                    "romaji": "iie、mimasendeshita。",
+                    "translation": "No, I didn't watch it.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean past negative 〜ませんでした.",
+                    "branch_label": "Didn't watch"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、一時間見ました。",
+                    "kana": "はい、いちじかんみました。",
+                    "romaji": "hai、ichijikanmimashita。",
+                    "translation": "Yes, I watched for one hour.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Duration 一時間 (no に!) + past 見ました.",
+                    "branch_label": "Watched 1 hr"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、見ません。",
+                    "kana": "いいえ、みません。",
+                    "romaji": "iie、mimasen。",
+                    "translation": "Non-past negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use past negative 見ませんでした."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "何枚写真を撮りましたか。",
+                    "kana": "なんまいしゃしんをとりましたか。",
+                    "romaji": "nanmaishashinotorimashitaka。",
+                    "translation": "How many photos did you take?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Count photos with the flat counter 枚 + past 撮りました:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "十枚撮りました。",
+                    "kana": "じゅうまいとりました。",
+                    "romaji": "juumaitorimashita。",
+                    "translation": "I took ten photos.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Flat photographs take the counter 枚!",
+                    "branch_label": "Ten photos"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "二十枚くらい撮りました。",
+                    "kana": "にじゅうまいくらいとりました。",
+                    "romaji": "nijuumaikuraitorimashita。",
+                    "translation": "I took about twenty photos.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean counter 枚 + くらい + past verb.",
+                    "branch_label": "About 20"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "十本撮りました。",
+                    "kana": "じゅっぽんとりました。",
+                    "romaji": "juppontorimashita。",
+                    "translation": "Uses 本 for photos.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Photographs are flat — use 枚, not 本."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "昼ごはんは何を食べましたか。",
+                    "kana": "ひるごはんはなにをたべましたか。",
+                    "romaji": "hirugohanhananiotabemashitaka。",
+                    "translation": "What did you eat for lunch?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "List lunch items using と or や〜など:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "パンとサラダを食べました。",
+                    "kana": "ぱんとさらだをたべました。",
+                    "romaji": "pantosaradaotabemashita。",
+                    "translation": "I ate bread and salad.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean exhaustive list using と + past verb 食べました.",
+                    "branch_label": "With と"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "パンとサラダなどを食べました。",
+                    "kana": "ぱんとさらだなどをたべました。",
+                    "romaji": "pantosaradanadootabemashita。",
+                    "translation": "I ate bread, salad, and so on.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Check particle: use や with など (パンやサラダなど)!",
+                    "branch_label": "Partial や/など"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "パンとサラダを食べませんでした。",
+                    "kana": "ぱんとさらだをたべませんでした。",
+                    "romaji": "pantosaradaotabemasendeshita。",
+                    "translation": "Oddly answers 'what did you eat?' with negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Answer with affirmative 食べました."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "午後は誰かに会いましたか。",
+                    "kana": "ごごはだれかにあいましたか。",
+                    "romaji": "gogohadarekaniaimashitaka。",
+                    "translation": "Did you meet anyone in the afternoon?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you didn't meet anyone OR you met your brother:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、誰にも会いませんでした。",
+                    "kana": "いいえ、だれにもあいませんでした。",
+                    "romaji": "iie、darenimoaimasendeshita。",
+                    "translation": "No, I didn't meet anyone.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "Full negative idiom 誰にも + ませんでした!",
+                    "branch_label": "Nobody"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、兄に会いました。",
+                    "kana": "はい、あににあいました。",
+                    "romaji": "hai、aniniaimashita。",
+                    "translation": "Yes, I met my older brother.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "会います always marks the person with に.",
+                    "branch_label": "Met brother"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、誰に会いました。",
+                    "kana": "いいえ、だれにあいました。",
+                    "romaji": "iie、dareniaimashita。",
+                    "translation": "Missing も and negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "To say 'nobody', use 誰にも + 会いませんでした."
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "しずかな日でしたね。勉強もしましたか。",
+                    "kana": "しずかなひでしたね。べんきょうもしましたか。",
+                    "romaji": "shizukanahideshitane。benkyoumoshimashitaka。",
+                    "translation": "Sounds like a calm day. Did you study too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with past 勉強しました or 勉強しませんでした:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、二時間勉強しました。",
+                    "kana": "はい、にじかんべんきょうしました。",
+                    "romaji": "hai、nijikanbenkyoushimashita。",
+                    "translation": "Yes, I studied for two hours.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Duration 二時間 takes no に.",
+                    "branch_label": "Studied 2 hr"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、何も勉強しませんでした。",
+                    "kana": "いいえ、なにもべんきょうしませんでした。",
+                    "romaji": "iie、nanimobenkyoushimasendeshita。",
+                    "translation": "No, I didn't study anything.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "何も + past negative ませんでした.",
+                    "branch_label": "Didn't study"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、二時間に勉強しました。",
+                    "kana": "はい、にじかんにべんきょうしました。",
+                    "romaji": "hai、nijikannibenkyoushimashita。",
+                    "translation": "Adds に after duration.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never add に after a duration like 二時間."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "お兄さんと何をしましたか。",
+                    "kana": "おにいさんとなにをしましたか。",
+                    "romaji": "oniisantonanioshimashitaka。",
+                    "translation": "What did you do with your older brother?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you went to a cafe or ate dinner:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "カフェでコーヒーを飲みました。",
+                    "kana": "かふぇでこーひーをのみました。",
+                    "romaji": "kafuedekoーhiーonomimashita。",
+                    "translation": "We drank coffee at a cafe.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Action site で + past 飲みました.",
+                    "branch_label": "Cafe"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "レストランで晩ごはんを食べました。",
+                    "kana": "れすとらんでばんごはんをたべました。",
+                    "romaji": "resutorandebangohanotabemashita。",
+                    "translation": "We ate dinner at a restaurant.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean location で + past verb.",
+                    "branch_label": "Dinner"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "カフェにコーヒーを飲みました。",
+                    "kana": "かふぇにこーひーをのみました。",
+                    "romaji": "kafuenikoーhiーonomimashita。",
+                    "translation": "Uses に instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Action sites take で, never に."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "日曜日は何か買いましたか。",
+                    "kana": "にちようびはなにかかいましたか。",
+                    "romaji": "nichiyoubihananikakaimashitaka。",
+                    "translation": "Did you buy anything on Sunday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you bought nothing OR bought cake/fruit:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、何も買いませんでした。",
+                    "kana": "いいえ、なにもかいませんでした。",
+                    "romaji": "iie、nanimokaimasendeshita。",
+                    "translation": "No, I didn't buy anything.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Exact negative idiom 何も + ませんでした.",
+                    "branch_label": "Nothing"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、果物やケーキなどを買いました。",
+                    "kana": "はい、くだものやけーきなどをかいました。",
+                    "romaji": "hai、kudamonoyakeーkinadookaimashita。",
+                    "translation": "Yes, I bought fruit, cake, and so on.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Non-exhaustive example list with や〜など.",
+                    "branch_label": "Partial や〜など"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、何も買いました。",
+                    "kana": "いいえ、なにもかいました。",
+                    "romaji": "iie、nanimokaimashita。",
+                    "translation": "何も requires negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always pair 何も with negative 買いませんでした."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "晩ごはんは肉と魚と、何を食べましたか。",
+                    "kana": "ばんごはんはにくとさかなと、なにをたべましたか。",
+                    "romaji": "bangohanhanikutosakanato、naniotabemashitaka。",
+                    "translation": "For dinner, did you eat meat, fish, or something else?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with と (exhaustive) or や〜など (partial):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "魚と野菜を食べました。",
+                    "kana": "さかなとやさいをたべました。",
+                    "romaji": "sakanatoyasaiotabemashita。",
+                    "translation": "I ate fish and vegetables.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Exhaustive list with と.",
+                    "branch_label": "Fish & veg"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "肉や野菜などを食べました。",
+                    "kana": "にくややさいなどをたべました。",
+                    "romaji": "nikuyayasainadootabemashita。",
+                    "translation": "I ate meat, vegetables, and so on.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "Non-exhaustive list with や〜など.",
+                    "branch_label": "Meat, veg, etc."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "魚と野菜を食べます。",
+                    "kana": "さかなとやさいをたべます。",
+                    "romaji": "sakanatoyasaiotabemasu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use past 食べました for Sunday's dinner."
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いい日曜日でしたね！何時に寝ましたか。",
+                    "kana": "いいにちようびでしたね！なんじにねましたか。",
+                    "romaji": "iinichiyoubideshitane！nanjininemashitaka。",
+                    "translation": "Sounds like a nice Sunday! What time did you sleep?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Lisa your Sunday bedtime in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "十時に寝ました。",
+                    "kana": "じゅうじにねました。",
+                    "romaji": "juujininemashita。",
+                    "translation": "I went to sleep at 10:00.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Specific clock time に + past 寝ました.",
+                    "branch_label": "10:00"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "十一時ごろ寝ました。",
+                    "kana": "じゅういちじごろねました。",
+                    "romaji": "juuichijigoronemashita。",
+                    "translation": "I went to sleep around 11:00.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "ごろ naturally expresses 'around' a time.",
+                    "branch_label": "Around 11:00"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "十時で寝ました。",
+                    "kana": "じゅうじでねました。",
+                    "romaji": "juujidenemashita。",
+                    "translation": "Uses で instead of に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Specific clock times take に, never で."
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "肉や野菜、いいですね！月曜日は仕事でしたか。",
+                    "kana": "にくややさい、いいですね！げつようびはしごとでしたか。",
+                    "romaji": "nikuyayasai、iidesune！getsuyoubihashigotodeshitaka。",
+                    "translation": "Meat and veggies, nice! Was Monday work?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using past copula でした / ではありませんでした:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、仕事でした。",
+                    "kana": "はい、しごとでした。",
+                    "romaji": "hai、shigotodeshita。",
+                    "translation": "Yes, it was work.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean past copula でした.",
+                    "branch_label": "Work"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、休みでした。",
+                    "kana": "いいえ、やすみでした。",
+                    "romaji": "iie、yasumideshita。",
+                    "translation": "No, it was a day off.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Accurate past copula.",
+                    "branch_label": "Day off"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、仕事です。",
+                    "kana": "はい、しごとです。",
+                    "romaji": "hai、shigotodesu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use past copula でした."
                   }
                 ]
               },
@@ -427,33 +1576,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。",
-                    "kana": "ああ、そうですか。",
-                    "romaji": "aa、soudesuka。",
-                    "translation": "Oh, I see."
+                    "text": "ありがとうございます！また話します。",
+                    "kana": "ありがとうございます！またはなします。",
+                    "romaji": "arigatougozaimasu！matahanashimasu。",
+                    "translation": "Thanks! Talk to you again!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Great use of past copula でした and どこへも〜ませんでした!"
+                "end_summary": "Complete Sunday recap — でした/ではありませんでした and どこへも/誰にも/何も nailed!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "わかりました。ありがとうございます！",
+                    "kana": "わかりました。ありがとうございます！",
+                    "romaji": "wakarimashita。arigatougozaimasu！",
+                    "translation": "Got it. Thanks!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Smooth weather & weekend recap!"
+                "end_summary": "Sunny-day recap mastered with や〜など, 枚, and past copula!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Lisa asks how the weather was on Sunday.",
+          "grammar_explanation": "Lisa asks how the weather was on Sunday and walks through your rainy or sunny day.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -466,7 +1615,7 @@
     {
       "lesson_id": "LES-N5-40-L3",
       "lesson_number": 3,
-      "title": "Grocery Haul",
+      "title": "Supermarket Grocery Haul",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -475,17 +1624,71 @@
         {
           "screen_id": "SCR-N5-40-L3-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Grocery Haul",
+          "prompt": "Supermarket Grocery Haul",
           "conversation_chat": {
             "chat_id": "CHAT-N5-40-03",
-            "topic": "Grocery Haul",
-            "scenario": "Ken asks what groceries you bought at the supermarket.",
+            "topic": "Supermarket Grocery Haul",
+            "scenario": "Your roommate Ken texts asking everything you bought at the supermarket or department store.",
             "partner_name": "Ken",
             "partner_avatar": "K",
             "partner_role": "Roommate",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "おかえりなさい！",
+                    "kana": "おかえりなさい！",
+                    "romaji": "okaerinasai！",
+                    "translation": "Welcome back!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "今日、スーパーへ行きましたか。",
+                    "kana": "きょう、すーぱーへいきましたか。",
+                    "romaji": "kyou、suーpaーheikimashitaka。",
+                    "translation": "Did you go to the supermarket today?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm going to the supermarket or department store:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、スーパーへ行きました。",
+                    "kana": "はい、すーぱーへいきました。",
+                    "romaji": "hai、suーpaーheikimashita。",
+                    "translation": "Yes, I went to the supermarket.",
+                    "quality": "correct",
+                    "next_turn_id": "t2a",
+                    "feedback": "Past affirmative 行きました with へ.",
+                    "branch_label": "Supermarket"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、デパートへ行きました。",
+                    "kana": "いいえ、でぱーとへいきました。",
+                    "romaji": "iie、depaーtoheikimashita。",
+                    "translation": "No, I went to the department store.",
+                    "quality": "correct",
+                    "next_turn_id": "t2b",
+                    "feedback": "Clear correction using デパート + へ + 行きました.",
+                    "branch_label": "Dept store"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、スーパーへ行きます。",
+                    "kana": "はい、すーぱーへいきます。",
+                    "romaji": "hai、suーpaーheikimasu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Since shopping is finished, use past 行きました."
+                  }
+                ]
+              },
+              "t2a": {
                 "messages": [
                   {
                     "sender": "partner",
@@ -496,17 +1699,64 @@
                   }
                 ],
                 "is_end": false,
-                "prompt": "Give a partial list using や (e.g., fruit, meat, fish):",
+                "prompt": "Give a partial list with や〜など or an exact list with と:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "果物や肉などを買いました。",
-                    "kana": "くだものやにくなどをかいました。",
-                    "romaji": "kudamonoyanikunadookaimashita。",
-                    "translation": "I bought fruit, meat, and so on.",
+                    "text": "果物や野菜などを買いました。",
+                    "kana": "くだものややさいなどをかいました。",
+                    "romaji": "kudamonoyayasainadookaimashita。",
+                    "translation": "I bought fruit, vegetables, and so on.",
                     "quality": "correct",
-                    "next_turn_id": "t2_partial",
-                    "feedback": "や〜など marks representative items (non-exhaustive list)!",
+                    "next_turn_id": "t3",
+                    "feedback": "や〜など flags representative items (non-exhaustive).",
+                    "branch_label": "Partial や〜など"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "肉と魚を買いました。",
+                    "kana": "にくとさかなをかいました。",
+                    "romaji": "nikutosakanaokaimashita。",
+                    "translation": "I bought meat and fish.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "と flags the complete list of items.",
+                    "branch_label": "Exhaustive と"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "果物や野菜を買います。",
+                    "kana": "くだものややさいをかいます。",
+                    "romaji": "kudamonoyayasaiokaimasu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use past 買いました."
+                  }
+                ]
+              },
+              "t2b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "デパートですか！食べ物も買いましたか。",
+                    "kana": "でぱーとですか！たべものもかいましたか。",
+                    "romaji": "depaーtodesuka！tabemonomokaimashitaka。",
+                    "translation": "The department store! Did you buy food too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken what food you bought using や〜など or と:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "肉や果物などを買いました。",
+                    "kana": "にくやくだものなどをかいました。",
+                    "romaji": "nikuyakudamononadookaimashita。",
+                    "translation": "I bought meat, fruit, and so on.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Non-exhaustive example list.",
                     "branch_label": "Partial や〜など"
                   },
                   {
@@ -516,23 +1766,70 @@
                     "romaji": "sakanatokudamonookaimashita。",
                     "translation": "I bought fish and fruit.",
                     "quality": "correct",
-                    "next_turn_id": "t2_exact",
-                    "feedback": "と lists ALL items bought completely.",
+                    "next_turn_id": "t3",
+                    "feedback": "Exact exhaustive list with と.",
                     "branch_label": "Exhaustive と"
                   },
                   {
                     "id": "o3",
-                    "text": "果物や肉を買います。",
-                    "kana": "くだものやにくをかいます。",
-                    "romaji": "kudamonoyanikuokaimasu。",
-                    "translation": "Uses non-past.",
+                    "text": "肉や果物を買いませんでした。",
+                    "kana": "にくやくだものをかいませんでした。",
+                    "romaji": "nikuyakudamonookaimasendeshita。",
+                    "translation": "Use affirmative to answer what you bought.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Since shopping is already done, use 買いました."
+                    "feedback": "Give the food items with 買いました."
                   }
                 ]
               },
-              "t2_partial": {
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "果物は何を買いましたか。",
+                    "kana": "くだものはなにをかいましたか。",
+                    "romaji": "kudamonohananiokaimashitaka。",
+                    "translation": "What fruit did you buy?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken you bought bananas (only katakana fruit unlocked!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "バナナを買いました。",
+                    "kana": "ばななをかいました。",
+                    "romaji": "bananaokaimashita。",
+                    "translation": "I bought bananas.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Accurate past verb 買いました.",
+                    "branch_label": "Bananas"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "バナナを五本買いました。",
+                    "kana": "ばななをごほんかいました。",
+                    "romaji": "bananaogohonkaimashita。",
+                    "translation": "I bought five bananas.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Long curved items like bananas take 本!",
+                    "branch_label": "Counter 本"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "バナナを五枚買いました。",
+                    "kana": "ばななをごまいかいました。",
+                    "romaji": "bananaogomaikaimashita。",
+                    "translation": "Uses 枚 for bananas.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "枚 is for flat objects; bananas take 本 or つ."
+                  }
+                ]
+              },
+              "t4": {
                 "messages": [
                   {
                     "sender": "partner",
@@ -543,7 +1840,7 @@
                   }
                 ],
                 "is_end": false,
-                "prompt": "No, you didn't buy fish — you only bought meat and fruit:",
+                "prompt": "Say you didn't buy fish OR you bought fish:",
                 "options": [
                   {
                     "id": "o1",
@@ -552,77 +1849,507 @@
                     "romaji": "iie、sakanahakaimasendeshita。",
                     "translation": "No, I didn't buy fish.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "は highlights fish in the negative past reply.",
-                    "branch_label": "Contrast は"
+                    "next_turn_id": "t5a",
+                    "feedback": "Contrastive は + past negative ませんでした.",
+                    "branch_label": "No fish"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、肉と果物だけ買いました。",
-                    "kana": "いいえ、にくとくだものだけかいました。",
-                    "romaji": "iie、nikutokudamonodakekaimashita。",
-                    "translation": "No, I bought only meat and fruit.",
+                    "text": "はい、魚を二つ買いました。",
+                    "kana": "はい、さかなをふたつかいました。",
+                    "romaji": "hai、sakanaofutatsukaimashita。",
+                    "translation": "Yes, I bought two pieces of fish.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Combines exhaustive と and だけ cleanly.",
-                    "branch_label": "With だけ"
+                    "next_turn_id": "t5b",
+                    "feedback": "Clean native counter + past 買いました.",
+                    "branch_label": "Bought fish"
                   },
                   {
                     "id": "o3",
                     "text": "はい、買いませんでした。",
                     "kana": "はい、かいませんでした。",
                     "romaji": "hai、kaimasendeshita。",
-                    "translation": "はい contradicts denial.",
+                    "translation": "はい contradicts negative.",
                     "quality": "wrong",
                     "next_turn_id": null,
                     "feedback": "Use いいえ when answering 'no, I didn't.'"
                   }
                 ]
               },
-              "t2_exact": {
+              "t5a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "音楽も聞きましたか。",
-                    "kana": "おんがくもききましたか。",
-                    "romaji": "ongakumokikimashitaka。",
-                    "translation": "Did you listen to music too?"
+                    "text": "わかりました。肉と野菜だけですね。",
+                    "kana": "わかりました。にくとやさいだけですね。",
+                    "romaji": "wakarimashita。nikutoyasaidakedesune。",
+                    "translation": "Got it. Just meat and vegetables then."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "飲み物も買いましたか。",
+                    "kana": "のみものもかいましたか。",
+                    "romaji": "nomimonomokaimashitaka。",
+                    "translation": "Did you buy drinks too?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — you listened to music at home:",
+                "prompt": "Say what drinks you bought with と or や〜など:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、家で音楽を聞きました。",
-                    "kana": "はい、いえでおんがくをききました。",
-                    "romaji": "hai、iedeongakuokikimashita。",
-                    "translation": "Yes, I listened to music at home.",
+                    "text": "ミルクとジュースを買いました。",
+                    "kana": "みるくとじゅーすをかいました。",
+                    "romaji": "mirukutojuーsuokaimashita。",
+                    "translation": "I bought milk and juice.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean location で + を聞きました.",
-                    "branch_label": "Past 聞きました"
+                    "next_turn_id": "t6",
+                    "feedback": "と indicates you bought exactly milk and juice.",
+                    "branch_label": "Exhaustive と"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、聞きました。",
-                    "kana": "はい、ききました。",
-                    "romaji": "hai、kikimashita。",
-                    "translation": "Yes, I did.",
+                    "text": "コーヒーやお茶などを買いました。",
+                    "kana": "こーひーやおちゃなどをかいました。",
+                    "romaji": "koーhiーyaochanadookaimashita。",
+                    "translation": "I bought coffee, tea, and so on.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Short and natural.",
-                    "branch_label": "Concise"
+                    "next_turn_id": "t6",
+                    "feedback": "や〜など marks examples among other drinks.",
+                    "branch_label": "Partial や〜など"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、音楽を見ました。",
-                    "kana": "はい、おんがくをみました。",
-                    "romaji": "hai、ongakuomimashita。",
-                    "translation": "Uses 見ました (saw) for music.",
+                    "text": "ミルクとジュースを飲みました。",
+                    "kana": "みるくとじゅーすをのみました。",
+                    "romaji": "mirukutojuーsuonomimashita。",
+                    "translation": "Answers 'bought?' with 'drank'.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 聞きました for music."
+                    "feedback": "Use 買いました (bought) to answer 買いましたか."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！野菜も買いましたか。",
+                    "kana": "いいですね！やさいもかいましたか。",
+                    "romaji": "iidesune！yasaimokaimashitaka。",
+                    "translation": "Nice! Did you buy vegetables too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer yes or no in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、野菜も買いました。",
+                    "kana": "はい、やさいもかいました。",
+                    "romaji": "hai、yasaimokaimashita。",
+                    "translation": "Yes, I bought vegetables too.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Additive も + past 買いました.",
+                    "branch_label": "Also veg"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、野菜は買いませんでした。",
+                    "kana": "いいえ、やさいはかいませんでした。",
+                    "romaji": "iie、yasaihakaimasendeshita。",
+                    "translation": "No, I didn't buy vegetables.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Contrastive は + past negative.",
+                    "branch_label": "No veg"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、野菜も買いません。",
+                    "kana": "はい、やさいもかいません。",
+                    "romaji": "hai、yasaimokaimasen。",
+                    "translation": "Contradicts はい and non-past.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use affirmative past 買いました."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "パンやケーキも買いましたか。",
+                    "kana": "ぱんやけーきもかいましたか。",
+                    "romaji": "panyakeーkimokaimashitaka。",
+                    "translation": "Did you buy bread or cake too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using counters and past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "パンを三つ買いました。ケーキは買いませんでした。",
+                    "kana": "ぱんをみっつかいました。けーきはかいませんでした。",
+                    "romaji": "panomittsukaimashita。keーkihakaimasendeshita。",
+                    "translation": "I bought three breads. I didn't buy cake.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Great contrast of ました and は〜ませんでした!",
+                    "branch_label": "Bread only"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、何も買いませんでした。",
+                    "kana": "いいえ、なにもかいませんでした。",
+                    "romaji": "iie、nanimokaimasendeshita。",
+                    "translation": "No, I didn't buy anything.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "何も + past negative ませんでした.",
+                    "branch_label": "Neither"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "パンを三枚買いました。",
+                    "kana": "ぱんをさんまいかいました。",
+                    "romaji": "panosanmaikaimashita。",
+                    "translation": "Uses 枚 for bread.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use native counter 三つ for bread pieces/loaves."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "全部でいくらでしたか。",
+                    "kana": "ぜんぶでいくらでしたか。",
+                    "romaji": "zenbudeikuradeshitaka。",
+                    "translation": "How much was it altogether?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give the total using past copula でした:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "四千二百円でした。",
+                    "kana": "よんせんにひゃくえんでした。",
+                    "romaji": "yonsennihyakuendeshita。",
+                    "translation": "It was 4,200 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "Clean large number + past copula でした.",
+                    "branch_label": "4,200 yen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "千八百円でした。",
+                    "kana": "せんはっぴゃくえんでした。",
+                    "romaji": "senhappyakuendeshita。",
+                    "translation": "It was 1,800 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "Accurate 百/千 price + でした.",
+                    "branch_label": "1,800 yen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "四千二百円です。",
+                    "kana": "よんせんにひゃくえんです。",
+                    "romaji": "yonsennihyakuendesu。",
+                    "translation": "Uses non-past です.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Match the past question でしたか with でした."
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "四千二百円！多いですね。バスで帰りましたか。",
+                    "kana": "よんせんにひゃくえん！おおいですね。ばすでかえりましたか。",
+                    "romaji": "yonsennihyakuen！ooidesune。basudekaerimashitaka。",
+                    "translation": "4,200 yen! That's a lot. Did you come home by bus?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer how you got home (past tense!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、バスで帰りました。",
+                    "kana": "はい、ばすでかえりました。",
+                    "romaji": "hai、basudekaerimashita。",
+                    "translation": "Yes, I came home by bus.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Transport で + past 帰りました.",
+                    "branch_label": "By bus"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、タクシーで帰りました。",
+                    "kana": "いいえ、たくしーでかえりました。",
+                    "romaji": "iie、takushiーdekaerimashita。",
+                    "translation": "No, I came home by taxi.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clear correction + transport で.",
+                    "branch_label": "By taxi"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、バスに帰りました。",
+                    "kana": "はい、ばすにかえりました。",
+                    "romaji": "hai、basunikaerimashita。",
+                    "translation": "Uses に instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Vehicles take で, not に."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "千八百円！少しだけですね。歩いて帰りましたか。",
+                    "kana": "せんはっぴゃくえん！すこしだけですね。あるいてかえりましたか。",
+                    "romaji": "senhappyakuen！sukoshidakedesune。aruitekaerimashitaka。",
+                    "translation": "1,800 yen! Just a little. Did you walk home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm walking (no で after 歩いて!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、歩いて帰りました。",
+                    "kana": "はい、あるいてかえりました。",
+                    "romaji": "hai、aruitekaerimashita。",
+                    "translation": "Yes, I walked home.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "歩いて takes zero で before 帰りました.",
+                    "branch_label": "Walked"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、自転車で帰りました。",
+                    "kana": "いいえ、じてんしゃでかえりました。",
+                    "romaji": "iie、jitenshadekaerimashita。",
+                    "translation": "No, I biked home.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Bicycle takes で before 帰りました.",
+                    "branch_label": "By bike"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、歩いてで帰りました。",
+                    "kana": "はい、あるいてでかえりました。",
+                    "romaji": "hai、aruitedekaerimashita。",
+                    "translation": "Adds で after 歩いて.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never add で after 歩いて."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "一人で行きましたか。",
+                    "kana": "ひとりでいきましたか。",
+                    "romaji": "hitorideikimashitaka。",
+                    "translation": "Did you go alone?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer 一人で or with a family member/friend:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、一人で行きました。",
+                    "kana": "はい、ひとりでいきました。",
+                    "romaji": "hai、hitorideikimashita。",
+                    "translation": "Yes, I went alone.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "一人 takes で to mean 'by oneself'.",
+                    "branch_label": "Alone"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、母と行きました。",
+                    "kana": "いいえ、ははといきました。",
+                    "romaji": "iie、hahatoikimashita。",
+                    "translation": "No, I went with my mother.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Companion takes と before 行きました.",
+                    "branch_label": "With mom"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、一人と行きました。",
+                    "kana": "はい、ひとりといきました。",
+                    "romaji": "hai、hitoritoikimashita。",
+                    "translation": "Uses と with 一人.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say 一人で (alone), never 一人と."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "昨日の買い物は雨でしたか。",
+                    "kana": "きのうのかいものはあめでしたか。",
+                    "romaji": "kinounokaimonohaamedeshitaka。",
+                    "translation": "Was it raining during yesterday's shopping? / Earlier?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with past copula でした / ではありませんでした:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、雨ではありませんでした。",
+                    "kana": "いいえ、あめではありませんでした。",
+                    "romaji": "iie、amedehaarimasendeshita。",
+                    "translation": "No, it wasn't rainy.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Accurate past negative copula.",
+                    "branch_label": "Not rainy"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、少し雨でした。",
+                    "kana": "はい、すこしあめでした。",
+                    "romaji": "hai、sukoshiamedeshita。",
+                    "translation": "Yes, it rained a little.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "Clean past copula でした.",
+                    "branch_label": "Light rain"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、雨ではありません。",
+                    "kana": "いいえ、あめではありません。",
+                    "romaji": "iie、amedehaarimasen。",
+                    "translation": "Non-past negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use past negative ではありませんでした."
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかったですね！今夜の晩ごはんは何を食べますか。",
+                    "kana": "よかったですね！いまよるのばんごはんはなにをたべますか。",
+                    "romaji": "yokattadesune！imayorunobangohanhananiotabemasuka。",
+                    "translation": "Nice! What will we eat for dinner tonight?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Switch to non-past for tonight's dinner:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "肉と野菜を食べます。",
+                    "kana": "にくとやさいをたべます。",
+                    "romaji": "nikutoyasaiotabemasu。",
+                    "translation": "We'll eat meat and vegetables.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean switch to non-past 食べます for tonight!",
+                    "branch_label": "Meat & veg"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "カレーやサラダなどを食べます。",
+                    "kana": "かれーやさらだなどをたべます。",
+                    "romaji": "kareーyasaradanadootabemasu。",
+                    "translation": "We'll eat curry, salad, and so on.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Partial list with や〜など in non-past.",
+                    "branch_label": "Curry & salad"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "肉と野菜を食べました。",
+                    "kana": "にくとやさいをたべました。",
+                    "romaji": "nikutoyasaiotabemashita。",
+                    "translation": "Uses past tense for tonight's plan.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Since dinner is later tonight, use non-past 食べます."
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "雨でしたか。ありがとうございます！今夜は魚ですか。",
+                    "kana": "あめでしたか。ありがとうございます！いまよるはさかなですか。",
+                    "romaji": "amedeshitaka。arigatougozaimasu！imayoruhasakanadesuka。",
+                    "translation": "Oh, it rained. Thanks! Is tonight fish?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm tonight's dinner menu:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、魚と野菜です。",
+                    "kana": "はい、さかなとやさいです。",
+                    "romaji": "hai、sakanatoyasaidesu。",
+                    "translation": "Yes, fish and vegetables.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean present nominal reply.",
+                    "branch_label": "Fish & veg"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、今日はカレーを食べます。",
+                    "kana": "いいえ、きょうはかれーをたべます。",
+                    "romaji": "iie、kyouhakareーotabemasu。",
+                    "translation": "No, we'll eat curry today.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Zero に after 今日, non-past 食べます.",
+                    "branch_label": "Curry"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、魚と野菜でした。",
+                    "kana": "はい、さかなとやさいでした。",
+                    "romaji": "hai、sakanatoyasaideshita。",
+                    "translation": "Uses past copula for tonight.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Tonight hasn't happened yet — use です."
                   }
                 ]
               },
@@ -630,33 +2357,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "ありがとうございます！楽しみです。",
+                    "kana": "ありがとうございます！らくしみです。",
+                    "romaji": "arigatougozaimasu！rakushimidesu。",
+                    "translation": "Thanks! Looking forward to it!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You contrasted partial や〜など vs exhaustive と cleanly!"
+                "end_summary": "Full grocery haul recapped — exhaustive と vs partial や〜など mastered!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "いいですね！",
-                    "kana": "いいですね！",
-                    "romaji": "iidesune！",
-                    "translation": "Nice!"
+                    "text": "わかりました！ありがとうございます。",
+                    "kana": "わかりました！ありがとうございます。",
+                    "romaji": "wakarimashita！arigatougozaimasu。",
+                    "translation": "Got it! Thanks!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Natural shopping recap!"
+                "end_summary": "Smooth shopping check-in across past tense, counters, and food lists!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Ken asks what groceries you bought at the supermarket.",
+          "grammar_explanation": "Your roommate Ken texts asking everything you bought at the supermarket or department store.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -669,7 +2396,7 @@
     {
       "lesson_id": "LES-N5-40-L4",
       "lesson_number": 4,
-      "title": "Was It Work Yesterday?",
+      "title": "Yesterday's Work vs Day Off",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -678,11 +2405,11 @@
         {
           "screen_id": "SCR-N5-40-L4-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Was It Work Yesterday?",
+          "prompt": "Yesterday's Work vs Day Off",
           "conversation_chat": {
             "chat_id": "CHAT-N5-40-04",
-            "topic": "Was It Work Yesterday?",
-            "scenario": "Emma checks if you worked yesterday.",
+            "topic": "Yesterday's Work vs Day Off",
+            "scenario": "Emma checks in on whether yesterday was a workday or a day off and recaps your whole day.",
             "partner_name": "Emma",
             "partner_avatar": "E",
             "partner_role": "Friend",
@@ -692,6 +2419,13 @@
                 "messages": [
                   {
                     "sender": "partner",
+                    "text": "こんにちは！",
+                    "kana": "こんにちは！",
+                    "romaji": "konnichiha！",
+                    "translation": "Hi!"
+                  },
+                  {
+                    "sender": "partner",
                     "text": "昨日は仕事でしたか。",
                     "kana": "きのうはしごとでしたか。",
                     "romaji": "kinouhashigotodeshitaka。",
@@ -699,54 +2433,101 @@
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — yesterday wasn't work; it was a day off:",
+                "prompt": "Answer using past copula でした or ではありませんでした:",
                 "options": [
                   {
                     "id": "o1",
+                    "text": "はい、仕事でした。",
+                    "kana": "はい、しごとでした。",
+                    "romaji": "hai、shigotodeshita。",
+                    "translation": "Yes, it was work.",
+                    "quality": "correct",
+                    "next_turn_id": "t2a",
+                    "feedback": "Clean past affirmative copula でした.",
+                    "branch_label": "Work day"
+                  },
+                  {
+                    "id": "o2",
                     "text": "いいえ、仕事ではありませんでした。休みでした。",
                     "kana": "いいえ、しごとではありませんでした。やすみでした。",
                     "romaji": "iie、shigotodehaarimasendeshita。yasumideshita。",
                     "translation": "No, it wasn't work. It was a day off.",
                     "quality": "correct",
-                    "next_turn_id": "t2_off",
+                    "next_turn_id": "t2b",
                     "feedback": "Great contrast of ではありませんでした and でした.",
-                    "branch_label": "Full copula"
-                  },
-                  {
-                    "id": "o2",
-                    "text": "いいえ、じゃありませんでした。休みでした。",
-                    "kana": "いいえ、じゃありませんでした。やすみでした。",
-                    "romaji": "iie、jaarimasendeshita。yasumideshita。",
-                    "translation": "No, it wasn't. It was a day off.",
-                    "quality": "correct",
-                    "next_turn_id": "t2_casual",
-                    "feedback": "Casual-polite past negative copula.",
-                    "branch_label": "Conversational"
+                    "branch_label": "Day off"
                   },
                   {
                     "id": "o3",
                     "text": "いいえ、仕事ではありません。",
                     "kana": "いいえ、しごとではありません。",
                     "romaji": "iie、shigotodehaarimasen。",
-                    "translation": "Uses present negative.",
+                    "translation": "Uses present negative for yesterday.",
                     "quality": "wrong",
                     "next_turn_id": null,
                     "feedback": "For yesterday, use ではありませんでした / じゃありませんでした."
                   }
                 ]
               },
-              "t2_off": {
+              "t2a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "何時に起きましたか。",
-                    "kana": "なんじにおきましたか。",
-                    "romaji": "nanjiniokimashitaka。",
-                    "translation": "What time did you wake up?"
+                    "text": "仕事でしたか。何時に起きましたか。",
+                    "kana": "しごとでしたか。なんじにおきましたか。",
+                    "romaji": "shigotodeshitaka。nanjiniokimashitaka。",
+                    "translation": "Work, got it. What time did you wake up?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you woke up at 9:00:",
+                "prompt": "Give an early morning wake-up time in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午前六時半に起きました。",
+                    "kana": "ごぜんろくじはんにおきました。",
+                    "romaji": "gozenrokujihanniokimashita。",
+                    "translation": "I woke up at 6:30 AM.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Clock time に + past 起きました.",
+                    "branch_label": "6:30 AM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "七時に起きました。",
+                    "kana": "しちじにおきました。",
+                    "romaji": "shichijiniokimashita。",
+                    "translation": "I woke up at 7:00.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Specific time takes に.",
+                    "branch_label": "7:00"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "七時に起きます。",
+                    "kana": "しちじにおきます。",
+                    "romaji": "shichijiniokimasu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use past 起きました for yesterday."
+                  }
+                ]
+              },
+              "t2b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "休みでしたか！いいですね。何時に起きましたか。",
+                    "kana": "やすみでしたか！いいですね。なんじにおきましたか。",
+                    "romaji": "yasumideshitaka！iidesune。nanjiniokimashitaka。",
+                    "translation": "A day off! Nice. What time did you wake up?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give a relaxed wake-up time in past tense:",
                 "options": [
                   {
                     "id": "o1",
@@ -755,77 +2536,594 @@
                     "romaji": "kujiniokimashita。",
                     "translation": "I woke up at 9:00.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Specific clock time に + 起きました.",
-                    "branch_label": "Past + time に"
+                    "next_turn_id": "t3",
+                    "feedback": "Clock time に + past 起きました.",
+                    "branch_label": "9:00"
                   },
                   {
                     "id": "o2",
-                    "text": "九時半に起きました。",
-                    "kana": "くじはんにおきました。",
-                    "romaji": "kujihanniokimashita。",
-                    "translation": "I woke up at 9:30.",
+                    "text": "十時半に起きました。",
+                    "kana": "じゅうじはんにおきました。",
+                    "romaji": "juujihanniokimashita。",
+                    "translation": "I woke up at 10:30.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
+                    "next_turn_id": "t3",
                     "feedback": "Natural past routine reply.",
-                    "branch_label": "Half past"
+                    "branch_label": "10:30"
                   },
                   {
                     "id": "o3",
-                    "text": "九時に起きます。",
-                    "kana": "くじにおきます。",
-                    "romaji": "kujiniokimasu。",
-                    "translation": "Uses non-past.",
+                    "text": "九時で起きました。",
+                    "kana": "くじでおきました。",
+                    "romaji": "kujideokimashita。",
+                    "translation": "Uses で instead of に.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use past tense 起きました for yesterday."
+                    "feedback": "Clock times always take に."
                   }
                 ]
               },
-              "t2_casual": {
+              "t3": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "映画や音楽は？",
-                    "kana": "えいがやおんがくは？",
-                    "romaji": "eigayaongakuha？",
-                    "translation": "What about movies or music?"
+                    "text": "朝、何を食べましたか。",
+                    "kana": "あさ、なにをたべましたか。",
+                    "romaji": "asa、naniotabemashitaka。",
+                    "translation": "What did you eat in the morning?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you listened to music and read books:",
+                "prompt": "Answer with past 食べました (or didn't eat):",
                 "options": [
                   {
                     "id": "o1",
+                    "text": "パンと果物を食べました。",
+                    "kana": "ぱんとくだものをたべました。",
+                    "romaji": "pantokudamonootabemashita。",
+                    "translation": "I ate bread and fruit.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Exhaustive と + past 食べました.",
+                    "branch_label": "Bread & fruit"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "何も食べませんでした。",
+                    "kana": "なにもたべませんでした。",
+                    "romaji": "nanimotabemasendeshita。",
+                    "translation": "I didn't eat anything.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "何も + past negative ませんでした!",
+                    "branch_label": "Skipped"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "何も食べました。",
+                    "kana": "なにもたべました。",
+                    "romaji": "nanimotabemashita。",
+                    "translation": "何も requires a negative verb.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always pair 何も with negative 食べませんでした."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "午前中、何をしましたか。",
+                    "kana": "ごぜんなか、なにをしましたか。",
+                    "romaji": "gozennaka、nanioshimashitaka。",
+                    "translation": "What did you do during the morning?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "九時から十二時まで働きました。",
+                    "kana": "くじからじゅうにじまではたらきました。",
+                    "romaji": "kujikarajuunijimadehatarakimashita。",
+                    "translation": "I worked from 9:00 to 12:00.",
+                    "quality": "correct",
+                    "next_turn_id": "t5a",
+                    "feedback": "Clean から〜まで span with past 働きました.",
+                    "branch_label": "Worked"
+                  },
+                  {
+                    "id": "o2",
                     "text": "音楽を聞きました。本も読みました。",
                     "kana": "おんがくをききました。ほんもよみました。",
                     "romaji": "ongakuokikimashita。honmoyomimashita。",
                     "translation": "I listened to music. I read books too.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean past verbs with additive も.",
-                    "branch_label": "Two activities"
-                  },
-                  {
-                    "id": "o2",
-                    "text": "映画は見ませんでした。音楽を聞きました。",
-                    "kana": "えいがはみませんでした。おんがくをききました。",
-                    "romaji": "eigahamimasendeshita。ongakuokikimashita。",
-                    "translation": "I didn't watch a movie. I listened to music.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Uses は + ませんでした nicely.",
-                    "branch_label": "Contrast"
+                    "next_turn_id": "t5b",
+                    "feedback": "Natural past verbs joined with も.",
+                    "branch_label": "Relaxed"
                   },
                   {
                     "id": "o3",
-                    "text": "音楽を聞きません。",
-                    "kana": "おんがくをききません。",
-                    "romaji": "ongakuokikimasen。",
+                    "text": "九時から十二時まで働きます。",
+                    "kana": "くじからじゅうにじまではたらきます。",
+                    "romaji": "kujikarajuunijimadehatarakimasu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use past 働きました for yesterday."
+                  }
+                ]
+              },
+              "t5a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "メールもたくさん書きましたか。",
+                    "kana": "めーるもたくさんかきましたか。",
+                    "romaji": "meーrumotakusankakimashitaka。",
+                    "translation": "Did you write lots of emails too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with past 書きました or 書きませんでした:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、メールをたくさん書きました。",
+                    "kana": "はい、めーるをたくさんかきました。",
+                    "romaji": "hai、meーruotakusankakimashita。",
+                    "translation": "Yes, I wrote lots of emails.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean past verb 書きました.",
+                    "branch_label": "Lots of email"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、三つだけ書きました。",
+                    "kana": "いいえ、みっつだけかきました。",
+                    "romaji": "iie、mittsudakekakimashita。",
+                    "translation": "No, I only wrote three.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Combines native counter + だけ + past verb.",
+                    "branch_label": "Only three"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、メールを書きます。",
+                    "kana": "はい、めーるをかきます。",
+                    "romaji": "hai、meーruokakimasu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep past tense: 書きました."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！何時間本を読みましたか。",
+                    "kana": "いいですね！なんじかんほんをよみましたか。",
+                    "romaji": "iidesune！nanjikanhonoyomimashitaka。",
+                    "translation": "Nice! How many hours did you read?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give a duration with NO に:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "二時間読みました。",
+                    "kana": "にじかんよみました。",
+                    "romaji": "nijikanyomimashita。",
+                    "translation": "I read for two hours.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Bare duration takes zero に.",
+                    "branch_label": "2 hours"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一時間だけ読みました。",
+                    "kana": "いちじかんだけよみました。",
+                    "romaji": "ichijikandakeyomimashita。",
+                    "translation": "I read for only one hour.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Duration + だけ with no に.",
+                    "branch_label": "1 hour only"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "二時間に読みました。",
+                    "kana": "にじかんによみました。",
+                    "romaji": "nijikanniyomimashita。",
+                    "translation": "Adds に after duration.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never add に after a duration like 二時間."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "昼ごはんはどこで食べましたか。",
+                    "kana": "ひるごはんはどこでたべましたか。",
+                    "romaji": "hirugohanhadokodetabemashitaka。",
+                    "translation": "Where did you eat lunch?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using action location で + past verb:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅の近くのレストランで食べました。",
+                    "kana": "えきのちかくのれすとらんでたべました。",
+                    "romaji": "ekinochikakunoresutorandetabemashita。",
+                    "translation": "I ate at a restaurant near the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Action site で + past 食べました.",
+                    "branch_label": "Restaurant"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "家で食べました。",
+                    "kana": "いえでたべました。",
+                    "romaji": "iedetabemashita。",
+                    "translation": "I ate at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Simple and natural past reply.",
+                    "branch_label": "At home"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "家に食べました。",
+                    "kana": "いえにたべました。",
+                    "romaji": "ienitabemashita。",
+                    "translation": "Uses に instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Eating is an action, so the place takes で."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "午後は誰かに会いましたか。",
+                    "kana": "ごごはだれかにあいましたか。",
+                    "romaji": "gogohadarekaniaimashitaka。",
+                    "translation": "Did you meet anyone in the afternoon?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you met someone OR met nobody:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、友達に会いました。",
+                    "kana": "はい、ともだちにあいました。",
+                    "romaji": "hai、tomodachiniaimashita。",
+                    "translation": "Yes, I met a friend.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "会います takes に for the person met.",
+                    "branch_label": "Met friend"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、誰にも会いませんでした。",
+                    "kana": "いいえ、だれにもあいませんでした。",
+                    "romaji": "iie、darenimoaimasendeshita。",
+                    "translation": "No, I didn't meet anyone.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "誰にも + past negative ませんでした!",
+                    "branch_label": "Nobody"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、友達を会いました。",
+                    "kana": "はい、ともだちをあいました。",
+                    "romaji": "hai、tomodachioaimashita。",
+                    "translation": "Uses を instead of に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "会う always takes に, never を."
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "友達とカフェへ行きましたか。",
+                    "kana": "ともだちとかふぇへいきましたか。",
+                    "romaji": "tomodachitokafueheikimashitaka。",
+                    "translation": "Did you go to a cafe with your friend?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm yes or no in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、カフェでコーヒーを飲みました。",
+                    "kana": "はい、かふぇでこーひーをのみました。",
+                    "romaji": "hai、kafuedekoーhiーonomimashita。",
+                    "translation": "Yes, we drank coffee at a cafe.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Location で + past 飲みました.",
+                    "branch_label": "Cafe coffee"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、カフェへは行きませんでした。",
+                    "kana": "いいえ、かふぇへはいきませんでした。",
+                    "romaji": "iie、kafuehehaikimasendeshita。",
+                    "translation": "No, we didn't go to a cafe.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean past negative 行きませんでした.",
+                    "branch_label": "Didn't go"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、カフェでコーヒーを飲みます。",
+                    "kana": "はい、かふぇでこーひーをのみます。",
+                    "romaji": "hai、kafuedekoーhiーonomimasu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep yesterday in past tense: 飲みました."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "午後は映画を見ましたか。",
+                    "kana": "ごごはえいがをみましたか。",
+                    "romaji": "gogohaeigaomimashitaka。",
+                    "translation": "Did you watch a movie in the afternoon?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer yes or no in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、見ませんでした。音楽を聞きました。",
+                    "kana": "いいえ、みませんでした。おんがくをききました。",
+                    "romaji": "iie、mimasendeshita。ongakuokikimashita。",
+                    "translation": "No, I didn't watch one. I listened to music.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Great pair of ませんでした and ました.",
+                    "branch_label": "Music instead"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、映画を一つ見ました。",
+                    "kana": "はい、えいがをひとつみました。",
+                    "romaji": "hai、eigaohitotsumimashita。",
+                    "translation": "Yes, I watched one movie.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean past affirmative 見ました.",
+                    "branch_label": "Watched one"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、映画を見ます。",
+                    "kana": "いいえ、えいがをみます。",
+                    "romaji": "iie、eigaomimasu。",
+                    "translation": "Contradicts いいえ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use past negative 見ませんでした."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "昨日の晩は雨でしたか。",
+                    "kana": "きのうのばんはあめでしたか。",
+                    "romaji": "kinounobanhaamedeshitaka。",
+                    "translation": "Was it raining last night?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using past copula でした / ではありませんでした:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、雨ではありませんでした。",
+                    "kana": "いいえ、あめではありませんでした。",
+                    "romaji": "iie、amedehaarimasendeshita。",
+                    "translation": "No, it wasn't rainy.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Exact polite past negative copula.",
+                    "branch_label": "Clear night"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、雨でした。",
+                    "kana": "はい、あめでした。",
+                    "romaji": "hai、amedeshita。",
+                    "translation": "Yes, it was rainy.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Exact past copula でした.",
+                    "branch_label": "Rainy night"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、雨じゃありません。",
+                    "kana": "いいえ、あめじゃありません。",
+                    "romaji": "iie、amejaarimasen。",
                     "translation": "Non-past negative.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Keep the recap in past tense."
+                    "feedback": "Use じゃありませんでした or ではありませんでした."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "何時に家へ帰りましたか。／寝ましたか。",
+                    "kana": "なんじにいえへかえりましたか。／ねましたか。",
+                    "romaji": "nanjiniiehekaerimashitaka。 / nemashitaka。",
+                    "translation": "What time did you go to sleep?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give your bedtime with clock time に + past 寝ました:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "十一時に寝ました。",
+                    "kana": "じゅういちじにねました。",
+                    "romaji": "juuichijininemashita。",
+                    "translation": "I went to sleep at 11:00.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Clock time に + past 寝ました.",
+                    "branch_label": "11:00"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "十時半に寝ました。",
+                    "kana": "じゅうじはんにねました。",
+                    "romaji": "juujihanninemashita。",
+                    "translation": "I went to sleep at 10:30.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "Natural evening past reply.",
+                    "branch_label": "10:30"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "十一時で寝ました。",
+                    "kana": "じゅういちじでねました。",
+                    "romaji": "juuichijidenemashita。",
+                    "translation": "Uses で instead of に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Clock times always take に."
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今日は休みですか。仕事ですか。",
+                    "kana": "きょうはやすみですか。しごとですか。",
+                    "romaji": "kyouhayasumidesuka。shigotodesuka。",
+                    "translation": "Is today a day off or work?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Shift cleanly back to non-past for today:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "今日は仕事です。",
+                    "kana": "きょうはしごとです。",
+                    "romaji": "kyouhashigotodesu。",
+                    "translation": "Today is work.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Zero に after 今日 + present です.",
+                    "branch_label": "Work today"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "今日は休みです。",
+                    "kana": "きょうはやすみです。",
+                    "romaji": "kyouhayasumidesu。",
+                    "translation": "Today is a day off.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Zero に after 今日 + present です.",
+                    "branch_label": "Off today"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "今日は仕事でした。",
+                    "kana": "きょうはしごとでした。",
+                    "romaji": "kyouhashigotodeshita。",
+                    "translation": "Uses past tense for today.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use present です for today's status."
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "十時半！明日は何時に起きますか。",
+                    "kana": "じゅうじはん！あしたはなんじにおきますか。",
+                    "romaji": "juujihan！ashitahananjiniokimasuka。",
+                    "translation": "10:30! What time will you wake up tomorrow?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Use non-past 起きます with zero に on 明日:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "明日、七時に起きます。",
+                    "kana": "あした、しちじにおきます。",
+                    "romaji": "ashita、shichijiniokimasu。",
+                    "translation": "I'll wake up at 7:00 tomorrow.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Zero に after 明日; clock time takes に.",
+                    "branch_label": "7:00 AM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "明日、八時に起きます。",
+                    "kana": "あした、はちじにおきます。",
+                    "romaji": "ashita、hachijiniokimasu。",
+                    "translation": "I'll wake up at 8:00 tomorrow.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean future routine reply.",
+                    "branch_label": "8:00 AM"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "明日に七時に起きました。",
+                    "kana": "あかにちにしちじにおきました。",
+                    "romaji": "akanichinishichijiniokimashita。",
+                    "translation": "Wrong に and past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 明日 and use non-past 起きます."
                   }
                 ]
               },
@@ -833,33 +3131,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、いいですね！",
-                    "kana": "ああ、いいですね！",
-                    "romaji": "aa、iidesune！",
-                    "translation": "Oh, sounds great!"
+                    "text": "わかりました。ありがとうございます！",
+                    "kana": "わかりました。ありがとうございます！",
+                    "romaji": "wakarimashita。arigatougozaimasu！",
+                    "translation": "Got it. Thanks!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You nailed past copula でした / ではありませんでした!"
+                "end_summary": "Clean recap contrasting yesterday's past tense with today's present schedule!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "いいですね！ありがとうございます。",
+                    "kana": "いいですね！ありがとうございます。",
+                    "romaji": "iidesune！arigatougozaimasu。",
+                    "translation": "Nice! Thanks!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Relaxing day-off chat!"
+                "end_summary": "Past copula でした / ではありませんでした and daily verbs mastered!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Emma checks if you worked yesterday.",
+          "grammar_explanation": "Emma checks in on whether yesterday was a workday or a day off and recaps your whole day.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -872,7 +3170,7 @@
     {
       "lesson_id": "LES-N5-40-L5",
       "lesson_number": 5,
-      "title": "Weekend Recap",
+      "title": "Weekend Trip Recap",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -881,11 +3179,11 @@
         {
           "screen_id": "SCR-N5-40-L5-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Weekend Recap",
+          "prompt": "Weekend Trip Recap",
           "conversation_chat": {
             "chat_id": "CHAT-N5-40-05",
-            "topic": "Weekend Recap",
-            "scenario": "John asks what you did over the weekend.",
+            "topic": "Weekend Trip Recap",
+            "scenario": "John texts asking for a full recap of your weekend trip from Saturday morning through Sunday night.",
             "partner_name": "John",
             "partner_avatar": "J",
             "partner_role": "Friend",
@@ -895,140 +3193,711 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "土曜日に何をしましたか。",
-                    "kana": "どようびになにをしましたか。",
-                    "romaji": "doyoubininanioshimashitaka。",
-                    "translation": "What did you do on Saturday?"
+                    "text": "こんにちは！週末はどこへ行きましたか。",
+                    "kana": "こんにちは！しゅうまつはどこへいきましたか。",
+                    "romaji": "konnichiha！shuumatsuhadokoheikimashitaka。",
+                    "translation": "Hi! Where did you go this weekend?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you went to Tokyo (or stayed home and studied):",
+                "prompt": "Tell John you went to Kyoto or Osaka (past 行きました!):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "友達と東京へ行きました。",
-                    "kana": "ともだちととうきょうへいきました。",
-                    "romaji": "tomodachitotoukyouheikimashita。",
-                    "translation": "I went to Tokyo with a friend.",
+                    "text": "京都へ行きました。",
+                    "kana": "きょうとへいきました。",
+                    "romaji": "kyoutoheikimashita。",
+                    "translation": "I went to Kyoto.",
                     "quality": "correct",
-                    "next_turn_id": "t2_tokyo",
-                    "feedback": "Pairs companion と, へ, and past 行きました.",
-                    "branch_label": "Trip"
+                    "next_turn_id": "t2a",
+                    "feedback": "Motion vector へ + past 行きました.",
+                    "branch_label": "Kyoto"
                   },
                   {
                     "id": "o2",
-                    "text": "家で勉強しました。",
-                    "kana": "いえでべんきょうしました。",
-                    "romaji": "iedebenkyoushimashita。",
-                    "translation": "I studied at home.",
+                    "text": "大阪へ行きました。",
+                    "kana": "おおさかへいきました。",
+                    "romaji": "oosakaheikimashita。",
+                    "translation": "I went to Osaka.",
                     "quality": "correct",
-                    "next_turn_id": "t2_study",
-                    "feedback": "Action site で + past 勉強しました.",
-                    "branch_label": "Study"
+                    "next_turn_id": "t2b",
+                    "feedback": "Motion vector へ + past 行きました.",
+                    "branch_label": "Osaka"
                   },
                   {
                     "id": "o3",
-                    "text": "東京へ行きません。",
-                    "kana": "とうきょうへいきません。",
-                    "romaji": "toukyouheikimasen。",
-                    "translation": "Non-past negative.",
-                    "quality": "wrong",
-                    "next_turn_id": null,
-                    "feedback": "Tell what you DID in past tense 〜ました."
-                  }
-                ]
-              },
-              "t2_tokyo": {
-                "messages": [
-                  {
-                    "sender": "partner",
-                    "text": "いいですね！何を食べましたか。",
-                    "kana": "いいですね！なにをたべましたか。",
-                    "romaji": "iidesune！naniotabemashitaka。",
-                    "translation": "Nice! What did you eat?"
-                  }
-                ],
-                "is_end": false,
-                "prompt": "Say you ate sushi/fish, fruit, etc. using や:",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "魚や果物などを食べました。",
-                    "kana": "さかなやくだものなどをたべました。",
-                    "romaji": "sakanayakudamononadootabemashita。",
-                    "translation": "I ate fish, fruit, and so on.",
-                    "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Non-exhaustive past list.",
-                    "branch_label": "With や〜など"
-                  },
-                  {
-                    "id": "o2",
-                    "text": "レストランで肉を食べました。",
-                    "kana": "れすとらんでにくをたべました。",
-                    "romaji": "resutorandenikuotabemashita。",
-                    "translation": "I ate meat at a restaurant.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean location で + object を.",
-                    "branch_label": "Specific meal"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "魚や果物を食べます。",
-                    "kana": "さかなやくだものをたべます。",
-                    "romaji": "sakanayakudamonootabemasu。",
+                    "text": "京都へ行きます。",
+                    "kana": "きょうとへいきます。",
+                    "romaji": "kyoutoheikimasu。",
                     "translation": "Non-past tense.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 食べました for last Saturday."
+                    "feedback": "Use past tense 行きました for last weekend."
                   }
                 ]
               },
-              "t2_study": {
+              "t2a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "日曜日は勉強しましたか。",
-                    "kana": "にちようびはべんきょうしましたか。",
-                    "romaji": "nichiyoubihabenkyoushimashitaka。",
-                    "translation": "Did you study on Sunday?"
+                    "text": "京都！いいですね。誰と行きましたか。",
+                    "kana": "きょうと！いいですね。だれといきましたか。",
+                    "romaji": "kyouto！iidesune。daretoikimashitaka。",
+                    "translation": "Kyoto! Nice. Who did you go with?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — you didn't study on Sunday:",
+                "prompt": "Answer with companion particle と or 一人で:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、しませんでした。",
-                    "kana": "いいえ、しませんでした。",
-                    "romaji": "iie、shimasendeshita。",
-                    "translation": "No, I didn't.",
+                    "text": "家族と行きました。",
+                    "kana": "かぞくといきました。",
+                    "romaji": "kazokutoikimashita。",
+                    "translation": "I went with my family.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean past negative of します.",
-                    "branch_label": "Short negative"
+                    "next_turn_id": "t3",
+                    "feedback": "Companion と + past 行きました.",
+                    "branch_label": "Family"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、日曜日は勉強しませんでした。",
-                    "kana": "いいえ、にちようびはべんきょうしませんでした。",
-                    "romaji": "iie、nichiyoubihabenkyoushimasendeshita。",
-                    "translation": "No, I didn't study on Sunday.",
+                    "text": "友達と行きました。",
+                    "kana": "ともだちといきました。",
+                    "romaji": "tomodachitoikimashita。",
+                    "translation": "I went with a friend.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Uses は for contrast + ませんでした.",
-                    "branch_label": "Full sentence"
+                    "next_turn_id": "t3",
+                    "feedback": "Companion と + past 行きました.",
+                    "branch_label": "Friend"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、勉強します。",
-                    "kana": "いいえ、べんきょうします。",
-                    "romaji": "iie、benkyoushimasu。",
+                    "text": "一人と行きました。",
+                    "kana": "ひとりといきました。",
+                    "romaji": "hitoritoikimashita。",
+                    "translation": "Uses と with 一人.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say 一人で (alone), never 一人と."
+                  }
+                ]
+              },
+              "t2b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "大阪！いいですね。誰と行きましたか。",
+                    "kana": "おおさか！いいですね。だれといきましたか。",
+                    "romaji": "oosaka！iidesune。daretoikimashitaka。",
+                    "translation": "Osaka! Nice. Who did you go with?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with と or 一人で:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "友達と二人で行きました。",
+                    "kana": "ともだちとふたりでいきました。",
+                    "romaji": "tomodachitofutarideikimashita。",
+                    "translation": "I went with a friend — two of us.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Great combo of と and 二人で!",
+                    "branch_label": "Two friends"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一人で行きました。",
+                    "kana": "ひとりでいきました。",
+                    "romaji": "hitorideikimashita。",
+                    "translation": "I went alone.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Natural use of 一人で.",
+                    "branch_label": "Alone"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "友達に行きました。",
+                    "kana": "ともだちにいきました。",
+                    "romaji": "tomodachiniikimashita。",
+                    "translation": "Uses に instead of と.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use と (not に) for who you go with."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "土曜日の朝、何時に行きましたか。",
+                    "kana": "どようびのあさ、なんじにいきましたか。",
+                    "romaji": "doyoubinoasa、nanjiniikimashitaka。",
+                    "translation": "Saturday morning, what time did you go?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give a departure time and transport method:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午前八時に電車で行きました。",
+                    "kana": "ごぜんはちじにでんしゃでいきました。",
+                    "romaji": "gozenhachijinidenshadeikimashita。",
+                    "translation": "I went by train at 8:00 AM.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean clock に + vehicle で + past 行きました.",
+                    "branch_label": "Train 8 AM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "九時にバスで行きました。",
+                    "kana": "くじにばすでいきました。",
+                    "romaji": "kujinibasudeikimashita。",
+                    "translation": "I went by bus at 9:00.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Combines clock に and bus で.",
+                    "branch_label": "Bus 9 AM"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午前八時で電車に行きました。",
+                    "kana": "ごぜんはちじででんしゃにいきました。",
+                    "romaji": "gozenhachijidedenshaniikimashita。",
+                    "translation": "Swapped に and で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Clock time takes に; vehicles take で."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "土曜日の天気はどうでしたか。",
+                    "kana": "どようびのてんきはどうでしたか。",
+                    "romaji": "doyoubinotenkihadoudeshitaka。",
+                    "translation": "How was the weather on Saturday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using past copula でした / ではありませんでした:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はれでした。",
+                    "kana": "はれでした。",
+                    "romaji": "haredeshita。",
+                    "translation": "It was sunny.",
+                    "quality": "correct",
+                    "next_turn_id": "t5a",
+                    "feedback": "Past affirmative copula でした.",
+                    "branch_label": "Sunny"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "曇りでした。でも雨ではありませんでした。",
+                    "kana": "くもりでした。でもあめではありませんでした。",
+                    "romaji": "kumorideshita。demoamedehaarimasendeshita。",
+                    "translation": "It was cloudy. But it wasn't rainy.",
+                    "quality": "correct",
+                    "next_turn_id": "t5b",
+                    "feedback": "Smooth contrast of でした and ではありませんでした.",
+                    "branch_label": "Cloudy/dry"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "晴れです。",
+                    "kana": "はれです。",
+                    "romaji": "haredesu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use でした for Saturday's weather."
+                  }
+                ]
+              },
+              "t5a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はれでしたか！写真をたくさん撮りましたか。",
+                    "kana": "はれでしたか！しゃしんをたくさんとりましたか。",
+                    "romaji": "haredeshitaka！shashinotakusantorimashitaka。",
+                    "translation": "Sunny! Did you take lots of photos?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with 枚 + past 撮りました:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、三十枚くらい撮りました。",
+                    "kana": "はい、さんじゅうまいくらいとりました。",
+                    "romaji": "hai、sanjuumaikuraitorimashita。",
+                    "translation": "Yes, I took about 30 photos.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Flat photos take the counter 枚.",
+                    "branch_label": "30 photos"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、たくさん撮りました。",
+                    "kana": "はい、たくさんとりました。",
+                    "romaji": "hai、takusantorimashita。",
+                    "translation": "Yes, I took a lot.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Natural past reply.",
+                    "branch_label": "Lots"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、三十冊撮りました。",
+                    "kana": "はい、さんじゅっさつとりました。",
+                    "romaji": "hai、sanjussatsutorimashita。",
+                    "translation": "Uses 冊 for photos.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 枚 for photos, not 冊."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "雨ではありませんでしたか。よかったですね。",
+                    "kana": "あめではありませんでしたか。よかったですね。",
+                    "romaji": "amedehaarimasendeshitaka。yokattadesune。",
+                    "translation": "Not rainy! Nice."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "写真も撮りましたか。",
+                    "kana": "しゃしんもとりましたか。",
+                    "romaji": "shashinmotorimashitaka。",
+                    "translation": "Did you take photos too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer yes or no in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、少し撮りました。",
+                    "kana": "はい、すこしとりました。",
+                    "romaji": "hai、sukoshitorimashita。",
+                    "translation": "Yes, I took a few.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Past affirmative 撮りました.",
+                    "branch_label": "A few"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、撮りませんでした。",
+                    "kana": "いいえ、とりませんでした。",
+                    "romaji": "iie、torimasendeshita。",
+                    "translation": "No, I didn't take any.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean past negative 撮りませんでした.",
+                    "branch_label": "None"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、撮ります。",
+                    "kana": "いいえ、とります。",
+                    "romaji": "iie、torimasu。",
                     "translation": "Contradicts いいえ.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use past negative 勉強しませんでした."
+                    "feedback": "Use past negative 撮りませんでした."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "土曜日の昼は何を食べましたか。",
+                    "kana": "どようびのひるはなにをたべましたか。",
+                    "romaji": "doyoubinohiruhananiotabemashitaka。",
+                    "translation": "What did you eat for lunch on Saturday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Use や〜など (partial) or と (exhaustive):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "魚や野菜などを食べました。",
+                    "kana": "さかなややさいなどをたべました。",
+                    "romaji": "sakanayayasainadootabemashita。",
+                    "translation": "I ate fish, vegetables, and so on.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Non-exhaustive example list with や〜など.",
+                    "branch_label": "Partial や〜など"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ラーメンを食べました。",
+                    "kana": "らーめんをたべました。",
+                    "romaji": "raーmenotabemashita。",
+                    "translation": "I ate ramen.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clear past object + verb.",
+                    "branch_label": "Ramen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "魚や野菜を食べます。",
+                    "kana": "さかなややさいをたべます。",
+                    "romaji": "sakanayayasaiotabemasu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep Saturday in past tense: 食べました."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ホテルはどこでしたか。",
+                    "kana": "ほてるはどこでしたか。",
+                    "romaji": "hoteruhadokodeshitaka。",
+                    "translation": "Where was your hotel?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe the hotel location with past copula でした:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅の近くでした。",
+                    "kana": "えきのちかくでした。",
+                    "romaji": "ekinochikakudeshita。",
+                    "translation": "It was near the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "Spatial noun 近く + past copula でした.",
+                    "branch_label": "Near station"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "公園の前でした。",
+                    "kana": "こうえんのまえでした。",
+                    "romaji": "kouennomaedeshita。",
+                    "translation": "It was in front of the park.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "Spatial noun 前 + past copula でした.",
+                    "branch_label": "By park"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "駅の近くです。",
+                    "kana": "えきのちかくです。",
+                    "romaji": "ekinochikakudesu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Match the past question でしたか with でした."
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "駅の近く！一晩いくらでしたか。",
+                    "kana": "えきのちかく！いちばんいくらでしたか。",
+                    "romaji": "ekinochikaku！ichibanikuradeshitaka。",
+                    "translation": "Near the station! How much was one night?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say the price with 万/千 and でした:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "一万円でした。",
+                    "kana": "いちまんえんでした。",
+                    "romaji": "ichimanendeshita。",
+                    "translation": "It was 10,000 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Note Japanese uses 一万 (not 万 alone) + でした.",
+                    "branch_label": "10,000 yen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "八千円でした。",
+                    "kana": "はっせんえんでした。",
+                    "romaji": "hassenendeshita。",
+                    "translation": "It was 8,000 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean price + past copula.",
+                    "branch_label": "8,000 yen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "千円でした。",
+                    "kana": "せんえんでした。",
+                    "romaji": "senendeshita。",
+                    "translation": "Says 1,000 yen.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Check scale: 千 is 1,000; 万 is 10,000."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "公園の前、いいですね！ホテルで何時に寝ましたか。",
+                    "kana": "こうえんのまえ、いいですね！ほてるでなんじにねましたか。",
+                    "romaji": "kouennomae、iidesune！hoterudenanjininemashitaka。",
+                    "translation": "In front of the park, nice! What time did you sleep?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give your bedtime with clock time に + 寝ました:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "十一時に寝ました。",
+                    "kana": "じゅういちじにねました。",
+                    "romaji": "juuichijininemashita。",
+                    "translation": "I slept at 11:00.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Specific clock time takes に.",
+                    "branch_label": "11:00"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "十時半に寝ました。",
+                    "kana": "じゅうじはんにねました。",
+                    "romaji": "juujihanninemashita。",
+                    "translation": "I slept at 10:30.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean past verb 寝ました.",
+                    "branch_label": "10:30"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "十一時で寝ました。",
+                    "kana": "じゅういちじでねました。",
+                    "romaji": "juuichijidenemashita。",
+                    "translation": "Uses で instead of に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Clock times always take に."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "日曜日の朝ごはんは何でしたか。",
+                    "kana": "にちようびのあさごはんはなんでしたか。",
+                    "romaji": "nichiyoubinoasagohanhanandeshitaka。",
+                    "translation": "What was breakfast on Sunday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with と (complete) or や〜など (partial):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "パンとコーヒーでした。",
+                    "kana": "ぱんとこーひーでした。",
+                    "romaji": "pantokoーhiーdeshita。",
+                    "translation": "It was bread and coffee.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Exact list with と + past copula でした.",
+                    "branch_label": "Exhaustive と"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "果物やパンなどでした。",
+                    "kana": "くだものやぱんなどでした。",
+                    "romaji": "kudamonoyapannadodeshita。",
+                    "translation": "It was fruit, bread, and so on.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Non-exhaustive list + でした.",
+                    "branch_label": "Partial や〜など"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "パンとコーヒーです。",
+                    "kana": "ぱんとこーひーです。",
+                    "romaji": "pantokoーhiーdesu。",
+                    "translation": "Non-past copula.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use past copula でした for Sunday morning."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "日曜日にデパートで何か買いましたか。",
+                    "kana": "にちようびにでぱーとでなにかかいましたか。",
+                    "romaji": "nichiyoubinidepaーtodenanikakaimashitaka。",
+                    "translation": "Did you buy anything at the department store on Sunday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say what you bought (with counter!) or that you bought nothing:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "シャツを二枚買いました。",
+                    "kana": "しゃつをにまいかいました。",
+                    "romaji": "shatsuonimaikaimashita。",
+                    "translation": "I bought two shirts.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Flat garments take 枚 + past 買いました.",
+                    "branch_label": "Bought shirts"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、何も買いませんでした。",
+                    "kana": "いいえ、なにもかいませんでした。",
+                    "romaji": "iie、nanimokaimasendeshita。",
+                    "translation": "No, I didn't buy anything.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "何も + past negative ませんでした!",
+                    "branch_label": "Nothing"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "シャツを二冊買いました。",
+                    "kana": "しゃつをにさつかいました。",
+                    "romaji": "shatsuonisatsukaimashita。",
+                    "translation": "Uses 冊 for shirts.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Shirts take 枚, never 冊."
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "シャツ、いいですね！何時に家へ帰りましたか。",
+                    "kana": "しゃつ、いいですね！なんじにいえへかえりましたか。",
+                    "romaji": "shatsu、iidesune！nanjiniiehekaerimashitaka。",
+                    "translation": "Shirts, nice! What time did you get home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give your Sunday return time in past tense:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後七時に帰りました。",
+                    "kana": "ごごしちじにかえりました。",
+                    "romaji": "gogoshichijinikaerimashita。",
+                    "translation": "I returned home at 7:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Specific clock time に + past 帰りました.",
+                    "branch_label": "7:00 PM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "夜の九時に帰りました。",
+                    "kana": "よるのくじにかえりました。",
+                    "romaji": "yorunokujinikaerimashita。",
+                    "translation": "I returned home at 9:00 at night.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Natural evening past reply.",
+                    "branch_label": "9:00 PM"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午後七時に帰ります。",
+                    "kana": "ごごしちじにかえります。",
+                    "romaji": "gogoshichijinikaerimasu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use past 帰りました for Sunday night."
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ゆっくりしたんですね！何時に家へ帰りましたか。",
+                    "kana": "ゆっくりしたんですね！なんじにいえへかえりましたか。",
+                    "romaji": "yukkurishitandesune！nanjiniiehekaerimashitaka。",
+                    "translation": "You took it easy! What time did you get home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give your return time with clock に + past 帰りました:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後六時に帰りました。",
+                    "kana": "ごごろくじにかえりました。",
+                    "romaji": "gogorokujinikaerimashita。",
+                    "translation": "I returned home at 6:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clock time に + past 帰りました.",
+                    "branch_label": "6:00 PM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午後八時ごろ帰りました。",
+                    "kana": "ごごはちじごろかえりました。",
+                    "romaji": "gogohachijigorokaerimashita。",
+                    "translation": "I returned home around 8:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "ごろ naturally expresses approximate time.",
+                    "branch_label": "Around 8 PM"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午後六時で帰りました。",
+                    "kana": "ごごろくじでかえりました。",
+                    "romaji": "gogorokujidekaerimashita。",
+                    "translation": "Uses で instead of に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always use に with clock times."
                   }
                 ]
               },
@@ -1036,33 +3905,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、いいですね！ありがとうございます。",
-                    "kana": "ああ、いいですね！ありがとうございます。",
-                    "romaji": "aa、iidesune！arigatougozaimasu。",
-                    "translation": "Oh, nice! Thanks!"
+                    "text": "いい旅行でしたね！ありがとうございます。",
+                    "kana": "いいりょこうでしたね！ありがとうございます。",
+                    "romaji": "iiryokoudeshitane！arigatougozaimasu。",
+                    "translation": "What a nice trip! Thanks!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You handled the full Batch 08 past-tense toolkit!"
+                "end_summary": "Full weekend trip recap mastered — 〜ました, 〜ませんでした, でした, と vs や〜など!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました。",
-                    "kana": "わかりました。",
-                    "romaji": "wakarimashita。",
-                    "translation": "Got it."
+                    "text": "またこんど、写真をみます！ありがとうございます。",
+                    "kana": "またこんど、しゃしんをみます！ありがとうございます。",
+                    "romaji": "matakondo、shashinomimasu！arigatougozaimasu。",
+                    "translation": "I'll check the photos next time! Thanks!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Solid weekend recap!"
+                "end_summary": "Batch 08 complete — natural weekend storytelling across all past forms!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "John asks what you did over the weekend.",
+          "grammar_explanation": "John texts asking for a full recap of your weekend trip from Saturday morning through Sunday night.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {

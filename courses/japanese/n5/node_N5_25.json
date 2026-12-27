@@ -60,7 +60,7 @@
     {
       "lesson_id": "LES-N5-25-L1",
       "lesson_number": 1,
-      "title": "How Do You Get to School?",
+      "title": "Morning Commute Route to University",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -69,13 +69,13 @@
         {
           "screen_id": "SCR-N5-25-L1-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "How Do You Get to School?",
+          "prompt": "Morning Commute Route to University",
           "conversation_chat": {
             "chat_id": "CHAT-N5-25-01",
-            "topic": "How Do You Get to School?",
-            "scenario": "Maria asks how you commute to university.",
-            "partner_name": "Maria",
-            "partner_avatar": "M",
+            "topic": "Morning Commute Route to University",
+            "scenario": "Your classmate Ken asks how you get from home to the university every morning and how long the route takes.",
+            "partner_name": "Ken",
+            "partner_avatar": "K",
             "partner_role": "Classmate",
             "start_turn_id": "t1",
             "turns": {
@@ -83,46 +83,46 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "何で大学へ行きますか。",
-                    "kana": "なんでだいがくへいきますか。",
-                    "romaji": "nandedaigakuheikimasuka。",
-                    "translation": "How do you go to the university?"
+                    "text": "こんにちは！いつも何で大学へ行きますか。",
+                    "kana": "こんにちは！いつもなんでだいがくへいきますか。",
+                    "romaji": "konnichiha！itsumonandedaigakuheikimasuka。",
+                    "translation": "Hello! How do you always go to the university?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Tell Maria you go by train (or walk):",
+                "prompt": "Tell Ken how you commute to university:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "電車で行きます。",
-                    "kana": "でんしゃでいきます。",
-                    "romaji": "denshadeikimasu。",
-                    "translation": "I go by train.",
+                    "text": "電車で大学へ行きます。",
+                    "kana": "でんしゃでだいがくへいきます。",
+                    "romaji": "denshadedaigakuheikimasu。",
+                    "translation": "I go to the university by train.",
                     "quality": "correct",
                     "next_turn_id": "t2_train",
-                    "feedback": "Vehicles take means particle で before 行きます.",
+                    "feedback": "Vehicle で + destination へ + 行きます.",
                     "branch_label": "By train"
                   },
                   {
                     "id": "o2",
-                    "text": "歩いて行きます。",
-                    "kana": "あるいていきます。",
-                    "romaji": "aruiteikimasu。",
-                    "translation": "I walk (go on foot).",
+                    "text": "自転車か歩いて大学へ行きます。",
+                    "kana": "じてんしゃかあるいてだいがくへいきます。",
+                    "romaji": "jitenshakaaruitedaigakuheikimasu。",
+                    "translation": "I go to the university by bicycle or on foot.",
                     "quality": "correct",
                     "next_turn_id": "t2_walk",
-                    "feedback": "Nice exception! 歩いて NEVER takes で.",
-                    "branch_label": "On foot"
+                    "feedback": "Notice 歩いて takes NO で!",
+                    "branch_label": "Bike / walk"
                   },
                   {
                     "id": "o3",
-                    "text": "歩いてで行きます。",
-                    "kana": "あるいてでいきます。",
-                    "romaji": "aruitedeikimasu。",
-                    "translation": "Double で error.",
+                    "text": "歩いてで大学へ行きます。",
+                    "kana": "あるいてでだいがくへいきます。",
+                    "romaji": "aruitededaigakuheikimasu。",
+                    "translation": "Adds で after 歩いて.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "歩いて already expresses the means — never add で after 歩いて."
+                    "feedback": "歩いて already means 'on foot' — NEVER add で after 歩いて!"
                   }
                 ]
               },
@@ -130,46 +130,44 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "家から駅までどのくらいですか。",
-                    "kana": "いえからえきまでどのくらいですか。",
-                    "romaji": "iekaraekimadedonokuraidesuka。",
-                    "translation": "How far/long is it from home to the station?"
+                    "text": "電車ですか！家から駅まで、どうやって行きますか。",
+                    "kana": "でんしゃですか！いえからえきまで、どうやっていきますか。",
+                    "romaji": "denshadesuka！iekaraekimade、douyatteikimasuka。",
+                    "translation": "By train! How do you get from your home to the station?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer that it's 10 minutes on foot from home to the station:",
+                "prompt": "Explain your first leg from home to the station:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "家から駅まで歩いて十分です。",
-                    "kana": "いえからえきまであるいてじゅうぶんです。",
-                    "romaji": "iekaraekimadearuitejuubundesu。",
-                    "translation": "It's 10 minutes on foot from home to the station.",
+                    "text": "家から駅まで歩いて行きます。",
+                    "kana": "いえからえきまであるいていきます。",
+                    "romaji": "iekaraekimadearuiteikimasu。",
+                    "translation": "I walk from home to the station.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact use of から (origin), まで (terminus), and 歩いて.",
-                    "branch_label": "Origin から〜まで"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean から〜まで span + 歩いて (no で)."
                   },
                   {
                     "id": "o2",
-                    "text": "歩いて十分です。",
-                    "kana": "あるいてじゅうぶんです。",
-                    "romaji": "aruitejuubundesu。",
-                    "translation": "Ten minutes on foot.",
+                    "text": "家から駅までバスで行きます。",
+                    "kana": "いえからえきまでばすでいきます。",
+                    "romaji": "iekaraekimadebasudeikimasu。",
+                    "translation": "I take the bus from home to the station.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean, natural commuting reply.",
-                    "branch_label": "Concise"
+                    "next_turn_id": "t3",
+                    "feedback": "Clear から〜まで origin/terminus + vehicle で."
                   },
                   {
                     "id": "o3",
-                    "text": "家まで駅から十分です。",
-                    "kana": "いえまでえきからじゅうぶんです。",
-                    "romaji": "iemadeekikarajuubundesu。",
-                    "translation": "Swapped origin and terminus.",
+                    "text": "家まで駅から歩いて行きます。",
+                    "kana": "いえまでえきからあるいていきます。",
+                    "romaji": "iemadeekikaraaruiteikimasu。",
+                    "translation": "Swapped から and まで.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 家から (from home) and 駅まで (to the station)."
+                    "feedback": "Use から on the starting point (家から) and まで on the destination (駅まで)."
                   }
                 ]
               },
@@ -177,46 +175,552 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "いいですね！家から大学まで近いですか。",
-                    "kana": "いいですね！いえからだいがくまでちかいですか。",
-                    "romaji": "iidesune！iekaradaigakumadechikaidesuka。",
-                    "translation": "Nice! Is university close from home?"
+                    "text": "自転車か歩いてですか！家は大学の近くにありますか。",
+                    "kana": "じてんしゃかあるいてですか！いえはだいがくのちかくにありますか。",
+                    "romaji": "jitenshakaaruitedesuka！iehadaigakunochikakuniarimasuka。",
+                    "translation": "By bike or on foot! Is your home near the university?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — you come with your older brother too:",
+                "prompt": "Confirm how close your home is to the university:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、兄と来ます。",
-                    "kana": "はい、あにときます。",
-                    "romaji": "hai、anitokimasu。",
-                    "translation": "Yes, I come with my older brother.",
+                    "text": "はい、家の近くに大学があります。",
+                    "kana": "はい、いえのちかくにだいがくがあります。",
+                    "romaji": "hai、ienochikakunidaigakugaarimasu。",
+                    "translation": "Yes, the university is near my home.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "と marks the companion you travel with.",
-                    "branch_label": "Accompaniment と"
+                    "next_turn_id": "t3",
+                    "feedback": "Accurate の近くに + あります."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、母と歩いて来ます。",
-                    "kana": "はい、ははとあるいてきます。",
-                    "romaji": "hai、hahatoaruitekimasu。",
-                    "translation": "Yes, I walk here with my mother.",
+                    "text": "はい、歩いて十五分かかります。",
+                    "kana": "はい、あるいてじゅうごふんかかります。",
+                    "romaji": "hai、aruitejuugofunkakarimasu。",
+                    "translation": "Yes, it takes 15 minutes on foot.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Combines companion と and 歩いて cleanly.",
-                    "branch_label": "With mom"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean 歩いて (no で) + duration + かかります."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、兄に歩きます。",
-                    "kana": "はい、あににあるきます。",
-                    "romaji": "hai、aniniarukimasu。",
-                    "translation": "Uses に instead of と.",
+                    "text": "はい、自転車に大学へ行きます。",
+                    "kana": "はい、じてんしゃにだいがくへいきます。",
+                    "romaji": "hai、jitenshanidaigakuheikimasu。",
+                    "translation": "Uses に instead of で for bicycle.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Travel companions always take と, not に."
+                    "feedback": "Means of transport take で (自転車で), not に."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。家から大学まで、どのくらいかかりますか。",
+                    "kana": "なるほど。いえからだいがくまで、どのくらいかかりますか。",
+                    "romaji": "naruhodo。iekaradaigakumade、donokuraikakarimasuka。",
+                    "translation": "I see. How long does it take from home to the university?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken the total commute time:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "三十分かかります。",
+                    "kana": "さんじゅっぷんかかります。",
+                    "romaji": "sanjuppunkakarimasu。",
+                    "translation": "It takes 30 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Natural duration + かかります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "二十分かかります。一時間はかかりません。",
+                    "kana": "にじゅっぷんかかります。いちじかんはかかりません。",
+                    "romaji": "nijuppunkakarimasu。ichijikanhakakarimasen。",
+                    "translation": "It takes 20 minutes. It doesn't take an hour.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Great contrast using かかります and negative かかりません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "三十分に行きます。",
+                    "kana": "さんじゅっぷんにいきます。",
+                    "romaji": "sanjuppunniikimasu。",
+                    "translation": "Uses 行きます instead of かかります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "To express how long a trip takes, use かかります (not 行きます)."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私は地下鉄で大学へ来ます。駅は公園の隣にあります。",
+                    "kana": "わたしはちかてつでだいがくへきます。えきはこうえんのとなりにあります。",
+                    "romaji": "watashihachikatetsudedaigakuhekimasu。ekihakouennotonariniarimasu。",
+                    "translation": "I come to the university by subway. The station is next to the park."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "あなたの駅も公園の近くですか。",
+                    "kana": "あなたのえきもこうえんのちかくですか。",
+                    "romaji": "anatanoekimokouennochikakudesuka。",
+                    "translation": "Is your station near the park too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer about your station's location:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、銀行とコンビニの間にあります。",
+                    "kana": "いいえ、ぎんこうとこんびにのあいだにあります。",
+                    "romaji": "iie、ginkoutokonbininoaidaniarimasu。",
+                    "translation": "No, it's between the bank and the convenience store.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Exact [A] と [B] の間に + あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、公園の前にあります。",
+                    "kana": "はい、こうえんのまえにあります。",
+                    "romaji": "hai、kouennomaeniarimasu。",
+                    "translation": "Yes, it's in front of the park.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean の前に + あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、公園の前であります。",
+                    "kana": "はい、こうえんのまえであります。",
+                    "romaji": "hai、kouennomaedearimasu。",
+                    "translation": "Uses で instead of に with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Static existence あります requires に, never で."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そこですか！いつも一人で行きますか。友達と行きますか。",
+                    "kana": "ああ、そこですか！いつもひとりでいきますか。ともだちといきますか。",
+                    "romaji": "aa、sokodesuka！itsumohitorideikimasuka。tomodachitoikimasuka。",
+                    "translation": "Oh, there! Do you always go alone, or with a friend?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken whether you commute alone or with someone:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "一人で行きます。",
+                    "kana": "ひとりでいきます。",
+                    "romaji": "hitorideikimasu。",
+                    "translation": "I go alone.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_alone",
+                    "feedback": "一人で expresses 'alone' with NO と!",
+                    "branch_label": "Alone"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "兄と行きます。兄も学生です。",
+                    "kana": "あにといきます。あにもがくせいです。",
+                    "romaji": "anitoikimasu。animogakuseidesu。",
+                    "translation": "I go with my older brother. My brother is a student too.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_bro",
+                    "feedback": "Accompaniment と + additive も.",
+                    "branch_label": "With brother"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "一人と行きます。",
+                    "kana": "ひとりといきます。",
+                    "romaji": "hitoritoikimasu。",
+                    "translation": "Uses と after 一人.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use で (not と) after 一人: 一人で行きます."
+                  }
+                ]
+              },
+              "t6_alone": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "一人ですか。電車の中で何をしますか。",
+                    "kana": "ひとりですか。でんしゃのなかでなにをしますか。",
+                    "romaji": "hitoridesuka。denshanonakadenanioshimasuka。",
+                    "translation": "Alone! What do you do inside the train?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken what you read or listen to during the commute:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "スマホでラジオを聞きます。本も読みます。",
+                    "kana": "すまほでらじおをききます。ほんもよみます。",
+                    "romaji": "sumahoderajiookikimasu。honmoyomimasu。",
+                    "translation": "I listen to the radio on my smartphone. I read books too.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean device で + を + 聞きます/読みます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "日本語の辞書と雑誌を見ます。",
+                    "kana": "にほんごのじしょとざっしをみます。",
+                    "romaji": "nihongonojishotozasshiomimasu。",
+                    "translation": "I look at a Japanese dictionary and magazines.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Natural と + を + 見ます."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "電車のに本を読みます。",
+                    "kana": "でんしゃのにほんをよみます。",
+                    "romaji": "denshanonihonoyomimasu。",
+                    "translation": "Uses に instead of で for action location.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Mark where an action takes place with で: 電車の中で本を読みます."
+                  }
+                ]
+              },
+              "t6_bro": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "お兄さんとですか！いいですね！お兄さんは、駅の近くで誰に会いますか。",
+                    "kana": "おにいさんとですか！いいですね！おにいさんは、えきのちかくでだれにあいますか。",
+                    "romaji": "oniisantodesuka！iidesune！oniisanha、ekinochikakudedareniaimasuka。",
+                    "translation": "With your older brother! Nice! Does he meet anyone near the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer who your brother meets at the station:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、駅で友達に会います。",
+                    "kana": "はい、えきでともだちにあいます。",
+                    "romaji": "hai、ekidetomodachiniaimasu。",
+                    "translation": "Yes, he meets a friend at the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Spot-on! Action location で + person に + 会います."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、誰にも会いません。一人で行きます。",
+                    "kana": "いいえ、だれにもあいません。ひとりでいきます。",
+                    "romaji": "iie、darenimoaimasen。hitorideikimasu。",
+                    "translation": "No, he doesn't meet anyone. He goes alone.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean 誰にも + negative + 一人で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、駅で友達を会います。",
+                    "kana": "はい、えきでともだちをあいます。",
+                    "romaji": "hai、ekidetomodachioaimasu。",
+                    "translation": "Uses を instead of に with 会います.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "会います ALWAYS takes に for the person you meet: 友達に会います."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。あめの日も自転車ですか。",
+                    "kana": "なるほど。あめのひもじてんしゃですか。",
+                    "romaji": "naruhodo。amenohimojitenshadesuka。",
+                    "translation": "I see. On rainy days, do you also use a bicycle?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Explain how you commute when it rains:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、自転車で行きません。バスで行きます。",
+                    "kana": "いいえ、じてんしゃでいきません。ばすでいきます。",
+                    "romaji": "iie、jitenshadeikimasen。basudeikimasu。",
+                    "translation": "No, I don't go by bicycle. I go by bus.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean vehicle で contrast."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、タクシーか電車で行きます。",
+                    "kana": "いいえ、たくしーかでんしゃでいきます。",
+                    "romaji": "iie、takushiーkadenshadeikimasu。",
+                    "translation": "No, I go by taxi or train.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "か links vehicle choices naturally before で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、バスに行きます。",
+                    "kana": "いいえ、ばすにいきます。",
+                    "romaji": "iie、basuniikimasu。",
+                    "translation": "Uses に instead of で on bus.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Vehicles take で (バスで行きます), not に."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですね！タクシーは駅前から大学のもんまでどのくらいかかりますか。",
+                    "kana": "そうですね！たくしーはえきまえからだいがくのもんまでどのくらいかかりますか。",
+                    "romaji": "soudesune！takushiーhaekimaekaradaigakunomonmadedonokuraikakarimasuka。",
+                    "translation": "True! How long does a taxi take from the station front to the university gate?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken the taxi duration from the station to the university:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅から大学までタクシーで十分かかります。",
+                    "kana": "えきからだいがくまでたくしーでじゅっぷんかかります。",
+                    "romaji": "ekikaradaigakumadetakushiーdejuppunkakarimasu。",
+                    "translation": "It takes 10 minutes by taxi from the station to the university.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Full から〜まで + vehicle で + duration + かかります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "五分かかります。十分はかかりません。",
+                    "kana": "ごふんかかります。じゅっぷんはかかりません。",
+                    "romaji": "gofunkakarimasu。juppunhakakarimasen。",
+                    "translation": "It takes 5 minutes. It doesn't take 10 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Sharp contrast with かかります and かかりません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "駅へ大学からタクシーで十分かかります。",
+                    "kana": "えきへだいがくからたくしーでじゅっぷんかかります。",
+                    "romaji": "ekihedaigakukaratakushiーdejuppunkakarimasu。",
+                    "translation": "Swapped から/まで and used へ wrong.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with から and end with まで: 駅から大学まで."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、はやいですね！大学の後、どこへ行きますか。",
+                    "kana": "ああ、はやいですね！だいがくのあと、どこへいきますか。",
+                    "romaji": "aa、hayaidesune！daigakunoato、dokoheikimasuka。",
+                    "translation": "Oh, that's fast! After university, where do you go?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say where you head after class:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅の前のカフェへ行きます。それから家へ帰ります。",
+                    "kana": "えきのまえのかふぇへいきます。それからいえへかえります。",
+                    "romaji": "ekinomaenokafueheikimasu。sorekaraiehekaerimasu。",
+                    "translation": "I go to the cafe in front of the station. Then I go back home.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_cafe",
+                    "feedback": "Uses 行きます (go) and 帰ります (return home) accurately.",
+                    "branch_label": "Cafe then home"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "どこへも行きません。家へ帰ります。",
+                    "kana": "どこへもいきません。いえへかえります。",
+                    "romaji": "dokohemoikimasen。iehekaerimasu。",
+                    "translation": "I don't go anywhere. I go straight back home.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_home",
+                    "feedback": "Great use of どこへも + negative + 帰ります.",
+                    "branch_label": "Straight home"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "家へ行きます。",
+                    "kana": "いえへいきます。",
+                    "romaji": "ieheikimasu。",
+                    "translation": "Uses 行きます instead of 帰ります for your own home.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "To return to your own home, use 帰ります (not 行きます)."
+                  }
+                ]
+              },
+              "t10_cafe": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "カフェですか！誰に会いますか。",
+                    "kana": "かふぇですか！だれにあいますか。",
+                    "romaji": "kafuedesuka！dareniaimasuka。",
+                    "translation": "The cafe! Who are you meeting there?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say who you meet at the cafe:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "友達のユキさんに会います。",
+                    "kana": "ともだちのゆきさんにあいます。",
+                    "romaji": "tomodachinoyukisanniaimasu。",
+                    "translation": "I'm meeting my friend Yuki.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Spot-on に with 会います."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "誰にも会いません。一人でコーヒーを飲みます。",
+                    "kana": "だれにもあいません。ひとりでこーひーをのみます。",
+                    "romaji": "darenimoaimasen。hitoridekoーhiーonomimasu。",
+                    "translation": "I'm not meeting anyone. I'll drink coffee alone.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Great pairing of 誰にも会いません + 一人で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "友達のユキさんを会います。",
+                    "kana": "ともだちのゆきさんをあいます。",
+                    "romaji": "tomodachinoyukisanoaimasu。",
+                    "translation": "Uses を instead of に with 会います.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "会います requires に: ユキさんに会います."
+                  }
+                ]
+              },
+              "t10_home": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "家へ帰りますね！家族は家にいますか。",
+                    "kana": "いえへかえりますね！かぞくはいえにいますか。",
+                    "romaji": "iehekaerimasune！kazokuhaieniimasuka。",
+                    "translation": "Going straight home! Is your family at home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer whether your family is at home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、父と母が家にいます。",
+                    "kana": "はい、ちちとははがいえにいます。",
+                    "romaji": "hai、chichitohahagaieniimasu。",
+                    "translation": "Yes, my father and mother are at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clean family terms + に + animate います."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、姉は会社へ行きます。家にはいません。",
+                    "kana": "いいえ、あねはかいしゃへいきます。いえにはいません。",
+                    "romaji": "iie、anehakaishaheikimasu。ienihaimasen。",
+                    "translation": "No, my older sister goes to the office. She isn't at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Natural contrast with へ + 行きます and にはいません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、父と母が家にあります。",
+                    "kana": "はい、ちちとははがいえにあります。",
+                    "romaji": "hai、chichitohahagaieniarimasu。",
+                    "translation": "Uses あります for people.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "People are animate — use います, never あります."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど！じゃあ、私も電車で大学へ行きます。ありがとうございます！",
+                    "kana": "なるほど！じゃあ、わたしもでんしゃでだいがくへいきます。ありがとうございます！",
+                    "romaji": "naruhodo！jaa、watashimodenshadedaigakuheikimasu。arigatougozaimasu！",
+                    "translation": "I see! Well then, I'll go to university by train too. Thanks!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close the commute chat warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、大学で会います！",
+                    "kana": "はい、だいがくであいます！",
+                    "romaji": "hai、daigakudeaimasu！",
+                    "translation": "Yes, I'll see you at university!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean action location で + 会います.",
+                    "branch_label": "See you on campus"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "どういたしまして！また駅で話します！",
+                    "kana": "どういたしまして！またえきではなします！",
+                    "romaji": "douitashimashite！mataekidehanashimasu！",
+                    "translation": "You're welcome! We'll talk at the station again!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural, warm wrap-up.",
+                    "branch_label": "See you at station"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、大学に歩いてで帰ります。",
+                    "kana": "はい、だいがくにあるいてでかえります。",
+                    "romaji": "hai、daigakuniaruitedekaerimasu。",
+                    "translation": "Adds で after 歩いて and mixes verb.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop で after 歩いて and match the context cleanly."
                   }
                 ]
               },
@@ -224,33 +728,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。私も電車で行きます。",
-                    "kana": "ああ、そうですか。わたしもでんしゃでいきます。",
-                    "romaji": "aa、soudesuka。watashimodenshadeikimasu。",
-                    "translation": "Oh, I see. I go by train too."
+                    "text": "はい！教室の前で会います！",
+                    "kana": "はい！きょうしつのまえであいます！",
+                    "romaji": "hai！kyoushitsunomaedeaimasu！",
+                    "translation": "Yes! Let's meet in front of the classroom!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You handled transit で, the 歩いて exception, and から〜まで!"
+                "end_summary": "You mapped out a full morning commute using へ/に, transit で, 歩いて (no で), 一人で, and から〜まで."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "はい！またね！",
+                    "kana": "はい！またね！",
+                    "romaji": "hai！matane！",
+                    "translation": "Yes! See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Clear commuting conversation!"
+                "end_summary": "Great commute chat covering vehicles, durations with かかります, and meeting people with に会います."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Maria asks how you commute to university.",
+          "grammar_explanation": "Your classmate Ken asks how you get from home to the university every morning and how long the route takes.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -263,7 +767,7 @@
     {
       "lesson_id": "LES-N5-25-L2",
       "lesson_number": 2,
-      "title": "Airport Transfer",
+      "title": "Getting from the Hotel to the Airport",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -272,39 +776,46 @@
         {
           "screen_id": "SCR-N5-25-L2-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Airport Transfer",
+          "prompt": "Getting from the Hotel to the Airport",
           "conversation_chat": {
             "chat_id": "CHAT-N5-25-02",
-            "topic": "Airport Transfer",
-            "scenario": "Ken is heading to the airport and asks for route advice.",
-            "partner_name": "Ken",
-            "partner_avatar": "K",
-            "partner_role": "Friend",
+            "topic": "Getting from the Hotel to the Airport",
+            "scenario": "Traveler John texts you from his hotel asking how to reach the airport and how long each route takes.",
+            "partner_name": "John",
+            "partner_avatar": "J",
+            "partner_role": "Traveler",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ホテルから空港まで何で行きますか。",
-                    "kana": "ほてるからくうこうまでなんでいきますか。",
-                    "romaji": "hoterukarakuukoumadenandeikimasuka。",
+                    "text": "すみません！今、ホテルにいます。",
+                    "kana": "すみません！いま、ほてるにいます。",
+                    "romaji": "sumimasen！ima、hoteruniimasu。",
+                    "translation": "Excuse me! I'm at the hotel right now."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "ホテルから空港まで、何で行きますか。",
+                    "kana": "ほてるからくうこうまで、なんでいきますか。",
+                    "romaji": "hoterukarakuukoumade、nandeikimasuka。",
                     "translation": "How should I go from the hotel to the airport?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Recommend going by bus or taxi:",
+                "prompt": "Suggest the best transport from the hotel to the airport:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "バスで行きます。",
-                    "kana": "ばすでいきます。",
-                    "romaji": "basudeikimasu。",
-                    "translation": "Go by bus.",
+                    "text": "電車かバスで空港へ行きます。",
+                    "kana": "でんしゃかばすでくうこうへいきます。",
+                    "romaji": "denshakabasudekuukouheikimasu。",
+                    "translation": "Go to the airport by train or bus.",
                     "quality": "correct",
-                    "next_turn_id": "t2_bus",
-                    "feedback": "Simple and clear vehicle particle で.",
-                    "branch_label": "Bus"
+                    "next_turn_id": "t2_pub",
+                    "feedback": "Clear か choice + vehicle で + へ + 行きます.",
+                    "branch_label": "Train / bus"
                   },
                   {
                     "id": "o2",
@@ -314,65 +825,63 @@
                     "translation": "Go to the airport by taxi.",
                     "quality": "correct",
                     "next_turn_id": "t2_taxi",
-                    "feedback": "Pairs transit で with directional へ.",
-                    "branch_label": "Taxi + へ"
+                    "feedback": "Direct vehicle で + destination へ.",
+                    "branch_label": "Taxi"
                   },
                   {
                     "id": "o3",
-                    "text": "バスを空港へ行きます。",
-                    "kana": "ばすをくうこうへいきます。",
-                    "romaji": "basuokuukouheikimasu。",
+                    "text": "電車を空港へ行きます。",
+                    "kana": "でんしゃをくうこうへいきます。",
+                    "romaji": "denshaokuukouheikimasu。",
                     "translation": "Uses を instead of で.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Mark the vehicle with で, never を."
+                    "feedback": "Mark the means of transport with で (電車で), not を."
                   }
                 ]
               },
-              "t2_bus": {
+              "t2_pub": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "誰と空港へ行きますか。",
-                    "kana": "だれとくうこうへいきますか。",
-                    "romaji": "daretokuukouheikimasuka。",
-                    "translation": "Who are you going to the airport with?"
+                    "text": "電車かバスですね！駅はホテルの近くにありますか。",
+                    "kana": "でんしゃかばすですね！えきはほてるのちかくにありますか。",
+                    "romaji": "denshakabasudesune！ekihahoterunochikakuniarimasuka。",
+                    "translation": "Train or bus! Is the station near the hotel?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you are going with your family:",
+                "prompt": "Confirm how far the station is from the hotel:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "家族と行きます。",
-                    "kana": "かぞくといきます。",
-                    "romaji": "kazokutoikimasu。",
-                    "translation": "I'm going with my family.",
+                    "text": "はい、ホテルの近くにあります。歩いて五分です。",
+                    "kana": "はい、ほてるのちかくにあります。あるいてごふんです。",
+                    "romaji": "hai、hoterunochikakuniarimasu。aruitegofundesu。",
+                    "translation": "Yes, it's near the hotel. It's 5 minutes on foot.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Uses accompaniment particle と.",
-                    "branch_label": "With 家族と"
+                    "next_turn_id": "t3",
+                    "feedback": "Accurate の近く + 歩いて (no で)."
                   },
                   {
                     "id": "o2",
-                    "text": "父と母と行きます。",
-                    "kana": "ちちとははといきます。",
-                    "romaji": "chichitohahatoikimasu。",
-                    "translation": "I'm going with my father and mother.",
+                    "text": "はい、ホテルから駅まで歩いて十分かかります。",
+                    "kana": "はい、ほてるからえきまであるいてじゅっぷんかかります。",
+                    "romaji": "hai、hoterukaraekimadearuitejuppunkakarimasu。",
+                    "translation": "Yes, it takes 10 minutes on foot from the hotel to the station.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural way to list companions with と.",
-                    "branch_label": "Specify parents"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean から〜まで + 歩いて + かかります."
                   },
                   {
                     "id": "o3",
-                    "text": "家族に空港へ行きます。",
-                    "kana": "かぞくにくうこうへいきます。",
-                    "romaji": "kazokunikuukouheikimasu。",
-                    "translation": "Uses に instead of と.",
+                    "text": "はい、ホテルから駅まで歩いてで五分かかります。",
+                    "kana": "はい、ほてるからえきまであるいてでごふんかかります。",
+                    "romaji": "hai、hoterukaraekimadearuitedegofunkakarimasu。",
+                    "translation": "Adds で after 歩いて.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Companions always take と (use に for 会います)."
+                    "feedback": "Never put で after 歩いて!"
                   }
                 ]
               },
@@ -380,46 +889,594 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "どのくらいですか。",
-                    "kana": "どのくらいですか。",
-                    "romaji": "donokuraidesuka。",
-                    "translation": "How far/long is it?"
+                    "text": "タクシーですか！ホテルの前にタクシーはありますか。",
+                    "kana": "たくしーですか！ほてるのまえにたくしーはありますか。",
+                    "romaji": "takushiーdesuka！hoterunomaenitakushiーhaarimasuka。",
+                    "translation": "A taxi! Are there taxis in front of the hotel?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say it's 30 minutes from the hotel to the airport:",
+                "prompt": "Confirm where taxis wait outside the hotel:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "ホテルから空港まで三十分です。",
-                    "kana": "ほてるからくうこうまでさんじゅうぶんです。",
-                    "romaji": "hoterukarakuukoumadesanjuubundesu。",
-                    "translation": "It's 30 minutes from the hotel to the airport.",
+                    "text": "はい、ホテルの外にあります。",
+                    "kana": "はい、ほてるのそとにあります。",
+                    "romaji": "hai、hoterunosotoniarimasu。",
+                    "translation": "Yes, there are taxis outside the hotel.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact から〜まで bounds!",
-                    "branch_label": "Full range"
+                    "next_turn_id": "t3",
+                    "feedback": "Inanimate existence with の外に + あります."
                   },
                   {
                     "id": "o2",
-                    "text": "三十分です。",
-                    "kana": "さんじゅうぶんです。",
-                    "romaji": "sanjuubundesu。",
-                    "translation": "Thirty minutes.",
+                    "text": "はい、ホテルの前と駅の前にあります。",
+                    "kana": "はい、ほてるのまえとえきのまえにあります。",
+                    "romaji": "hai、hoterunomaetoekinomaeniarimasu。",
+                    "translation": "Yes, they are in front of the hotel and in front of the station.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Short, natural reply.",
-                    "branch_label": "Concise"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean と pairing + に + あります."
                   },
                   {
                     "id": "o3",
-                    "text": "ホテルまで空港から三十分です。",
-                    "kana": "ほてるまでくうこうからさんじゅうぶんです。",
-                    "romaji": "hoterumadekuukoukarasanjuubundesu。",
-                    "translation": "Reversed origin/terminus.",
+                    "text": "はい、ホテルの前であります。",
+                    "kana": "はい、ほてるのまえであります。",
+                    "romaji": "hai、hoterunomaedearimasu。",
+                    "translation": "Uses で instead of に with あります.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Put から on the starting point (ホテル) and まで on the destination (空港)."
+                    "feedback": "Use に (not で) with あります."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！どのくらいかかりますか。",
+                    "kana": "ありがとうございます！どのくらいかかりますか。",
+                    "romaji": "arigatougozaimasu！donokuraikakarimasuka。",
+                    "translation": "Thank you! How long does it take?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell John the total travel time to the airport:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ホテルから空港まで一時間かかります。",
+                    "kana": "ほてるからくうこうまでいちじかんかかります。",
+                    "romaji": "hoterukarakuukoumadeichijikankakarimasu。",
+                    "translation": "It takes 1 hour from the hotel to the airport.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Full から〜まで + duration + かかります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "五十分かかります。二時間はかかりません。",
+                    "kana": "ごじゅっぷんかかります。にじかんはかかりません。",
+                    "romaji": "gojuppunkakarimasu。nijikanhakakarimasen。",
+                    "translation": "It takes 50 minutes. It doesn't take 2 hours.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clear affirmative and negative durations with かかります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "一時間にホテルから空港まで行きます。",
+                    "kana": "いちじかんにほてるからくうこうまでいきます。",
+                    "romaji": "ichijikannihoterukarakuukoumadeikimasu。",
+                    "translation": "Confuses duration with clock time に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use かかります for travel duration: ホテルから空港まで一時間かかります."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。空港まで一人で行きますか。あ、私は兄と行きます。",
+                    "kana": "なるほど。くうこうまでひとりでいきますか。あ、わたしはあにといきます。",
+                    "romaji": "naruhodo。kuukoumadehitorideikimasuka。a、watashihaanitoikimasu。",
+                    "translation": "I see. Are you going alone? Oh, I'm going with my older brother."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Respond about John's brother meeting him:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "お兄さんもホテルに来ますか。",
+                    "kana": "おにいさんもほてるにきますか。",
+                    "romaji": "oniisanmohoterunikimasuka。",
+                    "translation": "Will your brother come to the hotel too?",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Uses 来ます correctly for coming toward the hotel."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいですね！お兄さんは今、どこにいますか。",
+                    "kana": "いいですね！おにいさんはいま、どこにいますか。",
+                    "romaji": "iidesune！oniisanhaima、dokoniimasuka。",
+                    "translation": "Nice! Where is your older brother now?",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean animate います question."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "お兄さんは今、どこにありますか。",
+                    "kana": "おにいさんはいま、どこにありますか。",
+                    "romaji": "oniisanhaima、dokoniarimasuka。",
+                    "translation": "Uses あります for a person.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います (not あります) for people!"
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "兄は今、東京駅にいます。空港で兄に会います。",
+                    "kana": "あにはいま、とうきょうえきにいます。くうこうであににあいます。",
+                    "romaji": "anihaima、toukyouekiniimasu。kuukoudeaniniaimasu。",
+                    "translation": "My brother is at Tokyo Station now. I'll meet him at the airport."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "東京駅から空港まで、何で来ますか。",
+                    "kana": "とうきょうえきからくうこうまで、なんできますか。",
+                    "romaji": "toukyouekikarakuukoumade、nandekimasuka。",
+                    "translation": "How will he come from Tokyo Station to the airport?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest how his brother can get from Tokyo Station to the airport:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "東京駅から電車で空港へ行きます。",
+                    "kana": "とうきょうえきからでんしゃでくうこうへいきます。",
+                    "romaji": "toukyouekikaradenshadekuukouheikimasu。",
+                    "translation": "He goes from Tokyo Station to the airport by train.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_train",
+                    "feedback": "Origin から + vehicle で + destination へ.",
+                    "branch_label": "Train"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "東京駅からバスで空港へ行きます。",
+                    "kana": "とうきょうえきからばすでくうこうへいきます。",
+                    "romaji": "toukyouekikarabasudekuukouheikimasu。",
+                    "translation": "He goes from Tokyo Station to the airport by bus.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_bus",
+                    "feedback": "Origin から + bus で + destination へ.",
+                    "branch_label": "Bus"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "東京駅から電車を空港まで行きます。",
+                    "kana": "とうきょうえきからでんしゃをくうこうまでいきます。",
+                    "romaji": "toukyouekikaradenshaokuukoumadeikimasu。",
+                    "translation": "Uses を instead of で for train.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use で (電車で), not を, for the vehicle."
+                  }
+                ]
+              },
+              "t6_train": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "電車はいいですね！歩いては行きませんね。",
+                    "kana": "でんしゃはいいですね！あるいてはいきませんね。",
+                    "romaji": "denshahaiidesune！aruitehaikimasenne。",
+                    "translation": "Train is nice! He won't walk, of course."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "東京駅から空港まで、三十分ですか。",
+                    "kana": "とうきょうえきからくうこうまで、さんじゅうぶんですか。",
+                    "romaji": "toukyouekikarakuukoumade、sanjuubundesuka。",
+                    "translation": "From Tokyo Station to the airport, is it 30 minutes?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer the duration check clearly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、三十分くらいかかります。",
+                    "kana": "はい、さんじゅっぷんくらいかかります。",
+                    "romaji": "hai、sanjuppunkuraikakarimasu。",
+                    "translation": "Yes, it takes about 30 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Natural duration + くらい + かかります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、三十分じゃありません。一時間かかります。",
+                    "kana": "いいえ、さんじゅっぷんじゃありません。いちじかんかかります。",
+                    "romaji": "iie、sanjuppunjaarimasen。ichijikankakarimasu。",
+                    "translation": "No, not 30 minutes. It takes an hour.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clear correction with じゃありません + かかります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、三十分でかかります。",
+                    "kana": "はい、さんじゅっぷんでかかります。",
+                    "romaji": "hai、sanjuppundekakarimasu。",
+                    "translation": "Extraneous で after duration.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Durations before かかります take no particle: 三十分かかります."
+                  }
+                ]
+              },
+              "t6_bus": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "バスですか！バスはどこにありますか。",
+                    "kana": "ばすですか！ばすはどこにありますか。",
+                    "romaji": "basudesuka！basuhadokoniarimasuka。",
+                    "translation": "A bus! Where is the bus stop/bus?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Point out where the bus is at the station:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "東京駅の外にあります。ホテルの前にもあります。",
+                    "kana": "とうきょうえきのそとにあります。ほてるのまえにもあります。",
+                    "romaji": "toukyouekinosotoniarimasu。hoterunomaenimoarimasu。",
+                    "translation": "It's outside Tokyo Station. There's one in front of the hotel too.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Uses の外に and の前に with あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "駅の右にあります。コンビニの隣です。",
+                    "kana": "えきのみぎにあります。こんびにのとなりです。",
+                    "romaji": "ekinomiginiarimasu。konbininotonaridesu。",
+                    "translation": "It's to the right of the station. Next to the convenience store.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clear right/next-to directions."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "駅の右にいます。",
+                    "kana": "えきのみぎにいます。",
+                    "romaji": "ekinomiginiimasu。",
+                    "translation": "Uses います for a bus.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "バス (bus) is inanimate — use あります, not います."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど！空港で何を買いますか。",
+                    "kana": "なるほど！くうこうでなにをかいますか。",
+                    "romaji": "naruhodo！kuukoudenaniokaimasuka。",
+                    "translation": "I see! What will I buy at the airport?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "空港にコンビニはありますか。",
+                    "kana": "くうこうにこんびにはありますか。",
+                    "romaji": "kuukounikonbinihaarimasuka。",
+                    "translation": "Is there a convenience store at the airport?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm shops and cafes inside the airport:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、空港の中にコンビニとカフェがあります。",
+                    "kana": "はい、くうこうのなかにこんびにとかふぇがあります。",
+                    "romaji": "hai、kuukounonakanikonbinitokafuegaarimasu。",
+                    "translation": "Yes, there's a convenience store and a cafe inside the airport.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean の中に + と + あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、レストランもあります。そこでご飯を食べます。",
+                    "kana": "はい、れすとらんもあります。そこでごはんをたべます。",
+                    "romaji": "hai、resutoranmoarimasu。sokodegohanotabemasu。",
+                    "translation": "Yes, there's a restaurant too. You can eat a meal there.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Great contrast of に/も あります vs action location で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、空港の中でコンビニがあります。",
+                    "kana": "はい、くうこうのなかでこんびにがあります。",
+                    "romaji": "hai、kuukounonakadekonbinigaarimasu。",
+                    "translation": "Uses で instead of に with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Existence あります always uses に, never で."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、いいですね！空港のカフェでコーヒーを飲みます。",
+                    "kana": "ああ、いいですね！くうこうのかふぇでこーひーをのみます。",
+                    "romaji": "aa、iidesune！kuukounokafuedekoーhiーonomimasu。",
+                    "translation": "Oh, nice! I'll drink coffee at the airport cafe."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "それから、飛行機でどこへ行きますか。あ、私はアメリカへ帰ります。",
+                    "kana": "それから、ひこうきでどこへいきますか。あ、わたしはあめりかへかえります。",
+                    "romaji": "sorekara、hikoukidedokoheikimasuka。a、watashihaamerikahekaerimasu。",
+                    "translation": "I'm going back to America by plane."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Wish John a good trip home and ask about his family:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "アメリカへ帰りますか！ご家族はアメリカにいますか。",
+                    "kana": "あめりかへかえりますか！ごかぞくはあめりかにいますか。",
+                    "romaji": "amerikahekaerimasuka！gokazokuhaamerikaniimasuka。",
+                    "translation": "Going back to America! Is your family in America?",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Uses 帰ります for home country + animate います."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "飛行機で帰りますね！お父さんとお母さんに会いますか。",
+                    "kana": "ひこうきでかえりますね！おとうさんとおかあさんにあいますか。",
+                    "romaji": "hikoukidekaerimasune！otousantookaasanniaimasuka。",
+                    "translation": "Going back by plane! Will you meet your father and mother?",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Natural vehicle で + に + 会います."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "飛行機にアメリカへ行きますね。",
+                    "kana": "ひこうきにあめりかへいきますね。",
+                    "romaji": "hikoukiniamerikaheikimasune。",
+                    "translation": "Uses に instead of で on airplane.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Mark vehicles with で: 飛行機でアメリカへ帰ります."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい！父と母と姉が空港に来ます。",
+                    "kana": "はい！ちちとははとあねがくうこうにきます。",
+                    "romaji": "hai！chichitohahatoanegakuukounikimasu。",
+                    "translation": "Yes! My father, mother, and older sister will come to the airport."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "今、ホテルから駅へ行きますか。コンビニへ行きますか。",
+                    "kana": "いま、ほてるからえきへいきますか。こんびにへいきますか。",
+                    "romaji": "ima、hoterukaraekiheikimasuka。konbiniheikimasuka。",
+                    "translation": "Should I go to the station or the convenience store first?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give John a final route tip:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ホテルの隣のコンビニでパンを買います。それから駅へ行きます。",
+                    "kana": "ほてるのとなりのこんびにでぱんをかいます。それからえきへいきます。",
+                    "romaji": "hoterunotonarinokonbinidepanokaimasu。sorekaraekiheikimasu。",
+                    "translation": "Buy bread at the convenience store next to the hotel. Then go to the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_shop",
+                    "feedback": "Action location で for buying + へ for motion.",
+                    "branch_label": "Store first"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "歩いて駅へ行きます。空港で昼ご飯を食べます。",
+                    "kana": "あるいてえきへいきます。くうこうでひるごはんをたべます。",
+                    "romaji": "aruiteekiheikimasu。kuukoudehirugohanotabemasu。",
+                    "translation": "Walk to the station. Eat lunch at the airport.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_direct",
+                    "feedback": "歩いて (no で) + へ + action location で.",
+                    "branch_label": "Straight to station"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "歩いてで駅へ帰ります。",
+                    "kana": "あるいてでえきへかえります。",
+                    "romaji": "aruitedeekihekaerimasu。",
+                    "translation": "Adds で after 歩いて and misuses 帰ります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop で after 歩いて and use 行きます for heading to the station."
+                  }
+                ]
+              },
+              "t10_shop": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！コンビニで水とパンを買います。",
+                    "kana": "いいですね！こんびにですいとぱんをかいます。",
+                    "romaji": "iidesune！konbinidesuitopanokaimasu。",
+                    "translation": "Nice! I'll buy water and bread at the convenience store."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "空港まで、あとどのくらいかかりますか。",
+                    "kana": "くうこうまで、あとどのくらいかかりますか。",
+                    "romaji": "kuukoumade、atodonokuraikakarimasuka。",
+                    "translation": "After that, how long does it take to the airport?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reconfirm the time from the station to the airport:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅から空港まで電車で五十分かかります。",
+                    "kana": "えきからくうこうまででんしゃでごじゅっぷんかかります。",
+                    "romaji": "ekikarakuukoumadedenshadegojuppunkakarimasu。",
+                    "translation": "It takes 50 minutes by train from the station to the airport.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Full から〜まで + vehicle で + かかります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "電車で三十分くらいです。",
+                    "kana": "でんしゃでさんじゅっぷんくらいです。",
+                    "romaji": "denshadesanjuppunkuraidesu。",
+                    "translation": "It's about 30 minutes by train.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Concise and clear estimate."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "駅まで空港から電車で行きます。",
+                    "kana": "えきまでくうこうからでんしゃでいきます。",
+                    "romaji": "ekimadekuukoukaradenshadeikimasu。",
+                    "translation": "Swapped origin and destination.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "From the station TO the airport is 駅から空港まで."
+                  }
+                ]
+              },
+              "t10_direct": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど、ホテルの鍵をおきます。それから駅へ行きます！",
+                    "kana": "なるほど、ほてるのかぎをおきます。それからえきへいきます！",
+                    "romaji": "naruhodo、hoterunokagiookimasu。sorekaraekiheikimasu！",
+                    "translation": "I see, I'll leave my hotel key and head to the station!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "空港では、兄に会います！",
+                    "kana": "くうこうでは、あににあいます！",
+                    "romaji": "kuukoudeha、aniniaimasu！",
+                    "translation": "At the airport, I'll meet my brother!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm John's particle fix warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、空港でお兄さんに会います！",
+                    "kana": "はい、くうこうでおにいさんにあいます！",
+                    "romaji": "hai、kuukoudeoniisanniaimasu！",
+                    "translation": "Yes, you'll meet your brother at the airport!",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Reinforces action site で + に会います."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "そうですね！いい、ありがとうございます！",
+                    "kana": "そうですね！いい、ありがとうございます！",
+                    "romaji": "soudesune！ii、arigatougozaimasu！",
+                    "translation": "Yes! Have a good trip!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep the reply natural and within learned grammar: はい、お兄さんに会いますね！"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、空港にお兄さんを会います。",
+                    "kana": "はい、くうこうにおにいさんをあいます。",
+                    "romaji": "hai、kuukounioniisanoaimasu。",
+                    "translation": "Wrong particles for both location and 会います.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use で for location (空港で) and に for the person (お兄さんに会います)."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当にありがとうございます！じゃあ、空港へ行きます！",
+                    "kana": "ほんとうにありがとうございます！じゃあ、くうこうへいきます！",
+                    "romaji": "hontouniarigatougozaimasu！jaa、kuukouheikimasu！",
+                    "translation": "Thank you so much! Well then, I'm heading to the airport!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say goodbye to John:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "どういたしまして！アメリカへ、また日本へ来ますね！",
+                    "kana": "どういたしまして！あめりかへ、またにほんへきますね！",
+                    "romaji": "douitashimashite！amerikahe、matanihonhekimasune！",
+                    "translation": "You're welcome! Have a safe trip back to America!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Warm polite send-off.",
+                    "branch_label": "Safe trip"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "こちらこそ！また日本へ来ますね！",
+                    "kana": "こちらこそ！またにほんへきますね！",
+                    "romaji": "kochirakoso！matanihonhekimasune！",
+                    "translation": "Thank you too! Come to Japan again!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Uses 来ます naturally for coming back to Japan.",
+                    "branch_label": "Come again"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "アメリカへ帰りません。",
+                    "kana": "あめりかへかえりません。",
+                    "romaji": "amerikahekaerimasen。",
+                    "translation": "Contradicts John's flight home.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Give John a warm send-off instead!"
                   }
                 ]
               },
@@ -427,33 +1484,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thank you!"
+                    "text": "はい！ありがとうございます！",
+                    "kana": "はい！ありがとうございます！",
+                    "romaji": "hai！arigatougozaimasu！",
+                    "translation": "Yes! Thank you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You nailed airport routes with から〜まで and と!"
+                "end_summary": "You guided John from the hotel to the airport using transit で, 歩いて, から〜まで, and かかります."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました。ありがとうございます。",
-                    "kana": "わかりました。ありがとうございます。",
-                    "romaji": "wakarimashita。arigatougozaimasu。",
-                    "translation": "Got it. Thanks!"
+                    "text": "はい！また日本に来ます！",
+                    "kana": "はい！またにほんにきます！",
+                    "romaji": "hai！matanihonnikimasu！",
+                    "translation": "Yes! I'll come to Japan again!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Smooth travel advice exchange!"
+                "end_summary": "Natural send-off contrasting 行きます, 来ます, 帰ります, and に会います."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Ken is heading to the airport and asks for route advice.",
+          "grammar_explanation": "Traveler John texts you from his hotel asking how to reach the airport and how long each route takes.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -466,7 +1523,7 @@
     {
       "lesson_id": "LES-N5-25-L3",
       "lesson_number": 3,
-      "title": "Meeting a Friend",
+      "title": "Meeting a Friend or Family Member at the Station",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -475,18 +1532,25 @@
         {
           "screen_id": "SCR-N5-25-L3-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Meeting a Friend",
+          "prompt": "Meeting a Friend or Family Member at the Station",
           "conversation_chat": {
             "chat_id": "CHAT-N5-25-03",
-            "topic": "Meeting a Friend",
-            "scenario": "Lisa asks who you're meeting at the station.",
-            "partner_name": "Lisa",
-            "partner_avatar": "L",
+            "topic": "Meeting a Friend or Family Member at the Station",
+            "scenario": "Your friend Yuki messages you to coordinate meeting up with someone at the station and grabbing coffee.",
+            "partner_name": "Yuki",
+            "partner_avatar": "Y",
             "partner_role": "Friend",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
                 "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "こんにちは！今、駅へ行きますか。",
+                    "kana": "こんにちは！いま、えきへいきますか。",
+                    "romaji": "konnichiha！ima、ekiheikimasuka。",
+                    "translation": "Hello! Are you heading to the station now?"
+                  },
                   {
                     "sender": "partner",
                     "text": "駅で誰に会いますか。",
@@ -496,133 +1560,658 @@
                   }
                 ],
                 "is_end": false,
-                "prompt": "Tell Lisa you're meeting your older sister:",
+                "prompt": "Tell Yuki who you are meeting at the station:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "姉に会います。",
-                    "kana": "あねにあいます。",
-                    "romaji": "aneniaimasu。",
-                    "translation": "I'm meeting my older sister.",
+                    "text": "はい、駅で姉に会います。",
+                    "kana": "はい、えきであねにあいます。",
+                    "romaji": "hai、ekideaneniaimasu。",
+                    "translation": "Yes, I'm meeting my older sister at the station.",
                     "quality": "correct",
-                    "next_turn_id": "t2_home",
-                    "feedback": "会います specifically takes に for the person met!",
-                    "branch_label": "Person に 会います"
+                    "next_turn_id": "t2_sis",
+                    "feedback": "Action site で + person に + 会います.",
+                    "branch_label": "Older sister"
                   },
                   {
                     "id": "o2",
-                    "text": "友達の田中さんに会います。",
-                    "kana": "ともだちのたなかさんにあいます。",
-                    "romaji": "tomodachinotanakasanniaimasu。",
-                    "translation": "I'm meeting my friend Tanaka.",
+                    "text": "はい、友達のトムさんに会います。",
+                    "kana": "はい、ともだちのとむさんにあいます。",
+                    "romaji": "hai、tomodachinotomusanniaimasu。",
+                    "translation": "Yes, I'm meeting my friend Tom.",
                     "quality": "correct",
-                    "next_turn_id": "t2_tanaka",
-                    "feedback": "Clean combination of possessive の + に会います.",
-                    "branch_label": "Meet Tanaka"
+                    "next_turn_id": "t2_tom",
+                    "feedback": "Possessive の + person に + 会います.",
+                    "branch_label": "Friend Tom"
                   },
                   {
                     "id": "o3",
-                    "text": "姉を会います。",
-                    "kana": "あねをあいます。",
-                    "romaji": "aneoaimasu。",
-                    "translation": "Uses を instead of に.",
+                    "text": "はい、駅で姉を会います。",
+                    "kana": "はい、えきであねをあいます。",
+                    "romaji": "hai、ekideaneoaimasu。",
+                    "translation": "Uses を instead of に with 会います.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "会います takes target particle に, never を."
+                    "feedback": "会います ALWAYS marks the person with に, never を."
                   }
                 ]
               },
-              "t2_home": {
+              "t2_sis": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "その後でどこへ帰りますか。",
-                    "kana": "そのあとでどこへかえりますか。",
-                    "romaji": "sonoatodedokohekaerimasuka。",
-                    "translation": "After that, where do you go back to?"
+                    "text": "お姉さんですか！お姉さんはどこから来ますか。",
+                    "kana": "おねえさんですか！おねえさんはどこからきますか。",
+                    "romaji": "oneesandesuka！oneesanhadokokarakimasuka。",
+                    "translation": "Your older sister! Where is she coming from?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you return home by bicycle:",
+                "prompt": "Tell Yuki where your sister is coming from:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "自転車で家へ帰ります。",
-                    "kana": "じてんしゃでいえへかえります。",
-                    "romaji": "jitenshadeiehekaerimasu。",
-                    "translation": "I return home by bicycle.",
+                    "text": "会社から電車で来ます。",
+                    "kana": "かいしゃからでんしゃできます。",
+                    "romaji": "kaishakaradenshadekimasu。",
+                    "translation": "She's coming from her office by train.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Combines transit で and motion verb 帰ります.",
-                    "branch_label": "Bicycle + へ"
+                    "next_turn_id": "t3",
+                    "feedback": "Origin から + vehicle で + 来ます."
                   },
                   {
                     "id": "o2",
-                    "text": "家へ帰ります。",
-                    "kana": "いえへかえります。",
-                    "romaji": "iehekaerimasu。",
-                    "translation": "I go back home.",
+                    "text": "家からバスで来ます。",
+                    "kana": "いえからばすできます。",
+                    "romaji": "iekarabasudekimasu。",
+                    "translation": "She's coming from home by bus.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Simple and natural.",
-                    "branch_label": "Direct"
+                    "next_turn_id": "t3",
+                    "feedback": "Clear origin + means of transport + 来ます."
                   },
                   {
                     "id": "o3",
-                    "text": "自転車で家を行きます。",
-                    "kana": "じてんしゃでいえをいきます。",
-                    "romaji": "jitenshadeieoikimasu。",
-                    "translation": "Uses を with 行きます.",
+                    "text": "会社まで電車で来ます。",
+                    "kana": "かいしゃまででんしゃできます。",
+                    "romaji": "kaishamadedenshadekimasu。",
+                    "translation": "Uses まで instead of から for origin.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use へ or に with 帰ります/行きます, never を."
+                    "feedback": "Use から (not まで) for the starting point: 会社から来ます."
                   }
                 ]
               },
-              "t2_tanaka": {
+              "t2_tom": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "田中さんも国へ帰りますか。",
-                    "kana": "たなかさんもくにへかえりますか。",
-                    "romaji": "tanakasanmokunihekaerimasuka。",
-                    "translation": "Is Tanaka returning to their home country too?"
+                    "text": "トムさんですか！トムさんはどこから来ますか。",
+                    "kana": "とむさんですか！とむさんはどこからきますか。",
+                    "romaji": "tomusandesuka！tomusanhadokokarakimasuka。",
+                    "translation": "Tom! Where is Tom coming from?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — Tanaka is not returning home:",
+                "prompt": "Tell Yuki where Tom is coming from:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、帰りません。",
-                    "kana": "いいえ、かえりません。",
-                    "romaji": "iie、kaerimasen。",
-                    "translation": "No, they aren't returning.",
+                    "text": "大学から地下鉄で来ます。",
+                    "kana": "だいがくからちかてつできます。",
+                    "romaji": "daigakukarachikatetsudekimasu。",
+                    "translation": "He's coming from the university by subway.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean negative polite motion verb.",
-                    "branch_label": "Direct negative"
+                    "next_turn_id": "t3",
+                    "feedback": "Origin から + subway で + 来ます."
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、国へは帰りません。",
-                    "kana": "いいえ、くにへはかえりません。",
-                    "romaji": "iie、kunihehakaerimasen。",
-                    "translation": "No, they aren't returning to their country.",
+                    "text": "ホテルから歩いて来ます。",
+                    "kana": "ほてるからあるいてきます。",
+                    "romaji": "hoterukaraaruitekimasu。",
+                    "translation": "He's coming from the hotel on foot.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Polite contrastive framing with へは.",
-                    "branch_label": "Contrast へは"
+                    "next_turn_id": "t3",
+                    "feedback": "Origin から + 歩いて (no で) + 来ます."
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、国を帰りません。",
-                    "kana": "いいえ、くにをかえりません。",
-                    "romaji": "iie、kuniokaerimasen。",
-                    "translation": "Uses を with 帰ります.",
+                    "text": "ホテルから歩いてで来ます。",
+                    "kana": "ほてるからあるいてできます。",
+                    "romaji": "hoterukaraaruitedekimasu。",
+                    "translation": "Adds で after 歩いて.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Destination uses へ/に (or へは), never を."
+                    "feedback": "Never add で after 歩いて!"
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。ここまでどのくらいかかりますか。",
+                    "kana": "なるほど。ここまでどのくらいかかりますか。",
+                    "romaji": "naruhodo。kokomadedonokuraikakarimasuka。",
+                    "translation": "I see. How long does it take to get here?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Estimate how long their trip takes:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "二十分かかります。",
+                    "kana": "にじゅっぷんかかります。",
+                    "romaji": "nijuppunkakarimasu。",
+                    "translation": "It takes 20 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean duration + かかります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "十五分かかります。三十分はかかりません。",
+                    "kana": "じゅうごふんかかります。さんじゅっぷんはかかりません。",
+                    "romaji": "juugofunkakarimasu。sanjuppunhakakarimasen。",
+                    "translation": "It takes 15 minutes. It doesn't take 30 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Nice affirmative/negative contrast with かかります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "二十分で行きます。",
+                    "kana": "にじゅっぷんでいきます。",
+                    "romaji": "nijuppundeikimasu。",
+                    "translation": "Uses 行きます instead of かかります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "To state travel duration, use かかります without で: 二十分かかります。"
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ユキも駅へ行きます！どこで会いますか。",
+                    "kana": "ゆきもえきへいきます！どこであいますか。",
+                    "romaji": "yukimoekiheikimasu！dokodeaimasuka。",
+                    "translation": "Yuki will go to the station too! Where should we meet?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest a meeting spot around the station:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅の前のカフェで会います。",
+                    "kana": "えきのまえのかふぇであいます。",
+                    "romaji": "ekinomaenokafuedeaimasu。",
+                    "translation": "Let's meet at the cafe in front of the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean spatial の前 + action location で + 会います."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "コンビニと銀行の間で会います。",
+                    "kana": "こんびにとぎんこうのあいだであいます。",
+                    "romaji": "konbinitoginkounoaidadeaimasu。",
+                    "translation": "Let's meet between the convenience store and the bank.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Exact [A] と [B] の間で + 会います."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "駅の前のカフェに会います。",
+                    "kana": "えきのまえのかふぇにあいます。",
+                    "romaji": "ekinomaenokafueniaimasu。",
+                    "translation": "Uses に for the meeting place.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "With 会います, mark the PLACE with で and the PERSON with に."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！ユキは何で駅へ行きますか。あ、自転車で来ます。",
+                    "kana": "いいですね！ゆきはなんでえきへいきますか。あ、じてんしゃできます。",
+                    "romaji": "iidesune！yukihanandeekiheikimasuka。a、jitenshadekimasu。",
+                    "translation": "Nice! I'll come by bicycle."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "自転車は、駅の近くにどこにありますか。",
+                    "kana": "じてんしゃは、えきのちかくにどこにありますか。",
+                    "romaji": "jitenshaha、ekinochikakunidokoniarimasuka。",
+                    "translation": "Where is there space for bicycles near the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Yuki where to go or suggest walking instead:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "公園の隣にあります。",
+                    "kana": "こうえんのとなりにあります。",
+                    "romaji": "kouennotonariniarimasu。",
+                    "translation": "There is a spot next to the park.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_park",
+                    "feedback": "Clear の隣に + あります.",
+                    "branch_label": "Near park"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "自転車で来ません。歩いて来ます。",
+                    "kana": "じてんしゃできません。あるいてきます。",
+                    "romaji": "jitenshadekimasen。aruitekimasu。",
+                    "translation": "Don't come by bike. Walk instead.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_walk",
+                    "feedback": "Natural contrast: 自転車で vs 歩いて (no で).",
+                    "branch_label": "Suggest walking"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "公園の隣にいます。",
+                    "kana": "こうえんのとなりにいます。",
+                    "romaji": "kouennotonariniimasu。",
+                    "translation": "Uses います for bicycle space.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use あります (not います) for inanimate objects and spaces."
+                  }
+                ]
+              },
+              "t6_park": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "公園の隣ですね！ありがとうございます。",
+                    "kana": "こうえんのとなりですね！ありがとうございます。",
+                    "romaji": "kouennotonaridesune！arigatougozaimasu。",
+                    "translation": "Next to the park! Thank you."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "駅で、一人でコーヒーを飲みますか。",
+                    "kana": "えきで、ひとりでこーひーをのみますか。",
+                    "romaji": "ekide、hitoridekoーhiーonomimasuka。",
+                    "translation": "Will you drink coffee alone at the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer whether you'll be alone or with Yuki:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、ユキさんに飲みます。",
+                    "kana": "いいえ、ゆきさんにのみます。",
+                    "romaji": "iie、yukisanninomimasu。",
+                    "translation": "Uses に instead of と for accompaniment.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say it simply and naturally: いいえ、ユキさんと飲みます。"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、カフェで本を読みます。コーヒーも飲みます。",
+                    "kana": "はい、かふぇでほんをよみます。こーひーものみます。",
+                    "romaji": "hai、kafuedehonoyomimasu。koーhiーmonomimasu。",
+                    "translation": "Yes, I'll read a book at the cafe. I'll drink coffee too.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean action で + を + 読みます/飲みます."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、ユキさんと飲みます。",
+                    "kana": "いいえ、ゆきさんとのみます。",
+                    "romaji": "iie、yukisantonomimasu。",
+                    "translation": "No, I'll drink it with Yuki.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Exact accompaniment と before 飲みます."
+                  }
+                ]
+              },
+              "t6_walk": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですね！家から駅まで歩いて十分です。",
+                    "kana": "そうですね！いえからえきまであるいてじゅうぶんです。",
+                    "romaji": "soudesune！iekaraekimadearuitejuubundesu。",
+                    "translation": "True! It's 10 minutes walking from my home to the station."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "ユキは一人で駅へ行きます。",
+                    "kana": "ゆきはひとりでえきへいきます。",
+                    "romaji": "yukihahitorideekiheikimasu。",
+                    "translation": "I'll walk to the station alone."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Check if Yuki will bring anything or meet at the cafe:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいですね！カフェの右の机にいます。",
+                    "kana": "いいですね！かふぇのみぎのつくえにいます。",
+                    "romaji": "iidesune！kafuenomiginotsukueniimasu。",
+                    "translation": "Nice! I'll be at the table on the right side of the cafe.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Animate existence います with に."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、駅の前のカフェで本を読みます。",
+                    "kana": "はい、えきのまえのかふぇでほんをよみます。",
+                    "romaji": "hai、ekinomaenokafuedehonoyomimasu。",
+                    "translation": "Yes, I'll be reading a book at the cafe in front of the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Action location で + direct object を."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、一人ででカフェへ行きます。",
+                    "kana": "はい、ひとりででかふぇへいきます。",
+                    "romaji": "hai、hitoridedekafueheikimasu。",
+                    "translation": "Double で after 一人で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Do not repeat で after 一人で."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "カフェで何を食べますか。",
+                    "kana": "かふぇでなにをたべますか。",
+                    "romaji": "kafuedenaniotabemasuka。",
+                    "translation": "What will we eat at the cafe?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest food and drinks at the cafe:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "サンドイッチとケーキを食べます。お茶も飲みます。",
+                    "kana": "さんどいっちとけーきをたべます。おちゃものみます。",
+                    "romaji": "sandoicchitokeーkiotabemasu。ochamonomimasu。",
+                    "translation": "We'll eat sandwiches and cake. We'll drink tea too.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean と + を + も."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "パンとサラダを食べます。",
+                    "kana": "ぱんとさらだをたべます。",
+                    "romaji": "pantosaradaotabemasu。",
+                    "translation": "We'll eat bread and salad.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Simple, accurate direct object を."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "サンドイッチに食べます。",
+                    "kana": "さんどいっちにたべます。",
+                    "romaji": "sandoicchinitabemasu。",
+                    "translation": "Uses に instead of を.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Direct objects take を: サンドイッチを食べます."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あ、家族も駅に来ますか。",
+                    "kana": "あ、かぞくもえきにきますか。",
+                    "romaji": "a、kazokumoekinikimasuka。",
+                    "translation": "Oh, is your family coming to the station too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify who in your family is or isn't coming:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、父と母は家にいます。兄は会社です。",
+                    "kana": "いいえ、ちちとはははいえにいます。あにはかいしゃです。",
+                    "romaji": "iie、chichitohahahaieniimasu。anihakaishadesu。",
+                    "translation": "No, my father and mother are at home. My brother is at the office.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Accurate family terms + animate います."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、姉が来ます。父と母は来ません。",
+                    "kana": "はい、あねがきます。ちちとはははきません。",
+                    "romaji": "hai、anegakimasu。chichitohahahakimasen。",
+                    "translation": "Yes, my older sister is coming. My father and mother aren't coming.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clear affirmative/negative contrast with 来ます/来ません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、父と母は家にあります。",
+                    "kana": "いいえ、ちちとはははいえにあります。",
+                    "romaji": "iie、chichitohahahaieniarimasu。",
+                    "translation": "Uses あります for parents.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "People are animate — use います, never あります."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。カフェの後、どこへ行きますか。",
+                    "kana": "なるほど。かふぇのあと、どこへいきますか。",
+                    "romaji": "naruhodo。kafuenoato、dokoheikimasuka。",
+                    "translation": "I see. After the cafe, where will we go?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest where to go next:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "公園へ行きます。公園を話します。",
+                    "kana": "こうえんへいきます。こうえんをはなします。",
+                    "romaji": "kouenheikimasu。kouenohanashimasu。",
+                    "translation": "Uses wrong particle for location before 話します.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep it clean: 公園へ行きます。公園で話します。"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "公園へ行きます。それから家へ帰ります。",
+                    "kana": "こうえんへいきます。それからいえへかえります。",
+                    "romaji": "kouenheikimasu。sorekaraiehekaerimasu。",
+                    "translation": "We'll go to the park. Then I'll go back home.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_park",
+                    "feedback": "Clear motion vector へ with 行きます and 帰ります.",
+                    "branch_label": "Park"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "駅の近くのレストランへ行きます。",
+                    "kana": "えきのちかくのれすとらんへいきます。",
+                    "romaji": "ekinochikakunoresutoranheikimasu。",
+                    "translation": "We'll go to the restaurant near the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_rest",
+                    "feedback": "Clean の近く + へ + 行きます.",
+                    "branch_label": "Restaurant"
+                  }
+                ]
+              },
+              "t10_park": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "公園ですか！駅から公園までどのくらいかかりますか。",
+                    "kana": "こうえんですか！えきからこうえんまでどのくらいかかりますか。",
+                    "romaji": "kouendesuka！ekikarakouenmadedonokuraikakarimasuka。",
+                    "translation": "The park! How long does it take from the station to the park?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give the walking time to the park:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "歩いて十分かかります。",
+                    "kana": "あるいてじゅっぷんかかります。",
+                    "romaji": "aruitejuppunkakarimasu。",
+                    "translation": "It takes 10 minutes on foot.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "歩いて (no で) + かかります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "駅から公園まで歩いて五分です。",
+                    "kana": "えきからこうえんまであるいてごふんです。",
+                    "romaji": "ekikarakouenmadearuitegofundesu。",
+                    "translation": "It's 5 minutes on foot from the station to the park.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clean から〜まで + 歩いて."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "歩いてで十分かかります。",
+                    "kana": "あるいてでじゅっぷんかかります。",
+                    "romaji": "aruitedejuppunkakarimasu。",
+                    "translation": "Adds で after 歩いて.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "歩いて takes NO で!"
+                  }
+                ]
+              },
+              "t10_rest": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "レストランですね！ユキはカレーを食べます。",
+                    "kana": "れすとらんですね！ゆきはかれーをたべます。",
+                    "romaji": "resutorandesune！yukihakareーotabemasu。",
+                    "translation": "A restaurant! I'll eat curry."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "その後、家へ電車で帰りますか。",
+                    "kana": "そのあと、いえへでんしゃでかえりますか。",
+                    "romaji": "sonoato、iehedenshadekaerimasuka。",
+                    "translation": "After that, will you go back home by train?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm how you'll return home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、電車で家へ帰ります。",
+                    "kana": "はい、でんしゃでいえへかえります。",
+                    "romaji": "hai、denshadeiehekaerimasu。",
+                    "translation": "Yes, I'll go back home by train.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Vehicle で + home へ + 帰ります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、歩いて帰ります。家は近くです。",
+                    "kana": "いいえ、あるいてかえります。いえはちかくです。",
+                    "romaji": "iie、aruitekaerimasu。iehachikakudesu。",
+                    "translation": "No, I'll walk home. My home is nearby.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "歩いて (no で) + 帰ります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、電車で家へ行きます。",
+                    "kana": "はい、でんしゃでいえへいきます。",
+                    "romaji": "hai、denshadeieheikimasu。",
+                    "translation": "Uses 行きます instead of 帰ります for your own home.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 帰ります when returning to your own home."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "じゃあ、駅の前のカフェで会います！",
+                    "kana": "じゃあ、えきのまえのかふぇであいます！",
+                    "romaji": "jaa、ekinomaenokafuedeaimasu！",
+                    "translation": "Okay, let's meet at the cafe in front of the station!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm the meetup and wrap up:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい！カフェで会います。ありがとうございます！",
+                    "kana": "はい！かふぇであいます。ありがとうございます！",
+                    "romaji": "hai！kafuedeaimasu。arigatougozaimasu！",
+                    "translation": "Yes! We'll meet at the cafe. Thank you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean action site で + 会います.",
+                    "branch_label": "Confirm cafe"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい！カフェでユキさんに会います！",
+                    "kana": "はい！かふぇでゆきさんにあいます！",
+                    "romaji": "hai！kafuedeyukisanniaimasu！",
+                    "translation": "Yes! I'll meet you at the cafe, Yuki!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Uses both カフェで (place) and ユキさんに (person) + 会います.",
+                    "branch_label": "Confirm Yuki"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、カフェでユキさんを会います。",
+                    "kana": "いいえ、かふぇでゆきさんをあいます。",
+                    "romaji": "iie、kafuedeyukisanoaimasu。",
+                    "translation": "Uses を instead of に with 会います.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "会います requires に: ユキさんに会います."
                   }
                 ]
               },
@@ -630,33 +2219,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか！ありがとうございます。",
-                    "kana": "ああ、そうですか！ありがとうございます。",
-                    "romaji": "aa、soudesuka！arigatougozaimasu。",
-                    "translation": "Oh, I see! Thanks!"
+                    "text": "はい！またね！",
+                    "kana": "はい！またね！",
+                    "romaji": "hai！matane！",
+                    "translation": "Yes! See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You kept に会います distinct from action で and motion へ!"
+                "end_summary": "You coordinated a station meetup using に会います, origin から, vehicles で, and 歩いて."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました。",
-                    "kana": "わかりました。",
-                    "romaji": "wakarimashita。",
-                    "translation": "Got it."
+                    "text": "はい！カフェにいます！",
+                    "kana": "はい！かふぇにいます！",
+                    "romaji": "hai！kafueniimasu！",
+                    "translation": "Yes! I'll be at the cafe!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Clean meeting & returning exchange!"
+                "end_summary": "Great meetup chat combining spatial coordinates, transit modes, and に会います."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Lisa asks who you're meeting at the station.",
+          "grammar_explanation": "Your friend Yuki messages you to coordinate meeting up with someone at the station and grabbing coffee.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -669,7 +2258,7 @@
     {
       "lesson_id": "LES-N5-25-L4",
       "lesson_number": 4,
-      "title": "Going Home Alone",
+      "title": "Heading Home After Class",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -678,60 +2267,60 @@
         {
           "screen_id": "SCR-N5-25-L4-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Going Home Alone",
+          "prompt": "Heading Home After Class",
           "conversation_chat": {
             "chat_id": "CHAT-N5-25-04",
-            "topic": "Going Home Alone",
-            "scenario": "Tanaka asks if you're heading home with friends.",
-            "partner_name": "Tanaka",
-            "partner_avatar": "T",
-            "partner_role": "Classmate",
+            "topic": "Heading Home After Class",
+            "scenario": "Study partner Maria texts you right after class to talk about your trip home: alone vs with friends, stops, and legs.",
+            "partner_name": "Maria",
+            "partner_avatar": "M",
+            "partner_role": "Study partner",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "友達と家へ帰りますか。",
-                    "kana": "ともだちといえへかえりますか。",
-                    "romaji": "tomodachitoiehekaerimasuka。",
-                    "translation": "Are you going home with a friend?"
+                    "text": "こんにちは！もう家へ帰りますか。",
+                    "kana": "こんにちは！もういえへかえりますか。",
+                    "romaji": "konnichiha！mouiehekaerimasuka。",
+                    "translation": "Hello! Are you heading back home from university now?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — say you go home alone by train:",
+                "prompt": "Tell Maria whether you're going home alone or with friends:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、一人で電車で帰ります。",
-                    "kana": "いいえ、ひとりででんしゃでかえります。",
-                    "romaji": "iie、hitoridedenshadekaerimasu。",
-                    "translation": "No, I go home alone by train.",
+                    "text": "はい、一人で家へ帰ります。",
+                    "kana": "はい、ひとりでいえへかえります。",
+                    "romaji": "hai、hitorideiehekaerimasu。",
+                    "translation": "Yes, I'm going home alone.",
                     "quality": "correct",
                     "next_turn_id": "t2_alone",
-                    "feedback": "一人で naturally expresses doing something alone (no と!).",
-                    "branch_label": "Alone 一人で"
+                    "feedback": "一人で + home へ + 帰ります.",
+                    "branch_label": "Alone"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、一人で帰ります。",
-                    "kana": "いいえ、ひとりでかえります。",
-                    "romaji": "iie、hitoridekaerimasu。",
-                    "translation": "No, I go home alone.",
+                    "text": "はい、友達と駅まで帰ります。",
+                    "kana": "はい、ともだちとえきまでかえります。",
+                    "romaji": "hai、tomodachitoekimadekaerimasu。",
+                    "translation": "Yes, I'm heading back to the station with a friend.",
                     "quality": "correct",
-                    "next_turn_id": "t2_short",
-                    "feedback": "Clear and natural.",
-                    "branch_label": "Concise"
+                    "next_turn_id": "t2_friend",
+                    "feedback": "Accompaniment と + terminus まで + 帰ります.",
+                    "branch_label": "With friend"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、一人と帰ります。",
-                    "kana": "いいえ、ひとりとかえります。",
-                    "romaji": "iie、hitoritokaerimasu。",
-                    "translation": "Uses と with 一人.",
+                    "text": "はい、一人と家へ行きます。",
+                    "kana": "はい、ひとりといえへいきます。",
+                    "romaji": "hai、hitoritoieheikimasu。",
+                    "translation": "Uses と after 一人 and 行きます instead of 帰ります.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Never say 一人と — use 一人で ('alone')."
+                    "feedback": "Say 一人で (not 一人と) and 帰ります for returning home."
                   }
                 ]
               },
@@ -739,93 +2328,604 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "大学から家までバスで行きますか。",
-                    "kana": "だいがくからいえまでばすでいきますか。",
-                    "romaji": "daigakukaraiemadebasudeikimasuka。",
-                    "translation": "Do you go from university to home by bus?"
+                    "text": "一人ですか！大学から駅まで何で行きますか。",
+                    "kana": "ひとりですか！だいがくからえきまでなんでいきますか。",
+                    "romaji": "hitoridesuka！daigakukaraekimadenandeikimasuka。",
+                    "translation": "Alone! How do you go from the university to the station?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — not by bus; you walk from the station to home:",
+                "prompt": "Explain the first leg of your trip home:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、駅まで電車です。家まで歩きます。",
-                    "kana": "いいえ、えきまででんしゃです。いえまであるきます。",
-                    "romaji": "iie、ekimadedenshadesu。iemadearukimasu。",
-                    "translation": "No, train to the station. Then I walk home.",
+                    "text": "大学から駅まで歩いて行きます。",
+                    "kana": "だいがくからえきまであるいていきます。",
+                    "romaji": "daigakukaraekimadearuiteikimasu。",
+                    "translation": "I walk from the university to the station.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Natural multi-leg route using まで!",
-                    "branch_label": "Two legs"
+                    "next_turn_id": "t3",
+                    "feedback": "Origin から + terminus まで + 歩いて (no で)."
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、電車で行きます。",
-                    "kana": "いいえ、でんしゃでいきます。",
-                    "romaji": "iie、denshadeikimasu。",
-                    "translation": "No, I go by train.",
+                    "text": "大学から駅までバスで行きます。",
+                    "kana": "だいがくからえきまでばすでいきます。",
+                    "romaji": "daigakukaraekimadebasudeikimasu。",
+                    "translation": "I take the bus from the university to the station.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clear vehicle switch.",
-                    "branch_label": "Direct"
+                    "next_turn_id": "t3",
+                    "feedback": "Clear multi-leg start with から〜まで + バスで."
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、バスで行きます。",
-                    "kana": "いいえ、ばすでいきます。",
-                    "romaji": "iie、basudeikimasu。",
-                    "translation": "Contradicts いいえ.",
+                    "text": "大学まで駅から歩いて行きます。",
+                    "kana": "だいがくまでえきからあるいていきます。",
+                    "romaji": "daigakumadeekikaraaruiteikimasu。",
+                    "translation": "Swapped から and まで.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "You denied the bus, so name a different way to travel."
+                    "feedback": "Start at 大学から and end at 駅まで."
                   }
                 ]
               },
-              "t2_short": {
+              "t2_friend": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。国へ帰りますか。",
-                    "kana": "ああ、そうですか。くにへかえりますか。",
-                    "romaji": "aa、soudesuka。kunihekaerimasuka。",
-                    "translation": "Oh, I see. Are you going back to your country?"
+                    "text": "お友達とですか！いいですね！誰と帰りますか。",
+                    "kana": "おともだちとですか！いいですね！だれとかえりますか。",
+                    "romaji": "otomodachitodesuka！iidesune！daretokaerimasuka。",
+                    "translation": "With a friend! Nice! Who are you going back with?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — you're not going back to your country; your sister is coming here:",
+                "prompt": "Say which friend you are walking/commuting with:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、帰りません。姉が来ます。",
-                    "kana": "いいえ、かえりません。あねがきます。",
-                    "romaji": "iie、kaerimasen。anegakimasu。",
-                    "translation": "No, I'm not returning. My older sister is coming.",
+                    "text": "ケンさんと帰ります。ケンさんの家も近くです。",
+                    "kana": "けんさんとかえります。けんさんのいえもちかくです。",
+                    "romaji": "kensantokaerimasu。kensannoiemochikakudesu。",
+                    "translation": "I'm going back with Ken. Ken's home is nearby too.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Great contrast between 帰ります and 来ます!",
-                    "branch_label": "Contrast 来ます"
+                    "next_turn_id": "t3",
+                    "feedback": "Accompaniment と + possessive の + も."
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、家へ帰ります。",
-                    "kana": "いいえ、いえへかえります。",
-                    "romaji": "iie、iehekaerimasu。",
-                    "translation": "No, I'm going home.",
+                    "text": "リサさんと帰ります。駅まで歩いて行きます。",
+                    "kana": "りささんとかえります。えきまであるいていきます。",
+                    "romaji": "risasantokaerimasu。ekimadearuiteikimasu。",
+                    "translation": "I'm going back with Lisa. We walk to the station.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clear distinction between 家 and 国.",
-                    "branch_label": "Home vs country"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean と + まで + 歩いて (no で)."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、姉が来ます。",
-                    "kana": "はい、あねがきます。",
-                    "romaji": "hai、anegakimasu。",
-                    "translation": "Uses はい when denying.",
+                    "text": "ケンさんに帰ります。",
+                    "kana": "けんさんにかえります。",
+                    "romaji": "kensannikaerimasu。",
+                    "translation": "Uses に instead of と for accompaniment.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Begin with いいえ since you aren't returning to your home country."
+                    "feedback": "Use と (not に) for doing an action together: ケンさんと帰ります."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。それから、駅から家まで何で行きますか。",
+                    "kana": "なるほど。それから、えきからいえまでなんでいきますか。",
+                    "romaji": "naruhodo。sorekara、ekikaraiemadenandeikimasuka。",
+                    "translation": "I see. Then how do you go from the station to your home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Explain the second leg of your commute home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅から家まで電車で行きます。",
+                    "kana": "えきからいえまででんしゃでいきます。",
+                    "romaji": "ekikaraiemadedenshadeikimasu。",
+                    "translation": "I go from the station to my home by train.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Origin から + terminus まで + vehicle で."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "地下鉄で帰ります。十五分かかります。",
+                    "kana": "ちかてつでかえります。じゅうごふんかかります。",
+                    "romaji": "chikatetsudekaerimasu。juugofunkakarimasu。",
+                    "translation": "I go back by subway. It takes 15 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean vehicle で + 帰ります + かかります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "電車に家まで帰ります。",
+                    "kana": "でんしゃにいえまでかえります。",
+                    "romaji": "denshaniiemadekaerimasu。",
+                    "translation": "Uses に instead of で on train.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Vehicles take で: 電車で家まで帰ります."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか。大学から家まで、どのくらいかかりますか。",
+                    "kana": "そうですか。だいがくからいえまで、どのくらいかかりますか。",
+                    "romaji": "soudesuka。daigakukaraiemade、donokuraikakarimasuka。",
+                    "translation": "I see. How long does it take from the university to your home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with the total duration:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "三十分かかります。",
+                    "kana": "さんじゅっぷんかかります。",
+                    "romaji": "sanjuppunkakarimasu。",
+                    "translation": "It takes 30 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Natural duration + かかります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一時間かかります。二時間はかかりません。",
+                    "kana": "いちじかんかかります。にじかんはかかりません。",
+                    "romaji": "ichijikankakarimasu。nijikanhakakarimasen。",
+                    "translation": "It takes an hour. It doesn't take two hours.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clear contrast with かかります and かかりません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "三十分で行きます。",
+                    "kana": "さんじゅっぷんでいきます。",
+                    "romaji": "sanjuppundeikimasu。",
+                    "translation": "Uses 行きます instead of かかります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "To state travel duration, use かかります: 三十分かかります."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "駅の近くでコンビニへ行きますか。",
+                    "kana": "えきのちかくでこんびにへいきますか。",
+                    "romaji": "ekinochikakudekonbiniheikimasuka。",
+                    "translation": "Do you stop at the convenience store near the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Maria whether you stop at a store on the way home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、コンビニへ行きます。パンと水を買います。",
+                    "kana": "はい、こんびにへいきます。ぱんとすいをかいます。",
+                    "romaji": "hai、konbiniheikimasu。pantosuiokaimasu。",
+                    "translation": "Yes, I go to the convenience store. I buy bread and water.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_stop",
+                    "feedback": "Motion へ + object を + 買います.",
+                    "branch_label": "Stop at store"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、どこへも行きません。家へ帰ります。",
+                    "kana": "いいえ、どこへもいきません。いえへかえります。",
+                    "romaji": "iie、dokohemoikimasen。iehekaerimasu。",
+                    "translation": "No, I don't go anywhere. I go straight home.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_skip",
+                    "feedback": "Spot-on どこへも行きません + 帰ります.",
+                    "branch_label": "Go straight home"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、どこも行きます。",
+                    "kana": "いいえ、どこもいきます。",
+                    "romaji": "iie、dokomoikimasu。",
+                    "translation": "Pairs どこも with affirmative 行きます.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "どこへも pairs with NEGATIVE 行きません to mean 'nowhere'."
+                  }
+                ]
+              },
+              "t6_stop": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私もよくコンビニへ行きます！そこで何を買いますか。",
+                    "kana": "わたしもよくこんびにへいきます！そこでなにをかいますか。",
+                    "romaji": "watashimoyokukonbiniheikimasu！sokodenaniokaimasuka。",
+                    "translation": "I go to the convenience store too! What else do you buy there?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Name what else you pick up at the convenience store:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ミルクとバナナを買います。雑誌も買います。",
+                    "kana": "みるくとばななをかいます。ざっしもかいます。",
+                    "romaji": "mirukutobananaokaimasu。zasshimokaimasu。",
+                    "translation": "I buy milk and bananas. I buy a magazine too.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean と + を + も."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "サンドイッチとお茶を買います。",
+                    "kana": "さんどいっちとおちゃをかいます。",
+                    "romaji": "sandoicchitoochaokaimasu。",
+                    "translation": "I buy a sandwich and tea.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Direct object を + 買います."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "コンビニにバナナを買います。",
+                    "kana": "こんびににばななをかいます。",
+                    "romaji": "konbininibananaokaimasu。",
+                    "translation": "Uses に instead of で for buying location.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Mark the store where you buy with で: コンビニでバナナを買います."
+                  }
+                ]
+              },
+              "t6_skip": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですね！家にご飯がありますか。",
+                    "kana": "そうですね！いえにごはんがありますか。",
+                    "romaji": "soudesune！ienigohangaarimasuka。",
+                    "translation": "Right! Do you have food at home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm what food is waiting at home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、家にカレーとサラダがあります。",
+                    "kana": "はい、いえにかれーとさらだがあります。",
+                    "romaji": "hai、ienikareーtosaradagaarimasu。",
+                    "translation": "Yes, there's curry and salad at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Static existence に + と + あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、家でパンと魚があります。",
+                    "kana": "はい、いえでぱんとさかながあります。",
+                    "romaji": "hai、iedepantosakanagaarimasu。",
+                    "translation": "Uses で instead of に with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Existence verbs (あります/います) always require に, not で: はい、家にパンと魚があります。"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、家でカレーがあります。",
+                    "kana": "はい、いえでかれーがあります。",
+                    "romaji": "hai、iedekareーgaarimasu。",
+                    "translation": "Uses で instead of に with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Existence あります always uses に, never で."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。家に家族はいますか。",
+                    "kana": "なるほど。いえにかぞくはいますか。",
+                    "romaji": "naruhodo。ienikazokuhaimasuka。",
+                    "translation": "I see. Is your family at home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer about who is at home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、母と姉が家にいます。",
+                    "kana": "はい、ははとあねがいえにいます。",
+                    "romaji": "hai、hahatoanegaieniimasu。",
+                    "translation": "Yes, my mother and older sister are at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean family nouns + に + animate います."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、誰もいません。猫がいます。",
+                    "kana": "いいえ、だれもいません。ねこがいます。",
+                    "romaji": "iie、daremoimasen。nekogaimasu。",
+                    "translation": "No, nobody is home. There's a cat.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Sharp contrast with 誰もいません + 猫がいます."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、母と姉が家にあります。",
+                    "kana": "はい、ははとあねがいえにあります。",
+                    "romaji": "hai、hahatoanegaieniarimasu。",
+                    "translation": "Uses あります for family members.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "People are animate — use います, never あります."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか！家で何をしますか。勉強しますか。",
+                    "kana": "そうですか！いえでなにをしますか。べんきょうしますか。",
+                    "romaji": "soudesuka！iedenanioshimasuka。benkyoushimasuka。",
+                    "translation": "I see! What do you do at home? Do you study?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Maria what you do after getting home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、部屋で日本語を勉強します。テレビも見ます。",
+                    "kana": "はい、へやでにほんごをべんきょうします。てれびもみます。",
+                    "romaji": "hai、heyadenihongoobenkyoushimasu。terebimomimasu。",
+                    "translation": "Yes, I study Japanese in my room. I watch TV too.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Action location で + を + も."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、勉強しません。ラジオを聞きます。",
+                    "kana": "いいえ、べんきょうしません。らじおをききます。",
+                    "romaji": "iie、benkyoushimasen。rajiookikimasu。",
+                    "translation": "No, I don't study. I listen to the radio.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean negative + alternative with を."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、部屋に日本語を勉強します。",
+                    "kana": "はい、へやににほんごをべんきょうします。",
+                    "romaji": "hai、heyaninihongoobenkyoushimasu。",
+                    "translation": "Uses に instead of で with 勉強します.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "勉強します is an action verb — use で for the room."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！マリアは今、図書館へ行きます。",
+                    "kana": "いいですね！まりあはいま、としょかんへいきます。",
+                    "romaji": "iidesune！mariahaima、toshokanheikimasu。",
+                    "translation": "Nice! I'm going to the library now."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "電車で行きますか。歩いて行きますか。",
+                    "kana": "でんしゃでいきますか。あるいていきますか。",
+                    "romaji": "denshadeikimasuka。aruiteikimasuka。",
+                    "translation": "Should I take the train or walk?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give Maria advice on getting to the library:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "歩いて行きます。十分かかりません。",
+                    "kana": "あるいていきます。じゅっぷんかかりません。",
+                    "romaji": "aruiteikimasu。juppunkakarimasen。",
+                    "translation": "Walk there. It doesn't take 10 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_walk",
+                    "feedback": "歩いて (no で) + negative かかりません.",
+                    "branch_label": "Suggest walking"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "自転車かバスで行きます。バスは大学の前です。",
+                    "kana": "じてんしゃかばすでいきます。ばすはだいがくのまえです。",
+                    "romaji": "jitenshakabasudeikimasu。basuhadaigakunomaedesu。",
+                    "translation": "Go by bicycle or bus. The bus is in front of the university.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_bus",
+                    "feedback": "か links transport modes before で.",
+                    "branch_label": "Bike / bus"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "歩いてで行きます。",
+                    "kana": "あるいてでいきます。",
+                    "romaji": "aruitedeikimasu。",
+                    "translation": "Adds で after 歩いて.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never add で after 歩いて!"
+                  }
+                ]
+              },
+              "t10_walk": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですね！歩いて図書館へ行きます。",
+                    "kana": "そうですね！あるいてとしょかんへいきます。",
+                    "romaji": "soudesune！aruitetoshokanheikimasu。",
+                    "translation": "Right! I'll walk to the library."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "私は一人で勉強します。",
+                    "kana": "わたしはひとりでべんきょうします。",
+                    "romaji": "watashihahitoridebenkyoushimasu。",
+                    "translation": "I'll study alone at the library."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Encourage Maria's study session:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいですね！図書館に勉強します！",
+                    "kana": "いいですね！としょかんにべんきょうします！",
+                    "romaji": "iidesune！toshokannibenkyoushimasu！",
+                    "translation": "Uses に instead of で for study location.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "勉強します is an action verb, so use で for the library: 図書館で勉強ですね！"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいですね！私も家で勉強します。",
+                    "kana": "いいですね！わたしもいえでべんきょうします。",
+                    "romaji": "iidesune！watashimoiedebenkyoushimasu。",
+                    "translation": "Nice! I'll study at home too.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Additive も + action location で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "そうですね！私も一人で部屋で本を読みます。",
+                    "kana": "そうですね！わたしもひとりでへやでほんをよみます。",
+                    "romaji": "soudesune！watashimohitorideheyadehonoyomimasu。",
+                    "translation": "I see! I'll read a book alone in my room too.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clean 一人で + action location で + を."
+                  }
+                ]
+              },
+              "t10_bus": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "バスですか！大学から図書館まで、五分ですか。",
+                    "kana": "ばすですか！だいがくからとしょかんまで、ごふんですか。",
+                    "romaji": "basudesuka！daigakukaratoshokanmade、gofundesuka。",
+                    "translation": "By bus! Is it 5 minutes from the university to the library?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm the bus time:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、五分くらいかかります。",
+                    "kana": "はい、ごふんくらいかかります。",
+                    "romaji": "hai、gofunkuraikakarimasu。",
+                    "translation": "Yes, it takes about 5 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Natural estimate with くらい + かかります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、十分かかります。",
+                    "kana": "いいえ、じゅっぷんかかります。",
+                    "romaji": "iie、juppunkakarimasu。",
+                    "translation": "No, it takes 10 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Direct correction with かかります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、五分で帰ります。",
+                    "kana": "はい、ごふんでかえります。",
+                    "romaji": "hai、gofundekaerimasu。",
+                    "translation": "Wrong verb and particle.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use かかります without で: 五分かかります."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！じゃあ、マリアは図書館へ行きます。またね！",
+                    "kana": "ありがとうございます！じゃあ、まりあはとしょかんへいきます。またね！",
+                    "romaji": "arigatougozaimasu！jaa、mariahatoshokanheikimasu。matane！",
+                    "translation": "Thank you! Well then, I'll go to the library. See you!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say goodbye as you head home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい！私は家へ帰ります。また大学で会います！",
+                    "kana": "はい！わたしはいえへかえります。まただいがくであいます！",
+                    "romaji": "hai！watashihaiehekaerimasu。matadaigakudeaimasu！",
+                    "translation": "Yes! I'm heading home. See you at university!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean 帰ります + action location で + 会います.",
+                    "branch_label": "See you at uni"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "またね！また会います！",
+                    "kana": "またね！またあいます！",
+                    "romaji": "matane！mataaimasu！",
+                    "translation": "See you! Take care!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural, friendly closing.",
+                    "branch_label": "Warm goodbye"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、私は家へ行きます。",
+                    "kana": "はい、わたしはいえへいきます。",
+                    "romaji": "hai、watashihaieheikimasu。",
+                    "translation": "Uses 行きます instead of 帰ります for your own home.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 帰ります for going back to your own home."
                   }
                 ]
               },
@@ -833,33 +2933,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか！",
-                    "kana": "ああ、そうですか！",
-                    "romaji": "aa、soudesuka！",
-                    "translation": "Oh, I see!"
+                    "text": "はい！また大学で会います！",
+                    "kana": "はい！まただいがくであいます！",
+                    "romaji": "hai！matadaigakudeaimasu！",
+                    "translation": "Yes! See you at university!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You nailed 一人で and motion vectors 行きます/来ます/帰ります!"
+                "end_summary": "You talked through a multi-leg commute home using 一人で, と, 歩いて, から〜まで, and どこへも行きません."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました。ありがとうございます。",
-                    "kana": "わかりました。ありがとうございます。",
-                    "romaji": "wakarimashita。arigatougozaimasu。",
-                    "translation": "Got it. Thanks!"
+                    "text": "はい！ありがとうございます！",
+                    "kana": "はい！ありがとうございます！",
+                    "romaji": "hai！arigatougozaimasu！",
+                    "translation": "Yes! Thank you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Smooth commuting check-in!"
+                "end_summary": "Clean wrap-up contrasting 帰ります vs 行きます and action location で vs existence に."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Tanaka asks if you're heading home with friends.",
+          "grammar_explanation": "Study partner Maria texts you right after class to talk about your trip home: alone vs with friends, stops, and legs.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -872,7 +2972,7 @@
     {
       "lesson_id": "LES-N5-25-L5",
       "lesson_number": 5,
-      "title": "Weekend Family Visit",
+      "title": "Planning a Family Trip to Tokyo, Osaka & Kyoto",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -881,13 +2981,13 @@
         {
           "screen_id": "SCR-N5-25-L5-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Weekend Family Visit",
+          "prompt": "Planning a Family Trip to Tokyo, Osaka & Kyoto",
           "conversation_chat": {
             "chat_id": "CHAT-N5-25-05",
-            "topic": "Weekend Family Visit",
-            "scenario": "Emma asks where you and your family are heading.",
-            "partner_name": "Emma",
-            "partner_avatar": "E",
+            "topic": "Planning a Family Trip to Tokyo, Osaka & Kyoto",
+            "scenario": "Your friend Lisa asks about your family trip plan across Tokyo, Osaka, and Kyoto: transport, stops, and hotels.",
+            "partner_name": "Lisa",
+            "partner_avatar": "L",
             "partner_role": "Friend",
             "start_turn_id": "t1",
             "turns": {
@@ -895,140 +2995,637 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "どこへ行きますか。",
-                    "kana": "どこへいきますか。",
-                    "romaji": "dokoheikimasuka。",
-                    "translation": "Where are you going?"
+                    "text": "こんにちは！家族とどこへ行きますか。",
+                    "kana": "こんにちは！かぞくとどこへいきますか。",
+                    "romaji": "konnichiha！kazokutodokoheikimasuka。",
+                    "translation": "Hello! Where are you going with your family?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you are going to Tokyo or Kyoto with your family:",
+                "prompt": "Tell Lisa where your family trip is heading:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "家族と東京へ行きます。",
-                    "kana": "かぞくととうきょうへいきます。",
-                    "romaji": "kazokutotoukyouheikimasu。",
-                    "translation": "I'm going to Tokyo with my family.",
+                    "text": "家族と東京と京都へ行きます。",
+                    "kana": "かぞくととうきょうときょうとへいきます。",
+                    "romaji": "kazokutotoukyoutokyoutoheikimasu。",
+                    "translation": "I'm going to Tokyo and Kyoto with my family.",
                     "quality": "correct",
-                    "next_turn_id": "t2_tokyo",
-                    "feedback": "Pairs companion と and directional へ.",
-                    "branch_label": "Tokyo + と"
+                    "next_turn_id": "t2_tk",
+                    "feedback": "Accompaniment と + destinations with と + へ + 行きます.",
+                    "branch_label": "Tokyo & Kyoto"
                   },
                   {
                     "id": "o2",
-                    "text": "父と母と公園に行きます。",
-                    "kana": "ちちとははとこうえんにいきます。",
-                    "romaji": "chichitohahatokouenniikimasu。",
-                    "translation": "I'm going to the park with my parents.",
+                    "text": "家族と大阪へ行きます。",
+                    "kana": "かぞくとおおさかへいきます。",
+                    "romaji": "kazokutooosakaheikimasu。",
+                    "translation": "I'm going to Osaka with my family.",
                     "quality": "correct",
-                    "next_turn_id": "t2_park",
-                    "feedback": "Uses destination に cleanly with 行きます.",
-                    "branch_label": "Destination に"
+                    "next_turn_id": "t2_osaka",
+                    "feedback": "Clean 家族と + destination へ + 行きます.",
+                    "branch_label": "Osaka"
                   },
                   {
                     "id": "o3",
-                    "text": "家族で東京を行きます。",
-                    "kana": "かぞくでとうきょうをいきます。",
-                    "romaji": "kazokudetoukyouoikimasu。",
-                    "translation": "Uses を instead of へ/に.",
+                    "text": "家族に東京へ行きます。",
+                    "kana": "かぞくにとうきょうへいきます。",
+                    "romaji": "kazokunitoukyouheikimasu。",
+                    "translation": "Uses に instead of と for accompaniment.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Destinations always take へ or に, never を."
+                    "feedback": "Use と (not に) for traveling with someone: 家族と行きます."
                   }
                 ]
               },
-              "t2_tokyo": {
+              "t2_tk": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "東京でどこへ行きますか。",
-                    "kana": "とうきょうでどこへいきますか。",
-                    "romaji": "toukyoudedokoheikimasuka。",
-                    "translation": "Where in Tokyo will you go?"
+                    "text": "東京と京都ですか！いいね！誰と行きますか。",
+                    "kana": "とうきょうときょうとですか！いいね！だれといきますか。",
+                    "romaji": "toukyoutokyoutodesuka！iine！daretoikimasuka。",
+                    "translation": "Tokyo and Kyoto! Nice! Who in your family is going?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you'll go to a hotel near the station:",
+                "prompt": "Name which family members are traveling:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "駅の近くのホテルへ行きます。",
-                    "kana": "えきのちかくのほてるへいきます。",
-                    "romaji": "ekinochikakunohoteruheikimasu。",
-                    "translation": "I'll go to a hotel near the station.",
+                    "text": "父と母と兄と行きます。",
+                    "kana": "ちちとははとあにといきます。",
+                    "romaji": "chichitohahatoanitoikimasu。",
+                    "translation": "I'm going with my father, mother, and older brother.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Great layering of の近く + へ.",
-                    "branch_label": "Full phrase"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean family list with と + 行きます."
                   },
                   {
                     "id": "o2",
-                    "text": "東京駅へ行きます。",
-                    "kana": "とうきょうえきへいきます。",
-                    "romaji": "toukyouekiheikimasu。",
-                    "translation": "I'll go to Tokyo Station.",
+                    "text": "父と母と姉です。兄は行きません。",
+                    "kana": "ちちとははとあねです。あにはいきません。",
+                    "romaji": "chichitohahatoanedesu。anihaikimasen。",
+                    "translation": "My father, mother, and older sister. My brother isn't going.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean, direct destination.",
-                    "branch_label": "Station"
+                    "next_turn_id": "t3",
+                    "feedback": "Clear affirmative/negative contrast."
                   },
                   {
                     "id": "o3",
-                    "text": "ホテルで東京へ行きます。",
-                    "kana": "ほてるでとうきょうへいきます。",
-                    "romaji": "hoterudetoukyouheikimasu。",
-                    "translation": "Marks hotel as a vehicle.",
+                    "text": "父と母と兄に行きます。",
+                    "kana": "ちちとははとあににいきます。",
+                    "romaji": "chichitohahatoaniniikimasu。",
+                    "translation": "Uses に instead of と for people.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use ホテルへ (destination), not ホテルで."
+                    "feedback": "Use と (not に) when traveling together with people."
                   }
                 ]
               },
-              "t2_park": {
+              "t2_osaka": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "何で行きますか。",
-                    "kana": "なんでいきますか。",
-                    "romaji": "nandeikimasuka。",
-                    "translation": "How are you going?"
+                    "text": "大阪ですか！いいですね！誰と行きますか。",
+                    "kana": "おおさかですか！いいですね！だれといきますか。",
+                    "romaji": "oosakadesuka！iidesune！daretoikimasuka。",
+                    "translation": "Osaka! Nice! Who in your family is going?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you'll go by car or on foot:",
+                "prompt": "Answer which family members are coming to Osaka:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "車で行きます。",
-                    "kana": "くるまでいきます。",
-                    "romaji": "kurumadeikimasu。",
-                    "translation": "We'll go by car.",
+                    "text": "母と姉と行きます。",
+                    "kana": "ははとあねといきます。",
+                    "romaji": "hahatoanetoikimasu。",
+                    "translation": "I'm going with my mother and older sister.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Transit means particle で.",
-                    "branch_label": "By car"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean accompaniment と before 行きます."
                   },
                   {
                     "id": "o2",
-                    "text": "歩いて行きます。",
-                    "kana": "あるいていきます。",
-                    "romaji": "aruiteikimasu。",
-                    "translation": "We'll walk.",
+                    "text": "家族はみんな行きます。父も母も兄も姉もです。",
+                    "kana": "かぞくはみんないきます。ちちもははもあにもあねもです。",
+                    "romaji": "kazokuhaminnaikimasu。chichimohahamoanimoanemodesu。",
+                    "translation": "My whole family is going. Father, mother, brother, and sister too.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Remember: zero で after 歩いて!",
-                    "branch_label": "On foot"
+                    "next_turn_id": "t3",
+                    "feedback": "Great use of additive も across family terms."
                   },
                   {
                     "id": "o3",
-                    "text": "歩いてで行きます。",
-                    "kana": "あるいてでいきます。",
-                    "romaji": "aruitedeikimasu。",
-                    "translation": "Double particle error.",
+                    "text": "一人で家族と行きます。",
+                    "kana": "ひとりでかぞくといきます。",
+                    "romaji": "hitoridekazokutoikimasu。",
+                    "translation": "Contradicts 'alone' with 'with family'.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Drop で after 歩いて."
+                    "feedback": "Choose either 一人で (alone) OR 家族と (with family), never both!"
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！そこまで何で行きますか。",
+                    "kana": "いいですね！そこまでなんでいきますか。",
+                    "romaji": "iidesune！sokomadenandeikimasuka。",
+                    "translation": "Nice! How are you getting there?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Explain whether you travel by plane or train:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "空港から飛行機で行きます。",
+                    "kana": "くうこうからひこうきでいきます。",
+                    "romaji": "kuukoukarahikoukideikimasu。",
+                    "translation": "We go from the airport by plane.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Origin から + vehicle で + 行きます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "電車で行きます。飛行機では行きません。",
+                    "kana": "でんしゃでいきます。ひこうきではいきません。",
+                    "romaji": "denshadeikimasu。hikoukidehaikimasen。",
+                    "translation": "We go by train. We don't go by plane.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Sharp contrast between 電車で and 飛行機では."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "空港から飛行機を行きます。",
+                    "kana": "くうこうからひこうきをいきます。",
+                    "romaji": "kuukoukarahikoukioikimasu。",
+                    "translation": "Uses を instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Mark the transport mode with で: 飛行機で行きます."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。空港まで何で行きますか。",
+                    "kana": "なるほど。くうこうまでなんでいきますか。",
+                    "romaji": "naruhodo。kuukoumadenandeikimasuka。",
+                    "translation": "I see. How do you get to the airport?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer how your family travels to the airport:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "家から空港までタクシーで行きます。",
+                    "kana": "いえからくうこうまでたくしーでいきます。",
+                    "romaji": "iekarakuukoumadetakushiーdeikimasu。",
+                    "translation": "We go from home to the airport by taxi.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Full から〜まで + vehicle で."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "バスで空港へ行きます。三十分かかります。",
+                    "kana": "ばすでくうこうへいきます。さんじゅっぷんかかります。",
+                    "romaji": "basudekuukouheikimasu。sanjuppunkakarimasu。",
+                    "translation": "We go to the airport by bus. It takes 30 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Vehicle で + へ + かかります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "家まで空港からタクシーで行きます。",
+                    "kana": "いえまでくうこうからたくしーでいきます。",
+                    "romaji": "iemadekuukoukaratakushiーdeikimasu。",
+                    "translation": "Swapped から and まで.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Origin takes から and terminus takes まで: 家から空港まで."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか！ホテルはどこにありますか。",
+                    "kana": "そうですか！ほてるはどこにありますか。",
+                    "romaji": "soudesuka！hoteruhadokoniarimasuka。",
+                    "translation": "I see! Where is your hotel?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose where your hotel is located:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅の前にあります。",
+                    "kana": "えきのまえにあります。",
+                    "romaji": "ekinomaeniarimasu。",
+                    "translation": "It's in front of the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_sta",
+                    "feedback": "Exact の前に + あります.",
+                    "branch_label": "Near station"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "公園の近くにあります。",
+                    "kana": "こうえんのちかくにあります。",
+                    "romaji": "kouennochikakuniarimasu。",
+                    "translation": "It's near the park.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_park",
+                    "feedback": "Clean の近くに + あります.",
+                    "branch_label": "Near park"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "駅の前にいます。",
+                    "kana": "えきのまえにいます。",
+                    "romaji": "ekinomaeniimasu。",
+                    "translation": "Uses います for a hotel.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "ホテル (hotel) is inanimate — use あります, not います."
+                  }
+                ]
+              },
+              "t6_sta": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "駅の前ですか！駅からホテルまで歩いて五分ですか。",
+                    "kana": "えきのまえですか！えきからほてるまであるいてごふんですか。",
+                    "romaji": "ekinomaedesuka！ekikarahoterumadearuitegofundesuka。",
+                    "translation": "In front of the station! Is it 5 minutes walking from the station to the hotel?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm how fast the walk from the station is:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、歩いて五分かかりません。",
+                    "kana": "はい、あるいてごふんかかりません。",
+                    "romaji": "hai、aruitegofunkakarimasen。",
+                    "translation": "Yes, it takes less than 5 minutes on foot.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "歩いて (no で) + negative かかりません."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、ホテルは駅の隣にあります。",
+                    "kana": "はい、ほてるはえきのとなりにあります。",
+                    "romaji": "hai、hoteruhaekinotonariniarimasu。",
+                    "translation": "Yes, the hotel is right next to the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clear の隣に + あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、歩いてで五分です。",
+                    "kana": "はい、あるいてでごふんです。",
+                    "romaji": "hai、aruitedegofundesu。",
+                    "translation": "Adds で after 歩いて.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never put で after 歩いて!"
+                  }
+                ]
+              },
+              "t6_park": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "公園の近くですか！いいですね！ホテルの近くにレストランはありますか。",
+                    "kana": "こうえんのちかくですか！いいですね！ほてるのちかくにれすとらんはありますか。",
+                    "romaji": "kouennochikakudesuka！iidesune！hoterunochikakuniresutoranhaarimasuka。",
+                    "translation": "Near the park! Nice! Are there restaurants near the hotel?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm restaurants and cafes around the hotel:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ホテルの近くにレストランとカフェがあります。",
+                    "kana": "はい、ほてるのちかくにれすとらんとかふぇがあります。",
+                    "romaji": "hai、hoterunochikakuniresutorantokafuegaarimasu。",
+                    "translation": "Yes, there's a restaurant and a cafe near the hotel.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Exact の近くに + と + あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、コンビニもあります。ホテルの外にあります。",
+                    "kana": "はい、こんびにもあります。ほてるのそとにあります。",
+                    "romaji": "hai、konbinimoarimasu。hoterunosotoniarimasu。",
+                    "translation": "Yes, there's a convenience store too. It's outside the hotel.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean も + の外に + あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、ホテルの近くでレストランがあります。",
+                    "kana": "はい、ほてるのちかくでれすとらんがあります。",
+                    "romaji": "hai、hoterunochikakuderesutorangaarimasu。",
+                    "translation": "Uses で instead of に with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Static existence あります requires に, never で."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "東京から京都まで、電車でどのくらいかかりますか。",
+                    "kana": "とうきょうからきょうとまで、でんしゃでどのくらいかかりますか。",
+                    "romaji": "toukyoukarakyoutomade、denshadedonokuraikakarimasuka。",
+                    "translation": "How long does it take from Tokyo to Kyoto by train?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Lisa the train duration between Tokyo and Kyoto:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "東京から京都まで電車で二時間かかります。",
+                    "kana": "とうきょうからきょうとまででんしゃでにじかんかかります。",
+                    "romaji": "toukyoukarakyoutomadedenshadenijikankakarimasu。",
+                    "translation": "It takes 2 hours by train from Tokyo to Kyoto.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean から〜まで + vehicle で + duration + かかります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "三時間はかかりません。二時間くらいです。",
+                    "kana": "さんじかんはかかりません。にじかんくらいです。",
+                    "romaji": "sanjikanhakakarimasen。nijikankuraidesu。",
+                    "translation": "It doesn't take 3 hours. It's about 2 hours.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Natural negative/estimate contrast."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "東京へ京都から二時間です。",
+                    "kana": "とうきょうへきょうとからにじかんです。",
+                    "romaji": "toukyouhekyoutokaranijikandesu。",
+                    "translation": "Swapped origin and destination.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "From Tokyo TO Kyoto is 東京から京都まで."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "京都から大阪までも行きますか。",
+                    "kana": "きょうとからおおさかまでもいきますか。",
+                    "romaji": "kyoutokaraoosakamademoikimasuka。",
+                    "translation": "Will you go from Kyoto to Osaka too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer about visiting Osaka from Kyoto:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、電車で大阪へ行きます。三十分かかります。",
+                    "kana": "はい、でんしゃでおおさかへいきます。さんじゅっぷんかかります。",
+                    "romaji": "hai、denshadeoosakaheikimasu。sanjuppunkakarimasu。",
+                    "translation": "Yes, we go to Osaka by train. It takes 30 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean vehicle で + へ + かかります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、大阪へ行きます。東京と京都へ行きません。",
+                    "kana": "いいえ、おおさかへいきます。とうきょうときょうとへいきません。",
+                    "romaji": "iie、oosakaheikimasu。toukyoutokyoutoheikimasen。",
+                    "translation": "Contradicts your plan to visit Tokyo and Kyoto.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep it clear and consistent: いいえ、大阪へは行きません。"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、大阪へは行きません。",
+                    "kana": "いいえ、おおさかへはいきません。",
+                    "romaji": "iie、oosakahehaikimasen。",
+                    "translation": "No, we aren't going to Osaka.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Sharp contrastive へは with negative 行きません."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "京都で誰かに会いますか。友達はいますか。",
+                    "kana": "きょうとでだれかにあいますか。ともだちはいますか。",
+                    "romaji": "kyoutodedarekaniaimasuka。tomodachihaimasuka。",
+                    "translation": "Will you meet anyone in Kyoto? Do you have friends there?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Lisa whether you're meeting someone in Kyoto:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、京都で友達の田中さんを会います。",
+                    "kana": "はい、きょうとでともだちのたなかさんをあいます。",
+                    "romaji": "hai、kyoutodetomodachinotanakasanoaimasu。",
+                    "translation": "Uses を instead of に with 会います.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say it with に before 会います: はい、京都で友達の田中さんに会います。"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、京都で友達の田中さんに会います。",
+                    "kana": "はい、きょうとでともだちのたなかさんにあいます。",
+                    "romaji": "hai、kyoutodetomodachinotanakasanniaimasu。",
+                    "translation": "Yes, I'm meeting my friend Tanaka in Kyoto.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_meet",
+                    "feedback": "Spot-on action site で + person に + 会います.",
+                    "branch_label": "Meet Tanaka"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、誰にも会いません。家族と公園へ行きます。",
+                    "kana": "いいえ、だれにもあいません。かぞくとこうえんへいきます。",
+                    "romaji": "iie、darenimoaimasen。kazokutokouenheikimasu。",
+                    "translation": "No, I'm not meeting anyone. I'm going to the park with my family.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_fam",
+                    "feedback": "Clean 誰にも会いません + 家族と.",
+                    "branch_label": "Family only"
+                  }
+                ]
+              },
+              "t10_meet": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "田中さんですか！京都のどこで会いますか。",
+                    "kana": "たなかさんですか！きょうとのどこであいますか。",
+                    "romaji": "tanakasandesuka！kyoutonodokodeaimasuka。",
+                    "translation": "Tanaka! Where in Kyoto will you meet?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say where in Kyoto you'll meet Tanaka:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "京都駅の前で会います。それからカフェへ行きます。",
+                    "kana": "きょうとえきのまえであいます。それからかふぇへいきます。",
+                    "romaji": "kyoutoekinomaedeaimasu。sorekarakafueheikimasu。",
+                    "translation": "We'll meet in front of Kyoto Station. Then we'll go to a cafe.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Spatial の前 + action site で + へ."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "レストランで会います。魚とご飯を食べます。",
+                    "kana": "れすとらんであいます。さかなとごはんをたべます。",
+                    "romaji": "resutorandeaimasu。sakanatogohanotabemasu。",
+                    "translation": "We'll meet at a restaurant. We'll eat fish and rice.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Consistent action location で + を."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "京都駅の前に会います。",
+                    "kana": "きょうとえきのまえにあいます。",
+                    "romaji": "kyoutoekinomaeniaimasu。",
+                    "translation": "Uses に instead of で for the meeting place.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Mark the meeting PLACE with で: 京都駅の前で会います."
+                  }
+                ]
+              },
+              "t10_fam": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ご家族と公園、いいですね！レストランでご飯を食べますか。",
+                    "kana": "ごかぞくとこうえん、いいですね！れすとらんでごはんをたべますか。",
+                    "romaji": "gokazokutokouen、iidesune！resutorandegohanotabemasuka。",
+                    "translation": "The park with your family sounds nice! Will you eat at a restaurant?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm what your family will eat in Kyoto:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、家族とレストランで魚を食べます。",
+                    "kana": "はい、かぞくとれすとらんでさかなをたべます。",
+                    "romaji": "hai、kazokutoresutorandesakanaotabemasu。",
+                    "translation": "Yes, I'll eat fish at a restaurant with my family.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Accompaniment と + action location で + を."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、カフェでお茶とケーキを食べます。",
+                    "kana": "はい、かふぇでおちゃとけーきをたべます。",
+                    "romaji": "hai、kafuedeochatokeーkiotabemasu。",
+                    "translation": "Yes, we'll have tea and cake at a cafe.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Action location で + direct objects with と."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、家族とレストランに魚を食べます。",
+                    "kana": "はい、かぞくとれすとらんにさかなをたべます。",
+                    "romaji": "hai、kazokutoresutorannisakanaotabemasu。",
+                    "translation": "Uses に instead of で with 食べます.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Action verbs like 食べます require で, not に."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "東京と京都、楽しみですね！",
+                    "kana": "とうきょうときょうと、らくしみですね！",
+                    "romaji": "toukyoutokyouto、rakushimidesune！",
+                    "translation": "Tokyo and Kyoto sound so exciting!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank Lisa and wrap up the trip chat:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ありがとうございます！また帰ります！",
+                    "kana": "ありがとうございます！またかえります！",
+                    "romaji": "arigatougozaimasu！matakaerimasu！",
+                    "translation": "Thank you! I'll come back safely!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Uses 帰ります cleanly.",
+                    "branch_label": "Thank & return"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます！また東京の話をします！",
+                    "kana": "ありがとうございます！またとうきょうのはなしをします！",
+                    "romaji": "arigatougozaimasu！matatoukyounohanashioshimasu！",
+                    "translation": "Thank you! I'll tell you about Tokyo again!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Warm natural closing using 話をします.",
+                    "branch_label": "Share stories"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "東京へは行きません。",
+                    "kana": "とうきょうへはいきません。",
+                    "romaji": "toukyouhehaikimasen。",
+                    "translation": "Contradicts the whole trip plan.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Thank Lisa warmly for her wish!"
                   }
                 ]
               },
@@ -1036,33 +3633,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、いいですね！",
-                    "kana": "ああ、いいですね！",
-                    "romaji": "aa、iidesune！",
-                    "translation": "Oh, sounds great!"
+                    "text": "はい！また会います！",
+                    "kana": "はい！またあいます！",
+                    "romaji": "hai！mataaimasu！",
+                    "translation": "Yes! See you again!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You combined family, destinations, and transport naturally!"
+                "end_summary": "You planned a family trip across Tokyo, Kyoto, and Osaka using 家族と, transit で, から〜まで, and hotels."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "はい！また話します！",
+                    "kana": "はい！またはなします！",
+                    "romaji": "hai！matahanashimasu！",
+                    "translation": "Yes! Talk again soon!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Batch 05 motion & commuting mastered!"
+                "end_summary": "Great travel chat combining destinations, flight/train times, and meeting friends with に会います."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Emma asks where you and your family are heading.",
+          "grammar_explanation": "Your friend Lisa asks about your family trip plan across Tokyo, Osaka, and Kyoto: transport, stops, and hotels.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {

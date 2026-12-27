@@ -60,7 +60,7 @@
     {
       "lesson_id": "LES-N5-15-L1",
       "lesson_number": 1,
-      "title": "Where Are the Keys?",
+      "title": "Finding Lost Keys & Book in the Room",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -69,11 +69,11 @@
         {
           "screen_id": "SCR-N5-15-L1-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Where Are the Keys?",
+          "prompt": "Finding Lost Keys & Book in the Room",
           "conversation_chat": {
             "chat_id": "CHAT-N5-15-01",
-            "topic": "Where Are the Keys?",
-            "scenario": "You're helping your roommate Ken find his missing keys in the room.",
+            "topic": "Finding Lost Keys & Book in the Room",
+            "scenario": "Ken texts you trying to find his missing keys and book in the room.",
             "partner_name": "Ken",
             "partner_avatar": "K",
             "partner_role": "Roommate",
@@ -83,174 +83,607 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "すみません。鍵は部屋にありますか。",
-                    "kana": "すみません。かぎはへやにありますか。",
-                    "romaji": "sumimasen。kagihaheyaniarimasuka。",
-                    "translation": "Excuse me. Are the keys in the room?"
+                    "text": "すみません、ケンです。",
+                    "kana": "すみません、けんです。",
+                    "romaji": "sumimasen、kendesu。",
+                    "translation": "Excuse me, it is Ken."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "私の鍵がありません。部屋の中にありますか。",
+                    "kana": "わたしのかぎがありません。へやのなかにありますか。",
+                    "romaji": "watashinokagigaarimasen。heyanonakaniarimasuka。",
+                    "translation": "I do not have my keys. Are they inside the room?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — the keys are ON TOP of the desk:",
+                "prompt": "Tell Ken the keys are on the desk OR suggest checking under the chair:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "机の上にありますか。いいえ、机の上にはありません。",
+                    "kana": "つくえのうえにありますか。いいえ、つくえのうえにはありません。",
+                    "romaji": "tsukuenoueniarimasuka。iie、tsukuenouenihaarimasen。",
+                    "translation": "On the desk? No, they are not on the desk.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_desk",
+                    "feedback": "Great use of contrast には with inanimate ありません!",
+                    "branch_label": "Check the desk"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "椅子の下にありますか。",
+                    "kana": "いすのしたにありますか。",
+                    "romaji": "isunoshitaniarimasuka。",
+                    "translation": "Under the chair? No, they are not there either.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_chair",
+                    "feedback": "Good use of inanimate あります/ありません for keys.",
+                    "branch_label": "Check the chair"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "鍵は机の上にいます。",
+                    "kana": "かぎはつくえのうえにいます。",
+                    "romaji": "kagihatsukuenoueniimasu。",
+                    "translation": "The keys exist (animate) on the desk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keys are inanimate objects — use あります, never います!"
+                  }
+                ]
+              },
+              "t2_desk": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "机の上にありませんか。机の下はどうですか。",
+                    "kana": "つくえのうえにありませんか。つくえのしたはどうですか。",
+                    "romaji": "tsukuenoueniarimasenka。tsukuenoshitahadoudesuka。",
+                    "translation": "Not on the desk? How about under the desk?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Report that they are NOT under the desk either:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、机の下にもありません。",
+                    "kana": "いいえ、つくえのしたにもありません。",
+                    "romaji": "iie、tsukuenoshitanimoarimasen。",
+                    "translation": "No, they are not under the desk either.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Nice use of にも for parallel negation!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、机の下にいません。",
+                    "kana": "いいえ、つくえのしたにいません。",
+                    "romaji": "iie、tsukuenoshitaniimasen。",
+                    "translation": "No, they are not (animate) under the desk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use ありません for inanimate objects like keys."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、机の下にありません。",
+                    "kana": "はい、つくえのしたにありません。",
+                    "romaji": "hai、tsukuenoshitaniarimasen。",
+                    "translation": "Yes, they are not under the desk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "State clearly with いいえ."
+                  }
+                ]
+              },
+              "t2_chair": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "椅子の下にありませんか。椅子の後ろはどうですか。",
+                    "kana": "いすのしたにありませんか。いすのうしろはどうですか。",
+                    "romaji": "isunoshitaniarimasenka。isunoushirohadoudesuka。",
+                    "translation": "Not under the chair? How about behind the chair?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Report that they are NOT behind the chair either:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、椅子の後ろにもありません。",
+                    "kana": "いいえ、いすのうしろにもありません。",
+                    "romaji": "iie、isunoushironimoarimasen。",
+                    "translation": "No, they are not behind the chair either.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Clean use of 後ろにもありません!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、椅子の後ろにいません。",
+                    "kana": "いいえ、いすのうしろにいません。",
+                    "romaji": "iie、isunoushironiimasen。",
+                    "translation": "No, they are not (animate) behind the chair.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keys are inanimate, so use ありません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、椅子の前にいます。",
+                    "kana": "はい、いすのまえにいます。",
+                    "romaji": "hai、isunomaeniimasu。",
+                    "translation": "Yes, they are in front of the chair.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use あります, not います, for inanimate keys."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あ、私の本はありますか。",
+                    "kana": "あ、わたしのほんはありますか。",
+                    "romaji": "a、watashinohonhaarimasuka。",
+                    "translation": "Oh, is my book there?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm that Ken's book IS on the desk:",
                 "options": [
                   {
                     "id": "o1",
                     "text": "はい、机の上にあります。",
                     "kana": "はい、つくえのうえにあります。",
                     "romaji": "hai、tsukuenoueniarimasu。",
-                    "translation": "Yes, they are on top of the desk.",
+                    "translation": "Yes, it is on top of the desk.",
                     "quality": "correct",
-                    "next_turn_id": "t2_found",
-                    "feedback": "Uses に for location and あります for inanimate objects (keys).",
-                    "branch_label": "Exact spot"
+                    "next_turn_id": "t4",
+                    "feedback": "Clean inanimate location sentence with にあります."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、あります。机の上です。",
-                    "kana": "はい、あります。つくえのうえです。",
-                    "romaji": "hai、arimasu。tsukuenouedesu。",
-                    "translation": "Yes, they are here. On the desk.",
-                    "quality": "correct",
-                    "next_turn_id": "t2_split",
-                    "feedback": "Splitting existence + location sounds natural in texting.",
-                    "branch_label": "Two beats"
-                  },
-                  {
-                    "id": "o3",
                     "text": "はい、机の上にいます。",
                     "kana": "はい、つくえのうえにいます。",
                     "romaji": "hai、tsukuenoueniimasu。",
-                    "translation": "Yes, they [animate!] are on the desk.",
+                    "translation": "Yes, it is (animate) on the desk.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Keys are inanimate — always use あります, never います."
-                  }
-                ]
-              },
-              "t2_found": {
-                "messages": [
-                  {
-                    "sender": "partner",
-                    "text": "机の上ですか。ありません。",
-                    "kana": "つくえのうえですか。ありません。",
-                    "romaji": "tsukuenouedesuka。arimasen。",
-                    "translation": "On the desk? They aren't there."
-                  }
-                ],
-                "is_end": false,
-                "prompt": "Oh! Suggest looking UNDER the chair:",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "椅子の下にありますか。",
-                    "kana": "いすのしたにありますか。",
-                    "romaji": "isunoshitaniarimasuka。",
-                    "translation": "Are they under the chair?",
-                    "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean spatial phrase [Ref] の 下 に ありますか.",
-                    "branch_label": "Ask position"
-                  },
-                  {
-                    "id": "o2",
-                    "text": "椅子の下です。",
-                    "kana": "いすのしたです。",
-                    "romaji": "isunoshitadesu。",
-                    "translation": "Under the chair.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Quick and clear pointer while texting.",
-                    "branch_label": "Direct"
+                    "feedback": "A book is inanimate — use あります."
                   },
                   {
                     "id": "o3",
-                    "text": "椅子の上でありません。",
-                    "kana": "いすのうえでありません。",
-                    "romaji": "isunouedearimasen。",
-                    "translation": "Wrong particle and position.",
+                    "text": "いいえ、机の下にあります。",
+                    "kana": "いいえ、つくえのしたにあります。",
+                    "romaji": "iie、tsukuenoshitaniarimasu。",
+                    "translation": "No, it is under the desk.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 下 (under), の, and ありません for inanimate existence."
+                    "feedback": "Answer はい to confirm where the book is."
                   }
                 ]
               },
-              "t2_split": {
+              "t4": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！本もありますか。",
-                    "kana": "ありがとうございます！ほんもありますか。",
-                    "romaji": "arigatougozaimasu！honmoarimasuka。",
-                    "translation": "Thanks! Is the book there too?"
+                    "text": "ああ、よかった！本の隣に何がありますか。",
+                    "kana": "ああ、よかった！ほんのとなりになにがありますか。",
+                    "romaji": "aa、yokatta！honnotonarininanigaarimasuka。",
+                    "translation": "Oh, great! What is next to the book?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No, the book isn't on the desk — it's inside the desk:",
+                "prompt": "Say there is a dictionary and a pen next to the book:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、机の中にあります。",
-                    "kana": "いいえ、つくえのなかにあります。",
-                    "romaji": "iie、tsukuenonakaniarimasu。",
-                    "translation": "No, it's inside the desk.",
+                    "text": "本の隣に辞書とペンがあります。",
+                    "kana": "ほんのとなりにじしょとぺんがあります。",
+                    "romaji": "honnotonarinijishotopengaarimasu。",
+                    "translation": "Next to the book there are a dictionary and a pen.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "中 marks 'inside' with [Ref] の 中 に.",
-                    "branch_label": "Inside 中"
+                    "next_turn_id": "t5",
+                    "feedback": "Great use of 隣 and と!"
                   },
                   {
                     "id": "o2",
-                    "text": "机の上にはありません。中にあります。",
-                    "kana": "つくえのうえにはありません。なかにあります。",
-                    "romaji": "tsukuenouenihaarimasen。nakaniarimasu。",
-                    "translation": "It's not on the desk. It's inside.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Great contrast particle には!",
-                    "branch_label": "Contrast には"
+                    "text": "本の隣に辞書がいます。",
+                    "kana": "ほんのとなりにじしょがいます。",
+                    "romaji": "honnotonarinijishogaimasu。",
+                    "translation": "Next to the book there is (animate) a dictionary.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use あります for inanimate objects."
                   },
                   {
                     "id": "o3",
-                    "text": "机の中であります。",
-                    "kana": "つくえのなかであります。",
-                    "romaji": "tsukuenonakadearimasu。",
-                    "translation": "Uses で instead of に.",
+                    "text": "辞書は本の隣ではありません。",
+                    "kana": "じしょはほんのとなりではありません。",
+                    "romaji": "jishohahonnotonaridehaarimasen。",
+                    "translation": "The dictionary is not next to the book.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Static existence always uses に, never で."
+                    "feedback": "Ken asked what IS next to the book."
                   }
                 ]
               },
-              "end_a": {
+              "t5": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありました！ありがとうございます。",
-                    "kana": "ありました！ありがとうございます。",
-                    "romaji": "arimashita！arigatougozaimasu。",
-                    "translation": "Found them! Thank you!"
+                    "text": "時計の近くに鍵はありませんか。",
+                    "kana": "とけいのちかくにかぎはありませんか。",
+                    "romaji": "tokeinochikakunikagihaarimasenka。",
+                    "translation": "Are the keys not near the watch?"
                   }
                 ],
-                "is_end": true,
-                "end_summary": "You guided Ken straight to the keys using spatial に + あります!"
+                "is_end": false,
+                "prompt": "Report whether the keys are right/left of the watch:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "時計の右にはありません。左はどうですか。",
+                    "kana": "とけいのみぎにはありません。ひだりはどうですか。",
+                    "romaji": "tokeinomiginihaarimasen。hidarihadoudesuka。",
+                    "translation": "They are not to the right of the watch. What about the left?",
+                    "quality": "correct",
+                    "next_turn_id": "t6_left",
+                    "feedback": "Smooth use of 右/左!",
+                    "branch_label": "Check left"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あ！時計の左にはありません。机の中はどうですか。",
+                    "kana": "あ！とけいのひだりにはありません。つくえのなかはどうですか。",
+                    "romaji": "a！tokeinohidarinihaarimasen。tsukuenonakahadoudesuka。",
+                    "translation": "Oh! Not to the left of the watch. How about inside the desk?",
+                    "quality": "correct",
+                    "next_turn_id": "t6_inside",
+                    "feedback": "Good use of 中 (inside).",
+                    "branch_label": "Check inside desk"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "時計の右にいます。",
+                    "kana": "とけいのみぎにいます。",
+                    "romaji": "tokeinomiginiimasu。",
+                    "translation": "They are (animate) to the right of the watch.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keys take あります, not います."
+                  }
+                ]
               },
-              "end_b": {
+              "t6_left": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、ここです！ありがとうございます。",
-                    "kana": "ああ、ここです！ありがとうございます。",
-                    "romaji": "aa、kokodesu！arigatougozaimasu。",
-                    "translation": "Oh, right here! Thanks!"
+                    "text": "時計の左ですか。あ、机の中にありますか。",
+                    "kana": "とけいのひだりですか。あ、つくえのなかにありますか。",
+                    "romaji": "tokeinohidaridesuka。a、tsukuenonakaniarimasuka。",
+                    "translation": "To the left of the watch? Oh, are they inside the desk?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Check inside the desk — they are NOT inside, they are between the desk and chair:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、机の中にはありません。机と椅子の間にあります！",
+                    "kana": "いいえ、つくえのなかにはありません。つくえといすのあいだにあります！",
+                    "romaji": "iie、tsukuenonakanihaarimasen。tsukuetoisunoaidaniarimasu！",
+                    "translation": "No, they are not inside the desk. They are between the desk and the chair!",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Awesome use of A と B の間にあります!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "机と椅子の間にいます！",
+                    "kana": "つくえといすのあいだにいます！",
+                    "romaji": "tsukuetoisunoaidaniimasu！",
+                    "translation": "They are (animate) between the desk and chair!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use あります for inanimate keys."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、机の中にありません。",
+                    "kana": "はい、つくえのなかにありません。",
+                    "romaji": "hai、tsukuenonakaniarimasen。",
+                    "translation": "Yes, they are not inside the desk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ to say they are not inside."
+                  }
+                ]
+              },
+              "t6_inside": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "机の中にもありませんか。机と椅子の間はどうですか。",
+                    "kana": "つくえのなかにもありませんか。つくえといすのあいだはどうですか。",
+                    "romaji": "tsukuenonakanimoarimasenka。tsukuetoisunoaidahadoudesuka。",
+                    "translation": "Not inside the desk either? How about between the desk and chair?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Report excitedly that you found the keys between the desk and chair:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい！机と椅子の間にあります！",
+                    "kana": "はい！つくえといすのあいだにあります！",
+                    "romaji": "hai！tsukuetoisunoaidaniarimasu！",
+                    "translation": "Yes! They are between the desk and the chair!",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Perfect use of A と B の間!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、机と椅子の間にいます！",
+                    "kana": "はい、つくえといすのあいだにいます！",
+                    "romaji": "hai、tsukuetoisunoaidaniimasu！",
+                    "translation": "Yes, they are (animate) between the desk and chair!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use あります for keys."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、外です。",
+                    "kana": "いいえ、そとです。",
+                    "romaji": "iie、sotodesu。",
+                    "translation": "No, outside.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "They are right there between the desk and chair."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当ですか！鍵がありましたか。",
+                    "kana": "ほんとうですか！かぎがありましたか。",
+                    "romaji": "hontoudesuka！kagigaarimashitaka。",
+                    "translation": "Really? Were the keys there?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "私の猫は部屋の中にいますか。",
+                    "kana": "わたしのねこはへやのなかにいますか。",
+                    "romaji": "watashinonekohaheyanonakaniimasuka。",
+                    "translation": "Is my cat inside the room?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Ken's cat IS in the room (animate います!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、椅子の下にいます。",
+                    "kana": "はい、いすのしたにいます。",
+                    "romaji": "hai、isunoshitaniimasu。",
+                    "translation": "Yes, it is under the chair.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Great switch from あります (keys) to います (cat)!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、椅子の下にあります。",
+                    "kana": "はい、いすのしたにあります。",
+                    "romaji": "hai、isunoshitaniarimasu。",
+                    "translation": "Yes, it is (inanimate) under the chair.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "A cat is animate — use います, not あります!"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、椅子の上です。",
+                    "kana": "いいえ、いすのうえです。",
+                    "romaji": "iie、isunouedesu。",
+                    "translation": "No, it is on the chair.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Confirm affirmatively with はい and います."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、猫も椅子の下ですね！",
+                    "kana": "ああ、ねこもいすのしたですね！",
+                    "romaji": "aa、nekomoisunoshitadesune！",
+                    "translation": "Oh, the cat is under the chair too!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "傘はどこにありますか。",
+                    "kana": "かさはどこにありますか。",
+                    "romaji": "kasahadokoniarimasuka。",
+                    "translation": "Where is the umbrella?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken the umbrella is outside the room:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "傘は部屋の外にあります。",
+                    "kana": "かさはへやのそとにあります。",
+                    "romaji": "kasahaheyanosotoniarimasu。",
+                    "translation": "The umbrella is outside the room.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Great use of 部屋の外にあります!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "傘は部屋の外にいます。",
+                    "kana": "かさはへやのそとにいます。",
+                    "romaji": "kasahaheyanosotoniimasu。",
+                    "translation": "The umbrella is (animate) outside the room.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "An umbrella is inanimate — use あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "猫は外にいます。",
+                    "kana": "ねこはそとにいます。",
+                    "romaji": "nekohasotoniimasu。",
+                    "translation": "The cat is outside.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Ken asked about the umbrella (傘), not the cat."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "鍵も本も傘も、よくわかります！",
+                    "kana": "かぎもほんもかさも、よくわかります！",
+                    "romaji": "kagimohonmokasamo、yokuwakarimasu！",
+                    "translation": "I know where the keys, book, and umbrella are!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "部屋の外に犬もいますか。",
+                    "kana": "へやのそとにいぬもいますか。",
+                    "romaji": "heyanosotoniinumoimasuka。",
+                    "translation": "Is the dog also outside the room?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify that the dog is NOT outside — it is in front of the desk:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、外にはいません。机の前にいます。",
+                    "kana": "いいえ、そとにはいません。つくえのまえにいます。",
+                    "romaji": "iie、sotonihaimasen。tsukuenomaeniimasu。",
+                    "translation": "No, it is not outside. It is in front of the desk.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Awesome contrast with いません and 前 + います!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、机の前にありません。",
+                    "kana": "いいえ、つくえのまえにありません。",
+                    "romaji": "iie、tsukuenomaeniarimasen。",
+                    "translation": "No, it is not (inanimate) in front of the desk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います / いません for animals."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、机の前にいます。",
+                    "kana": "はい、つくえのまえにいます。",
+                    "romaji": "hai、tsukuenomaeniimasu。",
+                    "translation": "Yes, it is in front of the desk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ because Ken guessed outside."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！とても…本当にありがとうございます。",
+                    "kana": "ありがとうございます！とても…ほんとうにありがとうございます。",
+                    "romaji": "arigatougozaimasu！totemo…hontouniarigatougozaimasu。",
+                    "translation": "Thank you! Really, thank you!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose your closing reply:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "どういたしまして。また！",
+                    "kana": "どういたしまして。また！",
+                    "romaji": "douitashimashite。mata！",
+                    "translation": "You are welcome. See you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_friendly",
+                    "feedback": "Natural warm sign-off.",
+                    "branch_label": "Friendly"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、よかったです。しつれいします。",
+                    "kana": "はい、よかったです。しつれいします。",
+                    "romaji": "hai、yokattadesu。shitsureishimasu。",
+                    "translation": "Yes, glad to help. Excuse me / bye.",
+                    "quality": "correct",
+                    "next_turn_id": "end_polite",
+                    "feedback": "Clean polite farewell.",
+                    "branch_label": "Polite"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "鍵は誰のですか。",
+                    "kana": "かぎはだれのですか。",
+                    "romaji": "kagihadarenodesuka。",
+                    "translation": "Whose keys are they?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Everything has already been found!"
+                  }
+                ]
+              },
+              "end_friendly": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "また！",
+                    "kana": "また！",
+                    "romaji": "mata！",
+                    "translation": "See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Clean room navigation with 上・下・中!"
+                "end_summary": "You found Ken's keys between the desk and chair and checked both inanimate objects and pets accurately."
+              },
+              "end_polite": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "しつれいします！",
+                    "kana": "しつれいします！",
+                    "romaji": "shitsureishimasu！",
+                    "translation": "Bye!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You helped Ken locate every item and pet in the room using あります/います and spatial positions."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "You're helping your roommate Ken find his missing keys in the room.",
+          "grammar_explanation": "Ken texts you trying to find his missing keys and book in the room.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -263,7 +696,7 @@
     {
       "lesson_id": "LES-N5-15-L2",
       "lesson_number": 2,
-      "title": "Searching for the Cat",
+      "title": "Searching for the Missing Cat & Dog",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -272,13 +705,13 @@
         {
           "screen_id": "SCR-N5-15-L2-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Searching for the Cat",
+          "prompt": "Searching for the Missing Cat & Dog",
           "conversation_chat": {
             "chat_id": "CHAT-N5-15-02",
-            "topic": "Searching for the Cat",
-            "scenario": "Anna texts you asking where her cat is.",
-            "partner_name": "Anna",
-            "partner_avatar": "A",
+            "topic": "Searching for the Missing Cat & Dog",
+            "scenario": "Emma texts you looking for her missing cat and dog around the room and outside.",
+            "partner_name": "Emma",
+            "partner_avatar": "E",
             "partner_role": "Neighbor",
             "start_turn_id": "t1",
             "turns": {
@@ -286,174 +719,600 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "猫は部屋にいますか。",
-                    "kana": "ねこはへやにいますか。",
-                    "romaji": "nekohaheyaniimasuka。",
-                    "translation": "Is the cat in the room?"
+                    "text": "すみません、エマです。",
+                    "kana": "すみません、えまです。",
+                    "romaji": "sumimasen、emadesu。",
+                    "translation": "Excuse me, it is Emma."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "猫がいません。部屋の中にいますか。",
+                    "kana": "ねこがいません。へやのなかにいますか。",
+                    "romaji": "nekogaimasen。heyanonakaniimasuka。",
+                    "translation": "The cat is not here. Is it inside the room?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No, the cat isn't in the room — it's outside:",
+                "prompt": "Report you do NOT see the cat inside the room:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、いません。外にいます。",
-                    "kana": "いいえ、いません。そとにいます。",
-                    "romaji": "iie、imasen。sotoniimasu。",
-                    "translation": "No, it isn't. It's outside.",
+                    "text": "いいえ、部屋の中にはいません。",
+                    "kana": "いいえ、へやのなかにはいません。",
+                    "romaji": "iie、heyanonakanihaimasen。",
+                    "translation": "No, it is not inside the room.",
                     "quality": "correct",
-                    "next_turn_id": "t2_dog",
-                    "feedback": "Uses います / いません properly for living creatures like cats.",
-                    "branch_label": "Animate います"
+                    "next_turn_id": "t2_in",
+                    "feedback": "Exact animate negative いません + には!",
+                    "branch_label": "Not inside"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、部屋にはいません。外です。",
-                    "kana": "いいえ、へやにはいません。そとです。",
-                    "romaji": "iie、heyanihaimasen。sotodesu。",
-                    "translation": "No, not in the room. Outside.",
+                    "text": "いいえ、机の下にもいません。",
+                    "kana": "いいえ、つくえのしたにもいません。",
+                    "romaji": "iie、tsukuenoshitanimoimasen。",
+                    "translation": "No, it is not under the desk either.",
                     "quality": "correct",
-                    "next_turn_id": "t2_check",
-                    "feedback": "Natural contrast pointing straight outside.",
-                    "branch_label": "Contrast には"
+                    "next_turn_id": "t2_desk",
+                    "feedback": "Proactive check with 下にもいません!",
+                    "branch_label": "Checked under desk"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、ありません。外にあります。",
-                    "kana": "いいえ、ありません。そとにあります。",
-                    "romaji": "iie、arimasen。sotoniarimasu。",
-                    "translation": "Uses inanimate あります for a cat.",
+                    "text": "いいえ、部屋の中にはありません。",
+                    "kana": "いいえ、へやのなかにはありません。",
+                    "romaji": "iie、heyanonakanihaarimasen。",
+                    "translation": "No, it is not (inanimate) inside the room.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Cats are animate — use います / いません, never あります."
+                    "feedback": "Cats are animate — use いません, never ありません!"
                   }
                 ]
               },
-              "t2_dog": {
+              "t2_in": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "犬も外にいますか。",
-                    "kana": "いぬもそとにいますか。",
-                    "romaji": "inumosotoniimasuka。",
-                    "translation": "Is the dog outside too?"
+                    "text": "そうですか。椅子の後ろにいますか。",
+                    "kana": "そうですか。いすのうしろにいますか。",
+                    "romaji": "soudesuka。isunoushironiimasuka。",
+                    "translation": "I see. Is it behind the chair?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes, the dog is outside behind the car:",
+                "prompt": "Check behind the chair — no cat there:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、車の後ろにいます。",
-                    "kana": "はい、くるまのうしろにいます。",
-                    "romaji": "hai、kurumanoushironiimasu。",
-                    "translation": "Yes, it's behind the car.",
+                    "text": "いいえ、椅子の後ろにもいません。",
+                    "kana": "いいえ、いすのうしろにもいません。",
+                    "romaji": "iie、isunoushironimoimasen。",
+                    "translation": "No, it is not behind the chair either.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact placement: 車の後ろにいます.",
-                    "branch_label": "Behind 後ろ"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean animate negative いません."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、犬もいます。車の後ろです。",
-                    "kana": "はい、いぬもいます。くるまのうしろです。",
-                    "romaji": "hai、inumoimasu。kurumanoushirodesu。",
-                    "translation": "Yes, the dog is there too. Behind the car.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Includes the dog cleanly with も.",
-                    "branch_label": "With も"
+                    "text": "いいえ、椅子の後ろにありません。",
+                    "kana": "いいえ、いすのうしろにありません。",
+                    "romaji": "iie、isunoushironiarimasen。",
+                    "translation": "No, it is not (inanimate) behind the chair.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use いません for animals."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、車の後ろにあります。",
-                    "kana": "はい、くるまのうしろにあります。",
-                    "romaji": "hai、kurumanoushironiarimasu。",
-                    "translation": "Uses inanimate あります for a dog.",
+                    "text": "はい、鍵があります。",
+                    "kana": "はい、かぎがあります。",
+                    "romaji": "hai、kagigaarimasu。",
+                    "translation": "Yes, there are keys.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use います for dogs and other living beings."
+                    "feedback": "Emma is looking for her cat, not keys."
                   }
                 ]
               },
-              "t2_check": {
+              "t2_desk": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "どこにいますか。",
-                    "kana": "どこにいますか。",
-                    "romaji": "dokoniimasuka。",
-                    "translation": "Where is it?"
+                    "text": "机の下にもいませんか。では、外はどうですか。",
+                    "kana": "つくえのしたにもいませんか。では、そとはどうですか。",
+                    "romaji": "tsukuenoshitanimoimasenka。deha、sotohadoudesuka。",
+                    "translation": "Not under the desk either? Then, how about outside?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say it is between the dog and the chair:",
+                "prompt": "Check outside — you see a dog, not a cat:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "犬と椅子の間にいます。",
-                    "kana": "いぬといすのあいだにいます。",
-                    "romaji": "inutoisunoaidaniimasu。",
-                    "translation": "It's between the dog and the chair.",
+                    "text": "外に犬がいますが…猫はいません。",
+                    "kana": "そとにいぬがいますが…ねこはいません。",
+                    "romaji": "sotoniinugaimasuga…nekohaimasen。",
+                    "translation": "There is a dog outside, but not a cat.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact pattern: A と B の 間 に います.",
-                    "branch_label": "[A]と[B]の間"
+                    "next_turn_id": "t3",
+                    "feedback": "Great contrast between がいます and はいません!"
                   },
                   {
                     "id": "o2",
-                    "text": "椅子の右にいます。",
-                    "kana": "いすのみぎにいます。",
-                    "romaji": "isunomiginiimasu。",
-                    "translation": "It's to the right of the chair.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clear directional anchor using 右.",
-                    "branch_label": "Right 右"
+                    "text": "外に犬があります。",
+                    "kana": "そとにいぬがあります。",
+                    "romaji": "sotoniinugaarimasu。",
+                    "translation": "There is (inanimate) a dog outside.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います for dogs."
                   },
                   {
                     "id": "o3",
-                    "text": "犬や椅子の間にいます。",
-                    "kana": "いぬやいすのあいだにいます。",
-                    "romaji": "inuyaisunoaidaniimasu。",
-                    "translation": "Uses や instead of と.",
+                    "text": "はい、外に犬がいません。",
+                    "kana": "はい、そとにいぬがいません。",
+                    "romaji": "hai、sotoniinugaimasen。",
+                    "translation": "Yes, there is no dog outside.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Between two exact objects always requires と: A と B の間."
+                    "feedback": "Report clearly that the dog IS outside."
                   }
                 ]
               },
-              "end_a": {
+              "t3": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "いました！ありがとうございます！",
-                    "kana": "いました！ありがとうございます！",
-                    "romaji": "imashita！arigatougozaimasu！",
-                    "translation": "There it is! Thank you!"
+                    "text": "外に犬がいますか！車の前にいますか。",
+                    "kana": "そとにいぬがいますか！くるまのまえにいますか。",
+                    "romaji": "sotoniinugaimasuka！kurumanomaeniimasuka。",
+                    "translation": "There is a dog outside? Is it in front of the car?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify the dog is behind the car, not in front:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、前じゃありません。車の後ろにいます。",
+                    "kana": "いいえ、まえじゃありません。くるまのうしろにいます。",
+                    "romaji": "iie、maejaarimasen。kurumanoushironiimasu。",
+                    "translation": "No, not in front. It is behind the car.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Great spatial contrast using 前 and 後ろ!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、車の後ろにあります。",
+                    "kana": "いいえ、くるまのうしろにあります。",
+                    "romaji": "iie、kurumanoushironiarimasu。",
+                    "translation": "No, it is (inanimate) behind the car.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います for a dog."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、車の後ろです。",
+                    "kana": "はい、くるまのうしろです。",
+                    "romaji": "hai、kurumanoushirodesu。",
+                    "translation": "Yes, behind the car.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ since Emma guessed in front."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "車の後ろですか！隣に子供がいますか。",
+                    "kana": "くるまのうしろですか！となりにこどもがいますか。",
+                    "romaji": "kurumanoushirodesuka！tonarinikodomogaimasuka。",
+                    "translation": "Behind the car? Is there a child next to it?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm there is a child next to the car:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、車の隣に子供がいます。",
+                    "kana": "はい、くるまのとなりにこどもがいます。",
+                    "romaji": "hai、kurumanotonarinikodomogaimasu。",
+                    "translation": "Yes, there is a child next to the car.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean animate existence sentence with 隣 + います!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、車の隣に子供があります。",
+                    "kana": "はい、くるまのとなりにこどもがあります。",
+                    "romaji": "hai、kurumanotonarinikodomogaarimasu。",
+                    "translation": "Yes, there is (inanimate) a child next to the car.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "People are animate — always use います."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、犬の車です。",
+                    "kana": "いいえ、いぬのくるまです。",
+                    "romaji": "iie、inunokurumadesu。",
+                    "translation": "No, it is the dog's car.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Answer Emma's question about the child next to the car."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当ですか！その子供は男の子ですか。女の子ですか。",
+                    "kana": "ほんとうですか！そのこどもはおとこのこですか。おんなのこですか。",
+                    "romaji": "hontoudesuka！sonokodomohaotokonokodesuka。onnanokodesuka。",
+                    "translation": "Really? Is that child a boy? A girl?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Branch: say it is a boy (男の子) or a girl (女の子):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "男の子です。隣に猫もいます！",
+                    "kana": "おとこのこです。となりにねこもいます！",
+                    "romaji": "otokonokodesu。tonarininekomoimasu！",
+                    "translation": "It is a boy. There is also a cat next to him!",
+                    "quality": "correct",
+                    "next_turn_id": "t6_boy",
+                    "feedback": "Exciting find using 男の子 and もいます!",
+                    "branch_label": "Boy + cat!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "女の子です。隣に猫もいます！",
+                    "kana": "おんなのこです。となりにねこもいます！",
+                    "romaji": "onnanokodesu。tonarininekomoimasu！",
+                    "translation": "It is a girl. There is also a cat next to her!",
+                    "quality": "correct",
+                    "next_turn_id": "t6_girl",
+                    "feedback": "Great use of 女の子 and もいます!",
+                    "branch_label": "Girl + cat!"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、男の子です。",
+                    "kana": "はい、おとこのこです。",
+                    "romaji": "hai、otokonokodesu。",
+                    "translation": "Yes, it is a boy.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "For an either/or choice, omit はい."
+                  }
+                ]
+              },
+              "t6_boy": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "男の子の隣に猫もいますか！本当ですか。",
+                    "kana": "おとこのこのとなりにねこもいますか！ほんとうですか。",
+                    "romaji": "otokonokonotonarininekomoimasuka！hontoudesuka。",
+                    "translation": "The cat is next to the boy too? Really?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "男の方も近くにいますか。",
+                    "kana": "おとこのかたもちかくにいますか。",
+                    "romaji": "otokonokatamochikakuniimasuka。",
+                    "translation": "Is a man also nearby?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm a man is nearby (to the right of the car):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、車の右に男の方がいます。",
+                    "kana": "はい、くるまのみぎにおとこのかたがいます。",
+                    "romaji": "hai、kurumanomiginiotokonokatagaimasu。",
+                    "translation": "Yes, there is a man to the right of the car.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Polite 男の方 + 右 + います!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、車の右に男の方があります。",
+                    "kana": "はい、くるまのみぎにおとこのかたがあります。",
+                    "romaji": "hai、kurumanomiginiotokonokatagaarimasu。",
+                    "translation": "Yes, there is (inanimate) a man to the right of the car.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "People take います, not あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、男の方がいます。",
+                    "kana": "いいえ、おとこのかたがいます。",
+                    "romaji": "iie、otokonokatagaimasu。",
+                    "translation": "No, there is a man.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい for an affirmative answer."
+                  }
+                ]
+              },
+              "t6_girl": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "女の子の隣に猫もいますか！よかった！",
+                    "kana": "おんなのこのとなりにねこもいますか！よかった！",
+                    "romaji": "onnanokonotonarininekomoimasuka！yokatta！",
+                    "translation": "The cat is next to the girl too? Great!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "女の方も近くにいますか。",
+                    "kana": "おんなのかたもちかくにいますか。",
+                    "romaji": "onnanokatamochikakuniimasuka。",
+                    "translation": "Is a woman also nearby?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm a woman is nearby (to the left of the car):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、車の左に女の方がいます。",
+                    "kana": "はい、くるまのひだりにおんなのかたがいます。",
+                    "romaji": "hai、kurumanohidarinionnanokatagaimasu。",
+                    "translation": "Yes, there is a woman to the left of the car.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Polite 女の方 + 左 + います!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、車の左に女の方があります。",
+                    "kana": "はい、くるまのひだりにおんなのかたがあります。",
+                    "romaji": "hai、kurumanohidarinionnanokatagaarimasu。",
+                    "translation": "Yes, there is (inanimate) a woman to the left of the car.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います for people."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、女の方です。",
+                    "kana": "いいえ、おんなのかたです。",
+                    "romaji": "iie、onnanokatadesu。",
+                    "translation": "No, it is a woman.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Confirm with はい."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、その車は駅の近くですか。",
+                    "kana": "ああ、そのくるまはえきのちかくですか。",
+                    "romaji": "aa、sonokurumahaekinochikakudesuka。",
+                    "translation": "Oh, is that car near the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm the car is near the station (next to the library):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、駅の近くです。図書館の隣にあります。",
+                    "kana": "はい、えきのちかくです。としょかんのとなりにあります。",
+                    "romaji": "hai、ekinochikakudesu。toshokannotonariniarimasu。",
+                    "translation": "Yes, it is near the station. It is next to the library.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Great switch back to あります for the car!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、図書館の隣にいます。",
+                    "kana": "はい、としょかんのとなりにいます。",
+                    "romaji": "hai、toshokannotonariniimasu。",
+                    "translation": "Yes, it is (animate) next to the library.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "A car is inanimate — use あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、駅の近くです。",
+                    "kana": "いいえ、えきのちかくです。",
+                    "romaji": "iie、ekinochikakudesu。",
+                    "translation": "No, it is near the station.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい when confirming."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "図書館と銀行の間ですか。",
+                    "kana": "としょかんとぎんこうのあいだですか。",
+                    "romaji": "toshokantoginkounoaidadesuka。",
+                    "translation": "Between the library and the bank?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm it is between the library and the bank:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。図書館と銀行の間にあります。",
+                    "kana": "はい、そうです。としょかんとぎんこうのあいだにあります。",
+                    "romaji": "hai、soudesu。toshokantoginkounoaidaniarimasu。",
+                    "translation": "Yes, that is right. It is between the library and the bank.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Great use of A と B の間にあります!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、図書館と銀行の間にいます。",
+                    "kana": "はい、としょかんとぎんこうのあいだにいます。",
+                    "romaji": "hai、toshokantoginkounoaidaniimasu。",
+                    "translation": "Yes, it is (animate) between the library and the bank.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Cars take あります, not います."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、そうです。",
+                    "kana": "いいえ、そうです。",
+                    "romaji": "iie、soudesu。",
+                    "translation": "No, that is right.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Do not mix いいえ with そうです."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "犬も猫もそこにいますね！",
+                    "kana": "いぬもねこもそこにいますね！",
+                    "romaji": "inumonekomosokoniimasune！",
+                    "translation": "Both the dog and the cat are there, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm both pets are right there together:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、犬も猫もいます。",
+                    "kana": "はい、いぬもねこもいます。",
+                    "romaji": "hai、inumonekomoimasu。",
+                    "translation": "Yes, both the dog and the cat are there.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Natural double も with animate います!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、犬も猫もあります。",
+                    "kana": "はい、いぬもねこもあります。",
+                    "romaji": "hai、inumonekomoarimasu。",
+                    "translation": "Yes, both the dog and the cat are (inanimate) there.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Pets take います."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、いません。",
+                    "kana": "いいえ、いません。",
+                    "romaji": "iie、imasen。",
+                    "translation": "No, they are not there.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You just located both pets!"
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当にありがとうございます！",
+                    "kana": "ほんとうにありがとうございます！",
+                    "romaji": "hontouniarigatougozaimasu！",
+                    "translation": "Thank you so much!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close the conversation warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "どういたしまして。また！",
+                    "kana": "どういたしまして。また！",
+                    "romaji": "douitashimashite。mata！",
+                    "translation": "You are welcome. See you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_warm",
+                    "feedback": "Natural friendly sign-off.",
+                    "branch_label": "Friendly"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "こちらこそ、よかったです。しつれいします。",
+                    "kana": "こちらこそ、よかったです。しつれいします。",
+                    "romaji": "kochirakoso、yokattadesu。shitsureishimasu。",
+                    "translation": "Glad to help. Excuse me / bye.",
+                    "quality": "correct",
+                    "next_turn_id": "end_polite",
+                    "feedback": "Polite closing.",
+                    "branch_label": "Polite"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "猫はありません。",
+                    "kana": "ねこはありません。",
+                    "romaji": "nekohaarimasen。",
+                    "translation": "There is no (inanimate) cat.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Cats take います/いません, and you already found it."
+                  }
+                ]
+              },
+              "end_warm": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "また！",
+                    "kana": "また！",
+                    "romaji": "mata！",
+                    "translation": "See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You kept animate います vs inanimate あります crystal clear!"
+                "end_summary": "You tracked down Emma's missing cat and dog outside using います/いません and spatial landmarks."
               },
-              "end_b": {
+              "end_polite": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、外ですね。ありがとうございます。",
-                    "kana": "ああ、そとですね。ありがとうございます。",
-                    "romaji": "aa、sotodesune。arigatougozaimasu。",
-                    "translation": "Oh, outside! Thanks."
+                    "text": "しつれいします！",
+                    "kana": "しつれいします！",
+                    "romaji": "shitsureishimasu！",
+                    "translation": "Bye!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Great spatial anchoring with 後ろ, 右, and 間!"
+                "end_summary": "You guided Emma to both pets near the car, library, and bank clearly and politely."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Anna texts you asking where her cat is.",
+          "grammar_explanation": "Emma texts you looking for her missing cat and dog around the room and outside.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -466,7 +1325,7 @@
     {
       "lesson_id": "LES-N5-15-L3",
       "lesson_number": 3,
-      "title": "Apartment Layout",
+      "title": "Describing Your New Room",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -475,13 +1334,13 @@
         {
           "screen_id": "SCR-N5-15-L3-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Apartment Layout",
+          "prompt": "Describing Your New Room",
           "conversation_chat": {
             "chat_id": "CHAT-N5-15-03",
-            "topic": "Apartment Layout",
-            "scenario": "Emma is asking how your new room is arranged.",
-            "partner_name": "Emma",
-            "partner_avatar": "E",
+            "topic": "Describing Your New Room",
+            "scenario": "Anna texts you asking what is in your new room and where everything is placed.",
+            "partner_name": "Anna",
+            "partner_avatar": "A",
             "partner_role": "Friend",
             "start_turn_id": "t1",
             "turns": {
@@ -489,174 +1348,586 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "部屋に何がありますか。",
-                    "kana": "へやになにがありますか。",
-                    "romaji": "heyaninanigaarimasuka。",
-                    "translation": "What is in the room?"
+                    "text": "こんにちは、アンナです。",
+                    "kana": "こんにちは、あんなです。",
+                    "romaji": "konnichiha、annadesu。",
+                    "translation": "Hello, it is Anna."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "あなたの部屋に何がありますか。",
+                    "kana": "あなたのへやになにがありますか。",
+                    "romaji": "anatanoheyaninanigaarimasuka。",
+                    "translation": "What is in your room?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Tell Emma there is a desk and a chair:",
+                "prompt": "Tell Anna there is a desk and a chair:",
                 "options": [
                   {
                     "id": "o1",
                     "text": "机と椅子があります。",
                     "kana": "つくえといすがあります。",
                     "romaji": "tsukuetoisugaarimasu。",
-                    "translation": "There is a desk and a chair.",
+                    "translation": "There are a desk and a chair.",
                     "quality": "correct",
-                    "next_turn_id": "t2_where",
-                    "feedback": "Uses と to join both items and あります for existence.",
-                    "branch_label": "List with と"
+                    "next_turn_id": "t2_desk",
+                    "feedback": "Clean inanimate あります with と!",
+                    "branch_label": "Desk & chair"
                   },
                   {
                     "id": "o2",
-                    "text": "机があります。椅子もあります。",
-                    "kana": "つくえがあります。いすもあります。",
-                    "romaji": "tsukuegaarimasu。isumoarimasu。",
-                    "translation": "There is a desk. There is a chair too.",
+                    "text": "机と時計があります。",
+                    "kana": "つくえととけいがあります。",
+                    "romaji": "tsukuetotokeigaarimasu。",
+                    "translation": "There are a desk and a watch/clock.",
                     "quality": "correct",
-                    "next_turn_id": "t2_also",
-                    "feedback": "Natural two-sentence listing using も.",
-                    "branch_label": "Add with も"
+                    "next_turn_id": "t2_clock",
+                    "feedback": "Good natural answer with あります.",
+                    "branch_label": "Desk & clock"
                   },
                   {
                     "id": "o3",
                     "text": "机と椅子がいます。",
                     "kana": "つくえといすがいます。",
                     "romaji": "tsukuetoisugaimasu。",
-                    "translation": "Uses animate います for furniture.",
+                    "translation": "There are (animate) a desk and a chair.",
                     "quality": "wrong",
                     "next_turn_id": null,
                     "feedback": "Furniture is inanimate — use あります."
                   }
                 ]
               },
-              "t2_where": {
+              "t2_desk": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "椅子は机の前ですか。",
-                    "kana": "いすはつくえのまえですか。",
-                    "romaji": "isuhatsukuenomaedesuka。",
-                    "translation": "Is the chair in front of the desk?"
+                    "text": "机と椅子ですね。椅子は机のどこにありますか。",
+                    "kana": "つくえといすですね。いすはつくえのどこにありますか。",
+                    "romaji": "tsukuetoisudesune。isuhatsukuenodokoniarimasuka。",
+                    "translation": "A desk and chair. Where is the chair relative to the desk?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — and there's a dictionary to the left of the desk:",
+                "prompt": "Say the chair is in front of the desk:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、前です。左に辞書があります。",
-                    "kana": "はい、まえです。ひだりにじしょがあります。",
-                    "romaji": "hai、maedesu。hidarinijishogaarimasu。",
-                    "translation": "Yes, in front. To the left there is a dictionary.",
+                    "text": "椅子は机の前にあります。",
+                    "kana": "いすはつくえのまえにあります。",
+                    "romaji": "isuhatsukuenomaeniarimasu。",
+                    "translation": "The chair is in front of the desk.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Pairs 前 and 左 accurately.",
-                    "branch_label": "Compact"
+                    "next_turn_id": "t3",
+                    "feedback": "Clear position using 前!"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、机の前にあります。机の左に辞書もあります。",
-                    "kana": "はい、つくえのまえにあります。つくえのひだりにじしょもあります。",
-                    "romaji": "hai、tsukuenomaeniarimasu。tsukuenohidarinijishomoarimasu。",
-                    "translation": "Yes, in front of the desk. There's also a dictionary to its left.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Full spatial precision using の前 and の左.",
-                    "branch_label": "Detailed"
+                    "text": "椅子は机の前にいます。",
+                    "kana": "いすはつくえのまえにいます。",
+                    "romaji": "isuhatsukuenomaeniimasu。",
+                    "translation": "The chair is (animate) in front of the desk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use あります for chairs."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、机の前をあります。",
-                    "kana": "はい、つくえのまえをあります。",
-                    "romaji": "hai、tsukuenomaeoarimasu。",
-                    "translation": "Uses を instead of に.",
+                    "text": "机は部屋の外です。",
+                    "kana": "つくえはへやのそとです。",
+                    "romaji": "tsukuehaheyanosotodesu。",
+                    "translation": "The desk is outside the room.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Location of existence takes に, not を."
+                    "feedback": "Anna asked where the chair is."
                   }
                 ]
               },
-              "t2_also": {
+              "t2_clock": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "子供も部屋にいますか。",
-                    "kana": "こどももへやにいますか。",
-                    "romaji": "kodomomoheyaniimasuka。",
-                    "translation": "Are the children in the room too?"
+                    "text": "時計ですね。時計は机の上にありますか。",
+                    "kana": "とけいですね。とけいはつくえのうえにありますか。",
+                    "romaji": "tokeidesune。tokeihatsukuenoueniarimasuka。",
+                    "translation": "A clock. Is the clock on the desk?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — the boy and girl are outside next to the library:",
+                "prompt": "Confirm the clock is on top of the desk:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、男の子と女の子は外にいます。",
-                    "kana": "いいえ、おとこのことおんなのこはそとにいます。",
-                    "romaji": "iie、otokonokotoonnanokohasotoniimasu。",
-                    "translation": "No, the boy and girl are outside.",
+                    "text": "はい、机の上にあります。",
+                    "kana": "はい、つくえのうえにあります。",
+                    "romaji": "hai、tsukuenoueniarimasu。",
+                    "translation": "Yes, it is on the desk.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Great shift to います for children!",
-                    "branch_label": "Animate います"
+                    "next_turn_id": "t3",
+                    "feedback": "Natural confirmation with 上にあります."
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、いません。図書館の隣です。",
-                    "kana": "いいえ、いません。としょかんのとなりです。",
-                    "romaji": "iie、imasen。toshokannotonaridesu。",
-                    "translation": "No, they aren't. Next to the library.",
+                    "text": "はい、机の上にいます。",
+                    "kana": "はい、つくえのうえにいます。",
+                    "romaji": "hai、tsukuenoueniimasu。",
+                    "translation": "Yes, it is (animate) on the desk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Clocks take あります, not います."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、机の上にあります。",
+                    "kana": "いいえ、つくえのうえにあります。",
+                    "romaji": "iie、tsukuenoueniarimasu。",
+                    "translation": "No, it is on the desk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Match はい with an affirmative answer."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "机の上に本と辞書もありますか。",
+                    "kana": "つくえのうえにほんとじしょもありますか。",
+                    "romaji": "tsukuenouenihontojishomoarimasuka。",
+                    "translation": "Are there also a book and a dictionary on the desk?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm both a book and a dictionary are on the desk:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、本と辞書もあります。",
+                    "kana": "はい、ほんとじしょもあります。",
+                    "romaji": "hai、hontojishomoarimasu。",
+                    "translation": "Yes, there are also a book and a dictionary.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Uses 隣 (next to) cleanly.",
-                    "branch_label": "Next to 隣"
+                    "next_turn_id": "t4",
+                    "feedback": "Natural use of も with あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、本と辞書がいます。",
+                    "kana": "はい、ほんとじしょがいます。",
+                    "romaji": "hai、hontojishogaimasu。",
+                    "translation": "Yes, there are (animate) a book and a dictionary.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Books and dictionaries take あります."
                   },
                   {
                     "id": "o3",
                     "text": "いいえ、ありません。",
                     "kana": "いいえ、ありません。",
                     "romaji": "iie、arimasen。",
-                    "translation": "Uses inanimate ありません for children.",
+                    "translation": "No, there are none.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use いません for people!"
+                    "feedback": "Let's confirm they are on the desk so Anna can ask about layout."
                   }
                 ]
               },
-              "end_a": {
+              "t4": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。いい部屋ですね。",
-                    "kana": "ああ、そうですか。いいへやですね。",
-                    "romaji": "aa、soudesuka。iiheyadesune。",
-                    "translation": "Oh, I see. Nice room!"
+                    "text": "辞書は本の右にありますか。左にありますか。",
+                    "kana": "じしょはほんのみぎにありますか。ひだりにありますか。",
+                    "romaji": "jishohahonnomiginiarimasuka。hidariniarimasuka。",
+                    "translation": "Is the dictionary to the right of the book? To the left?"
                   }
                 ],
-                "is_end": true,
-                "end_summary": "You described a room cleanly with 前, 左, and 外."
+                "is_end": false,
+                "prompt": "Pick right or left:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "本の右にあります。",
+                    "kana": "ほんのみぎにあります。",
+                    "romaji": "honnomiginiarimasu。",
+                    "translation": "It is to the right of the book.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_r",
+                    "feedback": "Clean answer without はい for an either/or choice.",
+                    "branch_label": "Right side"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "本の左にあります。",
+                    "kana": "ほんのひだりにあります。",
+                    "romaji": "honnohidariniarimasu。",
+                    "translation": "It is to the left of the book.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_l",
+                    "feedback": "Natural directional phrase with 左.",
+                    "branch_label": "Left side"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、本の右です。",
+                    "kana": "はい、ほんのみぎです。",
+                    "romaji": "hai、honnomigidesu。",
+                    "translation": "Yes, to the right of the book.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Skip はい for an either/or choice question."
+                  }
+                ]
               },
-              "end_b": {
+              "t5_r": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "右ですね。では、本の左に何がありますか。",
+                    "kana": "みぎですね。では、ほんのひだりになにがありますか。",
+                    "romaji": "migidesune。deha、honnohidarininanigaarimasuka。",
+                    "translation": "Right side. Then, what is to the left of the book?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say there is a pen to the left of the book:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "本の左にペンがあります。",
+                    "kana": "ほんのひだりにぺんがあります。",
+                    "romaji": "honnohidarinipengaarimasu。",
+                    "translation": "To the left of the book there is a pen.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Crisp spatial sentence."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "本の左にペンがいます。",
+                    "kana": "ほんのひだりにぺんがいます。",
+                    "romaji": "honnohidarinipengaimasu。",
+                    "translation": "To the left of the book there is (animate) a pen.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use あります for pens."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "本の右にペンがあります。",
+                    "kana": "ほんのみぎにぺんがあります。",
+                    "romaji": "honnomiginipengaarimasu。",
+                    "translation": "To the right of the book there is a pen.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You already placed the dictionary on the right."
+                  }
+                ]
+              },
+              "t5_l": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "左ですね。では、本は辞書と何の間にありますか。",
+                    "kana": "ひだりですね。では、ほんはじしょとなんのあいだにありますか。",
+                    "romaji": "hidaridesune。deha、honhajishotonannoaidaniarimasuka。",
+                    "translation": "Left side. Then, the book is between the dictionary and what?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say it is between the dictionary and the pen:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "辞書とペンの間にあります。",
+                    "kana": "じしょとぺんのあいだにあります。",
+                    "romaji": "jishotopennoaidaniarimasu。",
+                    "translation": "It is between the dictionary and the pen.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Great use of A と B の間!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "辞書とペンの間にいます。",
+                    "kana": "じしょとぺんのあいだにいます。",
+                    "romaji": "jishotopennoaidaniimasu。",
+                    "translation": "It is (animate) between the dictionary and the pen.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Books take あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "部屋の外にあります。",
+                    "kana": "へやのそとにあります。",
+                    "romaji": "heyanosotoniarimasu。",
+                    "translation": "It is outside the room.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Answer about what is next to the book on the desk."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "机の下には何がありますか。",
+                    "kana": "つくえのしたにはなにがありますか。",
+                    "romaji": "tsukuenoshitanihananigaarimasuka。",
+                    "translation": "What is under the desk?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say there is an umbrella under the desk (or nothing):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "机の下に傘があります。",
+                    "kana": "つくえのしたにかさがあります。",
+                    "romaji": "tsukuenoshitanikasagaarimasu。",
+                    "translation": "There is an umbrella under the desk.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clear position with 下にあります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "机の下に鍵があります。",
+                    "kana": "つくえのしたにかぎがあります。",
+                    "romaji": "tsukuenoshitanikagigaarimasu。",
+                    "translation": "There is a key under the desk.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clear position with 鍵 + あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "机の下に傘がいます。",
+                    "kana": "つくえのしたにかさがいます。",
+                    "romaji": "tsukuenoshitanikasagaimasu。",
+                    "translation": "There is (animate) an umbrella under the desk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Umbrellas are inanimate — use あります."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。あなたの部屋に猫か犬はいますか。",
+                    "kana": "なるほど。あなたのへやにねこかいぬはいますか。",
+                    "romaji": "naruhodo。anatanoheyaninekokainuhaimasuka。",
+                    "translation": "I see. Is there a cat or a dog in your room?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Anna there is a cat in your room (using います!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、猫がいます。犬はいません。",
+                    "kana": "はい、ねこがいます。いぬはいません。",
+                    "romaji": "hai、nekogaimasu。inuhaimasen。",
+                    "translation": "Yes, there is a cat. There is no dog.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Awesome contrast with がいます and はいません!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、猫があります。",
+                    "kana": "はい、ねこがあります。",
+                    "romaji": "hai、nekogaarimasu。",
+                    "translation": "Yes, there is (inanimate) a cat.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います for pets."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、猫がいます。",
+                    "kana": "いいえ、ねこがいます。",
+                    "romaji": "iie、nekogaimasu。",
+                    "translation": "No, there is a cat.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい when confirming affirmatively."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "猫がいますか！猫は部屋のどこにいますか。",
+                    "kana": "ねこがいますか！ねこはへやのどこにいますか。",
+                    "romaji": "nekogaimasuka！nekohaheyanodokoniimasuka。",
+                    "translation": "You have a cat! Where is the cat in the room?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say the cat is on the chair (behind the desk):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "椅子の上にいます。",
+                    "kana": "いすのうえにいます。",
+                    "romaji": "isunoueniimasu。",
+                    "translation": "It is on the chair.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean animate location with 上にいます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "椅子の上にあります。",
+                    "kana": "いすのうえにあります。",
+                    "romaji": "isunoueniarimasu。",
+                    "translation": "It is (inanimate) on the chair.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Cats take います."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "椅子の下には猫ではありません。",
+                    "kana": "いすのしたにはねこではありません。",
+                    "romaji": "isunoshitanihanekodehaarimasen。",
+                    "translation": "Under the chair is not a cat.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います/いません for saying where a cat is."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、よくわかります！部屋は駅の近くですか。",
+                    "kana": "ああ、よくわかります！へやはえきのちかくですか。",
+                    "romaji": "aa、yokuwakarimasu！heyahaekinochikakudesuka。",
+                    "translation": "Oh, I understand well! Is your room near the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm your room is near the station (and next to the library):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、駅の近くです。図書館の隣です。",
+                    "kana": "はい、えきのちかくです。としょかんのとなりです。",
+                    "romaji": "hai、ekinochikakudesu。toshokannotonaridesu。",
+                    "translation": "Yes, it is near the station. Next to the library.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Great neighborhood landmark sentence."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、駅の近くにいます。",
+                    "kana": "はい、えきのちかくにいます。",
+                    "romaji": "hai、ekinochikakuniimasu。",
+                    "translation": "Yes, it is (animate) near the station.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "A room is not animate — use です or あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、駅の近くです。",
+                    "kana": "いいえ、えきのちかくです。",
+                    "romaji": "iie、ekinochikakudesu。",
+                    "translation": "No, it is near the station.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい when confirming."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "駅の近くで図書館の隣ですか。いいですね！じゃあ、また！",
+                    "kana": "えきのちかくでとしょかんのとなりですか。いいですね！じゃあ、また！",
+                    "romaji": "ekinochikakudetoshokannotonaridesuka。iidesune！jaa、mata！",
+                    "translation": "Near the station and next to the library? Nice! See you!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose your closing reply:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ありがとうございます。また！",
+                    "kana": "ありがとうございます。また！",
+                    "romaji": "arigatougozaimasu。mata！",
+                    "translation": "Thank you. See you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_friendly",
+                    "feedback": "Natural warm closing.",
+                    "branch_label": "Friendly"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、ありがとうございます。しつれいします。",
+                    "kana": "はい、ありがとうございます。しつれいします。",
+                    "romaji": "hai、arigatougozaimasu。shitsureishimasu。",
+                    "translation": "Yes, thank you. Excuse me / bye.",
+                    "quality": "correct",
+                    "next_turn_id": "end_polite",
+                    "feedback": "Polite closing.",
+                    "branch_label": "Polite"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "机は誰ですか。",
+                    "kana": "つくえはだれですか。",
+                    "romaji": "tsukuehadaredesuka。",
+                    "translation": "Who is the desk?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Anna is wrapping up — say goodbye warmly."
+                  }
+                ]
+              },
+              "end_friendly": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "また！",
+                    "kana": "また！",
+                    "romaji": "mata！",
+                    "translation": "See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Clean control of あります/います and spatial nouns!"
+                "end_summary": "You gave Anna a complete layout tour of your new room and neighborhood landmarks."
+              },
+              "end_polite": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "しつれいします！",
+                    "kana": "しつれいします！",
+                    "romaji": "shitsureishimasu！",
+                    "translation": "Bye!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You described your room's furniture, cat, and nearby landmarks cleanly and politely."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Emma is asking how your new room is arranged.",
+          "grammar_explanation": "Anna texts you asking what is in your new room and where everything is placed.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -669,7 +1940,7 @@
     {
       "lesson_id": "LES-N5-15-L4",
       "lesson_number": 4,
-      "title": "Meeting Near the Station",
+      "title": "Guiding a Friend Around the Station",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -678,13 +1949,13 @@
         {
           "screen_id": "SCR-N5-15-L4-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Meeting Near the Station",
+          "prompt": "Guiding a Friend Around the Station",
           "conversation_chat": {
             "chat_id": "CHAT-N5-15-04",
-            "topic": "Meeting Near the Station",
-            "scenario": "Smith texts you looking for the bank near the station.",
-            "partner_name": "Smith",
-            "partner_avatar": "S",
+            "topic": "Guiding a Friend Around the Station",
+            "scenario": "Tom is at the station trying to find the library, university, and bank nearby.",
+            "partner_name": "Tom",
+            "partner_avatar": "T",
             "partner_role": "Friend",
             "start_turn_id": "t1",
             "turns": {
@@ -692,93 +1963,53 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "すみません。駅の近くに銀行がありますか。",
-                    "kana": "すみません。えきのちかくにぎんこうがありますか。",
-                    "romaji": "sumimasen。ekinochikakuniginkougaarimasuka。",
-                    "translation": "Excuse me. Is there a bank near the station?"
-                  }
-                ],
-                "is_end": false,
-                "prompt": "Yes, there is a bank next to the library:",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "はい、図書館の隣に銀行があります。",
-                    "kana": "はい、としょかんのとなりにぎんこうがあります。",
-                    "romaji": "hai、toshokannotonariniginkougaarimasu。",
-                    "translation": "Yes, there is a bank next to the library.",
-                    "quality": "correct",
-                    "next_turn_id": "t2_loc",
-                    "feedback": "Natural landmark anchor with 隣.",
-                    "branch_label": "Next to 隣"
+                    "text": "すみません、トムです。",
+                    "kana": "すみません、とむです。",
+                    "romaji": "sumimasen、tomudesu。",
+                    "translation": "Excuse me, it is Tom."
                   },
-                  {
-                    "id": "o2",
-                    "text": "はい、あります。駅の右です。",
-                    "kana": "はい、あります。えきのみぎです。",
-                    "romaji": "hai、arimasu。ekinomigidesu。",
-                    "translation": "Yes, there is. To the right of the station.",
-                    "quality": "correct",
-                    "next_turn_id": "t2_right",
-                    "feedback": "Short landmark direction using 右.",
-                    "branch_label": "Directional"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "はい、銀行が駅の近くであります。",
-                    "kana": "はい、ぎんこうがえきのちかくであります。",
-                    "romaji": "hai、ginkougaekinochikakudearimasu。",
-                    "translation": "Uses で instead of に.",
-                    "quality": "wrong",
-                    "next_turn_id": null,
-                    "feedback": "Existence verbs (あります/います) take に for location, never で."
-                  }
-                ]
-              },
-              "t2_loc": {
-                "messages": [
                   {
                     "sender": "partner",
-                    "text": "スミスさんはどこにいますか。",
-                    "kana": "すみすさんはどこにいますか。",
-                    "romaji": "sumisusanhadokoniimasuka。",
-                    "translation": "Where are you right now?"
+                    "text": "いま、えきの前にいます。図書館はどこにありますか。",
+                    "kana": "いま、えきのまえにいます。としょかんはどこにありますか。",
+                    "romaji": "ima、ekinomaeniimasu。toshokanhadokoniarimasuka。",
+                    "translation": "I am in front of the station. Where is the library?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you are right in front of the bank:",
+                "prompt": "Give Tom clear directions from the station:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "銀行の前にいます。",
-                    "kana": "ぎんこうのまえにいます。",
-                    "romaji": "ginkounomaeniimasu。",
-                    "translation": "I am in front of the bank.",
+                    "text": "駅の右に銀行があります。図書館は銀行の隣です。",
+                    "kana": "えきのみぎにぎんこうがあります。としょかんはぎんこうのとなりです。",
+                    "romaji": "ekinomiginiginkougaarimasu。toshokanhaginkounotonaridesu。",
+                    "translation": "To the right of the station is the bank. The library is next to the bank.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact spot with います (because you're a person!).",
-                    "branch_label": "In front 前"
+                    "next_turn_id": "t2_right",
+                    "feedback": "Clear multi-landmark direction!",
+                    "branch_label": "Via right & bank"
                   },
                   {
                     "id": "o2",
-                    "text": "銀行の前です。",
-                    "kana": "ぎんこうのまえです。",
-                    "romaji": "ginkounomaedesu。",
-                    "translation": "In front of the bank.",
+                    "text": "図書館は駅の近くです。銀行と大学の間にあります。",
+                    "kana": "としょかんはえきのちかくです。ぎんこうとだいがくのあいだにあります。",
+                    "romaji": "toshokanhaekinochikakudesu。ginkoutodaigakunoaidaniarimasu。",
+                    "translation": "The library is near the station. It is between the bank and the university.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Quick and natural texting reply.",
-                    "branch_label": "Short"
+                    "next_turn_id": "t2_between",
+                    "feedback": "Great use of 近く and A と B の間!",
+                    "branch_label": "Using 間"
                   },
                   {
                     "id": "o3",
-                    "text": "銀行の前にあります。",
-                    "kana": "ぎんこうのまえにあります。",
-                    "romaji": "ginkounomaeniarimasu。",
-                    "translation": "Uses inanimate あります for yourself.",
+                    "text": "駅の右に銀行がいます。",
+                    "kana": "えきのみぎにぎんこうがいます。",
+                    "romaji": "ekinomiginiginkougaimasu。",
+                    "translation": "To the right of the station there is (animate) a bank.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "You are animate — always use います!"
+                    "feedback": "Buildings are inanimate — use あります."
                   }
                 ]
               },
@@ -786,80 +2017,532 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "駅の左ですか。",
-                    "kana": "えきのひだりですか。",
-                    "romaji": "ekinohidaridesuka。",
-                    "translation": "To the left of the station?"
+                    "text": "銀行の隣ですね。図書館の右は大学ですか。",
+                    "kana": "ぎんこうのとなりですね。としょかんのみぎはだいがくですか。",
+                    "romaji": "ginkounotonaridesune。toshokannomigihadaigakudesuka。",
+                    "translation": "Next to the bank. Is the university to the right of the library?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Correct gently — no, to the right:",
+                "prompt": "Confirm the university is to the right of the library:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、左ではありません。右です。",
-                    "kana": "いいえ、ひだりではありません。みぎです。",
-                    "romaji": "iie、hidaridehaarimasen。migidesu。",
-                    "translation": "No, not the left. The right.",
+                    "text": "はい、そうです。大学の左が図書館です。",
+                    "kana": "はい、そうです。だいがくのひだりがとしょかんです。",
+                    "romaji": "hai、soudesu。daigakunohidarigatoshokandesu。",
+                    "translation": "Yes, that is right. To the left of the university is the library.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Direct left/right correction.",
-                    "branch_label": "Clear contrast"
+                    "next_turn_id": "t3",
+                    "feedback": "Reversing 右/左 reinforces accuracy!"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、違います。駅の右にあります。",
-                    "kana": "いいえ、ちがいます。えきのみぎにあります。",
-                    "romaji": "iie、chigaimasu。ekinomiginiarimasu。",
-                    "translation": "No, that's wrong. It's to the right of the station.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Combines 違います with spatial にあります.",
-                    "branch_label": "Full sentence"
+                    "text": "いいえ、大学です。",
+                    "kana": "いいえ、だいがくです。",
+                    "romaji": "iie、daigakudesu。",
+                    "translation": "No, it is the university.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Match はい with an affirmative confirmation."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、右です。",
-                    "kana": "はい、みぎです。",
-                    "romaji": "hai、migidesu。",
-                    "translation": "Yes, the right.",
+                    "text": "大学は誰ですか。",
+                    "kana": "だいがくはだれですか。",
+                    "romaji": "daigakuhadaredesuka。",
+                    "translation": "Who is the university?",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Since Smith guessed left, start with いいえ."
+                    "feedback": "Answer Tom's yes/no question."
                   }
                 ]
               },
-              "end_a": {
+              "t2_between": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thank you!"
+                    "text": "銀行と大学の間ですね。駅の左に何がありますか。",
+                    "kana": "ぎんこうとだいがくのあいだですね。えきのひだりになにがありますか。",
+                    "romaji": "ginkoutodaigakunoaidadesune。ekinohidarininanigaarimasuka。",
+                    "translation": "Between the bank and the university. What is to the left of the station?"
                   }
                 ],
-                "is_end": true,
-                "end_summary": "You gave crisp landmark directions near the station."
+                "is_end": false,
+                "prompt": "Say there is a bank to the left of the station:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅の左に銀行があります。",
+                    "kana": "えきのひだりにぎんこうがあります。",
+                    "romaji": "ekinohidariniginkougaarimasu。",
+                    "translation": "To the left of the station is the bank.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Clear location sentence with 左."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "駅の左に銀行がいます。",
+                    "kana": "えきのひだりにぎんこうがいます。",
+                    "romaji": "ekinohidariniginkougaimasu。",
+                    "translation": "To the left of the station is (animate) the bank.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use あります for buildings."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、左です。",
+                    "kana": "はい、ひだりです。",
+                    "romaji": "hai、hidaridesu。",
+                    "translation": "Yes, left.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Tom asked what is to the left, not a yes/no question."
+                  }
+                ]
               },
-              "end_b": {
+              "t3": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました。ありがとうございます。",
-                    "kana": "わかりました。ありがとうございます。",
-                    "romaji": "wakarimashita。arigatougozaimasu。",
-                    "translation": "Got it. Thanks!"
+                    "text": "ありがとうございます！あ、図書館の前に車がありますか。",
+                    "kana": "ありがとうございます！あ、としょかんのまえにくるまがありますか。",
+                    "romaji": "arigatougozaimasu！a、toshokannomaenikurumagaarimasuka。",
+                    "translation": "Thank you! Oh, is there a car in front of the library?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm there is a car in front of the library:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、図書館の前に車があります。",
+                    "kana": "はい、としょかんのまえにくるまがあります。",
+                    "romaji": "hai、toshokannomaenikurumagaarimasu。",
+                    "translation": "Yes, there is a car in front of the library.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean inanimate あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、図書館の前に車がいます。",
+                    "kana": "はい、としょかんのまえにくるまがいます。",
+                    "romaji": "hai、toshokannomaenikurumagaimasu。",
+                    "translation": "Yes, there is (animate) a car in front of the library.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Cars take あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、あります。",
+                    "kana": "いいえ、あります。",
+                    "romaji": "iie、arimasu。",
+                    "translation": "No, there is.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Pair はい with あります."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "車の近くに誰がいますか。",
+                    "kana": "くるまのちかくにだれがいますか。",
+                    "romaji": "kurumanochikakunidaregaimasuka。",
+                    "translation": "Who is near the car?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say a man and a child are near the car:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "男の方と子供がいます。",
+                    "kana": "おとこのかたとこどもがいます。",
+                    "romaji": "otokonokatatokodomogaimasu。",
+                    "translation": "There are a man and a child.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Natural polite 男の方 + animate います!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "男の方と子供があります。",
+                    "kana": "おとこのかたとこどもがあります。",
+                    "romaji": "otokonokatatokodomogaarimasu。",
+                    "translation": "There are (inanimate) a man and a child.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "People take います, not あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "車があります。",
+                    "kana": "くるまがあります。",
+                    "romaji": "kurumagaarimasu。",
+                    "translation": "There is a car.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Tom asked who (誰が) is near the car."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "男の方と子供ですね！犬もいますか。",
+                    "kana": "おとこのかたとこどもですね！いぬもいますか。",
+                    "romaji": "otokonokatatokodomodesune！inumoimasuka。",
+                    "translation": "A man and a child! Is there also a dog?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm there is NO dog — there is a cat instead:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、犬はいません。猫がいます。",
+                    "kana": "いいえ、いぬはいません。ねこがいます。",
+                    "romaji": "iie、inuhaimasen。nekogaimasu。",
+                    "translation": "No, there is no dog. There is a cat.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Sharp contrast with はいません vs がいます!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、犬はありません。",
+                    "kana": "いいえ、いぬはありません。",
+                    "romaji": "iie、inuhaarimasen。",
+                    "translation": "No, there is no (inanimate) dog.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use いません for animals."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、猫がいます。",
+                    "kana": "はい、ねこがいます。",
+                    "romaji": "hai、nekogaimasu。",
+                    "translation": "Yes, there is a cat.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ since Tom asked 犬もいますか."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当ですか。猫は車の後ろですか。前ですか。",
+                    "kana": "ほんとうですか。ねこはくるまのうしろですか。まえですか。",
+                    "romaji": "hontoudesuka。nekohakurumanoushirodesuka。maedesuka。",
+                    "translation": "Really? Is the cat behind the car? In front?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose behind or in front:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "車の後ろにいます。",
+                    "kana": "くるまのうしろにいます。",
+                    "romaji": "kurumanoushironiimasu。",
+                    "translation": "It is behind the car.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_back",
+                    "feedback": "Direct answer with 後ろにいます.",
+                    "branch_label": "Behind car"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "車の前にいます。",
+                    "kana": "くるまのまえにいます。",
+                    "romaji": "kurumanomaeniimasu。",
+                    "translation": "It is in front of the car.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_front",
+                    "feedback": "Direct answer with 前にいます.",
+                    "branch_label": "In front of car"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "車の後ろにあります。",
+                    "kana": "くるまのうしろにあります。",
+                    "romaji": "kurumanoushironiarimasu。",
+                    "translation": "It is (inanimate) behind the car.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います for a cat."
+                  }
+                ]
+              },
+              "t7_back": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、車の後ろですね！では、銀行の外に女の方もいますか。",
+                    "kana": "ああ、くるまのうしろですね！では、ぎんこうのそとにおんなのかたもいますか。",
+                    "romaji": "aa、kurumanoushirodesune！deha、ginkounosotonionnanokatamoimasuka。",
+                    "translation": "Behind the car! Then, is there also a woman outside the bank?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm there is a woman outside the bank:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、銀行の外に女の方がいます。",
+                    "kana": "はい、ぎんこうのそとにおんなのかたがいます。",
+                    "romaji": "hai、ginkounosotonionnanokatagaimasu。",
+                    "translation": "Yes, there is a woman outside the bank.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Polite 女の方 + 外 + います!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、銀行の外に女の方があります。",
+                    "kana": "はい、ぎんこうのそとにおんなのかたがあります。",
+                    "romaji": "hai、ginkounosotonionnanokatagaarimasu。",
+                    "translation": "Yes, there is (inanimate) a woman outside the bank.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います for people."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、銀行の隣です。",
+                    "kana": "いいえ、ぎんこうのとなりです。",
+                    "romaji": "iie、ginkounotonaridesu。",
+                    "translation": "No, next to the bank.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Confirm affirmatively with はい and います."
+                  }
+                ]
+              },
+              "t7_front": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "車の前ですね！では、スミス先生は図書館の中にいますか。",
+                    "kana": "くるまのまえですね！では、すみすせんせいはとしょかんのなかにいますか。",
+                    "romaji": "kurumanomaedesune！deha、sumisusenseihatoshokannonakaniimasuka。",
+                    "translation": "In front of the car! Then, is Smith-sensei inside the library?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Smith-sensei is inside the library:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、図書館の中にいます。",
+                    "kana": "はい、としょかんのなかにいます。",
+                    "romaji": "hai、toshokannonakaniimasu。",
+                    "translation": "Yes, he is inside the library.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clear animate location with 中にいます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、図書館の中にあります。",
+                    "kana": "はい、としょかんのなかにあります。",
+                    "romaji": "hai、toshokannonakaniarimasu。",
+                    "translation": "Yes, he is (inanimate) inside the library.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います for people."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、います。",
+                    "kana": "いいえ、います。",
+                    "romaji": "iie、imasu。",
+                    "translation": "No, he is there.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Pair はい with います."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あっ、図書館は駅の前じゃありませんね。",
+                    "kana": "あっ、としょかんはえきのまえじゃありませんね。",
+                    "romaji": "a、toshokanhaekinomaejaarimasenne。",
+                    "translation": "Oh, the library is not in front of the station, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm yes — it is NOT in front of the station, it is next to the bank:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。銀行の隣にあります。",
+                    "kana": "はい、そうです。ぎんこうのとなりにあります。",
+                    "romaji": "hai、soudesu。ginkounotonariniarimasu。",
+                    "translation": "Yes, that is right. It is next to the bank.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Smooth confirmation + reminder."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、銀行の隣にあります。",
+                    "kana": "いいえ、ぎんこうのとなりにあります。",
+                    "romaji": "iie、ginkounotonariniarimasu。",
+                    "translation": "No, it is next to the bank.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "はい confirms Tom's negative statement 'not in front, right?'."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、銀行の隣にいます。",
+                    "kana": "はい、ぎんこうのとなりにいます。",
+                    "romaji": "hai、ginkounotonariniimasu。",
+                    "translation": "Yes, it is (animate) next to the bank.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use あります for a library."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よくわかります！いま、ぎんこうの隣にいます。あそこが図書館ですね！",
+                    "kana": "よくわかります！いま、ぎんこうのとなりにいます。あそこがとしょかんですね！",
+                    "romaji": "yokuwakarimasu！ima、ginkounotonariniimasu。asokogatoshokandesune！",
+                    "translation": "Got it! I am next to the bank now. Over there is the library, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Tom found the library:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。あそこが図書館です！",
+                    "kana": "はい、そうです。あそこがとしょかんです！",
+                    "romaji": "hai、soudesu。asokogatoshokandesu！",
+                    "translation": "Yes, that is right. Over there is the library!",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Great confirmation with あそこが!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、違います。",
+                    "kana": "いいえ、ちがいます。",
+                    "romaji": "iie、chigaimasu。",
+                    "translation": "No, that is wrong.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Tom is right next to the bank looking at the library!"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "図書館は誰ですか。",
+                    "kana": "としょかんはだれですか。",
+                    "romaji": "toshokanhadaredesuka。",
+                    "translation": "Who is the library?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Just confirm Tom found it."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "本当にありがとうございます！じゃあ、また！",
+                    "kana": "ほんとうにありがとうございます！じゃあ、また！",
+                    "romaji": "hontouniarigatougozaimasu！jaa、mata！",
+                    "translation": "Thank you so much! See you!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say goodbye warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "どういたしまして。また！",
+                    "kana": "どういたしまして。また！",
+                    "romaji": "douitashimashite。mata！",
+                    "translation": "You are welcome. See you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_friendly",
+                    "feedback": "Natural warm closing.",
+                    "branch_label": "Friendly"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、また教室で。しつれいします。",
+                    "kana": "はい、またきょうしつで。しつれいします。",
+                    "romaji": "hai、matakyoushitsude。shitsureishimasu。",
+                    "translation": "Yes, excuse me / bye.",
+                    "quality": "correct",
+                    "next_turn_id": "end_polite",
+                    "feedback": "Polite closing.",
+                    "branch_label": "Polite"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "駅はどこにありますか。",
+                    "kana": "えきはどこにありますか。",
+                    "romaji": "ekihadokoniarimasuka。",
+                    "translation": "Where is the station?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Tom already left the station and found the library."
+                  }
+                ]
+              },
+              "end_friendly": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "また！",
+                    "kana": "また！",
+                    "romaji": "mata！",
+                    "translation": "See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Great job combining proximity nouns with あります/います!"
+                "end_summary": "You guided Tom from the station past the bank and university to the library."
+              },
+              "end_polite": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "しつれいします！",
+                    "kana": "しつれいします！",
+                    "romaji": "shitsureishimasu！",
+                    "translation": "Bye!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You gave Tom accurate, polite directions using あります/います and every spatial landmark."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Smith texts you looking for the bank near the station.",
+          "grammar_explanation": "Tom is at the station trying to find the library, university, and bank nearby.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -872,7 +2555,7 @@
     {
       "lesson_id": "LES-N5-15-L5",
       "lesson_number": 5,
-      "title": "Who Is in the Room?",
+      "title": "Who Is in the Classroom?",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -881,11 +2564,11 @@
         {
           "screen_id": "SCR-N5-15-L5-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Who Is in the Room?",
+          "prompt": "Who Is in the Classroom?",
           "conversation_chat": {
             "chat_id": "CHAT-N5-15-05",
-            "topic": "Who Is in the Room?",
-            "scenario": "Maria texts asking who is inside the classroom right now.",
+            "topic": "Who Is in the Classroom?",
+            "scenario": "Maria texts before class asking who is already in the classroom and where the teacher's items are.",
             "partner_name": "Maria",
             "partner_avatar": "M",
             "partner_role": "Classmate",
@@ -895,174 +2578,600 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "教室に誰がいますか。",
-                    "kana": "きょうしつにだれがいますか。",
-                    "romaji": "kyoushitsunidaregaimasuka。",
-                    "translation": "Who is in the classroom?"
+                    "text": "こんにちは、マリアです。",
+                    "kana": "こんにちは、まりあです。",
+                    "romaji": "konnichiha、mariadesu。",
+                    "translation": "Hello, it is Maria."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "いま、きょうしつに誰がいますか。",
+                    "kana": "いま、きょうしつにだれがいますか。",
+                    "romaji": "ima、kyoushitsunidaregaimasuka。",
+                    "translation": "Who is in the classroom right now?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Tell Maria there is a man and a woman:",
+                "prompt": "Tell Maria who is already in the classroom:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "男の人と女の人がいます。",
-                    "kana": "おとこのひととおんなのひとがいます。",
-                    "romaji": "otokonohitotoonnanohitogaimasu。",
-                    "translation": "There is a man and a woman.",
+                    "text": "田中先生とケンさんがいます。",
+                    "kana": "たなかせんせいとけんさんがいます。",
+                    "romaji": "tanakasenseitokensangaimasu。",
+                    "translation": "Tanaka-sensei and Ken are here.",
                     "quality": "correct",
-                    "next_turn_id": "t2_who",
-                    "feedback": "Exact use of 男の人, 女の人, and animate います.",
-                    "branch_label": "People with がいます"
+                    "next_turn_id": "t2_tanaka",
+                    "feedback": "Clear animate います for people!",
+                    "branch_label": "Tanaka & Ken"
                   },
                   {
                     "id": "o2",
-                    "text": "男の人と女の子がいます。",
-                    "kana": "おとこのひととおんなのこがいます。",
-                    "romaji": "otokonohitotoonnanokogaimasu。",
-                    "translation": "There is a man and a girl.",
+                    "text": "スミス先生とユキさんがいます。",
+                    "kana": "すみすせんせいとゆきさんがいます。",
+                    "romaji": "sumisusenseitoyukisangaimasu。",
+                    "translation": "Smith-sensei and Yuki are here.",
                     "quality": "correct",
-                    "next_turn_id": "t2_kid",
-                    "feedback": "Natural pairing with animate います.",
-                    "branch_label": "Man + girl"
+                    "next_turn_id": "t2_smith",
+                    "feedback": "Clear animate います for people!",
+                    "branch_label": "Smith & Yuki"
                   },
                   {
                     "id": "o3",
-                    "text": "男の人と女の人がありません。",
-                    "kana": "おとこのひととおんなのひとがありません。",
-                    "romaji": "otokonohitotoonnanohitogaarimasen。",
-                    "translation": "Negative inanimate verb.",
+                    "text": "田中先生とケンさんがあります。",
+                    "kana": "たなかせんせいとけんさんがあります。",
+                    "romaji": "tanakasenseitokensangaarimasu。",
+                    "translation": "Tanaka-sensei and Ken are (inanimate) here.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use affirmative います for people present."
+                    "feedback": "People always take います, never あります."
                   }
                 ]
               },
-              "t2_who": {
+              "t2_tanaka": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "先生もいますか。",
-                    "kana": "せんせいもいますか。",
-                    "romaji": "senseimoimasuka。",
-                    "translation": "Is the teacher there too?"
+                    "text": "田中先生とケンさんですね。スミス先生もいますか。",
+                    "kana": "たなかせんせいとけんさんですね。すみすせんせいもいますか。",
+                    "romaji": "tanakasenseitokensandesune。sumisusenseimoimasuka。",
+                    "translation": "Tanaka-sensei and Ken. Is Smith-sensei also there?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No, the teacher isn't in the classroom:",
+                "prompt": "Report that Smith-sensei is NOT here yet:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、先生はいません。",
-                    "kana": "いいえ、せんせいはいません。",
-                    "romaji": "iie、senseihaimasen。",
-                    "translation": "No, the teacher isn't here.",
+                    "text": "いいえ、スミス先生はいません。",
+                    "kana": "いいえ、すみすせんせいはいません。",
+                    "romaji": "iie、sumisusenseihaimasen。",
+                    "translation": "No, Smith-sensei is not here.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact negative animate verb.",
-                    "branch_label": "Negative いません"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean animate negative いません."
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、教室にはいません。図書館です。",
-                    "kana": "いいえ、きょうしつにはいません。としょかんです。",
-                    "romaji": "iie、kyoushitsunihaimasen。toshokandesu。",
-                    "translation": "No, not in the classroom. In the library.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural follow-up giving where the teacher actually is.",
-                    "branch_label": "Contrast + alt"
+                    "text": "いいえ、スミス先生はありません。",
+                    "kana": "いいえ、すみすせんせいはありません。",
+                    "romaji": "iie、sumisusenseihaarimasen。",
+                    "translation": "No, Smith-sensei is not (inanimate) here.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use いません for people."
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、先生はありません。",
-                    "kana": "いいえ、せんせいはありません。",
-                    "romaji": "iie、senseihaarimasen。",
-                    "translation": "Uses inanimate ありません.",
+                    "text": "はい、いません。",
+                    "kana": "はい、いません。",
+                    "romaji": "hai、imasen。",
+                    "translation": "Yes, he is not here.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Always use いません for a person."
+                    "feedback": "Start with いいえ to deny presence."
                   }
                 ]
               },
-              "t2_kid": {
+              "t2_smith": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "女の子はどこにいますか。",
-                    "kana": "おんなのこはどこにいますか。",
-                    "romaji": "onnanokohadokoniimasuka。",
-                    "translation": "Where is the girl?"
+                    "text": "スミス先生とユキさんですね。ユキさんはどこにいますか。",
+                    "kana": "すみすせんせいとゆきさんですね。ゆきさんはどこにいますか。",
+                    "romaji": "sumisusenseitoyukisandesune。yukisanhadokoniimasuka。",
+                    "translation": "Smith-sensei and Yuki. Where is Yuki?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say she is between the desk and the chair:",
+                "prompt": "Say Yuki is sitting behind Ken (or next to the desk):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "机と椅子の間にいます。",
-                    "kana": "つくえといすのあいだにいます。",
-                    "romaji": "tsukuetoisunoaidaniimasu。",
-                    "translation": "She is between the desk and the chair.",
+                    "text": "ユキさんは机の隣にいます。",
+                    "kana": "ゆきさんはつくえのとなりにいます。",
+                    "romaji": "yukisanhatsukuenotonariniimasu。",
+                    "translation": "Yuki is next to the desk.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean A と B の 間 に います.",
-                    "branch_label": "Between 間"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean use of 隣 + います."
                   },
                   {
                     "id": "o2",
-                    "text": "机の後ろにいます。",
-                    "kana": "つくえのうしろにいます。",
-                    "romaji": "tsukuenoushironiimasu。",
-                    "translation": "She is behind the desk.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Accurate spatial position.",
-                    "branch_label": "Behind 後ろ"
+                    "text": "ユキさんは机の隣にあります。",
+                    "kana": "ゆきさんはつくえのとなりにあります。",
+                    "romaji": "yukisanhatsukuenotonariniarimasu。",
+                    "translation": "Yuki is (inanimate) next to the desk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います for people."
                   },
                   {
                     "id": "o3",
-                    "text": "机の間です。",
-                    "kana": "つくえのあいだです。",
-                    "romaji": "tsukuenoaidadesu。",
-                    "translation": "Missing the second reference object.",
+                    "text": "机はユキさんです。",
+                    "kana": "つくえはゆきさんです。",
+                    "romaji": "tsukuehayukisandesu。",
+                    "translation": "The desk is Yuki.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "間 needs two items joined by と, like 机と椅子の間."
+                    "feedback": "Use 隣 + にいます to describe position."
                   }
                 ]
               },
-              "end_a": {
+              "t3": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。ありがとうございます。",
-                    "kana": "ああ、そうですか。ありがとうございます。",
-                    "romaji": "aa、soudesuka。arigatougozaimasu。",
-                    "translation": "Oh, I see. Thanks!"
+                    "text": "なるほど。先生の机はどこにありますか。",
+                    "kana": "なるほど。せんせいのつくえはどこにありますか。",
+                    "romaji": "naruhodo。senseinotsukuehadokoniarimasuka。",
+                    "translation": "I see. Where is the teacher's desk?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say the teacher's desk is in front of the classroom:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "教室の前にあります。",
+                    "kana": "きょうしつのまえにあります。",
+                    "romaji": "kyoushitsunomaeniarimasu。",
+                    "translation": "It is at the front of the classroom.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clear inanimate あります with 前."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "教室の前にいます。",
+                    "kana": "きょうしつのまえにいます。",
+                    "romaji": "kyoushitsunomaeniimasu。",
+                    "translation": "It is (animate) at the front of the classroom.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "A desk is inanimate — use あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "教室の後ろの椅子です。",
+                    "kana": "きょうしつのうしろのいすです。",
+                    "romaji": "kyoushitsunoushironoisudesu。",
+                    "translation": "It is the chair at the back.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Maria asked about the teacher's desk."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "先生の机の上に何がありますか。",
+                    "kana": "せんせいのつくえのうえになにがありますか。",
+                    "romaji": "senseinotsukuenoueninanigaarimasuka。",
+                    "translation": "What is on the teacher's desk?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Maria there is a dictionary and a watch:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "辞書と時計があります。",
+                    "kana": "じしょととけいがあります。",
+                    "romaji": "jishototokeigaarimasu。",
+                    "translation": "There are a dictionary and a watch.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Great inanimate あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "辞書と時計がいます。",
+                    "kana": "じしょととけいがいます。",
+                    "romaji": "jishototokeigaimasu。",
+                    "translation": "There are (animate) a dictionary and a watch.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Objects take あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "辞書は誰のですか。",
+                    "kana": "じしょはだれのですか。",
+                    "romaji": "jishohadarenodesuka。",
+                    "translation": "Whose dictionary is it?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Answer what IS on the desk."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "先生の鍵も机の上にありますか。",
+                    "kana": "せんせいのかぎもつくえのうえにありますか。",
+                    "romaji": "senseinokagimotsukuenoueniarimasuka。",
+                    "translation": "Are the teacher's keys also on the desk?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify the keys are NOT on the desk — they are inside the desk:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、上にはありません。机の中にあります。",
+                    "kana": "いいえ、うえにはありません。つくえのなかにあります。",
+                    "romaji": "iie、uenihaarimasen。tsukuenonakaniarimasu。",
+                    "translation": "No, not on top. They are inside the desk.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Sharp contrast between 上にはありません and 中にあります!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、机の中にいません。",
+                    "kana": "いいえ、つくえのなかにいません。",
+                    "romaji": "iie、tsukuenonakaniimasen。",
+                    "translation": "No, they are not (animate) inside the desk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keys take あります/ありません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、机の中にあります。",
+                    "kana": "はい、つくえのなかにあります。",
+                    "romaji": "hai、tsukuenonakaniarimasu。",
+                    "translation": "Yes, they are inside the desk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ since Maria asked 上にありますか."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、机の中ですね。リサさんも教室にいますか。",
+                    "kana": "ああ、つくえのなかですね。りささんもきょうしつにいますか。",
+                    "romaji": "aa、tsukuenonakadesune。risasanmokyoushitsuniimasuka。",
+                    "translation": "Inside the desk. Is Lisa also in the classroom?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose whether Lisa is next to you or between two classmates:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、私の隣にいます。",
+                    "kana": "はい、わたしのとなりにいます。",
+                    "romaji": "hai、watashinotonariniimasu。",
+                    "translation": "Yes, she is next to me.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_next",
+                    "feedback": "Clean use of 私の隣にいます.",
+                    "branch_label": "Next to you"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、ジョンさんとエマさんの間にいます。",
+                    "kana": "はい、じょんさんとえまさんのあいだにいます。",
+                    "romaji": "hai、jonsantoemasannoaidaniimasu。",
+                    "translation": "Yes, she is between John and Emma.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_mid",
+                    "feedback": "Great use of A と B の間 + います!",
+                    "branch_label": "Between two friends"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、私の隣にあります。",
+                    "kana": "はい、わたしのとなりにあります。",
+                    "romaji": "hai、watashinotonariniarimasu。",
+                    "translation": "Yes, she is (inanimate) next to me.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います for people."
+                  }
+                ]
+              },
+              "t7_next": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "リサさんの右には誰がいますか。",
+                    "kana": "りささんのみぎにはだれがいますか。",
+                    "romaji": "risasannomiginihadaregaimasuka。",
+                    "translation": "Who is to the right of Lisa?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say Emma is to the right of Lisa:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "エマさんがいます。",
+                    "kana": "えまさんがいます。",
+                    "romaji": "emasangaimasu。",
+                    "translation": "Emma is there.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Nice use of がいます to answer 誰が."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "エマさんがあります。",
+                    "kana": "えまさんがあります。",
+                    "romaji": "emasangaarimasu。",
+                    "translation": "Emma is (inanimate) there.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います for people."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "傘があります。",
+                    "kana": "かさがあります。",
+                    "romaji": "kasagaarimasu。",
+                    "translation": "There is an umbrella.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Maria asked who (誰が) is there."
+                  }
+                ]
+              },
+              "t7_mid": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ジョンさんとエマさんの間ですね！",
+                    "kana": "じょんさんとえまさんのあいだですね！",
+                    "romaji": "jonsantoemasannoaidadesune！",
+                    "translation": "Between John and Emma!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "リサさんの左はジョンさんですか。",
+                    "kana": "りささんのひだりはじょんさんですか。",
+                    "romaji": "risasannohidarihajonsandesuka。",
+                    "translation": "Is John to the left of Lisa?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm John is to the left of Lisa:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。左がジョンさんです。",
+                    "kana": "はい、そうです。ひだりがじょんさんです。",
+                    "romaji": "hai、soudesu。hidarigajonsandesu。",
+                    "translation": "Yes, that is right. John is on the left.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clear confirmation with 左."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、ジョンさんです。",
+                    "kana": "いいえ、じょんさんです。",
+                    "romaji": "iie、jonsandesu。",
+                    "translation": "No, it is John.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい when agreeing."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "左は鍵があります。",
+                    "kana": "ひだりはかぎがあります。",
+                    "romaji": "hidarihakagigaarimasu。",
+                    "translation": "On the left there is a key.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Answer about John."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "では、教室の外に子供がいますか。",
+                    "kana": "では、きょうしつのそとにこどもがいますか。",
+                    "romaji": "deha、kyoushitsunosotonikodomogaimasuka。",
+                    "translation": "Then, is there a child outside the classroom?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify there is NO child outside — a woman is outside:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、子供はいません。女の方がいます。",
+                    "kana": "いいえ、こどもはいません。おんなのかたがいます。",
+                    "romaji": "iie、kodomohaimasen。onnanokatagaimasu。",
+                    "translation": "No, there is no child. There is a woman.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Polite contrast with いません vs います!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、子供はありません。",
+                    "kana": "いいえ、こどもはありません。",
+                    "romaji": "iie、kodomohaarimasen。",
+                    "translation": "No, there is no (inanimate) child.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use いません for people."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、女の方がいます。",
+                    "kana": "はい、おんなのかたがいます。",
+                    "romaji": "hai、onnanokatagaimasu。",
+                    "translation": "Yes, there is a woman.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ since Maria asked about a child."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、女の方ですね！いま、きょうしつの後ろにいます。",
+                    "kana": "ああ、おんなのかたですね！いま、きょうしつのうしろにいます。",
+                    "romaji": "aa、onnanokatadesune！ima、kyoushitsunoushironiimasu。",
+                    "translation": "Oh, a woman! I am at the back of the classroom now."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "私の椅子はあなたの後ろですか。",
+                    "kana": "わたしのいすはあなたのうしろですか。",
+                    "romaji": "watashinoisuhaanatanoushirodesuka。",
+                    "translation": "Is my chair behind you?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Maria's chair is right behind you:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、私の後ろにあります。",
+                    "kana": "はい、わたしのうしろにあります。",
+                    "romaji": "hai、watashinoushironiarimasu。",
+                    "translation": "Yes, it is behind me.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean inanimate あります with 後ろ."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、私の後ろにいます。",
+                    "kana": "はい、わたしのうしろにいます。",
+                    "romaji": "hai、watashinoushironiimasu。",
+                    "translation": "Yes, it is (animate) behind me.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Chairs take あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、私の後ろにあります。",
+                    "kana": "いいえ、わたしのうしろにあります。",
+                    "romaji": "iie、watashinoushironiarimasu。",
+                    "translation": "No, it is behind me.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい when confirming."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！じゃあ、また！",
+                    "kana": "ありがとうございます！じゃあ、また！",
+                    "romaji": "arigatougozaimasu！jaa、mata！",
+                    "translation": "Thank you! See you!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Wrap up warmly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、また！",
+                    "kana": "はい、また！",
+                    "romaji": "hai、mata！",
+                    "translation": "Yes, see you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_friendly",
+                    "feedback": "Natural warm closing.",
+                    "branch_label": "Friendly"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "どういたしまして。しつれいします。",
+                    "kana": "どういたしまして。しつれいします。",
+                    "romaji": "douitashimashite。shitsureishimasu。",
+                    "translation": "You are welcome. Excuse me.",
+                    "quality": "correct",
+                    "next_turn_id": "end_polite",
+                    "feedback": "Polite closing.",
+                    "branch_label": "Polite"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "誰がいますか。",
+                    "kana": "だれがいますか。",
+                    "romaji": "daregaimasuka。",
+                    "translation": "Who is there?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Maria already arrived in the classroom!"
+                  }
+                ]
+              },
+              "end_friendly": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "また！",
+                    "kana": "また！",
+                    "romaji": "mata！",
+                    "translation": "See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You mastered animate existence and relative positions!"
+                "end_summary": "You helped Maria map out everyone and every object in the classroom using あります/います and spatial words."
               },
-              "end_b": {
+              "end_polite": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました！ありがとうございます。",
-                    "kana": "わかりました！ありがとうございます。",
-                    "romaji": "wakarimashita！arigatougozaimasu。",
-                    "translation": "Got it! Thank you!"
+                    "text": "しつれいします！",
+                    "kana": "しつれいします！",
+                    "romaji": "shitsureishimasu！",
+                    "translation": "Bye!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Ready for Gateway Exam 01 — Batch 01–03 mastered!"
+                "end_summary": "You completed a polite classroom seating and object check with Maria."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Maria texts asking who is inside the classroom right now.",
+          "grammar_explanation": "Maria texts before class asking who is already in the classroom and where the teacher's items are.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {

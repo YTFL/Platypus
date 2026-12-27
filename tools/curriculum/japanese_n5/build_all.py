@@ -33,13 +33,13 @@ JP_DIR = os.path.join(COURSES_DIR, "japanese")
 N5_DIR = os.path.join(JP_DIR, "n5")
 EXAMS_DIR = os.path.join(JP_DIR, "exams")
 
-COURSE_VERSION = "2.0.0"
+COURSE_VERSION = "3.0.0"
 CHANGELOG = (
-    "Rebuilt all 15 Conversation Labs from scratch as branching text-message "
-    "conversations (75 topical chats with multiple correct replies, branching "
-    "paths, and wrong-reply diagnostics), strictly scoped to prior taught nodes. "
-    "Moved ああ、そうですか aizuchi instruction into Node 02 and preserved all "
-    "は vs が question-word context clarifications."
+    "Rebuilt all 15 Conversation Labs (75 conversations) as deep, coherent "
+    "single-topic dialogues (10-11 interactive turns per path, 2-6 real "
+    "branching decisions, 2 endings each) strictly scoped to prior taught "
+    "nodes. Fixed 午前は -> ごぜんは kana conversion bug and eliminated all "
+    "untaught kanji, katakana, and short topic-jumping chats."
 )
 
 
@@ -53,7 +53,13 @@ def main() -> None:
 
     # Load rebuilt branching Conversation Lab builders (15 labs, 75 chats)
     lab_builders = {}
-    for mod_name in ("conversation_labs_01_05", "conversation_labs_06_10", "conversation_labs_11_15"):
+    for mod_name in (
+        "conversation_labs_05_15",
+        "conversation_labs_20_30",
+        "conversation_labs_35_45",
+        "conversation_labs_50_60",
+        "conversation_labs_65_75",
+    ):
         lmod = importlib.import_module(mod_name)
         for attr in dir(lmod):
             if attr.startswith("build_lab_"):

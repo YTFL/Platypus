@@ -60,7 +60,7 @@
     {
       "lesson_id": "LES-N5-50-L1",
       "lesson_number": 1,
-      "title": "Describing Your Town",
+      "title": "Describing Your Hometown",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -69,154 +69,622 @@
         {
           "screen_id": "SCR-N5-50-L1-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Describing Your Town",
+          "prompt": "Describing Your Hometown",
           "conversation_chat": {
             "chat_id": "CHAT-N5-50-01",
-            "topic": "Describing Your Town",
-            "scenario": "Yuki asks what your hometown is like.",
+            "topic": "Describing Your Hometown",
+            "scenario": "You and your classmate Yuki text in detail about your hometowns — atmosphere, convenience, famous food, nature, and visits.",
             "partner_name": "Yuki",
             "partner_avatar": "Y",
-            "partner_role": "Friend",
+            "partner_role": "Classmate",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "町はどんな所ですか。",
-                    "kana": "まちはどんなところですか。",
-                    "romaji": "machihadonnatokorodesuka。",
-                    "translation": "What kind of place is your town?"
+                    "text": "こんにちは！今、少しひまですか。",
+                    "kana": "こんにちは！いま、すこしひまですか。",
+                    "romaji": "konnichiha！ima、sukoshihimadesuka。",
+                    "translation": "Hi! Do you have a little free time right now?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "スミスさんの町について聞きたいです。",
+                    "kana": "すみすさんのまちについてききたいです。",
+                    "romaji": "sumisusannomachinitsuitekikitaidesu。",
+                    "translation": "I want to ask about your hometown."
                   }
                 ],
                 "is_end": false,
-                "prompt": "Describe it as a quiet and convenient town (な-adjectives!):",
+                "prompt": "Greet Yuki and say you have time to chat about your town:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "静かで便利な町です。",
-                    "kana": "しずかでべんりなまちです。",
-                    "romaji": "shizukadebenrinamachidesu。",
-                    "translation": "It's a quiet and convenient town.",
+                    "text": "こんにちは！はい、ひまです。いいですよ。",
+                    "kana": "こんにちは！はい、ひまです。いいですよ。",
+                    "romaji": "konnichiha！hai、himadesu。iidesuyo。",
+                    "translation": "Hi! Yes, I'm free. Sure!",
                     "quality": "correct",
-                    "next_turn_id": "t2_quiet",
-                    "feedback": "な-adjectives always need な before a noun: 便利な町!",
-                    "branch_label": "な before noun"
+                    "next_turn_id": "t2",
+                    "feedback": "Natural, polite opening using familiar expressions.",
+                    "branch_label": "Ready"
                   },
                   {
                     "id": "o2",
-                    "text": "静かな町です。",
-                    "kana": "しずかなまちです。",
-                    "romaji": "shizukanamachidesu。",
-                    "translation": "It's a quiet town.",
+                    "text": "こんにちは。はい、だいじょうぶです。何でも聞いてください。",
+                    "kana": "こんにちは。はい、だいじょうぶです。なんでもきいてください。",
+                    "romaji": "konnichiha。hai、daijoubudesu。nandemokiitekudasai。",
+                    "translation": "Hi. Yes, it's fine. Ask me anything.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Avoid 〜てください here — polite request て-form comes later!"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "こんにちは。町について聞きますたいです。",
+                    "kana": "こんにちは。まちについてききますたいです。",
+                    "romaji": "konnichiha。machinitsuitekikimasutaidesu。",
+                    "translation": "Wrong stem before たい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop ます before adding たい: 聞きます → 聞きたいです."
+                  }
+                ]
+              },
+              "t2": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます。スミスさんの町は静かですか、賑やかですか。",
+                    "kana": "ありがとうございます。すみすさんのまちはしずかですか、にぎやかですか。",
+                    "romaji": "arigatougozaimasu。sumisusannomachihashizukadesuka、nigiyakadesuka。",
+                    "translation": "Thank you. Is your town quiet or lively?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe your town using a な-adjective before 町:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "とても静かな町です。",
+                    "kana": "とてもしずかなまちです。",
+                    "romaji": "totemoshizukanamachidesu。",
+                    "translation": "It is a very quiet town.",
                     "quality": "correct",
-                    "next_turn_id": "t2_simple",
-                    "feedback": "Exact な-adjective noun modifier.",
+                    "next_turn_id": "t3_quiet",
+                    "feedback": "Clean な-adjective modifying a noun: 静か + な + 町.",
                     "branch_label": "Quiet town"
                   },
                   {
+                    "id": "o2",
+                    "text": "とても賑やかな町です。",
+                    "kana": "とてもにぎやかなまちです。",
+                    "romaji": "totemonigiyakanamachidesu。",
+                    "translation": "It is a very lively town.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_lively",
+                    "feedback": "Clean な-adjective modifying a noun: 賑やか + な + 町.",
+                    "branch_label": "Lively town"
+                  },
+                  {
                     "id": "o3",
-                    "text": "静か町です。",
-                    "kana": "しずかまちです。",
-                    "romaji": "shizukamachidesu。",
-                    "translation": "Missing な.",
+                    "text": "とても静か町です。",
+                    "kana": "とてもしずかまちです。",
+                    "romaji": "totemoshizukamachidesu。",
+                    "translation": "Missing な before the noun.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Always insert な between a な-adjective and a noun."
+                    "feedback": "な-adjectives MUST take な when directly modifying a noun: 静かな町です."
                   }
                 ]
               },
-              "t2_quiet": {
+              "t3_quiet": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "きれいですね。有名ですか。",
-                    "kana": "きれいですね。ゆうめいですか。",
-                    "romaji": "kireidesune。yuumeidesuka。",
-                    "translation": "It's pretty. Is it famous?"
+                    "text": "静かな町、いいですね。小さい町ですか。",
+                    "kana": "しずかなまち、いいですね。ちいさいまちですか。",
+                    "romaji": "shizukanamachi、iidesune。chiisaimachidesuka。",
+                    "translation": "A quiet town sounds nice. Is it a small town?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer carefully — remember きれい and 有名 are な-adjectives!",
+                "prompt": "Answer whether your town is big or small and mention if it is pretty/clean:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、あまり有名ではありません。",
-                    "kana": "いいえ、あまりゆうめいではありません。",
-                    "romaji": "iie、amariyuumeidehaarimasen。",
-                    "translation": "No, it's not very famous.",
+                    "text": "はい、小さいです。でも、とてもきれいです。",
+                    "kana": "はい、ちいさいです。でも、とてもきれいです。",
+                    "romaji": "hai、chiisaidesu。demo、totemokireidesu。",
+                    "translation": "Yes, it's small. But it's very pretty/clean.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact negative for な-adjective 有名 (NOT 有名くない!).",
-                    "branch_label": "な-adj neg"
+                    "next_turn_id": "t4",
+                    "feedback": "Notice きれい ends in い but is a な-adjective (きれいです).",
+                    "branch_label": "Small & pretty"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、とても有名です。",
-                    "kana": "はい、とてもゆうめいです。",
-                    "romaji": "hai、totemoyuumeidesu。",
-                    "translation": "Yes, it is very famous.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean とても + な-adjective + です.",
-                    "branch_label": "Affirmative"
+                    "text": "いいえ、小さいではありません。広いです。",
+                    "kana": "いいえ、ちいさいではありません。ひろいです。",
+                    "romaji": "iie、chiisaidehaarimasen。hiroidesu。",
+                    "translation": "Uses では on an い-adjective.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "小さい is an い-adjective: negate it as 小さくないです."
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、有名くないです。",
-                    "kana": "いいえ、ゆうめいくないです。",
-                    "romaji": "iie、yuumeikunaidesu。",
-                    "translation": "Treats 有名 as an い-adjective.",
+                    "text": "はい、とてもきれいではありませんです。",
+                    "kana": "はい、とてもきれいではありませんです。",
+                    "romaji": "hai、totemokireidehaarimasendesu。",
+                    "translation": "Attaches です after ません.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "有名 ends in い but is a な-adjective — say 有名ではありません."
+                    "feedback": "Never attach です to ではありません! Say きれいではありません."
                   }
                 ]
               },
-              "t2_simple": {
+              "t3_lively": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "賑やかですか。",
-                    "kana": "にぎやかですか。",
-                    "romaji": "nigiyakadesuka。",
-                    "translation": "Is it lively?"
+                    "text": "賑やかな町ですか！人もたくさんいますか。",
+                    "kana": "にぎやかなまちですか！ひともたくさんいますか。",
+                    "romaji": "nigiyakanamachidesuka！hitomotakusanimasuka。",
+                    "translation": "A lively town! Are there lots of people too?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — it's not lively, it's quiet:",
+                "prompt": "Confirm there are lots of people and mention the atmosphere:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、賑やかではありません。静かです。",
-                    "kana": "いいえ、にぎやかではありません。しずかです。",
-                    "romaji": "iie、nigiyakadehaarimasen。shizukadesu。",
-                    "translation": "No, it's not lively. It's quiet.",
+                    "text": "はい、人がたくさんいます。いつも賑やかです。",
+                    "kana": "はい、ひとがたくさんいます。いつもにぎやかです。",
+                    "romaji": "hai、hitogatakusanimasu。itsumonigiyakadesu。",
+                    "translation": "Yes, there are lots of people. It's always lively.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean な-adjective negation.",
-                    "branch_label": "な-adj contrast"
+                    "next_turn_id": "t4",
+                    "feedback": "Natural existence verb います for people + 賑やかです.",
+                    "branch_label": "Many people"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、静かな所です。",
-                    "kana": "いいえ、しずかなところです。",
-                    "romaji": "iie、shizukanatokorodesu。",
-                    "translation": "No, it's a quiet place.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Uses 静かな所 cleanly.",
-                    "branch_label": "Noun mod"
+                    "text": "はい、人がたくさんあります。とても賑やかです。",
+                    "kana": "はい、ひとがたくさんあります。とてもにぎやかです。",
+                    "romaji": "hai、hitogatakusanarimasu。totemonigiyakadesu。",
+                    "translation": "Uses あります for people.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います for animate beings (people/animals), not あります."
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、賑やくないです。",
-                    "kana": "いいえ、にぎやくないです。",
-                    "romaji": "iie、nigiyakunaidesu。",
-                    "translation": "Invalid な-adj negation.",
+                    "text": "はい、町は賑やかじゃありません。人が多いです。",
+                    "kana": "はい、まちはにぎやかじゃありません。ひとがおおいです。",
+                    "romaji": "hai、machihanigiyakajaarimasen。hitogaooidesu。",
+                    "translation": "Contradicts the answer.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 賑やかではありません / じゃありません."
+                    "feedback": "Since you said it's lively, stay affirmative: 賑やかです."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか！町は便利ですか。駅やバスはどうですか。",
+                    "kana": "そうですか！まちはべんりですか。えきやばすはどうですか。",
+                    "romaji": "soudesuka！machihabenridesuka。ekiyabasuhadoudesuka。",
+                    "translation": "I see! Is the town convenient? How are the station and buses?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe the town's convenience (駅, バス, 店):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、とても便利です。駅が近いです。",
+                    "kana": "はい、とてもべんりです。えきがちかいです。",
+                    "romaji": "hai、totemobenridesu。ekigachikaidesu。",
+                    "translation": "Yes, it's very convenient. The station is close.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_conv",
+                    "feedback": "Clean な-adjective 便利です with い-adjective 近いです.",
+                    "branch_label": "Convenient"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あまり便利ではありません。駅が遠いです。",
+                    "kana": "あまりべんりではありません。えきがとおいです。",
+                    "romaji": "amaribenridehaarimasen。ekigatooidesu。",
+                    "translation": "It's not very convenient. The station is far.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_inconv",
+                    "feedback": "Exact negative of a な-adjective: 便利ではありません.",
+                    "branch_label": "Not convenient"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "あまり便利くないです。駅が遠いです。",
+                    "kana": "あまりべんりくないです。えきがとおいです。",
+                    "romaji": "amaribenrikunaidesu。ekigatooidesu。",
+                    "translation": "Conjugates な-adj like い-adj.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "便利 is a な-adjective! Negate it as 便利ではありません (or じゃありません)."
+                  }
+                ]
+              },
+              "t5_conv": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "駅が近いのはいいですね。便利な町が大好きです。",
+                    "kana": "えきがちかいのはいいですね。べんりなまちがだいすきです。",
+                    "romaji": "ekigachikainohaiidesune。benrinamachigadaisukidesu。",
+                    "translation": "Having a close station is nice. I love convenient towns."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Agree and mention nearby shops or cafes:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "私もです。駅の近くにスーパーやカフェがたくさんあります。",
+                    "kana": "わたしもです。えきのちかくにすーぱーやかふぇがたくさんあります。",
+                    "romaji": "watashimodesu。ekinochikakunisuーpaーyakafuegatakusanarimasu。",
+                    "translation": "Me too. There are many supermarkets and cafes near the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Great use of や for non-exhaustive examples + あります.",
+                    "branch_label": "Shops nearby"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "私もです。駅の近くでスーパーやカフェがたくさんあります。",
+                    "kana": "わたしもです。えきのちかくですーぱーやかふぇがたくさんあります。",
+                    "romaji": "watashimodesu。ekinochikakudesuーpaーyakafuegatakusanarimasu。",
+                    "translation": "Uses で for existence.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Existence (あります/います) takes に, not で: 駅の近くに〜あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "私も便利な町を大好きです。",
+                    "kana": "わたしもべんりなまちをだいすきです。",
+                    "romaji": "watashimobenrinamachiodaisukidesu。",
+                    "translation": "Uses を with 大好き.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "大好き takes が, never を: 便利な町が大好きです."
+                  }
+                ]
+              },
+              "t5_inconv": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "駅が遠いですか。バスや自転車で行きますか。",
+                    "kana": "えきがとおいですか。ばすやじてんしゃでいきますか。",
+                    "romaji": "ekigatooidesuka。basuyajitenshadeikimasuka。",
+                    "translation": "The station is far? Do you go by bus or bicycle?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Explain how you get around in town:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、よく自転車やバスで駅へ行きます。",
+                    "kana": "はい、よくじてんしゃやばすでえきへいきます。",
+                    "romaji": "hai、yokujitenshayabasudeekiheikimasu。",
+                    "translation": "Yes, I often go to the station by bicycle or bus.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean transport particle で + destination へ.",
+                    "branch_label": "Bike/bus"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、自転車に行きます。とても遠いです。",
+                    "kana": "はい、じてんしゃにいきます。とてもとおいです。",
+                    "romaji": "hai、jitenshaniikimasu。totemotooidesu。",
+                    "translation": "Uses に for vehicle.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Transport means take で (自転車で), not に."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、車で行きたいではないです。",
+                    "kana": "いいえ、くるまでいきたいではないです。",
+                    "romaji": "iie、kurumadeikitaidehanaidesu。",
+                    "translation": "Wrong negation of 〜たい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "〜たい conjugates like an い-adjective: 行きたくないです."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "町の近くにきれいな山や海がありますか。",
+                    "kana": "まちのちかくにきれいなやまやうみがありますか。",
+                    "romaji": "machinochikakunikireinayamayaumigaarimasuka。",
+                    "translation": "Are there pretty mountains or a sea near your town?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Use きれいな to describe a river, sea, mountain, or park:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、きれいな川と大きい公園があります。",
+                    "kana": "はい、きれいなかわとおおきいこうえんがあります。",
+                    "romaji": "hai、kireinakawatoookiikouengaarimasu。",
+                    "translation": "Yes, there is a pretty river and a big park.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Perfect! きれい takes な before a noun (きれいな川).",
+                    "branch_label": "River & park"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、きれい川があります。とても有名です。",
+                    "kana": "はい、きれいかわがあります。とてもゆうめいです。",
+                    "romaji": "hai、kireikawagaarimasu。totemoyuumeidesu。",
+                    "translation": "Missing な after きれい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Watch out for the exception! きれい is a な-adjective: say きれいな川."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、きれいな海がいます。",
+                    "kana": "はい、きれいなうみがいます。",
+                    "romaji": "hai、kireinaumigaimasu。",
+                    "translation": "Uses います for sea.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Sea is inanimate, so use あります: 海があります."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！その町で有名な食べ物は何ですか。",
+                    "kana": "いいですね！そのまちでゆうめいなたべものはなんですか。",
+                    "romaji": "iidesune！sonomachideyuumeinatabemonohanandesuka。",
+                    "translation": "That sounds nice! What is a famous food in that town?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Yuki about a famous local food (use 有名な or 有名です):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "有名な食べ物はラーメンです。とても美味しいです。",
+                    "kana": "ゆうめいなたべものはらーめんです。とてもおいしいです。",
+                    "romaji": "yuumeinatabemonoharaーmendesu。totemooishiidesu。",
+                    "translation": "The famous food is ramen. It is very delicious.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_ramen",
+                    "feedback": "Clean な-adjective 有名な + natural two-sentence follow-up.",
+                    "branch_label": "Famous ramen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "有名な魚料理があります。夏によく食べます。",
+                    "kana": "ゆうめいなさかなりょうりがあります。なつによくたべます。",
+                    "romaji": "yuumeinasakanaryourigaarimasu。natsuniyokutabemasu。",
+                    "translation": "There is a famous fish dish. People often eat it in summer.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_fish",
+                    "feedback": "Natural use of 有名な + seasonal detail.",
+                    "branch_label": "Famous fish"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "有名食べ物はラーメンです。とても安いです。",
+                    "kana": "ゆうめいたべものはらーめんです。とてもやすいです。",
+                    "romaji": "yuumeitabemonoharaーmendesu。totemoyasuidesu。",
+                    "translation": "Missing な after 有名.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "有名 is a な-adjective: say 有名な食べ物."
+                  }
+                ]
+              },
+              "t8_ramen": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ラーメンですか！私、ラーメンが大好きです。食べたいです。",
+                    "kana": "らーめんですか！わたし、らーめんがだいすきです。たべたいです。",
+                    "romaji": "raーmendesuka！watashi、raーmengadaisukidesu。tabetaidesu。",
+                    "translation": "Ramen! I love ramen. I want to eat it."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "React warmly about the ramen shop in your town:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅の前に有名な店があります。いつも賑やかです。",
+                    "kana": "えきのまえにゆうめいなみせがあります。いつもにぎやかです。",
+                    "romaji": "ekinomaeniyuumeinamisegaarimasu。itsumonigiyakadesu。",
+                    "translation": "There is a famous shop in front of the station. It's always lively.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Spatial position 前 に + あります + な-adjective 賑やかです.",
+                    "branch_label": "Station shop"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "私もラーメンを大好きです。店の前は静かです。",
+                    "kana": "わたしもらーめんをだいすきです。みせのまえはしずかです。",
+                    "romaji": "watashimoraーmenodaisukidesu。misenomaehashizukadesu。",
+                    "translation": "Uses を with 大好き.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "好き / 大好き always take が: ラーメンが大好きです."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "その店は有名ではありませんでした。昨日行きました。",
+                    "kana": "そのみせはゆうめいではありませんでした。きのういきました。",
+                    "romaji": "sonomisehayuumeidehaarimasendeshita。kinouikimashita。",
+                    "translation": "Contradicts that it's famous.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Stick to the story — it's a famous ramen shop: 有名です."
+                  }
+                ]
+              },
+              "t8_fish": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "魚料理ですか！いいですね。私は魚が好きです。",
+                    "kana": "さかなりょうりですか！いいですね。わたしはさかながすきです。",
+                    "romaji": "sakanaryouridesuka！iidesune。watashihasakanagasukidesu。",
+                    "translation": "A fish dish! Sounds great. I like fish."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Mention where to eat it and how good it is:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "海の近くのレストランが有名です。冬も美味しいです。",
+                    "kana": "うみのちかくのれすとらんがゆうめいです。ふゆもおいしいです。",
+                    "romaji": "uminochikakunoresutorangayuumeidesu。fuyumooishiidesu。",
+                    "translation": "A restaurant near the sea is famous. It's delicious in winter too.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Natural spatial phrase + 有名です + seasonal note.",
+                    "branch_label": "Sea restaurant"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "魚料理は美味しいくないです。でも好きです。",
+                    "kana": "さかなりょうりはおいしいくないです。でもすきです。",
+                    "romaji": "sakanaryourihaoishiikunaidesu。demosukidesu。",
+                    "translation": "Wrong い-adj negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Negate い-adjectives as 美味しくないです."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "私も魚を好きです。海が近いです。",
+                    "kana": "わたしもさかなをすきです。うみがちかいです。",
+                    "romaji": "watashimosakanaosukidesu。umigachikaidesu。",
+                    "translation": "Uses を with 好き.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "好き takes が, never を: 魚が好きです."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "スミスさんの町は昔も賑やかでしたか。",
+                    "kana": "すみすさんのまちはむかしもにぎやかでしたか。",
+                    "romaji": "sumisusannomachihamukashimonigiyakadeshitaka。",
+                    "translation": "Was your town lively in the past too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Use the past tense of a な-adjective (〜でした / 〜ではありませんでした):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、昔は静かでした。あまり賑やかではありませんでした。",
+                    "kana": "いいえ、むかしはしずかでした。あまりにぎやかではありませんでした。",
+                    "romaji": "iie、mukashihashizukadeshita。amarinigiyakadehaarimasendeshita。",
+                    "translation": "No, it was quiet in the past. It wasn't very lively.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Exact past affirmative (静かでした) and past negative (ではありませんでした)!",
+                    "branch_label": "Used to be quiet"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、昔は静かかったです。",
+                    "kana": "いいえ、むかしはしずかかったです。",
+                    "romaji": "iie、mukashihashizukakattadesu。",
+                    "translation": "Conjugates な-adj with かった.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "静か is a な-adjective! Past tense is 静かでした, NOT 静かかったです."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、昔はとても有名くなかったです。",
+                    "kana": "はい、むかしはとてもゆうめいくなかったです。",
+                    "romaji": "hai、mukashihatotemoyuumeikunakattadesu。",
+                    "translation": "Wrong past negative form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "有名 is a な-adjective: past negative is 有名ではありませんでした."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか！こんど、スミスさんの町へ行きたいです。",
+                    "kana": "そうですか！こんど、すみすさんのまちへいきたいです。",
+                    "romaji": "soudesuka！kondo、sumisusannomachiheikitaidesu。",
+                    "translation": "I see! I want to go to your town sometime."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Respond warmly about Yuki visiting your town:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ぜひ！きれいな所がたくさんあります。いっしょにラーメンを食べたいです。",
+                    "kana": "ぜひ！きれいなところがたくさんあります。いっしょにらーめんをたべたいです。",
+                    "romaji": "zehi！kireinatokorogatakusanarimasu。isshoniraーmenotabetaidesu。",
+                    "translation": "Yes! There are many pretty places. I want to eat ramen together.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Natural wrap-up using きれいな and 〜たいです!",
+                    "branch_label": "Visit & food"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、いいですよ。冬は寒いですが、静かです。私は町が好きです。",
+                    "kana": "はい、いいですよ。ふゆはさむいですが、しずかです。わたしはまちがすきです。",
+                    "romaji": "hai、iidesuyo。fuyuhasamuidesuga、shizukadesu。watashihamachigasukidesu。",
+                    "translation": "Sure! Winter is cold, but it's quiet. I like my town.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural wrap-up tying season, な-adj, and 好き together.",
+                    "branch_label": "Winter charm"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ぜひ！町でラーメンを食べますたいです。",
+                    "kana": "ぜひ！まちでらーめんをたべますたいです。",
+                    "romaji": "zehi！machideraーmenotabemasutaidesu。",
+                    "translation": "Leaves ます before たい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop ます before adding たい: 食べます → 食べたいです."
                   }
                 ]
               },
@@ -224,33 +692,47 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。いいですね！",
-                    "kana": "ああ、そうですか。いいですね！",
-                    "romaji": "aa、soudesuka。iidesune！",
-                    "translation": "Oh, I see. Nice!"
+                    "text": "うれしいです！きれいな所もラーメンも楽しみです。",
+                    "kana": "うれしいです！きれいなところもらーめんもらくしみです。",
+                    "romaji": "ureshiidesu！kireinatokoromoraーmenmorakushimidesu。",
+                    "translation": "I'm happy! I'm looking forward to the pretty places and the ramen."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "今日はありがとうございました！",
+                    "kana": "きょうはありがとうございました！",
+                    "romaji": "kyouhaarigatougozaimashita！",
+                    "translation": "Thank you for today!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You kept きれい・有名・静か cleanly as な-adjectives!"
+                "end_summary": "You described a hometown smoothly using な-adjectives, past forms, 好き/大好き, and 〜たい!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "静かな冬の町もいいですね！また話しましょう。",
+                    "kana": "しずかなふゆのまちもいいですね！またはなしましょう。",
+                    "romaji": "shizukanafuyunomachimoiidesune！matahanashimashou。",
+                    "translation": "A quiet winter town sounds nice too! Let's talk again."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございました！",
+                    "kana": "ありがとうございました！",
+                    "romaji": "arigatougozaimashita！",
+                    "translation": "Thank you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Great town description!"
+                "end_summary": "Natural full-arc hometown conversation using な-adjectives cleanly!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Yuki asks what your hometown is like.",
+          "grammar_explanation": "You and your classmate Yuki text in detail about your hometowns — atmosphere, convenience, famous food, nature, and visits.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -263,7 +745,7 @@
     {
       "lesson_id": "LES-N5-50-L2",
       "lesson_number": 2,
-      "title": "Favorite Food & Sports",
+      "title": "Food & Sports Favorites",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -272,11 +754,11 @@
         {
           "screen_id": "SCR-N5-50-L2-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Favorite Food & Sports",
+          "prompt": "Food & Sports Favorites",
           "conversation_chat": {
             "chat_id": "CHAT-N5-50-02",
-            "topic": "Favorite Food & Sports",
-            "scenario": "Ken asks what kind of food and sports you like.",
+            "topic": "Food & Sports Favorites",
+            "scenario": "Ken texts you to swap favorite and disliked foods, drinks, and sports, leading to a weekend plan.",
             "partner_name": "Ken",
             "partner_avatar": "K",
             "partner_role": "Friend",
@@ -286,140 +768,611 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "どんな料理が好きですか。",
-                    "kana": "どんなりょうりがすきですか。",
-                    "romaji": "donnaryourigasukidesuka。",
-                    "translation": "What kind of food/cuisine do you like?"
+                    "text": "おはよう！スミスさんは元気ですか。",
+                    "kana": "おはよう！すみすさんはげんきですか。",
+                    "romaji": "ohayou！sumisusanhagenkidesuka。",
+                    "translation": "Good morning! Are you doing well, Smith?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "今日は休みですね。",
+                    "kana": "きょうはやすみですね。",
+                    "romaji": "kyouhayasumidesune。",
+                    "translation": "Today is a day off, right?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you like Japanese food (use が, never を!):",
+                "prompt": "Reply that you are doing well (元気です) and ask Ken back:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "日本料理が好きです。",
-                    "kana": "にほんりょうりがすきです。",
-                    "romaji": "nihonryourigasukidesu。",
-                    "translation": "I like Japanese food.",
+                    "text": "はい、元気です。ケンさんも元気ですか。",
+                    "kana": "はい、げんきです。けんさんもげんきですか。",
+                    "romaji": "hai、genkidesu。kensanmogenkidesuka。",
+                    "translation": "Yes, I'm well. Are you well too, Ken?",
                     "quality": "correct",
-                    "next_turn_id": "t2_jp",
-                    "feedback": "好き always marks the liked thing with が.",
-                    "branch_label": "が + 好き"
+                    "next_turn_id": "t2",
+                    "feedback": "Natural greeting using 元気です and も.",
+                    "branch_label": "Polite check"
                   },
                   {
                     "id": "o2",
-                    "text": "魚料理が大好きです。",
-                    "kana": "さかなりょうりがだいすきです。",
-                    "romaji": "sakanaryourigadaisukidesu。",
-                    "translation": "I love fish dishes.",
-                    "quality": "correct",
-                    "next_turn_id": "t2_fish",
-                    "feedback": "大好き expresses strong liking cleanly with が.",
-                    "branch_label": "大好き"
+                    "text": "はい、元気なです。ケンさんは？",
+                    "kana": "はい、げんきなです。けんさんは？",
+                    "romaji": "hai、genkinadesu。kensanha？",
+                    "translation": "Adds な before です.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never put な right before です! Say 元気です."
                   },
                   {
                     "id": "o3",
-                    "text": "日本料理を好きです。",
-                    "kana": "にほんりょうりをすきです。",
-                    "romaji": "nihonryouriosukidesu。",
-                    "translation": "Uses を instead of が.",
+                    "text": "いいえ、私は元気が好きです。",
+                    "kana": "いいえ、わたしはげんきがすきです。",
+                    "romaji": "iie、watashihagenkigasukidesu。",
+                    "translation": "Nonsense pairing.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "好き・嫌い take が, NEVER を."
+                    "feedback": "Answer about your health with 元気です / あまり元気ではありません."
                   }
                 ]
               },
-              "t2_jp": {
+              "t2": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "肉も好きですか。",
-                    "kana": "にくもすきですか。",
-                    "romaji": "nikumosukidesuka。",
-                    "translation": "Do you like meat too?"
+                    "text": "はい、元気です！どんな食べ物が好きですか。",
+                    "kana": "はい、げんきです！どんなたべものがすきですか。",
+                    "romaji": "hai、genkidesu！donnatabemonogasukidesuka。",
+                    "translation": "Yes, I'm well! What kind of food do you like?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Politely say you don't like meat much (or hate it):",
+                "prompt": "Answer what food you like or love (use が好き / が大好き):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、あまり好きではありません。",
-                    "kana": "いいえ、あまりすきではありません。",
-                    "romaji": "iie、amarisukidehaarimasen。",
-                    "translation": "No, I don't like it very much.",
+                    "text": "カレーとラーメンが大好きです。",
+                    "kana": "かれーとらーめんがだいすきです。",
+                    "romaji": "kareーtoraーmengadaisukidesu。",
+                    "translation": "I love curry and ramen.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Polite way to express dislike in Japanese.",
-                    "branch_label": "Soft negative"
+                    "next_turn_id": "t3_noodle",
+                    "feedback": "Clean が大好きです with と.",
+                    "branch_label": "Curry & ramen"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、肉は嫌いです。",
-                    "kana": "いいえ、にくはきらいです。",
-                    "romaji": "iie、nikuhakiraidesu。",
-                    "translation": "No, I dislike meat.",
+                    "text": "野菜と魚料理が好きです。",
+                    "kana": "やさいとさかなりょうりがすきです。",
+                    "romaji": "yasaitosakanaryourigasukidesu。",
+                    "translation": "I like vegetables and fish dishes.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clear use of 嫌い.",
-                    "branch_label": "Direct 嫌い"
+                    "next_turn_id": "t3_fish",
+                    "feedback": "Natural use of が好きです.",
+                    "branch_label": "Fish & veg"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、肉を嫌いです。",
-                    "kana": "いいえ、にくをきらいです。",
-                    "romaji": "iie、nikuokiraidesu。",
-                    "translation": "Uses を instead of が/は.",
+                    "text": "カレーとラーメンを大好きです。",
+                    "kana": "かれーとらーめんをだいすきです。",
+                    "romaji": "kareーtoraーmenodaisukidesu。",
+                    "translation": "Uses を with 大好き.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use が or contrastive は, never を."
+                    "feedback": "好き/大好き take が, never を!"
                   }
                 ]
               },
-              "t2_fish": {
+              "t3_noodle": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "スポーツは好きですか。",
-                    "kana": "すぽーつはすきですか。",
-                    "romaji": "supoーtsuhasukidesuka。",
-                    "translation": "Do you like sports?"
+                    "text": "カレーもラーメンも美味しいですね！自分で料理しますか。",
+                    "kana": "かれーもらーめんもおいしいですね！じぶんでりょうりしますか。",
+                    "romaji": "kareーmoraーmenmooishiidesune！jibunderyourishimasuka。",
+                    "translation": "Both curry and ramen are delicious! Do you cook yourself?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — you like soccer or tennis:",
+                "prompt": "Tell Ken whether you like cooking and how good you are at it:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、サッカーが好きです。",
-                    "kana": "はい、さっかーがすきです。",
-                    "romaji": "hai、sakkaーgasukidesu。",
-                    "translation": "Yes, I like soccer.",
+                    "text": "はい、料理が好きです。でも、あまり上手ではありません。",
+                    "kana": "はい、りょうりがすきです。でも、あまりじょうずではありません。",
+                    "romaji": "hai、ryourigasukidesu。demo、amarijouzudehaarimasen。",
+                    "translation": "Yes, I like cooking. But I'm not very good at it.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean が好き pattern.",
+                    "next_turn_id": "t4",
+                    "feedback": "Nice contrast: 好きです + あまり上手ではありません!",
+                    "branch_label": "Like, not skilled"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、料理を好きです。とても上手です。",
+                    "kana": "はい、りょうりをすきです。とてもじょうずです。",
+                    "romaji": "hai、ryouriosukidesu。totemojouzudesu。",
+                    "translation": "Uses を with 好き.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use が with 好き: 料理が好きです."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、料理が上手くないです。",
+                    "kana": "いいえ、りょうりがじょうずくないです。",
+                    "romaji": "iie、ryourigajouzukunaidesu。",
+                    "translation": "Conjugates 上手 like い-adj.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "上手 is a な-adjective! Negate it as 上手ではありません."
+                  }
+                ]
+              },
+              "t3_fish": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "へえ、いいですね！魚料理は上手ですか。",
+                    "kana": "へえ、いいですね！さかなりょうりはじょうずですか。",
+                    "romaji": "hee、iidesune！sakanaryourihajouzudesuka。",
+                    "translation": "Oh, nice! Are you good at fish dishes?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer about your cooking skill honestly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、料理が下手です。でも、食べ物が大好きです。",
+                    "kana": "いいえ、りょうりがへたです。でも、たべものがだいすきです。",
+                    "romaji": "iie、ryourigahetadesu。demo、tabemonogadaisukidesu。",
+                    "translation": "No, I'm bad at cooking. But I love food.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean が下手です + 食べ物が大好きです!",
+                    "branch_label": "Honest & humble"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、料理はあまり上手くないです。",
+                    "kana": "いいえ、りょうりはあまりじょうずくないです。",
+                    "romaji": "iie、ryourihaamarijouzukunaidesu。",
+                    "translation": "Wrong negation for 上手.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "上手 is a な-adjective: say 上手ではありません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、料理が下手なです。",
+                    "kana": "いいえ、りょうりがへたなです。",
+                    "romaji": "iie、ryourigahetanadesu。",
+                    "translation": "Adds な before です.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never place な directly before です! Say 下手です."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか。嫌いな食べ物はありますか。",
+                    "kana": "そうですか。きらいなたべものはありますか。",
+                    "romaji": "soudesuka。kirainatabemonohaarimasuka。",
+                    "translation": "I see. Is there any food you dislike?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say a food you dislike using が嫌いです (or say you have none):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、野菜が少し嫌いです。肉が好きです。",
+                    "kana": "はい、やさいがすこしきらいです。にくがすきです。",
+                    "romaji": "hai、yasaigasukoshikiraidesu。nikugasukidesu。",
+                    "translation": "Yes, I dislike vegetables a little. I like meat.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_dislike",
+                    "feedback": "Clean が嫌いです contrasted with が好きです.",
+                    "branch_label": "Dislike veg"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、嫌いな食べ物はありません。何でも好きです。",
+                    "kana": "いいえ、きらいなたべものはありません。なんでもすきです。",
+                    "romaji": "iie、kirainatabemonohaarimasen。nandemosukidesu。",
+                    "translation": "No, there's no food I dislike. I like anything.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_all",
+                    "feedback": "Exact noun modifier: 嫌いな食べ物!",
+                    "branch_label": "Like everything"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、あまり野菜が嫌いです。",
+                    "kana": "はい、あまりやさいがきらいです。",
+                    "romaji": "hai、amariyasaigakiraidesu。",
+                    "translation": "Pairs あまり with affirmative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always pair あまり with a NEGATIVE verb or adjective: あまり好きではありません."
+                  }
+                ]
+              },
+              "t5_dislike": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "分かります！私はあまり野菜が好きではありません。飲み物はどうですか。",
+                    "kana": "わかります！わたしはあまりやさいがすきではありません。のみものはどうですか。",
+                    "romaji": "wakarimasu！watashihaamariyasaigasukidehaarimasen。nomimonohadoudesuka。",
+                    "translation": "I understand! I don't like veggies much either. What about drinks?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Share your favorite drink (coffee, tea, juice, milk):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "コーヒーが大好きです。毎朝飲みます。",
+                    "kana": "こーひーがだいすきです。まいあさのみます。",
+                    "romaji": "koーhiーgadaisukidesu。maiasanomimasu。",
+                    "translation": "I love coffee. I drink it every morning.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Natural pairing of が大好きです + daily habit 毎朝飲みます.",
+                    "branch_label": "Coffee fan"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ジュースを好きです。毎日飲みます。",
+                    "kana": "じゅーすをすきです。まいにちのみます。",
+                    "romaji": "juーsuosukidesu。mainichinomimasu。",
+                    "translation": "Uses を with 好き.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "好き takes が: ジュースが好きです."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "お茶は嫌いではありませんが、嫌いです。",
+                    "kana": "おちゃはきらいではありませんが、きらいです。",
+                    "romaji": "ochahakiraidehaarimasenga、kiraidesu。",
+                    "translation": "Contradictory logic.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep your preference consistent!"
+                  }
+                ]
+              },
+              "t5_all": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "すごいですね！どんな飲み物が好きですか。",
+                    "kana": "すごいですね！どんなのみものがすきですか。",
+                    "romaji": "sugoidesune！donnanomimonogasukidesuka。",
+                    "translation": "Awesome! What kind of drinks do you like?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Share a favorite drink and one you drink less:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "お茶とジュースが好きです。ミルクはあまり好きではありません。",
+                    "kana": "おちゃとじゅーすがすきです。みるくはあまりすきではありません。",
+                    "romaji": "ochatojuーsugasukidesu。mirukuhaamarisukidehaarimasen。",
+                    "translation": "I like tea and juice. I don't like milk very much.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Spot-on あまり + negative な-adjective 好きではありません!",
+                    "branch_label": "Tea & juice"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "お茶とジュースが好きです。ミルクは好きくないです。",
+                    "kana": "おちゃとじゅーすがすきです。みるくはすきくないです。",
+                    "romaji": "ochatojuーsugasukidesu。mirukuhasukikunaidesu。",
+                    "translation": "Wrong negation of 好き.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "好き is a な-adjective: say 好きではありません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ミルクは飲みますたくないです。",
+                    "kana": "みるくはのみますたくないです。",
+                    "romaji": "mirukuhanomimasutakunaidesu。",
+                    "translation": "Leaves ます before たくない.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop ます before adding たくない: 飲みたくないです."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私もお茶が好きです！スポーツはどうですか。好きですか。",
+                    "kana": "わたしもおちゃがすきです！すぽーつはどうですか。すきですか。",
+                    "romaji": "watashimoochagasukidesu！supoーtsuhadoudesuka。sukidesuka。",
+                    "translation": "I like tea too! What about sports? Do you like them?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you like sports and name one (サッカー / テニス):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、スポーツが大好きです。サッカーが好きです。",
+                    "kana": "はい、すぽーつがだいすきです。さっかーがすきです。",
+                    "romaji": "hai、supoーtsugadaisukidesu。sakkaーgasukidesu。",
+                    "translation": "Yes, I love sports. I like soccer.",
+                    "quality": "correct",
+                    "next_turn_id": "t7_soccer",
+                    "feedback": "Clear が大好きです + specific sport.",
                     "branch_label": "Soccer"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、テニスが大好きです。",
-                    "kana": "はい、てにすがだいすきです。",
-                    "romaji": "hai、tenisugadaisukidesu。",
-                    "translation": "Yes, I love tennis.",
+                    "text": "はい、スポーツが好きです。よくテニスをします。",
+                    "kana": "はい、すぽーつがすきです。よくてにすをします。",
+                    "romaji": "hai、supoーtsugasukidesu。yokutenisuoshimasu。",
+                    "translation": "Yes, I like sports. I often play tennis.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural enthusiastic reply.",
+                    "next_turn_id": "t7_tennis",
+                    "feedback": "Clean が好きです + habit.",
                     "branch_label": "Tennis"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、サッカーを大好きです。",
-                    "kana": "はい、さっかーをだいすきです。",
-                    "romaji": "hai、sakkaーodaisukidesu。",
-                    "translation": "Uses を instead of が.",
+                    "text": "はい、スポーツは嫌い。サッカーを好きです。",
+                    "kana": "はい、すぽーつはきらい。さっかーをすきです。",
+                    "romaji": "hai、supoーtsuhakirai。sakkaーosukidesu。",
+                    "translation": "Contradicts & uses を with 好き.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Always pair 好き/大好き with が."
+                    "feedback": "Keep polite です and use が with 好き: サッカーが好きです."
+                  }
+                ]
+              },
+              "t7_soccer": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "サッカー、いいですね！スミスさんはサッカーが上手ですか。",
+                    "kana": "さっかー、いいですね！すみすさんはさっかーがじょうずですか。",
+                    "romaji": "sakkaー、iidesune！sumisusanhasakkaーgajouzudesuka。",
+                    "translation": "Soccer, nice! Are you good at soccer, Smith?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer honestly about your soccer skill (上手 / 下手 / 好き):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、下手です。でも、サッカーが大好きです。",
+                    "kana": "いいえ、へたです。でも、さっかーがだいすきです。",
+                    "romaji": "iie、hetadesu。demo、sakkaーgadaisukidesu。",
+                    "translation": "No, I'm not good at it. But I love soccer.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Natural contrast using 下手です and が大好きです.",
+                    "branch_label": "Love to watch"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、少し上手です。毎週日曜日にします。",
+                    "kana": "はい、すこしじょうずです。まいしゅうにちようびにします。",
+                    "romaji": "hai、sukoshijouzudesu。maishuunichiyoubinishimasu。",
+                    "translation": "Yes, I'm a little good at it. I play every Sunday.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean 上手です + weekly schedule.",
+                    "branch_label": "Play Sundays"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、上手くないです。",
+                    "kana": "いいえ、じょうずくないです。",
+                    "romaji": "iie、jouzukunaidesu。",
+                    "translation": "Wrong negation for 上手.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "上手 is a な-adjective: say 上手ではありません."
+                  }
+                ]
+              },
+              "t7_tennis": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "テニスですか！私も好きです。スミスさんは上手ですか。",
+                    "kana": "てにすですか！わたしもすきです。すみすさんはじょうずですか。",
+                    "romaji": "tenisudesuka！watashimosukidesu。sumisusanhajouzudesuka。",
+                    "translation": "Tennis! I like it too. Are you good at it, Smith?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Respond about your tennis level:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、少し上手です。ケンさんはもっと上手ですか。",
+                    "kana": "はい、すこしじょうずです。けんさんはもっとじょうずですか。",
+                    "romaji": "hai、sukoshijouzudesu。kensanhamottojouzudesuka。",
+                    "translation": "Yes, I'm a bit good. Are you even better, Ken?",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Polite 上手です and friendly question back.",
+                    "branch_label": "Ask Ken"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、下手です。でも、楽しいです。",
+                    "kana": "いいえ、へたです。でも、たのしいです。",
+                    "romaji": "iie、hetadesu。demo、tanoshiidesu。",
+                    "translation": "No, I'm not good. But it's fun.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Great pair: 下手です (な-adj) and 楽しいです (い-adj).",
+                    "branch_label": "Fun anyway"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、上手くないです。楽しいです。",
+                    "kana": "いいえ、じょうずくないです。たのしいです。",
+                    "romaji": "iie、jouzukunaidesu。tanoshiidesu。",
+                    "translation": "Wrong negation of 上手.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Negate 上手 as 上手ではありません (or say 下手です)."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私は今、新しいスポーツをしたいです。スミスさんは？",
+                    "kana": "わたしはいま、あたらしいすぽーつをしたいです。すみすさんは？",
+                    "romaji": "watashihaima、atarashiisupoーtsuoshitaidesu。sumisusanha？",
+                    "translation": "I want to try a new sport right now. How about you, Smith?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say what sport or activity you want to do (〜たいです):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "私もテニスをしたいです。日曜日にやりたいです。",
+                    "kana": "わたしもてにすをしたいです。にちようびにやりたいです。",
+                    "romaji": "watashimotenisuoshitaidesu。nichiyoubiniyaritaidesu。",
+                    "translation": "I want to play tennis too. I want to do it on Sunday.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean V-stem + たいです!",
+                    "branch_label": "Sunday tennis"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "私は今、泳ぐたいです。",
+                    "kana": "わたしはいま、およぐたいです。",
+                    "romaji": "watashihaima、oyogutaidesu。",
+                    "translation": "Wrong stem for 〜たい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Attach 〜たい to the ます-stem (泳ぎます → 泳ぎたい), NOT dictionary form!"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "私は公園でサッカーをしたいではありません。",
+                    "kana": "わたしはこうえんでさっかーをしたいではありません。",
+                    "romaji": "watashihakouendesakkaーoshitaidehaarimasen。",
+                    "translation": "Wrong negation of 〜たい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Negate 〜たい like an い-adjective: したくないです."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！あと、今、スポーツの靴が欲しいですか。",
+                    "kana": "いいですね！あと、いま、すぽーつのくつがほしいですか。",
+                    "romaji": "iidesune！ato、ima、supoーtsunokutsugahoshiidesuka。",
+                    "translation": "Nice! Also, do you want sports shoes right now?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with 〜が欲しいです or 〜は欲しくないです:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、新しい靴が欲しいです。",
+                    "kana": "はい、あたらしいくつがほしいです。",
+                    "romaji": "hai、atarashiikutsugahoshiidesu。",
+                    "translation": "Yes, I want new shoes.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Exact object desire pattern: [N] が欲しいです!",
+                    "branch_label": "Want shoes"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、靴は欲しくありません。でも、新しいバッグが欲しいです。",
+                    "kana": "いいえ、くつはほしくありません。でも、あたらしいばっぐがほしいです。",
+                    "romaji": "iie、kutsuhahoshikuarimasen。demo、atarashiibaggugahoshiidesu。",
+                    "translation": "No, I don't want shoes. But I want a new bag.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Great negative + positive 欲しい contrast!",
+                    "branch_label": "Want a bag"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、新しい靴を欲しいです。",
+                    "kana": "はい、あたらしいくつをほしいです。",
+                    "romaji": "hai、atarashiikutsuohoshiidesu。",
+                    "translation": "Uses を with 欲しい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "欲しい takes が, never を: 新しい靴が欲しいです."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "こんどの日曜日にいっしょに買い物に行きたいですか。",
+                    "kana": "こんどのにちようびにいっしょにかいものにいきたいですか。",
+                    "romaji": "kondononichiyoubiniisshonikaimononiikitaidesuka。",
+                    "translation": "Do you want to go shopping together this Sunday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Accept warmly and wrap up the food/sports chat:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ぜひ行きたいです！お昼にラーメンも食べたいです。",
+                    "kana": "はい、ぜひいきたいです！おひるにらーめんもたべたいです。",
+                    "romaji": "hai、zehiikitaidesu！ohiruniraーmenmotabetaidesu。",
+                    "translation": "Yes, I definitely want to go! I want to eat ramen for lunch too.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Smooth callback to the start of the chat using 〜たいです!",
+                    "branch_label": "Shop + ramen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、行きたいです！そのあとカフェでコーヒーを飲みたいです。",
+                    "kana": "はい、いきたいです！そのあとかふぇでこーひーをのみたいです。",
+                    "romaji": "hai、ikitaidesu！sonoatokafuedekoーhiーonomitaidesu。",
+                    "translation": "Yes, I want to go! After that I want to drink coffee at a cafe.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural wrap-up chaining two desires cleanly.",
+                    "branch_label": "Shop + coffee"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、行くたいです！",
+                    "kana": "はい、いくたいです！",
+                    "romaji": "hai、ikutaidesu！",
+                    "translation": "Wrong stem for 〜たい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use the ます-stem: 行きます → 行きたいです."
                   }
                 ]
               },
@@ -427,33 +1380,47 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか！",
-                    "kana": "ああ、そうですか！",
-                    "romaji": "aa、soudesuka！",
-                    "translation": "Oh, I see!"
+                    "text": "わあ、楽しみですね！日曜日に会いましょう。",
+                    "kana": "わあ、らくしみですね！にちようびにあいましょう。",
+                    "romaji": "waa、rakushimidesune！nichiyoubiniaimashou。",
+                    "translation": "Wow, I'm excited! See you Sunday."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "またね！",
+                    "kana": "またね！",
+                    "romaji": "matane！",
+                    "translation": "See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You nailed が with 好き・嫌い・大好き!"
+                "end_summary": "You swapped food and sports tastes, skills, and wishes using が好き・嫌い・上手・欲しい・たい!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "いいですね！",
-                    "kana": "いいですね！",
-                    "romaji": "iidesune！",
-                    "translation": "Nice!"
+                    "text": "カフェ、いいですね！美味しいコーヒーが飲みたいです。",
+                    "kana": "かふぇ、いいですね！おいしいこーひーがのみたいです。",
+                    "romaji": "kafue、iidesune！oishiikoーhiーganomitaidesu。",
+                    "translation": "A cafe sounds great! I want to drink good coffee."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "日曜日に！",
+                    "kana": "にちようびに！",
+                    "romaji": "nichiyoubini！",
+                    "translation": "See you Sunday!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Natural preferences chat!"
+                "end_summary": "Great continuous conversation from greetings to weekend plans!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Ken asks what kind of food and sports you like.",
+          "grammar_explanation": "Ken texts you to swap favorite and disliked foods, drinks, and sports, leading to a weekend plan.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -466,7 +1433,7 @@
     {
       "lesson_id": "LES-N5-50-L3",
       "lesson_number": 3,
-      "title": "Travel Wishes",
+      "title": "Planning a Dream Trip",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -475,28 +1442,35 @@
         {
           "screen_id": "SCR-N5-50-L3-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Travel Wishes",
+          "prompt": "Planning a Dream Trip",
           "conversation_chat": {
             "chat_id": "CHAT-N5-50-03",
-            "topic": "Travel Wishes",
-            "scenario": "Lisa asks where you want to go and what you want to do.",
-            "partner_name": "Lisa",
-            "partner_avatar": "L",
-            "partner_role": "Friend",
+            "topic": "Planning a Dream Trip",
+            "scenario": "You and Maria dream up a trip inside Japan — choosing between Kyoto and Okinawa, what to see, eat, photograph, and buy.",
+            "partner_name": "Maria",
+            "partner_avatar": "M",
+            "partner_role": "Travel buddy",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "どこへ旅行に行きたいですか。",
-                    "kana": "どこへりょこうにいきたいですか。",
-                    "romaji": "dokoheryokouniikitaidesuka。",
-                    "translation": "Where do you want to travel?"
+                    "text": "こんにちは！来年の休みに旅行をしたいです。",
+                    "kana": "こんにちは！らいねんのやすみにりょこうをしたいです。",
+                    "romaji": "konnichiha！rainennoyasuminiryokouoshitaidesu。",
+                    "translation": "Hi! I want to take a trip on next year's holiday."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "スミスさんはどこへ行きたいですか。",
+                    "kana": "すみすさんはどこへいきたいですか。",
+                    "romaji": "sumisusanhadokoheikitaidesuka。",
+                    "translation": "Where do you want to go, Smith?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you want to go to Kyoto (or Japan) using 〜たいです:",
+                "prompt": "Pick Kyoto (京都) or Okinawa (沖縄) using 〜たいです:",
                 "options": [
                   {
                     "id": "o1",
@@ -506,29 +1480,29 @@
                     "translation": "I want to go to Kyoto.",
                     "quality": "correct",
                     "next_turn_id": "t2_kyoto",
-                    "feedback": "V-stem + たいです expresses personal desire cleanly.",
-                    "branch_label": "〜たいです"
+                    "feedback": "Clean destination へ + 行きたいです!",
+                    "branch_label": "Kyoto"
                   },
                   {
                     "id": "o2",
-                    "text": "日本へ行きたいです。",
-                    "kana": "にほんへいきたいです。",
-                    "romaji": "nihonheikitaidesu。",
-                    "translation": "I want to go to Japan.",
+                    "text": "沖縄へ行きたいです。",
+                    "kana": "おきなわへいきたいです。",
+                    "romaji": "okinawaheikitaidesu。",
+                    "translation": "I want to go to Okinawa.",
                     "quality": "correct",
-                    "next_turn_id": "t2_jp",
-                    "feedback": "Natural travel wish.",
-                    "branch_label": "Japan"
+                    "next_turn_id": "t2_okinawa",
+                    "feedback": "Clean destination へ + 行きたいです!",
+                    "branch_label": "Okinawa"
                   },
                   {
                     "id": "o3",
                     "text": "京都へ行くたいです。",
                     "kana": "きょうとへいくたいです。",
                     "romaji": "kyoutoheikutaidesu。",
-                    "translation": "Uses dictionary form before たい.",
+                    "translation": "Wrong stem before たい.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Drop ます from 行きます → 行き + たいです!"
+                    "feedback": "Drop ます from 行きます → 行きたいです."
                   }
                 ]
               },
@@ -536,93 +1510,603 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "京都で何をしたいですか。",
-                    "kana": "きょうとでなにをしたいですか。",
-                    "romaji": "kyoutodenanioshitaidesuka。",
-                    "translation": "What do you want to do in Kyoto?"
+                    "text": "京都、いいですね！有名なお寺がたくさんありますね。",
+                    "kana": "きょうと、いいですね！ゆうめいなおてらがたくさんありますね。",
+                    "romaji": "kyouto、iidesune！yuumeinaoteragatakusanarimasune。",
+                    "translation": "Kyoto is nice! There are many famous temples."
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you want to eat delicious food or see temples:",
+                "prompt": "Say what you want to see in Kyoto:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "美味しい食べ物を食べたいです。",
-                    "kana": "おいしいたべものをたべたいです。",
-                    "romaji": "oishiitabemonootabetaidesu。",
-                    "translation": "I want to eat delicious food.",
+                    "text": "はい、有名なお寺ときれいな花を見たいです。",
+                    "kana": "はい、ゆうめいなおてらときれいなはなをみたいです。",
+                    "romaji": "hai、yuumeinaoteratokireinahanaomitaidesu。",
+                    "translation": "Yes, I want to see famous temples and pretty flowers.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean combo of い-adj noun mod + 〜たいです.",
-                    "branch_label": "Eat + want"
+                    "next_turn_id": "t3_kyoto",
+                    "feedback": "Two な-adjectives (有名な, きれいな) + 見たいです!",
+                    "branch_label": "Temples & flowers"
                   },
                   {
                     "id": "o2",
-                    "text": "お寺を見たいです。",
-                    "kana": "おてらをみたいです。",
-                    "romaji": "oteraomitaidesu。",
-                    "translation": "I want to see temples.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural sightseeing goal.",
-                    "branch_label": "Temples"
+                    "text": "はい、有名お寺を見たいです。",
+                    "kana": "はい、ゆうめいおてらをみたいです。",
+                    "romaji": "hai、yuumeioteraomitaidesu。",
+                    "translation": "Missing な after 有名.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "有名 is a な-adjective: say 有名なお寺."
                   },
                   {
                     "id": "o3",
-                    "text": "美味しい食べ物を見たいです。",
-                    "kana": "おいしいたべものをみたいです。",
-                    "romaji": "oishiitabemonoomitaidesu。",
-                    "translation": "Wrong verb (see food).",
+                    "text": "はい、お寺を見たかったです。",
+                    "kana": "はい、おてらをみたかったです。",
+                    "romaji": "hai、oteraomitakattadesu。",
+                    "translation": "Past tense instead of current wish.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 食べたいです for food."
+                    "feedback": "For a future dream trip, use non-past 見たいです."
                   }
                 ]
               },
-              "t2_jp": {
+              "t2_okinawa": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "日本で何が欲しいですか。",
-                    "kana": "にほんでなにがほしいですか。",
-                    "romaji": "nihondenanigahoshiidesuka。",
-                    "translation": "What do you want in Japan?"
+                    "text": "沖縄、いいですね！海がとてもきれいですね。",
+                    "kana": "おきなわ、いいですね！うみがとてもきれいですね。",
+                    "romaji": "okinawa、iidesune！umigatotemokireidesune。",
+                    "translation": "Okinawa is nice! The sea is very pretty."
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you want a new camera (using が欲しいです):",
+                "prompt": "Say what you want to do at the sea in Okinawa:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "新しいカメラが欲しいです。",
-                    "kana": "あたらしいかめらがほしいです。",
-                    "romaji": "atarashiikameragahoshiidesu。",
-                    "translation": "I want a new camera.",
+                    "text": "はい、きれいな海で泳ぎたいです。",
+                    "kana": "はい、きれいなうみでえいぎたいです。",
+                    "romaji": "hai、kireinaumideeigitaidesu。",
+                    "translation": "Yes, I want to swim in the pretty sea.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "欲しい takes が for the desired object!",
-                    "branch_label": "が欲しいです"
+                    "next_turn_id": "t3_okinawa",
+                    "feedback": "Clean きれいな海 + 泳ぎます → 泳ぎたいです!",
+                    "branch_label": "Swim"
                   },
                   {
                     "id": "o2",
-                    "text": "日本の本が欲しいです。",
-                    "kana": "にほんのほんがほしいです。",
-                    "romaji": "nihonnohongahoshiidesu。",
-                    "translation": "I want Japanese books.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean が欲しいです.",
-                    "branch_label": "Books"
+                    "text": "はい、きれい海で泳ぐたいです。",
+                    "kana": "はい、きれいうみでおよぐたいです。",
+                    "romaji": "hai、kireiumideoyogutaidesu。",
+                    "translation": "Missing な + wrong たい stem.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say きれいな海 and use ます-stem: 泳ぎたいです."
                   },
                   {
                     "id": "o3",
-                    "text": "新しいカメラを欲しいです。",
-                    "kana": "あたらしいかめらをほしいです。",
-                    "romaji": "atarashiikameraohoshiidesu。",
-                    "translation": "Uses を instead of が.",
+                    "text": "いいえ、海で泳ぎたいではないです。",
+                    "kana": "いいえ、うみでえいぎたいではないです。",
+                    "romaji": "iie、umideeigitaidehanaidesu。",
+                    "translation": "Wrong negation of たい.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use が before 欲しいです, never を."
+                    "feedback": "Negate たい like an い-adjective: 泳ぎたくないです."
+                  }
+                ]
+              },
+              "t3_kyoto": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "きれいですね！昔からの静かな町も好きですか。",
+                    "kana": "きれいですね！むかしからのしずかなまちもすきですか。",
+                    "romaji": "kireidesune！mukashikaranoshizukanamachimosukidesuka。",
+                    "translation": "How pretty! Do you also like old quiet towns?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm using 静かな and 好きです:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、静かな町が大好きです。たくさん写真を撮りたいです。",
+                    "kana": "はい、しずかなまちがだいすきです。たくさんしゃしんをとりたいです。",
+                    "romaji": "hai、shizukanamachigadaisukidesu。takusanshashinotoritaidesu。",
+                    "translation": "Yes, I love quiet towns. I want to take lots of photos.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean 静かな町が大好きです + 撮りたいです!",
+                    "branch_label": "Love quiet towns"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、静かな町を大好きです。",
+                    "kana": "はい、しずかなまちをだいすきです。",
+                    "romaji": "hai、shizukanamachiodaisukidesu。",
+                    "translation": "Uses を with 大好き.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "好き/大好き take が, never を."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、写真を撮りたくなかったです。",
+                    "kana": "はい、しゃしんをとりたくなかったです。",
+                    "romaji": "hai、shashinotoritakunakattadesu。",
+                    "translation": "Past negative contradicts context.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use non-past 撮りたいです for what you want to do."
+                  }
+                ]
+              },
+              "t3_okinawa": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私も泳ぎたいです！沖縄の天気はどうですか。",
+                    "kana": "わたしもえいぎたいです！おきなわのてんきはどうですか。",
+                    "romaji": "watashimoeigitaidesu！okinawanotenkihadoudesuka。",
+                    "translation": "I want to swim too! How is Okinawa's weather?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Talk about the weather and skies:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "夏は暑いですが、空がきれいです。私は夏が大好きです。",
+                    "kana": "なつはあついですが、そらがきれいです。わたしはなつがだいすきです。",
+                    "romaji": "natsuhaatsuidesuga、soragakireidesu。watashihanatsugadaisukidesu。",
+                    "translation": "Summer is hot, but the sky is pretty. I love summer.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Natural contrast of い-adj (暑い) and な-adj (きれい).",
+                    "branch_label": "Summer sky"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "冬は寒いではありません。とてもいいです。",
+                    "kana": "ふゆはさむいではありません。とてもいいです。",
+                    "romaji": "fuyuhasamuidehaarimasen。totemoiidesu。",
+                    "translation": "Wrong negation of 寒い.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Negate い-adjectives with 〜くないです: 寒くないです."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "空はきれいではありませんが、嫌いです。",
+                    "kana": "そらはきれいではありませんが、きらいです。",
+                    "romaji": "sorahakireidehaarimasenga、kiraidesu。",
+                    "translation": "Logic mismatch.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep the description positive and consistent."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "旅行の食べ物も大事ですね！どんな食べ物を食べたいですか。",
+                    "kana": "りょこうのたべものもだいことですね！どんなたべものをたべたいですか。",
+                    "romaji": "ryokounotabemonomodaikotodesune！donnatabemonootabetaidesuka。",
+                    "translation": "Trip food is important too! What kind of food do you want to eat?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Name foods you want to eat during the trip:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "有名な料理や美味しい魚を食べたいです。",
+                    "kana": "ゆうめいなりょうりやおいしいさかなをたべたいです。",
+                    "romaji": "yuumeinaryouriyaoishiisakanaotabetaidesu。",
+                    "translation": "I want to eat famous dishes and delicious fish.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean や list + 〜たいです.",
+                    "branch_label": "Local dishes"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "美味しい食べ物と飲み物も大好きです。",
+                    "kana": "おいしいたべものとのみものもだいすきです。",
+                    "romaji": "oishiitabemonotonomimonomodaisukidesu。",
+                    "translation": "I love delicious food and drinks too.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Natural preference using が大好きです!",
+                    "branch_label": "Love local food"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "美味しい魚を食べますたいです。",
+                    "kana": "おいしいさかなをたべますたいです。",
+                    "romaji": "oishiisakanaotabemasutaidesu。",
+                    "translation": "Leaves ます in front of たい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop ます before adding たい: 食べます → 食べたいです."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ケーキや果物も好きですか。",
+                    "kana": "けーきやくだものもすきですか。",
+                    "romaji": "keーkiyakudamonomosukidesuka。",
+                    "translation": "Do you like cake and fruit too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with 好き / あまり好きではありません / 食べたい:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ケーキと果物が大好きです。カフェでも食べたいです。",
+                    "kana": "はい、けーきとくだものがだいすきです。かふぇでもたべたいです。",
+                    "romaji": "hai、keーkitokudamonogadaisukidesu。kafuedemotabetaidesu。",
+                    "translation": "Yes, I love cake and fruit. I want to eat them at a cafe too.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Natural preference + place で + 〜たいです.",
+                    "branch_label": "Love sweets"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あまり好きではありません。でも、美味しいお茶が飲みたいです。",
+                    "kana": "あまりすきではありません。でも、おいしいおちゃがのみたいです。",
+                    "romaji": "amarisukidehaarimasen。demo、oishiiochaganomitaidesu。",
+                    "translation": "I don't like them very much. But I want to drink good tea.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean あまり + negative な-adj!",
+                    "branch_label": "Prefer tea"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "あまり好きくないです。",
+                    "kana": "あまりすきくないです。",
+                    "romaji": "amarisukikunaidesu。",
+                    "translation": "Wrong negation of 好き.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "好き is a な-adjective: say 好きではありません."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "旅行でカメラが欲しいですか。",
+                    "kana": "りょこうでかめらがほしいですか。",
+                    "romaji": "ryokoudekameragahoshiidesuka。",
+                    "translation": "Do you want a camera for the trip?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Use 〜が欲しいです or 〜は欲しくないです:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、新しいカメラが欲しいです。きれいな写真を撮りたいです。",
+                    "kana": "はい、あたらしいかめらがほしいです。きれいなしゃしんをとりたいです。",
+                    "romaji": "hai、atarashiikameragahoshiidesu。kireinashashinotoritaidesu。",
+                    "translation": "Yes, I want a new camera. I want to take pretty photos.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Great pair of 欲しい (noun) and 〜たい (verb)!",
+                    "branch_label": "Want camera"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、カメラは欲しくないです。スマホで撮りたいです。",
+                    "kana": "いいえ、かめらはほしくないです。すまほでとりたいです。",
+                    "romaji": "iie、kamerahahoshikunaidesu。sumahodetoritaidesu。",
+                    "translation": "No, I don't want a camera. I want to take photos with my phone.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Instrumental で with スマホ + 〜たいです!",
+                    "branch_label": "Use phone"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、新しいカメラを欲しいです。",
+                    "kana": "はい、あたらしいかめらをほしいです。",
+                    "romaji": "hai、atarashiikameraohoshiidesu。",
+                    "translation": "Uses を with 欲しい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "欲しい takes が: カメラが欲しいです."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "買い物は好きですか。何を買いたいですか。",
+                    "kana": "かいものはすきですか。なにをかいたいですか。",
+                    "romaji": "kaimonohasukidesuka。naniokaitaidesuka。",
+                    "translation": "Do you like shopping? What do you want to buy?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Maria what you want to buy (use 〜たいです):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "買い物が好きです。家族に食べ物やシャツを買いたいです。",
+                    "kana": "かいものがすきです。かぞくにたべものやしゃつをかいたいです。",
+                    "romaji": "kaimonogasukidesu。kazokunitabemonoyashatsuokaitaidesu。",
+                    "translation": "I like shopping. I want to buy food and shirts for my family.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_shop",
+                    "feedback": "Clear が好き + や list + 買いたいです.",
+                    "branch_label": "Gifts for family"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あまり買い物は好きではありません。少しだけ絵を買いたいです。",
+                    "kana": "あまりかいものはすきではありません。すこしだけえをかいたいです。",
+                    "romaji": "amarikaimonohasukidehaarimasen。sukoshidakeeokaitaidesu。",
+                    "translation": "I don't like shopping much. I just want to buy a picture.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_art",
+                    "feedback": "Clean あまり + negative + 買いたいです!",
+                    "branch_label": "Buy a picture"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "家族にシャツを買いませんたいです。",
+                    "kana": "かぞくにしゃつをかいませんたいです。",
+                    "romaji": "kazokunishatsuokaimasentaidesu。",
+                    "translation": "Cannot attach たい to negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use the affirmative ます-stem: 買います → 買いたいです."
+                  }
+                ]
+              },
+              "t8_shop": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "優しいですね！家族は何が好きですか。",
+                    "kana": "やさしいですね！かぞくはなにがすきですか。",
+                    "romaji": "yasashiidesune！kazokuhananigasukidesuka。",
+                    "translation": "That's kind! What does your family like?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Share what your family likes (use が好き / が大好き):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "母はきれいな花とお茶が好きです。父は魚が好きです。",
+                    "kana": "はははきれいなはなとおちゃがすきです。ちちはさかながすきです。",
+                    "romaji": "hahahakireinahanatoochagasukidesu。chichihasakanagasukidesu。",
+                    "translation": "My mom likes pretty flowers and tea. My dad likes fish.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean family nouns + が好きです!",
+                    "branch_label": "Mom & dad"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "母はきれいな花を好きです。",
+                    "kana": "はははきれいなはなをすきです。",
+                    "romaji": "hahahakireinahanaosukidesu。",
+                    "translation": "Uses を with 好き.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use が with 好き: 花が好きです."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "父は美味しい魚が欲しいでした。",
+                    "kana": "ちちはおいしいさかながほしいでした。",
+                    "romaji": "chichihaoishiisakanagahoshiideshita。",
+                    "translation": "Unnatural past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say 好きです for general tastes."
+                  }
+                ]
+              },
+              "t8_art": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "絵ですか！いいですね。有名な絵が欲しいですか。",
+                    "kana": "えですか！いいですね。ゆうめいなえがほしいですか。",
+                    "romaji": "edesuka！iidesune。yuumeinaegahoshiidesuka。",
+                    "translation": "A picture! Nice. Do you want a famous picture?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe the kind of picture you want:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、静かな山や海の絵が欲しいです。",
+                    "kana": "はい、しずかなやまやうみのえがほしいです。",
+                    "romaji": "hai、shizukanayamayauminoegahoshiidesu。",
+                    "translation": "Yes, I want a picture of a quiet mountain or sea.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean 静かな + や + が欲しいです!",
+                    "branch_label": "Scenic art"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、小さいな絵が欲しいです。",
+                    "kana": "はい、ちいさいなえがほしいです。",
+                    "romaji": "hai、chiisainaegahoshiidesu。",
+                    "translation": "Adds な to い-adjective.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "小さい is an い-adjective: say 小さい絵 (no な)."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、高い絵は欲しくないではありません。",
+                    "kana": "いいえ、たかいえはほしくないではありません。",
+                    "romaji": "iie、takaiehahoshikunaidehaarimasen。",
+                    "translation": "Double negation error.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Just say 欲しくないです."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ホテルはどこがいいですか。駅の近くがいいですか。",
+                    "kana": "ほてるはどこがいいですか。えきのちかくがいいですか。",
+                    "romaji": "hoteruhadokogaiidesuka。ekinochikakugaiidesuka。",
+                    "translation": "Where is good for the hotel? Is near the station good?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "State your hotel preference (convenient / quiet / cheap):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅の近くは便利です。でも、静かなホテルがいいです。",
+                    "kana": "えきのちかくはべんりです。でも、しずかなほてるがいいです。",
+                    "romaji": "ekinochikakuhabenridesu。demo、shizukanahoterugaiidesu。",
+                    "translation": "Near the station is convenient. But a quiet hotel is good.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Great contrast with 便利です and 静かなホテル!",
+                    "branch_label": "Quiet hotel"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、便利なホテルが欲しいです。",
+                    "kana": "はい、べんりなほてるがほしいです。",
+                    "romaji": "hai、benrinahoterugahoshiidesu。",
+                    "translation": "Yes, I want a convenient hotel.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "欲しい is for owning items — for staying at a hotel, say 便利なホテルがいいです."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、高いホテルはいいではないです。",
+                    "kana": "いいえ、たかいほてるはいいではないです。",
+                    "romaji": "iie、takaihoteruhaiidehanaidesu。",
+                    "translation": "Wrong negation of いい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "いい negates irregularly as よくないです."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "電車と飛行機、何で行きたいですか。",
+                    "kana": "でんしゃとひこうき、なんでいきたいですか。",
+                    "romaji": "denshatohikouki、nandeikitaidesuka。",
+                    "translation": "How do you want to travel — train or plane?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say how you want to go (電車で / 飛行機で + 行きたいです):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "電車で行きたいです。山や町を見たいです。",
+                    "kana": "でんしゃでいきたいです。やまやまちをみたいです。",
+                    "romaji": "denshadeikitaidesu。yamayamachiomitaidesu。",
+                    "translation": "I want to go by train. I want to see the mountains and towns.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clean vehicle で + 行きたいです!",
+                    "branch_label": "By train"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "飛行機で行きたいです。とても便利です。",
+                    "kana": "ひこうきでいきたいです。とてもべんりです。",
+                    "romaji": "hikoukideikitaidesu。totemobenridesu。",
+                    "translation": "I want to go by plane. It is very convenient.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clean vehicle で + 便利です!",
+                    "branch_label": "By plane"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "電車に行きたいです。",
+                    "kana": "でんしゃにいきたいです。",
+                    "romaji": "denshaniikitaidesu。",
+                    "translation": "Uses に for vehicle.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Transport means take で: 電車で行きたいです."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "計画が楽しいですね！いつ行きたいですか。",
+                    "kana": "けいががたのしいですね！いついきたいですか。",
+                    "romaji": "keigagatanoshiidesune！itsuikitaidesuka。",
+                    "translation": "Planning is fun! When do you want to go?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Pick a month and wrap up:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "八月に行きたいです。とても楽しみです！",
+                    "kana": "はちがつにいきたいです。とてもらくしみです！",
+                    "romaji": "hachigatsuniikitaidesu。totemorakushimidesu！",
+                    "translation": "I want to go in August. I'm really looking forward to it!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean month に + 行きたいです!",
+                    "branch_label": "August"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "四月に行きたいです。きれいな花を見たいです！",
+                    "kana": "しがつにいきたいです。きれいなはなをみたいです！",
+                    "romaji": "shigatsuniikitaidesu。kireinahanaomitaidesu！",
+                    "translation": "I want to go in April. I want to see pretty flowers!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural wrap-up tying season, きれいな, and 〜たいです together!",
+                    "branch_label": "April"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "十一月に行きますたいです。",
+                    "kana": "じゅういっかげつにいきますたいです。",
+                    "romaji": "juuikkagetsuniikimasutaidesu。",
+                    "translation": "Leaves ます before たい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop ます: 行きます → 行きたいです."
                   }
                 ]
               },
@@ -630,33 +2114,47 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、いいですね！私も行きたいです。",
-                    "kana": "ああ、いいですね！わたしもいきたいです。",
-                    "romaji": "aa、iidesune！watashimoikitaidesu。",
-                    "translation": "Oh, nice! I want to go too."
+                    "text": "いいですね！いい旅行ですね。",
+                    "kana": "いいですね！いいりょこうですね。",
+                    "romaji": "iidesune！iiryokoudesune。",
+                    "translation": "Sounds great! It will be a great trip."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "また話しましょう！",
+                    "kana": "またはなしましょう！",
+                    "romaji": "matahanashimashou！",
+                    "translation": "Let's talk again!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You nailed 〜たいです and が欲しいです!"
+                "end_summary": "You planned a whole dream trip using たい, 欲しい, な-adjectives, and preferences!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
+                    "text": "四月の花は本当にきれいですね！楽しみです。",
+                    "kana": "しがつのはなはほんとうにきれいですね！らくしみです。",
+                    "romaji": "shigatsunohanahahontounikireidesune！rakushimidesu。",
+                    "translation": "April flowers are really pretty! I can't wait."
+                  },
+                  {
+                    "sender": "partner",
                     "text": "ありがとうございます！",
                     "kana": "ありがとうございます！",
                     "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "translation": "Thank you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Great travel dream chat!"
+                "end_summary": "Great Kyoto/Okinawa planning chat strictly within Nodes 01-49!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Lisa asks where you want to go and what you want to do.",
+          "grammar_explanation": "You and Maria dream up a trip inside Japan — choosing between Kyoto and Okinawa, what to see, eat, photograph, and buy.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -669,7 +2167,7 @@
     {
       "lesson_id": "LES-N5-50-L4",
       "lesson_number": 4,
-      "title": "Kanji & Japanese Ability",
+      "title": "Skills & Study Goals",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -678,154 +2176,581 @@
         {
           "screen_id": "SCR-N5-50-L4-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Kanji & Japanese Ability",
+          "prompt": "Skills & Study Goals",
           "conversation_chat": {
             "chat_id": "CHAT-N5-50-04",
-            "topic": "Kanji & Japanese Ability",
-            "scenario": "Tom asks how well you understand Japanese and kanji.",
-            "partner_name": "Tom",
-            "partner_avatar": "T",
-            "partner_role": "Study partner",
+            "topic": "Skills & Study Goals",
+            "scenario": "You text Tanaka-sensei about your Japanese, kanji, singing, and study goals — staying focused on ability and comprehension.",
+            "partner_name": "Tanaka-sensei",
+            "partner_avatar": "田",
+            "partner_role": "Teacher",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "漢字が分かりますか。",
-                    "kana": "かんじがわかりますか。",
-                    "romaji": "kanjigawakarimasuka。",
-                    "translation": "Do you understand kanji?"
+                    "text": "スミスさん、こんにちは。毎日元気ですか。",
+                    "kana": "すみすさん、こんにちは。まいにちげんきですか。",
+                    "romaji": "sumisusan、konnichiha。mainichigenkidesuka。",
+                    "translation": "Hello, Smith. Are you doing well every day?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "日本語の勉強はどうですか。",
+                    "kana": "にほんごのべんきょうはどうですか。",
+                    "romaji": "nihongonobenkyouhadoudesuka。",
+                    "translation": "How are your Japanese studies going?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Reply modestly that you understand a little (or not much):",
+                "prompt": "Answer Tanaka-sensei about how Japanese study is going:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "少し分かります。",
-                    "kana": "すこしわかります。",
-                    "romaji": "sukoshiwakarimasu。",
-                    "translation": "I understand a little.",
+                    "text": "こんにちは、先生。とても楽しいです。でも、少し難しいです。",
+                    "kana": "こんにちは、せんせい。とてもたのしいです。でも、すこしむずかしいです。",
+                    "romaji": "konnichiha、sensei。totemotanoshiidesu。demo、sukoshimuzukashiidesu。",
+                    "translation": "Hello, sensei. It's very fun. But a little difficult.",
                     "quality": "correct",
-                    "next_turn_id": "t2_little",
-                    "feedback": "Modest and natural reply using 分かります.",
-                    "branch_label": "少し"
+                    "next_turn_id": "t2",
+                    "feedback": "Nice contrast of い-adjectives: 楽しいです and 難しいです.",
+                    "branch_label": "Fun & hard"
                   },
                   {
                     "id": "o2",
-                    "text": "あまり分かりません。",
-                    "kana": "あまりわかりません。",
-                    "romaji": "amariwakarimasen。",
-                    "translation": "I don't understand very much.",
+                    "text": "こんにちは、先生。日本語が上手ではありませんが、好きです。",
+                    "kana": "こんにちは、せんせい。にほんごがじょうずではありませんが、すきです。",
+                    "romaji": "konnichiha、sensei。nihongogajouzudehaarimasenga、sukidesu。",
+                    "translation": "Hello, sensei. I'm not good at Japanese, but I like it.",
                     "quality": "correct",
-                    "next_turn_id": "t2_notmuch",
-                    "feedback": "Exact pairing of あまり + 分かりません.",
-                    "branch_label": "あまり + neg"
+                    "next_turn_id": "t2",
+                    "feedback": "Clean 上手ではありません + が好きです!",
+                    "branch_label": "Humble & keen"
                   },
                   {
                     "id": "o3",
-                    "text": "漢字を分かります。",
-                    "kana": "かんじをわかります。",
-                    "romaji": "kanjiowakarimasu。",
-                    "translation": "Uses を instead of が.",
+                    "text": "こんにちは。日本語は難しいではありません。",
+                    "kana": "こんにちは。にほんごはむずかしいではありません。",
+                    "romaji": "konnichiha。nihongohamuzukashiidehaarimasen。",
+                    "translation": "Wrong negation of 難しい.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "分かる always takes が (never を)!"
+                    "feedback": "難しい is an い-adjective: say 難しくないです."
                   }
                 ]
               },
-              "t2_little": {
+              "t2": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "歌も上手ですか。",
-                    "kana": "うたもじょうずですか。",
-                    "romaji": "utamojouzudesuka。",
-                    "translation": "Are you good at singing too?"
+                    "text": "そうですね。日本語が分かりますか。",
+                    "kana": "そうですね。にほんごがわかりますか。",
+                    "romaji": "soudesune。nihongogawakarimasuka。",
+                    "translation": "I see. Do you understand Japanese?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say modestly no, you're not good at it:",
+                "prompt": "Answer with 分かります / 少し分かります / あまり分かりません:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、下手です。",
-                    "kana": "いいえ、へたです。",
-                    "romaji": "iie、hetadesu。",
-                    "translation": "No, I'm bad at it.",
+                    "text": "はい、少し分かります。でも、まだ難しいです。",
+                    "kana": "はい、すこしわかります。でも、まだむずかしいです。",
+                    "romaji": "hai、sukoshiwakarimasu。demo、madamuzukashiidesu。",
+                    "translation": "Yes, I understand a little. But it's still difficult.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clear opposite of 上手.",
-                    "branch_label": "Direct 下手"
+                    "next_turn_id": "t3_little",
+                    "feedback": "Exact particle が with 分かります!",
+                    "branch_label": "A little"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、あまり上手ではありません。",
-                    "kana": "いいえ、あまりじょうずではありません。",
-                    "romaji": "iie、amarijouzudehaarimasen。",
-                    "translation": "No, I'm not very good at it.",
+                    "text": "いいえ、あまり分かりません。",
+                    "kana": "いいえ、あまりわかりません。",
+                    "romaji": "iie、amariwakarimasen。",
+                    "translation": "No, I don't understand very well.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Very natural Japanese modesty!",
-                    "branch_label": "Soft polite"
+                    "next_turn_id": "t3_hard",
+                    "feedback": "Clean あまり + negative 分かりません!",
+                    "branch_label": "Not much"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、上手くないです。",
-                    "kana": "いいえ、じょうずくないです。",
-                    "romaji": "iie、jouzukunaidesu。",
-                    "translation": "Treats 上手 as い-adj.",
+                    "text": "はい、日本語を少し分かります。",
+                    "kana": "はい、にほんごをすこしわかります。",
+                    "romaji": "hai、nihongoosukoshiwakarimasu。",
+                    "translation": "Uses を with 分かります.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "上手 is a な-adjective — say 上手ではありません."
+                    "feedback": "分かります takes が, NEVER を: 日本語が分かります."
                   }
                 ]
               },
-              "t2_notmuch": {
+              "t3_little": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "英語は上手ですね。",
-                    "kana": "えいごはじょうずですね。",
-                    "romaji": "eigohajouzudesune。",
-                    "translation": "You're good at English, aren't you."
+                    "text": "いいですよ！話すことと聞くことと、どちらが上手ですか。",
+                    "kana": "いいですよ！はなすことときくことと、どちらがじょうずですか。",
+                    "romaji": "iidesuyo！hanasukototokikukototo、dochiragajouzudesuka。",
+                    "translation": "Good! Are you better at speaking or listening?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Thank Tom or talk about Japanese:",
+                "prompt": "Respond about your speaking vs listening:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "ありがとうございます。日本語も勉強したいです。",
-                    "kana": "ありがとうございます。にほんごもべんきょうしたいです。",
-                    "romaji": "arigatougozaimasu。nihongomobenkyoushitaidesu。",
-                    "translation": "Thank you. I want to study Japanese too.",
+                    "text": "聞くことが好きです。でも、話すことはまだ下手です。",
+                    "kana": "きくことがすきです。でも、はなすことはまだへたです。",
+                    "romaji": "kikukotogasukidesu。demo、hanasukotohamadahetadesu。",
+                    "translation": "I like listening. But my speaking is still poor.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Nice combo of gratitude + 〜たいです.",
-                    "branch_label": "Wish 〜たい"
+                    "next_turn_id": "t4",
+                    "feedback": "Clear contrast using 下手です!",
+                    "branch_label": "Better listener"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、分かります。でも漢字が難しいです。",
-                    "kana": "はい、わかります。でもかんじがむずかしいです。",
-                    "romaji": "hai、wakarimasu。demokanjigamuzukashiidesu。",
-                    "translation": "Yes, I understand. Kanji is hard though.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural contrast.",
-                    "branch_label": "Honest"
+                    "text": "英語は分かりますが、日本語は上手くないです。",
+                    "kana": "えいごはわかりますが、にほんごはじょうずくないです。",
+                    "romaji": "eigohawakarimasuga、nihongohajouzukunaidesu。",
+                    "translation": "Wrong negation for 上手.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "上手 is a な-adjective: say 上手ではありません."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、英語を上手です。",
-                    "kana": "はい、えいごをじょうずです。",
-                    "romaji": "hai、eigoojouzudesu。",
-                    "translation": "Uses を with 上手.",
+                    "text": "私は話すことが上手です。でも、分かりませんでした。",
+                    "kana": "わたしははなすことがじょうずです。でも、わかりませんでした。",
+                    "romaji": "watashihahanasukotogajouzudesu。demo、wakarimasendeshita。",
+                    "translation": "Past tense doesn't fit.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Competence words (上手/下手/分かる) take が, not を."
+                    "feedback": "Keep it in non-past for general skills: 上手です / 分かりません."
+                  }
+                ]
+              },
+              "t3_hard": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですよ！毎日少し勉強したいですか。",
+                    "kana": "いいですよ！まいにちすこしべんきょうしたいですか。",
+                    "romaji": "iidesuyo！mainichisukoshibenkyoushitaidesuka。",
+                    "translation": "That's okay! Do you want to study a little every day?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell sensei you want to study more:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、毎日日本語を勉強したいです。",
+                    "kana": "はい、まいにちにほんごをべんきょうしたいです。",
+                    "romaji": "hai、mainichinihongoobenkyoushitaidesu。",
+                    "translation": "Yes, I want to study Japanese every day.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean V-stem + たいです!",
+                    "branch_label": "Study daily"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、毎日日本語を勉強するたいです。",
+                    "kana": "はい、まいにちにほんごをべんきょうするたいです。",
+                    "romaji": "hai、mainichinihongoobenkyousurutaidesu。",
+                    "translation": "Uses dictionary form before たい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use ます-stem: 勉強します → 勉強したいです."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、勉強したいではありません。",
+                    "kana": "いいえ、べんきょうしたいではありません。",
+                    "romaji": "iie、benkyoushitaidehaarimasen。",
+                    "translation": "Wrong negation of たい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Negate たい like an い-adjective: 勉強したくないです."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "漢字はどうですか。分かりますか。",
+                    "kana": "かんじはどうですか。わかりますか。",
+                    "romaji": "kanjihadoudesuka。wakarimasuka。",
+                    "translation": "How about kanji? Do you understand them?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer honestly about kanji (漢字が分かります / 分かりません):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、漢字はあまり分かりません。とても難しいです。",
+                    "kana": "いいえ、かんじはあまりわかりません。とてもむずかしいです。",
+                    "romaji": "iie、kanjihaamariwakarimasen。totemomuzukashiidesu。",
+                    "translation": "No, I don't understand kanji very well. They're very difficult.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_hard",
+                    "feedback": "Clean あまり分かりません with 難しいです.",
+                    "branch_label": "Hard kanji"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "少し分かります。でも、書くことは下手です。",
+                    "kana": "すこしわかります。でも、かくことはへたです。",
+                    "romaji": "sukoshiwakarimasu。demo、kakukotohahetadesu。",
+                    "translation": "I understand a little. But I'm bad at writing them.",
+                    "quality": "correct",
+                    "next_turn_id": "t5_write",
+                    "feedback": "Natural comprehension + 下手です.",
+                    "branch_label": "Bad at writing"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、漢字をたくさん分かります。",
+                    "kana": "はい、かんじをたくさんわかります。",
+                    "romaji": "hai、kanjiotakusanwakarimasu。",
+                    "translation": "Uses を with 分かります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "分かる ALWAYS takes が: 漢字が分かります."
+                  }
+                ]
+              },
+              "t5_hard": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "漢字は難しいですね。毎日、五つずつ読むのはどうですか。",
+                    "kana": "かんじはむずかしいですね。まいにち、いつつずつよむのはどうですか。",
+                    "romaji": "kanjihamuzukashiidesune。mainichi、itsutsuzutsuyomunohadoudesuka。",
+                    "translation": "Kanji are hard. How about reading a few every day?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you want to read and write kanji:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、新しい漢字をたくさん読みたいです。",
+                    "kana": "はい、あたらしいかんじをたくさんよみたいです。",
+                    "romaji": "hai、atarashiikanjiotakusanyomitaidesu。",
+                    "translation": "Yes, I want to read many new kanji.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean 読みたい with を.",
+                    "branch_label": "Read kanji"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、毎日漢字を五つ書きたいです。",
+                    "kana": "はい、まいにちかんじをいつつかきたいです。",
+                    "romaji": "hai、mainichikanjioitsutsukakitaidesu。",
+                    "translation": "Yes, I want to write five kanji every day.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Specific goal using counter 五つ + 書きたいです!",
+                    "branch_label": "Write 5/day"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、漢字を書きませんたいです。",
+                    "kana": "はい、かんじをかきませんたいです。",
+                    "romaji": "hai、kanjiokakimasentaidesu。",
+                    "translation": "Cannot attach たい to negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use the affirmative ます-stem: 書きます → 書きたいです."
+                  }
+                ]
+              },
+              "t5_write": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "分かります。私も昔、書くことは下手でしたよ！",
+                    "kana": "わかります。わたしもむかし、かくことはへたでしたよ！",
+                    "romaji": "wakarimasu。watashimomukashi、kakukotohahetadeshitayo！",
+                    "translation": "I understand. I was bad at writing in the past too!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "React with surprise and share your study goal:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "本当ですか！私も毎日ノートに書きたいです。",
+                    "kana": "ほんとうですか！わたしもまいにちのーとにかきたいです。",
+                    "romaji": "hontoudesuka！watashimomainichinoーtonikakitaidesu。",
+                    "translation": "Really! I want to write in my notebook every day too.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Natural reaction + clear goal using 書きたいです!",
+                    "branch_label": "Notebook goal"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、先生は昔、下手くなかったです。",
+                    "kana": "はい、せんせいはむかし、へたくなかったです。",
+                    "romaji": "hai、senseihamukashi、hetakunakattadesu。",
+                    "translation": "Wrong past negative for 下手.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "下手 is a な-adjective: say 下手ではありませんでした."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "本当ですか！私も毎日漢字を勉強するたいです。",
+                    "kana": "ほんとうですか！わたしもまいにちかんじをべんきょうするたいです。",
+                    "romaji": "hontoudesuka！watashimomainichikanjiobenkyousurutaidesu。",
+                    "translation": "Uses dictionary form before たい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop ます: 勉強します → 勉強したいです."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！日本の歌は好きですか。",
+                    "kana": "いいですね！にほんのうたはすきですか。",
+                    "romaji": "iidesune！nihonnoutahasukidesuka。",
+                    "translation": "Nice! Do you like Japanese songs?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer about Japanese songs and singing skill:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、日本の歌が大好きです。でも、歌は下手です。",
+                    "kana": "はい、にほんのうたがだいすきです。でも、うたはへたです。",
+                    "romaji": "hai、nihonnoutagadaisukidesu。demo、utahahetadesu。",
+                    "translation": "Yes, I love Japanese songs. But I'm bad at singing.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean が大好きです + 下手です!",
+                    "branch_label": "Love songs"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、歌が好きです。いつも電車で聞きます。",
+                    "kana": "はい、うたがすきです。いつもでんしゃでききます。",
+                    "romaji": "hai、utagasukidesu。itsumodenshadekikimasu。",
+                    "translation": "Yes, I like songs. I always listen to them on the train.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Natural habit pairing with が好きです.",
+                    "branch_label": "Listen on train"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、日本の歌を大好きです。",
+                    "kana": "はい、にほんのうたをだいすきです。",
+                    "romaji": "hai、nihonnoutaodaisukidesu。",
+                    "translation": "Uses を with 大好き.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "大好き takes が: 歌が大好きです."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "歌はいい勉強ですね！スミスさんは歌を歌いたいですか。",
+                    "kana": "うたはいいべんきょうですね！すみすさんはうたをうたいたいですか。",
+                    "romaji": "utahaiibenkyoudesune！sumisusanhautaoutaitaidesuka。",
+                    "translation": "Songs are great study! Do you want to sing songs, Smith?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reply whether you want to sing Japanese songs:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、有名な日本の歌を歌いたいです。",
+                    "kana": "はい、ゆうめいなにほんのうたをうたいたいです。",
+                    "romaji": "hai、yuumeinanihonnoutaoutaitaidesu。",
+                    "translation": "Yes, I want to sing a famous Japanese song.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Clean 有名な + 歌いたい!",
+                    "branch_label": "Famous song"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、あまり歌いたくないです。聞くことが好きです。",
+                    "kana": "いいえ、あまりうたいたくないです。きくことがすきです。",
+                    "romaji": "iie、amariutaitakunaidesu。kikukotogasukidesu。",
+                    "translation": "No, I don't really want to sing. I like listening.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Exact negative of 〜たい: あまり歌いたくないです!",
+                    "branch_label": "Just listen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、歌を歌うたいです。",
+                    "kana": "はい、うたをうたうたいです。",
+                    "romaji": "hai、utaoutautaidesu。",
+                    "translation": "Uses dictionary form before たい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop ます: 歌います → 歌いたいです."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "先生は英語も勉強したいです。スミスさんは英語が上手ですね。",
+                    "kana": "せんせいはえいごもべんきょうしたいです。すみすさんはえいごがじょうずですね。",
+                    "romaji": "senseihaeigomobenkyoushitaidesu。sumisusanhaeigogajouzudesune。",
+                    "translation": "I want to study English too. You're good at English, Smith."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Compliment Tanaka-sensei back politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ありがとうございます。先生の英語もとても上手ですよ。",
+                    "kana": "ありがとうございます。せんせいのえいごもとてもじょうずですよ。",
+                    "romaji": "arigatougozaimasu。senseinoeigomototemojouzudesuyo。",
+                    "translation": "Thank you. Your English is very good too, sensei.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Polite 上手です compliment!",
+                    "branch_label": "Compliment back"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます。いっしょに英語で話したいです。",
+                    "kana": "ありがとうございます。いっしょにえいごではなしたいです。",
+                    "romaji": "arigatougozaimasu。isshonieigodehanashitaidesu。",
+                    "translation": "Thank you. I want to talk in English together.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Warm reply using 〜たいです!",
+                    "branch_label": "Talk together"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "先生の英語は上手くないです。",
+                    "kana": "せんせいのえいごはじょうずくないです。",
+                    "romaji": "senseinoeigohajouzukunaidesu。",
+                    "translation": "Wrong negation for 上手.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Negate 上手 as 上手ではありません."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "つぎのクラスで漢字の本が欲しいですか。",
+                    "kana": "つぎのくらすでかんじのほんがほしいですか。",
+                    "romaji": "tsuginokurasudekanjinohongahoshiidesuka。",
+                    "translation": "Do you want a kanji book for the next class?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with 〜が欲しいです / 〜は欲しくないです:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、優しい漢字の本が欲しいです。",
+                    "kana": "はい、やさしいかんじのほんがほしいです。",
+                    "romaji": "hai、yasashiikanjinohongahoshiidesu。",
+                    "translation": "Yes, I want an easy kanji book.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean 欲しい pattern using 優しい (easy)!",
+                    "branch_label": "Want book"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、新しい辞書が欲しいです。本はあります。",
+                    "kana": "いいえ、あたらしいじしょがほしいです。ほんはあります。",
+                    "romaji": "iie、atarashiijishogahoshiidesu。honhaarimasu。",
+                    "translation": "No, I want a new dictionary. I have a book.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Natural redirect with が欲しいです!",
+                    "branch_label": "Want dictionary"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、漢字の本を欲しいです。",
+                    "kana": "はい、かんじのほんをほしいです。",
+                    "romaji": "hai、kanjinohonohoshiidesu。",
+                    "translation": "Uses を with 欲しい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "欲しい takes が: 漢字の本が欲しいです."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "分かりました。明日のクラスも楽しみですね。",
+                    "kana": "わかりました。あしたのくらすもらくしみですね。",
+                    "romaji": "wakarimashita。ashitanokurasumorakushimidesune。",
+                    "translation": "Understood. Tomorrow's class will be fun too."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank sensei and close politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ありがとうございます！明日も勉強したいです。",
+                    "kana": "はい、ありがとうございます！あしたもべんきょうしたいです。",
+                    "romaji": "hai、arigatougozaimasu！ashitamobenkyoushitaidesu。",
+                    "translation": "Yes, thank you! I want to study tomorrow too.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Warm, motivated closing!",
+                    "branch_label": "Eager close"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございました。また明日、クラスで会います。",
+                    "kana": "ありがとうございました。またあした、くらすであいます。",
+                    "romaji": "arigatougozaimashita。mataashita、kurasudeaimasu。",
+                    "translation": "Thank you very much. I'll see you in class tomorrow.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean polite wrap-up.",
+                    "branch_label": "Polite close"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、先生も日本語が上手ですね。",
+                    "kana": "はい、せんせいもにほんごがじょうずですね。",
+                    "romaji": "hai、senseimonihongogajouzudesune。",
+                    "translation": "Awkward to compliment a Japanese teacher like that.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Just thank sensei for the chat and tomorrow's class."
                   }
                 ]
               },
@@ -833,33 +2758,40 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか！いいですね。",
-                    "kana": "ああ、そうですか！いいですね。",
-                    "romaji": "aa、soudesuka！iidesune。",
-                    "translation": "Oh, I see! Nice."
+                    "text": "とてもいい気持ちですね！明日会いましょう。",
+                    "kana": "とてもいいきもちですね！あしたあいましょう。",
+                    "romaji": "totemoiikimochidesune！ashitaaimashou。",
+                    "translation": "That's a great attitude! See you tomorrow."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "さようなら。",
+                    "kana": "さようなら。",
+                    "romaji": "sayounara。",
+                    "translation": "Goodbye."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You kept が with 分かる・上手・下手!"
+                "end_summary": "You discussed language skills, kanji, singing, and study goals with Tanaka-sensei!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "はい、また明日。元気でね。",
+                    "kana": "はい、またあした。げんきでね。",
+                    "romaji": "hai、mataashita。genkidene。",
+                    "translation": "Yes, see you tomorrow. Take care."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Natural, modest skill conversation!"
+                "end_summary": "Clean polite student-teacher dialogue strictly within Nodes 01-49!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Tom asks how well you understand Japanese and kanji.",
+          "grammar_explanation": "You text Tanaka-sensei about your Japanese, kanji, singing, and study goals — staying focused on ability and comprehension.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -872,7 +2804,7 @@
     {
       "lesson_id": "LES-N5-50-L5",
       "lesson_number": 5,
-      "title": "Shopping Wishes",
+      "title": "Weekend Shopping Wish List",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -881,154 +2813,626 @@
         {
           "screen_id": "SCR-N5-50-L5-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Shopping Wishes",
+          "prompt": "Weekend Shopping Wish List",
           "conversation_chat": {
             "chat_id": "CHAT-N5-50-05",
-            "topic": "Shopping Wishes",
-            "scenario": "Emma asks what you want to buy this weekend.",
+            "topic": "Weekend Shopping Wish List",
+            "scenario": "Your roommate Emma texts you about what each of you wants to buy and do during a weekend shopping trip.",
             "partner_name": "Emma",
             "partner_avatar": "E",
-            "partner_role": "Friend",
+            "partner_role": "Roommate",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "週末、買い物をしたいですか。",
-                    "kana": "しゅうまつ、かいものをしたいですか。",
-                    "romaji": "shuumatsu、kaimonooshitaidesuka。",
-                    "translation": "Do you want to go shopping this weekend?"
+                    "text": "スミスさん、こんにちは！今週末、何をしたいですか。",
+                    "kana": "すみすさん、こんにちは！こんしゅうまつ、なにをしたいですか。",
+                    "romaji": "sumisusan、konnichiha！konshuumatsu、nanioshitaidesuka。",
+                    "translation": "Hi, Smith! What do you want to do this weekend?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "私は買い物をしたいです。",
+                    "kana": "わたしはかいものをしたいです。",
+                    "romaji": "watashihakaimonooshitaidesu。",
+                    "translation": "I want to go shopping."
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — say what you want to buy (or say you don't want to buy anything):",
+                "prompt": "Agree that you want to go shopping too (〜たいです):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、新しい本を買いたいです。",
-                    "kana": "はい、あたらしいほんをかいたいです。",
-                    "romaji": "hai、atarashiihonokaitaidesu。",
-                    "translation": "Yes, I want to buy a new book.",
+                    "text": "私も買い物をしたいです！どこへ行きたいですか。",
+                    "kana": "わたしもかいものをしたいです！どこへいきたいですか。",
+                    "romaji": "watashimokaimonooshitaidesu！dokoheikitaidesuka。",
+                    "translation": "I want to shop too! Where do you want to go?",
                     "quality": "correct",
-                    "next_turn_id": "t2_buy",
-                    "feedback": "Clean combo of い-adj + 〜たいです.",
-                    "branch_label": "Buy book"
+                    "next_turn_id": "t2",
+                    "feedback": "Clean も + 買い物をしたいです!",
+                    "branch_label": "Shop too"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、何も買いたくないです。",
-                    "kana": "いいえ、なにもかいたくないです。",
-                    "romaji": "iie、nanimokaitakunaidesu。",
-                    "translation": "No, I don't want to buy anything.",
-                    "quality": "correct",
-                    "next_turn_id": "t2_no",
-                    "feedback": "〜たい conjugates like an い-adjective: 〜たくないです!",
-                    "branch_label": "〜たくないです"
+                    "text": "私も買い物をするたいです！",
+                    "kana": "わたしもかいものをするたいです！",
+                    "romaji": "watashimokaimonoosurutaidesu！",
+                    "translation": "Wrong stem before たい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop ます from します → したいです."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、買い物したいではありません。",
-                    "kana": "はい、かいものしたいではありません。",
-                    "romaji": "hai、kaimonoshitaidehaarimasen。",
-                    "translation": "Broken negation.",
+                    "text": "私も買い物をしたかったです。",
+                    "kana": "わたしもかいものをしたかったです。",
+                    "romaji": "watashimokaimonooshitakattadesu。",
+                    "translation": "Past tense instead of upcoming weekend.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 〜たいです (affirmative) or 〜たくないです (negative)."
+                    "feedback": "Use non-past したいです for weekend plans."
                   }
                 ]
               },
-              "t2_buy": {
+              "t2": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "どんな飲み物が欲しいですか。",
-                    "kana": "どんなのみものがほしいですか。",
-                    "romaji": "donnanomimonogahoshiidesuka。",
-                    "translation": "What kind of drink do you want?"
+                    "text": "駅前のデパートはどうですか。とても大きいですね。便利ですね。",
+                    "kana": "えきまえのでぱーとはどうですか。とてもおおきいですね。べんりですね。",
+                    "romaji": "ekimaenodepaーtohadoudesuka。totemoookiidesune。benridesune。",
+                    "translation": "How about the department store in front of the station? It's big and convenient."
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer coffee or juice with が欲しいです:",
+                "prompt": "Respond about going to the department store:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "コーヒーが欲しいです。",
-                    "kana": "こーひーがほしいです。",
-                    "romaji": "koーhiーgahoshiidesu。",
-                    "translation": "I want coffee.",
+                    "text": "いいですね！とても便利なデパートです。",
+                    "kana": "いいですね！とてもべんりなでぱーとです。",
+                    "romaji": "iidesune！totemobenrinadepaーtodesu。",
+                    "translation": "Sounds good! It's a very convenient department store.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact が欲しいです pattern.",
-                    "branch_label": "Coffee"
+                    "next_turn_id": "t3_dept",
+                    "feedback": "Clean 便利な + noun!",
+                    "branch_label": "Dept store"
                   },
                   {
                     "id": "o2",
-                    "text": "冷たいジュースが欲しいです。",
-                    "kana": "つめたいじゅーすがほしいです。",
-                    "romaji": "tsumetaijuーsugahoshiidesu。",
-                    "translation": "I want cold juice.",
+                    "text": "土曜日のデパートはとても賑やかです。スーパーもいいですか。",
+                    "kana": "どようびのでぱーとはとてもにぎやかです。すーぱーもいいですか。",
+                    "romaji": "doyoubinodepaーtohatotemonigiyakadesu。suーpaーmoiidesuka。",
+                    "translation": "The dept store is very lively on Saturday. Is the supermarket good too?",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural noun modification + が欲しい.",
-                    "branch_label": "With adj"
+                    "next_turn_id": "t3_super",
+                    "feedback": "Natural use of 賑やかです and alternative suggestion.",
+                    "branch_label": "Supermarket too"
                   },
                   {
                     "id": "o3",
-                    "text": "コーヒーを欲しいです。",
-                    "kana": "こーひーをほしいです。",
-                    "romaji": "koーhiーohoshiidesu。",
-                    "translation": "Uses を instead of が.",
+                    "text": "いいえ、デパートは便利くないです。",
+                    "kana": "いいえ、でぱーとはべんりくないです。",
+                    "romaji": "iie、depaーtohabenrikunaidesu。",
+                    "translation": "Wrong negation of 便利.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Always pair 欲しい with が."
+                    "feedback": "便利 is a な-adjective: say 便利ではありません."
                   }
                 ]
               },
-              "t2_no": {
+              "t3_dept": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "旅行はどうですか。行きたいですか。",
-                    "kana": "りょこうはどうですか。いきたいですか。",
-                    "romaji": "ryokouhadoudesuka。ikitaidesuka。",
-                    "translation": "What about a trip? Do you want to go?"
+                    "text": "はい！今、いちばん何が欲しいですか。",
+                    "kana": "はい！いま、いちばんなにがほしいですか。",
+                    "romaji": "hai！ima、ichibannanigahoshiidesuka。",
+                    "translation": "Yes! What do you want most right now?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say yes, you want to go to Okinawa or Kyoto:",
+                "prompt": "Name an item you want using 〜が欲しいです:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、沖縄へ行きたいです。",
-                    "kana": "はい、おきなわへいきたいです。",
-                    "romaji": "hai、okinawaheikitaidesu。",
-                    "translation": "Yes, I want to go to Okinawa.",
+                    "text": "新しいコートが欲しいです。冬は寒いです。",
+                    "kana": "あたらしいこーとがほしいです。ふゆはさむいです。",
+                    "romaji": "atarashiikoーtogahoshiidesu。fuyuhasamuidesu。",
+                    "translation": "I want a new coat. Winter is cold.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean travel desire.",
-                    "branch_label": "Okinawa"
+                    "next_turn_id": "t4_coat",
+                    "feedback": "Clean が欲しいです + natural reason!",
+                    "branch_label": "Want coat"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、静かな町へ行きたいです。",
-                    "kana": "はい、しずかなまちへいきたいです。",
-                    "romaji": "hai、shizukanamachiheikitaidesu。",
-                    "translation": "Yes, I want to go to a quiet town.",
+                    "text": "新しいバッグが欲しいです。大きいバッグがいいです。",
+                    "kana": "あたらしいばっぐがほしいです。おおきいばっぐがいいです。",
+                    "romaji": "atarashiibaggugahoshiidesu。ookiibaggugaiidesu。",
+                    "translation": "I want a new bag. A big bag is good.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Combines 静かな町 and 行きたいです.",
-                    "branch_label": "な-adj + wish"
+                    "next_turn_id": "t4_coat",
+                    "feedback": "Clean が欲しいです + い-adjective!",
+                    "branch_label": "Want bag"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、静か町へ行きたいです。",
-                    "kana": "はい、しずかまちへいきたいです。",
-                    "romaji": "hai、shizukamachiheikitaidesu。",
-                    "translation": "Missing な.",
+                    "text": "新しいコートを欲しいです。",
+                    "kana": "あたらしいこーとをほしいです。",
+                    "romaji": "atarashiikoーtoohoshiidesu。",
+                    "translation": "Uses を with 欲しい.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Insert な: 静かな町."
+                    "feedback": "欲しい takes が, never を."
+                  }
+                ]
+              },
+              "t3_super": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！スーパーで何が欲しいですか。",
+                    "kana": "いいですね！すーぱーでなにがほしいですか。",
+                    "romaji": "iidesune！suーpaーdenanigahoshiidesuka。",
+                    "translation": "Sounds good! What do you want at the supermarket?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say what food or drink you want to buy:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "美味しい果物と飲み物が欲しいです。",
+                    "kana": "おいしいくだものとのみものがほしいです。",
+                    "romaji": "oishiikudamonotonomimonogahoshiidesu。",
+                    "translation": "I want delicious fruit and drinks.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_food",
+                    "feedback": "Clean が欲しいです with と!",
+                    "branch_label": "Fruit & drinks"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "野菜と魚が欲しいです。カレーも食べたいです。",
+                    "kana": "やさいとさかながほしいです。かれーもたべたいです。",
+                    "romaji": "yasaitosakanagahoshiidesu。kareーmotabetaidesu。",
+                    "translation": "I want vegetables and fish. I want to eat curry too.",
+                    "quality": "correct",
+                    "next_turn_id": "t4_food",
+                    "feedback": "Great pair of 欲しい and 〜たい!",
+                    "branch_label": "Curry plan"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "美味しい果物を欲しいです。",
+                    "kana": "おいしいくだものをほしいです。",
+                    "romaji": "oishiikudamonoohoshiidesu。",
+                    "translation": "Uses を with 欲しい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "欲しい takes が, never を."
+                  }
+                ]
+              },
+              "t4_coat": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！どんな物がいいですか。",
+                    "kana": "いいですね！どんなものがいいですか。",
+                    "romaji": "iidesune！donnamonogaiidesuka。",
+                    "translation": "Nice! What kind is good?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe what you want (long/pretty/cheap):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "長いきれいなコートが欲しいです。安いコートがいいです。",
+                    "kana": "ながいきれいなこーとがほしいです。やすいこーとがいいです。",
+                    "romaji": "nagaikireinakoーtogahoshiidesu。yasuikoーtogaiidesu。",
+                    "translation": "I want a long, pretty coat. A cheap coat is good.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean adjectives modifying コート + が欲しいです!",
+                    "branch_label": "Long & cheap"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "長いときれいのコートが欲しいです。",
+                    "kana": "ながいときれいのこーとがほしいです。",
+                    "romaji": "nagaitokireinokoーtogahoshiidesu。",
+                    "translation": "Wrong noun modifier.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use きれいな (not きれいの) before a noun."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "高いコートは欲しいではありません。",
+                    "kana": "たかいこーとはほしいではありません。",
+                    "romaji": "takaikoーtohahoshiidehaarimasen。",
+                    "translation": "Wrong negation of 欲しい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "欲しい is an い-adjective! Negate as 欲しくないです."
+                  }
+                ]
+              },
+              "t4_food": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私もジュースが欲しいです！肉や魚も買いたいですか。",
+                    "kana": "わたしもじゅーすがほしいです！にくやさかなもかいたいですか。",
+                    "romaji": "watashimojuーsugahoshiidesu！nikuyasakanamokaitaidesuka。",
+                    "translation": "I want juice too! Do you also want to buy meat or fish?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reply about meat/fish using 〜たいです / 〜たくないです:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、美味しい魚を買いたいです。",
+                    "kana": "はい、おいしいさかなをかいたいです。",
+                    "romaji": "hai、oishiisakanaokaitaidesu。",
+                    "translation": "Yes, I want to buy delicious fish.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clean 買いたいです!",
+                    "branch_label": "Buy fish"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、肉は買いたくないです。野菜だけ買いたいです。",
+                    "kana": "いいえ、にくはかいたくないです。やさいだけかいたいです。",
+                    "romaji": "iie、nikuhakaitakunaidesu。yasaidakekaitaidesu。",
+                    "translation": "No, I don't want to buy meat. I only want to buy vegetables.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Exact negative 買いたくないです + だけ!",
+                    "branch_label": "Only veg"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、肉は買うたくないです。",
+                    "kana": "いいえ、にくはかうたくないです。",
+                    "romaji": "iie、nikuhakautakunaidesu。",
+                    "translation": "Wrong stem before たくない.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop ます: 買います → 買いたくないです."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私も新しいスマホが欲しいです。",
+                    "kana": "わたしもあたらしいすまほがほしいです。",
+                    "romaji": "watashimoatarashiisumahogahoshiidesu。",
+                    "translation": "I want a new phone too."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "React to Emma's wish (price: expensive / cheap):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "スマホは高いですね！でも、とても便利です。",
+                    "kana": "すまほはたかいですね！でも、とてもべんりです。",
+                    "romaji": "sumahohatakaidesune！demo、totemobenridesu。",
+                    "translation": "Phones are expensive! But they're very convenient.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Great pair: い-adj 高い + な-adj 便利!",
+                    "branch_label": "Expensive & useful"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "スマホは安いではありませんが、便利ですね。",
+                    "kana": "すまほはやすいではありませんが、べんりですね。",
+                    "romaji": "sumahohayasuidehaarimasenga、benridesune。",
+                    "translation": "Wrong negation of 安い.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Negate い-adjectives with 〜くないです: 安くないです."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "私も新しいスマホを欲しいです。",
+                    "kana": "わたしもあたらしいすまほをほしいです。",
+                    "romaji": "watashimoatarashiisumahoohoshiidesu。",
+                    "translation": "Uses を with 欲しい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use が with 欲しい: スマホが欲しいです."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "靴も欲しいですか。今、デパートで安いですか。",
+                    "kana": "くつもほしいですか。いま、でぱーとでやすいですか。",
+                    "romaji": "kutsumohoshiidesuka。ima、depaーtodeyasuidesuka。",
+                    "translation": "Do you want shoes too? Are they cheap at the department store?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer about shoes using 欲しい / 欲しくない:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、靴は欲しくないです。先月買いました。",
+                    "kana": "いいえ、くつはほしくないです。せんげつかいました。",
+                    "romaji": "iie、kutsuhahoshikunaidesu。sengetsukaimashita。",
+                    "translation": "No, I don't want shoes. I bought some last month.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean negative 欲しくないです + past 買いました!",
+                    "branch_label": "Already bought"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、少し欲しいです。小さい靴は嫌いです。",
+                    "kana": "はい、すこしほしいです。ちいさいくつはきらいです。",
+                    "romaji": "hai、sukoshihoshiidesu。chiisaikutsuhakiraidesu。",
+                    "translation": "Yes, I want some a bit. I dislike small shoes.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean 欲しいです + が嫌いです!",
+                    "branch_label": "Want right size"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、靴は欲しではありません。",
+                    "kana": "いいえ、くつはほしではありません。",
+                    "romaji": "iie、kutsuhahoshidehaarimasen。",
+                    "translation": "Wrong negation of 欲しい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Negate as 欲しくないです."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "買い物のあと、何をしたいですか。",
+                    "kana": "かいもののあと、なにをしたいですか。",
+                    "romaji": "kaimononoato、nanioshitaidesuka。",
+                    "translation": "After shopping, what do you want to do?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest a post-shopping activity (cafe / movie):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "静かなカフェでコーヒーを飲みたいです。",
+                    "kana": "しずかなかふぇでこーひーをのみたいです。",
+                    "romaji": "shizukanakafuedekoーhiーonomitaidesu。",
+                    "translation": "I want to drink coffee at a quiet cafe.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_cafe",
+                    "feedback": "Clean 静かなカフェ + 飲みたいです!",
+                    "branch_label": "Quiet cafe"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "映画を見たいです！私は映画が大好きです。",
+                    "kana": "えいがをみたいです！わたしはえいががだいすきです。",
+                    "romaji": "eigaomitaidesu！watashihaeigagadaisukidesu。",
+                    "translation": "I want to watch a movie! I love movies.",
+                    "quality": "correct",
+                    "next_turn_id": "t8_movie",
+                    "feedback": "Natural pairing of 見たいです + が大好きです!",
+                    "branch_label": "Movie"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "静かカフェでコーヒーを飲みますたいです。",
+                    "kana": "しずかかふぇでこーひーをのみますたいです。",
+                    "romaji": "shizukakafuedekoーhiーonomimasutaidesu。",
+                    "translation": "Missing な + leaves ます.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say 静かなカフェで飲みたいです."
+                  }
+                ]
+              },
+              "t8_cafe": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "静かなカフェ、いいですね！有名なカフェが駅の近くにありますよ。",
+                    "kana": "しずかなかふぇ、いいですね！ゆうめいなかふぇがえきのちかくにありますよ。",
+                    "romaji": "shizukanakafue、iidesune！yuumeinakafuegaekinochikakuniarimasuyo。",
+                    "translation": "A quiet cafe sounds nice! There's a famous cafe near the station."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask about the cafe:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "本当ですか！そのカフェのケーキは美味しいですか。",
+                    "kana": "ほんとうですか！そのかふぇのけーきはおいしいですか。",
+                    "romaji": "hontoudesuka！sonokafuenokeーkihaoishiidesuka。",
+                    "translation": "Really? Is that cafe's cake delicious?",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Natural question with 本当ですか!",
+                    "branch_label": "Ask about cake"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "そのカフェは静かではありませんでしたか。",
+                    "kana": "そのかふぇはしずかではありませんでしたか。",
+                    "romaji": "sonokafuehashizukadehaarimasendeshitaka。",
+                    "translation": "Past tense doesn't fit current info.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep it non-past: 静かですか / 美味しいですか."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "有名カフェへ行きたいです。",
+                    "kana": "ゆうめいかふぇへいきたいです。",
+                    "romaji": "yuumeikafueheikitaidesu。",
+                    "translation": "Missing な after 有名.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "有名 is a な-adjective: say 有名なカフェ."
+                  }
+                ]
+              },
+              "t8_movie": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私も映画が好きです！どんな映画を見たいですか。",
+                    "kana": "わたしもえいががすきです！どんなえいがをみたいですか。",
+                    "romaji": "watashimoeigagasukidesu！donnaeigaomitaidesuka。",
+                    "translation": "I like movies too! What kind of movie do you want to watch?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Share what kind of movie you want to watch:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "楽しい日本の映画を見たいです。",
+                    "kana": "たのしいにほんのえいがをみたいです。",
+                    "romaji": "tanoshiinihonnoeigaomitaidesu。",
+                    "translation": "I want to watch a fun Japanese movie.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean い-adj modifier + 見たいです!",
+                    "branch_label": "Fun movie"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "日本の映画は分かりませんですが、見たいです。",
+                    "kana": "にほんのえいがはわかりませんですが、みたいです。",
+                    "romaji": "nihonnoeigahawakarimasendesuga、mitaidesu。",
+                    "translation": "Wrong connector ませんです.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never attach です to 〜ません! Say 分かりませんが."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "長い映画を見たくないではありません。",
+                    "kana": "ながいえいがをみたくないではありません。",
+                    "romaji": "nagaieigaomitakunaidehaarimasen。",
+                    "translation": "Double negation error.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Just say 見たくないです."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "土曜日の何時に行きたいですか。午前十時はどうですか。",
+                    "kana": "どようびのなんじにいきたいですか。ごぜんじゅうじはどうですか。",
+                    "romaji": "doyoubinonanjiniikitaidesuka。gozenjuujihadoudesuka。",
+                    "translation": "What time Saturday do you want to go? How about 10 AM?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Saturday 10 AM or suggest afternoon:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、午前十時がいいです。駅の前が便利です。",
+                    "kana": "はい、ごぜんじゅうじがいいです。えきのまえがべんりです。",
+                    "romaji": "hai、gozenjuujigaiidesu。ekinomaegabenridesu。",
+                    "translation": "Yes, 10 AM is good. In front of the station is convenient.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean time + 便利です!",
+                    "branch_label": "10 AM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午後の二時はどうですか。午前は少し忙しいです。",
+                    "kana": "ごごのにじはどうですか。ごぜんはすこしいそがしいです。",
+                    "romaji": "gogononijihadoudesuka。gozenhasukoshiisogashiidesu。",
+                    "translation": "How about 2 PM? I'm a little busy in the morning.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Natural counter-proposal with 忙しいです!",
+                    "branch_label": "2 PM"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、午前十時がいいではないです。",
+                    "kana": "はい、ごぜんじゅうじがいいではないです。",
+                    "romaji": "hai、gozenjuujigaiidehanaidesu。",
+                    "translation": "Wrong negation of いい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "いい negates irregularly as よくないです."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "分かりました！土曜日はいい天気ですね。",
+                    "kana": "わかりました！どようびはいいてんきですね。",
+                    "romaji": "wakarimashita！doyoubihaiitenkidesune。",
+                    "translation": "Got it! Saturday will have good weather."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give a final warm closing to Emma:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、楽しみです！ありがとうございます。",
+                    "kana": "はい、らくしみです！ありがとうございます。",
+                    "romaji": "hai、rakushimidesu！arigatougozaimasu。",
+                    "translation": "Yes, I'm excited! Thank you.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Natural, friendly close!",
+                    "branch_label": "Warm close"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、また土曜日に会いたいです！",
+                    "kana": "はい、またどようびにあいたいです！",
+                    "romaji": "hai、matadoyoubiniaitaidesu！",
+                    "translation": "Yes, I look forward to seeing you Saturday!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Polite friendly wrap-up!",
+                    "branch_label": "Saturday close"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、土曜日に行きませんでした。",
+                    "kana": "いいえ、どようびにいきませんでした。",
+                    "romaji": "iie、doyoubiniikimasendeshita。",
+                    "translation": "Past negative contradicts the plan.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You just agreed to go on Saturday!"
                   }
                 ]
               },
@@ -1036,33 +3440,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、いいですね！",
-                    "kana": "ああ、いいですね！",
-                    "romaji": "aa、iidesune！",
-                    "translation": "Oh, sounds great!"
+                    "text": "土曜日の駅の前で！またね。",
+                    "kana": "どようびのえきのまえで！またね。",
+                    "romaji": "doyoubinoekinomaede！matane。",
+                    "translation": "At the station Saturday! See you."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You nailed 〜たい/〜たくない and が欲しいです!"
+                "end_summary": "You built a weekend shopping wish list using 欲しい, 〜たい, and な-adjectives!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "私も楽しみです！また土曜日。",
+                    "kana": "わたしもらくしみです！またどようび。",
+                    "romaji": "watashimorakushimidesu！matadoyoubi。",
+                    "translation": "I'm excited too! See you Saturday."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Batch 10 complete — hobbies, wishes & な-adjectives mastered!"
+                "end_summary": "Smooth shopping-plan chat strictly within Nodes 01-49!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Emma asks what you want to buy this weekend.",
+          "grammar_explanation": "Your roommate Emma texts you about what each of you wants to buy and do during a weekend shopping trip.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {

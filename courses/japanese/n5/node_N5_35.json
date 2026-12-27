@@ -27,7 +27,7 @@
     "N5-NODE-34"
   ],
   "pacing": {
-    "pedagogical_focus": "5 branching chats synthesizing Nodes 01-34: prices (百・千・万・円), native counters, classifier counters (人・枚・本・台・冊), and frequency.",
+    "pedagogical_focus": "5 extended single-topic branching chats (11 turns each) synthesizing Nodes 01-34: prices (百・千・万・円), native counters, classifier counters (人・枚・本・台・冊), duration, and frequency.",
     "estimated_completion_minutes": 20,
     "base_xp_reward": 200,
     "mastery_threshold_reps": 15,
@@ -43,8 +43,8 @@
     "rule_id": "GR-N5-35",
     "name": "Conversation Lab: Shopping, Quantities & Frequency",
     "syntax_pattern": "[N] は いくらですか / [N] を [Num+Counter] ください / [Period] に [N] 回",
-    "explanation": "Zero new vocabulary or kanji. 5 branching chats strictly limited to Nodes 01-34.",
-    "particle_mechanics": "Keeps bare duration (no に) distinct from frequency ([Period] に [N] 回) and checks counter selection."
+    "explanation": "Zero new vocabulary or kanji. 5 extended 11-turn branching chats strictly limited to Nodes 01-34.",
+    "particle_mechanics": "Keeps bare duration (no に) distinct from frequency ([Period] に [N] 回) and reinforces classifier selection."
   },
   "core_vocabulary": [],
   "unlocked_kanji_variants": [],
@@ -60,7 +60,7 @@
     {
       "lesson_id": "LES-N5-35-L1",
       "lesson_number": 1,
-      "title": "At the Bakery",
+      "title": "At the Bakery & Cafe",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -69,11 +69,11 @@
         {
           "screen_id": "SCR-N5-35-L1-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "At the Bakery",
+          "prompt": "At the Bakery & Cafe",
           "conversation_chat": {
             "chat_id": "CHAT-N5-35-01",
-            "topic": "At the Bakery",
-            "scenario": "You're ordering bread and coffee with the shop clerk.",
+            "topic": "At the Bakery & Cafe",
+            "scenario": "You are ordering bread, sandwiches, and drinks at the bakery counter and checking out.",
             "partner_name": "Shop Clerk",
             "partner_avatar": "S",
             "partner_role": "Bakery staff",
@@ -83,14 +83,21 @@
                 "messages": [
                   {
                     "sender": "partner",
+                    "text": "いらっしゃいませ。",
+                    "kana": "いらっしゃいませ。",
+                    "romaji": "irasshaimase。",
+                    "translation": "Welcome."
+                  },
+                  {
+                    "sender": "partner",
                     "text": "パンをいくつ買いますか。",
                     "kana": "ぱんをいくつかいますか。",
                     "romaji": "panoikutsukaimasuka。",
-                    "translation": "How many pieces of bread will you buy?"
+                    "translation": "How many pieces of bread are you buying?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Order two pieces of bread politely with ください:",
+                "prompt": "Order two or three pieces of bread politely with ください:",
                 "options": [
                   {
                     "id": "o1",
@@ -99,9 +106,9 @@
                     "romaji": "panofutatsukudasai。",
                     "translation": "Two pieces of bread, please.",
                     "quality": "correct",
-                    "next_turn_id": "t2_two",
-                    "feedback": "Generic native counter 二つ + をください!",
-                    "branch_label": "Native counter"
+                    "next_turn_id": "t2a",
+                    "feedback": "Native counter 二つ + をください fits bread perfectly.",
+                    "branch_label": "Two"
                   },
                   {
                     "id": "o2",
@@ -110,34 +117,142 @@
                     "romaji": "panomittsukudasai。",
                     "translation": "Three pieces of bread, please.",
                     "quality": "correct",
-                    "next_turn_id": "t2_three",
-                    "feedback": "Exact counter 三つ + をください.",
-                    "branch_label": "Order three"
+                    "next_turn_id": "t2b",
+                    "feedback": "Native counter 三つ + をください.",
+                    "branch_label": "Three"
                   },
                   {
                     "id": "o3",
                     "text": "パンを二人ください。",
                     "kana": "ぱんをふたりください。",
                     "romaji": "panofutarikudasai。",
-                    "translation": "Uses 人 (people counter) for bread.",
+                    "translation": "Uses people counter 人 for bread.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "人 counts people! Use つ counters (一つ・二つ・三つ) for bread."
+                    "feedback": "人 only counts people; use つ counters (一つ・二つ・三つ) for bread."
                   }
                 ]
               },
-              "t2_two": {
+              "t2a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "はい、二つですね。六百円です。",
-                    "kana": "はい、ふたつですね。ろっぴゃくえんです。",
-                    "romaji": "hai、futatsudesune。roppyakuendesu。",
-                    "translation": "Yes, two. That is 600 yen."
+                    "text": "はい、パンが二つですね。六百円です。",
+                    "kana": "はい、ぱんがふたつですね。ろっぴゃくえんです。",
+                    "romaji": "hai、pangafutatsudesune。roppyakuendesu。",
+                    "translation": "Yes, two pieces of bread. That is 600 yen."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "サンドイッチはいかがですか。",
+                    "kana": "さんどいっちはいかがですか。",
+                    "romaji": "sandoicchihaikagadesuka。",
+                    "translation": "How about a sandwich?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Ask how much the coffee is too:",
+                "prompt": "Order one sandwich with ください:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、サンドイッチを一つください。",
+                    "kana": "はい、さんどいっちをひとつください。",
+                    "romaji": "hai、sandoicchiohitotsukudasai。",
+                    "translation": "Yes, one sandwich, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Generic counter 一つ works smoothly with をください.",
+                    "branch_label": "Add sandwich"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、パンだけください。",
+                    "kana": "いいえ、ぱんだけください。",
+                    "romaji": "iie、pandakekudasai。",
+                    "translation": "No, just the bread, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "だけ cleanly expresses 'only' after a noun.",
+                    "branch_label": "Only bread"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、サンドイッチを一冊ください。",
+                    "kana": "はい、さんどいっちをいっさつください。",
+                    "romaji": "hai、sandoicchioissatsukudasai。",
+                    "translation": "Uses book counter 冊 for a sandwich.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "冊 is for bound books and notebooks; use 一つ for a sandwich."
+                  }
+                ]
+              },
+              "t2b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、パンが三つですね。九百円です。",
+                    "kana": "はい、ぱんがみっつですね。きゅうひゃくえんです。",
+                    "romaji": "hai、pangamittsudesune。kyuuhyakuendesu。",
+                    "translation": "Yes, three pieces of bread. That is 900 yen."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "ケーキもいかがですか。",
+                    "kana": "けーきもいかがですか。",
+                    "romaji": "keーkimoikagadesuka。",
+                    "translation": "How about cake too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you want one cake, or politely say no thank you:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ケーキを一つください。",
+                    "kana": "はい、けーきをひとつください。",
+                    "romaji": "hai、keーkiohitotsukudasai。",
+                    "translation": "Yes, one cake, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "一つ + をください is natural for cakes.",
+                    "branch_label": "Add cake"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、ケーキはいいです。ありがとうございます。",
+                    "kana": "いいえ、けーきはいいです。ありがとうございます。",
+                    "romaji": "iie、keーkihaiidesu。arigatougozaimasu。",
+                    "translation": "No, no cake for me. Thank you.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Polite everyday way to decline an add-on at a counter.",
+                    "branch_label": "Decline politely"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、ケーキを一本ください。",
+                    "kana": "はい、けーきをいっぽんください。",
+                    "romaji": "hai、keーkioipponkudasai。",
+                    "translation": "Uses cylindrical counter 本 for cake.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "本 counts long cylindrical items like pens; use 一つ for cake."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。飲み物は買いますか。",
+                    "kana": "わかりました。のみものはかいますか。",
+                    "romaji": "wakarimashita。nomimonohakaimasuka。",
+                    "translation": "Got it. Will you buy drinks?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask how much the coffee is:",
                 "options": [
                   {
                     "id": "o1",
@@ -146,77 +261,586 @@
                     "romaji": "koーhiーhaikuradesuka。",
                     "translation": "How much is the coffee?",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact price question pattern [N] は いくらですか.",
+                    "next_turn_id": "t4",
+                    "feedback": "Exact price question pattern: [Item] は いくらですか.",
                     "branch_label": "Ask price"
                   },
                   {
                     "id": "o2",
-                    "text": "このコーヒーはいくらですか。",
-                    "kana": "このこーひーはいくらですか。",
-                    "romaji": "konokoーhiーhaikuradesuka。",
-                    "translation": "How much is this coffee?",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural counter inquiry with prenominal この.",
-                    "branch_label": "Point with この"
-                  },
-                  {
-                    "id": "o3",
                     "text": "コーヒーはいくつですか。",
                     "kana": "こーひーはいくつですか。",
                     "romaji": "koーhiーhaikutsudesuka。",
                     "translation": "Asks quantity instead of price.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "いくつ asks 'how many'; use いくら for 'how much (money)'."
-                  }
-                ]
-              },
-              "t2_three": {
-                "messages": [
-                  {
-                    "sender": "partner",
-                    "text": "はい、三つで九百円です。",
-                    "kana": "はい、みっつできゅうひゃくえんです。",
-                    "romaji": "hai、mittsudekyuuhyakuendesu。",
-                    "translation": "Yes, three is 900 yen."
-                  }
-                ],
-                "is_end": false,
-                "prompt": "Confirm the total price and thank them:",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "はい、九百円ですね。ありがとうございます。",
-                    "kana": "はい、きゅうひゃくえんですね。ありがとうございます。",
-                    "romaji": "hai、kyuuhyakuendesune。arigatougozaimasu。",
-                    "translation": "Yes, 900 yen. Thank you.",
-                    "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Natural confirmation with ね.",
-                    "branch_label": "Polite confirm"
-                  },
-                  {
-                    "id": "o2",
-                    "text": "わかりました。ありがとうございます。",
-                    "kana": "わかりました。ありがとうございます。",
-                    "romaji": "wakarimashita。arigatougozaimasu。",
-                    "translation": "Got it. Thank you.",
-                    "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean polite close.",
-                    "branch_label": "Short"
+                    "feedback": "いくつ asks 'how many'; use いくら for money/price."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、九百人です。",
-                    "kana": "はい、きゅうひゃくひとです。",
-                    "romaji": "hai、kyuuhyakuhitodesu。",
-                    "translation": "Uses 人 (people) instead of 円 (yen).",
+                    "text": "コーヒーは何人ですか。",
+                    "kana": "こーひーはなんにんですか。",
+                    "romaji": "koーhiーhanannindesuka。",
+                    "translation": "Asks how many people.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Currency is always 円 (en)."
+                    "feedback": "何人 asks for headcount; use いくら to ask the price."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "コーヒーは三百円です。冷たいコーヒーもあります。",
+                    "kana": "こーひーはさんびゃくえんです。つめたいこーひーもあります。",
+                    "romaji": "koーhiーhasanbyakuendesu。tsumetaikoーhiーmoarimasu。",
+                    "translation": "Coffee is 300 yen. We have iced coffee too."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "いくつ買いますか。",
+                    "kana": "いくつかいますか。",
+                    "romaji": "ikutsukaimasuka。",
+                    "translation": "How many will you buy?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Order two coffees, or one coffee and one juice:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "コーヒーを二つください。",
+                    "kana": "こーひーをふたつください。",
+                    "romaji": "koーhiーofutatsukudasai。",
+                    "translation": "Two coffees, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t5a",
+                    "feedback": "Clear native counter 二つ + をください.",
+                    "branch_label": "Two coffees"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "コーヒーを一つとジュースを一つください。",
+                    "kana": "こーひーをひとつとじゅーすをひとつください。",
+                    "romaji": "koーhiーohitotsutojuーsuohitotsukudasai。",
+                    "translation": "One coffee and one juice, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t5b",
+                    "feedback": "Clean exhaustive と joining two counted items.",
+                    "branch_label": "Coffee & juice"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "コーヒーを二冊ください。",
+                    "kana": "こーひーをにさつください。",
+                    "romaji": "koーhiーonisatsukudasai。",
+                    "translation": "Uses 冊 for coffee.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "冊 is for books; use つ counters here."
+                  }
+                ]
+              },
+              "t5a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、コーヒーが二つですね。六百円です。",
+                    "kana": "はい、こーひーがふたつですね。ろっぴゃくえんです。",
+                    "romaji": "hai、koーhiーgafutatsudesune。roppyakuendesu。",
+                    "translation": "Yes, two coffees. That is 600 yen."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "ミルクはいくついりますか。",
+                    "kana": "みるくはいくついりますか。",
+                    "romaji": "mirukuhaikutsuirimasuka。",
+                    "translation": "How many milks do you need?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you only need one (or two):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "一つだけください。",
+                    "kana": "ひとつだけください。",
+                    "romaji": "hitotsudakekudasai。",
+                    "translation": "Only one, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "だけ attaches directly after the counter 一つ.",
+                    "branch_label": "Only one"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "二つください。",
+                    "kana": "ふたつください。",
+                    "romaji": "futatsukudasai。",
+                    "translation": "Two, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Short, polite counter reply.",
+                    "branch_label": "Two"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "一人だけください。",
+                    "kana": "ひとりだけください。",
+                    "romaji": "hitoridakekudasai。",
+                    "translation": "Uses 人 for milk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 一つ (not 一人) for small items."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、コーヒー一つとジュース一つですね。",
+                    "kana": "はい、こーひーひとつとじゅーすひとつですね。",
+                    "romaji": "hai、koーhiーhitotsutojuーsuhitotsudesune。",
+                    "translation": "Yes, one coffee and one juice."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "ジュースは三百円です。スプーンやフォークはいりますか。",
+                    "kana": "じゅーすはさんびゃくえんです。すぷーんやふぉーくはいりますか。",
+                    "romaji": "juーsuhasanbyakuendesu。supuーnyafuoーkuhairimasuka。",
+                    "translation": "Juice is 300 yen. Do you need spoons or forks?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask for two forks (or say you don't need any):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "フォークを二本ください。",
+                    "kana": "ふぉーくをにほんください。",
+                    "romaji": "fuoーkuonihonkudasai。",
+                    "translation": "Two forks, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Long slender utensils like forks take the counter 本.",
+                    "branch_label": "Counter 本"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、だいじょうぶです。",
+                    "kana": "いいえ、だいじょうぶです。",
+                    "romaji": "iie、daijoubudesu。",
+                    "translation": "No, I'm fine.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Natural polite refusal at a shop.",
+                    "branch_label": "No need"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "フォークを二枚ください。",
+                    "kana": "ふぉーくをにまいください。",
+                    "romaji": "fuoーkuonimaikudasai。",
+                    "translation": "Uses flat counter 枚 for forks.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "枚 is for flat thin items like paper or shirts; forks use 本 or つ."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "かみぶくろは一枚二十円です。何枚買いますか。",
+                    "kana": "かみぶくろはいちまいにじゅうえんです。なんまいかいますか。",
+                    "romaji": "kamibukurohaichimainijuuendesu。nanmaikaimasuka。",
+                    "translation": "A paper bag is 20 yen each. How many sheets/bags?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask for one paper bag using the flat counter 枚:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "一枚ください。",
+                    "kana": "いちまいください。",
+                    "romaji": "ichimaikudasai。",
+                    "translation": "One bag, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Bags and paper are flat, so 一枚 is exact.",
+                    "branch_label": "Counter 枚"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一冊ください。",
+                    "kana": "いっさつください。",
+                    "romaji": "issatsukudasai。",
+                    "translation": "Uses book counter 冊.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 枚 for bags and paper, not 冊."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "一台ください。",
+                    "kana": "いちだいください。",
+                    "romaji": "ichidaikudasai。",
+                    "translation": "Uses machine counter 台.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "台 counts machines and vehicles, not bags."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、一枚ですね。ここで食べますか。家で食べますか。",
+                    "kana": "はい、いちまいですね。ここでたべますか。いえでたべますか。",
+                    "romaji": "hai、ichimaidesune。kokodetabemasuka。iedetabemasuka。",
+                    "translation": "Yes, one. Will you eat here? Or at home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell the clerk you will eat in the cafe OR take it home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "このカフェで食べます。",
+                    "kana": "このかふぇでたべます。",
+                    "romaji": "konokafuedetabemasu。",
+                    "translation": "I will eat at this cafe.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "Location of an action takes で (カフェで食べます).",
+                    "branch_label": "Eat in cafe"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "家で食べます。",
+                    "kana": "いえでたべます。",
+                    "romaji": "iedetabemasu。",
+                    "translation": "I will eat at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "Action site で + 食べます.",
+                    "branch_label": "Take home"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "このカフェに食べます。",
+                    "kana": "このかふぇにたべます。",
+                    "romaji": "konokafuenitabemasu。",
+                    "translation": "Uses に instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use で (not に) for the place where you eat."
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。つくえは三つあります。",
+                    "kana": "わかりました。つくえはみっつあります。",
+                    "romaji": "wakarimashita。tsukuehamittsuarimasu。",
+                    "translation": "Got it. There are three tables."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "おいくつですか。お一人ですか。",
+                    "kana": "おいくつですか。おひとりですか。",
+                    "romaji": "oikutsudesuka。ohitoridesuka。",
+                    "translation": "How many people? Just one?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm one person (or two people):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、一人です。",
+                    "kana": "はい、ひとりです。",
+                    "romaji": "hai、hitoridesu。",
+                    "translation": "Yes, just one person.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "一人 (hitori) is the irregular reading for 1 person.",
+                    "branch_label": "One person"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、二人です。",
+                    "kana": "いいえ、ふたりです。",
+                    "romaji": "iie、futaridesu。",
+                    "translation": "No, two people.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "二人 (futari) is the irregular reading for 2 people.",
+                    "branch_label": "Two people"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、一つです。",
+                    "kana": "はい、ひとつです。",
+                    "romaji": "hai、hitotsudesu。",
+                    "translation": "Uses object counter つ for a person.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always count people with 人, never つ."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。家までどのくらいかかりますか。",
+                    "kana": "わかりました。いえまでどのくらいかかりますか。",
+                    "romaji": "wakarimashita。iemadedonokuraikakarimasuka。",
+                    "translation": "Got it. How long does it take to your home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say it takes ten or twenty minutes (no に after duration!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "十分かかります。",
+                    "kana": "じゅっぷんかかります。",
+                    "romaji": "juppunkakarimasu。",
+                    "translation": "It takes 10 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Bare duration takes zero に before かかります.",
+                    "branch_label": "10 min"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "二十分かかります。",
+                    "kana": "にじゅっぷんかかります。",
+                    "romaji": "nijuppunkakarimasu。",
+                    "translation": "It takes 20 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean duration expression with no に.",
+                    "branch_label": "20 min"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "十分に歩きます。",
+                    "kana": "じゅっぷんにあるきます。",
+                    "romaji": "juppunniarukimasu。",
+                    "translation": "Adds に after duration.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never add に after a duration like 十分 or 二十分."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "おかいけいは千五百円です。",
+                    "kana": "おかいけいはせんごひゃくえんです。",
+                    "romaji": "okaikeihasengohyakuendesu。",
+                    "translation": "Your total is 1,500 yen."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm the price of 1,500 yen accurately:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、千五百円ですね。",
+                    "kana": "はい、せんごひゃくえんですね。",
+                    "romaji": "hai、sengohyakuendesune。",
+                    "translation": "Yes, 1,500 yen, right?",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Accurate 百/千 number reading with confirmation ね.",
+                    "branch_label": "1,500 yen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、百五十円ですね。",
+                    "kana": "はい、ひゃくごじゅうえんですね。",
+                    "romaji": "hai、hyakugojuuendesune。",
+                    "translation": "Says 150 yen instead of 1,500.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "千 is 1,000 and 百 is 100 — 千五百円 is 1,500 yen."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、一万五千円ですね。",
+                    "kana": "はい、いちまんごせんえんですね。",
+                    "romaji": "hai、ichimangosenendesune。",
+                    "translation": "Says 15,000 yen.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "万 is 10,000; 1,500 yen is 千五百円."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "この店は毎日午前八時から午後七時までです。",
+                    "kana": "このみせはまいにちごぜんはちじからごごしちじまでです。",
+                    "romaji": "konomisehamainichigozenhachijikaragogoshichijimadedesu。",
+                    "translation": "This shop is open every day from 8:00 AM to 7:00 PM."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "一週間に何回パンを買いますか。",
+                    "kana": "いっしゅうかんになんかいぱんをかいますか。",
+                    "romaji": "isshuukanninankaipanokaimasuka。",
+                    "translation": "How many times a week do you buy bread?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer how often you buy bread:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "一週間に二回買います。",
+                    "kana": "いっしゅうかんににかいかいます。",
+                    "romaji": "isshuukanninikaikaimasu。",
+                    "translation": "I buy bread twice a week.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Exact frequency pattern: [Period] に [N] 回.",
+                    "branch_label": "Twice a week"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一週間に四回買います。",
+                    "kana": "いっしゅうかんによんかいかいます。",
+                    "romaji": "isshuukanniyonkaikaimasu。",
+                    "translation": "I buy bread four times a week.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "Clean frequency pattern with に.",
+                    "branch_label": "Four times"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "一週間二回で買います。",
+                    "kana": "いっしゅうかんにかいでかいます。",
+                    "romaji": "isshuukannikaidekaimasu。",
+                    "translation": "Missing に and wrong で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use [Period] に [N] 回 before the verb."
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます。また来てください。",
+                    "kana": "ありがとうございます。またきてください。",
+                    "romaji": "arigatougozaimasu。matakitekudasai。",
+                    "translation": "Thank you. Please come again."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "おねがいします、二千円です。おつりは五百円です。",
+                    "kana": "おねがいします、にせんえんです。おつりはごひゃくえんです。",
+                    "romaji": "onegaishimasu、nisenendesu。otsurihagohyakuendesu。",
+                    "translation": "Here is your change: 500 yen from 2,000 yen."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank the clerk for your order and change:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ありがとうございます。五百円ですね。",
+                    "kana": "ありがとうございます。ごひゃくえんですね。",
+                    "romaji": "arigatougozaimasu。gohyakuendesune。",
+                    "translation": "Thank you. 500 yen, got it.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Polite confirmation of the 500-yen change.",
+                    "branch_label": "Confirm change"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます。また来ます。",
+                    "kana": "ありがとうございます。またきます。",
+                    "romaji": "arigatougozaimasu。matakimasu。",
+                    "translation": "Thank you. I'll come again.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Natural everyday closing to a shop clerk.",
+                    "branch_label": "Friendly close"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ありがとうございます。五百人ですね。",
+                    "kana": "ありがとうございます。ごひゃくひとですね。",
+                    "romaji": "arigatougozaimasu。gohyakuhitodesune。",
+                    "translation": "Uses 人 instead of 円.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Currency always uses 円 (en), never 人."
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "たくさんありがとうございます！おつりは五百円です。",
+                    "kana": "たくさんありがとうございます！おつりはごひゃくえんです。",
+                    "romaji": "takusanarigatougozaimasu！otsurihagohyakuendesu。",
+                    "translation": "Thank you for coming so often! Your change is 500 yen."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank the clerk warmly to wrap up:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ありがとうございます。いいお店ですね。",
+                    "kana": "はい、ありがとうございます。いいおみせですね。",
+                    "romaji": "hai、arigatougozaimasu。iiomisedesune。",
+                    "translation": "Yes, thank you. Nice shop!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Warm, polite closing phrase.",
+                    "branch_label": "Compliment shop"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます。さようなら。",
+                    "kana": "ありがとうございます。さようなら。",
+                    "romaji": "arigatougozaimasu。sayounara。",
+                    "translation": "Thank you. Goodbye.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Simple, respectful checkout goodbye.",
+                    "branch_label": "Polite bye"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、五百円をください。",
+                    "kana": "はい、ごひゃくえんをください。",
+                    "romaji": "hai、gohyakuenokudasai。",
+                    "translation": "Asks the clerk to give 500 yen oddly.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "The clerk is already giving your change — just thank them politely!"
                   }
                 ]
               },
@@ -224,33 +848,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "コーヒーは三百円です。ありがとうございます！",
-                    "kana": "こーひーはさんびゃくえんです。ありがとうございます！",
-                    "romaji": "koーhiーhasanbyakuendesu。arigatougozaimasu！",
-                    "translation": "Coffee is 300 yen. Thank you!"
+                    "text": "ありがとうございます！ゆっくりどうぞ。",
+                    "kana": "ありがとうございます！ゆっくりどうぞ。",
+                    "romaji": "arigatougozaimasu！yukkuridouzo。",
+                    "translation": "Thank you! Please enjoy."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You ordered cleanly with native counters and いくら/円!"
+                "end_summary": "Smooth bakery checkout — you handled native counters, 枚/本, いくら/円, and frequency!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thank you!"
+                    "text": "いつもありがとうございます！またどうぞ。",
+                    "kana": "いつもありがとうございます！またどうぞ。",
+                    "romaji": "itsumoarigatougozaimasu！matadouzo。",
+                    "translation": "Thank you as always! See you next time."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Smooth bakery checkout!"
+                "end_summary": "Regular customer status unlocked — counters, prices, and frequency mastered!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "You're ordering bread and coffee with the shop clerk.",
+          "grammar_explanation": "You are ordering bread, sandwiches, and drinks at the bakery counter and checking out.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -263,7 +887,7 @@
     {
       "lesson_id": "LES-N5-35-L2",
       "lesson_number": 2,
-      "title": "How Many People?",
+      "title": "Restaurant Group Reservation",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -272,18 +896,79 @@
         {
           "screen_id": "SCR-N5-35-L2-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "How Many People?",
+          "prompt": "Restaurant Group Reservation",
           "conversation_chat": {
             "chat_id": "CHAT-N5-35-02",
-            "topic": "How Many People?",
-            "scenario": "Restaurant staff texts confirming your group's table.",
+            "topic": "Restaurant Group Reservation",
+            "scenario": "A restaurant staff member texts you to confirm your group's table, arrival, and pre-order.",
             "partner_name": "Staff",
             "partner_avatar": "R",
-            "partner_role": "Restaurant",
+            "partner_role": "Restaurant staff",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
                 "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "こんにちは。レストランです。",
+                    "kana": "こんにちは。れすとらんです。",
+                    "romaji": "konnichiha。resutorandesu。",
+                    "translation": "Hello. This is the restaurant."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "今週の土曜日に来ますか。日曜日に来ますか。",
+                    "kana": "こんしゅうのどようびにきますか。にちようびにきますか。",
+                    "romaji": "konshuunodoyoubinikimasuka。nichiyoubinikimasuka。",
+                    "translation": "Are you coming this Saturday or Sunday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm the day you are coming:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "土曜日に行きます。",
+                    "kana": "どようびにいきます。",
+                    "romaji": "doyoubiniikimasu。",
+                    "translation": "We are going on Saturday.",
+                    "quality": "correct",
+                    "next_turn_id": "t2a",
+                    "feedback": "Specific weekday takes に before 行きます.",
+                    "branch_label": "Saturday"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "日曜日に行きます。",
+                    "kana": "にちようびにいきます。",
+                    "romaji": "nichiyoubiniikimasu。",
+                    "translation": "We are going on Sunday.",
+                    "quality": "correct",
+                    "next_turn_id": "t2b",
+                    "feedback": "Specific weekday takes に before 行きます.",
+                    "branch_label": "Sunday"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "今週に土曜日で行きます。",
+                    "kana": "こんしゅうにどようびでいきます。",
+                    "romaji": "konshuunidoyoubideikimasu。",
+                    "translation": "Adds に to 今週 and で to day.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 今週 and use に after 土曜日."
+                  }
+                ]
+              },
+              "t2a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "土曜日ですね。ありがとうございます。",
+                    "kana": "どようびですね。ありがとうございます。",
+                    "romaji": "doyoubidesune。arigatougozaimasu。",
+                    "translation": "Saturday, got it. Thank you."
+                  },
                   {
                     "sender": "partner",
                     "text": "何人ですか。",
@@ -293,7 +978,7 @@
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say there are two people (or four people):",
+                "prompt": "Give the headcount with the people counter 人:",
                 "options": [
                   {
                     "id": "o1",
@@ -302,9 +987,9 @@
                     "romaji": "futaridesu。",
                     "translation": "Two people.",
                     "quality": "correct",
-                    "next_turn_id": "t2_two",
-                    "feedback": "Remember 二人 is read 'futari' (irregular!).",
-                    "branch_label": "Irregular 二人"
+                    "next_turn_id": "t3",
+                    "feedback": "Remember 二人 is read irregularly as 'futari'.",
+                    "branch_label": "Two (futari)"
                   },
                   {
                     "id": "o2",
@@ -313,9 +998,9 @@
                     "romaji": "yonindesu。",
                     "translation": "Four people.",
                     "quality": "correct",
-                    "next_turn_id": "t2_four",
+                    "next_turn_id": "t3",
                     "feedback": "Four people is 四人 ('yonin').",
-                    "branch_label": "Four (yo-nin)"
+                    "branch_label": "Four (yonin)"
                   },
                   {
                     "id": "o3",
@@ -325,101 +1010,638 @@
                     "translation": "Uses object counter for people.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Always use 人 for people (一人・二人・三人・四人)."
+                    "feedback": "Always use 人 for counting people."
                   }
                 ]
               },
-              "t2_two": {
+              "t2b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました。七時に来ますか。",
-                    "kana": "わかりました。しちじにきますか。",
-                    "romaji": "wakarimashita。shichijinikimasuka。",
-                    "translation": "Got it. Are you coming at 7:00?"
+                    "text": "日曜日ですね。ありがとうございます。",
+                    "kana": "ひようにちですね。ありがとうございます。",
+                    "romaji": "hiyounichidesune。arigatougozaimasu。",
+                    "translation": "Sunday, got it. Thank you."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "何人ですか。",
+                    "kana": "なんにんですか。",
+                    "romaji": "nannindesuka。",
+                    "translation": "How many people?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Confirm yes, at 7:00:",
+                "prompt": "Tell the staff how many people are in your group:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、七時に行きます。",
-                    "kana": "はい、しちじにいきます。",
-                    "romaji": "hai、shichijiniikimasu。",
-                    "translation": "Yes, we'll go at 7:00.",
+                    "text": "四人です。",
+                    "kana": "よにんです。",
+                    "romaji": "yonindesu。",
+                    "translation": "Four people.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean clock time に + 行きます.",
-                    "branch_label": "Confirm time"
+                    "next_turn_id": "t3",
+                    "feedback": "Accurate people counter 四人.",
+                    "branch_label": "Four (yonin)"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、そうです。",
-                    "kana": "はい、そうです。",
-                    "romaji": "hai、soudesu。",
-                    "translation": "Yes, that's right.",
+                    "text": "六人です。",
+                    "kana": "ろくにんです。",
+                    "romaji": "rokunindesu。",
+                    "translation": "Six people.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural confirmation.",
-                    "branch_label": "Short"
+                    "next_turn_id": "t3",
+                    "feedback": "Accurate people counter 六人.",
+                    "branch_label": "Six (rokunin)"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、七時で来ます。",
-                    "kana": "はい、しちじできます。",
-                    "romaji": "hai、shichijidekimasu。",
+                    "text": "六つです。",
+                    "kana": "むっつです。",
+                    "romaji": "muttsudesu。",
+                    "translation": "Uses generic counter つ for people.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "People always take the counter 人."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。子供もいますか。",
+                    "kana": "わかりました。こどももいますか。",
+                    "romaji": "wakarimashita。kodomomoimasuka。",
+                    "translation": "Understood. Are there children too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify whether there are children:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、子供はいません。おとなだけです。",
+                    "kana": "いいえ、こどもはいません。おとなだけです。",
+                    "romaji": "iie、kodomohaimasen。otonadakedesu。",
+                    "translation": "No, there are no children. Only adults.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Animate existence uses いません, paired with だけ.",
+                    "branch_label": "No children"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、子供が一人います。",
+                    "kana": "はい、こどもがひとりいます。",
+                    "romaji": "hai、kodomogahitoriimasu。",
+                    "translation": "Yes, there is one child.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Animate existence います + counter 一人.",
+                    "branch_label": "One child"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、子供はありません。",
+                    "kana": "いいえ、こどもはありません。",
+                    "romaji": "iie、kodomohaarimasen。",
+                    "translation": "Uses inanimate ありません for people.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use いません (not ありません) for children and people!"
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "何時に来ますか。",
+                    "kana": "なんじにきますか。",
+                    "romaji": "nanjinikimasuka。",
+                    "translation": "What time are you coming?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm an evening arrival time:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後七時に行きます。",
+                    "kana": "ごごしちじにいきます。",
+                    "romaji": "gogoshichijiniikimasu。",
+                    "translation": "We will go at 7:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t5a",
+                    "feedback": "Specific clock time takes に.",
+                    "branch_label": "7:00 PM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "午後六時半に行きます。",
+                    "kana": "ごごろくじはんにいきます。",
+                    "romaji": "gogorokujihanniikimasu。",
+                    "translation": "We will go at 6:30 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t5b",
+                    "feedback": "半 marks half past, followed by に.",
+                    "branch_label": "6:30 PM"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午後七時で行きます。",
+                    "kana": "ごごしちじでいきます。",
+                    "romaji": "gogoshichijideikimasu。",
                     "translation": "Uses で instead of に.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Clock time takes に."
+                    "feedback": "Specific clock times always take に, never で."
                   }
                 ]
               },
-              "t2_four": {
+              "t5a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "何人で来ますか。一人ですか。",
-                    "kana": "なんにんできますか。ひとりですか。",
-                    "romaji": "nannindekimasuka。hitoridesuka。",
-                    "translation": "How many coming? One person?"
+                    "text": "七時ですね。駅から何で来ますか。",
+                    "kana": "しちじですね。えきからなんできますか。",
+                    "romaji": "shichijidesune。ekikaranandekimasuka。",
+                    "translation": "7:00, got it. How will you come from the station?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Clarify no, there are four people (not one):",
+                "prompt": "Say how you'll travel from the station:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、一人ではありません。四人です。",
-                    "kana": "いいえ、ひとりではありません。よにんです。",
-                    "romaji": "iie、hitoridehaarimasen。yonindesu。",
-                    "translation": "No, not one. Four people.",
+                    "text": "歩いて行きます。",
+                    "kana": "あるいていきます。",
+                    "romaji": "aruiteikimasu。",
+                    "translation": "We will walk.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clear contrast between 一人 and 四人.",
-                    "branch_label": "Clarify"
+                    "next_turn_id": "t6",
+                    "feedback": "歩いて naturally means 'on foot' (no で needed!).",
+                    "branch_label": "Walk"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、違います。四人です。",
-                    "kana": "いいえ、ちがいます。よにんです。",
-                    "romaji": "iie、chigaimasu。yonindesu。",
-                    "translation": "No, that's wrong. Four people.",
+                    "text": "タクシーで行きます。",
+                    "kana": "たくしーでいきます。",
+                    "romaji": "takushiーdeikimasu。",
+                    "translation": "We will go by taxi.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Polite correction with 違います.",
-                    "branch_label": "Direct"
+                    "next_turn_id": "t6",
+                    "feedback": "Means of transport takes で.",
+                    "branch_label": "Taxi"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、四人です。",
-                    "kana": "はい、よにんです。",
-                    "romaji": "hai、yonindesu。",
-                    "translation": "Uses はい while correcting.",
+                    "text": "歩いてで行きます。",
+                    "kana": "あるいてでいきます。",
+                    "romaji": "aruitedeikimasu。",
+                    "translation": "Adds で after 歩いて.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Start with いいえ since they guessed 一人."
+                    "feedback": "Never add で after 歩いて."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "六時半ですね。バスで来ますか。",
+                    "kana": "ろくじはんですね。ばすできますか。",
+                    "romaji": "rokujihandesune。basudekimasuka。",
+                    "translation": "6:30, got it. Are you coming by bus?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm bus or train from the station:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、バスで行きます。",
+                    "kana": "はい、ばすでいきます。",
+                    "romaji": "hai、basudeikimasu。",
+                    "translation": "Yes, we'll go by bus.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Vehicle + で + motion verb.",
+                    "branch_label": "Bus"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、電車で行きます。",
+                    "kana": "いいえ、でんしゃでいきます。",
+                    "romaji": "iie、denshadeikimasu。",
+                    "translation": "No, we'll go by train.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clear correction with いいえ and 電車で.",
+                    "branch_label": "Train"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、バスに行きます。",
+                    "kana": "はい、ばすにいきます。",
+                    "romaji": "hai、basuniikimasu。",
+                    "translation": "Uses に instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Transport takes で, not に."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "駅から十分かかります。椅子をいくついりますか。",
+                    "kana": "えきからじゅっぷんかかります。いすをいくついりますか。",
+                    "romaji": "ekikarajuppunkakarimasu。isuoikutsuirimasuka。",
+                    "translation": "It takes 10 minutes from the station. How many chairs do you need?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Match the chair count naturally:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "椅子を四つください。",
+                    "kana": "いすをよっつください。",
+                    "romaji": "isuoyottsukudasai。",
+                    "translation": "Four chairs, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Furniture like chairs takes native つ counters.",
+                    "branch_label": "Four chairs"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "椅子を二つだけください。",
+                    "kana": "いすをふたつだけください。",
+                    "romaji": "isuofutatsudakekudasai。",
+                    "translation": "Only two chairs, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean combo of 二つ + だけ + ください.",
+                    "branch_label": "Two chairs"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "椅子を四枚ください。",
+                    "kana": "いすをよんまいください。",
+                    "romaji": "isuoyonmaikudasai。",
+                    "translation": "Uses flat counter 枚 for chairs.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "枚 is for flat thin objects; use つ counters for chairs."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。どのくらいレストランにいますか。",
+                    "kana": "わかりました。どのくらいれすとらんにいますか。",
+                    "romaji": "wakarimashita。donokurairesutoranniimasuka。",
+                    "translation": "Got it. How long will you stay at the restaurant?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you will stay for two hours or ninety minutes (no に!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "二時間います。",
+                    "kana": "にじかんいます。",
+                    "romaji": "nijikanimasu。",
+                    "translation": "We will stay for two hours.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "Duration 二時間 takes zero に.",
+                    "branch_label": "Two hours"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一時間半います。",
+                    "kana": "いちじかんはんいます。",
+                    "romaji": "ichijikanhanimasu。",
+                    "translation": "We will stay for one and a half hours.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "一時間半 neatly means 1.5 hours with zero に.",
+                    "branch_label": "1.5 hours"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "二時間にいます。",
+                    "kana": "にじかんにいます。",
+                    "romaji": "nijikanniimasu。",
+                    "translation": "Adds に after duration.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Duration words never take に!"
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "二時間ですね。ラーメンはいくらですかとよく聞かれます。",
+                    "kana": "にじかんですね。らーめんはいくらですかとよくぶんかれます。",
+                    "romaji": "nijikandesune。raーmenhaikuradesukatoyokubunkaremasu。",
+                    "translation": "Two hours, got it. People often ask how much the ramen is."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "ラーメンは九百円です。いくつにしますか。",
+                    "kana": "らーめんはきゅうひゃくえんです。いくつにしますか。",
+                    "romaji": "raーmenhakyuuhyakuendesu。ikutsunishimasuka。",
+                    "translation": "Ramen is 900 yen. How many would you like?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell them how many bowls of ramen:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ラーメンを二つください。",
+                    "kana": "らーめんをふたつください。",
+                    "romaji": "raーmenofutatsukudasai。",
+                    "translation": "Two ramens, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Native counter 二つ works cleanly for dishes.",
+                    "branch_label": "Two ramens"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ラーメンを一つとカレーを一つください。",
+                    "kana": "らーめんをひとつとかれーをひとつください。",
+                    "romaji": "raーmenohitotsutokareーohitotsukudasai。",
+                    "translation": "One ramen and one curry, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clear compound order with と.",
+                    "branch_label": "Ramen & curry"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ラーメンを二冊ください。",
+                    "kana": "らーめんをにさつください。",
+                    "romaji": "raーmenonisatsukudasai。",
+                    "translation": "Uses 冊 for ramen.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "冊 is strictly for bound books and notebooks."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "一時間半ですね。カレーは八百円です。サラダは四百円です。",
+                    "kana": "いちじかんはんですね。かれーははっぴゃくえんです。さらだはよんひゃくえんです。",
+                    "romaji": "ichijikanhandesune。kareーhahappyakuendesu。saradahayonhyakuendesu。",
+                    "translation": "One and a half hours, got it. Curry is 800 yen. Salad is 400 yen."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Order salads or curries with ください:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "サラダを二つください。",
+                    "kana": "さらだをふたつください。",
+                    "romaji": "saradaofutatsukudasai。",
+                    "translation": "Two salads, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean native counter order.",
+                    "branch_label": "Two salads"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "カレーを二つとサラダを一つください。",
+                    "kana": "かれーをふたつとさらだをひとつください。",
+                    "romaji": "kareーofutatsutosaradaohitotsukudasai。",
+                    "translation": "Two curries and one salad, please.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Natural multi-item order.",
+                    "branch_label": "Curry & salad"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "サラダを二台ください。",
+                    "kana": "さらだをにだいください。",
+                    "romaji": "saradaonidaikudasai。",
+                    "translation": "Uses 台 for salad.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "台 counts machines and vehicles, not food."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "一人三千円くらいです。いいですか。",
+                    "kana": "ひとりさんぜんえんくらいです。いいですか。",
+                    "romaji": "hitorisanzenenkuraidesu。iidesuka。",
+                    "translation": "It's about 3,000 yen per person. Is that okay?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm the price per person:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、三千円ですね。だいじょうぶです。",
+                    "kana": "はい、さんぜんえんですね。だいじょうぶです。",
+                    "romaji": "hai、sanzenendesune。daijoubudesu。",
+                    "translation": "Yes, 3,000 yen. That's fine.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Notice the voicing in 三千 (sanzen)!",
+                    "branch_label": "Confirm"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、三百円ですね。",
+                    "kana": "はい、さんびゃくえんですね。",
+                    "romaji": "hai、sanbyakuendesune。",
+                    "translation": "Says 300 yen instead of 3,000.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "百 is 100; 千 is 1,000."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、三万円ですね。",
+                    "kana": "はい、さんまんえんですね。",
+                    "romaji": "hai、sanmanendesune。",
+                    "translation": "Says 30,000 yen.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "万 is 10,000; 3,000 yen is 三千円."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "このレストランは月曜日が休みです。",
+                    "kana": "このれすとらんはげつようびがやすみです。",
+                    "romaji": "konoresutoranhagetsuyoubigayasumidesu。",
+                    "translation": "This restaurant is closed on Mondays."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "お名前をおしえてください。田中さんですか。",
+                    "kana": "おなまえをおしえてください。たなかさんですか。",
+                    "romaji": "onamaeooshietekudasai。tanakasandesuka。",
+                    "translation": "Please tell me your name. Is it Tanaka?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm or clarify your name:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、田中です。",
+                    "kana": "はい、たなかです。",
+                    "romaji": "hai、tanakadesu。",
+                    "translation": "Yes, I am Tanaka.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Simple, polite confirmation.",
+                    "branch_label": "Confirm Tanaka"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、違います。スミスです。",
+                    "kana": "いいえ、ちがいます。すみすです。",
+                    "romaji": "iie、chigaimasu。sumisudesu。",
+                    "translation": "No, that's wrong. I'm Smith.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "Clean polite correction using 違います.",
+                    "branch_label": "Correct name"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、スミスです。",
+                    "kana": "はい、すみすです。",
+                    "romaji": "hai、sumisudesu。",
+                    "translation": "Uses はい while giving a different name.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ when correcting the name."
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "田中さん、ありがとうございます。電話でまたれんらくしますか。",
+                    "kana": "たなかさん、ありがとうございます。でんわでまたれんらくしますか。",
+                    "romaji": "tanakasan、arigatougozaimasu。denwadematarenrakushimasuka。",
+                    "translation": "Thank you, Tanaka. Shall we contact you again by phone?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask them to send an email (medium takes で!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "メールでおねがいします。",
+                    "kana": "めーるでおねがいします。",
+                    "romaji": "meーrudeonegaishimasu。",
+                    "translation": "By email, please.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Communication medium takes で (メールで).",
+                    "branch_label": "By email"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "電話でおねがいします。",
+                    "kana": "でんわでおねがいします。",
+                    "romaji": "denwadeonegaishimasu。",
+                    "translation": "By phone, please.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Instrumental で marks the communication tool.",
+                    "branch_label": "By phone"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "メールをおねがいします。",
+                    "kana": "めーるをおねがいします。",
+                    "romaji": "meーruoonegaishimasu。",
+                    "translation": "Uses を awkwardly here.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use で (メールで) to indicate the channel/medium."
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "スミスさんですね。しつれいします。あとでメールします。",
+                    "kana": "すみすさんですね。しつれいします。あとでめーるします。",
+                    "romaji": "sumisusandesune。shitsureishimasu。atodemeーrushimasu。",
+                    "translation": "Smith, got it. Excuse me. I'll email you later."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank the staff to finish confirming:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ありがとうございます。では、その日に会います。",
+                    "kana": "はい、ありがとうございます。では、そのにちにあいます。",
+                    "romaji": "hai、arigatougozaimasu。deha、sononichiniaimasu。",
+                    "translation": "Yes, thank you. See you that day.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Polite closing confirming the reservation day.",
+                    "branch_label": "See you then"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "わかりました。ありがとうございます。",
+                    "kana": "わかりました。ありがとうございます。",
+                    "romaji": "wakarimashita。arigatougozaimasu。",
+                    "translation": "Got it. Thank you very much.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Crisp polite closing.",
+                    "branch_label": "Simple thanks"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、ありがとうございます。",
+                    "kana": "いいえ、ありがとうございます。",
+                    "romaji": "iie、arigatougozaimasu。",
+                    "translation": "Unnecessary いいえ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use はい (not いいえ) to acknowledge their email message."
                   }
                 ]
               },
@@ -427,33 +1649,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thank you!"
+                    "text": "田中さん、ありがとうございます！おまちしています。",
+                    "kana": "たなかさん、ありがとうございます！おまちしています。",
+                    "romaji": "tanakasan、arigatougozaimasu！omachishiteimasu。",
+                    "translation": "Thank you, Tanaka! We'll be expecting you."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You nailed irregular people counters 一人・二人・四人!"
+                "end_summary": "Reservation confirmed — you nailed people counters, time に, duration, and prices!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました。",
-                    "kana": "わかりました。",
-                    "romaji": "wakarimashita。",
-                    "translation": "Understood."
+                    "text": "スミスさん、ありがとうございます！おまちしています。",
+                    "kana": "すみすさん、ありがとうございます！おまちしています。",
+                    "romaji": "sumisusan、arigatougozaimasu！omachishiteimasu。",
+                    "translation": "Thank you, Smith! We'll be expecting you."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Quick, accurate group confirmation!"
+                "end_summary": "Reservation confirmed under Smith — counters and polite corrections mastered!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Restaurant staff texts confirming your group's table.",
+          "grammar_explanation": "A restaurant staff member texts you to confirm your group's table, arrival, and pre-order.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -466,7 +1688,7 @@
     {
       "lesson_id": "LES-N5-35-L3",
       "lesson_number": 3,
-      "title": "Counting Books, Shirts & Pens",
+      "title": "Stationery & Bookstore Haul",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -475,11 +1697,11 @@
         {
           "screen_id": "SCR-N5-35-L3-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Counting Books, Shirts & Pens",
+          "prompt": "Stationery & Bookstore Haul",
           "conversation_chat": {
             "chat_id": "CHAT-N5-35-03",
-            "topic": "Counting Books, Shirts & Pens",
-            "scenario": "Ken asks what you bought today.",
+            "topic": "Stationery & Bookstore Haul",
+            "scenario": "Ken texts asking what books, notebooks, pens, paper, and shirts you are buying today.",
             "partner_name": "Ken",
             "partner_avatar": "K",
             "partner_role": "Friend",
@@ -489,10 +1711,10 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "今日、何を買いますか。",
-                    "kana": "きょう、なにをかいますか。",
-                    "romaji": "kyou、naniokaimasuka。",
-                    "translation": "What will you buy today?"
+                    "text": "今、本屋ですか。",
+                    "kana": "いま、ほんやですか。",
+                    "romaji": "ima、honyadesuka。",
+                    "translation": "Are you at the bookstore right now?"
                   },
                   {
                     "sender": "partner",
@@ -503,133 +1725,697 @@
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer using the book counter 冊 (two books or three books):",
+                "prompt": "Answer using the bound-book counter 冊:",
                 "options": [
                   {
                     "id": "o1",
                     "text": "本を二冊買います。",
                     "kana": "ほんをにさつかいます。",
                     "romaji": "hononisatsukaimasu。",
-                    "translation": "I'll buy two books.",
+                    "translation": "I'm buying two books.",
                     "quality": "correct",
-                    "next_turn_id": "t2_books",
-                    "feedback": "冊 specifically counts bound items like books and notebooks.",
-                    "branch_label": "Counter 冊"
+                    "next_turn_id": "t2a",
+                    "feedback": "冊 specifically counts bound books and magazines.",
+                    "branch_label": "Two books"
                   },
                   {
                     "id": "o2",
-                    "text": "本を三冊買います。",
-                    "kana": "ほんをさんさつかいます。",
-                    "romaji": "honosansatsukaimasu。",
-                    "translation": "I'll buy three books.",
+                    "text": "本を四冊買います。",
+                    "kana": "ほんをよんさつかいます。",
+                    "romaji": "honoyonsatsukaimasu。",
+                    "translation": "I'm buying four books.",
                     "quality": "correct",
-                    "next_turn_id": "t2_pens",
-                    "feedback": "Exact counter placement: [N] を [Number+Counter] [Verb].",
-                    "branch_label": "Three books"
+                    "next_turn_id": "t2b",
+                    "feedback": "Clean [N] を [Num+冊] [Verb] word order.",
+                    "branch_label": "Four books"
                   },
                   {
                     "id": "o3",
                     "text": "本を二枚買います。",
                     "kana": "ほんをにまいかいます。",
                     "romaji": "hononimaikaimasu。",
-                    "translation": "Uses 枚 (flat objects) for books.",
+                    "translation": "Uses flat counter 枚 for books.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use 枚 for flat thin items (paper, shirts), and 冊 for books."
+                    "feedback": "枚 is for flat thin items like paper; use 冊 for books."
                   }
                 ]
               },
-              "t2_books": {
+              "t2a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ペンも買いますか。",
-                    "kana": "ぺんもかいますか。",
-                    "romaji": "penmokaimasuka。",
-                    "translation": "Will you buy pens too?"
+                    "text": "二冊ですね。どんな本ですか。",
+                    "kana": "にさつですね。どんなほんですか。",
+                    "romaji": "nisatsudesune。donnahondesuka。",
+                    "translation": "Two books, nice. What kind of books?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — two pens (cylindrical counter 本):",
+                "prompt": "Say one Japanese book and one dictionary:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、ペンを二本買います。",
-                    "kana": "はい、ぺんをにほんかいます。",
-                    "romaji": "hai、penonihonkaimasu。",
-                    "translation": "Yes, I'll buy two pens.",
+                    "text": "日本語の本が一冊と辞書が一冊です。",
+                    "kana": "にほんごのほんがいっさつとじしょがいっさつです。",
+                    "romaji": "nihongonohongaissatsutojishogaissatsudesu。",
+                    "translation": "One Japanese book and one dictionary.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "本 counts long cylindrical objects like pens!",
+                    "next_turn_id": "t3",
+                    "feedback": "Both bound items take 一冊 (issatsu)!",
+                    "branch_label": "Book + dict"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "英語の本を二冊買います。",
+                    "kana": "えいごのほんをにさつかいます。",
+                    "romaji": "eigonohononisatsukaimasu。",
+                    "translation": "I'm buying two English books.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Accurate 冊 counter.",
+                    "branch_label": "Two English"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "辞書を二本買います。",
+                    "kana": "じしょをにほんかいます。",
+                    "romaji": "jishoonihonkaimasu。",
+                    "translation": "Uses 本 for dictionaries.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Dictionaries are bound books, so use 冊, not 本."
+                  }
+                ]
+              },
+              "t2b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "四冊ですか！多いですね。ノートも買いますか。",
+                    "kana": "よんさつですか！おおいですね。のーともかいますか。",
+                    "romaji": "yonsatsudesuka！ooidesune。noーtomokaimasuka。",
+                    "translation": "Four books! That's a lot. Are you buying notebooks too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm notebooks with the counter 冊:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ノートを三冊買います。",
+                    "kana": "はい、のーとをさんさつかいます。",
+                    "romaji": "hai、noーtoosansatsukaimasu。",
+                    "translation": "Yes, I'm buying three notebooks.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Bound notebooks also take 冊!",
+                    "branch_label": "Three notebooks"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、ノートは買いません。",
+                    "kana": "いいえ、のーとはかいません。",
+                    "romaji": "iie、noーtohakaimasen。",
+                    "translation": "No, I'm not buying notebooks.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Contrastive は works cleanly with negative verb.",
+                    "branch_label": "No notebooks"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、ノートを三台買います。",
+                    "kana": "はい、のーとをさんだいかいます。",
+                    "romaji": "hai、noーtoosandaikaimasu。",
+                    "translation": "Uses 台 for notebooks.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "台 counts machines/vehicles; notebooks take 冊."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ペンはいくつ買いますか。何本ですか。",
+                    "kana": "ぺんはいくつかいますか。なにほんですか。",
+                    "romaji": "penhaikutsukaimasuka。nanihondesuka。",
+                    "translation": "How many pens will you buy?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using the cylindrical counter 本:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ペンを三本買います。",
+                    "kana": "ぺんをさんぼんかいます。",
+                    "romaji": "penosanbonkaimasu。",
+                    "translation": "I'm buying three pens.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Remember 三本 voices to 'sanbon'.",
                     "branch_label": "Counter 本"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、二本買います。",
-                    "kana": "はい、にほんかいます。",
-                    "romaji": "hai、nihonkaimasu。",
-                    "translation": "Yes, I'll buy two.",
+                    "text": "ペンを一本だけ買います。",
+                    "kana": "ぺんをいっぽんだけかいます。",
+                    "romaji": "penoippondakekaimasu。",
+                    "translation": "I'm buying only one pen.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Omitting the repeated noun ペン is very natural.",
-                    "branch_label": "Concise"
+                    "next_turn_id": "t4",
+                    "feedback": "一本 (ippon) + だけ ('only').",
+                    "branch_label": "Only one"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、ペンを二冊買います。",
-                    "kana": "はい、ぺんをにさつかいます。",
-                    "romaji": "hai、penonisatsukaimasu。",
+                    "text": "ペンを三冊買います。",
+                    "kana": "ぺんをさんさつかいます。",
+                    "romaji": "penosansatsukaimasu。",
                     "translation": "Uses 冊 for pens.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Pens are cylindrical — use 本, not 冊."
+                    "feedback": "Pens are long cylindrical objects — use 本."
                   }
                 ]
               },
-              "t2_pens": {
+              "t4": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "シャツも買いますか。",
-                    "kana": "しゃつもかいますか。",
-                    "romaji": "shatsumokaimasuka。",
-                    "translation": "Will you buy shirts too?"
+                    "text": "鉛筆も買いますか。",
+                    "kana": "えんぴつもかいますか。",
+                    "romaji": "enpitsumokaimasuka。",
+                    "translation": "Will you buy pencils too?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — three shirts (flat counter 枚):",
+                "prompt": "Say yes with 本, or no with ペンだけ:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、シャツを三枚買います。",
-                    "kana": "はい、しゃつをさんまいかいます。",
-                    "romaji": "hai、shatsuosanmaikaimasu。",
-                    "translation": "Yes, I'll buy three shirts.",
+                    "text": "はい、鉛筆を五本買います。",
+                    "kana": "はい、えんぴつをごほんかいます。",
+                    "romaji": "hai、enpitsuogohonkaimasu。",
+                    "translation": "Yes, I'm buying five pencils.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "枚 counts flat objects including paper, tickets, and shirts!",
-                    "branch_label": "Counter 枚"
+                    "next_turn_id": "t5a",
+                    "feedback": "Pencils take the cylindrical counter 本.",
+                    "branch_label": "Five pencils"
                   },
                   {
                     "id": "o2",
-                    "text": "はい、三枚だけ買います。",
-                    "kana": "はい、さんまいだけかいます。",
-                    "romaji": "hai、sanmaidakekaimasu。",
-                    "translation": "Yes, I'll buy only three.",
+                    "text": "いいえ、鉛筆は買いません。ペンだけです。",
+                    "kana": "いいえ、えんぴつはかいません。ぺんだけです。",
+                    "romaji": "iie、enpitsuhakaimasen。pendakedesu。",
+                    "translation": "No, I'm not buying pencils. Only pens.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "だけ cleanly means 'only' after a counter!",
-                    "branch_label": "With だけ"
+                    "next_turn_id": "t5b",
+                    "feedback": "Clear contrast with だけ.",
+                    "branch_label": "Only pens"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、シャツを三台買います。",
-                    "kana": "はい、しゃつをさんだいかいます。",
-                    "romaji": "hai、shatsuosandaikaimasu。",
-                    "translation": "Uses 台 (machines/vehicles) for shirts.",
+                    "text": "はい、鉛筆を五枚買います。",
+                    "kana": "はい、えんぴつをごまいかいます。",
+                    "romaji": "hai、enpitsuogomaikaimasu。",
+                    "translation": "Uses 枚 for pencils.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "台 is for cars/computers — use 枚 for shirts."
+                    "feedback": "Use 本 for cylindrical items like pencils."
+                  }
+                ]
+              },
+              "t5a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "五本！たくさんですね。紙もいりますか。",
+                    "kana": "ごほん！たくさんですね。かみもいりますか。",
+                    "romaji": "gohon！takusandesune。kamimoirimasuka。",
+                    "translation": "Five! That's a lot. Do you need paper too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Order sheets of paper with the flat counter 枚:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、紙を十枚買います。",
+                    "kana": "はい、かみをじゅうまいかいます。",
+                    "romaji": "hai、kamiojuumaikaimasu。",
+                    "translation": "Yes, I'll buy ten sheets of paper.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Flat thin sheets take 枚!",
+                    "branch_label": "Ten sheets"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、紙を二十枚買います。",
+                    "kana": "はい、かみをにじゅうまいかいます。",
+                    "romaji": "hai、kamionijuumaikaimasu。",
+                    "translation": "Yes, I'll buy twenty sheets of paper.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean 枚 classifier placement.",
+                    "branch_label": "Twenty sheets"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、紙を十本買います。",
+                    "kana": "はい、かみをじゅっぽんかいます。",
+                    "romaji": "hai、kamiojupponkaimasu。",
+                    "translation": "Uses 本 for paper.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Paper is flat — always use 枚, not 本."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ペンだけですね。メモの紙も買いますか。",
+                    "kana": "ぺんだけですね。めものかみもかいますか。",
+                    "romaji": "pendakedesune。memonokamimokaimasuka。",
+                    "translation": "Just pens, got it. Will you buy memo paper too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask for five sheets of paper or decline:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、紙を五枚買います。",
+                    "kana": "はい、かみをごまいかいます。",
+                    "romaji": "hai、kamiogomaikaimasu。",
+                    "translation": "Yes, I'll buy five sheets.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Paper uses the flat counter 枚.",
+                    "branch_label": "Five sheets"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、紙は家にたくさんあります。",
+                    "kana": "いいえ、かみはいえにたくさんあります。",
+                    "romaji": "iie、kamihaienitakusanarimasu。",
+                    "translation": "No, I have lots of paper at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Inanimate existence あります fits paper cleanly.",
+                    "branch_label": "Have at home"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、紙を五冊買います。",
+                    "kana": "はい、かみをごさつかいます。",
+                    "romaji": "hai、kamiogosatsukaimasu。",
+                    "translation": "Uses 冊 for loose sheets.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Loose sheets of paper take 枚; bound notebooks take 冊."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "上の店でシャツも買いますか。",
+                    "kana": "うえのみせでしゃつもかいますか。",
+                    "romaji": "uenomisedeshatsumokaimasuka。",
+                    "translation": "Will you buy shirts at the shop upstairs too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using the flat counter 枚 (shirts take 枚!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、シャツを二枚買います。",
+                    "kana": "はい、しゃつをにまいかいます。",
+                    "romaji": "hai、shatsuonimaikaimasu。",
+                    "translation": "Yes, I'm buying two shirts.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Flat garments like shirts take 枚!",
+                    "branch_label": "Two shirts"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、今日はシャツを買いません。",
+                    "kana": "いいえ、きょうはしゃつをかいません。",
+                    "romaji": "iie、kyouhashatsuokaimasen。",
+                    "translation": "No, I'm not buying shirts today.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "No に after 今日, clean negative verb.",
+                    "branch_label": "No shirts"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、シャツを二台買います。",
+                    "kana": "はい、しゃつをにだいかいます。",
+                    "romaji": "hai、shatsuonidaikaimasu。",
+                    "translation": "Uses 台 for shirts.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "台 is for machines and vehicles; use 枚 for shirts."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "全部でいくらですか。",
+                    "kana": "ぜんぶでいくらですか。",
+                    "romaji": "zenbudeikuradesuka。",
+                    "translation": "How much is everything altogether?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give the total price cleanly with 千/百/円:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "全部で四千八百円です。",
+                    "kana": "ぜんぶでよんせんはっぴゃくえんです。",
+                    "romaji": "zenbudeyonsenhappyakuendesu。",
+                    "translation": "It is 4,800 yen altogether.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "Clean large-number price: 四千八百円.",
+                    "branch_label": "4,800 yen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "全部で二千三百円です。",
+                    "kana": "ぜんぶでにせんさんびゃくえんです。",
+                    "romaji": "zenbudenisensanbyakuendesu。",
+                    "translation": "It is 2,300 yen altogether.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "Clean price reading with 全部で.",
+                    "branch_label": "2,300 yen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "全部で四百八十円です。",
+                    "kana": "ぜんぶでよんひゃくはちじゅうえんです。",
+                    "romaji": "zenbudeyonhyakuhachijuuendesu。",
+                    "translation": "Says 480 yen instead of 4,800.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Check the units: 千 = 1,000, 百 = 100."
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "四千八百円ですね。バッグは一つありますか。",
+                    "kana": "よんせんはっぴゃくえんですね。ばっぐはひとつありますか。",
+                    "romaji": "yonsenhappyakuendesune。bagguhahitotsuarimasuka。",
+                    "translation": "4,800 yen. Do you have one bag?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you have one big bag (or buy one):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、バッグが一つあります。",
+                    "kana": "はい、ばっぐがひとつあります。",
+                    "romaji": "hai、baggugahitotsuarimasu。",
+                    "translation": "Yes, I have one bag.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Inanimate possession/existence uses があります.",
+                    "branch_label": "Have a bag"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、バッグを一つ買います。",
+                    "kana": "いいえ、ばっぐをひとつかいます。",
+                    "romaji": "iie、bagguohitotsukaimasu。",
+                    "translation": "No, I'll buy one bag.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clear action with を + 一つ.",
+                    "branch_label": "Buy a bag"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、バッグが一人あります。",
+                    "kana": "はい、ばっぐがひとりあります。",
+                    "romaji": "hai、baggugahitoriarimasu。",
+                    "translation": "Uses 人 for a bag.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Bags take native counter 一つ, never 一人."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "二千三百円ですね。少ないですね。",
+                    "kana": "にせんさんびゃくえんですね。すくないですね。",
+                    "romaji": "nisensanbyakuendesune。sukunaidesune。",
+                    "translation": "2,300 yen. That's not very much."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Agree that you only bought a little:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、少しだけ買います。",
+                    "kana": "はい、すこしだけかいます。",
+                    "romaji": "hai、sukoshidakekaimasu。",
+                    "translation": "Yes, I'm only buying a little.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Combines 少し and だけ naturally.",
+                    "branch_label": "A little only"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、少ないです。",
+                    "kana": "はい、すくないです。",
+                    "romaji": "hai、sukunaidesu。",
+                    "translation": "Yes, it's just a few items.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Direct use of 少ない.",
+                    "branch_label": "Few items"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、多いです。",
+                    "kana": "はい、おおいです。",
+                    "romaji": "hai、ooidesu。",
+                    "translation": "Contradicts Ken's 少ない.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "多い means 'many/a lot'; use 少ない or 少しだけ."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "買い物はどのくらいかかりますか。",
+                    "kana": "かいものはどのくらいかかりますか。",
+                    "romaji": "kaimonohadonokuraikakarimasuka。",
+                    "translation": "How long does the shopping take?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give a duration without に:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "一時間かかります。",
+                    "kana": "いちじかんかかります。",
+                    "romaji": "ichijikankakarimasu。",
+                    "translation": "It takes one hour.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Duration takes zero に before かかります.",
+                    "branch_label": "One hour"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "三十分だけかかります。",
+                    "kana": "さんじゅっぷんだけかかります。",
+                    "romaji": "sanjuppundakekakarimasu。",
+                    "translation": "It only takes 30 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean duration + だけ with no に.",
+                    "branch_label": "30 min only"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "一時間にかかります。",
+                    "kana": "いちじかんにかかります。",
+                    "romaji": "ichijikannikakarimasu。",
+                    "translation": "Adds に after duration.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after duration words like 一時間."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "一週間に何回この本屋へ行きますか。",
+                    "kana": "いっしゅうかんになんかいこのほんやへいきますか。",
+                    "romaji": "isshuukanninankaikonohonyaheikimasuka。",
+                    "translation": "How many times a week do you go to this bookstore?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reply using the frequency pattern [Period] に [N] 回:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "一週間に二回行きます。",
+                    "kana": "いっしゅうかんににかいいきます。",
+                    "romaji": "isshuukanninikaiikimasu。",
+                    "translation": "I go twice a week.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Exact frequency pattern with に.",
+                    "branch_label": "Twice"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一週間に一回だけ行きます。",
+                    "kana": "いっしゅうかんにいっかいだけいきます。",
+                    "romaji": "isshuukanniikkaidakeikimasu。",
+                    "translation": "I only go once a week.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "Exact frequency pattern + だけ.",
+                    "branch_label": "Once only"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "一週間で二回に行きます。",
+                    "kana": "いっしゅうかんでにかいにいきます。",
+                    "romaji": "isshuukandenikainiikimasu。",
+                    "translation": "Swapped particles.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use [Period] に [N] 回 + verb (no extra に after 回)."
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！何時に帰りますか。",
+                    "kana": "いいですね！なんじにかえりますか。",
+                    "romaji": "iidesune！nanjinikaerimasuka。",
+                    "translation": "Nice! What time are you going home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken your return time with clock に:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後五時に帰ります。",
+                    "kana": "ごごごじにかえります。",
+                    "romaji": "gogogojinikaerimasu。",
+                    "translation": "I'll go home at 5:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Specific clock time takes に.",
+                    "branch_label": "5:00 PM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "五時半にバスで帰ります。",
+                    "kana": "ごじはんにばすでかえります。",
+                    "romaji": "gojihannibasudekaerimasu。",
+                    "translation": "I'll go home by bus at 5:30.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Pairs clock に with transport で.",
+                    "branch_label": "By bus"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午後五時で帰ります。",
+                    "kana": "ごごごじでかえります。",
+                    "romaji": "gogogojidekaerimasu。",
+                    "translation": "Uses で instead of に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always use に with specific clock times."
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "つぎに、私もいっしょに行きます！何曜日がいいですか。",
+                    "kana": "つぎに、わたしもいっしょにいきます！なんようびがいいですか。",
+                    "romaji": "tsugini、watashimoisshoniikimasu！nanyoubigaiidesuka。",
+                    "translation": "Next time, I'll go with you! What day works?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest Saturday or Sunday with day に:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "土曜日にいっしょに行きます。",
+                    "kana": "どようびにいっしょにいきます。",
+                    "romaji": "doyoubiniisshoniikimasu。",
+                    "translation": "Let's go together on Saturday.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Specific weekday takes に.",
+                    "branch_label": "Saturday"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "日曜日の午後に会います。",
+                    "kana": "にちようびのごごにあいます。",
+                    "romaji": "nichiyoubinogogoniaimasu。",
+                    "translation": "Let's meet Sunday afternoon.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean の + に time pairing.",
+                    "branch_label": "Sunday PM"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "毎週に行きます。",
+                    "kana": "まいしゅうにいきます。",
+                    "romaji": "maishuuniikimasu。",
+                    "translation": "Adds に after 毎週.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Relative time word 毎週 never takes に."
                   }
                 ]
               },
@@ -637,33 +2423,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、たくさんですね！",
-                    "kana": "ああ、たくさんですね！",
-                    "romaji": "aa、takusandesune！",
-                    "translation": "Oh, that's a lot!"
+                    "text": "わかりました。またあとで！",
+                    "kana": "わかりました。またあとで！",
+                    "romaji": "wakarimashita。mataatode！",
+                    "translation": "Got it. Talk to you later!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You matched 冊 (books), 本 (pens), and 枚 (shirts) cleanly!"
+                "end_summary": "Heavy haul complete — you matched 冊 (books), 本 (pens), and 枚 (paper/shirts) cleanly!"
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "いいですね。",
-                    "kana": "いいですね。",
-                    "romaji": "iidesune。",
-                    "translation": "Nice."
+                    "text": "いいですね！来週、本屋で会います。",
+                    "kana": "いいですね！らいしゅう、ほんやであいます。",
+                    "romaji": "iidesune！raishuu、honyadeaimasu。",
+                    "translation": "Sounds great! See you at the bookstore next week!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Great classifier counter accuracy!"
+                "end_summary": "Next bookstore trip planned — counters, prices, and frequency mastered!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Ken asks what you bought today.",
+          "grammar_explanation": "Ken texts asking what books, notebooks, pens, paper, and shirts you are buying today.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -676,7 +2462,7 @@
     {
       "lesson_id": "LES-N5-35-L4",
       "lesson_number": 4,
-      "title": "How Often Do You Study?",
+      "title": "Study & Exercise Routine",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -685,11 +2471,11 @@
         {
           "screen_id": "SCR-N5-35-L4-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "How Often Do You Study?",
+          "prompt": "Study & Exercise Routine",
           "conversation_chat": {
             "chat_id": "CHAT-N5-35-04",
-            "topic": "How Often Do You Study?",
-            "scenario": "Anna checks how long and how often you study.",
+            "topic": "Study & Exercise Routine",
+            "scenario": "Anna checks in on how long and how often you study Japanese and exercise each week.",
             "partner_name": "Anna",
             "partner_avatar": "A",
             "partner_role": "Study buddy",
@@ -699,61 +2485,61 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "一週間に何回勉強しますか。",
-                    "kana": "いっしゅうかんになんかいべんきょうしますか。",
-                    "romaji": "isshuukanninankaibenkyoushimasuka。",
-                    "translation": "How many times a week do you study?"
+                    "text": "こんにちは！一週間に何回勉強しますか。",
+                    "kana": "こんにちは！いっしゅうかんになんかいべんきょうしますか。",
+                    "romaji": "konnichiha！isshuukanninankaibenkyoushimasuka。",
+                    "translation": "Hi! How many times a week do you study?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say three times a week (or five times a week):",
+                "prompt": "Answer using the frequency pattern [Period] に [N] 回:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "一週間に三回勉強します。",
-                    "kana": "いっしゅうかんにさんかいべんきょうします。",
-                    "romaji": "isshuukannisankaibenkyoushimasu。",
-                    "translation": "I study three times a week.",
-                    "quality": "correct",
-                    "next_turn_id": "t2_dur",
-                    "feedback": "Exact pattern: [Period] に [N] 回.",
-                    "branch_label": "Frequency"
-                  },
-                  {
-                    "id": "o2",
                     "text": "一週間に五回勉強します。",
                     "kana": "いっしゅうかんにごかいべんきょうします。",
                     "romaji": "isshuukannigokaibenkyoushimasu。",
                     "translation": "I study five times a week.",
                     "quality": "correct",
-                    "next_turn_id": "t2_lots",
-                    "feedback": "Natural frequency expression with に.",
-                    "branch_label": "Five times"
+                    "next_turn_id": "t2a",
+                    "feedback": "Exact frequency pattern: [Period] に [N] 回.",
+                    "branch_label": "5x / week"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一週間に三回勉強します。",
+                    "kana": "いっしゅうかんにさんかいべんきょうします。",
+                    "romaji": "isshuukannisankaibenkyoushimasu。",
+                    "translation": "I study three times a week.",
+                    "quality": "correct",
+                    "next_turn_id": "t2b",
+                    "feedback": "Natural weekly frequency with に.",
+                    "branch_label": "3x / week"
                   },
                   {
                     "id": "o3",
-                    "text": "一週間で三回だけありません。",
-                    "kana": "いっしゅうかんでさんかいだけありません。",
-                    "romaji": "isshuukandesankaidakearimasen。",
-                    "translation": "Broken grammar.",
+                    "text": "一週間五回に勉強します。",
+                    "kana": "いっしゅうかんごかいにべんきょうします。",
+                    "romaji": "isshuukangokainibenkyoushimasu。",
+                    "translation": "Puts に after 回 instead of period.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use [Period] に [N] 回 + affirmative verb."
+                    "feedback": "Place に after the period: 一週間に五回."
                   }
                 ]
               },
-              "t2_dur": {
+              "t2a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "毎日どのくらい勉強しますか。",
-                    "kana": "まいにちどのくらいべんきょうしますか。",
-                    "romaji": "mainichidonokuraibenkyoushimasuka。",
-                    "translation": "How long do you study each day?"
+                    "text": "五回！多いですね。毎日どのくらい勉強しますか。",
+                    "kana": "ごかい！おおいですね。まいにちどのくらいべんきょうしますか。",
+                    "romaji": "gokai！ooidesune。mainichidonokuraibenkyoushimasuka。",
+                    "translation": "Five times! That's a lot. How long do you study each day?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer two hours (remember: duration takes NO に!):",
+                "prompt": "Give a daily study duration (remember: NO に!):",
                 "options": [
                   {
                     "id": "o1",
@@ -762,20 +2548,20 @@
                     "romaji": "nijikanbenkyoushimasu。",
                     "translation": "I study for two hours.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Duration (二時間) never takes に.",
-                    "branch_label": "No に"
+                    "next_turn_id": "t3",
+                    "feedback": "Duration 二時間 takes zero に.",
+                    "branch_label": "2 hours"
                   },
                   {
                     "id": "o2",
-                    "text": "少し勉強します。一時間だけです。",
-                    "kana": "すこしべんきょうします。いちじかんだけです。",
-                    "romaji": "sukoshibenkyoushimasu。ichijikandakedesu。",
-                    "translation": "I study a little. Only one hour.",
+                    "text": "一時間半勉強します。",
+                    "kana": "いちじかんはんべんきょうします。",
+                    "romaji": "ichijikanhanbenkyoushimasu。",
+                    "translation": "I study for 1.5 hours.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Combines 少し and だけ naturally.",
-                    "branch_label": "With だけ"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean duration with zero に.",
+                    "branch_label": "1.5 hours"
                   },
                   {
                     "id": "o3",
@@ -785,54 +2571,617 @@
                     "translation": "Adds に after duration.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Drop に after duration — 二時 is '2:00' (takes に), 二時間 is '2 hours' (no に)."
+                    "feedback": "Drop に! 二時 = 2:00 (に), 二時間 = 2 hours (no に)."
                   }
                 ]
               },
-              "t2_lots": {
+              "t2b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "すごいですね。三年日本にいますか。",
-                    "kana": "すごいですね。さんねんにほんにいますか。",
-                    "romaji": "sugoidesune。sannennihonniimasuka。",
-                    "translation": "Have you been in Japan three years? / Three years?"
+                    "text": "三回ですね。一日にどのくらい勉強しますか。",
+                    "kana": "さんかいですね。いちにちにどのくらいべんきょうしますか。",
+                    "romaji": "sankaidesune。ichinichinidonokuraibenkyoushimasuka。",
+                    "translation": "Three times, nice. How long do you study in a day?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say only one year:",
+                "prompt": "Answer with a duration and NO に:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、一年だけです。",
-                    "kana": "いいえ、いちねんだけです。",
-                    "romaji": "iie、ichinendakedesu。",
-                    "translation": "No, only one year.",
+                    "text": "一時間勉強します。",
+                    "kana": "いちじかんべんきょうします。",
+                    "romaji": "ichijikanbenkyoushimasu。",
+                    "translation": "I study for one hour.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean duration + だけ ('only').",
-                    "branch_label": "一年だけ"
+                    "next_turn_id": "t3",
+                    "feedback": "Zero に after duration 一時間.",
+                    "branch_label": "1 hour"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、一ヶ月だけです。",
-                    "kana": "いいえ、いっかげつだけです。",
-                    "romaji": "iie、ikkagetsudakedesu。",
-                    "translation": "No, only one month.",
+                    "text": "三十分だけ勉強します。",
+                    "kana": "さんじゅっぷんだけべんきょうします。",
+                    "romaji": "sanjuppundakebenkyoushimasu。",
+                    "translation": "I study for only 30 minutes.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean duration with だけ.",
-                    "branch_label": "Months"
+                    "next_turn_id": "t3",
+                    "feedback": "Combines duration + だけ cleanly.",
+                    "branch_label": "30 min only"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、一年だけです。",
-                    "kana": "はい、いちねんだけです。",
-                    "romaji": "hai、ichinendakedesu。",
-                    "translation": "Contradicts three years.",
+                    "text": "一時間に勉強します。",
+                    "kana": "いちじかんにべんきょうします。",
+                    "romaji": "ichijikannibenkyoushimasu。",
+                    "translation": "Adds に after duration.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use いいえ when correcting 'three years' to 'one year.'"
+                    "feedback": "Duration words never take に."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "どこで勉強しますか。図書館ですか。",
+                    "kana": "どこでべんきょうしますか。としょかんですか。",
+                    "romaji": "dokodebenkyoushimasuka。toshokandesuka。",
+                    "translation": "Where do you study? At the library?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with the action location particle で:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、図書館で勉強します。",
+                    "kana": "はい、としょかんでべんきょうします。",
+                    "romaji": "hai、toshokandebenkyoushimasu。",
+                    "translation": "Yes, I study at the library.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Action sites take で.",
+                    "branch_label": "Library"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、家で勉強します。",
+                    "kana": "いいえ、いえでべんきょうします。",
+                    "romaji": "iie、iedebenkyoushimasu。",
+                    "translation": "No, I study at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clear correction + location で.",
+                    "branch_label": "At home"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、図書館に勉強します。",
+                    "kana": "はい、としょかんにべんきょうします。",
+                    "romaji": "hai、toshokannibenkyoushimasu。",
+                    "translation": "Uses に instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use で (not に) for the place where you study."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "何冊の本をつかいますか。",
+                    "kana": "なんさつのほんをつかいますか。",
+                    "romaji": "nansatsunohonotsukaimasuka。",
+                    "translation": "How many books do you use?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Anna how many books you read with 冊:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "本を二冊読みます。",
+                    "kana": "ほんをにさつよみます。",
+                    "romaji": "hononisatsuyomimasu。",
+                    "translation": "I read two books.",
+                    "quality": "correct",
+                    "next_turn_id": "t5a",
+                    "feedback": "Bound books take the counter 冊.",
+                    "branch_label": "Two books"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "本を一冊だけ読みます。",
+                    "kana": "ほんをいっさつだけよみます。",
+                    "romaji": "honoissatsudakeyomimasu。",
+                    "translation": "I read only one book.",
+                    "quality": "correct",
+                    "next_turn_id": "t5b",
+                    "feedback": "一冊 (issatsu) + だけ.",
+                    "branch_label": "One book only"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "本を二本読みます。",
+                    "kana": "ほんをにほんよみます。",
+                    "romaji": "hononihonyomimasu。",
+                    "translation": "Uses 本 for books.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 冊 for books, not 本."
+                  }
+                ]
+              },
+              "t5a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "二冊も！ノートも二冊ですか。",
+                    "kana": "にさつも！のーともにさつですか。",
+                    "romaji": "nisatsumo！noーtomonisatsudesuka。",
+                    "translation": "Two books! Two notebooks too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm notebooks with 冊:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、ノートも二冊です。",
+                    "kana": "はい、のーともにさつです。",
+                    "romaji": "hai、noーtomonisatsudesu。",
+                    "translation": "Yes, two notebooks too.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "も cleanly pairs with 二冊.",
+                    "branch_label": "Also two"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、ノートは一冊だけです。",
+                    "kana": "いいえ、のーとはいっさつだけです。",
+                    "romaji": "iie、noーtohaissatsudakedesu。",
+                    "translation": "No, only one notebook.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Contrastive は + だけ.",
+                    "branch_label": "Just one"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、ノートも二枚です。",
+                    "kana": "はい、のーともにまいです。",
+                    "romaji": "hai、noーtomonimaidesu。",
+                    "translation": "Uses 枚 for notebooks.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Bound notebooks take 冊, not 枚."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "一冊だけですね。ペンは何本ですか。",
+                    "kana": "いっさつだけですね。ぺんはなにほんですか。",
+                    "romaji": "issatsudakedesune。penhananihondesuka。",
+                    "translation": "Just one book. How many pens?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using the cylindrical counter 本:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ペンは二本です。",
+                    "kana": "ぺんはにほんです。",
+                    "romaji": "penhanihondesu。",
+                    "translation": "Two pens.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Pens take the cylindrical counter 本.",
+                    "branch_label": "Two pens"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ペンは三本だけです。",
+                    "kana": "ぺんはさんぼんだけです。",
+                    "romaji": "penhasanbondakedesu。",
+                    "translation": "Only three pens.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Notice voicing: 三本 = sanbon.",
+                    "branch_label": "Three pens"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ペンは二台です。",
+                    "kana": "ぺんはにだいです。",
+                    "romaji": "penhanidaidesu。",
+                    "translation": "Uses 台 for pens.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "台 counts machines/vehicles; pens take 本."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "うんどうはしますか。歩きますか。走りますか。",
+                    "kana": "うんどうはしますか。あるきますか。はしりますか。",
+                    "romaji": "undouhashimasuka。arukimasuka。hashirimasuka。",
+                    "translation": "Do you exercise? Do you walk or run?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Anna you walk, run, or swim:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、よく歩きます。走ります。",
+                    "kana": "はい、よくあるきます。はしります。",
+                    "romaji": "hai、yokuarukimasu。hashirimasu。",
+                    "translation": "Yes, I walk often and run.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Natural everyday exercise reply.",
+                    "branch_label": "Walk & run"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、泳ぎます。",
+                    "kana": "はい、およぎます。",
+                    "romaji": "hai、oyogimasu。",
+                    "translation": "Yes, I swim.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean verb usage.",
+                    "branch_label": "Swim"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、歩きました。",
+                    "kana": "はい、あるきました。",
+                    "romaji": "hai、arukimashita。",
+                    "translation": "Uses past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep non-past polite ます to talk about regular routine."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！一週間に何回うんどうしますか。",
+                    "kana": "いいですね！いっしゅうかんになんかいうんどうしますか。",
+                    "romaji": "iidesune！isshuukanninankaiundoushimasuka。",
+                    "translation": "Nice! How many times a week do you exercise?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give your weekly exercise frequency:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "一週間に四回走ります。",
+                    "kana": "いっしゅうかんによんかいはしります。",
+                    "romaji": "isshuukanniyonkaihashirimasu。",
+                    "translation": "I run four times a week.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "Exact frequency pattern [Period] に [N] 回.",
+                    "branch_label": "4x / week"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一週間に二回泳ぎます。",
+                    "kana": "いっしゅうかんににかいおよぎます。",
+                    "romaji": "isshuukanninikaioyogimasu。",
+                    "translation": "I swim twice a week.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "Exact frequency pattern [Period] に [N] 回.",
+                    "branch_label": "2x / week"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "一週間に四時間走ります。",
+                    "kana": "いっしゅうかんによじかんはしります。",
+                    "romaji": "isshuukanniyojikanhashirimasu。",
+                    "translation": "Confuses duration with frequency.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "何回 asks how many times — use 回, not 時間."
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "四回！どのくらい走りますか。",
+                    "kana": "よんかい！どのくらいはしりますか。",
+                    "romaji": "yonkai！donokuraihashirimasuka。",
+                    "translation": "Four times! How long do you run?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say 30 minutes or one hour (zero に!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "三十分走ります。",
+                    "kana": "さんじゅっぷんはしります。",
+                    "romaji": "sanjuppunhashirimasu。",
+                    "translation": "I run for 30 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Bare duration takes no に.",
+                    "branch_label": "30 min"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一時間走ります。",
+                    "kana": "いちじかんはしります。",
+                    "romaji": "ichijikanhashirimasu。",
+                    "translation": "I run for one hour.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean duration expression.",
+                    "branch_label": "1 hour"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "三十分に走ります。",
+                    "kana": "さんじゅっぷんにはしります。",
+                    "romaji": "sanjuppunnihashirimasu。",
+                    "translation": "Adds に after duration.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after duration words."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "二回ですね。どこで泳ぎますか。",
+                    "kana": "にかいですね。どこでおよぎますか。",
+                    "romaji": "nikaidesune。dokodeoyogimasuka。",
+                    "translation": "Twice a week. Where do you swim?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Anna where (action site takes で!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "大学の近くで泳ぎます。",
+                    "kana": "だいがくのちかくでおよぎます。",
+                    "romaji": "daigakunochikakudeoyogimasu。",
+                    "translation": "I swim near the university.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Location of action takes で.",
+                    "branch_label": "Near uni"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "うみの近くで泳ぎます。",
+                    "kana": "うみのちかくでおよぎます。",
+                    "romaji": "uminochikakudeoyogimasu。",
+                    "translation": "Near the sea.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use a place you know — and check action particle で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "大学に泳ぎます。",
+                    "kana": "だいがくにおよぎます。",
+                    "romaji": "daigakunioyogimasu。",
+                    "translation": "Uses に instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Swimming is an action, so the place takes で."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "日本語は何年勉強しますか。",
+                    "kana": "にほんごはなんねんべんきょうしますか。",
+                    "romaji": "nihongohanannenbenkyoushimasuka。",
+                    "translation": "How many years have you been studying Japanese? / do you study?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with 年 (years) or ヶ月 (months):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "二年勉強します。",
+                    "kana": "にねんべんきょうします。",
+                    "romaji": "ninenbenkyoushimasu。",
+                    "translation": "Two years.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean duration with 年 (no に!).",
+                    "branch_label": "Two years"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一年だけ勉強します。",
+                    "kana": "いちねんだけべんきょうします。",
+                    "romaji": "ichinendakebenkyoushimasu。",
+                    "translation": "Only one year.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Duration + だけ works smoothly.",
+                    "branch_label": "One year only"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "二年に勉強します。",
+                    "kana": "にねんにべんきょうします。",
+                    "romaji": "ninennibenkyoushimasu。",
+                    "translation": "Adds に after duration.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never add に after 年 durations."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "一ヶ月に何回、私と勉強しますか。",
+                    "kana": "いっかげつになんかい、わたしとべんきょうしますか。",
+                    "romaji": "ikkagetsuninankai、watashitobenkyoushimasuka。",
+                    "translation": "How many times a month do you study with me?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reply with monthly frequency:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "一ヶ月に四回勉強します。",
+                    "kana": "いっかげつによんかいべんきょうします。",
+                    "romaji": "ikkagetsuniyonkaibenkyoushimasu。",
+                    "translation": "Four times a month.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Exact pattern: [Period] に [N] 回.",
+                    "branch_label": "4x / month"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一ヶ月に二回だけ勉強します。",
+                    "kana": "いっかげつににかいだけべんきょうします。",
+                    "romaji": "ikkagetsuninikaidakebenkyoushimasu。",
+                    "translation": "Only twice a month.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "Clean frequency + だけ.",
+                    "branch_label": "2x / month"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "一ヶ月四回で勉強します。",
+                    "kana": "いっかげつよんかいでべんきょうします。",
+                    "romaji": "ikkagetsuyonkaidebenkyoushimasu。",
+                    "translation": "Wrong particle placement.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 一ヶ月に [N] 回."
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！明日は午後三時に会いますか。",
+                    "kana": "いいですね！あしたはごごさんじにあいますか。",
+                    "romaji": "iidesune！ashitahagogosanjiniaimasuka。",
+                    "translation": "Nice! Shall we meet tomorrow at 3:00 PM?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm tomorrow's time (zero に on 明日, に on 三時!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、明日、午後三時に会います。",
+                    "kana": "はい、あした、ごごさんじにあいます。",
+                    "romaji": "hai、ashita、gogosanjiniaimasu。",
+                    "translation": "Yes, let's meet tomorrow at 3:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Notice 明日 takes no に, while 三時 takes に!",
+                    "branch_label": "Confirm"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、三時に図書館で会います。",
+                    "kana": "はい、さんじにとしょかんであいます。",
+                    "romaji": "hai、sanjinitoshokandeaimasu。",
+                    "translation": "Yes, let's meet at 3:00 at the library.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Combines clock に and action site で.",
+                    "branch_label": "Time + place"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、明日に三時で会います。",
+                    "kana": "はい、あかにちにさんじであいます。",
+                    "romaji": "hai、akanichinisanjideaimasu。",
+                    "translation": "Wrong particles on both.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 明日 and use に after 三時."
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。つぎの日曜日、少し勉強しますか。",
+                    "kana": "わかりました。つぎのにちようび、すこしべんきょうしますか。",
+                    "romaji": "wakarimashita。tsuginonichiyoubi、sukoshibenkyoushimasuka。",
+                    "translation": "Got it. Want to study a little this Sunday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Sunday at 10:00 AM:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、日曜日の午前十時に会います。",
+                    "kana": "はい、にちようびのごぜんじゅうじにあいます。",
+                    "romaji": "hai、nichiyoubinogozenjuujiniaimasu。",
+                    "translation": "Yes, let's meet Sunday at 10:00 AM.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean weekday + clock time に.",
+                    "branch_label": "Sunday AM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、日曜日に二時間勉強します。",
+                    "kana": "はい、にちようびににじかんべんきょうします。",
+                    "romaji": "hai、nichiyoubininijikanbenkyoushimasu。",
+                    "translation": "Yes, let's study for two hours on Sunday.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Weekday takes に; duration 二時間 takes NO に!",
+                    "branch_label": "Day に + dur"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、日曜日に二時間に勉強します。",
+                    "kana": "はい、にちようびににじかんにべんきょうします。",
+                    "romaji": "hai、nichiyoubininijikannibenkyoushimasu。",
+                    "translation": "Adds に after duration.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Only the weekday gets に, never the duration 二時間."
                   }
                 ]
               },
@@ -840,33 +3189,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。いいですね！",
-                    "kana": "ああ、そうですか。いいですね！",
-                    "romaji": "aa、soudesuka。iidesune！",
-                    "translation": "Oh, I see. Nice!"
+                    "text": "ありがとうございます！明日会います！",
+                    "kana": "ありがとうございます！あしたあいます！",
+                    "romaji": "arigatougozaimasu！ashitaaimasu！",
+                    "translation": "Thanks! See you tomorrow!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You kept frequency に and bare duration distinct!"
+                "end_summary": "Balanced routine! You kept duration (no に) distinct from frequency (に N 回)."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました！",
-                    "kana": "わかりました！",
-                    "romaji": "wakarimashita！",
-                    "translation": "Got it!"
+                    "text": "ありがとうございます！日曜日会います。",
+                    "kana": "ありがとうございます！にちようびあいます。",
+                    "romaji": "arigatougozaimasu！nichiyoubiaimasu。",
+                    "translation": "Thanks! See you Sunday!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Crisp frequency & duration exchange!"
+                "end_summary": "Focused study plan! Counters, duration, and frequency are locked in."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Anna checks how long and how often you study.",
+          "grammar_explanation": "Anna checks in on how long and how often you study Japanese and exercise each week.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -879,7 +3228,7 @@
     {
       "lesson_id": "LES-N5-35-L5",
       "lesson_number": 5,
-      "title": "Checking Prices",
+      "title": "Electronics & Bike Shopping",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -888,11 +3237,11 @@
         {
           "screen_id": "SCR-N5-35-L5-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Checking Prices",
+          "prompt": "Electronics & Bike Shopping",
           "conversation_chat": {
             "chat_id": "CHAT-N5-35-05",
-            "topic": "Checking Prices",
-            "scenario": "John is buying a laptop and a car model and asks about big numbers.",
+            "topic": "Electronics & Bike Shopping",
+            "scenario": "John texts while comparing laptops, phones, TVs, and bicycles with big prices and the counter 台.",
             "partner_name": "John",
             "partner_avatar": "J",
             "partner_role": "Friend",
@@ -902,6 +3251,13 @@
                 "messages": [
                   {
                     "sender": "partner",
+                    "text": "今、でんきやにいます。",
+                    "kana": "いま、でんきやにいます。",
+                    "romaji": "ima、denkiyaniimasu。",
+                    "translation": "I'm at the electronics shop right now."
+                  },
+                  {
+                    "sender": "partner",
                     "text": "このパソコンはいくらですか。",
                     "kana": "このぱそこんはいくらですか。",
                     "romaji": "konopasokonhaikuradesuka。",
@@ -909,7 +3265,7 @@
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say it is 80,000 yen (八万円) or 50,000 yen (五万円):",
+                "prompt": "Tell John the price in tens of thousands (万):",
                 "options": [
                   {
                     "id": "o1",
@@ -918,8 +3274,8 @@
                     "romaji": "hachimanendesu。",
                     "translation": "It is 80,000 yen.",
                     "quality": "correct",
-                    "next_turn_id": "t2_big",
-                    "feedback": "Remember Japanese groups large numbers by 万 (10,000): 8 × 10,000 = 八万.",
+                    "next_turn_id": "t2a",
+                    "feedback": "Japanese groups large numbers by 万 (10,000): 8 × 10,000 = 八万.",
                     "branch_label": "80,000 yen"
                   },
                   {
@@ -929,7 +3285,7 @@
                     "romaji": "gomanendesu。",
                     "translation": "It is 50,000 yen.",
                     "quality": "correct",
-                    "next_turn_id": "t2_alt",
+                    "next_turn_id": "t2b",
                     "feedback": "5 × 10,000 = 五万円.",
                     "branch_label": "50,000 yen"
                   },
@@ -945,18 +3301,18 @@
                   }
                 ]
               },
-              "t2_big": {
+              "t2a": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "何台買いますか。",
-                    "kana": "なんだいかいますか。",
-                    "romaji": "nandaikaimasuka。",
-                    "translation": "How many laptops will you buy?"
+                    "text": "八万円！高いですね。何台買いますか。",
+                    "kana": "はちまんえん！たかいですね。なんだいかいますか。",
+                    "romaji": "hachimanen！takaidesune。nandaikaimasuka。",
+                    "translation": "80,000 yen! That's expensive. How many will you buy?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say only one (machine counter 台):",
+                "prompt": "Answer using the machine counter 台:",
                 "options": [
                   {
                     "id": "o1",
@@ -965,20 +3321,20 @@
                     "romaji": "ichidaidakekaimasu。",
                     "translation": "I'll buy only one.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "台 counts machines, electronics, and vehicles.",
-                    "branch_label": "Counter 台"
+                    "next_turn_id": "t3",
+                    "feedback": "Machines and electronics take the counter 台!",
+                    "branch_label": "One only"
                   },
                   {
                     "id": "o2",
-                    "text": "一台買います。",
-                    "kana": "いちだいかいます。",
-                    "romaji": "ichidaikaimasu。",
-                    "translation": "I'll buy one.",
+                    "text": "二台買います。",
+                    "kana": "にだいかいます。",
+                    "romaji": "nidaikaimasu。",
+                    "translation": "I'll buy two.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean counter placement.",
-                    "branch_label": "Simple"
+                    "next_turn_id": "t3",
+                    "feedback": "Accurate machine counter 台.",
+                    "branch_label": "Two laptops"
                   },
                   {
                     "id": "o3",
@@ -988,54 +3344,631 @@
                     "translation": "Uses 本 for a laptop.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Computers are machines — use 台, not 本."
+                    "feedback": "Use 台 (not 本) for laptops and electronics."
                   }
                 ]
               },
-              "t2_alt": {
+              "t2b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "そのバッグも三千円ですか。",
-                    "kana": "そのばっぐもさんぜんえんですか。",
-                    "romaji": "sonobaggumosanzenendesuka。",
-                    "translation": "Is that bag 3,000 yen too?"
+                    "text": "五万円ですか！やすいですね。何台ありますか。",
+                    "kana": "ごまんえんですか！やすいですね。なんだいありますか。",
+                    "romaji": "gomanendesuka！yasuidesune。nandaiarimasuka。",
+                    "translation": "50,000 yen! Nice. How many do they have?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Confirm yes, 3,000 yen (remember sound shift sanzen!):",
+                "prompt": "Tell John how many are in the shop with 台:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、三千円です。",
-                    "kana": "はい、さんぜんえんです。",
-                    "romaji": "hai、sanzenendesu。",
-                    "translation": "Yes, it's 3,000 yen.",
+                    "text": "三台あります。",
+                    "kana": "さんだいあります。",
+                    "romaji": "sandaiarimasu。",
+                    "translation": "They have three.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Note the voicing: 三千 = sanzen.",
-                    "branch_label": "3,000 yen"
+                    "next_turn_id": "t3",
+                    "feedback": "Inanimate count + あります with 台.",
+                    "branch_label": "Three in stock"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、三千円ではありません。六千円です。",
-                    "kana": "いいえ、さんぜんえんではありません。ろくせんえんです。",
-                    "romaji": "iie、sanzenendehaarimasen。rokusenendesu。",
-                    "translation": "No, not 3,000 yen. It's 6,000 yen.",
+                    "text": "五台あります。",
+                    "kana": "ごだいあります。",
+                    "romaji": "godaiarimasu。",
+                    "translation": "They have five.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean denial and correction with 円.",
-                    "branch_label": "Correct price"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean machine counter 台.",
+                    "branch_label": "Five in stock"
                   },
                   {
                     "id": "o3",
-                    "text": "はい、三百円です。",
-                    "kana": "はい、さんびゃくえんです。",
-                    "romaji": "hai、sanbyakuendesu。",
+                    "text": "三冊あります。",
+                    "kana": "さんさつあります。",
+                    "romaji": "sansatsuarimasu。",
+                    "translation": "Uses 冊 for laptops.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "冊 is for books; use 台 for laptops."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "スマホも買いますか。あそこにスマホがあります。",
+                    "kana": "すまほもかいますか。あそこにすまほがあります。",
+                    "romaji": "sumahomokaimasuka。asokonisumahogaarimasu。",
+                    "translation": "Will you buy a smartphone too? There are phones over there."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask how much the smartphone is:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "あのスマホはいくらですか。",
+                    "kana": "あのすまほはいくらですか。",
+                    "romaji": "anosumahohaikuradesuka。",
+                    "translation": "How much is that smartphone over there?",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Prenominal あの matches John's あそこ!",
+                    "branch_label": "Ask with あの"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あのスマホはいくつですか。",
+                    "kana": "あのすまほはいくつですか。",
+                    "romaji": "anosumahohaikutsudesuka。",
+                    "translation": "Asks count instead of price.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use いくら for price, not いくつ."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "あのスマホは何台ですか。",
+                    "kana": "あのすまほはなんだいですか。",
+                    "romaji": "anosumahohanandaidesuka。",
+                    "translation": "Asks how many units.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use いくら when asking the price."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "七万円です。買いますか。",
+                    "kana": "ななまんえんです。かいますか。",
+                    "romaji": "nanamanendesu。kaimasuka。",
+                    "translation": "It is 70,000 yen. Will you buy it?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Decide whether to buy a smartphone too:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、買いません。パソコンだけです。",
+                    "kana": "いいえ、かいません。ぱそこんだけです。",
+                    "romaji": "iie、kaimasen。pasokondakedesu。",
+                    "translation": "No, I won't buy it. Just the laptop.",
+                    "quality": "correct",
+                    "next_turn_id": "t5a",
+                    "feedback": "Clear negative + だけ ('only').",
+                    "branch_label": "Laptop only"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、スマホも一台買います。",
+                    "kana": "はい、すまほもいちだいかいます。",
+                    "romaji": "hai、sumahomoichidaikaimasu。",
+                    "translation": "Yes, I'll buy one smartphone too.",
+                    "quality": "correct",
+                    "next_turn_id": "t5b",
+                    "feedback": "Additive も + 台 counter.",
+                    "branch_label": "Add phone"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、スマホも一冊買います。",
+                    "kana": "はい、すまほもいっさつかいます。",
+                    "romaji": "hai、sumahomoissatsukaimasu。",
+                    "translation": "Uses 冊 for a phone.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Smartphones are machines — use 台, not 冊."
+                  }
+                ]
+              },
+              "t5a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。テレビは見ますか。",
+                    "kana": "わかりました。てれびはみますか。",
+                    "romaji": "wakarimashita。terebihamimasuka。",
+                    "translation": "Got it. Will you look at the TVs?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Ask how much the TV is or decline:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "テレビはいくらですか。",
+                    "kana": "てれびはいくらですか。",
+                    "romaji": "terebihaikuradesuka。",
+                    "translation": "How much is the TV?",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Exact price query pattern.",
+                    "branch_label": "Ask TV price"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、テレビは家に一台あります。",
+                    "kana": "いいえ、てれびはいえにいちだいあります。",
+                    "romaji": "iie、terebihaieniichidaiarimasu。",
+                    "translation": "No, I have one TV at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clean location に + 台 + あります.",
+                    "branch_label": "Have one"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、テレビは家に一台います。",
+                    "kana": "いいえ、てれびはいえにいちだいいます。",
+                    "romaji": "iie、terebihaieniichidaiimasu。",
+                    "translation": "Uses animate います for a TV.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "TVs are inanimate — always use あります, never います."
+                  }
+                ]
+              },
+              "t5b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "パソコン一台とスマホ一台ですね。",
+                    "kana": "ぱそこんいちだいとすまほいちだいですね。",
+                    "romaji": "pasokonichidaitosumahoichidaidesune。",
+                    "translation": "One laptop and one smartphone."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "テレビもいりますか。",
+                    "kana": "てれびもいりますか。",
+                    "romaji": "terebimoirimasuka。",
+                    "translation": "Do you need a TV too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Politely say no, you don't need a TV:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、テレビはいりません。家に一台あります。",
+                    "kana": "いいえ、てれびはいりません。いえにいちだいあります。",
+                    "romaji": "iie、terebihairimasen。ieniichidaiarimasu。",
+                    "translation": "No, I don't need a TV. I have one at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Accurate inanimate あります + 台.",
+                    "branch_label": "Have one"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、テレビは買いません。",
+                    "kana": "いいえ、てれびはかいません。",
+                    "romaji": "iie、terebihakaimasen。",
+                    "translation": "No, I won't buy a TV.",
+                    "quality": "correct",
+                    "next_turn_id": "t6",
+                    "feedback": "Clear polite negative.",
+                    "branch_label": "Won't buy"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、テレビは買いません。",
+                    "kana": "はい、てれびはかいません。",
+                    "romaji": "hai、terebihakaimasen。",
+                    "translation": "はい contradicts negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use いいえ when saying no."
+                  }
+                ]
+              },
+              "t6": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "自転車も見ますか。ここにもあります。",
+                    "kana": "じてんしゃもみますか。ここにもあります。",
+                    "romaji": "jitenshamomimasuka。kokonimoarimasu。",
+                    "translation": "Let's check the bicycles too — there are some here!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "何台ありますか。",
+                    "kana": "なんだいありますか。",
+                    "romaji": "nandaiarimasuka。",
+                    "translation": "How many bikes are there?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Remember bicycles ALSO take 台!",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "自転車が四台あります。",
+                    "kana": "じてんしゃがよんだいあります。",
+                    "romaji": "jitenshagayondaiarimasu。",
+                    "translation": "There are four bicycles.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Vehicles like bicycles and cars take 台!",
+                    "branch_label": "Counter 台"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "自転車が二台あります。",
+                    "kana": "じてんしゃがにだいあります。",
+                    "romaji": "jitenshaganidaiarimasu。",
+                    "translation": "There are two bicycles.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean vehicle counter 台.",
+                    "branch_label": "Two bikes"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "自転車が四本あります。",
+                    "kana": "じてんしゃがよんほんあります。",
+                    "romaji": "jitenshagayonhonarimasu。",
+                    "translation": "Uses 本 for bicycles.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Vehicles take 台, never 本."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "自転車はいくらですか。二万五千円ですか。",
+                    "kana": "じてんしゃはいくらですか。にまんごせんえんですか。",
+                    "romaji": "jitenshahaikuradesuka。nimangosenendesuka。",
+                    "translation": "How much is the bike? Is it 25,000 yen?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm 25,000 yen or correct to 35,000 yen:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、二万五千円です。",
+                    "kana": "はい、にまんごせんえんです。",
+                    "romaji": "hai、nimangosenendesu。",
+                    "translation": "Yes, it is 25,000 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t8a",
+                    "feedback": "Clean combo of 万 and 千.",
+                    "branch_label": "25,000 yen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、三万五千円です。",
+                    "kana": "いいえ、さんまんごせんえんです。",
+                    "romaji": "iie、sanmangosenendesu。",
+                    "translation": "No, it is 35,000 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t8b",
+                    "feedback": "Polite correction with いいえ and 万/千.",
+                    "branch_label": "35,000 yen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、二千五百円です。",
+                    "kana": "はい、にせんごひゃくえんです。",
+                    "romaji": "hai、nisengohyakuendesu。",
+                    "translation": "Says 2,500 yen.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "二万五千 is 25,000, not 2,500!"
+                  }
+                ]
+              },
+              "t8a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "二万五千円ですね。バッグも買いますか。",
+                    "kana": "にまんごせんえんですね。ばっぐもかいますか。",
+                    "romaji": "nimangosenendesune。baggumokaimasuka。",
+                    "translation": "25,000 yen. Will you buy a bag too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you'll buy one bag for 3,000 yen (check 三千 voicing!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、三千円のバッグを一つ買います。",
+                    "kana": "はい、さんぜんえんのばっぐをひとつかいます。",
+                    "romaji": "hai、sanzenennobagguohitotsukaimasu。",
+                    "translation": "Yes, I'll buy one 3,000-yen bag.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Note the voicing: 三千 = sanzen, joined by の.",
+                    "branch_label": "3,000-yen bag"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、バッグは買いません。",
+                    "kana": "いいえ、ばっぐはかいません。",
+                    "romaji": "iie、bagguhakaimasen。",
+                    "translation": "No, I won't buy a bag.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean polite negative.",
+                    "branch_label": "No bag"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、三百円のバッグを一つ買います。",
+                    "kana": "はい、さんびゃくえんのばっぐをひとつかいます。",
+                    "romaji": "hai、sanbyakuennobagguohitotsukaimasu。",
                     "translation": "Says 300 yen.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "百 is 100; 千 is 1,000."
+                    "feedback": "3,000 yen is 三千円, not 三百円."
+                  }
+                ]
+              },
+              "t8b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "三万五千円ですね。自転車も一台買いますか。",
+                    "kana": "さんまんごせんえんですね。じてんしゃもいちだいかいますか。",
+                    "romaji": "sanmangosenendesune。jitenshamoichidaikaimasuka。",
+                    "translation": "35,000 yen. Will you buy a bicycle too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm buying one bicycle or only the laptop:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、自転車も一台買います。",
+                    "kana": "はい、じてんしゃもいちだいかいます。",
+                    "romaji": "hai、jitenshamoichidaikaimasu。",
+                    "translation": "Yes, I'll buy one bicycle too.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Additive も + vehicle counter 台.",
+                    "branch_label": "Buy bike"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、自転車は買いません。",
+                    "kana": "いいえ、じてんしゃはかいません。",
+                    "romaji": "iie、jitenshahakaimasen。",
+                    "translation": "No, I won't buy a bicycle.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clear negative with contrastive は.",
+                    "branch_label": "Skip bike"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、自転車を一枚買います。",
+                    "kana": "はい、じてんしゃをいちまいかいます。",
+                    "romaji": "hai、jitenshaoichimaikaimasu。",
+                    "translation": "Uses 枚 for a bike.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Bikes are vehicles — always use 台."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "全部で十万円くらいですか。",
+                    "kana": "ぜんぶでじゅうまんえんくらいですか。",
+                    "romaji": "zenbudejuumanenkuraidesuka。",
+                    "translation": "Is it around 100,000 yen in total?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm 100,000 yen (十万円) or correct to 80,000 yen:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、十万円です。",
+                    "kana": "はい、じゅうまんえんです。",
+                    "romaji": "hai、juumanendesu。",
+                    "translation": "Yes, it is 100,000 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "10 × 10,000 = 十万! Never say 百千.",
+                    "branch_label": "100,000 yen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、八万円です。",
+                    "kana": "いいえ、はちまんえんです。",
+                    "romaji": "iie、hachimanendesu。",
+                    "translation": "No, it is 80,000 yen.",
+                    "quality": "correct",
+                    "next_turn_id": "t10",
+                    "feedback": "Clean correction using 万.",
+                    "branch_label": "80,000 yen"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、百万円です。",
+                    "kana": "はい、ひゃくまんえんです。",
+                    "romaji": "hai、hyakumanendesu。",
+                    "translation": "Says 1,000,000 yen.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "百万 is 1,000,000; 100,000 yen is 十万円."
+                  }
+                ]
+              },
+              "t10": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "何で家へ帰りますか。",
+                    "kana": "なんでいえへかえりますか。",
+                    "romaji": "nandeiehekaerimasuka。",
+                    "translation": "How will you go back home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with a transport method or on foot:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "タクシーで帰ります。",
+                    "kana": "たくしーでかえります。",
+                    "romaji": "takushiーdekaerimasu。",
+                    "translation": "I'll go home by taxi.",
+                    "quality": "correct",
+                    "next_turn_id": "t11a",
+                    "feedback": "Transport takes で before 帰ります.",
+                    "branch_label": "By taxi"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "自転車で帰ります。",
+                    "kana": "じてんしゃでかえります。",
+                    "romaji": "jitenshadekaerimasu。",
+                    "translation": "I'll ride the bicycle home.",
+                    "quality": "correct",
+                    "next_turn_id": "t11b",
+                    "feedback": "Bicycle + で + 帰ります!",
+                    "branch_label": "By bike"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "タクシーに帰ります。",
+                    "kana": "たくしーにかえります。",
+                    "romaji": "takushiーnikaerimasu。",
+                    "translation": "Uses に instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Means of transport takes で, not に."
+                  }
+                ]
+              },
+              "t11a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！家までどのくらいかかりますか。",
+                    "kana": "いいですね！いえまでどのくらいかかりますか。",
+                    "romaji": "iidesune！iemadedonokuraikakarimasuka。",
+                    "translation": "Nice! How long does it take to your home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say 20 minutes with zero に:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "二十分かかります。",
+                    "kana": "にじゅっぷんかかります。",
+                    "romaji": "nijuppunkakarimasu。",
+                    "translation": "It takes 20 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Bare duration takes no に.",
+                    "branch_label": "20 min"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "十五分かかります。",
+                    "kana": "じゅうごふんかかります。",
+                    "romaji": "juugofunkakarimasu。",
+                    "translation": "It takes 15 minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean duration reply.",
+                    "branch_label": "15 min"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "二十分にかかります。",
+                    "kana": "にじゅっぷんにかかります。",
+                    "romaji": "nijuppunnikakarimasu。",
+                    "translation": "Adds に after duration.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after duration words."
+                  }
+                ]
+              },
+              "t11b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "新しい自転車、いいですね！毎日どのくらい自転車で走りますか。",
+                    "kana": "あたらしいじてんしゃ、いいですね！まいにちどのくらいじてんしゃではしりますか。",
+                    "romaji": "atarashiijitensha、iidesune！mainichidonokuraijitenshadehashirimasuka。",
+                    "translation": "Nice new bike! How long will you ride each day?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say 30 minutes or one hour (zero に!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "毎日三十分走ります。",
+                    "kana": "まいにちさんじゅっぷんはしります。",
+                    "romaji": "mainichisanjuppunhashirimasu。",
+                    "translation": "I'll ride 30 minutes every day.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Neither 毎日 nor 三十分 takes に!",
+                    "branch_label": "30 min/day"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "一週間に五回、自転車で駅へ行きます。",
+                    "kana": "いっしゅうかんにごかい、じてんしゃでえきへいきます。",
+                    "romaji": "isshuukannigokai、jitenshadeekiheikimasu。",
+                    "translation": "Five times a week I'll bike to the station.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Great combo of frequency に and transport で!",
+                    "branch_label": "5x / week"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "毎日に三十分走ります。",
+                    "kana": "まいにちにさんじゅっぷんはしります。",
+                    "romaji": "mainichinisanjuppunhashirimasu。",
+                    "translation": "Adds に after 毎日.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Relative time word 毎日 never takes に."
                   }
                 ]
               },
@@ -1043,33 +3976,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "ありがとうございます！きをつけて帰ってください。",
+                    "kana": "ありがとうございます！きをつけてかえってください。",
+                    "romaji": "arigatougozaimasu！kiotsuketekaettekudasai。",
+                    "translation": "Thanks! Have a safe trip home."
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You handled 百・千・万 prices and machine counter 台!"
+                "end_summary": "Smart shopping! You mastered 百・千・万 prices and machine/vehicle counter 台."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。ありがとうございます。",
-                    "kana": "ああ、そうですか。ありがとうございます。",
-                    "romaji": "aa、soudesuka。arigatougozaimasu。",
-                    "translation": "Oh, I see. Thanks!"
+                    "text": "ありがとうございます！自転車、いいですね！",
+                    "kana": "ありがとうございます！じてんしゃ、いいですね！",
+                    "romaji": "arigatougozaimasu！jitensha、iidesune！",
+                    "translation": "Thanks! Enjoy the bicycle!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Batch 07 shopping, numbers & counters mastered!"
+                "end_summary": "All Batch 07 shopping, counters, and frequency rules mastered!"
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "John is buying a laptop and a car model and asks about big numbers.",
+          "grammar_explanation": "John texts while comparing laptops, phones, TVs, and bicycles with big prices and the counter 台.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {

@@ -60,7 +60,7 @@
     {
       "lesson_id": "LES-N5-20-L1",
       "lesson_number": 1,
-      "title": "Coffee & Bread at the Cafe",
+      "title": "Ordering Lunch at a Cafe",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -69,11 +69,11 @@
         {
           "screen_id": "SCR-N5-20-L1-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Coffee & Bread at the Cafe",
+          "prompt": "Ordering Lunch at a Cafe",
           "conversation_chat": {
             "chat_id": "CHAT-N5-20-01",
-            "topic": "Coffee & Bread at the Cafe",
-            "scenario": "Yuki is at the cafe and asks what you're having.",
+            "topic": "Ordering Lunch at a Cafe",
+            "scenario": "You are at the cafe near the station with Yuki, deciding what to order and where to sit for lunch.",
             "partner_name": "Yuki",
             "partner_avatar": "Y",
             "partner_role": "Friend",
@@ -83,93 +83,53 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "カフェで何を食べますか。",
-                    "kana": "かふぇでなにをたべますか。",
-                    "romaji": "kafuedenaniotabemasuka。",
-                    "translation": "What will you eat at the cafe?"
-                  }
-                ],
-                "is_end": false,
-                "prompt": "Tell Yuki you'll eat bread and drink coffee:",
-                "options": [
-                  {
-                    "id": "o1",
-                    "text": "パンを食べます。コーヒーも飲みます。",
-                    "kana": "ぱんをたべます。こーひーものみます。",
-                    "romaji": "panotabemasu。koーhiーmonomimasu。",
-                    "translation": "I'll eat bread. I'll drink coffee too.",
-                    "quality": "correct",
-                    "next_turn_id": "t2_drink",
-                    "feedback": "Pairs direct-object を with 食べます and adds も for the drink.",
-                    "branch_label": "Natural pair"
+                    "text": "こんにちは！このカフェで昼ご飯を食べますか。",
+                    "kana": "こんにちは！このかふぇでひるごはんをたべますか。",
+                    "romaji": "konnichiha！konokafuedehirugohanotabemasuka。",
+                    "translation": "Hello! Will you eat lunch at this cafe?"
                   },
-                  {
-                    "id": "o2",
-                    "text": "サンドイッチを食べます。",
-                    "kana": "さんどいっちをたべます。",
-                    "romaji": "sandoicchiotabemasu。",
-                    "translation": "I'll eat a sandwich.",
-                    "quality": "correct",
-                    "next_turn_id": "t2_sand",
-                    "feedback": "Clean transitive verb phrase with を.",
-                    "branch_label": "Alternative"
-                  },
-                  {
-                    "id": "o3",
-                    "text": "パンを食べません。",
-                    "kana": "ぱんをたべません。",
-                    "romaji": "panotabemasen。",
-                    "translation": "I won't eat bread.",
-                    "quality": "wrong",
-                    "next_turn_id": null,
-                    "feedback": "Yuki asked what you WILL eat — use affirmative 食べます."
-                  }
-                ]
-              },
-              "t2_drink": {
-                "messages": [
                   {
                     "sender": "partner",
-                    "text": "私はコーヒーを飲みません。お茶を飲みます。",
-                    "kana": "わたしはこーひーをのみません。おちゃをのみます。",
-                    "romaji": "watashihakoーhiーonomimasen。ochaonomimasu。",
-                    "translation": "I don't drink coffee. I drink tea."
+                    "text": "何を食べますか。",
+                    "kana": "なにをたべますか。",
+                    "romaji": "naniotabemasuka。",
+                    "translation": "What will you eat?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Ask what Yuki will buy or eat at the cafe:",
+                "prompt": "Tell Yuki what you will eat for lunch:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "ユキさんは何を食べますか。",
-                    "kana": "ゆきさんはなにをたべますか。",
-                    "romaji": "yukisanhananiotabemasuka。",
-                    "translation": "What will you eat, Yuki?",
+                    "text": "はい、ここでサンドイッチを食べます。",
+                    "kana": "はい、ここでさんどいっちをたべます。",
+                    "romaji": "hai、kokodesandoicchiotabemasu。",
+                    "translation": "Yes, I'll eat a sandwich here.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Natural question with 何 + を.",
-                    "branch_label": "Direct を"
+                    "next_turn_id": "t2_sand",
+                    "feedback": "Clean action location で + direct object を + 食べます.",
+                    "branch_label": "Sandwich"
                   },
                   {
                     "id": "o2",
-                    "text": "ケーキも食べますか。",
-                    "kana": "けーきもたべますか。",
-                    "romaji": "keーkimotabemasuka。",
-                    "translation": "Will you eat cake too?",
+                    "text": "はい、カレーとサラダを食べます。",
+                    "kana": "はい、かれーとさらだをたべます。",
+                    "romaji": "hai、kareーtosaradaotabemasu。",
+                    "translation": "Yes, I'll eat curry and salad.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Friendly yes/no question with additive も.",
-                    "branch_label": "Suggest cake"
+                    "next_turn_id": "t2_curry",
+                    "feedback": "Great pairing of two food nouns with と before を.",
+                    "branch_label": "Curry & salad"
                   },
                   {
                     "id": "o3",
-                    "text": "カフェに何を食べますか。",
-                    "kana": "かふぇになにをたべますか。",
-                    "romaji": "kafueninaniotabemasuka。",
-                    "translation": "Uses に instead of で.",
+                    "text": "はい、ここにサンドイッチを食べます。",
+                    "kana": "はい、ここにさんどいっちをたべます。",
+                    "romaji": "hai、kokonisandoicchiotabemasu。",
+                    "translation": "Wrong particle for action location.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Action locations like eating take で, never に."
+                    "feedback": "Use で (not に) to mark the place where an action like 食べます happens."
                   }
                 ]
               },
@@ -177,46 +137,646 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ジュースも飲みますか。",
-                    "kana": "じゅーすものみますか。",
-                    "romaji": "juーsumonomimasuka。",
-                    "translation": "Will you drink juice too?"
+                    "text": "サンドイッチ、いいですね！私はパンを食べます。",
+                    "kana": "さんどいっち、いいですね！わたしはぱんをたべます。",
+                    "romaji": "sandoicchi、iidesune！watashihapanotabemasu。",
+                    "translation": "A sandwich sounds nice! I'll eat bread."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "そのサンドイッチは、魚ですか。肉ですか。",
+                    "kana": "そのさんどいっちは、さかなですか。にくですか。",
+                    "romaji": "sonosandoicchiha、sakanadesuka。nikudesuka。",
+                    "translation": "Is that sandwich fish or meat?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Politely decline juice and say you'll drink water:",
+                "prompt": "Answer whether it has meat or fish:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、ジュースは飲みません。水を飲みます。",
-                    "kana": "いいえ、じゅーすはのみません。すいをのみます。",
-                    "romaji": "iie、juーsuhanomimasen。suionomimasu。",
-                    "translation": "No, I don't drink juice. I'll drink water.",
+                    "text": "肉のサンドイッチです。",
+                    "kana": "にくのさんどいっちです。",
+                    "romaji": "nikunosandoicchidesu。",
+                    "translation": "It's a meat sandwich.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Topic/contrast は naturally replaces を inside negatives!",
-                    "branch_label": "Contrast は"
+                    "next_turn_id": "t3",
+                    "feedback": "Great use of の to describe the kind of sandwich."
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、水を飲みます。",
-                    "kana": "いいえ、すいをのみます。",
-                    "romaji": "iie、suionomimasu。",
-                    "translation": "No, I'll drink water.",
+                    "text": "いいえ、肉ではありません。魚のサンドイッチです。",
+                    "kana": "いいえ、にくではありません。さかなのさんどいっちです。",
+                    "romaji": "iie、nikudehaarimasen。sakananosandoicchidesu。",
+                    "translation": "No, it's not meat. It's a fish sandwich.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Short, polite alternative.",
-                    "branch_label": "Concise"
+                    "next_turn_id": "t3",
+                    "feedback": "Clear negative correction followed by the right noun."
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、水を飲みません。",
-                    "kana": "いいえ、すいをのみません。",
-                    "romaji": "iie、suionomimasen。",
-                    "translation": "No, I won't drink water.",
+                    "text": "肉のサンドイッチを食べません。",
+                    "kana": "にくのさんどいっちをたべません。",
+                    "romaji": "nikunosandoicchiotabemasen。",
+                    "translation": "Denies eating a meat sandwich instead of answering.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "This declines water instead of juice."
+                    "feedback": "Yuki asked which kind it is (魚か肉か). Answer clearly with です or ではありません."
+                  }
+                ]
+              },
+              "t2_curry": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "カレーとサラダですか！私はパンも食べます。",
+                    "kana": "かれーとさらだですか！わたしはぱんもたべます。",
+                    "romaji": "kareーtosaradadesuka！watashihapanmotabemasu。",
+                    "translation": "Curry and salad! I'll also eat bread."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "カレーは、肉のカレーですか。",
+                    "kana": "かれーは、にくのかれーですか。",
+                    "romaji": "kareーha、nikunokareーdesuka。",
+                    "translation": "Is the curry meat curry?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm whether the curry is meat or fish:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、肉のカレーです。",
+                    "kana": "はい、にくのかれーです。",
+                    "romaji": "hai、nikunokareーdesu。",
+                    "translation": "Yes, it's meat curry.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Natural affirmative answer with の."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、肉じゃありません。魚のカレーです。",
+                    "kana": "いいえ、にくじゃありません。さかなのかれーです。",
+                    "romaji": "iie、nikujaarimasen。sakananokareーdesu。",
+                    "translation": "No, it's not meat. It's fish curry.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Natural conversational denial with じゃありません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、カレーは肉にです。",
+                    "kana": "はい、かれーはにくにです。",
+                    "romaji": "hai、kareーhanikunidesu。",
+                    "translation": "Extraneous に before です.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Do not insert に before です. Simply say 肉のカレーです."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。サラダも買いますか。",
+                    "kana": "なるほど。さらだもかいますか。",
+                    "romaji": "naruhodo。saradamokaimasuka。",
+                    "translation": "I see. Will you buy a salad too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Yuki whether you'll buy a salad:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、サラダも買います。",
+                    "kana": "はい、さらだもかいます。",
+                    "romaji": "hai、saradamokaimasu。",
+                    "translation": "Yes, I'll buy a salad too.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Nice use of additive も with 買います."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、サラダは買いません。",
+                    "kana": "いいえ、さらだはかいません。",
+                    "romaji": "iie、saradahakaimasen。",
+                    "translation": "No, I won't buy a salad.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Using は marks contrast cleanly with the negative verb 買いません."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、サラダも買います。",
+                    "kana": "いいえ、さらだもかいます。",
+                    "romaji": "iie、saradamokaimasu。",
+                    "translation": "Contradicts いいえ with affirmative 買います.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "When declining with いいえ, match it with negative 買いません."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私はケーキも見ます。あそこにありますよ。",
+                    "kana": "わたしはけーきもみます。あそこにありますよ。",
+                    "romaji": "watashihakeーkimomimasu。asokoniarimasuyo。",
+                    "translation": "I'll look at the cake too. It's over there."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "ケーキは、何のケーキですか。",
+                    "kana": "けーきは、なんのけーきですか。",
+                    "romaji": "keーkiha、nannokeーkidesuka。",
+                    "translation": "What kind of cake is that cake?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say it's a banana cake:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "バナナのケーキです。",
+                    "kana": "ばななのけーきです。",
+                    "romaji": "banananokeーkidesu。",
+                    "translation": "It's a banana cake.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Exact use of の to link modifier and noun."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "バナナのケーキがあります。",
+                    "kana": "ばななのけーきがあります。",
+                    "romaji": "banananokeーkigaarimasu。",
+                    "translation": "There is a banana cake.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Because the topic is already established as ケーキは, answer simply with バナナのケーキです."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "バナナをケーキです。",
+                    "kana": "ばななをけーきです。",
+                    "romaji": "bananaokeーkidesu。",
+                    "translation": "Uses を instead of の.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "を marks the object of an action verb. Use の to connect two nouns (バナナのケーキ)."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、本当ですか！じゃあ、飲みますか。何を飲みますか。",
+                    "kana": "ああ、ほんとうですか！じゃあ、のみますか。なにをのみますか。",
+                    "romaji": "aa、hontoudesuka！jaa、nomimasuka。nanionomimasuka。",
+                    "translation": "Oh, really! Well then, will you drink something? What will you drink?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose your drink:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "コーヒーを飲みます。",
+                    "kana": "こーひーをのみます。",
+                    "romaji": "koーhiーonomimasu。",
+                    "translation": "I'll drink coffee.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_coffee",
+                    "feedback": "Direct object を + 飲みます.",
+                    "branch_label": "Coffee"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "お茶かジュースを飲みます。",
+                    "kana": "おちゃかじゅーすをのみます。",
+                    "romaji": "ochakajuーsuonomimasu。",
+                    "translation": "I'll drink tea or juice.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_tea",
+                    "feedback": "か cleanly connects alternatives before を.",
+                    "branch_label": "Tea / juice"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "コーヒーは食べます。",
+                    "kana": "こーひーはたべます。",
+                    "romaji": "koーhiーhatabemasu。",
+                    "translation": "Wrong verb and particle for drinking coffee.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use を (not は) and 飲みます (to drink), not 食べます (to eat)."
+                  }
+                ]
+              },
+              "t6_coffee": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私はコーヒーを飲みません。ミルクとジュースを飲みます。",
+                    "kana": "わたしはこーひーをのみません。みるくとじゅーすをのみます。",
+                    "romaji": "watashihakoーhiーonomimasen。mirukutojuーsuonomimasu。",
+                    "translation": "I don't drink coffee. I drink milk and juice."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "コーヒーにミルクはありますか。",
+                    "kana": "こーひーにみるくはありますか。",
+                    "romaji": "koーhiーnimirukuhaarimasuka。",
+                    "translation": "Is there milk for the coffee?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm milk is next to the coffee:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、あそこの机の上にあります。",
+                    "kana": "はい、あそこのつくえのうえにあります。",
+                    "romaji": "hai、asokonotsukuenoueniarimasu。",
+                    "translation": "Yes, it's on top of that desk/table over there.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Static existence uses に + あります with spatial noun 上."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、ミルクはコーヒーの隣にあります。",
+                    "kana": "はい、みるくはこーひーのとなりにあります。",
+                    "romaji": "hai、mirukuhakoーhiーnotonariniarimasu。",
+                    "translation": "Yes, the milk is next to the coffee.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clear position description with の隣に + あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、あそこの机の上であります。",
+                    "kana": "はい、あそこのつくえのうえであります。",
+                    "romaji": "hai、asokonotsukuenouedearimasu。",
+                    "translation": "Uses で instead of に with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Existence verbs (あります/います) always take に, not で."
+                  }
+                ]
+              },
+              "t6_tea": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！私もお茶を飲みます。",
+                    "kana": "いいですね！わたしもおちゃをのみます。",
+                    "romaji": "iidesune！watashimoochaonomimasu。",
+                    "translation": "Nice! I'll drink tea too."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "水もここにありますか。",
+                    "kana": "すいもここにありますか。",
+                    "romaji": "suimokokoniarimasuka。",
+                    "translation": "Is there water here too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm where the water is:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、右の机の上にあります。",
+                    "kana": "はい、みぎのつくえのうえにあります。",
+                    "romaji": "hai、miginotsukuenoueniarimasu。",
+                    "translation": "Yes, it's on top of the table on the right.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Exact use of 右の机の上に + あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、ここにはありません。後ろの机の上にあります。",
+                    "kana": "いいえ、ここにはありません。うしろのつくえのうえにあります。",
+                    "romaji": "iie、kokonihaarimasen。ushironotsukuenoueniarimasu。",
+                    "translation": "No, it's not here. It's on the table in the back.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Great contrast with にはありません and spatial location 後ろ."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、ここにいます。",
+                    "kana": "はい、ここにいます。",
+                    "romaji": "hai、kokoniimasu。",
+                    "translation": "Uses います for water.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "水 (water) is inanimate, so use あります instead of います."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます。どこで食べますか。",
+                    "kana": "ありがとうございます。どこでたべますか。",
+                    "romaji": "arigatougozaimasu。dokodetabemasuka。",
+                    "translation": "Thank you. Where shall we eat?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest a table near the window or next to the door:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "あの椅子の前の机で食べます。",
+                    "kana": "あのいすのまえのつくえでたべます。",
+                    "romaji": "anoisunomaenotsukuedetabemasu。",
+                    "translation": "We'll eat at the table in front of that chair.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Great combination of spatial の前に with action marker で."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "カフェの外の机で食べます。",
+                    "kana": "かふぇのそとのつくえでたべます。",
+                    "romaji": "kafuenosotonotsukuedetabemasu。",
+                    "translation": "We'll eat at the table outside the cafe.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Uses 外の机で accurately to mark where you'll eat."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "カフェの外の机に食べます。",
+                    "kana": "かふぇのそとのつくえにたべます。",
+                    "romaji": "kafuenosotonotsukuenitabemasu。",
+                    "translation": "Uses に instead of で with 食べます.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "食べます is an action verb, so its location requires で, not に."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！あ、猫がいますよ。カフェの外にいます。",
+                    "kana": "いいですね！あ、ねこがいますよ。かふぇのそとにいます。",
+                    "romaji": "iidesune！a、nekogaimasuyo。kafuenosotoniimasu。",
+                    "translation": "Nice! Oh, there's a cat. It's outside the cafe."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "スプーンとフォークは、どこにありますか。",
+                    "kana": "すぷーんとふぉーくは、どこにありますか。",
+                    "romaji": "supuーntofuoーkuha、dokoniarimasuka。",
+                    "translation": "Where are the spoon and fork?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Yuki where the utensils are:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "この机の中にあります。",
+                    "kana": "このつくえのなかにあります。",
+                    "romaji": "konotsukuenonakaniarimasu。",
+                    "translation": "They are inside this table/drawer.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Accurate inanimate existence with の中にあります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "右の机の下であります。",
+                    "kana": "みぎのつくえのしたであります。",
+                    "romaji": "miginotsukuenoshitadearimasu。",
+                    "translation": "Uses で instead of に with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Existence verbs (あります/います) take に for location, never で: この机の中にあります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "この机の中であります。",
+                    "kana": "このつくえのなかであります。",
+                    "romaji": "konotsukuenonakadearimasu。",
+                    "translation": "Uses で with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use に (not で) with the existence verb あります."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、あります！",
+                    "kana": "ああ、あります！",
+                    "romaji": "aa、arimasu！",
+                    "translation": "Oh, they are there!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "ケーキもここで食べますか。ここで買いますか。",
+                    "kana": "けーきもここでたべますか。ここでかいますか。",
+                    "romaji": "keーkimokokodetabemasuka。kokodekaimasuka。",
+                    "translation": "Will you eat cake here too? Or buy it here?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Decide whether to eat cake at the cafe or buy it for home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "このカフェで食べます。",
+                    "kana": "このかふぇでたべます。",
+                    "romaji": "konokafuedetabemasu。",
+                    "translation": "I'll eat it at this cafe.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_here",
+                    "feedback": "Action location で + 食べます.",
+                    "branch_label": "Eat at cafe"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ここでケーキを買います。家で食べます。",
+                    "kana": "ここでけーきをかいます。いえでたべます。",
+                    "romaji": "kokodekeーkiokaimasu。iedetabemasu。",
+                    "translation": "I'll buy the cake here and eat it at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_take",
+                    "feedback": "Clean separation of the two action locations with で.",
+                    "branch_label": "Take home"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ここでケーキを飲みます。",
+                    "kana": "ここでけーきをのみます。",
+                    "romaji": "kokodekeーkionomimasu。",
+                    "translation": "Uses 飲みます for cake.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You eat cake (食べます), not drink it (飲みます)."
+                  }
+                ]
+              },
+              "t10_here": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！フォークでケーキを食べますか。",
+                    "kana": "いいですね！ふぉーくでけーきをたべますか。",
+                    "romaji": "iidesune！fuoーkudekeーkiotabemasuka。",
+                    "translation": "Nice! Will you eat the cake with a fork?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm the utensil you use for cake:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、フォークで食べます。",
+                    "kana": "はい、ふぉーくでたべます。",
+                    "romaji": "hai、fuoーkudetabemasu。",
+                    "translation": "Yes, I'll eat it with a fork.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Instrumental で marks the tool (フォーク)."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、スプーンで食べます。",
+                    "kana": "いいえ、すぷーんでたべます。",
+                    "romaji": "iie、supuーndetabemasu。",
+                    "translation": "No, I'll eat it with a spoon.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Correct denial + alternative tool with で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、フォークを食べます。",
+                    "kana": "はい、ふぉーくをたべます。",
+                    "romaji": "hai、fuoーkuotabemasu。",
+                    "translation": "Uses を instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "フォークを would mean eating the fork itself! Use で for the tool."
+                  }
+                ]
+              },
+              "t10_take": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですね！家の人も食べますか。",
+                    "kana": "そうですね！いえのひともたべますか。",
+                    "romaji": "soudesune！ienohitomotabemasuka。",
+                    "translation": "True! Will people at home eat too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you'll buy bread at the convenience store next door too:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい。隣のコンビニでパンも買います。",
+                    "kana": "はい。となりのこんびにでぱんもかいます。",
+                    "romaji": "hai。tonarinokonbinidepanmokaimasu。",
+                    "translation": "Yes. I'll also buy bread at the convenience store next door.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Natural combination of 隣, location で, and additive も."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、ケーキは私のです。コンビニで水を買います。",
+                    "kana": "いいえ、けーきはわたしのです。こんびにですいをかいます。",
+                    "romaji": "iie、keーkihawatashinodesu。konbinidesuiokaimasu。",
+                    "translation": "No, the cake is mine. I'll buy water at the convenience store.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clean possessive 私の + location で + object を."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、コンビニにパンを買います。",
+                    "kana": "いいえ、こんびににぱんをかいます。",
+                    "romaji": "iie、konbininipanokaimasu。",
+                    "translation": "Uses に instead of で with 買います.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "買います is an action verb, so the shop takes で, not に."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "じゃあ、その机で昼ご飯を食べます！",
+                    "kana": "じゃあ、そのつくえでひるごはんをたべます！",
+                    "romaji": "jaa、sonotsukuedehirugohanotabemasu！",
+                    "translation": "Okay, let's eat lunch at that table!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "ユキのお茶はどこですか。",
+                    "kana": "ゆきのおちゃはどこですか。",
+                    "romaji": "yukinoochahadokodesuka。",
+                    "translation": "Where is Yuki's tea?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Point out Yuki's tea and wrap up the lunch order:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ユキさんのお茶はこれです。どうぞ！",
+                    "kana": "ゆきさんのおちゃはこれです。どうぞ！",
+                    "romaji": "yukisannoochahakoredesu。douzo！",
+                    "translation": "Yuki's tea is this one. Here you go!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Polite possessive の + これ demonstrative.",
+                    "branch_label": "Hand tea"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あそこにあります。私のはこれです。ありがとうございます！",
+                    "kana": "あそこにあります。わたしのはこれです。ありがとうございます！",
+                    "romaji": "asokoniarimasu。watashinohakoredesu。arigatougozaimasu！",
+                    "translation": "It's over there. Mine is this one. Thank you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Great contrast between あそこにあります and 私のはこれです.",
+                    "branch_label": "Point & thank"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ユキさんのお茶はここにいます。",
+                    "kana": "ゆきさんのおちゃはここにいます。",
+                    "romaji": "yukisannoochahakokoniimasu。",
+                    "translation": "Uses います for tea.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "お茶 (tea) is inanimate — use あります or です, not います."
                   }
                 ]
               },
@@ -224,33 +784,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、いいですね。ケーキを食べます。",
-                    "kana": "ああ、いいですね。けーきをたべます。",
-                    "romaji": "aa、iidesune。keーkiotabemasu。",
-                    "translation": "Oh, sounds good! I'll eat cake."
+                    "text": "ありがとうございます！いただきます！",
+                    "kana": "ありがとうございます！いただきます！",
+                    "romaji": "arigatougozaimasu！itadakimasu！",
+                    "translation": "Thank you! Let's eat!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You used direct-object を, action location で, and contrast は naturally!"
+                "end_summary": "You completed a full cafe lunch order using を, action location で, existence に, and instrumental で."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "はい、食べます！",
-                    "kana": "はい、たべます！",
-                    "romaji": "hai、tabemasu！",
-                    "translation": "Yes, I will!"
+                    "text": "わあ、ありがとうございます！昼ご飯、楽しみですね！",
+                    "kana": "わあ、ありがとうございます！ひるごはん、らくしみですね！",
+                    "romaji": "waa、arigatougozaimasu！hirugohan、rakushimidesune！",
+                    "translation": "Oh, thank you! Lunch looks great!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Fun cafe chat with transitive verbs!"
+                "end_summary": "Natural wrap-up contrasting location で vs に, utensils with で, and possessions with の."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Yuki is at the cafe and asks what you're having.",
+          "grammar_explanation": "You are at the cafe near the station with Yuki, deciding what to order and where to sit for lunch.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -263,7 +823,7 @@
     {
       "lesson_id": "LES-N5-20-L2",
       "lesson_number": 2,
-      "title": "Where Do You Study?",
+      "title": "Study Habits: Library vs Home",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -272,11 +832,11 @@
         {
           "screen_id": "SCR-N5-20-L2-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Where Do You Study?",
+          "prompt": "Study Habits: Library vs Home",
           "conversation_chat": {
             "chat_id": "CHAT-N5-20-02",
-            "topic": "Where Do You Study?",
-            "scenario": "Ken asks where you study and read books.",
+            "topic": "Study Habits: Library vs Home",
+            "scenario": "Classmate Ken texts you to compare how and where you each study Japanese.",
             "partner_name": "Ken",
             "partner_avatar": "K",
             "partner_role": "Classmate",
@@ -286,93 +846,91 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "毎日どこで勉強しますか。",
-                    "kana": "まいにちどこでべんきょうしますか。",
-                    "romaji": "mainichidokodebenkyoushimasuka。",
-                    "translation": "Where do you study every day?"
+                    "text": "こんにちは！いつもどこで日本語を勉強しますか。",
+                    "kana": "こんにちは！いつもどこでにほんごをべんきょうしますか。",
+                    "romaji": "konnichiha！itsumodokodenihongoobenkyoushimasuka。",
+                    "translation": "Hello! Where do you always study Japanese?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer that you study at the library:",
+                "prompt": "Tell Ken whether you study at the library or at home:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "図書館で勉強します。",
-                    "kana": "としょかんでべんきょうします。",
-                    "romaji": "toshokandebenkyoushimasu。",
-                    "translation": "I study at the library.",
+                    "text": "大学の図書館で勉強します。",
+                    "kana": "だいがくのとしょかんでべんきょうします。",
+                    "romaji": "daigakunotoshokandebenkyoushimasu。",
+                    "translation": "I study at the university library.",
                     "quality": "correct",
-                    "next_turn_id": "t2_read",
-                    "feedback": "Action verbs like 勉強します always mark the place with で.",
-                    "branch_label": "Action で"
+                    "next_turn_id": "t2_lib",
+                    "feedback": "Clear action location で with 勉強します.",
+                    "branch_label": "Library"
                   },
                   {
                     "id": "o2",
-                    "text": "家で勉強します。",
-                    "kana": "いえでべんきょうします。",
-                    "romaji": "iedebenkyoushimasu。",
-                    "translation": "I study at home.",
+                    "text": "家で勉強します。部屋で本を読みます。",
+                    "kana": "いえでべんきょうします。へやでほんをよみます。",
+                    "romaji": "iedebenkyoushimasu。heyadehonoyomimasu。",
+                    "translation": "I study at home. I read books in my room.",
                     "quality": "correct",
                     "next_turn_id": "t2_home",
-                    "feedback": "Natural alternative location with で.",
-                    "branch_label": "At home"
+                    "feedback": "Consistent use of で for both study and reading locations.",
+                    "branch_label": "Home"
                   },
                   {
                     "id": "o3",
-                    "text": "図書館に勉強します。",
-                    "kana": "としょかんにべんきょうします。",
-                    "romaji": "toshokannibenkyoushimasu。",
+                    "text": "大学の図書館に勉強します。",
+                    "kana": "だいがくのとしょかんにべんきょうします。",
+                    "romaji": "daigakunotoshokannibenkyoushimasu。",
                     "translation": "Uses に instead of で.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use で for places where actions happen (に is for static existence)."
+                    "feedback": "Action verbs like 勉強します require で for the location, not に."
                   }
                 ]
               },
-              "t2_read": {
+              "t2_lib": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。図書館で本を読みますか。",
-                    "kana": "ああ、そうですか。としょかんでほんをよみますか。",
-                    "romaji": "aa、soudesuka。toshokandehonoyomimasuka。",
-                    "translation": "Oh, I see. Do you read books at the library?"
+                    "text": "図書館ですか！あそこに辞書がありますか。",
+                    "kana": "としょかんですか！あそこにじしょがありますか。",
+                    "romaji": "toshokandesuka！asokonijishogaarimasuka。",
+                    "translation": "The library! Are there dictionaries there?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Confirm and add that you read newspapers or write notes too:",
+                "prompt": "Confirm that there are Japanese dictionaries at the library:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、読みます。手紙も書きます。",
-                    "kana": "はい、よみます。てがみもかきます。",
-                    "romaji": "hai、yomimasu。tegamimokakimasu。",
-                    "translation": "Yes, I do. I write letters too.",
-                    "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Smooth pairing of 読みます and 書きます.",
-                    "branch_label": "Add action"
+                    "text": "はい、日本語の辞書は机にあります。",
+                    "kana": "はい、にほんごのじしょはつくえにあります。",
+                    "romaji": "hai、nihongonojishohatsukueniarimasu。",
+                    "translation": "Awkward phrasing.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep it clear and simple: はい、日本語の辞書があります."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、英語の本を読みます。",
-                    "kana": "はい、えいごのほんをよみます。",
-                    "romaji": "hai、eigonohonoyomimasu。",
-                    "translation": "Yes, I read English books.",
+                    "text": "はい、日本語の辞書があります。",
+                    "kana": "はい、にほんごのじしょがあります。",
+                    "romaji": "hai、nihongonojishogaarimasu。",
+                    "translation": "Yes, there are Japanese dictionaries.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean modifier phrase 英語の本.",
-                    "branch_label": "Specify book"
+                    "next_turn_id": "t3",
+                    "feedback": "Exact use of が + あります for inanimate objects."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、図書館に本を読みます。",
-                    "kana": "はい、としょかんにほんをよみます。",
-                    "romaji": "hai、toshokannihonoyomimasu。",
-                    "translation": "Uses に instead of で.",
-                    "quality": "wrong",
-                    "next_turn_id": null,
-                    "feedback": "Reading happens AT a place — use で, not に."
+                    "text": "はい、図書館に学生がいます。辞書も図書館にあります。",
+                    "kana": "はい、としょかんにがくせいがいます。じしょもとしょかんにあります。",
+                    "romaji": "hai、toshokannigakuseigaimasu。jishomotoshokanniarimasu。",
+                    "translation": "Yes, there are students at the library. There are dictionaries there too.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Great contrast between animate います (学生) and inanimate あります (辞書)."
                   }
                 ]
               },
@@ -380,46 +938,580 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "家でテレビを見ますか。",
-                    "kana": "いえでてれびをみますか。",
-                    "romaji": "iedeterebiomimasuka。",
-                    "translation": "Do you watch TV at home?"
+                    "text": "家ですか！あなたの部屋に机と椅子がありますか。",
+                    "kana": "いえですか！あなたのへやにつくえといすがありますか。",
+                    "romaji": "iedesuka！anatanoheyanitsukuetoisugaarimasuka。",
+                    "translation": "Home! Are there a desk and chair in your room?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — you don't watch TV; you listen to radio/music or read:",
+                "prompt": "Confirm the furniture in your room:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、見ません。ラジオを聞きます。",
-                    "kana": "いいえ、みません。らじおをききます。",
-                    "romaji": "iie、mimasen。rajiookikimasu。",
-                    "translation": "No, I don't. I listen to the radio.",
+                    "text": "はい、机と椅子があります。辞書もあります。",
+                    "kana": "はい、つくえといすがあります。じしょもあります。",
+                    "romaji": "hai、tsukuetoisugaarimasu。jishomoarimasu。",
+                    "translation": "Yes, there is a desk and a chair. There is a dictionary too.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Accurate perceptual verb 聞きます with を.",
+                    "next_turn_id": "t3",
+                    "feedback": "Clean list with と and existence with が/も あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、机の下に猫がいます。机の上に本があります。",
+                    "kana": "はい、つくえのしたにねこがいます。つくえのうえにほんがあります。",
+                    "romaji": "hai、tsukuenoshitaninekogaimasu。tsukuenouenihongaarimasu。",
+                    "translation": "Yes, there's a cat under the desk. There are books on the desk.",
+                    "quality": "correct",
+                    "next_turn_id": "t3",
+                    "feedback": "Spot-on contrast of animate います (猫) vs inanimate あります (本)."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、部屋で机と椅子があります。",
+                    "kana": "はい、へやでつくえといすがあります。",
+                    "romaji": "hai、heyadetsukuetoisugaarimasu。",
+                    "translation": "Uses で with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Static existence (あります) always uses に, never で."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私はカフェで勉強します。カフェでコーヒーを飲みます。",
+                    "kana": "わたしはかふぇでべんきょうします。かふぇでこーひーをのみます。",
+                    "romaji": "watashihakafuedebenkyoushimasu。kafuedekoーhiーonomimasu。",
+                    "translation": "I study at a cafe. I drink coffee at the cafe."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "勉強のとき、何を読みますか。",
+                    "kana": "べんきょうのとき、なにをよみますか。",
+                    "romaji": "benkyounotoki、nanioyomimasuka。",
+                    "translation": "When you study, what do you read?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken what you read when studying:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "日本語の本と辞書を読みます。",
+                    "kana": "にほんごのほんとじしょをよみます。",
+                    "romaji": "nihongonohontojishooyomimasu。",
+                    "translation": "I read Japanese books and a dictionary.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Accurate を object + 読みます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "雑誌とノートを食べます。",
+                    "kana": "ざっしとのーとをたべます。",
+                    "romaji": "zasshitonoーtootabemasu。",
+                    "translation": "Uses wrong verb for reading magazines and notebooks.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say it directly: 日本語の雑誌とノートを読みます."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "日本語の本に読みます。",
+                    "kana": "にほんごのほんによみます。",
+                    "romaji": "nihongonohonniyomimasu。",
+                    "translation": "Uses に instead of を.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "読みます is transitive — mark the thing you read with を, not に."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか。私は日本語の雑誌を読みます。",
+                    "kana": "そうですか。わたしはにほんごのざっしをよみます。",
+                    "romaji": "soudesuka。watashihanihongonozasshioyomimasu。",
+                    "translation": "I see. I read Japanese magazines."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "あなたのノートは、どこにありますか。",
+                    "kana": "あなたののーとは、どこにありますか。",
+                    "romaji": "anatanonoーtoha、dokoniarimasuka。",
+                    "translation": "Where is your notebook?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer where your notebook is:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "私のノートは、辞書の下にあります。",
+                    "kana": "わたしののーとは、じしょのしたにあります。",
+                    "romaji": "watashinonoーtoha、jishonoshitaniarimasu。",
+                    "translation": "My notebook is under the dictionary.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Precise spatial location with の下に + あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "机の左にあります。ペンの隣です。",
+                    "kana": "つくえのひだりにあります。ぺんのとなりです。",
+                    "romaji": "tsukuenohidariniarimasu。pennotonaridesu。",
+                    "translation": "It's on the left of the desk. Next to the pen.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Clear left/neighbor coordinates with の左に and の隣."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "私のノートは、机の中へあります。",
+                    "kana": "わたしののーとは、つくえのなかへあります。",
+                    "romaji": "watashinonoーtoha、tsukuenonakahearimasu。",
+                    "translation": "Uses へ with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use に (not へ) to indicate where something is located."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。テレビを見ますか。ラジオを聞きますか。",
+                    "kana": "なるほど。てれびをみますか。らじおをききますか。",
+                    "romaji": "naruhodo。terebiomimasuka。rajiookikimasuka。",
+                    "translation": "I see. Do you watch TV or listen to the radio?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken what media you watch or listen to:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "テレビを見ません。ラジオを聞きます。",
+                    "kana": "てれびをみません。らじおをききます。",
+                    "romaji": "terebiomimasen。rajiookikimasu。",
+                    "translation": "I don't watch TV. I listen to the radio.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_radio",
+                    "feedback": "Clear negative/affirmative contrast with を.",
                     "branch_label": "Radio"
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、テレビは見ません。本を読みます。",
-                    "kana": "いいえ、てれびはみません。ほんをよみます。",
-                    "romaji": "iie、terebihamimasen。honoyomimasu。",
-                    "translation": "No, I don't watch TV. I read books.",
+                    "text": "日本語の映画を見ます。テレビも見ます。",
+                    "kana": "にほんごのえいがをみます。てれびもみます。",
+                    "romaji": "nihongonoeigaomimasu。terebimomimasu。",
+                    "translation": "I watch Japanese movies. I watch TV too.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Contrastive は sounds natural before negative 見ません.",
-                    "branch_label": "Contrast は"
+                    "next_turn_id": "t6_tv",
+                    "feedback": "Uses 見ます for visual media and additive も.",
+                    "branch_label": "Movies & TV"
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、テレビを聞きます。",
-                    "kana": "いいえ、てれびをききます。",
-                    "romaji": "iie、terebiokikimasu。",
-                    "translation": "Uses 聞きます (listen) for TV.",
+                    "text": "テレビを聞きます。",
+                    "kana": "てれびをききます。",
+                    "romaji": "terebiokikimasu。",
+                    "translation": "Wrong verb for TV.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "For watching TV, use 見ます."
+                    "feedback": "For TV/movies use 見ます (watch), and for radio use 聞きます (listen)."
+                  }
+                ]
+              },
+              "t6_radio": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ラジオですか！私もラジオを聞きます。",
+                    "kana": "らじおですか！わたしもらじおをききます。",
+                    "romaji": "rajiodesuka！watashimorajiookikimasu。",
+                    "translation": "The radio! I listen to the radio too."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "スマホで聞きますか。",
+                    "kana": "すまほでききますか。",
+                    "romaji": "sumahodekikimasuka。",
+                    "translation": "Do you listen on your smartphone?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm how you listen to the radio:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、スマホで聞きます。",
+                    "kana": "はい、すまほでききます。",
+                    "romaji": "hai、sumahodekikimasu。",
+                    "translation": "Yes, I listen on my smartphone.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Instrumental で marks the device (スマホ)."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、スマホで聞きません。家のラジオで聞きます。",
+                    "kana": "いいえ、すまほでききません。いえのらじおでききます。",
+                    "romaji": "iie、sumahodekikimasen。ienorajiodekikimasu。",
+                    "translation": "No, I don't listen on my smartphone. I listen on the radio at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Negative + affirmative contrast using instrumental で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、スマホを聞きます。",
+                    "kana": "はい、すまほをききます。",
+                    "romaji": "hai、sumahookikimasu。",
+                    "translation": "Uses を instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "スマホ is the device/medium used to listen, so mark it with で."
+                  }
+                ]
+              },
+              "t6_tv": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "日本語の映画ですか！本当ですか。",
+                    "kana": "にほんごのえいがですか！ほんとうですか。",
+                    "romaji": "nihongonoeigadesuka！hontoudesuka。",
+                    "translation": "Japanese movies! Really?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "スマホで見ますか。テレビで見ますか。",
+                    "kana": "すまほでみますか。てれびでみますか。",
+                    "romaji": "sumahodemimasuka。terebidemimasuka。",
+                    "translation": "Do you watch them on a smartphone or on TV?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say which device you watch movies on:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "家のテレビで見ます。",
+                    "kana": "いえのてれびでみます。",
+                    "romaji": "ienoterebidemimasu。",
+                    "translation": "I watch them on the TV at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean instrumental で with テレビ."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "スマホで見ます。",
+                    "kana": "すまほでみます。",
+                    "romaji": "sumahodemimasu。",
+                    "translation": "I watch them on my smartphone.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Short, natural reply using instrumental で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "スマホに見ます。",
+                    "kana": "すまほにみます。",
+                    "romaji": "sumahonimimasu。",
+                    "translation": "Uses に instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Devices and media take instrumental で, not に."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。誰がそこで勉強しますか。",
+                    "kana": "なるほど。だれがそこでべんきょうしますか。",
+                    "romaji": "naruhodo。daregasokodebenkyoushimasuka。",
+                    "translation": "I see. Who studies there?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "友達もそこで勉強しますか。",
+                    "kana": "ともだちもそこでべんきょうしますか。",
+                    "romaji": "tomodachimosokodebenkyoushimasuka。",
+                    "translation": "Do your friends study there too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer whether your friends study with/at the same place:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、友達も図書館で勉強します。",
+                    "kana": "はい、ともだちもとしょかんでべんきょうします。",
+                    "romaji": "hai、tomodachimotoshokandebenkyoushimasu。",
+                    "translation": "Yes, my friends also study at the library.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Additive も + action location で."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、友達は教室で勉強します。",
+                    "kana": "いいえ、ともだちはきょうしつでべんきょうします。",
+                    "romaji": "iie、tomodachihakyoushitsudebenkyoushimasu。",
+                    "translation": "No, my friends study in the classroom.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Contrastive は + different location marked by で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、友達は図書館に勉強します。",
+                    "kana": "はい、ともだちはとしょかんにべんきょうします。",
+                    "romaji": "hai、tomodachihatoshokannibenkyoushimasu。",
+                    "translation": "Uses に instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "勉強します is an action verb, so its location takes で, not に."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか。先生もそこにいますか。",
+                    "kana": "そうですか。せんせいもそこにいますか。",
+                    "romaji": "soudesuka。senseimosokoniimasuka。",
+                    "translation": "I see. Is the teacher there too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken whether the teacher is in the classroom/library:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、先生は教室にいます。",
+                    "kana": "いいえ、せんせいはきょうしつにいます。",
+                    "romaji": "iie、senseihakyoushitsuniimasu。",
+                    "translation": "No, the teacher is in the classroom.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Correct animate existence います with に."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、先生もあそこにいます。",
+                    "kana": "はい、せんせいもあそこにいます。",
+                    "romaji": "hai、senseimoasokoniimasu。",
+                    "translation": "Yes, the teacher is over there too.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Natural use of も + あそこにいます."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、先生もあそこにあります。",
+                    "kana": "はい、せんせいもあそこにあります。",
+                    "romaji": "hai、senseimoasokoniarimasu。",
+                    "translation": "Uses あります for a person.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "先生 is a person (animate), so use います, never あります."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか！メモは、何で書きますか。",
+                    "kana": "ああ、そうですか！めもは、なんでかきますか。",
+                    "romaji": "aa、soudesuka！memoha、nandekakimasuka。",
+                    "translation": "Oh, I see! What do you write notes with?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken whether you write notes with a pen or pencil:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ノートにペンで書きます。",
+                    "kana": "のーとにぺんでかきます。",
+                    "romaji": "noーtonipendekakimasu。",
+                    "translation": "I write in my notebook with a pen.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_pen",
+                    "feedback": "Target surface に + tool で + 書きます.",
+                    "branch_label": "Pen & notebook"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "紙に鉛筆で書きます。",
+                    "kana": "かみにえんぴつでかきます。",
+                    "romaji": "kaminienpitsudekakimasu。",
+                    "translation": "I write on paper with a pencil.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_pencil",
+                    "feedback": "Great contrast of に (paper) and で (pencil).",
+                    "branch_label": "Pencil & paper"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ペンを書きます。",
+                    "kana": "ぺんをかきます。",
+                    "romaji": "penokakimasu。",
+                    "translation": "Uses を instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "ペン is the writing tool, so use で (with a pen), not を."
+                  }
+                ]
+              },
+              "t10_pen": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ペンですか！そのペンは、どのペンですか。",
+                    "kana": "ぺんですか！そのぺんは、どのぺんですか。",
+                    "romaji": "pendesuka！sonopenha、donopendesuka。",
+                    "translation": "A pen! Which pen is that pen?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Identify your pen politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "このペンです。私のペンです。",
+                    "kana": "このぺんです。わたしのぺんです。",
+                    "romaji": "konopendesu。watashinopendesu。",
+                    "translation": "It's this pen. It's my pen.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Determiner この before noun + possessive 私の."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あれは、友達のペンです。私のはこれです。",
+                    "kana": "あれは、ともだちのぺんです。わたしのはこれです。",
+                    "romaji": "areha、tomodachinopendesu。watashinohakoredesu。",
+                    "translation": "That one over there is my friend's pen. Mine is this one.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Sharp contrast between あれ and これ with の."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "これペンです。",
+                    "kana": "これぺんです。",
+                    "romaji": "korependesu。",
+                    "translation": "Missing particle or wrong demonstrative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Before a noun, use この (not これ): このペンです."
+                  }
+                ]
+              },
+              "t10_pencil": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "鉛筆ですか！紙は、その机の上にありますか。",
+                    "kana": "えんぴつですか！かみは、そのつくえのうえにありますか。",
+                    "romaji": "enpitsudesuka！kamiha、sonotsukuenoueniarimasuka。",
+                    "translation": "A pencil! Is the paper on that desk?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm where the paper and pencil are:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、紙と鉛筆は机の上にあります。",
+                    "kana": "はい、かみとえんぴつはつくえのうえにあります。",
+                    "romaji": "hai、kamitoenpitsuhatsukuenoueniarimasu。",
+                    "translation": "Yes, the paper and pencil are on the desk.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clear と list + spatial location の上にあります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、紙は本の中にあります。",
+                    "kana": "いいえ、かみはほんのなかにあります。",
+                    "romaji": "iie、kamihahonnonakaniarimasu。",
+                    "translation": "No, the paper is inside the book.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Uses の中にあります cleanly."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、紙は机の上であります。",
+                    "kana": "はい、かみはつくえのうえであります。",
+                    "romaji": "hai、kamihatsukuenouedearimasu。",
+                    "translation": "Uses で with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Existence あります requires に, not で."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。私も家で勉強します！ありがとうございます！",
+                    "kana": "なるほど。わたしもいえでべんきょうします！ありがとうございます！",
+                    "romaji": "naruhodo。watashimoiedebenkyoushimasu！arigatougozaimasu！",
+                    "translation": "I see. I'll study at home too! Thank you!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Close the chat with a warm note:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "こちらこそ、ありがとうございます！",
+                    "kana": "こちらこそ、ありがとうございます！",
+                    "romaji": "kochirakoso、arigatougozaimasu！",
+                    "translation": "Thank you too!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Natural polite reply to ありがとうございます.",
+                    "branch_label": "Warm thanks"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "どういたしまして。また話します！",
+                    "kana": "どういたしまして。またはなします！",
+                    "romaji": "douitashimashite。matahanashimasu！",
+                    "translation": "You're welcome. I'll study hard!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Very natural polite wrap-up.",
+                    "branch_label": "Encouraging"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、勉強しません。",
+                    "kana": "いいえ、べんきょうしません。",
+                    "romaji": "iie、benkyoushimasen。",
+                    "translation": "Says you won't study at all.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "That breaks the friendly wrap-up. Respond warmly with ありがとうございます or どういたしまして."
                   }
                 ]
               },
@@ -427,33 +1519,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、いいですね！",
-                    "kana": "ああ、いいですね！",
-                    "romaji": "aa、iidesune！",
-                    "translation": "Oh, that's great!"
+                    "text": "じゃあ、また教室で話します！",
+                    "kana": "じゃあ、またきょうしつではなします！",
+                    "romaji": "jaa、matakyoushitsudehanashimasu！",
+                    "translation": "Okay, we'll talk in the classroom again!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You nailed action location で vs static に!"
+                "end_summary": "You compared study spots, reading/listening media, and writing tools using で vs に vs を."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "私も勉強します。",
-                    "kana": "わたしもべんきょうします。",
-                    "romaji": "watashimobenkyoushimasu。",
-                    "translation": "I study too."
+                    "text": "はい！私も日本語を勉強します！",
+                    "kana": "はい！わたしもにほんごをべんきょうします！",
+                    "romaji": "hai！watashimonihongoobenkyoushimasu！",
+                    "translation": "Yes! I'll study Japanese too!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Clear study habits exchange with perceptual verbs!"
+                "end_summary": "Great study-habits chat contrasting action locations, static existence, and instrumental tools."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Ken asks where you study and read books.",
+          "grammar_explanation": "Classmate Ken texts you to compare how and where you each study Japanese.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -466,7 +1558,7 @@
     {
       "lesson_id": "LES-N5-20-L3",
       "lesson_number": 3,
-      "title": "How Do You Eat It?",
+      "title": "Dishes, Utensils & Writing Tools",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -475,154 +1567,679 @@
         {
           "screen_id": "SCR-N5-20-L3-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "How Do You Eat It?",
+          "prompt": "Dishes, Utensils & Writing Tools",
           "conversation_chat": {
             "chat_id": "CHAT-N5-20-03",
-            "topic": "How Do You Eat It?",
-            "scenario": "Tom messages from a Japanese restaurant wondering what utensil to use.",
-            "partner_name": "Tom",
-            "partner_avatar": "T",
-            "partner_role": "Friend",
+            "topic": "Dishes, Utensils & Writing Tools",
+            "scenario": "Maria is learning Japanese meal and desk vocabulary and asks you which tools to use and what words mean.",
+            "partner_name": "Maria",
+            "partner_avatar": "M",
+            "partner_role": "Study partner",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "すみません。レストランで何を食べますか。",
-                    "kana": "すみません。れすとらんでなにをたべますか。",
-                    "romaji": "sumimasen。resutorandenaniotabemasuka。",
-                    "translation": "Excuse me. What do you eat at the restaurant?"
+                    "text": "こんにちは！すこし聞きます。",
+                    "kana": "こんにちは！すこしききます。",
+                    "romaji": "konnichiha！sukoshikikimasu。",
+                    "translation": "Hello! I have a quick question."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "日本では、ご飯を何で食べますか。",
+                    "kana": "にほんでは、ごはんをなんでたべますか。",
+                    "romaji": "nihondeha、gohanonandetabemasuka。",
+                    "translation": "In Japan, what do you eat rice with?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer that you eat fish with chopsticks:",
+                "prompt": "Explain how you eat rice (and curry):",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "箸で魚を食べます。",
-                    "kana": "はしでさかなをたべます。",
-                    "romaji": "hashidesakanaotabemasu。",
-                    "translation": "I eat fish with chopsticks.",
+                    "text": "ご飯は、箸で食べます。",
+                    "kana": "ごはんは、はしでたべます。",
+                    "romaji": "gohanha、hashidetabemasu。",
+                    "translation": "As for rice, I eat it with chopsticks.",
                     "quality": "correct",
-                    "next_turn_id": "t2_tool",
-                    "feedback": "Instrumental で marks tools like 箸 (chopsticks).",
-                    "branch_label": "Instrumental で"
+                    "next_turn_id": "t2_chop",
+                    "feedback": "Instrumental で marks the utensil (箸).",
+                    "branch_label": "Chopsticks"
                   },
                   {
                     "id": "o2",
-                    "text": "フォークでサラダを食べます。",
-                    "kana": "ふぉーくでさらだをたべます。",
-                    "romaji": "fuoーkudesaradaotabemasu。",
-                    "translation": "I eat salad with a fork.",
+                    "text": "ご飯は箸で食べます。カレーはスプーンで食べます。",
+                    "kana": "ごはんははしでたべます。かれーはすぷーんでたべます。",
+                    "romaji": "gohanhahashidetabemasu。kareーhasupuーndetabemasu。",
+                    "translation": "I eat rice with chopsticks. I eat curry with a spoon.",
                     "quality": "correct",
-                    "next_turn_id": "t2_fork",
-                    "feedback": "Accurate tool particle で with フォーク.",
-                    "branch_label": "Fork + salad"
+                    "next_turn_id": "t2_spoon",
+                    "feedback": "Awesome contrast pairing each dish with its utensil via で.",
+                    "branch_label": "Chopsticks & spoon"
                   },
                   {
                     "id": "o3",
-                    "text": "箸を魚を食べます。",
-                    "kana": "はしをさかなをたべます。",
-                    "romaji": "hashiosakanaotabemasu。",
-                    "translation": "Uses を twice.",
+                    "text": "ご飯は、箸を食べます。",
+                    "kana": "ごはんは、はしをたべます。",
+                    "romaji": "gohanha、hashiotabemasu。",
+                    "translation": "Uses を instead of で.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Tools take instrumental で, never を."
+                    "feedback": "箸を would mean eating the chopsticks! Use で for the tool."
                   }
                 ]
               },
-              "t2_tool": {
+              "t2_chop": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "パンも箸で食べますか。",
-                    "kana": "ぱんもはしでたべますか。",
-                    "romaji": "panmohashidetabemasuka。",
-                    "translation": "Do you eat bread with chopsticks too?"
+                    "text": "箸ですか！魚も箸で食べますか。",
+                    "kana": "はしですか！さかなもはしでたべますか。",
+                    "romaji": "hashidesuka！sakanamohashidetabemasuka。",
+                    "translation": "Chopsticks! Do you eat fish with chopsticks too?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "No — you eat bread with your hands:",
+                "prompt": "Confirm that you eat fish with chopsticks:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "いいえ、手で食べます。",
-                    "kana": "いいえ、てでたべます。",
-                    "romaji": "iie、tedetabemasu。",
-                    "translation": "No, I eat it with my hands.",
+                    "text": "はい、魚も箸で食べます。",
+                    "kana": "はい、さかなもはしでたべます。",
+                    "romaji": "hai、sakanamohashidetabemasu。",
+                    "translation": "Yes, I eat fish with chopsticks too.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean instrumental で with 手.",
-                    "branch_label": "With 手で"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean additive も + instrumental で."
                   },
                   {
                     "id": "o2",
-                    "text": "いいえ、箸では食べません。手で食べます。",
-                    "kana": "いいえ、はしではたべません。てでたべます。",
-                    "romaji": "iie、hashidehatabemasen。tedetabemasu。",
-                    "translation": "No, not with chopsticks. With my hands.",
+                    "text": "はい、箸で食べます。手では食べません。",
+                    "kana": "はい、はしでたべます。てではたべません。",
+                    "romaji": "hai、hashidetabemasu。tedehatabemasen。",
+                    "translation": "Yes, I eat with chopsticks. I don't eat with my hands.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural contrast particle では!",
-                    "branch_label": "Contrast では"
+                    "next_turn_id": "t3",
+                    "feedback": "Great negative contrast with では."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、手で食べます。",
-                    "kana": "はい、てでたべます。",
-                    "romaji": "hai、tedetabemasu。",
-                    "translation": "Yes, with my hands.",
+                    "text": "はい、魚に箸を食べます。",
+                    "kana": "はい、さかなにはしをたべます。",
+                    "romaji": "hai、sakananihashiotabemasu。",
+                    "translation": "Swapped particles on fish and chopsticks.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use いいえ since Tom asked about chopsticks."
+                    "feedback": "Mark the dish with も/を and the utensil with で: 魚も箸で食べます."
                   }
                 ]
               },
-              "t2_fork": {
+              "t2_spoon": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます。コーヒーも飲みますか。",
-                    "kana": "ありがとうございます。こーひーものみますか。",
-                    "romaji": "arigatougozaimasu。koーhiーmonomimasuka。",
-                    "translation": "Thanks. Will you drink coffee too?"
+                    "text": "なるほど！カレーはスプーンで食べますね。",
+                    "kana": "なるほど！かれーはすぷーんでたべますね。",
+                    "romaji": "naruhodo！kareーhasupuーndetabemasune。",
+                    "translation": "I see! You eat curry with a spoon."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "サラダもスプーンで食べますか。",
+                    "kana": "さらだもすぷーんでたべますか。",
+                    "romaji": "saradamosupuーndetabemasuka。",
+                    "translation": "Do you eat salad with a spoon too?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say yes, at the restaurant:",
+                "prompt": "Clarify that you eat salad with a fork or chopsticks:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、レストランで飲みます。",
-                    "kana": "はい、れすとらんでのみます。",
-                    "romaji": "hai、resutorandenomimasu。",
-                    "translation": "Yes, I'll drink it at the restaurant.",
+                    "text": "いいえ、サラダはフォークで食べます。",
+                    "kana": "いいえ、さらだはふぉーくでたべます。",
+                    "romaji": "iie、saradahafuoーkudetabemasu。",
+                    "translation": "No, I eat salad with a fork.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean action-site で.",
-                    "branch_label": "With location"
+                    "next_turn_id": "t3",
+                    "feedback": "Polite denial + right utensil marked with で."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、飲みます。",
-                    "kana": "はい、のみます。",
-                    "romaji": "hai、nomimasu。",
-                    "translation": "Yes, I will.",
+                    "text": "いいえ、スプーンでは食べません。箸で食べます。",
+                    "kana": "いいえ、すぷーんではたべません。はしでたべます。",
+                    "romaji": "iie、supuーndehatabemasen。hashidetabemasu。",
+                    "translation": "No, I don't eat it with a spoon. I eat it with chopsticks.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Concise and natural reply.",
-                    "branch_label": "Short"
+                    "next_turn_id": "t3",
+                    "feedback": "Natural contrast using では + affirmative で."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、レストランに飲みます。",
-                    "kana": "はい、れすとらんにのみます。",
-                    "romaji": "hai、resutoranninomimasu。",
+                    "text": "いいえ、サラダはフォークを食べます。",
+                    "kana": "いいえ、さらだはふぉーくをたべます。",
+                    "romaji": "iie、saradahafuoーkuotabemasu。",
+                    "translation": "Uses を instead of で on fork.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "フォーク is the utensil, so mark it with で (not を)."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか！肉は、何で食べますか。",
+                    "kana": "ああ、そうですか！にくは、なんでたべますか。",
+                    "romaji": "aa、soudesuka！nikuha、nandetabemasuka。",
+                    "translation": "Oh, I see! What do you eat meat with?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer that you use a knife and fork (or chopsticks):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ナイフとフォークで食べます。",
+                    "kana": "ないふとふぉーくでたべます。",
+                    "romaji": "naifutofuoーkudetabemasu。",
+                    "translation": "I eat it with a knife and fork.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "と joins both utensils before instrumental で."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "箸で食べます。ナイフはつかいません。",
+                    "kana": "はしでたべます。ないふはつかいません。",
+                    "romaji": "hashidetabemasu。naifuhatsukaimasen。",
+                    "translation": "I eat it with chopsticks. I don't use a knife.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "使いません hasn't been unlocked yet — keep it to 食べます: 箸で食べます。"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ナイフとフォークを食べます。",
+                    "kana": "ないふとふぉーくをたべます。",
+                    "romaji": "naifutofuoーkuotabemasu。",
+                    "translation": "Uses を instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use instrumental で for tools: ナイフとフォークで食べます."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！これは日本語で何と言いますか。",
+                    "kana": "ありがとうございます！これはにほんごでなんといいますか。",
+                    "romaji": "arigatougozaimasu！korehanihongodenantoiimasuka。",
+                    "translation": "Thank you! How do you say this (chopsticks) in Japanese?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer Maria's language question:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "日本語で「箸」と言います。",
+                    "kana": "にほんごで「はし」といいます。",
+                    "romaji": "nihongode「hashi」toiimasu。",
+                    "translation": "In Japanese, we say 'hashi'.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Exact pattern: [Language] で「X」と言います."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "「箸」です。",
+                    "kana": "「はし」です。",
+                    "romaji": "「hashi」desu。",
+                    "translation": "It's 'hashi'.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Short, accurate answer."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "日本語を「箸」と言います。",
+                    "kana": "にほんごを「はし」といいます。",
+                    "romaji": "nihongoo「hashi」toiimasu。",
+                    "translation": "Uses を instead of で for language.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Languages used as a medium take で, not を: 日本語で「箸」と言います."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "「箸」ですね！じゃあ、サンドイッチとケーキは何で食べますか。",
+                    "kana": "「はし」ですね！じゃあ、さんどいっちとけーきはなんでたべますか。",
+                    "romaji": "「hashi」desune！jaa、sandoicchitokeーkihanandetabemasuka。",
+                    "translation": "Hashi! Then what do you eat a sandwich and cake with?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Explain whether you eat a sandwich by hand or cake with a fork:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "サンドイッチは手で食べます。",
+                    "kana": "さんどいっちはてでたべます。",
+                    "romaji": "sandoicchihatedetabemasu。",
+                    "translation": "I eat a sandwich by hand.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_hand",
+                    "feedback": "手 takes instrumental で (手で食べます).",
+                    "branch_label": "By hand"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ケーキはフォークで食べます。",
+                    "kana": "けーきはふぉーくでたべます。",
+                    "romaji": "keーkihafuoーkudetabemasu。",
+                    "translation": "I eat cake with a fork.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_fork",
+                    "feedback": "Accurate utensil + で.",
+                    "branch_label": "With fork"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "サンドイッチは手を食べます。",
+                    "kana": "さんどいっちはてをたべます。",
+                    "romaji": "sandoicchihateotabemasu。",
+                    "translation": "Uses を instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use で (手で食べます) to mean 'with your hands'."
+                  }
+                ]
+              },
+              "t6_hand": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "手で食べますね！バナナも手で食べますか。",
+                    "kana": "てでたべますね！ばななもてでたべますか。",
+                    "romaji": "tedetabemasune！bananamotedetabemasuka。",
+                    "translation": "By hand! Do you eat bananas by hand too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm that you eat bananas by hand:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、バナナも手で食べます。",
+                    "kana": "はい、ばななもてでたべます。",
+                    "romaji": "hai、bananamotedetabemasu。",
+                    "translation": "Yes, I eat bananas by hand too.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean additive も + instrumental で."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、パンもバナナも手で食べます。",
+                    "kana": "はい、ぱんもばななもてでたべます。",
+                    "romaji": "hai、panmobananamotedetabemasu。",
+                    "translation": "Yes, I eat both bread and bananas by hand.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Natural double も pairing with 手で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、バナナは箸で食べます。",
+                    "kana": "いいえ、ばななははしでたべます。",
+                    "romaji": "iie、bananahahashidetabemasu。",
+                    "translation": "Bananas with chopsticks is odd here.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Normally bananas are eaten by hand — say はい、バナナも手で食べます."
+                  }
+                ]
+              },
+              "t6_fork": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど！パンもフォークで食べますか。",
+                    "kana": "なるほど！ぱんもふぉーくでたべますか。",
+                    "romaji": "naruhodo！panmofuoーkudetabemasuka。",
+                    "translation": "I see! Do you eat bread with a fork too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify that you eat bread by hand:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、パンは手で食べます。",
+                    "kana": "いいえ、ぱんはてでたべます。",
+                    "romaji": "iie、panhatedetabemasu。",
+                    "translation": "No, I eat bread by hand.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean denial + 手で食べます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、フォークでは食べません。手で食べます。",
+                    "kana": "いいえ、ふぉーくではたべません。てでたべます。",
+                    "romaji": "iie、fuoーkudehatabemasen。tedetabemasu。",
+                    "translation": "No, I don't eat it with a fork. I eat it by hand.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Spot-on contrast with では + で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、パンは手に食べます。",
+                    "kana": "いいえ、ぱんはてにたべます。",
+                    "romaji": "iie、panhatenitabemasu。",
                     "translation": "Uses に instead of で.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Use で for drinking at a location."
+                    "feedback": "Means/tools (including 手) take で, not に."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thank you!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "それは日本語で何と言いますか。",
+                    "kana": "それはにほんごでなんといいますか。",
+                    "romaji": "sorehanihongodenantoiimasuka。",
+                    "translation": "How do you say that (hand) in Japanese?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer Maria's question:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "日本語で「手」と言います。",
+                    "kana": "にほんごで「て」といいます。",
+                    "romaji": "nihongode「te」toiimasu。",
+                    "translation": "In Japanese, we say 'te'.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Exact [Language] で「X」と言います pattern."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "英語でなく、日本語で「手」です。",
+                    "kana": "えいごでなく、にほんごで「て」です。",
+                    "romaji": "eigodenaku、nihongode「te」desu。",
+                    "translation": "It's 'te' in Japanese.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Very clear explanation linking 英語 and 日本語."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "日本語に「手」と言います。",
+                    "kana": "にほんごに「て」といいます。",
+                    "romaji": "nihongoni「te」toiimasu。",
+                    "translation": "Uses に instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use で (not に) to mark the language: 日本語で「手」と言います."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "メモを書きます！",
+                    "kana": "めもをかきます！",
+                    "romaji": "memookakimasu！",
+                    "translation": "I'll write a memo!"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "メモは、紙に書きますか。ノートに書きますか。",
+                    "kana": "めもは、かみにかきますか。のーとにかきますか。",
+                    "romaji": "memoha、kaminikakimasuka。noーtonikakimasuka。",
+                    "translation": "Should I write the memo on paper or in a notebook?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest where Maria should write the memo:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ノートに書きます。そこに机があります。",
+                    "kana": "のーとにかきます。そこにつくえがあります。",
+                    "romaji": "noーtonikakimasu。sokonitsukuegaarimasu。",
+                    "translation": "Write it in a notebook. There's a desk over there.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean に target for 書きます + あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "この紙に書きます。どうぞ！",
+                    "kana": "このかみにかきます。どうぞ！",
+                    "romaji": "konokaminikakimasu。douzo！",
+                    "translation": "Write it on this paper. Here you go!",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Natural determiner この + に + どうぞ."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "この紙を書きます。",
+                    "kana": "このかみをかきます。",
+                    "romaji": "konokamiokakimasu。",
+                    "translation": "Means 'write this paper'.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You write ON paper (紙にメモを書きます), not write the paper itself."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！何で書きますか。",
+                    "kana": "ありがとうございます！なんでかきますか。",
+                    "romaji": "arigatougozaimasu！nandekakimasuka。",
+                    "translation": "Thank you! What do you write with?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose between a pen/pencil or a smartphone:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ペンか鉛筆で書きます。",
+                    "kana": "ぺんかえんぴつでかきます。",
+                    "romaji": "penkaenpitsudekakimasu。",
+                    "translation": "I write with a pen or pencil.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_pen",
+                    "feedback": "か links two writing tools before instrumental で.",
+                    "branch_label": "Pen / pencil"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "私はスマホでメモを書きます。",
+                    "kana": "わたしはすまほでめもをかきます。",
+                    "romaji": "watashihasumahodememookakimasu。",
+                    "translation": "I write memos on my smartphone.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_phone",
+                    "feedback": "Device で + direct object を + 書きます.",
+                    "branch_label": "Smartphone"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ペンと鉛筆を書きます。",
+                    "kana": "ぺんとえんぴつをかきます。",
+                    "romaji": "pentoenpitsuokakimasu。",
+                    "translation": "Uses を instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Tools take で (ペンで書きます), not を."
+                  }
+                ]
+              },
+              "t10_pen": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あ、ペンがありません。どこにありますか。",
+                    "kana": "あ、ぺんがありません。どこにありますか。",
+                    "romaji": "a、pengaarimasen。dokoniarimasuka。",
+                    "translation": "Oh, I don't have a pen. Where is it?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Maria where the pen is:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "辞書の隣にあります。どうぞ！",
+                    "kana": "じしょのとなりにあります。どうぞ！",
+                    "romaji": "jishonotonariniarimasu。douzo！",
+                    "translation": "It's next to the dictionary. Here you go!",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clear position with の隣に + あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "机の上にあります。本とノートの間です。",
+                    "kana": "つくえのうえにあります。ほんとのーとのあいだです。",
+                    "romaji": "tsukuenoueniarimasu。hontonoーtonoaidadesu。",
+                    "translation": "It's on the desk. Between the book and the notebook.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Nice use of と...の間です."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "辞書の隣にいます。",
+                    "kana": "じしょのとなりにいます。",
+                    "romaji": "jishonotonariniimasu。",
+                    "translation": "Uses います for a pen.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "ペン is inanimate — use あります, not います."
+                  }
+                ]
+              },
+              "t10_phone": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "スマホですか！英語で書きますか。日本語で書きますか。",
+                    "kana": "すまほですか！えいごでかきますか。にほんごでかきますか。",
+                    "romaji": "sumahodesuka！eigodekakimasuka。nihongodekakimasuka。",
+                    "translation": "A smartphone! Do you write in English or Japanese?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Maria which language you write notes in:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "日本語と英語で書きます。",
+                    "kana": "にほんごとえいごでかきます。",
+                    "romaji": "nihongotoeigodekakimasu。",
+                    "translation": "I write in Japanese and English.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Instrumental で marks the language."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "日本語で書きます。",
+                    "kana": "にほんごでかきます。",
+                    "romaji": "nihongodekakimasu。",
+                    "translation": "I write in Japanese.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Concise and natural reply with で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "日本語を書きます。",
+                    "kana": "にほんごをかきます。",
+                    "romaji": "nihongookakimasu。",
+                    "translation": "Uses を instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Mark the language of writing with で: 日本語で書きます."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、ありがとうございます！日本語のメモ、あります！",
+                    "kana": "ああ、ありがとうございます！にほんごのめも、あります！",
+                    "romaji": "aa、arigatougozaimasu！nihongonomemo、arimasu！",
+                    "translation": "Oh, thank you! I have my Japanese memo!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Wrap up the conversation kindly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "どういたしまして！また話します！",
+                    "kana": "どういたしまして！またはなします！",
+                    "romaji": "douitashimashite！matahanashimasu！",
+                    "translation": "You're welcome! We'll talk again!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Warm polite closing.",
+                    "branch_label": "Friendly"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "こちらこそ！またいつでもどうぞ！",
+                    "kana": "こちらこそ！またいつでもどうぞ！",
+                    "romaji": "kochirakoso！mataitsudemodouzo！",
+                    "translation": "Likewise! Ask anytime!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Encouraging closing keeping it polite.",
+                    "branch_label": "Helpful"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、メモはありません。",
+                    "kana": "いいえ、めもはありません。",
+                    "romaji": "iie、memohaarimasen。",
+                    "translation": "Contradicts Maria's thanks.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Maria just thanked you for helping her make a memo. Reply politely!"
                   }
                 ]
               },
@@ -630,33 +2247,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。ありがとうございます！",
-                    "kana": "ああ、そうですか。ありがとうございます！",
-                    "romaji": "aa、soudesuka。arigatougozaimasu！",
-                    "translation": "Oh, I see. Thank you!"
+                    "text": "はい！また話します！",
+                    "kana": "はい！またはなします！",
+                    "romaji": "hai！matahanashimasu！",
+                    "translation": "Yes! Let's talk again!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You used instrumental で cleanly with 箸, 手, and フォーク!"
+                "end_summary": "You explained utensils, writing tools, and 「X」は日本語で何と言いますか cleanly with instrumental で."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "わかりました。",
-                    "kana": "わかりました。",
-                    "romaji": "wakarimashita。",
-                    "translation": "Got it."
+                    "text": "ありがとうございます！本当にありがとうございます！",
+                    "kana": "ありがとうございます！ほんとうにありがとうございます！",
+                    "romaji": "arigatougozaimasu！hontouniarigatougozaimasu！",
+                    "translation": "Thank you! Thank you so much!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Great restaurant small talk!"
+                "end_summary": "Great explanation of eating utensils, writing media, and language expressions."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Tom messages from a Japanese restaurant wondering what utensil to use.",
+          "grammar_explanation": "Maria is learning Japanese meal and desk vocabulary and asks you which tools to use and what words mean.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -669,7 +2286,7 @@
     {
       "lesson_id": "LES-N5-20-L4",
       "lesson_number": 4,
-      "title": "Languages on the Phone",
+      "title": "Languages for Email, Letters & Phone",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -678,60 +2295,60 @@
         {
           "screen_id": "SCR-N5-20-L4-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Languages on the Phone",
+          "prompt": "Languages for Email, Letters & Phone",
           "conversation_chat": {
             "chat_id": "CHAT-N5-20-04",
-            "topic": "Languages on the Phone",
-            "scenario": "Lisa asks which language you use to talk with teachers and friends.",
-            "partner_name": "Lisa",
-            "partner_avatar": "L",
-            "partner_role": "Friend",
+            "topic": "Languages for Email, Letters & Phone",
+            "scenario": "Colleague Tom asks which languages you use for emails, paper letters, phone calls, and reading.",
+            "partner_name": "Tom",
+            "partner_avatar": "T",
+            "partner_role": "Colleague",
             "start_turn_id": "t1",
             "turns": {
               "t1": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "田中先生と何で話しますか。",
-                    "kana": "たなかせんせいとなんではなしますか。",
-                    "romaji": "tanakasenseitonandehanashimasuka。",
-                    "translation": "In what language do you speak with Professor Tanaka?"
+                    "text": "こんにちは！スミスさんは、会社でメールを書きますか。",
+                    "kana": "こんにちは！すみすさんは、かいしゃでめーるをかきますか。",
+                    "romaji": "konnichiha！sumisusanha、kaishademeーruokakimasuka。",
+                    "translation": "Hello! Do you write emails at the office, Smith?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Tell Lisa you speak in Japanese:",
+                "prompt": "Tell Tom what language you write emails in:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "日本語で話します。",
-                    "kana": "にほんごではなします。",
-                    "romaji": "nihongodehanashimasu。",
-                    "translation": "I speak in Japanese.",
+                    "text": "はい、英語でメールを書きます。",
+                    "kana": "はい、えいごでめーるをかきます。",
+                    "romaji": "hai、eigodemeーruokakimasu。",
+                    "translation": "Yes, I write emails in English.",
                     "quality": "correct",
                     "next_turn_id": "t2_en",
-                    "feedback": "Languages take instrumental で before 話します/書きます.",
-                    "branch_label": "Language で"
+                    "feedback": "Language で + object を + 書きます.",
+                    "branch_label": "English"
                   },
                   {
                     "id": "o2",
-                    "text": "英語では話しません。日本語で話します。",
-                    "kana": "えいごでははなしません。にほんごではなします。",
-                    "romaji": "eigodehahanashimasen。nihongodehanashimasu。",
-                    "translation": "I don't speak in English. I speak in Japanese.",
+                    "text": "はい、日本語でメールを書きます。",
+                    "kana": "はい、にほんごでめーるをかきます。",
+                    "romaji": "hai、nihongodemeーruokakimasu。",
+                    "translation": "Yes, I write emails in Japanese.",
                     "quality": "correct",
-                    "next_turn_id": "t2_mail",
-                    "feedback": "Great contrast highlighting the language choice!",
-                    "branch_label": "Contrast では"
+                    "next_turn_id": "t2_ja",
+                    "feedback": "Clean instrumental で for Japanese.",
+                    "branch_label": "Japanese"
                   },
                   {
                     "id": "o3",
-                    "text": "日本語を話します。",
-                    "kana": "にほんごをはなします。",
-                    "romaji": "nihongoohanashimasu。",
-                    "translation": "Wait — valid meaning, but doesn't answer 'by what means' directly.",
+                    "text": "はい、英語をメールを書きます。",
+                    "kana": "はい、えいごをめーるをかきます。",
+                    "romaji": "hai、eigoomeーruokakimasu。",
+                    "translation": "Double を error.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "When answering 何で ('by what means/language'), pair the language with で: 日本語で話します."
+                    "feedback": "Mark the language with で, not を: 英語でメールを書きます."
                   }
                 ]
               },
@@ -739,93 +2356,604 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "手紙は何で書きますか。",
-                    "kana": "てがみはなんでかきますか。",
-                    "romaji": "tegamihanandekakimasuka。",
-                    "translation": "What do you write letters with?"
+                    "text": "英語ですか！アメリカの会社員にも書きますか。",
+                    "kana": "えいごですか！あめりかのかいしゃいんにもかきますか。",
+                    "romaji": "eigodesuka！amerikanokaishainnimokakimasuka。",
+                    "translation": "English! Do you write to employees in America too?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Answer that you write with a pen on paper:",
+                "prompt": "Answer Tom about writing to colleagues in America:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "ペンで紙に書きます。",
-                    "kana": "ぺんでかみにかきます。",
-                    "romaji": "pendekaminikakimasu。",
-                    "translation": "I write on paper with a pen.",
+                    "text": "はい、アメリカの会社員にも英語で書きます。",
+                    "kana": "はい、あめりかのかいしゃいんにもえいごでかきます。",
+                    "romaji": "hai、amerikanokaishainnimoeigodekakimasu。",
+                    "translation": "Yes, I write to employees in America in English too.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clear tool で + destination surface に!",
-                    "branch_label": "Tool + surface"
+                    "next_turn_id": "t3",
+                    "feedback": "Nice layering of にも (to... too) and 英語で."
                   },
                   {
                     "id": "o2",
-                    "text": "ペンで書きます。",
-                    "kana": "ぺんでかきます。",
-                    "romaji": "pendekakimasu。",
-                    "translation": "I write with a pen.",
+                    "text": "いいえ、アメリカの友達に書きます。",
+                    "kana": "いいえ、あめりかのともだちにかきます。",
+                    "romaji": "iie、amerikanotomodachinikakimasu。",
+                    "translation": "No, I write to friends in America.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clean instrumental で.",
-                    "branch_label": "Concise"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean contrast with いいえ and recipient に."
                   },
                   {
                     "id": "o3",
-                    "text": "ペンに書きます。",
-                    "kana": "ぺんにかきます。",
-                    "romaji": "pennikakimasu。",
-                    "translation": "Uses に on the tool.",
+                    "text": "はい、アメリカで会社員を書きます。",
+                    "kana": "はい、あめりかでかいしゃいんをかきます。",
+                    "romaji": "hai、amerikadekaishainokakimasu。",
+                    "translation": "Says 'write an employee in America'.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Writing ON a pen isn't right — use ペンで."
+                    "feedback": "Mark the recipient with に, not を: アメリカの会社員に書きます."
                   }
                 ]
               },
-              "t2_mail": {
+              "t2_ja": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "メールは英語で書きますか。",
-                    "kana": "めーるはえいごでかきますか。",
-                    "romaji": "meーruhaeigodekakimasuka。",
-                    "translation": "Do you write emails in English?"
+                    "text": "日本語ですか！すごいですね！田中先生にも日本語で書きますか。",
+                    "kana": "にほんごですか！すごいですね！たなかせんせいにもにほんごでかきますか。",
+                    "romaji": "nihongodesuka！sugoidesune！tanakasenseinimonihongodekakimasuka。",
+                    "translation": "Japanese! Nice! Do you write to Tanaka-sensei in Japanese too?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes — you write emails in English on your phone:",
+                "prompt": "Confirm whether you write to Tanaka in Japanese:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、スマホで英語のメールを書きます。",
-                    "kana": "はい、すまほでえいごのめーるをかきます。",
-                    "romaji": "hai、sumahodeeigonomeーruokakimasu。",
-                    "translation": "Yes, I write English emails on my phone.",
+                    "text": "はい、田中先生に日本語でメールを書きます。",
+                    "kana": "はい、たなかせんせいににほんごでめーるをかきます。",
+                    "romaji": "hai、tanakasenseininihongodemeーruokakimasu。",
+                    "translation": "Yes, I write emails to Tanaka-sensei in Japanese.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Device で + genitive 英語のメール!",
-                    "branch_label": "Device で"
+                    "next_turn_id": "t3",
+                    "feedback": "Recipient に + language で + object を + 書きます."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、英語で書きます。",
-                    "kana": "はい、えいごでかきます。",
-                    "romaji": "hai、eigodekakimasu。",
-                    "translation": "Yes, I write them in English.",
+                    "text": "いいえ、先生には手紙を書きます。",
+                    "kana": "いいえ、せんせいにはてがみをかきます。",
+                    "romaji": "iie、senseinihategamiokakimasu。",
+                    "translation": "No, to the teacher I write letters.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Natural, concise answer.",
-                    "branch_label": "Direct"
+                    "next_turn_id": "t3",
+                    "feedback": "Contrastive には marks the teacher cleanly."
                   },
                   {
                     "id": "o3",
-                    "text": "いいえ、英語で書きます。",
-                    "kana": "いいえ、えいごでかきます。",
-                    "romaji": "iie、eigodekakimasu。",
-                    "translation": "Contradicts itself.",
+                    "text": "はい、田中先生で日本語に書きます。",
+                    "kana": "はい、たなかせんせいでにほんごにかきます。",
+                    "romaji": "hai、tanakasenseidenihongonikakimasu。",
+                    "translation": "Swapped に and で.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Pair affirmation with はい."
+                    "feedback": "Use に for the recipient (田中先生に) and で for the language (日本語で)."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。手紙も書きますか。",
+                    "kana": "なるほど。てがみもかきますか。",
+                    "romaji": "naruhodo。tegamimokakimasuka。",
+                    "translation": "I see. Do you write paper letters too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Tom whether you write letters on paper:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、紙にペンで手紙を書きます。",
+                    "kana": "はい、かみにぺんでてがみをかきます。",
+                    "romaji": "hai、kaminipendetegamiokakimasu。",
+                    "translation": "Yes, I write letters on paper with a pen.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clean stacking of surface に, tool で, and object を."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、手紙は書きません。スマホでメールを書きます。",
+                    "kana": "いいえ、てがみはかきません。すまほでめーるをかきます。",
+                    "romaji": "iie、tegamihakakimasen。sumahodemeーruokakimasu。",
+                    "translation": "No, I don't write letters. I write emails on my smartphone.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Clear negative contrast + device で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、手紙で紙を書きます。",
+                    "kana": "はい、てがみでかみをかきます。",
+                    "romaji": "hai、tegamidekamiokakimasu。",
+                    "translation": "Reversed tool/object.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You write 手紙 (letter) ON 紙 (paper): 紙に手紙を書きます."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか。トムさんの友達は、フランス人ですか。",
+                    "kana": "そうですか。とむさんのともだちは、ふらんすじんですか。",
+                    "romaji": "soudesuka。tomusannotomodachiha、furansujindesuka。",
+                    "translation": "I see. Are your friends French?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer about your friend's nationality and language:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、フランス人です。フランス語で話します。",
+                    "kana": "はい、ふらんすじんです。ふらんすごではなします。",
+                    "romaji": "hai、furansujindesu。furansugodehanashimasu。",
+                    "translation": "Yes, my friend is French. We speak in French.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Instrumental で marks the spoken language."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、韓国人です。韓国語と日本語で話します。",
+                    "kana": "いいえ、かんこくじんです。かんこくごとにほんごではなします。",
+                    "romaji": "iie、kankokujindesu。kankokugotonihongodehanashimasu。",
+                    "translation": "No, my friend is Korean. We speak in Korean and Japanese.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Natural denial + two languages connected by と before で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、フランス人を話します。",
+                    "kana": "はい、ふらんすじんをはなします。",
+                    "romaji": "hai、furansujinohanashimasu。",
+                    "translation": "Uses を instead of で with 話します.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use で for the language you speak in: フランス語で話します."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "電話でも話しますか。",
+                    "kana": "でんわでもはなしますか。",
+                    "romaji": "denwademohanashimasuka。",
+                    "translation": "Do you speak on the phone too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Tom what language you use on the phone:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、電話で日本語を話します。",
+                    "kana": "はい、でんわでにほんごをはなします。",
+                    "romaji": "hai、denwadenihongoohanashimasu。",
+                    "translation": "Yes, I speak Japanese on the phone.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_ja",
+                    "feedback": "電話で marks the communication medium cleanly.",
+                    "branch_label": "Japanese phone"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、電話では英語で話します。",
+                    "kana": "はい、でんわではえいごではなします。",
+                    "romaji": "hai、denwadehaeigodehanashimasu。",
+                    "translation": "Yes, on the phone I speak in English.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_en",
+                    "feedback": "Natural contrast では + language で.",
+                    "branch_label": "English phone"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、電話に話します。",
+                    "kana": "はい、でんわにはなします。",
+                    "romaji": "hai、denwanihanashimasu。",
+                    "translation": "Uses に instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Medium of communication takes で: 電話で話します."
+                  }
+                ]
+              },
+              "t6_ja": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "電話で日本語ですか！その電話は、スマホですか。",
+                    "kana": "でんわでにほんごですか！そのでんはなしは、すまほですか。",
+                    "romaji": "denwadenihongodesuka！sonodenhanashiha、sumahodesuka。",
+                    "translation": "Japanese on the phone! Is that phone a smartphone?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm what phone you use:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、私のスマホで話します。",
+                    "kana": "はい、わたしのすまほではなします。",
+                    "romaji": "hai、watashinosumahodehanashimasu。",
+                    "translation": "Yes, I speak on my smartphone.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Possessive 私の + instrumental で."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、会社の電話で話します。",
+                    "kana": "いいえ、かいしゃのでんわではなします。",
+                    "romaji": "iie、kaishanodenwadehanashimasu。",
+                    "translation": "No, I speak on the company phone.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Natural contrast with 会社の電話で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、私のスマホを話します。",
+                    "kana": "はい、わたしのすまほをはなします。",
+                    "romaji": "hai、watashinosumahoohanashimasu。",
+                    "translation": "Uses を instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Devices take で (スマホで話します), not を."
+                  }
+                ]
+              },
+              "t6_en": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。私は会社で電話を聞きます。",
+                    "kana": "なるほど。わたしはかいしゃででんはなしをききます。",
+                    "romaji": "naruhodo。watashihakaishadedenhanashiokikimasu。",
+                    "translation": "I see. I answer/hear the phone at the office."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "トムさんは、どこで電話をしますか。あ、話しますか。",
+                    "kana": "とむさんは、どこででんはなしをしますか。あ、はなしますか。",
+                    "romaji": "tomusanha、dokodedenhanashioshimasuka。a、hanashimasuka。",
+                    "translation": "Where do you talk on the phone?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Tom where you usually make phone calls:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "家の部屋で話します。",
+                    "kana": "いえのへやではなします。",
+                    "romaji": "ienoheyadehanashimasu。",
+                    "translation": "I talk in my room at home.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Action location で with 話します."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "カフェの外で話します。",
+                    "kana": "かふぇのそとではなします。",
+                    "romaji": "kafuenosotodehanashimasu。",
+                    "translation": "I talk outside the cafe.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Uses spatial 外 + action location で."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "家の部屋に話します。",
+                    "kana": "いえのへやにはなします。",
+                    "romaji": "ienoheyanihanashimasu。",
+                    "translation": "Uses に instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Action location for 話します requires で, not に."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あ、すみません。これは日本語で何と言いますか。",
+                    "kana": "あ、すみません。これはにほんごでなんといいますか。",
+                    "romaji": "a、sumimasen。korehanihongodenantoiimasuka。",
+                    "translation": "Oh, excuse me. How do you say this (email) in Japanese?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer Tom's quick word check:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "日本語で「メール」と言います。",
+                    "kana": "にほんごで「めーる」といいます。",
+                    "romaji": "nihongode「meーru」toiimasu。",
+                    "translation": "In Japanese, we say 'meeru'.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Exact [Language] で「X」と言います."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "「メール」と言います。",
+                    "kana": "「めーる」といいます。",
+                    "romaji": "「meーru」toiimasu。",
+                    "translation": "We say 'meeru'.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Concise and completely natural."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "「手紙」と言います。",
+                    "kana": "「てがみ」といいます。",
+                    "romaji": "「tegami」toiimasu。",
+                    "translation": "Wrong word (means paper letter).",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "手紙 is a paper letter. Email is メール!"
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "「メール」ですね！ありがとうございます。",
+                    "kana": "「めーる」ですね！ありがとうございます。",
+                    "romaji": "「meーru」desune！arigatougozaimasu。",
+                    "translation": "Meeru! Thank you."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "日本の友達に、メールを書きますか。",
+                    "kana": "にほんのともだちに、めーるをかきますか。",
+                    "romaji": "nihonnotomodachini、meーruokakimasuka。",
+                    "translation": "Do you write emails to your Japanese friends?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer whether you write emails to Japanese friends:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、日本語にメールを書きます。",
+                    "kana": "はい、にほんごにめーるをかきます。",
+                    "romaji": "hai、nihongonimeーruokakimasu。",
+                    "translation": "Uses に instead of で for the language.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Mark the language of writing with で (not に): はい、日本語でメールを書きます。"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、日本語でメールを書きます。",
+                    "kana": "はい、にほんごでめーるをかきます。",
+                    "romaji": "hai、nihongodemeーruokakimasu。",
+                    "translation": "Yes, I write emails in Japanese.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean instrumental で + object を."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、友達とは英語で話します。メールは書きません。",
+                    "kana": "いいえ、ともだちとはえいごではなします。めーるはかきません。",
+                    "romaji": "iie、tomodachitohaeigodehanashimasu。meーruhakakimasen。",
+                    "translation": "No, I speak with friends in English. I don't write emails.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clear contrast with は and negative 書きません."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。雑誌や本は、何語で読みますか。",
+                    "kana": "なるほど。ざっしやほんは、なにごでよみますか。",
+                    "romaji": "naruhodo。zasshiyahonha、nanigodeyomimasuka。",
+                    "translation": "I see. In what language do you read magazines and books?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose which languages you read magazines/books in:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "日本語の雑誌を読みます。",
+                    "kana": "にほんごのざっしをよみます。",
+                    "romaji": "nihongonozasshioyomimasu。",
+                    "translation": "I read Japanese magazines.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_ja",
+                    "feedback": "Clean の modifier + を + 読みます.",
+                    "branch_label": "Japanese mags"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "英語とフランス語の本を読みます。",
+                    "kana": "えいごとふらんすごのほんをよみます。",
+                    "romaji": "eigotofuransugonohonoyomimasu。",
+                    "translation": "I read English and French books.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_ef",
+                    "feedback": "Great pairing with と + の + を.",
+                    "branch_label": "English & French"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "日本語の雑誌に読みます。",
+                    "kana": "にほんごのざっしによみます。",
+                    "romaji": "nihongonozasshiniyomimasu。",
+                    "translation": "Uses に instead of を.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "読みます takes direct object を, not に."
+                  }
+                ]
+              },
+              "t10_ja": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "日本語の雑誌はどこで買いますか。",
+                    "kana": "にほんごのざっしはどこでかいますか。",
+                    "romaji": "nihongonozasshihadokodekaimasuka。",
+                    "translation": "Where do you buy Japanese magazines?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Tom where you buy them:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅の近くのコンビニで買います。",
+                    "kana": "えきのちかくのこんびにでかいます。",
+                    "romaji": "ekinochikakunokonbinidekaimasu。",
+                    "translation": "I buy them at the convenience store near the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Combines 駅の近く with action location で."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あの店に本を買います。",
+                    "kana": "あのみせにほんをかいます。",
+                    "romaji": "anomisenihonokaimasu。",
+                    "translation": "Uses に instead of で for the shop.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "買います is an action verb, so use で for the store: あの店で本を買います。"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "駅の近くの店に買います。",
+                    "kana": "えきのちかくのみせにかいます。",
+                    "romaji": "ekinochikakunomisenikaimasu。",
+                    "translation": "Uses に instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "買います is an action verb, so use で for the store."
+                  }
+                ]
+              },
+              "t10_ef": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "英語とフランス語の本ですか！辞書も読みますか。",
+                    "kana": "えいごとふらんすごのほんですか！じしょもよみますか。",
+                    "romaji": "eigotofuransugonohondesuka！jishomoyomimasuka。",
+                    "translation": "English and French books! Do you use/read a dictionary too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm that you check your dictionary:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、英語の辞書も読みます。",
+                    "kana": "はい、えいごのじしょもよみます。",
+                    "romaji": "hai、eigonojishomoyomimasu。",
+                    "translation": "Yes, I read an English dictionary too.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clean additive も + 読みます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、スマホの辞書を見ます。",
+                    "kana": "はい、すまほのじしょをみます。",
+                    "romaji": "hai、sumahonojishoomimasu。",
+                    "translation": "Yes, I look at the dictionary on my smartphone.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Natural の phrase + 見ます."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、英語の辞書も聞きます。",
+                    "kana": "はい、えいごのじしょもききます。",
+                    "romaji": "hai、eigonojishomokikimasu。",
+                    "translation": "Wrong verb for a dictionary.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 見ます (look at) or 読みます (read) for a dictionary, not 聞きます."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。私も日本語のメールを書きます！",
+                    "kana": "なるほど。わたしもにほんごのめーるをかきます！",
+                    "romaji": "naruhodo。watashimonihongonomeーruokakimasu！",
+                    "translation": "I see. I'll write emails in Japanese too!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Wrap up the conversation politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、どうぞよろしくお願いします！",
+                    "kana": "はい、どうぞよろしくおねがいします！",
+                    "romaji": "hai、douzoyoroshikuonegaishimasu！",
+                    "translation": "Yes, please keep in touch / thank you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Classic polite closing phrase.",
+                    "branch_label": "Polite"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ありがとうございます！またメールで話します。",
+                    "kana": "ありがとうございます！まためーるではなします。",
+                    "romaji": "arigatougozaimasu！matameーrudehanashimasu。",
+                    "translation": "Thank you! We'll talk by email again.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean tie-in to the chat topic with メールで.",
+                    "branch_label": "Email sign-off"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "メールは書きません。",
+                    "kana": "めーるはかきません。",
+                    "romaji": "meーruhakakimasen。",
+                    "translation": "Refuses email abruptly.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Finish warmly and naturally matching Tom's friendly message."
                   }
                 ]
               },
@@ -833,33 +2961,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、そうですか。ありがとうございます。",
-                    "kana": "ああ、そうですか。ありがとうございます。",
-                    "romaji": "aa、soudesuka。arigatougozaimasu。",
-                    "translation": "Oh, I see. Thanks!"
+                    "text": "はい！よろしくお願いします！",
+                    "kana": "はい！よろしくおねがいします！",
+                    "romaji": "hai！yoroshikuonegaishimasu！",
+                    "translation": "Yes! Take care!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You handled languages, tools, and devices with instrumental で!"
+                "end_summary": "You talked fluently about languages, email, paper letters, and phone calls with instrumental で."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "いいですね！",
-                    "kana": "いいですね！",
-                    "romaji": "iidesune！",
-                    "translation": "Nice!"
+                    "text": "はい、メールで見ます！ありがとうございます！",
+                    "kana": "はい、めーるでみます！ありがとうございます！",
+                    "romaji": "hai、meーrudemimasu！arigatougozaimasu！",
+                    "translation": "Yes, I'll check by email! Thank you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "Smooth texting about communication habits!"
+                "end_summary": "Great communication wrap-up pairing languages, devices, and locations accurately."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "Lisa asks which language you use to talk with teachers and friends.",
+          "grammar_explanation": "Colleague Tom asks which languages you use for emails, paper letters, phone calls, and reading.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
@@ -872,7 +3000,7 @@
     {
       "lesson_id": "LES-N5-20-L5",
       "lesson_number": 5,
-      "title": "Work & Shopping",
+      "title": "Part-Time Shop Job & Everyday Errands",
       "modality": "CONVERSATION_CHAT",
       "xp_reward": 40,
       "total_screens": 1,
@@ -881,13 +3009,13 @@
         {
           "screen_id": "SCR-N5-20-L5-01",
           "screen_type": "CONVERSATION_CHAT",
-          "prompt": "Work & Shopping",
+          "prompt": "Part-Time Shop Job & Everyday Errands",
           "conversation_chat": {
             "chat_id": "CHAT-N5-20-05",
-            "topic": "Work & Shopping",
-            "scenario": "John checks in about where you work and shop.",
-            "partner_name": "John",
-            "partner_avatar": "J",
+            "topic": "Part-Time Shop Job & Everyday Errands",
+            "scenario": "Your friend Anna asks about your job at the shop near the station and what you buy on errands.",
+            "partner_name": "Anna",
+            "partner_avatar": "A",
             "partner_role": "Friend",
             "start_turn_id": "t1",
             "turns": {
@@ -895,140 +3023,651 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "どこで働きますか。",
-                    "kana": "どこではたらきますか。",
-                    "romaji": "dokodehatarakimasuka。",
-                    "translation": "Where do you work?"
+                    "text": "こんにちは！今、どこで働きますか。",
+                    "kana": "こんにちは！いま、どこではたらきますか。",
+                    "romaji": "konnichiha！ima、dokodehatarakimasuka。",
+                    "translation": "Hello! Where do you work now?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Tell John you work at a shop near the station:",
+                "prompt": "Tell Anna whether you work at a cafe or a convenience store:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "駅の近くの店で働きます。",
-                    "kana": "えきのちかくのみせではたらきます。",
-                    "romaji": "ekinochikakunomisedehatarakimasu。",
-                    "translation": "I work at a shop near the station.",
+                    "text": "駅の近くのコンビニで働きます。",
+                    "kana": "えきのちかくのこんびにではたらきます。",
+                    "romaji": "ekinochikakunokonbinidehatarakimasu。",
+                    "translation": "I work at the convenience store near the station.",
                     "quality": "correct",
-                    "next_turn_id": "t2_buy",
-                    "feedback": "Combines Batch 03 spatial 近く with Batch 04 action で!",
-                    "branch_label": "Full phrase"
+                    "next_turn_id": "t2_conv",
+                    "feedback": "Action location で marks where you work.",
+                    "branch_label": "Convenience store"
                   },
                   {
                     "id": "o2",
-                    "text": "レストランで働きます。",
-                    "kana": "れすとらんではたらきます。",
-                    "romaji": "resutorandehatarakimasu。",
-                    "translation": "I work at a restaurant.",
+                    "text": "大学の前のカフェで働きます。",
+                    "kana": "だいがくのまえのかふぇではたらきます。",
+                    "romaji": "daigakunomaenokafuedehatarakimasu。",
+                    "translation": "I work at the cafe in front of the university.",
                     "quality": "correct",
-                    "next_turn_id": "t2_rest",
-                    "feedback": "Clean action-location で.",
-                    "branch_label": "Simple"
+                    "next_turn_id": "t2_cafe",
+                    "feedback": "Exact use of の前 + action marker で.",
+                    "branch_label": "Cafe"
                   },
                   {
                     "id": "o3",
-                    "text": "駅の近くの店に働きます。",
-                    "kana": "えきのちかくのみせにはたらきます。",
-                    "romaji": "ekinochikakunomisenihatarakimasu。",
+                    "text": "駅の近くのコンビニに働きます。",
+                    "kana": "えきのちかくのこんびににはたらきます。",
+                    "romaji": "ekinochikakunokonbininihatarakimasu。",
                     "translation": "Uses に instead of で.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Working is an action — mark the workplace with で."
+                    "feedback": "働きます is an action verb — use で (not に) for the workplace."
                   }
                 ]
               },
-              "t2_buy": {
+              "t2_conv": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "その店で何を買いますか。",
-                    "kana": "そのみせでなにをかいますか。",
-                    "romaji": "sonomisedenaniokaimasuka。",
-                    "translation": "What do you buy at that shop?"
+                    "text": "コンビニですか！誰がそこにいますか。",
+                    "kana": "こんびにですか！だれがそこにいますか。",
+                    "romaji": "konbinidesuka！daregasokoniimasuka。",
+                    "translation": "A convenience store! Who is there?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "友達もそこで働きますか。",
+                    "kana": "ともだちもそこではたらきますか。",
+                    "romaji": "tomodachimosokodehatarakimasuka。",
+                    "translation": "Do friends work there too?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Say you buy bread and milk:",
+                "prompt": "Tell Anna who works with you at the store:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "パンとミルクを買います。",
-                    "kana": "ぱんとみるくをかいます。",
-                    "romaji": "pantomirukuokaimasu。",
-                    "translation": "I buy bread and milk.",
+                    "text": "はい、友達のケンさんもそこで働きます。",
+                    "kana": "はい、ともだちのけんさんもそこではたらきます。",
+                    "romaji": "hai、tomodachinokensanmosokodehatarakimasu。",
+                    "translation": "Yes, my friend Ken also works there.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Exact direct-object list with を.",
-                    "branch_label": "List with と"
+                    "next_turn_id": "t3",
+                    "feedback": "Natural possessive の + additive も + location で."
                   },
                   {
                     "id": "o2",
-                    "text": "コンビニでパンを買います。",
-                    "kana": "こんびにでぱんをかいます。",
-                    "romaji": "konbinidepanokaimasu。",
-                    "translation": "I buy bread at the convenience store.",
+                    "text": "いいえ、友達はいません。会社の人がいます。",
+                    "kana": "いいえ、ともだちはいません。かいしゃのひとがいます。",
+                    "romaji": "iie、tomodachihaimasen。kaishanohitogaimasu。",
+                    "translation": "No, my friends aren't there. Company staff are there.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Clear action location + object.",
-                    "branch_label": "Add place"
+                    "next_turn_id": "t3",
+                    "feedback": "Sharp animate existence using いません/います."
                   },
                   {
                     "id": "o3",
-                    "text": "パンとミルクで買います。",
-                    "kana": "ぱんとみるくでかいます。",
-                    "romaji": "pantomirukudekaimasu。",
-                    "translation": "Uses で instead of を.",
+                    "text": "はい、友達はそこにありません。",
+                    "kana": "はい、ともだちはそこにありません。",
+                    "romaji": "hai、tomodachihasokoniarimasen。",
+                    "translation": "Uses ありません for a person.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "The items being bought take direct-object を."
+                    "feedback": "Friends are animate — use います/いません, not あります/ありません."
                   }
                 ]
               },
-              "t2_rest": {
+              "t2_cafe": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "そこでコーヒーを飲みますか。",
-                    "kana": "そこでこーひーをのみますか。",
-                    "romaji": "sokodekoーhiーonomimasuka。",
-                    "translation": "Do you drink coffee there?"
+                    "text": "カフェですか！いいですね！友達もそこで働きますか。",
+                    "kana": "かふぇですか！いいですね！ともだちもそこではたらきますか。",
+                    "romaji": "kafuedesuka！iidesune！tomodachimosokodehatarakimasuka。",
+                    "translation": "A cafe! Nice! Do friends work there too?"
                   }
                 ],
                 "is_end": false,
-                "prompt": "Yes, you drink coffee there every day:",
+                "prompt": "Answer who else is at the cafe:",
                 "options": [
                   {
                     "id": "o1",
-                    "text": "はい、毎日飲みます。",
-                    "kana": "はい、まいにちのみます。",
-                    "romaji": "hai、mainichinomimasu。",
-                    "translation": "Yes, I drink it every day.",
+                    "text": "はい、マリアさんもそこで働きます。",
+                    "kana": "はい、まりあさんもそこではたらきます。",
+                    "romaji": "hai、mariasanmosokodehatarakimasu。",
+                    "translation": "Yes, Maria works there too.",
                     "quality": "correct",
-                    "next_turn_id": "end_a",
-                    "feedback": "Clean everyday routine reply.",
-                    "branch_label": "With 毎日"
+                    "next_turn_id": "t3",
+                    "feedback": "Clean も + action location で."
                   },
                   {
                     "id": "o2",
-                    "text": "はい、そこでコーヒーを飲みます。",
-                    "kana": "はい、そこでこーひーをのみます。",
-                    "romaji": "hai、sokodekoーhiーonomimasu。",
-                    "translation": "Yes, I drink coffee there.",
+                    "text": "いいえ、リサさんはレストランで働きます。",
+                    "kana": "いいえ、りささんはれすとらんではたらきます。",
+                    "romaji": "iie、risasanharesutorandehatarakimasu。",
+                    "translation": "No, Lisa works at a restaurant.",
                     "quality": "correct",
-                    "next_turn_id": "end_b",
-                    "feedback": "Full confirmation repeating the action site で.",
-                    "branch_label": "Echo place"
+                    "next_turn_id": "t3",
+                    "feedback": "Contrastive は + action location で."
                   },
                   {
                     "id": "o3",
-                    "text": "はい、毎日食べます。",
-                    "kana": "はい、まいにちたべます。",
-                    "romaji": "hai、mainichitabemasu。",
-                    "translation": "Uses 食べます (eat) for coffee.",
+                    "text": "いいえ、マリアさんはレストランに働きます。",
+                    "kana": "いいえ、まりあさんはれすとらんにはたらきます。",
+                    "romaji": "iie、mariasanharesutorannihatarakimasu。",
+                    "translation": "Uses に instead of で with 働きます.",
                     "quality": "wrong",
                     "next_turn_id": null,
-                    "feedback": "Coffee is a drink — use 飲みます."
+                    "feedback": "Use で for the workplace before 働きます."
+                  }
+                ]
+              },
+              "t3": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。その店は、レストランの隣にありますか。",
+                    "kana": "なるほど。そのみせは、れすとらんのとなりにありますか。",
+                    "romaji": "naruhodo。sonomiseha、resutorannotonariniarimasuka。",
+                    "translation": "I see. Is that shop next to the restaurant?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm the shop's exact position:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、レストランの隣にあります。",
+                    "kana": "はい、れすとらんのとなりにあります。",
+                    "romaji": "hai、resutorannotonariniarimasu。",
+                    "translation": "Yes, it's next to the restaurant.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Exact use of の隣に + あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、銀行とレストランの間にあります。",
+                    "kana": "いいえ、ぎんこうとれすとらんのあいだにあります。",
+                    "romaji": "iie、ginkoutoresutorannoaidaniarimasu。",
+                    "translation": "No, it's between the bank and the restaurant.",
+                    "quality": "correct",
+                    "next_turn_id": "t4",
+                    "feedback": "Spot-on [A] と [B] の間に pattern."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、レストランの隣であります。",
+                    "kana": "はい、れすとらんのとなりであります。",
+                    "romaji": "hai、resutorannotonaridearimasu。",
+                    "translation": "Uses で instead of に with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Existence verbs (あります/います) always require に, not で."
+                  }
+                ]
+              },
+              "t4": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そこですか！店の鍵は、誰の鍵ですか。",
+                    "kana": "ああ、そこですか！みせのかぎは、だれのかぎですか。",
+                    "romaji": "aa、sokodesuka！misenokagiha、darenokagidesuka。",
+                    "translation": "Oh, there! Whose key is the shop key?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Clarify whose key it is:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "店の鍵は、あの方の鍵です。",
+                    "kana": "みせのかぎは、あのかたのかぎです。",
+                    "romaji": "misenokagiha、anokatanokagidesu。",
+                    "translation": "The shop key is that person's key.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Polite あの方 + possessive の."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "私の鍵じゃありません。会社の鍵です。",
+                    "kana": "わたしのかぎじゃありません。かいしゃのかぎです。",
+                    "romaji": "watashinokagijaarimasen。kaishanokagidesu。",
+                    "translation": "It's not my key. It's the company's key.",
+                    "quality": "correct",
+                    "next_turn_id": "t5",
+                    "feedback": "Natural denial じゃありません + の."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "私を鍵です。",
+                    "kana": "わたしをかぎです。",
+                    "romaji": "watashiokagidesu。",
+                    "translation": "Uses を instead of の.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Possession requires の: 私の鍵です."
+                  }
+                ]
+              },
+              "t5": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。ところで、ここで昼ご飯を買いますか。レストランで食べますか。",
+                    "kana": "なるほど。ところで、ここでひるごはんをかいますか。れすとらんでたべますか。",
+                    "romaji": "naruhodo。tokorode、kokodehirugohanokaimasuka。resutorandetabemasuka。",
+                    "translation": "I see. By the way, do you buy lunch here or eat at a restaurant?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose your everyday lunch errand:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "コンビニでパンとジュースを買います。",
+                    "kana": "こんびにでぱんとじゅーすをかいます。",
+                    "romaji": "konbinidepantojuーsuokaimasu。",
+                    "translation": "I buy bread and juice at the convenience store.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_conv",
+                    "feedback": "Action location で + direct objects with と + を.",
+                    "branch_label": "Buy at store"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "隣のレストランでカレーを食べます。",
+                    "kana": "となりのれすとらんでかれーをたべます。",
+                    "romaji": "tonarinoresutorandekareーotabemasu。",
+                    "translation": "I eat curry at the restaurant next door.",
+                    "quality": "correct",
+                    "next_turn_id": "t6_rest",
+                    "feedback": "Clear の neighbor + location で + を.",
+                    "branch_label": "Eat at restaurant"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "コンビニにパンを買います。",
+                    "kana": "こんびににぱんをかいます。",
+                    "romaji": "konbininipanokaimasu。",
+                    "translation": "Uses に instead of で with 買います.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "買います is an action verb — mark the shop with で, not に."
+                  }
+                ]
+              },
+              "t6_conv": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "私もそこで買います！何を買いますか。",
+                    "kana": "わたしもそこでかいます！なにをかいますか。",
+                    "romaji": "watashimosokodekaimasu！naniokaimasuka。",
+                    "translation": "I buy there too! What else do you buy?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "傘もそこにありますか。",
+                    "kana": "かさもそこにありますか。",
+                    "romaji": "kasamosokoniarimasuka。",
+                    "translation": "Are there umbrellas there too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm that umbrellas and magazines are inside the store:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、店の中に傘があります。",
+                    "kana": "はい、みせのなかにかさがあります。",
+                    "romaji": "hai、misenonakanikasagaarimasu。",
+                    "translation": "Yes, there are umbrellas inside the store.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Inanimate existence with の中にあります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、傘も雑誌もあります。",
+                    "kana": "はい、かさもざっしもあります。",
+                    "romaji": "hai、kasamozasshimoarimasu。",
+                    "translation": "Yes, there are both umbrellas and magazines.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean double も with あります."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、店の中に傘がいます。",
+                    "kana": "はい、みせのなかにかさがいます。",
+                    "romaji": "hai、misenonakanikasagaimasu。",
+                    "translation": "Uses います for umbrellas.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "傘 (umbrella) is inanimate — use あります, not います."
+                  }
+                ]
+              },
+              "t6_rest": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "レストランのカレー、いいですね！水も飲みますか。",
+                    "kana": "れすとらんのかれー、いいですね！すいものみますか。",
+                    "romaji": "resutorannokareー、iidesune！suimonomimasuka。",
+                    "translation": "Restaurant curry sounds nice! Do you drink water too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Anna what you drink at the restaurant:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、水とお茶を飲みます。",
+                    "kana": "はい、すいとおちゃをのみます。",
+                    "romaji": "hai、suitoochaonomimasu。",
+                    "translation": "Yes, I drink water and tea.",
+                    "quality": "correct",
+                    "next_turn_id": "t7",
+                    "feedback": "Clean と pair + を + 飲みます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、水は飲みません。お酒も飲みます。",
+                    "kana": "いいえ、すいはのみません。おさけものみます。",
+                    "romaji": "iie、suihanomimasen。osakemonomimasu。",
+                    "translation": "Says you drink alcohol instead of tea.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Match the natural cafe drink: いいえ、水は飲みません。お茶を飲みます。"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、水を飲みません。",
+                    "kana": "はい、すいをのみません。",
+                    "romaji": "hai、suionomimasen。",
+                    "translation": "Mismatch between はい and negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Match はい with affirmative 飲みます, or いいえ with negative 飲みません."
+                  }
+                ]
+              },
+              "t7": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。家の近くにもコンビニがありますか。",
+                    "kana": "なるほど。いえのちかくにもこんびにがありますか。",
+                    "romaji": "naruhodo。ienochikakunimokonbinigaarimasuka。",
+                    "translation": "I see. Is there a convenience store near your home too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer about the shop near your home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、家の近くにコンビニがあります。",
+                    "kana": "はい、いえのちかくにこんびにがあります。",
+                    "romaji": "hai、ienochikakunikonbinigaarimasu。",
+                    "translation": "Yes, there's a convenience store near my home.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Accurate の近くに + あります."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、家の近くにはありません。駅の前にあります。",
+                    "kana": "いいえ、いえのちかくにはありません。えきのまえにあります。",
+                    "romaji": "iie、ienochikakunihaarimasen。ekinomaeniarimasu。",
+                    "translation": "No, there isn't one near my home. There's one in front of the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t8",
+                    "feedback": "Great contrast with にはありません and 駅の前に."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、家の近くでコンビニがあります。",
+                    "kana": "はい、いえのちかくでこんびにがあります。",
+                    "romaji": "hai、ienochikakudekonbinigaarimasu。",
+                    "translation": "Uses で instead of に with あります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Existence あります always takes に, never で."
+                  }
+                ]
+              },
+              "t8": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あ、店に犬はいますか。",
+                    "kana": "あ、みせにいぬはいますか。",
+                    "romaji": "a、miseniinuhaimasuka。",
+                    "translation": "Oh, is there a dog at the shop?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer clearly about the dog:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、店の中に犬はいません。外にいます。",
+                    "kana": "いいえ、みせのなかにいぬはいません。そとにいます。",
+                    "romaji": "iie、misenonakaniinuhaimasen。sotoniimasu。",
+                    "translation": "No, there's no dog inside the shop. It's outside.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Exact animate negation いません + contrast 外にいます."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、違います。猫がいます。",
+                    "kana": "いいえ、ちがいます。ねこがいます。",
+                    "romaji": "iie、chigaimasu。nekogaimasu。",
+                    "translation": "No, that's wrong. There's a cat.",
+                    "quality": "correct",
+                    "next_turn_id": "t9",
+                    "feedback": "Clean 違います correction + animate います."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、犬はありません。",
+                    "kana": "いいえ、いぬはありません。",
+                    "romaji": "iie、inuhaarimasen。",
+                    "translation": "Uses ありません for a dog.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "犬 (dog) is animate — use いません, not ありません."
+                  }
+                ]
+              },
+              "t9": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "かわいいですね！ここで何を買いますか。",
+                    "kana": "かわいいですね！ここでなにをかいますか。",
+                    "romaji": "kawaiidesune！kokodenaniokaimasuka。",
+                    "translation": "Cute! What else do you buy here?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose your errand items:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "傘とペンを買います。",
+                    "kana": "かさとぺんをかいます。",
+                    "romaji": "kasatopenokaimasu。",
+                    "translation": "I'll buy an umbrella and a pen.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_goods",
+                    "feedback": "Clean と pair + を + 買います.",
+                    "branch_label": "Umbrella & pen"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "雑誌とコーヒーを買います。",
+                    "kana": "ざっしとこーひーをかいます。",
+                    "romaji": "zasshitokoーhiーokaimasu。",
+                    "translation": "I'll buy a magazine and coffee.",
+                    "quality": "correct",
+                    "next_turn_id": "t10_mag",
+                    "feedback": "Accurate object を + 買います.",
+                    "branch_label": "Magazine & coffee"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "傘とペンに買います。",
+                    "kana": "かさとぺんにかいます。",
+                    "romaji": "kasatopennikaimasu。",
+                    "translation": "Uses に instead of を.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Mark items you buy with direct-object を, not に."
+                  }
+                ]
+              },
+              "t10_goods": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "傘ですか！その傘は誰のですか。",
+                    "kana": "かさですか！そのかさはだれのですか。",
+                    "romaji": "kasadesuka！sonokasahadarenodesuka。",
+                    "translation": "An umbrella! Whose is that umbrella?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say it's for yourself or clarify the owner:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "私のです。",
+                    "kana": "わたしのです。",
+                    "romaji": "watashinodesu。",
+                    "translation": "It's mine.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Simple, natural possessive answer."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "私のではありません。友達の傘です。",
+                    "kana": "わたしのではありません。ともだちのかさです。",
+                    "romaji": "watashinodehaarimasen。tomodachinokasadesu。",
+                    "translation": "It's not mine. It's my friend's umbrella.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clear negative possessive + right owner."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "私を傘です。",
+                    "kana": "わたしをかさです。",
+                    "romaji": "watashiokasadesu。",
+                    "translation": "Uses を instead of の.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use possessive の (私の傘です / 私のです), not を."
+                  }
+                ]
+              },
+              "t10_mag": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "雑誌ですか！英語の雑誌ですか。日本語の雑誌ですか。",
+                    "kana": "ざっしですか！えいごのざっしですか。にほんごのざっしですか。",
+                    "romaji": "zasshidesuka！eigonozasshidesuka。nihongonozasshidesuka。",
+                    "translation": "A magazine! An English magazine or a Japanese magazine?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer which language the magazine is in:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "日本語の雑誌です。",
+                    "kana": "にほんごのざっしです。",
+                    "romaji": "nihongonozasshidesu。",
+                    "translation": "It's a Japanese magazine.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clean の modifier before です."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "英語の雑誌ではありません。日本語の雑誌です。",
+                    "kana": "えいごのざっしではありません。にほんごのざっしです。",
+                    "romaji": "eigonozasshidehaarimasen。nihongonozasshidesu。",
+                    "translation": "It's not an English magazine. It's a Japanese magazine.",
+                    "quality": "correct",
+                    "next_turn_id": "t11",
+                    "feedback": "Clear denial followed by the right language."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "日本語で雑誌です。",
+                    "kana": "にほんごでざっしです。",
+                    "romaji": "nihongodezasshidesu。",
+                    "translation": "Uses で instead of の.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Connect two nouns with の (日本語の雑誌), not で."
+                  }
+                ]
+              },
+              "t11": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "なるほど。私も駅のコンビニで買います！ありがとうございます！",
+                    "kana": "なるほど。わたしもえきのこんびにでかいます！ありがとうございます！",
+                    "romaji": "naruhodo。watashimoekinokonbinidekaimasu！arigatougozaimasu！",
+                    "translation": "I see. I'll buy at the station convenience store too! Thanks!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Wrap up the chat with Anna:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "どういたしまして！また店で話します！",
+                    "kana": "どういたしまして！またみせではなします！",
+                    "romaji": "douitashimashite！matamisedehanashimasu！",
+                    "translation": "You're welcome! We'll talk at the shop again!",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Ties cleanly back to the shop workplace with で.",
+                    "branch_label": "See you at shop"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "こちらこそ、ありがとうございます！またね！",
+                    "kana": "こちらこそ、ありがとうございます！またね！",
+                    "romaji": "kochirakoso、arigatougozaimasu！matane！",
+                    "translation": "Thank you too! See you!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural friendly wrap-up.",
+                    "branch_label": "Casual goodbye"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、店で働きません。",
+                    "kana": "いいえ、みせではたらきません。",
+                    "romaji": "iie、misedehatarakimasen。",
+                    "translation": "Contradicts the whole chat.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Close politely matching Anna's friendly sign-off."
                   }
                 ]
               },
@@ -1036,33 +3675,33 @@
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ああ、いいですね！",
-                    "kana": "ああ、いいですね！",
-                    "romaji": "aa、iidesune！",
-                    "translation": "Oh, nice!"
+                    "text": "はい！また話します！",
+                    "kana": "はい！またはなします！",
+                    "romaji": "hai！matahanashimasu！",
+                    "translation": "Yes! Talk again soon!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "You combined location で, direct-object を, and everyday verbs!"
+                "end_summary": "You talked through a part-time shop job and everyday errands using action で, existence に, and direct-object を."
               },
               "end_b": {
                 "messages": [
                   {
                     "sender": "partner",
-                    "text": "ありがとうございます！",
-                    "kana": "ありがとうございます！",
-                    "romaji": "arigatougozaimasu！",
-                    "translation": "Thanks!"
+                    "text": "はい！またね！",
+                    "kana": "はい！またね！",
+                    "romaji": "hai！matane！",
+                    "translation": "Yes! See you!"
                   }
                 ],
                 "is_end": true,
-                "end_summary": "All Batch 04 transitive & action patterns solid!"
+                "end_summary": "Natural errands wrap-up contrasting animate/inanimate existence, possessions, and store actions."
               }
             }
           },
           "vocab_refs": [],
           "kanji_variant_refs": [],
-          "grammar_explanation": "John checks in about where you work and shop.",
+          "grammar_explanation": "Your friend Anna asks about your job at the shop near the station and what you buy on errands.",
           "default_diagnostic": "Read the partner message and pick a natural reply.",
           "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
