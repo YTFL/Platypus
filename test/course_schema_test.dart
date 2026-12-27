@@ -37,7 +37,7 @@ void main() {
 
     final japanese = catalog.firstWhere((c) => c.courseId == 'japanese');
     expect(japanese.isAvailable, isTrue);
-    expect(japanese.courseVersion, '3.0.2');
+    expect(japanese.courseVersion, '3.0.3');
     expect(japanese.totalNodes, 75);
 
     final comingSoon = catalog.where((c) => !c.isAvailable).toList();
@@ -57,7 +57,7 @@ void main() {
     final manifest = CourseManifest.fromJson(manifestJson);
 
     expect(manifest.schemaVersion, '3.0.0-hive');
-    expect(manifest.courseVersion, '3.0.2');
+    expect(manifest.courseVersion, '3.0.3');
     expect(manifest.writingScripts.map((s) => s.scriptId), ['hiragana', 'katakana', 'kanji']);
     for (final ws in manifest.writingScripts) {
       expect(File('courses/japanese/${ws.file}').existsSync(), isTrue);
