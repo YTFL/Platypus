@@ -10,6 +10,7 @@ import '../models/app_update_model.dart';
 import '../models/course_manifest.dart';
 import '../models/course_node.dart';
 import '../models/user_progress.dart';
+import '../models/writing_stroke.dart';
 import 'fsrs_service.dart';
 
 typedef DirectoryProvider = Future<Directory> Function();
@@ -140,6 +141,17 @@ class CoursePackService {
     final manifestFile = File('${courseDir.path}/course.json');
     await manifestFile.writeAsString(jsonEncode(remote.rawJson), flush: true);
 
+    // Download modular writing script files when declared (or single writing_strokes.json).
+    final scriptFiles = <String>{
+      for (final s in manifest.writingScripts)
+        if (s.file != null && s.file!.isNotEmpty) s.file!,
+      if (manifest.writingScripts.isEmpty)
+        manifest.writingStrokesFile ?? 'writing_strokes.json',
+    };
+    for (final writingFile in scriptFiles) {
+      await _fetchAndSaveWritingFile(courseId, courseDir, writingFile);
+    }
+
     for (final entry in targetEntries) {
       final src = File('${stagingDir.path}/${entry.file}');
       final dst = File('${courseDir.path}/${entry.file}');
@@ -248,6 +260,102 @@ class CoursePackService {
     for (final entry in progressByNode.entries) {
       await box.put(entry.key, entry.value.toMap());
     }
+  }
+
+  /// Loads modular writing stroke pack(s) from disk, or fetches on demand if missing.
+  Future<WritingPack?> loadWritingPack(
+    String courseId,
+    CourseManifest? manifest, {
+    bool fetchIfMissing = true,
+  }) async {
+    final courseDir = await _courseDirectory(courseId);
+    final sections = manifest?.writingScripts ?? const <WritingScriptSection>[];
+
+    if (sections.isNotEmpty) {
+      final parts = <WritingPack>[];
+      for (final s in sections) {
+        final fileName = s.file;
+        if (fileName == null || fileName.isEmpty) continue;
+        final part = await _loadSingleWritingFile(
+          courseId,
+          courseDir,
+          fileName,
+          fetchIfMissing: fetchIfMissing,
+        );
+        if (part != null) parts.add(part);
+      }
+      if (parts.isEmpty) return null;
+      return WritingPack.merge(courseId, sections, parts);
+    }
+
+    final fileName = manifest?.writingStrokesFile ?? 'writing_strokes.json';
+    return _loadSingleWritingFile(
+      courseId,
+      courseDir,
+      fileName,
+      fetchIfMissing: fetchIfMissing,
+    );
+  }
+
+  Future<WritingPack?> _loadSingleWritingFile(
+    String courseId,
+    Directory courseDir,
+    String fileName, {
+    required bool fetchIfMissing,
+  }) async {
+    final localFile = File('${courseDir.path}/$fileName');
+    if (await localFile.exists()) {
+      try {
+        final decoded =
+            jsonDecode(await localFile.readAsString()) as Map<String, dynamic>;
+        return WritingPack.fromJson(decoded);
+      } catch (_) {}
+    }
+
+    if (!fetchIfMissing) return null;
+    return _fetchAndSaveWritingFile(courseId, courseDir, fileName);
+  }
+
+  Future<WritingPack?> _fetchAndSaveWritingFile(
+    String courseId,
+    Directory courseDir,
+    String fileName,
+  ) async {
+    try {
+      final url = '$baseCoursesUrl/$courseId/$fileName';
+      final res = await _client
+          .get(Uri.parse(url))
+          .timeout(const Duration(seconds: 15));
+      if (res.statusCode == 200) {
+        final decoded = jsonDecode(res.body) as Map<String, dynamic>;
+        final pack = WritingPack.fromJson(decoded);
+        final localFile = File('${courseDir.path}/$fileName');
+        await localFile.parent.create(recursive: true);
+        await localFile.writeAsString(res.body, flush: true);
+        return pack;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  Map<String, WritingProgress> loadWritingProgress(String courseId) {
+    final box = HiveBoxes.courseWritingBox(courseId);
+    final result = <String, WritingProgress>{};
+    for (final key in box.keys) {
+      final val = box.get(key);
+      if (key is String && val is Map) {
+        result[key] = WritingProgress.fromMap(val);
+      }
+    }
+    return result;
+  }
+
+  Future<void> saveWritingProgress(
+    String courseId,
+    WritingProgress progress,
+  ) async {
+    final box = HiveBoxes.courseWritingBox(courseId);
+    await box.put(progress.char, progress.toMap());
   }
 
   /// Deletes an installed language pack directory and its isolated Hive boxes.

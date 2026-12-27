@@ -1,3 +1,5 @@
+import 'writing_stroke.dart';
+
 /// Availability state of a language course in the global catalog.
 enum CourseAvailability { available, comingSoon }
 
@@ -172,10 +174,14 @@ class CourseManifest {
     required this.ttsEngineConfig,
     required this.latinSubtextConfig,
     required this.levels,
+    this.writingStrokesFile,
+    this.writingScripts = const [],
   });
 
   factory CourseManifest.fromJson(Map<String, dynamic> json) {
     final rawLevels = json['levels'] as List<dynamic>? ?? const [];
+    final rawWritingScripts =
+        json['writing_scripts'] as List<dynamic>? ?? const [];
     return CourseManifest(
       schemaVersion: json['schema_version'] as String,
       courseVersion: json['course_version'] as String? ?? '0.1.0',
@@ -193,6 +199,11 @@ class CourseManifest {
       levels: rawLevels
           .map((e) => CourseLevel.fromJson(e as Map<String, dynamic>))
           .toList(growable: false),
+      writingStrokesFile: json['writing_strokes_file'] as String?,
+      writingScripts: rawWritingScripts
+          .whereType<Map<String, dynamic>>()
+          .map(WritingScriptSection.fromJson)
+          .toList(growable: false),
     );
   }
 
@@ -206,6 +217,8 @@ class CourseManifest {
   final TtsEngineConfig ttsEngineConfig;
   final LatinSubtextConfig latinSubtextConfig;
   final List<CourseLevel> levels;
+  final String? writingStrokesFile;
+  final List<WritingScriptSection> writingScripts;
 
   List<CourseNodeIndexEntry> get allNodes => [
         for (final level in levels) ...level.nodes,

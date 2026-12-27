@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/course_manifest.dart';
 import '../../models/course_node.dart';
+import '../../models/writing_stroke.dart';
 import 'japanese_romaji.dart';
 
 /// Language-specific presentation & pedagogy configuration decoupled from the core engine.
@@ -23,9 +24,15 @@ abstract class LanguageAdapter {
   TextDirection get textDirection =>
       isRtl ? TextDirection.rtl : TextDirection.ltr;
 
-  /// Returns true when the active course provides script/character variants (e.g. Kanji).
-  bool hasScriptStudio(CourseManifest? manifest, List<CourseNode> nodes) {
-    return nodes.any((n) => n.unlockedKanjiVariants.isNotEmpty);
+  /// Returns true when the active course provides script/writing practice or character variants.
+  bool hasScriptStudio(
+    CourseManifest? manifest,
+    List<CourseNode> nodes, {
+    WritingPack? writingPack,
+  }) {
+    return (writingPack?.scripts.isNotEmpty ?? false) ||
+        (manifest?.writingStrokesFile?.isNotEmpty ?? false) ||
+        nodes.any((n) => n.unlockedKanjiVariants.isNotEmpty);
   }
 
   /// Resolves the clearest string to speak via ANDROID_NATIVE_TTS.
@@ -97,7 +104,7 @@ class JapaneseLanguageAdapter extends LanguageAdapter {
   String get subtextToggleLabel => 'Romaji';
 
   @override
-  String get scriptStudioTitle => 'Kanji Studio';
+  String get scriptStudioTitle => 'Writing Studio';
 
   @override
   String ttsSpeechText(ScreenItem screen) {

@@ -11,6 +11,7 @@ import '../models/app_update_model.dart';
 import '../models/course_manifest.dart';
 import '../models/course_node.dart';
 import '../models/user_progress.dart';
+import '../models/writing_stroke.dart';
 import '../services/app_update_service.dart';
 import '../services/course_pack_service.dart';
 import '../services/course_update_service.dart';
@@ -26,6 +27,8 @@ class PlatypusState {
     this.activeManifest,
     this.activeNodes = const [],
     this.activeProgress = const {},
+    this.activeWritingPack,
+    this.activeWritingProgress = const {},
     this.auditLogs = const [],
     this.availableCourseUpdates = const {},
     this.isCheckingCourseUpdates = false,
@@ -43,6 +46,8 @@ class PlatypusState {
   final CourseManifest? activeManifest;
   final List<CourseNode> activeNodes;
   final Map<String, NodeProgress> activeProgress;
+  final WritingPack? activeWritingPack;
+  final Map<String, WritingProgress> activeWritingProgress;
   final List<LessonAuditEntry> auditLogs;
   final Map<String, CourseUpdate> availableCourseUpdates;
   final bool isCheckingCourseUpdates;
@@ -118,6 +123,9 @@ class PlatypusState {
     bool clearActiveManifest = false,
     List<CourseNode>? activeNodes,
     Map<String, NodeProgress>? activeProgress,
+    WritingPack? activeWritingPack,
+    bool clearWritingPack = false,
+    Map<String, WritingProgress>? activeWritingProgress,
     List<LessonAuditEntry>? auditLogs,
     Map<String, CourseUpdate>? availableCourseUpdates,
     bool? isCheckingCourseUpdates,
@@ -138,6 +146,11 @@ class PlatypusState {
           clearActiveManifest ? null : (activeManifest ?? this.activeManifest),
       activeNodes: activeNodes ?? this.activeNodes,
       activeProgress: activeProgress ?? this.activeProgress,
+      activeWritingPack: clearWritingPack
+          ? null
+          : (activeWritingPack ?? this.activeWritingPack),
+      activeWritingProgress:
+          activeWritingProgress ?? this.activeWritingProgress,
       auditLogs: auditLogs ?? this.auditLogs,
       availableCourseUpdates:
           availableCourseUpdates ?? this.availableCourseUpdates,
@@ -204,6 +217,8 @@ class PlatypusController extends StateNotifier<PlatypusState> {
       CourseManifest? manifest;
       List<CourseNode> nodes = const [];
       Map<String, NodeProgress> progress = const {};
+      WritingPack? writingPack;
+      Map<String, WritingProgress> writingProgress = const {};
 
       if (activeId != null && installed.containsKey(activeId)) {
         final course = installed[activeId]!;
@@ -215,9 +230,16 @@ class PlatypusController extends StateNotifier<PlatypusState> {
           existing: _packService.loadCourseProgress(activeId),
         );
         await _packService.saveCourseProgress(activeId, progress);
+        writingPack = await _packService.loadWritingPack(
+          activeId,
+          manifest,
+          fetchIfMissing: false,
+        );
+        writingProgress = _packService.loadWritingProgress(activeId);
         await _configureTtsForManifest(manifest, profile);
       }
 
+      if (!mounted) return;
       state = state.copyWith(
         isLoading: false,
         profile: profile.copyWith(
@@ -229,6 +251,9 @@ class PlatypusController extends StateNotifier<PlatypusState> {
         clearActiveManifest: manifest == null,
         activeNodes: nodes,
         activeProgress: progress,
+        activeWritingPack: writingPack,
+        clearWritingPack: writingPack == null,
+        activeWritingProgress: writingProgress,
         auditLogs: logs,
       );
 
@@ -238,6 +263,7 @@ class PlatypusController extends StateNotifier<PlatypusState> {
         checkCourseUpdates(silent: true);
       }
     } catch (e) {
+      if (!mounted) return;
       state = state.copyWith(
         isLoading: false,
         errorMessage: 'Failed to initialize local state: $e',
@@ -296,6 +322,12 @@ class PlatypusController extends StateNotifier<PlatypusState> {
       final nextUpdates =
           Map<String, CourseUpdate>.from(state.availableCourseUpdates)
             ..remove(courseId);
+      final writingPack = await _packService.loadWritingPack(
+        courseId,
+        manifest,
+        fetchIfMissing: false,
+      );
+      final writingProgress = _packService.loadWritingProgress(courseId);
 
       state = state.copyWith(
         isDownloadingCourse: false,
@@ -307,6 +339,9 @@ class PlatypusController extends StateNotifier<PlatypusState> {
         activeManifest: manifest,
         activeNodes: nodes,
         activeProgress: progress,
+        activeWritingPack: writingPack,
+        clearWritingPack: writingPack == null,
+        activeWritingProgress: writingProgress,
         availableCourseUpdates: nextUpdates,
       );
       return true;
@@ -336,12 +371,21 @@ class PlatypusController extends StateNotifier<PlatypusState> {
     final nextProfile = state.profile.copyWith(activeCourseId: courseId);
     await _saveProfile(nextProfile);
     await _configureTtsForManifest(manifest, nextProfile);
+    final writingPack = await _packService.loadWritingPack(
+      courseId,
+      manifest,
+      fetchIfMissing: false,
+    );
+    final writingProgress = _packService.loadWritingProgress(courseId);
 
     state = state.copyWith(
       profile: nextProfile,
       activeManifest: manifest,
       activeNodes: nodes,
       activeProgress: progress,
+      activeWritingPack: writingPack,
+      clearWritingPack: writingPack == null,
+      activeWritingProgress: writingProgress,
     );
   }
 
@@ -597,6 +641,7 @@ class PlatypusController extends StateNotifier<PlatypusState> {
     final active = state.activeCourseState;
     if (active == null) return;
     await HiveBoxes.courseProgressBox(active.courseId).clear();
+    await HiveBoxes.courseWritingBox(active.courseId).clear();
 
     final resetCourse = active.copyWith(
       activeLearningDays: 0,
@@ -618,7 +663,73 @@ class PlatypusController extends StateNotifier<PlatypusState> {
     state = state.copyWith(
       installedCourses: nextInstalled,
       activeProgress: synced,
+      activeWritingProgress: const {},
     );
+  }
+
+  /// Lazily downloads `writing_strokes.json` for an installed pack if not yet cached on disk.
+  Future<WritingPack?> ensureWritingPackLoaded() async {
+    if (state.activeWritingPack != null) return state.activeWritingPack;
+    final courseId = state.activeCourseId;
+    if (courseId == null) return null;
+    final pack = await _packService.loadWritingPack(
+      courseId,
+      state.activeManifest,
+      fetchIfMissing: true,
+    );
+    if (pack != null && mounted) {
+      state = state.copyWith(
+        activeWritingPack: pack,
+        activeWritingProgress: _packService.loadWritingProgress(courseId),
+      );
+    }
+    return pack;
+  }
+
+  /// Persists character writing practice mastery and awards non-punitive practice XP.
+  Future<void> recordWritingPractice({
+    required String char,
+    required bool isRecallMode,
+    required double accuracy,
+    int xpEarned = 5,
+  }) async {
+    final course = state.activeCourseState;
+    if (course == null) return;
+    final courseId = course.courseId;
+
+    final existing = state.activeWritingProgress[char] ??
+        WritingProgress(courseId: courseId, char: char);
+    final updated = existing.copyWith(
+      practiceCount: existing.practiceCount + 1,
+      traceCompleted: existing.traceCompleted || !isRecallMode,
+      recallCompleted: existing.recallCompleted || isRecallMode,
+      bestAccuracy: accuracy > existing.bestAccuracy ? accuracy : existing.bestAccuracy,
+      lastPracticedEpoch: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+    );
+    await _packService.saveWritingProgress(courseId, updated);
+
+    final nextWritingMap =
+        Map<String, WritingProgress>.from(state.activeWritingProgress)
+          ..[char] = updated;
+
+    final nextCourse = course.copyWith(courseXp: course.courseXp + xpEarned);
+    final nextProfile = state.profile.copyWith(
+      totalXp: state.profile.totalXp + xpEarned,
+    );
+    await HiveBoxes.installedCoursesBox.put(courseId, nextCourse.toMap());
+    await _saveProfile(nextProfile);
+
+    final nextInstalled =
+        Map<String, InstalledCourseState>.from(state.installedCourses)
+          ..[courseId] = nextCourse;
+
+    if (mounted) {
+      state = state.copyWith(
+        profile: nextProfile,
+        installedCourses: nextInstalled,
+        activeWritingProgress: nextWritingMap,
+      );
+    }
   }
 
   Future<void> wipeAllAppData() async {

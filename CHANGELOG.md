@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.0] - 2026-12-27
+
+### Added
+- **Reusable Multi-Script Writing Studio**:
+  - Added `WritingScriptSection`, `WritingCharacter`, `WritingPack`, and `WritingProgress` models in `lib/models/writing_stroke.dart`, plus `writing_scripts` manifest support in `CourseManifest`.
+  - Added scoped Hive storage (`course_<courseId>_writing` in `HiveBoxes`), `CoursePackService.loadWritingPack` (supporting multi-file script packs + lazy on-demand fetch), and `recordWritingPractice` in `PlatypusController`.
+- **Pure-Dart SVG Stroke Engine & Interactive Canvas**:
+  - Implemented `SvgStrokeParser` (`M/L/H/V/C/S/Q/T/Z`) and `StrokeEvaluator` (`Path.computeMetrics()` resampling for stroke order, direction, and shape validation).
+  - Built `StrokeCanvas` (Genkouyoushi 4-quadrant grid, ghost guides, numbered start badges, animated stroke-order replay, Brick Red error flash) and `WritingPracticeScreen` (2-stage **Trace → Recall** exercises, glyph peek, `Animate`/`Hint`/`Undo`/`Clear`, Android Native TTS).
+- **Japanese Writing Packs (`courses/japanese/` v0.2.0 — 243 Characters)**:
+  - Added `writing_hiragana.json` (104 chars: 46 Gojuon, 25 Dakuten/Handakuten, 33 Yoon combinations), `writing_katakana.json` (104 chars: 46 Gojuon, 25 Dakuten/Handakuten, 33 Yoon combinations), and `writing_kanji.json` (35 N5 Kanji including `僕` and `俺`) derived from KanjiVG (CC BY-SA 3.0).
+
+### Changed
+- **Writing Studio Overhaul (`ScriptStudioView`)**:
+  - Upgraded `Kanji Studio` to `Writing Studio` with dynamic tabs (**Hiragana**, **Katakana**, **Kanji**) driven by `writing_scripts`.
+  - Replaced character explanations with minimal character tiles + individual progress bars (`0%` → `50%` → `100%`).
+  - Replaced `"CAUGHT UP"` gating with **Overall Review**, unlocked once at least 1 character's practice exercises are finished and available anytime in shuffled Recall mode.
+
+---
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

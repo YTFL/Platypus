@@ -23,6 +23,8 @@ class HiveBoxes {
       'course_${courseId}_nodes';
   static String courseProgressBoxName(String courseId) =>
       'course_${courseId}_progress';
+  static String courseWritingBoxName(String courseId) =>
+      'course_${courseId}_writing';
 
   /// Initializes Hive and opens global + previously installed course boxes.
   static Future<void> init([String? testDirectoryPath]) async {
@@ -49,6 +51,7 @@ class HiveBoxes {
   static Future<void> openCourseBoxes(String courseId) async {
     final nodesName = courseNodesBoxName(courseId);
     final progressName = courseProgressBoxName(courseId);
+    final writingName = courseWritingBoxName(courseId);
 
     _scopedCourseBoxes[nodesName] = Hive.isBoxOpen(nodesName)
         ? Hive.box<dynamic>(nodesName)
@@ -56,6 +59,9 @@ class HiveBoxes {
     _scopedCourseBoxes[progressName] = Hive.isBoxOpen(progressName)
         ? Hive.box<dynamic>(progressName)
         : await Hive.openBox<dynamic>(progressName);
+    _scopedCourseBoxes[writingName] = Hive.isBoxOpen(writingName)
+        ? Hive.box<dynamic>(writingName)
+        : await Hive.openBox<dynamic>(writingName);
   }
 
   static Box<dynamic> courseNodesBox(String courseId) {
@@ -65,6 +71,11 @@ class HiveBoxes {
 
   static Box<dynamic> courseProgressBox(String courseId) {
     final name = courseProgressBoxName(courseId);
+    return _scopedCourseBoxes[name] ?? Hive.box<dynamic>(name);
+  }
+
+  static Box<dynamic> courseWritingBox(String courseId) {
+    final name = courseWritingBoxName(courseId);
     return _scopedCourseBoxes[name] ?? Hive.box<dynamic>(name);
   }
 
@@ -87,6 +98,13 @@ class HiveBoxes {
         await Hive.box<dynamic>(progressName).close();
       }
       await Hive.deleteBoxFromDisk(progressName);
+
+      final writingName = courseWritingBoxName(courseId);
+      _scopedCourseBoxes.remove(writingName);
+      if (Hive.isBoxOpen(writingName)) {
+        await Hive.box<dynamic>(writingName).close();
+      }
+      await Hive.deleteBoxFromDisk(writingName);
     }
   }
 

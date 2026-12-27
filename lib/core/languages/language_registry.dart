@@ -14,7 +14,7 @@ abstract final class LanguageRegistry {
       scriptCode: 'Jpan',
       isRtl: false,
       status: CourseAvailability.available,
-      courseVersion: '0.1.0',
+      courseVersion: '0.2.0',
       totalNodes: 15,
       manifestPath: 'japanese/course.json',
       changelog:

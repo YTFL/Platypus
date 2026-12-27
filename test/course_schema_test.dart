@@ -37,7 +37,7 @@ void main() {
 
     final japanese = catalog.firstWhere((c) => c.courseId == 'japanese');
     expect(japanese.isAvailable, isTrue);
-    expect(japanese.courseVersion, '0.1.0');
+    expect(japanese.courseVersion, '0.2.0');
     expect(japanese.totalNodes, 15);
 
     final comingSoon = catalog.where((c) => !c.isAvailable).toList();
@@ -48,7 +48,7 @@ void main() {
     expect(LanguageRegistry.adapterFor('japanese').isRtl, isFalse);
   });
 
-  test('Parses Japanese course.json v0.1.0 and all 15 N5 nodes', () {
+  test('Parses Japanese course.json v0.2.0 and all 15 N5 nodes', () {
     final manifestFile = File('courses/japanese/course.json');
     expect(manifestFile.existsSync(), isTrue);
 
@@ -57,7 +57,11 @@ void main() {
     final manifest = CourseManifest.fromJson(manifestJson);
 
     expect(manifest.schemaVersion, '3.0.0-hive');
-    expect(manifest.courseVersion, '0.1.0');
+    expect(manifest.courseVersion, '0.2.0');
+    expect(manifest.writingScripts.map((s) => s.scriptId), ['hiragana', 'katakana', 'kanji']);
+    for (final ws in manifest.writingScripts) {
+      expect(File('courses/japanese/${ws.file}').existsSync(), isTrue);
+    }
     expect(manifest.courseId, 'japanese');
     expect(manifest.ttsEngineConfig.provider, 'ANDROID_NATIVE_TTS');
     expect(manifest.ttsEngineConfig.usesStaticAudioFiles, isFalse);

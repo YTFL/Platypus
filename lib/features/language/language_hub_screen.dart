@@ -31,7 +31,11 @@ class _LanguageHubScreenState extends ConsumerState<LanguageHubScreen> {
       return const Center(child: CircularProgressIndicator());
     }
 
-    final hasStudio = adapter.hasScriptStudio(manifest, state.activeNodes);
+    final hasStudio = adapter.hasScriptStudio(
+      manifest,
+      state.activeNodes,
+      writingPack: state.activeWritingPack,
+    );
     final courseUpdate = state.activeCourseUpdate;
 
     return SafeArea(
