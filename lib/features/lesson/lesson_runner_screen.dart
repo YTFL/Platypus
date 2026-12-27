@@ -19,11 +19,13 @@ class LessonRunnerScreen extends ConsumerStatefulWidget {
     required this.node,
     required this.lesson,
     this.isFsrsReview = false,
+    this.onGateTestCompleted,
   });
 
   final CourseNode node;
   final CourseLesson lesson;
   final bool isFsrsReview;
+  final Future<void> Function(double accuracy)? onGateTestCompleted;
 
   @override
   ConsumerState<LessonRunnerScreen> createState() => _LessonRunnerScreenState();
@@ -183,6 +185,14 @@ class _LessonRunnerScreenState extends ConsumerState<LessonRunnerScreen> {
     setState(() => _isSaving = true);
 
     final controller = ref.read(platypusProvider.notifier);
+    if (widget.onGateTestCompleted != null) {
+      await widget.onGateTestCompleted!(_engine.accuracyRate);
+      if (mounted) {
+        setState(() => _isSaving = false);
+      }
+      return;
+    }
+
     if (widget.isFsrsReview) {
       await controller.completeReviewForNode(
         node: widget.node,

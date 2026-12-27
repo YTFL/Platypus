@@ -116,13 +116,24 @@ void main() {
         File('courses/japanese/n5/node_N5_01.json').readAsStringSync(),
       ) as Map<String, dynamic>;
 
+      await Directory('${tempDir.path}/docs/courses/japanese')
+          .create(recursive: true);
+      for (final wf in [
+        'writing_hiragana.json',
+        'writing_katakana.json',
+        'writing_kanji.json',
+      ]) {
+        await File('courses/japanese/$wf').copy(
+          '${tempDir.path}/docs/courses/japanese/$wf',
+        );
+      }
       await HiveBoxes.openCourseBoxes('japanese');
       await HiveBoxes.courseNodesBox('japanese').put('N5-NODE-01', node01);
       await HiveBoxes.installedCoursesBox.put(
         'japanese',
         InstalledCourseState(
           courseId: 'japanese',
-          courseVersion: '0.1.0',
+          courseVersion: '0.2.0',
           installedAtIso: '2026-12-12T00:00:00Z',
           activeLearningDays: 3,
           courseXp: 140,
@@ -148,7 +159,9 @@ void main() {
         ],
       );
       container.read(platypusProvider);
-      await Future<void>.delayed(const Duration(milliseconds: 120));
+      while (container.read(platypusProvider).isLoading) {
+        await Future<void>.delayed(const Duration(milliseconds: 30));
+      }
     });
 
     try {
@@ -167,18 +180,35 @@ void main() {
       expect(find.text('Language'), findsOneWidget);
       expect(find.text('Profile'), findsOneWidget);
       expect(find.text('Settings'), findsOneWidget);
+      expect(find.text('JLPT N5'), findsOneWidget);
+      expect(find.text('JLPT N4'), findsOneWidget);
+      expect(find.text('COMING SOON'), findsNWidgets(4));
+
+      await tester.tap(find.text('JLPT N5'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
       expect(find.textContaining('Unit 1:'), findsOneWidget);
       expect(find.text('Nominal Identity & Polite Copula'), findsOneWidget);
 
-      // Verify Kanji Studio uses Unlocked / Locked dropdowns without filter chips.
-      await tester.tap(find.text('Kanji Studio'));
+      // Verify Writing Studio houses Overall Review + Hiragana, Katakana, and Kanji tabs.
+      await tester.tap(find.text('Writing Studio'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
-      expect(find.text('Unlocked'), findsOneWidget);
-      await tester.tap(find.text('Unlocked'));
+      expect(find.text('Overall Review'), findsOneWidget);
+      expect(find.text('Finish 1 Character to Unlock'), findsOneWidget);
+      expect(find.text('Hiragana'), findsOneWidget);
+      expect(find.text('Katakana'), findsOneWidget);
+      expect(find.text('Kanji'), findsOneWidget);
+      expect(find.text('しゃ'), findsOneWidget);
+
+      await tester.tap(find.text('Katakana'));
+      await tester.pump();
+      expect(find.text('ア'), findsOneWidget);
+
+      await tester.tap(find.text('Kanji'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
-      expect(find.text('Locked'), findsOneWidget);
+      expect(find.text('私'), findsOneWidget);
 
       // Verify Profile tab separates learner profile from Settings and hides manual course update check.
       await tester.tap(find.text('Profile'));

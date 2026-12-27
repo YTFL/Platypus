@@ -12,19 +12,41 @@ import '../lesson/lesson_runner_screen.dart';
 
 /// Duolingo-style winding node skill path grouped into 5-node clusters.
 class SkillPathView extends ConsumerWidget {
-  const SkillPathView({super.key});
+  const SkillPathView({
+    super.key,
+    this.levelId,
+  });
+
+  final String? levelId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(platypusProvider);
-    final nodes = state.activeNodes;
+    final allNodes = state.activeNodes;
+    final nodes = levelId == null
+        ? allNodes
+        : allNodes
+            .where((n) => n.jlptLevel.toUpperCase() == levelId!.toUpperCase())
+            .toList(growable: false);
     final progressMap = state.activeProgress;
 
     if (nodes.isEmpty) {
-      return const Center(
-        child: Text(
-          'No nodes found in this course pack.',
-          style: TextStyle(color: PlatypusTheme.textSecondary),
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: TactileCard(
+            padding: const EdgeInsets.all(18),
+            child: Text(
+              levelId == null
+                  ? 'No nodes found in this course pack.'
+                  : '$levelId curriculum is coming soon in a future course update.',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 14,
+                color: PlatypusTheme.textSecondary,
+              ),
+            ),
+          ),
         ),
       );
     }

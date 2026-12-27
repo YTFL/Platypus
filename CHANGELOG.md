@@ -7,6 +7,67 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.4.0] - 2026-12-27
+
+### Added
+- **Complete 75-Node JLPT N5 Curriculum (`v1.0.0`)**:
+  - Rebuilt the entire Japanese JLPT N5 course from scratch against `docs/curriculum/jlpt-n5-75-node-master-plan.md` across 15 batches: **75 nodes** (60 grammar + 15 zero-new-content Milestone Labs), **375 lessons**, **5,625 unique screens**, **318 unique core vocabulary entries**, and **237 unlocked kanji variants** across **217 distinct kanji characters**.
+  - Added reproducible Python generator pipeline and deep QA validator (`tools/curriculum/japanese_n5/`).
+- **Gateway Checkpoint Exams & Full JLPT N5 Mock Exam**:
+  - Generated 5 Gateway Checkpoint Exams (`GW-N5-01`–`GW-N5-05`) and 1 official-format 91-item Full JLPT N5 Mock Exam (`MOCK-N5-FINAL`, 281 total exam questions) under `courses/japanese/exams/`.
+  - Added `CourseExamIndexEntry` parsing in `CourseManifest`.
+- **Reusable Pack-Driven `Romanizer` Engine**:
+  - Removed hardcoded Japanese romaji tables (`japanese_romaji.dart`) from the app binary.
+  - Added a language-agnostic `Romanizer` engine (`lib/core/languages/romanizer.dart`) driven by an optional per-course `romanizer.json` downloaded, validated, and cached with each course pack.
+  - Added `courses/japanese/romanizer.json` (84 digraphs, 158 kana chars, 480 word/kanji overrides, declarative particle context rules).
+
+### Fixed
+- Fixed `びょ` romanization typo (`pyo` → `byo`).
+- Normalized `locked_future_variants` (`reading_romaji`, `unlocks_at_node`) and `unlocked_compound_words` (`vocab_id`, `english`) across all 75 nodes to match strict Dart model deserialization.
+- Fixed empty cloze option & leaked author notes, macrons in distractor options, and word-bank punctuation handling.
+- Merged cleanly with `v0.2.0` (Writing Studio) and `v0.3.0` (Language Levels, Gate Tests, unit-gated Kanji, auto-updates).
+
+---
+
+## [0.3.0] - 2026-12-27
+
+### Added
+- **Language Levels Screen & Gate Test Progression (`LanguageLevelsView`)**:
+  - Added `LanguageLevelDefinition` and language-specific level ladders (`JLPT N5–N1`, `CEFR A1–C2`, `HSK 1–6`, `TOPIK I–II`, `Prathamic–Visharad`) in `LanguageAdapter` / `LanguageRegistry`.
+  - Added level-filtered `SkillPathView`, `isLevelUnlocked(...)`, persistent `unlockedLevels` in `InstalledCourseState`, and `onGateTestCompleted` Gate Test support in `LessonRunnerScreen` (70%+ pass threshold).
+  - Added automatic `COMING SOON` detection for any level with zero installed nodes.
+
+### Changed
+- **Writing Studio Kanji Unit Grouping & Gating**:
+  - Categorized Kanji in `ScriptStudioView` by Skill Path units (`Unit 1`, `Unit 2`, `Unit 3`, ...) and gated locked Kanji behind their corresponding Skill Path nodes.
+  - Removed the numeric count badge from the `Writing Studio` tab button in `LanguageHubScreen`.
+  - Removed course version labels from `LanguageSwitcherSheet` (`Your Languages`).
+- **Automatic Background Language Updates & Launch App-Update Check**:
+  - Updated `PlatypusController.checkCourseUpdates(silent: true)` to apply available language updates automatically in the background and refresh `activeWritingPack`.
+  - Fixed `MainShellScreen` and `AppUpdateService.checkForUpdate` to wait for `HiveBoxes.init()` before checking GitHub releases on launch.
+
+---
+
+## [0.2.0] - 2026-12-27
+
+### Added
+- **Reusable Multi-Script Writing Studio**:
+  - Added `WritingScriptSection`, `WritingCharacter`, `WritingPack`, and `WritingProgress` models in `lib/models/writing_stroke.dart`, plus `writing_scripts` manifest support in `CourseManifest`.
+  - Added scoped Hive storage (`course_<courseId>_writing` in `HiveBoxes`), `CoursePackService.loadWritingPack` (supporting multi-file script packs + lazy on-demand fetch), and `recordWritingPractice` in `PlatypusController`.
+- **Pure-Dart SVG Stroke Engine & Interactive Canvas**:
+  - Implemented `SvgStrokeParser` (`M/L/H/V/C/S/Q/T/Z`) and `StrokeEvaluator` (`Path.computeMetrics()` resampling for stroke order, direction, and shape validation).
+  - Built `StrokeCanvas` (Genkouyoushi 4-quadrant grid, ghost guides, numbered start badges, animated stroke-order replay, Brick Red error flash) and `WritingPracticeScreen` (2-stage **Trace → Recall** exercises, glyph peek, `Animate`/`Hint`/`Undo`/`Clear`, Android Native TTS).
+- **Japanese Writing Packs (`courses/japanese/` v0.2.0 — 243 Characters)**:
+  - Added `writing_hiragana.json` (104 chars: 46 Gojuon, 25 Dakuten/Handakuten, 33 Yoon combinations), `writing_katakana.json` (104 chars: 46 Gojuon, 25 Dakuten/Handakuten, 33 Yoon combinations), and `writing_kanji.json` (35 N5 Kanji including `僕` and `俺`) derived from KanjiVG (CC BY-SA 3.0).
+
+### Changed
+- **Writing Studio Overhaul (`ScriptStudioView`)**:
+  - Upgraded `Kanji Studio` to `Writing Studio` with dynamic tabs (**Hiragana**, **Katakana**, **Kanji**) driven by `writing_scripts`.
+  - Replaced character explanations with minimal character tiles + individual progress bars (`0%` → `50%` → `100%`).
+  - Replaced `"CAUGHT UP"` gating with **Overall Review**, unlocked once at least 1 character's practice exercises are finished and available anytime in shuffled Recall mode.
+
+---
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

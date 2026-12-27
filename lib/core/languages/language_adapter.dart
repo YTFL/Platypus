@@ -2,7 +2,48 @@ import 'package:flutter/material.dart';
 
 import '../../models/course_manifest.dart';
 import '../../models/course_node.dart';
+import '../../models/writing_stroke.dart';
 import 'romanizer.dart';
+
+/// Major proficiency level gate (e.g. JLPT N5-N1, CEFR A1-C2, HSK 1-6, Indian exams).
+class LanguageLevelDefinition {
+  const LanguageLevelDefinition({
+    required this.levelId,
+    required this.title,
+    required this.subtitle,
+    required this.displayOrder,
+  });
+
+  final String levelId;
+  final String title;
+  final String subtitle;
+  final int displayOrder;
+}
+
+const List<LanguageLevelDefinition> cefrLevels = [
+  LanguageLevelDefinition(levelId: 'A1', title: 'CEFR A1', subtitle: 'Breakthrough & Foundations', displayOrder: 1),
+  LanguageLevelDefinition(levelId: 'A2', title: 'CEFR A2', subtitle: 'Elementary Everyday Usage', displayOrder: 2),
+  LanguageLevelDefinition(levelId: 'B1', title: 'CEFR B1', subtitle: 'Intermediate Independence', displayOrder: 3),
+  LanguageLevelDefinition(levelId: 'B2', title: 'CEFR B2', subtitle: 'Upper-Intermediate Fluency', displayOrder: 4),
+  LanguageLevelDefinition(levelId: 'C1', title: 'CEFR C1', subtitle: 'Effective Operational Proficiency', displayOrder: 5),
+  LanguageLevelDefinition(levelId: 'C2', title: 'CEFR C2', subtitle: 'Mastery', displayOrder: 6),
+];
+
+const List<LanguageLevelDefinition> indianDakshinLevels = [
+  LanguageLevelDefinition(levelId: 'L1', title: 'Prathamic', subtitle: 'Foundations & Script', displayOrder: 1),
+  LanguageLevelDefinition(levelId: 'L2', title: 'Madhyama', subtitle: 'Elementary Grammar', displayOrder: 2),
+  LanguageLevelDefinition(levelId: 'L3', title: 'Rashtrabhasha', subtitle: 'Intermediate Fluency', displayOrder: 3),
+  LanguageLevelDefinition(levelId: 'L4', title: 'Praveshika', subtitle: 'Advanced Expression', displayOrder: 4),
+  LanguageLevelDefinition(levelId: 'L5', title: 'Visharad', subtitle: 'Literary & Native Mastery', displayOrder: 5),
+];
+
+const List<LanguageLevelDefinition> jlptLevels = [
+  LanguageLevelDefinition(levelId: 'N5', title: 'JLPT N5', subtitle: 'Foundations & Daily Survival', displayOrder: 1),
+  LanguageLevelDefinition(levelId: 'N4', title: 'JLPT N4', subtitle: 'Elementary Grammar & Conversation', displayOrder: 2),
+  LanguageLevelDefinition(levelId: 'N3', title: 'JLPT N3', subtitle: 'Intermediate Bridging', displayOrder: 3),
+  LanguageLevelDefinition(levelId: 'N2', title: 'JLPT N2', subtitle: 'Upper-Intermediate Fluency', displayOrder: 4),
+  LanguageLevelDefinition(levelId: 'N1', title: 'JLPT N1', subtitle: 'Advanced & Native Literacy', displayOrder: 5),
+];
 
 /// Language-specific presentation & pedagogy configuration decoupled from the core engine.
 abstract class LanguageAdapter {
@@ -26,9 +67,18 @@ abstract class LanguageAdapter {
   TextDirection get textDirection =>
       isRtl ? TextDirection.rtl : TextDirection.ltr;
 
-  /// Returns true when the active course provides script/character variants (e.g. Kanji).
-  bool hasScriptStudio(CourseManifest? manifest, List<CourseNode> nodes) {
-    return nodes.any((n) => n.unlockedKanjiVariants.isNotEmpty);
+  /// Ordered major proficiency levels for this language (e.g. N5-N1, CEFR A1-C2).
+  List<LanguageLevelDefinition> get majorLevels => cefrLevels;
+
+  /// Returns true when the active course provides script/writing practice or character variants.
+  bool hasScriptStudio(
+    CourseManifest? manifest,
+    List<CourseNode> nodes, {
+    WritingPack? writingPack,
+  }) {
+    return (writingPack?.scripts.isNotEmpty ?? false) ||
+        (manifest?.writingStrokesFile?.isNotEmpty ?? false) ||
+        nodes.any((n) => n.unlockedKanjiVariants.isNotEmpty);
   }
 
   /// Resolves the clearest string to speak via ANDROID_NATIVE_TTS.
@@ -111,7 +161,10 @@ class JapaneseLanguageAdapter extends LanguageAdapter {
   String get subtextToggleLabel => 'Romaji';
 
   @override
-  String get scriptStudioTitle => 'Kanji Studio';
+  String get scriptStudioTitle => 'Writing Studio';
+
+  @override
+  List<LanguageLevelDefinition> get majorLevels => jlptLevels;
 
   @override
   String ttsSpeechText(ScreenItem screen) {
@@ -145,6 +198,7 @@ class GenericLanguageAdapter extends LanguageAdapter {
     this.isRtl = false,
     this.subtextToggleLabel = 'Transliteration',
     this.scriptStudioTitle = 'Script Studio',
+    this.majorLevels = cefrLevels,
   });
 
   @override
@@ -169,6 +223,8 @@ class GenericLanguageAdapter extends LanguageAdapter {
   final String subtextToggleLabel;
   @override
   final String scriptStudioTitle;
+  @override
+  final List<LanguageLevelDefinition> majorLevels;
 
   @override
   String ttsSpeechText(ScreenItem screen) {
@@ -195,5 +251,6 @@ class GenericLanguageAdapter extends LanguageAdapter {
         isRtl: isRtl,
         subtextToggleLabel: subtextToggleLabel,
         scriptStudioTitle: scriptStudioTitle,
+        majorLevels: majorLevels,
       );
 }

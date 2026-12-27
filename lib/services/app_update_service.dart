@@ -42,6 +42,7 @@ class AppUpdateService {
   /// Checks whether a newer app binary exists on GitHub, respecting 24h deferral.
   Future<AppUpdate?> checkForUpdate({bool respectDeferral = true}) async {
     try {
+      await HiveBoxes.init();
       final profile = _readProfile();
       if (respectDeferral) {
         final deferredUntil = profile.updateDeferredUntil;

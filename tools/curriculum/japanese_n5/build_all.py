@@ -115,6 +115,13 @@ def main() -> None:
         }
         for n in ordered_nodes
     ]
+    # Preserve writing pack metadata if present in existing course.json
+    existing_manifest_path = os.path.join(JP_DIR, "course.json")
+    existing_manifest: Dict[str, Any] = {}
+    if os.path.exists(existing_manifest_path):
+        with open(existing_manifest_path, "r", encoding="utf-8") as f:
+            existing_manifest = json.load(f)
+
     course_manifest = {
         "schema_version": SCHEMA_VERSION,
         "course_version": COURSE_VERSION,
@@ -137,6 +144,9 @@ def main() -> None:
         ],
         "exams": exam_index,
     }
+    for wk in ("writing_strokes_file", "writing_scripts"):
+        if wk in existing_manifest:
+            course_manifest[wk] = existing_manifest[wk]
     with open(os.path.join(JP_DIR, "course.json"), "w", encoding="utf-8") as f:
         json.dump(course_manifest, f, ensure_ascii=False, indent=2)
         f.write("\n")

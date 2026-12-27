@@ -316,23 +316,26 @@ void main() {
       expect(state.activeRomanizer, isNotNull);
       expect(state.activeRomanizer!.isEmpty, isFalse);
       expect(state.activeManifest?.exams, hasLength(6));
+
+      // v0.3.0+ opens on Language Levels (JLPT N5 -> N1); tap JLPT N5 to open Skill Path
+      expect(find.text('JLPT N5'), findsOneWidget);
+      await tester.tap(find.text('JLPT N5'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 250));
+
       expect(find.text('Nominal Identity & Polite Copula'), findsOneWidget);
       expect(find.textContaining('Unit 1:'), findsOneWidget);
 
-      // Open Kanji Studio and verify unlocked/locked counts populate properly
-      await tester.tap(find.text('Kanji Studio'));
+      // Open Writing Studio tab
+      await tester.tap(find.text('Writing Studio'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 250));
-      expect(find.text('Unlocked'), findsOneWidget);
-      // Node 1 has 7 unlocked kanji variants; collapse Unlocked to view Locked (230)
-      expect(find.text('7'), findsOneWidget);
-      await tester.tap(find.text('Unlocked'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 250));
-      expect(find.text('Locked'), findsOneWidget);
-      expect(find.text('230'), findsOneWidget);
+      expect(find.text('Overall Review'), findsOneWidget);
+      expect(find.text('Hiragana'), findsOneWidget);
+      expect(find.text('Katakana'), findsOneWidget);
+      expect(find.text('Kanji'), findsOneWidget);
 
-      // Go back to Skill Path and actually launch Node 1 as a user
+      // Go back to Skill Path and actually launch Node 01 as a user
       await tester.tap(find.text('Skill Path'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 250));
