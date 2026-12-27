@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:platypus/core/theme/platypus_theme.dart';
 import 'package:platypus/core/writing/stroke_evaluator.dart';
 import 'package:platypus/core/writing/svg_stroke_parser.dart';
-import 'package:platypus/features/writing/stroke_canvas.dart';
+import 'package:platypus/features/writing/writing_exercise_generator.dart';
 import 'package:platypus/features/writing/writing_practice_screen.dart';
 import 'package:platypus/models/writing_stroke.dart';
 
@@ -45,6 +45,10 @@ void main() {
     for (final pack in [hiraPack, kataPack, kanjiPack]) {
       for (final c in pack.characters.values) {
         expect(c.strokes, isNotEmpty, reason: '${c.char} missing strokes');
+        expect(c.pronunciationHint, isNotEmpty,
+            reason: '${c.char} missing pronunciation_hint');
+        expect(c.exampleWords, isNotEmpty,
+            reason: '${c.char} missing example_words');
         for (final d in c.strokes) {
           final path = SvgStrokeParser.parseNormalizedPath(d);
           expect(path.computeMetrics().isNotEmpty, isTrue,
@@ -122,7 +126,70 @@ void main() {
     expect(tapEval.accepted, isFalse);
   });
 
-  testWidgets('WritingPracticeScreen renders StrokeCanvas and Trace/Recall controls', (tester) async {
+  test('WritingExerciseGenerator builds 15 varied exercises with recognition-only scoring', () {
+    final decoded = jsonDecode(
+      File('courses/japanese/writing_hiragana.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final pack = WritingPack.fromJson(decoded);
+    final pool = pack.characters.values.toList();
+    final aChar = pack.characters['あ']!;
+
+    final lesson = WritingExerciseGenerator.buildCharacterLesson(
+      target: aChar,
+      pool: pool,
+    );
+    expect(lesson, hasLength(15));
+    expect(lesson.first.kind, WritingExerciseKind.intro);
+    expect(lesson.last.kind, WritingExerciseKind.recallWrite);
+
+    final traceItems =
+        lesson.where((e) => e.kind == WritingExerciseKind.traceWrite).toList();
+    final recallItems =
+        lesson.where((e) => e.kind == WritingExerciseKind.recallWrite).toList();
+    final matchItems =
+        lesson.where((e) => e.kind == WritingExerciseKind.matchPairs).toList();
+    final mcItems = lesson
+        .where((e) => e.kind == WritingExerciseKind.multipleChoice)
+        .toList();
+
+    expect(traceItems, hasLength(1));
+    expect(recallItems, hasLength(1));
+    expect(matchItems, hasLength(2));
+    expect(mcItems, hasLength(10));
+
+    // Writing neatness must NEVER count toward recognition accuracy.
+    expect(lesson.first.countsTowardRecognition, isFalse);
+    expect(traceItems.single.countsTowardRecognition, isFalse);
+    expect(recallItems.single.countsTowardRecognition, isFalse);
+    expect(lesson.where((e) => e.countsTowardRecognition), hasLength(12));
+
+    // Verify dynamic progress reflects recognition accuracy, not flat 100%.
+    const highAcc = WritingProgress(
+      courseId: 'japanese',
+      char: 'あ',
+      exercisesCompleted: 15,
+      totalExercises: 15,
+      recognitionCorrect: 9,
+      recognitionTotal: 10,
+    );
+    expect(highAcc.recognitionAccuracy, closeTo(0.9, 0.001));
+    expect(highAcc.completionRatio, closeTo(0.9, 0.001));
+    expect(highAcc.isMastered, isTrue);
+
+    const lowAcc = WritingProgress(
+      courseId: 'japanese',
+      char: 'あ',
+      exercisesCompleted: 15,
+      totalExercises: 15,
+      recognitionCorrect: 6,
+      recognitionTotal: 12,
+    );
+    expect(lowAcc.recognitionAccuracy, closeTo(0.5, 0.001));
+    expect(lowAcc.completionRatio, closeTo(0.5, 0.001));
+    expect(lowAcc.isMastered, isFalse);
+  });
+
+  testWidgets('WritingPracticeScreen opens with character intro, English cue, examples, and 15 steps', (tester) async {
     final decoded = jsonDecode(
       File('courses/japanese/writing_hiragana.json').readAsStringSync(),
     ) as Map<String, dynamic>;
@@ -135,6 +202,7 @@ void main() {
           theme: PlatypusTheme.dark(),
           home: WritingPracticeScreen(
             characters: [aChar],
+            allCharacters: pack.characters.values.toList(),
             locale: 'ja-JP',
           ),
         ),
@@ -142,15 +210,17 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.byType(StrokeCanvas), findsOneWidget);
-    expect(find.text('Trace'), findsOneWidget);
-    expect(find.text('Recall'), findsOneWidget);
-    expect(find.text('Animate'), findsOneWidget);
-    expect(find.text('Clear'), findsOneWidget);
+    expect(find.text('1/15'), findsOneWidget);
+    expect(find.text('あ'), findsOneWidget);
+    expect(find.text('HOW IT SOUNDS'), findsOneWidget);
+    expect(find.textContaining('father'), findsOneWidget);
+    expect(find.text('EXAMPLE WORDS'), findsOneWidget);
+    expect(find.text('あさ'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
 
-    // Switching to Recall reveals the Hint button.
-    await tester.tap(find.text('Recall'));
+    await tester.tap(find.text('Continue'));
     await tester.pump();
-    expect(find.text('Hint'), findsOneWidget);
+    expect(find.text('2/15'), findsOneWidget);
+    expect(find.text('LISTEN & SPOT'), findsOneWidget);
   });
 }

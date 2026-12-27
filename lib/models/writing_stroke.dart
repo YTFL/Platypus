@@ -1,4 +1,30 @@
 /// Schema models and local mastery state for modular multi-script writing practice.
+class WritingExampleWord {
+  const WritingExampleWord({
+    required this.word,
+    required this.romaji,
+    required this.english,
+  });
+
+  factory WritingExampleWord.fromJson(Map<String, dynamic> json) {
+    return WritingExampleWord(
+      word: json['word'] as String? ?? '',
+      romaji: json['romaji'] as String? ?? '',
+      english: json['english'] as String? ?? '',
+    );
+  }
+
+  final String word;
+  final String romaji;
+  final String english;
+
+  Map<String, dynamic> toJson() => {
+        'word': word,
+        'romaji': romaji,
+        'english': english,
+      };
+}
+
 class WritingScriptSection {
   const WritingScriptSection({
     required this.scriptId,
@@ -38,12 +64,15 @@ class WritingCharacter {
     required this.strokes,
     this.formGroup = 'basic',
     this.meaning = '',
+    this.pronunciationHint = '',
+    this.exampleWords = const [],
     this.row,
     this.col,
   });
 
   factory WritingCharacter.fromJson(Map<String, dynamic> json) {
     final rawStrokes = json['strokes'] as List<dynamic>? ?? const [];
+    final rawExamples = json['example_words'] as List<dynamic>? ?? const [];
     return WritingCharacter(
       char: json['char'] as String,
       script: json['script'] as String? ?? 'kanji',
@@ -51,6 +80,11 @@ class WritingCharacter {
       kana: json['kana'] as String? ?? json['char'] as String,
       formGroup: json['form_group'] as String? ?? 'basic',
       meaning: json['meaning'] as String? ?? '',
+      pronunciationHint: json['pronunciation_hint'] as String? ?? '',
+      exampleWords: rawExamples
+          .whereType<Map<String, dynamic>>()
+          .map(WritingExampleWord.fromJson)
+          .toList(growable: false),
       row: json['row'] as String?,
       col: (json['col'] as num?)?.toInt(),
       strokes: rawStrokes.whereType<String>().toList(growable: false),
@@ -65,11 +99,21 @@ class WritingCharacter {
   /// Group inside a script tab (e.g. `basic`, `dakuten`, `yoon`, `kanji`).
   final String formGroup;
   final String meaning;
+
+  /// English sound cue (e.g. `Like "a" in "father"`).
+  final String pronunciationHint;
+
+  /// Sample words containing this character with reading & translation.
+  final List<WritingExampleWord> exampleWords;
   final String? row;
   final int? col;
   final List<String> strokes;
 
   int get strokeCount => strokes.length;
+
+  /// Compact English reading/meaning label used in recognition quizzes.
+  String get displayReading =>
+      meaning.isNotEmpty ? '$romaji ($meaning)' : romaji;
 
   Map<String, dynamic> toJson() => {
         'char': char,
@@ -78,6 +122,10 @@ class WritingCharacter {
         'kana': kana,
         'form_group': formGroup,
         if (meaning.isNotEmpty) 'meaning': meaning,
+        if (pronunciationHint.isNotEmpty)
+          'pronunciation_hint': pronunciationHint,
+        if (exampleWords.isNotEmpty)
+          'example_words': exampleWords.map((e) => e.toJson()).toList(),
         if (row != null) 'row': row,
         if (col != null) 'col': col,
         'strokes': strokes,
@@ -170,6 +218,8 @@ class WritingPack {
   }
 }
 
+/// Dynamic per-character mastery state driven purely by **recognition accuracy**
+/// and exercise completion — never penalized for stroke neatness.
 class WritingProgress {
   const WritingProgress({
     required this.courseId,
@@ -177,6 +227,10 @@ class WritingProgress {
     this.practiceCount = 0,
     this.traceCompleted = false,
     this.recallCompleted = false,
+    this.exercisesCompleted = 0,
+    this.totalExercises = 15,
+    this.recognitionCorrect = 0,
+    this.recognitionTotal = 0,
     this.bestAccuracy = 0.0,
     this.lastPracticedEpoch,
   });
@@ -188,6 +242,10 @@ class WritingProgress {
       practiceCount: (map['practice_count'] as num?)?.toInt() ?? 0,
       traceCompleted: map['trace_completed'] as bool? ?? false,
       recallCompleted: map['recall_completed'] as bool? ?? false,
+      exercisesCompleted: (map['exercises_completed'] as num?)?.toInt() ?? 0,
+      totalExercises: (map['total_exercises'] as num?)?.toInt() ?? 15,
+      recognitionCorrect: (map['recognition_correct'] as num?)?.toInt() ?? 0,
+      recognitionTotal: (map['recognition_total'] as num?)?.toInt() ?? 0,
       bestAccuracy: (map['best_accuracy'] as num?)?.toDouble() ?? 0.0,
       lastPracticedEpoch: (map['last_practiced_epoch'] as num?)?.toInt(),
     );
@@ -198,17 +256,42 @@ class WritingProgress {
   final int practiceCount;
   final bool traceCompleted;
   final bool recallCompleted;
+  final int exercisesCompleted;
+  final int totalExercises;
+  final int recognitionCorrect;
+  final int recognitionTotal;
+
+  /// Best recognition accuracy achieved (0.0–1.0). Never includes writing neatness.
   final double bestAccuracy;
   final int? lastPracticedEpoch;
 
-  /// Progress 0.0 -> 0.5 (Trace) -> 1.0 (Trace + Recall finished).
+  /// Current recognition accuracy ratio (0.0–1.0).
+  double get recognitionAccuracy => recognitionTotal > 0
+      ? (recognitionCorrect / recognitionTotal).clamp(0.0, 1.0)
+      : bestAccuracy.clamp(0.0, 1.0);
+
+  /// Dynamic progress bar value reflecting exercise completion weighted by
+  /// pure recognition accuracy (stroke neatness is never counted).
   double get completionRatio {
+    if (recognitionTotal > 0 || exercisesCompleted > 0) {
+      final denom = totalExercises > 0 ? totalExercises : 15;
+      final doneFrac = (exercisesCompleted / denom).clamp(0.0, 1.0);
+      final acc = recognitionTotal > 0 ? recognitionAccuracy : 1.0;
+      return (doneFrac * acc).clamp(0.0, 1.0);
+    }
+    // Legacy compatibility for older records saved before 15-exercise studio.
     if (traceCompleted && recallCompleted) return 1.0;
     if (traceCompleted || recallCompleted) return 0.5;
     return 0.0;
   }
 
-  bool get isMastered => traceCompleted && recallCompleted;
+  bool get isMastered {
+    if (recognitionTotal > 0 || exercisesCompleted > 0) {
+      return exercisesCompleted >= totalExercises &&
+          recognitionAccuracy >= 0.70;
+    }
+    return traceCompleted && recallCompleted;
+  }
 
   Map<String, dynamic> toMap() => {
         'course_id': courseId,
@@ -216,6 +299,10 @@ class WritingProgress {
         'practice_count': practiceCount,
         'trace_completed': traceCompleted,
         'recall_completed': recallCompleted,
+        'exercises_completed': exercisesCompleted,
+        'total_exercises': totalExercises,
+        'recognition_correct': recognitionCorrect,
+        'recognition_total': recognitionTotal,
         'best_accuracy': bestAccuracy,
         'last_practiced_epoch': lastPracticedEpoch,
       };
@@ -224,6 +311,10 @@ class WritingProgress {
     int? practiceCount,
     bool? traceCompleted,
     bool? recallCompleted,
+    int? exercisesCompleted,
+    int? totalExercises,
+    int? recognitionCorrect,
+    int? recognitionTotal,
     double? bestAccuracy,
     int? lastPracticedEpoch,
   }) {
@@ -233,6 +324,10 @@ class WritingProgress {
       practiceCount: practiceCount ?? this.practiceCount,
       traceCompleted: traceCompleted ?? this.traceCompleted,
       recallCompleted: recallCompleted ?? this.recallCompleted,
+      exercisesCompleted: exercisesCompleted ?? this.exercisesCompleted,
+      totalExercises: totalExercises ?? this.totalExercises,
+      recognitionCorrect: recognitionCorrect ?? this.recognitionCorrect,
+      recognitionTotal: recognitionTotal ?? this.recognitionTotal,
       bestAccuracy: bestAccuracy ?? this.bestAccuracy,
       lastPracticedEpoch: lastPracticedEpoch ?? this.lastPracticedEpoch,
     );

@@ -48,22 +48,21 @@ class _ScriptStudioViewState extends ConsumerState<ScriptStudioView> {
     required TtsEngineConfig ttsConfig,
     int initialIndex = 0,
     required String title,
-    bool startInRecall = false,
-    bool twoStageExercise = true,
+    bool isReviewMode = false,
   }) {
     if (characters.isEmpty) return;
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => WritingPracticeScreen(
           characters: characters,
+          allCharacters: pack.characters.values.toList(growable: false),
           viewBox: pack.viewBox,
           locale: ttsConfig.locale,
           speechRate: ttsConfig.speechRate,
           pitch: ttsConfig.pitch,
           initialIndex: initialIndex,
           title: title,
-          startInRecall: startInRecall,
-          twoStageExercise: twoStageExercise,
+          isReviewMode: isReviewMode,
         ),
       ),
     );
@@ -197,8 +196,7 @@ class _ScriptStudioViewState extends ConsumerState<ScriptStudioView> {
                           pack: writingPack,
                           ttsConfig: ttsConfig,
                           title: 'Overall Review',
-                          startInRecall: true,
-                          twoStageExercise: false,
+                          isReviewMode: true,
                         );
                       },
               ),

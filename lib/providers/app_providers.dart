@@ -763,7 +763,71 @@ class PlatypusController extends StateNotifier<PlatypusState> {
     return pack;
   }
 
-  /// Persists character writing practice mastery and awards non-punitive practice XP.
+  /// Persists character mastery from the 15-exercise recognition + writing studio.
+  ///
+  /// Accuracy is computed purely from **recognition exercises** — writing neatness
+  /// is never counted or penalized.
+  Future<void> recordWritingSession({
+    required String char,
+    required int exercisesCompleted,
+    required int totalExercises,
+    required int recognitionCorrect,
+    required int recognitionTotal,
+    required bool traceCompleted,
+    required bool recallCompleted,
+    int xpEarned = 25,
+  }) async {
+    final course = state.activeCourseState;
+    if (course == null) return;
+    final courseId = course.courseId;
+
+    final existing = state.activeWritingProgress[char] ??
+        WritingProgress(courseId: courseId, char: char);
+    final sessionAcc = recognitionTotal > 0
+        ? (recognitionCorrect / recognitionTotal).clamp(0.0, 1.0)
+        : existing.recognitionAccuracy;
+
+    final updated = existing.copyWith(
+      practiceCount: existing.practiceCount + 1,
+      exercisesCompleted: exercisesCompleted > existing.exercisesCompleted
+          ? exercisesCompleted
+          : existing.exercisesCompleted,
+      totalExercises: totalExercises,
+      recognitionCorrect: recognitionCorrect,
+      recognitionTotal: recognitionTotal,
+      traceCompleted: existing.traceCompleted || traceCompleted,
+      recallCompleted: existing.recallCompleted || recallCompleted,
+      bestAccuracy:
+          sessionAcc > existing.bestAccuracy ? sessionAcc : existing.bestAccuracy,
+      lastPracticedEpoch: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+    );
+    await _packService.saveWritingProgress(courseId, updated);
+
+    final nextWritingMap =
+        Map<String, WritingProgress>.from(state.activeWritingProgress)
+          ..[char] = updated;
+
+    final nextCourse = course.copyWith(courseXp: course.courseXp + xpEarned);
+    final nextProfile = state.profile.copyWith(
+      totalXp: state.profile.totalXp + xpEarned,
+    );
+    await HiveBoxes.installedCoursesBox.put(courseId, nextCourse.toMap());
+    await _saveProfile(nextProfile);
+
+    final nextInstalled =
+        Map<String, InstalledCourseState>.from(state.installedCourses)
+          ..[courseId] = nextCourse;
+
+    if (mounted) {
+      state = state.copyWith(
+        profile: nextProfile,
+        installedCourses: nextInstalled,
+        activeWritingProgress: nextWritingMap,
+      );
+    }
+  }
+
+  /// Legacy single-stroke helper retained for backward compatibility.
   Future<void> recordWritingPractice({
     required String char,
     required bool isRecallMode,
