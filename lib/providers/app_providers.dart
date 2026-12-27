@@ -637,14 +637,16 @@ class PlatypusController extends StateNotifier<PlatypusState> {
     );
 
     await _saveProfile(outcome.updatedProfile);
-    await HiveBoxes.installedCoursesBox
-        .put(activeCourse.courseId, outcome.updatedCourse.toMap());
-    await _packService.saveCourseProgress(
-      activeCourse.courseId,
-      outcome.updatedProgressByNode,
-    );
-    await HiveBoxes.lessonAuditLogBox
-        .put(outcome.auditEntry.logId, outcome.auditEntry.toMap());
+    await Zone.root.run(() async {
+      await HiveBoxes.installedCoursesBox
+          .put(activeCourse.courseId, outcome.updatedCourse.toMap());
+      await _packService.saveCourseProgress(
+        activeCourse.courseId,
+        outcome.updatedProgressByNode,
+      );
+      await HiveBoxes.lessonAuditLogBox
+          .put(outcome.auditEntry.logId, outcome.auditEntry.toMap());
+    });
 
     final nextInstalled =
         Map<String, InstalledCourseState>.from(state.installedCourses)

@@ -8,6 +8,7 @@ import '../../core/widgets/tactile_widgets.dart';
 import '../../models/course_node.dart';
 import '../../models/user_progress.dart';
 import '../../providers/app_providers.dart';
+import '../lesson/conversation_lab_sheet.dart';
 import '../lesson/lesson_runner_screen.dart';
 
 /// Duolingo-style winding node skill path grouped into 5-node clusters.
@@ -218,6 +219,11 @@ class _SkillPathViewState extends ConsumerState<SkillPathView> {
     }
 
     if (node.lessons.isEmpty) return;
+    if (node.isConversationMilestoneLab &&
+        node.lessons.every((l) => l.isConversationChat)) {
+      showConversationLabSheet(context, node: node, progress: progress);
+      return;
+    }
     final nextLesson = node.lessons.firstWhere(
       (l) => !progress.completedLessons.contains(l.lessonNumber),
       orElse: () => node.lessons.first,

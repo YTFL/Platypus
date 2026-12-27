@@ -20,18 +20,16 @@
   "latin_subtext_config": {
     "supports_romaji_ruby_overlay": true,
     "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
-    "default_enabled": true
+    "default_enabled": true,
+    "romanizer_file": "romanizer.json"
   },
   "prerequisites": [
-    "N5-NODE-01",
-    "N5-NODE-02",
-    "N5-NODE-03",
     "N5-NODE-04"
   ],
   "pacing": {
-    "pedagogical_focus": "Synthesize Nodes 01–04 in 5 multi-turn dialogues covering first meetings, nationality checks, belongings, polite inquiry with 方/どなた, and aizuchi ああ、そうですか.",
+    "pedagogical_focus": "5 branching text-message conversations synthesizing Nodes 01-04: introductions, nationality checks, demonstratives, and polite who-questions.",
     "estimated_completion_minutes": 20,
-    "base_xp_reward": 180,
+    "base_xp_reward": 200,
     "mastery_threshold_reps": 15,
     "review_intervals_hours": [
       4,
@@ -43,10 +41,10 @@
   },
   "grammar_summary": {
     "rule_id": "GR-N5-05",
-    "name": "Milestone Lab 1: Introductions & Belongings",
-    "syntax_pattern": "[N1] は [N2] です/ではありません / これ・それ・あれ / この・その・あの / ああ、そうですか",
-    "explanation": "No new vocabulary or kanji are introduced. Practice combining identity statements, yes/no questions, demonstrative pronouns and determiners, and natural listening feedback (aizuchi) like ああ、そうですか.",
-    "particle_mechanics": "Reviews は (topic & ellipsis), か (question), が (after どれ/誰), and ね (agreement softener) across connected dialogues."
+    "name": "Conversation Lab: Introductions & Belongings",
+    "syntax_pattern": "[N1] は [N2] です/ではありません / これ・それ・あれ / この・その・あの / 誰が・どなた",
+    "explanation": "Zero new vocabulary or kanji. Practice 5 branching text-message chats strictly limited to Nodes 01-04.",
+    "particle_mechanics": "Synthesizes は (topic), か (question), が (after どれ/誰), and ね (agreement softener)."
   },
   "core_vocabulary": [],
   "unlocked_kanji_variants": [],
@@ -62,3232 +60,1062 @@
     {
       "lesson_id": "LES-N5-05-L1",
       "lesson_number": 1,
-      "title": "Lab Review: Identities & Items",
-      "modality": "INTRO_RAW_SYNTAX",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "First Meeting in the Lobby",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-05-L1-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Synthesis: Nodes 01–04 + Aizuchi",
-          "explanation": "Use ああ、そうですか ('Oh, is that so?') to acknowledge new information naturally during conversation.",
-          "grammar_explanation": "Use ああ、そうですか ('Oh, is that so?') to acknowledge new information naturally during conversation.",
-          "default_diagnostic": "Use ああ、そうですか ('Oh, is that so?') to acknowledge new information naturally during conversation.",
-          "target_sentence_ja": "ああ、そうですか。はじめまして。",
-          "target_sentence_kana": "ああ、そうですか。はじめまして。",
-          "target_sentence_romaji": "Aa, sou desu ka. Hajimemashite.",
-          "target_sentence_en": "Oh, is that so? Nice to meet you.",
-          "hint": "Study the structure for 'Oh, is that so? Nice to meet you.' (Aa, sou desu ka. Hajimemashite.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L1-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match key items for Conversation Lab: Introductions & Belongings:",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "はじめまして",
-              "romaji": "hajimemashite",
-              "english": "nice to meet you"
-            },
-            {
-              "id": "p2",
-              "japanese": "ああ、そうですか",
-              "romaji": "aa, sou desu ka",
-              "english": "oh, is that so?"
-            },
-            {
-              "id": "p3",
-              "japanese": "あの方",
-              "romaji": "ano kata",
-              "english": "that person (polite)"
-            },
-            {
-              "id": "p4",
-              "japanese": "どれが本ですか",
-              "romaji": "dore ga hon desu ka",
-              "english": "which one is the book?"
-            },
-            {
-              "id": "p5",
-              "japanese": "この辞書",
-              "romaji": "kono jisho",
-              "english": "this dictionary"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "First Meeting in the Lobby",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-05-01",
+            "topic": "First Meeting in the Lobby",
+            "scenario": "You just joined a new class and receive a welcome message from Tanaka.",
+            "partner_name": "Tanaka",
+            "partner_avatar": "T",
+            "partner_role": "Classmate",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はじめまして。私は田中です。",
+                    "kana": "はじめまして。わたしはたなかです。",
+                    "romaji": "hajimemashite。watashihatanakadesu。",
+                    "translation": "Nice to meet you. I am Tanaka."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "日本人です。学生です。",
+                    "kana": "にほんじんです。がくせいです。",
+                    "romaji": "nihonjindesu。gakuseidesu。",
+                    "translation": "I am Japanese. I am a student."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Introduce yourself politely as Smith (an American student):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はじめまして。私はスミスです。アメリカ人です。",
+                    "kana": "はじめまして。わたしはすみすです。あめりかじんです。",
+                    "romaji": "hajimemashite。watashihasumisudesu。amerikajindesu。",
+                    "translation": "Nice to meet you. I am Smith. I am American.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_full",
+                    "feedback": "Clear self-introduction with 私は + です.",
+                    "branch_label": "Full polite"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はじめまして。スミスです。どうぞよろしくお願いします。",
+                    "kana": "はじめまして。すみすです。どうぞよろしくおねがいします。",
+                    "romaji": "hajimemashite。sumisudesu。douzoyoroshikuonegaishimasu。",
+                    "translation": "Nice to meet you. (I'm) Smith. Pleased to meet you.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_concise",
+                    "feedback": "Dropping 私は when context is clear sounds very natural.",
+                    "branch_label": "Natural & concise"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "私はスミスではありません。",
+                    "kana": "わたしはすみすではありません。",
+                    "romaji": "watashihasumisudehaarimasen。",
+                    "translation": "I am not Smith.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "ではありません negates your identity. Use affirmative です to introduce yourself."
+                  }
+                ]
+              },
+              "t2_full": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。スミスさんは先生ですか。",
+                    "kana": "ああ、そうですか。すみすさんはせんせいですか。",
+                    "romaji": "aa、soudesuka。sumisusanhasenseidesuka。",
+                    "translation": "Oh, is that so? Are you a teacher, Smith?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Politely clarify that you are a student, not a teacher:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、そうではありません。私は学生です。",
+                    "kana": "いいえ、そうではありません。わたしはがくせいです。",
+                    "romaji": "iie、soudehaarimasen。watashihagakuseidesu。",
+                    "translation": "No, that's not right. I am a student.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_ask",
+                    "feedback": "Great use of そうではありません followed by your real role.",
+                    "branch_label": "Polite denial"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、先生ではありません。学生です。",
+                    "kana": "いいえ、せんせいではありません。がくせいです。",
+                    "romaji": "iie、senseidehaarimasen。gakuseidesu。",
+                    "translation": "No, I'm not a teacher. I'm a student.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_direct",
+                    "feedback": "Specifically denying 先生 is clear and natural.",
+                    "branch_label": "Direct"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、私は学生です。",
+                    "kana": "はい、わたしはがくせいです。",
+                    "romaji": "hai、watashihagakuseidesu。",
+                    "translation": "Yes, I am a student.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Since Tanaka asked if you are a teacher, start with いいえ rather than はい."
+                  }
+                ]
+              },
+              "t2_concise": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "どうぞよろしくお願いします。スミスさんはアメリカ人ですか。",
+                    "kana": "どうぞよろしくおねがいします。すみすさんはあめりかじんですか。",
+                    "romaji": "douzoyoroshikuonegaishimasu。sumisusanhaamerikajindesuka。",
+                    "translation": "Pleased to meet you. Are you American, Smith?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm and politely ask Tanaka back:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。田中さんは日本人ですか。",
+                    "kana": "はい、そうです。たなかさんはにほんじんですか。",
+                    "romaji": "hai、soudesu。tanakasanhanihonjindesuka。",
+                    "translation": "Yes, that's right. Are you Japanese, Tanaka?",
+                    "quality": "correct",
+                    "next_turn_id": "t3_ask",
+                    "feedback": "Polite confirmation with はい、そうです。",
+                    "branch_label": "Full question"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、そうです。どうぞよろしくお願いします。",
+                    "kana": "はい、そうです。どうぞよろしくおねがいします。",
+                    "romaji": "hai、soudesu。douzoyoroshikuonegaishimasu。",
+                    "translation": "Yes, that's right. Pleased to meet you.",
+                    "quality": "correct",
+                    "next_turn_id": "end_warm",
+                    "feedback": "Polite way to confirm and wrap up a first greeting.",
+                    "branch_label": "Warm close"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、そうです。",
+                    "kana": "いいえ、そうです。",
+                    "romaji": "iie、soudesu。",
+                    "translation": "No, that's right.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "いいえ contradicts そうです. Pair いいえ with そうではありません."
+                  }
+                ]
+              },
+              "t3_ask": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。私は学生です。",
+                    "kana": "ああ、そうですか。わたしはがくせいです。",
+                    "romaji": "aa、soudesuka。watashihagakuseidesu。",
+                    "translation": "Oh, is that so? I am a student."
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "どうぞよろしくお願いします。",
+                    "kana": "どうぞよろしくおねがいします。",
+                    "romaji": "douzoyoroshikuonegaishimasu。",
+                    "translation": "Pleased to meet you."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You introduced yourself, handled a role check, and wrapped up politely."
+              },
+              "t3_direct": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。学生ですね。どうぞよろしくお願いします。",
+                    "kana": "ああ、そうですか。がくせいですね。どうぞよろしくおねがいします。",
+                    "romaji": "aa、soudesuka。gakuseidesune。douzoyoroshikuonegaishimasu。",
+                    "translation": "Oh, is that so? You're a student, then. Pleased to meet you."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You corrected the misunderstanding directly and closed the greeting smoothly."
+              },
+              "end_warm": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい。どうぞよろしくお願いします。",
+                    "kana": "はい。どうぞよろしくおねがいします。",
+                    "romaji": "hai。douzoyoroshikuonegaishimasu。",
+                    "translation": "Yes. Pleased to meet you."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "A concise, natural first meeting!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-015",
-            "VOCAB-N5-024",
-            "VOCAB-N5-031",
-            "VOCAB-N5-025",
-            "VOCAB-N5-035"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-006-V2",
-            "KANJI-N5-012-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L1-03",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "What does the aizuchi ああ、そうですか express?",
-          "target_sentence_ja": "ああ、そうですか。",
-          "target_sentence_kana": "ああ、そうですか。",
-          "target_sentence_romaji": "Aa, sou desu ka.",
-          "target_sentence_en": "Oh, is that so?",
-          "correct_answer": "Polite acknowledgement of new info",
-          "options": [
-            "Strong disagreement",
-            "Which one?",
-            "Goodbye",
-            "Polite acknowledgement of new info"
-          ],
-          "distractor_notes": {
-            "Strong disagreement": "Use いいえ、そうではありません.",
-            "Goodbye": "Not a farewell.",
-            "Which one?": "That is どれですか."
-          },
-          "grammar_explanation": "Common Japanese listening reaction.",
-          "default_diagnostic": "Common Japanese listening reaction.",
-          "hint": "Common Japanese listening reaction.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L1-04",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the right greeting for a first meeting:",
-          "target_sentence_ja": "はじめまして。私は田中です。",
-          "target_sentence_kana": "はじめまして。わたしはたなかです。",
-          "target_sentence_romaji": "Hajimemashite. Watashi wa Tanaka desu.",
-          "target_sentence_en": "Nice to meet you. I am Tanaka.",
-          "correct_answer": "はじめまして",
-          "options": [
-            "いいえ",
-            "どれ",
-            "どなた",
-            "はじめまして"
-          ],
-          "distractor_notes": {
-            "いいえ": "Means 'no'.",
-            "どなた": "Means 'who'.",
-            "どれ": "Means 'which one'."
-          },
-          "grammar_explanation": "First meeting opener.",
-          "default_diagnostic": "First meeting opener.",
-          "hint": "First meeting opener.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-001",
-            "VOCAB-N5-011"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-001-V1",
-            "KANJI-N5-008-V1",
-            "KANJI-N5-009-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L1-05",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which phrase introduces yourself as an American teacher?",
-          "target_sentence_ja": "私はアメリカ人です。先生です。",
-          "target_sentence_kana": "わたしはあめりかじんです。せんせいです。",
-          "target_sentence_romaji": "Watashi wa amerikajin desu. Sensei desu.",
-          "target_sentence_en": "I am American. I am a teacher.",
-          "correct_answer": "私はアメリカ人です。先生です。",
-          "options": [
-            "私はアメリカ人ではありません。",
-            "私はアメリカ人です。先生です。",
-            "私は日本人です。学生です。",
-            "私は先生ではありません。"
-          ],
-          "distractor_notes": {
-            "私は日本人です。学生です。": "Japanese student.",
-            "私はアメリカ人ではありません。": "Denies being American.",
-            "私は先生ではありません。": "Denies being a teacher."
-          },
-          "grammar_explanation": "Combine nationality and job.",
-          "default_diagnostic": "Combine nationality and job.",
-          "hint": "Combine nationality and job.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-005",
-            "VOCAB-N5-003",
-            "VOCAB-N5-001"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-001-V1",
-            "KANJI-N5-003-V1",
-            "KANJI-N5-004-V1",
-            "KANJI-N5-007-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L1-06",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which sentence asks 'Is Mr. Smith a student?'",
-          "target_sentence_ja": "スミスさんは学生ですか。",
-          "target_sentence_kana": "すみすさんはがくせいですか。",
-          "target_sentence_romaji": "Sumisu-san wa gakusei desu ka.",
-          "target_sentence_en": "Is Mr. Smith a student?",
-          "correct_answer": "スミスさんは学生ですか。",
-          "options": [
-            "スミスさんは先生ですか。",
-            "スミスさんは学生です。",
-            "田中さんは学生ですか。",
-            "スミスさんは学生ですか。"
-          ],
-          "distractor_notes": {
-            "スミスさんは学生です。": "Statement.",
-            "スミスさんは先生ですか。": "Teacher.",
-            "田中さんは学生ですか。": "Tanaka."
-          },
-          "grammar_explanation": "End with ですか.",
-          "default_diagnostic": "End with ですか.",
-          "hint": "End with ですか.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-002",
-            "VOCAB-N5-012"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-002-V1",
-            "KANJI-N5-003-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L1-07",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the polite reply to '田中さんは？' after introducing yourself:",
-          "target_sentence_ja": "田中さんは先生です。",
-          "target_sentence_kana": "たなかさんはせんせいです。",
-          "target_sentence_romaji": "Tanaka-san wa sensei desu.",
-          "target_sentence_en": "Tanaka is a teacher.",
-          "correct_answer": "田中さんは先生です。",
-          "options": [
-            "田中さん先生。",
-            "田中さんは先生です。",
-            "はい、そうです。",
-            "田中を先生です。"
-          ],
-          "distractor_notes": {
-            "田中さん先生。": "Missing は and です.",
-            "田中を先生です。": "Wrong particle.",
-            "はい、そうです。": "Doesn't give Tanaka's role."
-          },
-          "grammar_explanation": "State Tanaka's identity cleanly.",
-          "default_diagnostic": "State Tanaka's identity cleanly.",
-          "hint": "State Tanaka's identity cleanly.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-003",
-            "VOCAB-N5-011",
-            "VOCAB-N5-032"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-003-V1",
-            "KANJI-N5-004-V1",
-            "KANJI-N5-008-V1",
-            "KANJI-N5-009-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L1-08",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which pronoun points to an object in your listener's hand?",
-          "target_sentence_ja": "それは辞書ですか。",
-          "target_sentence_kana": "それはじしょですか。",
-          "target_sentence_romaji": "Sore wa jisho desu ka.",
-          "target_sentence_en": "Is that a dictionary?",
-          "correct_answer": "それ",
-          "options": [
-            "あれ",
-            "どれ",
-            "これ",
-            "それ"
-          ],
-          "distractor_notes": {
-            "これ": "Near speaker.",
-            "あれ": "Far from both.",
-            "どれ": "Question word."
-          },
-          "grammar_explanation": "Near listener = それ.",
-          "default_diagnostic": "Near listener = それ.",
-          "hint": "Near listener = それ.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-031",
-            "VOCAB-N5-022"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L1-09",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which phrase correctly modifies the noun 傘?",
-          "target_sentence_ja": "この傘は本ではありません。",
-          "target_sentence_kana": "このかさはほんではありません。",
-          "target_sentence_romaji": "Kono kasa wa hon dewa arimasen.",
-          "target_sentence_en": "This umbrella is not a book.",
-          "correct_answer": "この傘",
-          "options": [
-            "この傘",
-            "どれ傘",
-            "これ傘",
-            "このは傘"
-          ],
-          "distractor_notes": {
-            "これ傘": "これ cannot modify a noun.",
-            "このは傘": "No は inside determiner + noun.",
-            "どれ傘": "Use どの before a noun."
-          },
-          "grammar_explanation": "Determiner + noun = この傘.",
-          "default_diagnostic": "Determiner + noun = この傘.",
-          "hint": "Determiner + noun = この傘.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-025",
-            "VOCAB-N5-032"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-006-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L1-10",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Politely asking about someone's identity/role across the room: 'As for that person, who are they?'",
-          "target_sentence_ja": "あの方はどなたですか。",
-          "target_sentence_kana": "あのかたはどなたですか。",
-          "target_sentence_romaji": "Ano kata wa donata desu ka.",
-          "target_sentence_en": "Who is that person over there (their identity/role)?",
-          "correct_answer": "あの方はどなたですか。",
-          "options": [
-            "あれは誰ですか。",
-            "どれが先生ですか。",
-            "あの方はどなたですか。",
-            "どの傘ですか。"
-          ],
-          "distractor_notes": {
-            "あれは誰ですか。": "Less polite for people.",
-            "どの傘ですか。": "About an umbrella.",
-            "どれが先生ですか。": "どれ is for objects."
-          },
-          "grammar_explanation": "Use 方 and どなた.",
-          "default_diagnostic": "Use 方 and どなた.",
-          "hint": "Use 方 and どなた.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-035"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-012-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L1-11",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the reading of 時計:",
-          "target_sentence_ja": "これは時計です。",
-          "target_sentence_kana": "これはとけいです。",
-          "target_sentence_romaji": "Kore wa tokei desu.",
-          "target_sentence_en": "This is a watch.",
-          "correct_answer": "とけい",
-          "options": [
-            "じけい",
-            "にほん",
-            "じしょ",
-            "とけい"
-          ],
-          "distractor_notes": {
-            "じけい": "Incorrect.",
-            "じしょ": "辞書.",
-            "にほん": "日本."
-          },
-          "grammar_explanation": "Special reading: とけい.",
-          "default_diagnostic": "Special reading: とけい.",
-          "hint": "Special reading: とけい.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-033",
-            "VOCAB-N5-021"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V1",
-            "KANJI-N5-011-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L1-12",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the reading of 本 (book):",
-          "target_sentence_ja": "その本は辞書ですか。",
-          "target_sentence_kana": "そのほんはじしょですか。",
-          "target_sentence_romaji": "Sono hon wa jisho desu ka.",
-          "target_sentence_en": "Is that book a dictionary?",
-          "correct_answer": "ほん",
-          "options": [
-            "ぽん",
-            "ほん",
-            "ぼん",
-            "もと"
-          ],
-          "distractor_notes": {
-            "ぽん": "Counter form.",
-            "ぼん": "Counter form.",
-            "もと": "Origin."
-          },
-          "grammar_explanation": "Standalone noun = ほん.",
-          "default_diagnostic": "Standalone noun = ほん.",
-          "hint": "Standalone noun = ほん.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-031",
-            "VOCAB-N5-025"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-006-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L1-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Select the sentence using どれ with the right particle:",
-          "target_sentence_ja": "どれがペンですか。",
-          "target_sentence_kana": "どれがぺんですか。",
-          "target_sentence_romaji": "Dore ga pen desu ka.",
-          "target_sentence_en": "Which one is the pen?",
-          "correct_answer": "どれがペンですか。",
-          "options": [
-            "どれはペンですか。",
-            "どれをペンですか。",
-            "どれがペンですか。",
-            "どのペンですか。"
-          ],
-          "distractor_notes": {
-            "どれはペンですか。": "Never use は after どれ.",
-            "どれをペンですか。": "Wrong particle.",
-            "どのペンですか。": "That uses どの, not どれ."
-          },
-          "grammar_explanation": "どれ pairs with が.",
-          "default_diagnostic": "どれ pairs with が.",
-          "hint": "どれ pairs with が.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-024",
-            "VOCAB-N5-026"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L1-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Select the polite closing phrase for introductions:",
-          "target_sentence_ja": "どうぞよろしくお願いします。",
-          "target_sentence_kana": "どうぞよろしくおねがいします。",
-          "target_sentence_romaji": "Douzo yoroshiku onegaishimasu.",
-          "target_sentence_en": "Pleased to meet you.",
-          "correct_answer": "どうぞよろしくお願いします。",
-          "options": [
-            "ああ、そうですか。",
-            "どうぞよろしくお願いします。",
-            "いいえ、そうではありません。",
-            "これは本です。"
-          ],
-          "distractor_notes": {
-            "ああ、そうですか。": "Aizuchi, not a closing.",
-            "いいえ、そうではありません。": "Denial.",
-            "これは本です。": "Object statement."
-          },
-          "grammar_explanation": "Close introductions politely.",
-          "default_diagnostic": "Close introductions politely.",
-          "hint": "Close introductions politely.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L1-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which sentence asks 'Which dictionary is it?'",
-          "target_sentence_ja": "どの辞書ですか。",
-          "target_sentence_kana": "どのじしょですか。",
-          "target_sentence_romaji": "Dono jisho desu ka.",
-          "target_sentence_en": "Which dictionary is it?",
-          "correct_answer": "どの辞書ですか。",
-          "options": [
-            "どれ辞書ですか。",
-            "この辞書ですか。",
-            "どの辞書ですか。",
-            "誰の辞書ですか。"
-          ],
-          "distractor_notes": {
-            "どれ辞書ですか。": "どれ cannot modify 辞書.",
-            "この辞書ですか。": "Means 'this dictionary'.",
-            "誰の辞書ですか。": "Node 06 grammar."
-          },
-          "grammar_explanation": "Use どの + noun.",
-          "default_diagnostic": "Use どの + noun.",
-          "hint": "Use どの + noun.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "You just joined a new class and receive a welcome message from Tanaka.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-031"
-          ],
-          "kanji_variant_refs": []
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-05-L2",
       "lesson_number": 2,
-      "title": "Lab Drills: Correcting Assumptions",
-      "modality": "POLARITY_VARIATION",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Checking Nationality",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-05-L2-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Review: Polite Denials & Corrections",
-          "explanation": "Pair いいえ with そうではありません or negate the exact noun before stating the correct one.",
-          "grammar_explanation": "Pair いいえ with そうではありません or negate the exact noun before stating the correct one.",
-          "default_diagnostic": "Pair いいえ with そうではありません or negate the exact noun before stating the correct one.",
-          "target_sentence_ja": "いいえ、そうではありません。私は先生です。",
-          "target_sentence_kana": "いいえ、そうではありません。わたしはせんせいです。",
-          "target_sentence_romaji": "Iie, sou dewa arimasen. Watashi wa sensei desu.",
-          "target_sentence_en": "No, that is not right. I am a teacher.",
-          "hint": "Study the structure for 'No, that is not right. I am a teacher.' (Iie, sou dewa arimasen. Watashi wa sensei desu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-003",
-            "VOCAB-N5-001",
-            "VOCAB-N5-014",
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-001-V1",
-            "KANJI-N5-003-V1",
-            "KANJI-N5-004-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L2-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match positive and negative forms (Conversation Lab: Introductions & Belongings):",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "いいえ、そうではありません",
-              "romaji": "iie, sou dewa arimasen",
-              "english": "no, that is not right"
-            },
-            {
-              "id": "p2",
-              "japanese": "学生ではありません",
-              "romaji": "gakusei dewa arimasen",
-              "english": "not a student"
-            },
-            {
-              "id": "p3",
-              "japanese": "これはペンではありません",
-              "romaji": "kore wa pen dewa arimasen",
-              "english": "this is not a pen"
-            },
-            {
-              "id": "p4",
-              "japanese": "あの方は田中さんではありません",
-              "romaji": "ano kata wa Tanaka-san dewa arimasen",
-              "english": "that person is not Tanaka"
-            },
-            {
-              "id": "p5",
-              "japanese": "中国人ではありません",
-              "romaji": "chuugokujin dewa arimasen",
-              "english": "not Chinese"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Checking Nationality",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-05-02",
+            "topic": "Checking Nationality",
+            "scenario": "You're chatting with Maria about people in your study group.",
+            "partner_name": "Maria",
+            "partner_avatar": "M",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ケンさんはアメリカ人ですか。",
+                    "kana": "けんさんはあめりかじんですか。",
+                    "romaji": "kensanhaamerikajindesuka。",
+                    "translation": "Is Ken American?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Maria that Ken is not American — he is Japanese:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、アメリカ人ではありません。日本人です。",
+                    "kana": "いいえ、あめりかじんではありません。にほんじんです。",
+                    "romaji": "iie、amerikajindehaarimasen。nihonjindesu。",
+                    "translation": "No, he isn't American. He is Japanese.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_ken",
+                    "feedback": "Accurate negative copula followed by the correction.",
+                    "branch_label": "Clear correction"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、そうではありません。ケンさんは日本人です。",
+                    "kana": "いいえ、そうではありません。けんさんはにほんじんです。",
+                    "romaji": "iie、soudehaarimasen。kensanhanihonjindesu。",
+                    "translation": "No, that's not right. Ken is Japanese.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_soft",
+                    "feedback": "そうではありません neatly denies the whole statement.",
+                    "branch_label": "Soft denial"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、アメリカ人ではありません。",
+                    "kana": "はい、あめりかじんではありません。",
+                    "romaji": "hai、amerikajindehaarimasen。",
+                    "translation": "Yes, he is not American.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "In Japanese, reply いいえ when the statement you're denying is false."
+                  }
+                ]
+              },
+              "t2_ken": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。マリアさんは？",
+                    "kana": "ああ、そうですか。まりあさんは？",
+                    "romaji": "aa、soudesuka。mariasanha？",
+                    "translation": "Oh, is that so? And Maria?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reply about yourself (imagine you are American):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "私はアメリカ人です。",
+                    "kana": "わたしはあめりかじんです。",
+                    "romaji": "watashihaamerikajindesu。",
+                    "translation": "I am American.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_end_a",
+                    "feedback": "Uses topic particle は to switch focus to yourself.",
+                    "branch_label": "Direct"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "アメリカ人です。ユキさんは日本人ですか。",
+                    "kana": "あめりかじんです。ゆきさんはにほんじんですか。",
+                    "romaji": "amerikajindesu。yukisanhanihonjindesuka。",
+                    "translation": "I'm American. Is Yuki Japanese?",
+                    "quality": "correct",
+                    "next_turn_id": "t3_yuki",
+                    "feedback": "Great follow-up question to keep the conversation flowing.",
+                    "branch_label": "Keep chatting"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "私をアメリカ人です。",
+                    "kana": "わたしをあめりかじんです。",
+                    "romaji": "watashioamerikajindesu。",
+                    "translation": "I [wrong particle] am American.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use topic particle は, never object particle を, with です."
+                  }
+                ]
+              },
+              "t2_soft": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。ユキさんは日本人ですね。",
+                    "kana": "ああ、そうですか。ゆきさんはにほんじんですね。",
+                    "romaji": "aa、soudesuka。yukisanhanihonjindesune。",
+                    "translation": "Oh, is that so? Yuki is Japanese, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm Yuki is Japanese:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、そうです。",
+                    "kana": "はい、そうです。",
+                    "romaji": "hai、soudesu。",
+                    "translation": "Yes, that's right.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_end_b",
+                    "feedback": "Short and accurate agreement to a 〜ね confirmation.",
+                    "branch_label": "Natural yes"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、ユキさんは日本人です。",
+                    "kana": "はい、ゆきさんはにほんじんです。",
+                    "romaji": "hai、yukisanhanihonjindesu。",
+                    "translation": "Yes, Yuki is Japanese.",
+                    "quality": "correct",
+                    "next_turn_id": "t3_end_a",
+                    "feedback": "Clear full confirmation repeating the topic.",
+                    "branch_label": "Full sentence"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ユキさんは日本人ですか。",
+                    "kana": "ゆきさんはにほんじんですか。",
+                    "romaji": "yukisanhanihonjindesuka。",
+                    "translation": "Is Yuki Japanese?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Maria is asking you to confirm — answer with はい rather than repeating the question."
+                  }
+                ]
+              },
+              "t3_yuki": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、ユキさんは日本人です。どうぞよろしくお願いします。",
+                    "kana": "はい、ゆきさんはにほんじんです。どうぞよろしくおねがいします。",
+                    "romaji": "hai、yukisanhanihonjindesu。douzoyoroshikuonegaishimasu。",
+                    "translation": "Yes, Yuki is Japanese. Pleased to meet you."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You corrected nationality info and kept the chat going naturally."
+              },
+              "t3_end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。学生ですね。",
+                    "kana": "ああ、そうですか。がくせいですね。",
+                    "romaji": "aa、soudesuka。gakuseidesune。",
+                    "translation": "Oh, is that so? Students, then."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You nailed は/です/ではありません polarity and nationality checks."
+              },
+              "t3_end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、そうですか。いいですね。",
+                    "kana": "はい、そうですか。いいですね。",
+                    "romaji": "hai、soudesuka。iidesune。",
+                    "translation": "Yes, really? That's nice."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Clean, natural confirmation using aizuchi and ね!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "You're chatting with Maria about people in your study group.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-014",
-            "VOCAB-N5-002",
-            "VOCAB-N5-011",
-            "VOCAB-N5-015",
-            "VOCAB-N5-021",
-            "VOCAB-N5-026",
-            "VOCAB-N5-035"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-002-V1",
-            "KANJI-N5-003-V1",
-            "KANJI-N5-007-V1",
-            "KANJI-N5-008-V1",
-            "KANJI-N5-009-V1",
-            "KANJI-N5-012-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L2-03",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Deny 'あなたはアメリカ人ですか。' and state you are Japanese:",
-          "target_sentence_ja": "いいえ、アメリカ人ではありません。日本人です。",
-          "target_sentence_kana": "いいえ、あめりかじんではありません。にほんじんです。",
-          "target_sentence_romaji": "Iie, amerikajin dewa arimasen. Nihonjin desu.",
-          "target_sentence_en": "No, I am not American. I am Japanese.",
-          "correct_answer": "いいえ、アメリカ人ではありません。日本人です。",
-          "options": [
-            "いいえ、アメリカ人ではありません。日本人です。",
-            "いいえ、そう。",
-            "いいえ、日本人ではありません。",
-            "はい、日本人です。"
-          ],
-          "distractor_notes": {
-            "はい、日本人です。": "Uses はい with a different identity.",
-            "いいえ、日本人ではありません。": "Denies being Japanese.",
-            "いいえ、そう。": "Incomplete."
-          },
-          "grammar_explanation": "Deny アメリカ人, then affirm 日本人.",
-          "default_diagnostic": "Deny アメリカ人, then affirm 日本人.",
-          "hint": "Deny アメリカ人, then affirm 日本人.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-005",
-            "VOCAB-N5-004",
-            "VOCAB-N5-014",
-            "VOCAB-N5-025"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-005-V1",
-            "KANJI-N5-006-V1",
-            "KANJI-N5-007-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L2-04",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Deny 'スミスさんは先生ですか。' politely:",
-          "target_sentence_ja": "いいえ、スミスさんは先生ではありません。",
-          "target_sentence_kana": "いいえ、すみすさんはせんせいではありません。",
-          "target_sentence_romaji": "Iie, Sumisu-san wa sensei dewa arimasen.",
-          "target_sentence_en": "No, Smith is not a teacher.",
-          "correct_answer": "いいえ、スミスさんは先生ではありません。",
-          "options": [
-            "いいえ、スミスさんは先生です。",
-            "いいえ、スミスさんは先生ではありません。",
-            "スミスさんは先生ですか。",
-            "はい、先生ではありません。"
-          ],
-          "distractor_notes": {
-            "はい、先生ではありません。": "Polarity clash.",
-            "いいえ、スミスさんは先生です。": "Polarity clash.",
-            "スミスさんは先生ですか。": "Repeats question."
-          },
-          "grammar_explanation": "Keep いいえ aligned with ではありません.",
-          "default_diagnostic": "Keep いいえ aligned with ではありません.",
-          "hint": "Keep いいえ aligned with ではありません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-003",
-            "VOCAB-N5-012",
-            "VOCAB-N5-014"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-003-V1",
-            "KANJI-N5-004-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L2-05",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Respond to Tanaka holding an umbrella and asking 'これは辞書ですか。':",
-          "target_sentence_ja": "いいえ、それは辞書ではありません。傘です。",
-          "target_sentence_kana": "いいえ、それはじしょではありません。かさです。",
-          "target_sentence_romaji": "Iie, sore wa jisho dewa arimasen. Kasa desu.",
-          "target_sentence_en": "No, that is not a dictionary. It is an umbrella.",
-          "correct_answer": "いいえ、それは辞書ではありません。傘です。",
-          "options": [
-            "いいえ、傘ではありません。",
-            "いいえ、これは辞書ではありません。",
-            "いいえ、それは辞書ではありません。傘です。",
-            "はい、傘です。"
-          ],
-          "distractor_notes": {
-            "いいえ、これは辞書ではありません。": "Wrong perspective.",
-            "はい、傘です。": "Polarity clash.",
-            "いいえ、傘ではありません。": "Denies umbrella."
-          },
-          "grammar_explanation": "Tanaka's これ -> your それ.",
-          "default_diagnostic": "Tanaka's これ -> your それ.",
-          "hint": "Tanaka's これ -> your それ.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-014",
-            "VOCAB-N5-031",
-            "VOCAB-N5-022",
-            "VOCAB-N5-032"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L2-06",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Respond when a friend points to a watch in YOUR hand and asks 'それはペンですか。':",
-          "target_sentence_ja": "いいえ、これはペンではありません。時計です。",
-          "target_sentence_kana": "いいえ、これはぺんではありません。とけいです。",
-          "target_sentence_romaji": "Iie, kore wa pen dewa arimasen. Tokei desu.",
-          "target_sentence_en": "No, this is not a pen. It is a watch.",
-          "correct_answer": "いいえ、これはペンではありません。時計です。",
-          "options": [
-            "いいえ、それはペンではありません。",
-            "いいえ、時計ではありません。",
-            "はい、時計です。",
-            "いいえ、これはペンではありません。時計です。"
-          ],
-          "distractor_notes": {
-            "いいえ、それはペンではありません。": "Wrong perspective.",
-            "はい、時計です。": "Polarity clash.",
-            "いいえ、時計ではありません。": "Denies watch."
-          },
-          "grammar_explanation": "Friend's それ -> your これ.",
-          "default_diagnostic": "Friend's それ -> your これ.",
-          "hint": "Friend's それ -> your これ.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-014",
-            "VOCAB-N5-033",
-            "VOCAB-N5-021",
-            "VOCAB-N5-026"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V1",
-            "KANJI-N5-011-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L2-07",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Correct someone saying 'あの方は田中先生です。' (it's Smith):",
-          "target_sentence_ja": "いいえ、あの方は田中先生ではありません。スミスさんです。",
-          "target_sentence_kana": "いいえ、あのかたはたなかせんせいではありません。すみすさんです。",
-          "target_sentence_romaji": "Iie, ano kata wa Tanaka sensei dewa arimasen. Sumisu-san desu.",
-          "target_sentence_en": "No, that person is not Professor Tanaka. It is Mr. Smith.",
-          "correct_answer": "いいえ、あの方は田中先生ではありません。スミスさんです。",
-          "options": [
-            "はい、スミスさんです。",
-            "いいえ、あの方は田中先生ではありません。スミスさんです。",
-            "いいえ、あの方はスミスさんではありません。",
-            "あれは誰ですか。"
-          ],
-          "distractor_notes": {
-            "はい、スミスさんです。": "Polarity clash.",
-            "いいえ、あの方はスミスさんではありません。": "Denies Smith.",
-            "あれは誰ですか。": "Rude & off topic."
-          },
-          "grammar_explanation": "Keep polite あの方.",
-          "default_diagnostic": "Keep polite あの方.",
-          "hint": "Keep polite あの方.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-003",
-            "VOCAB-N5-011",
-            "VOCAB-N5-012",
-            "VOCAB-N5-014",
-            "VOCAB-N5-035"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-003-V1",
-            "KANJI-N5-004-V1",
-            "KANJI-N5-008-V1",
-            "KANJI-N5-009-V1",
-            "KANJI-N5-012-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L2-08",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the negative question checking Tanaka's job:",
-          "target_sentence_ja": "田中さんは学生ではありませんか。",
-          "target_sentence_kana": "たなかさんはがくせいではありませんか。",
-          "target_sentence_romaji": "Tanaka-san wa gakusei dewa arimasen ka.",
-          "target_sentence_en": "Isn't Tanaka a student?",
-          "correct_answer": "田中さんは学生ではありませんか。",
-          "options": [
-            "田中さんは学生ですか。",
-            "田中さんは学生ではありません。",
-            "田中さんは学生ですね。",
-            "田中さんは学生ではありませんか。"
-          ],
-          "distractor_notes": {
-            "田中さんは学生ですか。": "Affirmative question.",
-            "田中さんは学生ではありません。": "Statement.",
-            "田中さんは学生ですね。": "Soft confirmation."
-          },
-          "grammar_explanation": "End ではありません with か.",
-          "default_diagnostic": "End ではありません with か.",
-          "hint": "End ではありません with か.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-002",
-            "VOCAB-N5-011",
-            "VOCAB-N5-032"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-002-V1",
-            "KANJI-N5-003-V1",
-            "KANJI-N5-008-V1",
-            "KANJI-N5-009-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L2-09",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the valid denial of an object far from both speakers:",
-          "target_sentence_ja": "いいえ、あれは本ではありません。",
-          "target_sentence_kana": "いいえ、あれはほんではありません。",
-          "target_sentence_romaji": "Iie, are wa hon dewa arimasen.",
-          "target_sentence_en": "No, that over there is not a book.",
-          "correct_answer": "いいえ、あれは本ではありません。",
-          "options": [
-            "いいえ、それは本ではありません。",
-            "いいえ、あれは本ではありません。",
-            "いいえ、どれは本ではありません。",
-            "いいえ、これは本ではありません。"
-          ],
-          "distractor_notes": {
-            "いいえ、これは本ではありません。": "Wrong distance.",
-            "いいえ、それは本ではありません。": "Wrong distance.",
-            "いいえ、どれは本ではありません。": "Ungrammatical."
-          },
-          "grammar_explanation": "Distant あれ stays あれ.",
-          "default_diagnostic": "Distant あれ stays あれ.",
-          "hint": "Distant あれ stays あれ.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-014",
-            "VOCAB-N5-023",
-            "VOCAB-N5-025"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-006-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L2-10",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Select the sentence with correct determiner + negative:",
-          "target_sentence_ja": "この辞書は時計ではありません。",
-          "target_sentence_kana": "このじしょはとけいではありません。",
-          "target_sentence_romaji": "Kono jisho wa tokei dewa arimasen.",
-          "target_sentence_en": "This dictionary is not a watch.",
-          "correct_answer": "この辞書は時計ではありません。",
-          "options": [
-            "この辞書は時計ではありません。",
-            "これ辞書は時計ではありません。",
-            "この時計は辞書ではありません。",
-            "このは辞書時計ではありません。"
-          ],
-          "distractor_notes": {
-            "これ辞書は時計ではありません。": "Wrong demonstrative.",
-            "このは辞書時計ではありません。": "Wrong particle placement.",
-            "この時計は辞書ではありません。": "Swaps nouns."
-          },
-          "grammar_explanation": "この attaches right to 辞書.",
-          "default_diagnostic": "この attaches right to 辞書.",
-          "hint": "この attaches right to 辞書.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-031",
-            "VOCAB-N5-033"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V1",
-            "KANJI-N5-011-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L2-11",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the correct denial: 'This person is not American.' (polite)",
-          "target_sentence_ja": "この方はアメリカ人ではありません。",
-          "target_sentence_kana": "このかたはあめりかじんではありません。",
-          "target_sentence_romaji": "Kono kata wa amerikajin dewa arimasen.",
-          "target_sentence_en": "This person is not American.",
-          "correct_answer": "この方はアメリカ人ではありません。",
-          "options": [
-            "この方はアメリカ人ではありません。",
-            "この方はアメリカ人です。",
-            "この方は日本人ではありません。",
-            "これの方はアメリカ人ではありません。"
-          ],
-          "distractor_notes": {
-            "この方は日本人ではありません。": "Denies Japanese.",
-            "この方はアメリカ人です。": "Affirmative.",
-            "これの方はアメリカ人ではありません。": "Wrong form."
-          },
-          "grammar_explanation": "この方 + は + アメリカ人ではありません.",
-          "default_diagnostic": "この方 + は + アメリカ人ではありません.",
-          "hint": "この方 + は + アメリカ人ではありません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-005",
-            "VOCAB-N5-035"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-007-V1",
-            "KANJI-N5-012-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L2-12",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the true contrast: 'That is not a pen. It is a dictionary.'",
-          "target_sentence_ja": "それはペンではありません。辞書です。",
-          "target_sentence_kana": "それはぺんではありません。じしょです。",
-          "target_sentence_romaji": "Sore wa pen dewa arimasen. Jisho desu.",
-          "target_sentence_en": "That is not a pen. It is a dictionary.",
-          "correct_answer": "それはペンではありません。辞書です。",
-          "options": [
-            "これはペンではありません。辞書です。",
-            "それはペンではありません。辞書です。",
-            "それは辞書ではありません。ペンです。",
-            "それはペンです。辞書です。"
-          ],
-          "distractor_notes": {
-            "それは辞書ではありません。ペンです。": "Swapped.",
-            "これはペンではありません。辞書です。": "Wrong pronoun.",
-            "それはペンです。辞書です。": "Contradictory."
-          },
-          "grammar_explanation": "Negate ペン, affirm 辞書.",
-          "default_diagnostic": "Negate ペン, affirm 辞書.",
-          "hint": "Negate ペン, affirm 辞書.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-031",
-            "VOCAB-N5-022",
-            "VOCAB-N5-026"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L2-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which ending denies a noun politely?",
-          "target_sentence_ja": "傘ではありません。",
-          "target_sentence_kana": "かさではありません。",
-          "target_sentence_romaji": "Kasa dewa arimasen.",
-          "target_sentence_en": "It is not an umbrella.",
-          "correct_answer": "ではありません",
-          "options": [
-            "ですね",
-            "です",
-            "ですか",
-            "ではありません"
-          ],
-          "distractor_notes": {
-            "ですか": "Question.",
-            "ですね": "Confirmation.",
-            "です": "Affirmative."
-          },
-          "grammar_explanation": "Standard polite negative copula.",
-          "default_diagnostic": "Standard polite negative copula.",
-          "hint": "Standard polite negative copula.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-032"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L2-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Identify the sentence with NO polarity clash:",
-          "target_sentence_ja": "いいえ、そうではありません。私は学生です。",
-          "target_sentence_kana": "いいえ、そうではありません。わたしはがくせいです。",
-          "target_sentence_romaji": "Iie, sou dewa arimasen. Watashi wa gakusei desu.",
-          "target_sentence_en": "No, that's not right. I am a student.",
-          "correct_answer": "いいえ、そうではありません。私は学生です。",
-          "options": [
-            "はい、そうではありません。",
-            "いいえ、そうです。",
-            "いいえ、そうではありません。私は学生です。",
-            "そうではありません、はい。"
-          ],
-          "distractor_notes": {
-            "はい、そうではありません。": "Clash.",
-            "いいえ、そうです。": "Clash.",
-            "そうではありません、はい。": "Clash."
-          },
-          "grammar_explanation": "いいえ goes with ではありません.",
-          "default_diagnostic": "いいえ goes with ではありません.",
-          "hint": "いいえ goes with ではありません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-002",
-            "VOCAB-N5-001",
-            "VOCAB-N5-014",
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-001-V1",
-            "KANJI-N5-002-V1",
-            "KANJI-N5-003-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L2-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Select the right negative check: 'Isn't that umbrella a pen?' (humorous check):",
-          "target_sentence_ja": "その傘はペンではありませんか。",
-          "target_sentence_kana": "そのかさはぺんではありませんか。",
-          "target_sentence_romaji": "Sono kasa wa pen dewa arimasen ka.",
-          "target_sentence_en": "Isn't that umbrella a pen?",
-          "correct_answer": "その傘はペンではありませんか。",
-          "options": [
-            "この傘はペンではありません。",
-            "その傘はペンです。",
-            "その傘はペンではありませんか。",
-            "それ傘はペンではありませんか。"
-          ],
-          "distractor_notes": {
-            "それ傘はペンではありませんか。": "Wrong determiner.",
-            "その傘はペンです。": "Affirmative.",
-            "この傘はペンではありません。": "Statement near speaker."
-          },
-          "grammar_explanation": "その + 傘 + は + ペンではありませんか.",
-          "default_diagnostic": "その + 傘 + は + ペンではありませんか.",
-          "hint": "その + 傘 + は + ペンではありませんか.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-026",
-            "VOCAB-N5-032"
-          ],
-          "kanji_variant_refs": []
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-05-L3",
       "lesson_number": 3,
-      "title": "Lab Assembly: Connected Turns",
-      "modality": "SYNTACTIC_ASSEMBLY",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Is That a Book or a Dictionary?",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-05-L3-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Assemble Connected Batch 01 Sentences",
-          "explanation": "Build polite introductions, perspective-shifted answers, determiner phrases, and aizuchi.",
-          "grammar_explanation": "Build polite introductions, perspective-shifted answers, determiner phrases, and aizuchi.",
-          "default_diagnostic": "Build polite introductions, perspective-shifted answers, determiner phrases, and aizuchi.",
-          "target_sentence_ja": "ああ、そうですか。私は学生です。",
-          "target_sentence_kana": "ああ、そうですか。わたしはがくせいです。",
-          "target_sentence_romaji": "Aa, sou desu ka. Watashi wa gakusei desu.",
-          "target_sentence_en": "Oh, is that so? I am a student.",
-          "hint": "Study the structure for 'Oh, is that so? I am a student.' (Aa, sou desu ka. Watashi wa gakusei desu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-002",
-            "VOCAB-N5-001",
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-001-V1",
-            "KANJI-N5-002-V1",
-            "KANJI-N5-003-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L3-02",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Oh, is that so?'",
-          "target_sentence_ja": "ああ、そうですか。",
-          "target_sentence_kana": "ああ、そうですか。",
-          "target_sentence_romaji": "Aa, sou desu ka.",
-          "target_sentence_en": "Oh, is that so?",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "ああ"
-            },
-            {
-              "id": "t2",
-              "text": "そう"
-            },
-            {
-              "id": "t3",
-              "text": "です"
-            },
-            {
-              "id": "t4",
-              "text": "か"
-            },
-            {
-              "id": "t5",
-              "text": "いいえ"
-            },
-            {
-              "id": "t6",
-              "text": "ね"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Is That a Book or a Dictionary?",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-05-03",
+            "topic": "Is That a Book or a Dictionary?",
+            "scenario": "You see an item near Yuki on the desk and ask about it.",
+            "partner_name": "Yuki",
+            "partner_avatar": "Y",
+            "partner_role": "Classmate",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "それは辞書ですか。",
+                    "kana": "それはじしょですか。",
+                    "romaji": "sorehajishodesuka。",
+                    "translation": "Is that (near you) a dictionary?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "It's actually a book right in front of you. Reply:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、これは本です。",
+                    "kana": "いいえ、これはほんです。",
+                    "romaji": "iie、korehahondesu。",
+                    "translation": "No, this (near me) is a book.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_book",
+                    "feedback": "Smart! Since the item is near YOU, switch それ to これ.",
+                    "branch_label": "Switch それ→これ"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、辞書ではありません。これは本です。",
+                    "kana": "いいえ、じしょではありません。これはほんです。",
+                    "romaji": "iie、jishodehaarimasen。korehahondesu。",
+                    "translation": "No, it's not a dictionary. This is a book.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_polite",
+                    "feedback": "Clearly denies 辞書 before naming the item near you as これ.",
+                    "branch_label": "Full denial"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、あれは本です。",
+                    "kana": "いいえ、あれはほんです。",
+                    "romaji": "iie、arehahondesu。",
+                    "translation": "No, that (far away) is a book.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use これ for an item near you — あれ is far from both speakers."
+                  }
+                ]
+              },
+              "t2_book": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。それはペンですか。",
+                    "kana": "ああ、そうですか。それはぺんですか。",
+                    "romaji": "aa、soudesuka。sorehapendesuka。",
+                    "translation": "Oh, is that so? Is that a pen?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Pick the book from a few items on the table by asking Yuki which one is the dictionary:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "どれが辞書ですか。",
+                    "kana": "どれがじしょですか。",
+                    "romaji": "doregajishodesuka。",
+                    "translation": "Which one here is the dictionary?",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Question word どれ takes focus particle が when identifying from a group.",
+                    "branch_label": "Focus が"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "この本は辞書ではありません。どれが辞書ですか。",
+                    "kana": "このほんはじしょではありません。どれがじしょですか。",
+                    "romaji": "konohonhajishodehaarimasen。doregajishodesuka。",
+                    "translation": "This book isn't a dictionary. Which one is the dictionary?",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Great contrast between prenominal この本 and focus どれが.",
+                    "branch_label": "Clarify + ask"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "どれは辞書ですか。",
+                    "kana": "どれはじしょですか。",
+                    "romaji": "dorehajishodesuka。",
+                    "translation": "Which [wrong particle] is the dictionary?",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never attach topic は to question words like どれ. Use focus が."
+                  }
+                ]
+              },
+              "t2_polite": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか。これは辞書です。",
+                    "kana": "そうですか。これはじしょです。",
+                    "romaji": "soudesuka。korehajishodesu。",
+                    "translation": "Is that so? This (near me) is a dictionary."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm that item near Yuki:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ああ、それは辞書ですね。",
+                    "kana": "ああ、それはじしょですね。",
+                    "romaji": "aa、sorehajishodesune。",
+                    "translation": "Oh, that (near you) is the dictionary, isn't it.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "You correctly switched これ (near Yuki) to それ (near listener).",
+                    "branch_label": "Switch これ→それ"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "ああ、そうですか。その辞書は本ではありませんね。",
+                    "kana": "ああ、そうですか。そのじしょはほんではありませんね。",
+                    "romaji": "aa、soudesuka。sonojishohahondehaarimasenne。",
+                    "translation": "Oh, I see. That dictionary isn't a book.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Prenominal その attaches directly before the noun 辞書.",
+                    "branch_label": "Use その"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ああ、これは辞書ですね。",
+                    "kana": "ああ、これはじしょですね。",
+                    "romaji": "aa、korehajishodesune。",
+                    "translation": "Oh, this (near me) is the dictionary.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "The dictionary is in Yuki's hand, not yours — use それ or その."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、これです。",
+                    "kana": "はい、これです。",
+                    "romaji": "hai、koredesu。",
+                    "translation": "Yes, it's this one."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You switched これ/それ cleanly based on speaker distance!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、そうです。それは本ですね。",
+                    "kana": "はい、そうです。それはほんですね。",
+                    "romaji": "hai、soudesu。sorehahondesune。",
+                    "translation": "Yes, that's right. That one is a book."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Great control of これ・それ, この・その, and どれが!"
+              }
             }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4"
-            ]
-          ],
-          "acceptable_answers": [
-            "ああそうですか",
-            "ああ そう です か",
-            "ああそうですか。",
-            "ああ そう です か。"
-          ],
-          "grammar_explanation": "Aizuchi reaction.",
-          "default_diagnostic": "Aizuchi reaction.",
-          "hint": "Aizuchi reaction.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L3-03",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Nice to meet you. I am Tanaka.'",
-          "target_sentence_ja": "はじめまして。私は田中です。",
-          "target_sentence_kana": "はじめまして。わたしはたなかです。",
-          "target_sentence_romaji": "Hajimemashite. Watashi wa Tanaka desu.",
-          "target_sentence_en": "Nice to meet you. I am Tanaka.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "はじめまして"
-            },
-            {
-              "id": "t2",
-              "text": "私"
-            },
-            {
-              "id": "t3",
-              "text": "は"
-            },
-            {
-              "id": "t4",
-              "text": "田中"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            },
-            {
-              "id": "t6",
-              "text": "スミス"
-            },
-            {
-              "id": "t7",
-              "text": "僕"
-            },
-            {
-              "id": "t8",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ],
-            [
-              "t1",
-              "t7",
-              "t3",
-              "t4",
-              "t5"
-            ],
-            [
-              "t1",
-              "t8",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "はじめまして私は田中です",
-            "はじめまして 私 は 田中 です",
-            "はじめまして私は田中です。",
-            "はじめまして 私 は 田中 です。",
-            "はじめまして僕は田中です",
-            "はじめまして 僕 は 田中 です",
-            "はじめまして僕は田中です。",
-            "はじめまして 僕 は 田中 です。",
-            "はじめまして俺は田中です",
-            "はじめまして 俺 は 田中 です",
-            "はじめまして俺は田中です。",
-            "はじめまして 俺 は 田中 です。"
-          ],
-          "grammar_explanation": "Opener + 私 + は + 田中 + です.",
-          "default_diagnostic": "Opener + 私 + は + 田中 + です.",
-          "hint": "Opener + 私 + は + 田中 + です.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-001",
-            "VOCAB-N5-011"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-001-V1",
-            "KANJI-N5-008-V1",
-            "KANJI-N5-009-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L3-04",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Is Smith an American?'",
-          "target_sentence_ja": "スミスさんはアメリカ人ですか。",
-          "target_sentence_kana": "すみすさんはあめりかじんですか。",
-          "target_sentence_romaji": "Sumisu-san wa amerikajin desu ka.",
-          "target_sentence_en": "Is Smith an American?",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "スミス"
-            },
-            {
-              "id": "t2",
-              "text": "さん"
-            },
-            {
-              "id": "t3",
-              "text": "は"
-            },
-            {
-              "id": "t4",
-              "text": "アメリカ人"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            },
-            {
-              "id": "t6",
-              "text": "か"
-            },
-            {
-              "id": "t7",
-              "text": "日本人"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "スミスさんはアメリカ人ですか",
-            "スミス さん は アメリカ人 です か",
-            "スミスさんはアメリカ人ですか。",
-            "スミス さん は アメリカ人 です か。"
-          ],
-          "grammar_explanation": "Keep スミス and さん separate.",
-          "default_diagnostic": "Keep スミス and さん separate.",
-          "hint": "Keep スミス and さん separate.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-005",
-            "VOCAB-N5-012"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-007-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L3-05",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'No, that is not right.'",
-          "target_sentence_ja": "いいえ、そうではありません。",
-          "target_sentence_kana": "いいえ、そうではありません。",
-          "target_sentence_romaji": "Iie, sou dewa arimasen.",
-          "target_sentence_en": "No, that is not right.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "いいえ"
-            },
-            {
-              "id": "t2",
-              "text": "そう"
-            },
-            {
-              "id": "t3",
-              "text": "では"
-            },
-            {
-              "id": "t4",
-              "text": "ありません"
-            },
-            {
-              "id": "t5",
-              "text": "はい"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4"
-            ]
-          ],
-          "acceptable_answers": [
-            "いいえそうではありません",
-            "いいえ そう では ありません",
-            "いいえそうではありません。",
-            "いいえ そう では ありません。"
-          ],
-          "grammar_explanation": "いいえ + そう + では + ありません.",
-          "default_diagnostic": "いいえ + そう + では + ありません.",
-          "hint": "いいえ + そう + では + ありません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-014",
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L3-06",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'And how about Smith?'",
-          "target_sentence_ja": "スミスさんは？",
-          "target_sentence_kana": "すみすさんは？",
-          "target_sentence_romaji": "Sumisu-san wa?",
-          "target_sentence_en": "And how about Smith?",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "スミス"
-            },
-            {
-              "id": "t2",
-              "text": "さん"
-            },
-            {
-              "id": "t3",
-              "text": "は"
-            },
-            {
-              "id": "t4",
-              "text": "か"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3"
-            ]
-          ],
-          "acceptable_answers": [
-            "スミスさんは",
-            "スミス さん は",
-            "スミスさんは？",
-            "スミス さん は？"
-          ],
-          "grammar_explanation": "Elliptical follow-up.",
-          "default_diagnostic": "Elliptical follow-up.",
-          "hint": "Elliptical follow-up.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-012"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L3-07",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build (picking from several items on the table): 'Which one here is the dictionary?'",
-          "target_sentence_ja": "どれが辞書ですか。",
-          "target_sentence_kana": "どれがじしょですか。",
-          "target_sentence_romaji": "Dore ga jisho desu ka.",
-          "target_sentence_en": "Which one here is the dictionary? (identifying from a group)",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "どれ"
-            },
-            {
-              "id": "t2",
-              "text": "が"
-            },
-            {
-              "id": "t3",
-              "text": "辞書"
-            },
-            {
-              "id": "t4",
-              "text": "です"
-            },
-            {
-              "id": "t5",
-              "text": "か"
-            },
-            {
-              "id": "t6",
-              "text": "は"
-            },
-            {
-              "id": "t7",
-              "text": "どの"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "どれが辞書ですか",
-            "どれ が 辞書 です か",
-            "どれが辞書ですか。",
-            "どれ が 辞書 です か。"
-          ],
-          "grammar_explanation": "どれ + が.",
-          "default_diagnostic": "どれ + が.",
-          "hint": "Use focus が after どれ to pick out which item is the dictionary (unlike topic は in 辞書はどれですか).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-031",
-            "VOCAB-N5-024"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L3-08",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Which umbrella is it?'",
-          "target_sentence_ja": "どの傘ですか。",
-          "target_sentence_kana": "どのかさですか。",
-          "target_sentence_romaji": "Dono kasa desu ka.",
-          "target_sentence_en": "Which umbrella is it?",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "どの"
-            },
-            {
-              "id": "t2",
-              "text": "傘"
-            },
-            {
-              "id": "t3",
-              "text": "です"
-            },
-            {
-              "id": "t4",
-              "text": "か"
-            },
-            {
-              "id": "t5",
-              "text": "どれ"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4"
-            ]
-          ],
-          "acceptable_answers": [
-            "どの傘ですか",
-            "どの 傘 です か",
-            "どの傘ですか。",
-            "どの 傘 です か。"
-          ],
-          "grammar_explanation": "どの + 傘.",
-          "default_diagnostic": "どの + 傘.",
-          "hint": "どの + 傘.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-032"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L3-09",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'This dictionary is a book.'",
-          "target_sentence_ja": "この辞書は本です。",
-          "target_sentence_kana": "このじしょはほんです。",
-          "target_sentence_romaji": "Kono jisho wa hon desu.",
-          "target_sentence_en": "This dictionary is a book.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "この"
-            },
-            {
-              "id": "t2",
-              "text": "辞書"
-            },
-            {
-              "id": "t3",
-              "text": "は"
-            },
-            {
-              "id": "t4",
-              "text": "本"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            },
-            {
-              "id": "t6",
-              "text": "これ"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "この辞書は本です",
-            "この 辞書 は 本 です",
-            "この辞書は本です。",
-            "この 辞書 は 本 です。"
-          ],
-          "grammar_explanation": "この + 辞書.",
-          "default_diagnostic": "この + 辞書.",
-          "hint": "この + 辞書.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-031",
-            "VOCAB-N5-025"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-006-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L3-10",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'That watch is not a pen.'",
-          "target_sentence_ja": "その時計はペンではありません。",
-          "target_sentence_kana": "そのとけいはぺんではありません。",
-          "target_sentence_romaji": "Sono tokei wa pen dewa arimasen.",
-          "target_sentence_en": "That watch is not a pen.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "その"
-            },
-            {
-              "id": "t2",
-              "text": "時計"
-            },
-            {
-              "id": "t3",
-              "text": "は"
-            },
-            {
-              "id": "t4",
-              "text": "ペン"
-            },
-            {
-              "id": "t5",
-              "text": "では"
-            },
-            {
-              "id": "t6",
-              "text": "ありません"
-            },
-            {
-              "id": "t7",
-              "text": "それ"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "その時計はペンではありません",
-            "その 時計 は ペン では ありません",
-            "その時計はペンではありません。",
-            "その 時計 は ペン では ありません。"
-          ],
-          "grammar_explanation": "その + 時計.",
-          "default_diagnostic": "その + 時計.",
-          "hint": "その + 時計.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-033",
-            "VOCAB-N5-026"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V1",
-            "KANJI-N5-011-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L3-11",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build (asking someone's identity/role politely): 'As for that person over there, who are they?'",
-          "target_sentence_ja": "あの方はどなたですか。",
-          "target_sentence_kana": "あのかたはどなたですか。",
-          "target_sentence_romaji": "Ano kata wa donata desu ka.",
-          "target_sentence_en": "Who is that person over there (their identity/role)?",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "あの"
-            },
-            {
-              "id": "t2",
-              "text": "方"
-            },
-            {
-              "id": "t3",
-              "text": "は"
-            },
-            {
-              "id": "t4",
-              "text": "どなた"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            },
-            {
-              "id": "t6",
-              "text": "か"
-            },
-            {
-              "id": "t7",
-              "text": "誰"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "あの方はどなたですか",
-            "あの 方 は どなた です か",
-            "あの方はどなたですか。",
-            "あの 方 は どなた です か。"
-          ],
-          "grammar_explanation": "あの + 方 + は + どなた + です + か.",
-          "default_diagnostic": "あの + 方 + は + どなた + です + か.",
-          "hint": "あの + 方 + は + どなた + です + か.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-035"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-012-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L3-12",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'That person is a teacher.' (polite)",
-          "target_sentence_ja": "あの方は先生です。",
-          "target_sentence_kana": "あのかたはせんせいです。",
-          "target_sentence_romaji": "Ano kata wa sensei desu.",
-          "target_sentence_en": "That person is a teacher.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "あの"
-            },
-            {
-              "id": "t2",
-              "text": "方"
-            },
-            {
-              "id": "t3",
-              "text": "は"
-            },
-            {
-              "id": "t4",
-              "text": "先生"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            },
-            {
-              "id": "t6",
-              "text": "学生"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "あの方は先生です",
-            "あの 方 は 先生 です",
-            "あの方は先生です。",
-            "あの 方 は 先生 です。"
-          ],
-          "grammar_explanation": "あの + 方 + は + 先生 + です.",
-          "default_diagnostic": "あの + 方 + は + 先生 + です.",
-          "hint": "あの + 方 + は + 先生 + です.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-003",
-            "VOCAB-N5-035"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-003-V1",
-            "KANJI-N5-004-V1",
-            "KANJI-N5-012-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L3-13",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build (walking into a meeting looking for Mr. Smith): 'Which person here is Mr. Smith?'",
-          "target_sentence_ja": "誰がスミスさんですか。",
-          "target_sentence_kana": "だれがすみすさんですか。",
-          "target_sentence_romaji": "Dare ga Sumisu-san desu ka.",
-          "target_sentence_en": "Which person here is Mr. Smith? (identifying in a group)",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "誰"
-            },
-            {
-              "id": "t2",
-              "text": "が"
-            },
-            {
-              "id": "t3",
-              "text": "スミス"
-            },
-            {
-              "id": "t4",
-              "text": "さん"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            },
-            {
-              "id": "t6",
-              "text": "か"
-            },
-            {
-              "id": "t7",
-              "text": "は"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "誰がスミスさんですか",
-            "誰 が スミス さん です か",
-            "誰がスミスさんですか。",
-            "誰 が スミス さん です か。"
-          ],
-          "grammar_explanation": "誰がスミスさんですか uses focus が to find which person in a group is Mr. Smith. Compare with スミスさんは誰ですか (\"As for Mr. Smith, who is he?\" — asking about his role/identity).",
-          "default_diagnostic": "誰 + が.",
-          "hint": "Question word 誰 takes focus が when identifying someone in a group (スミスさんは誰ですか instead asks about his identity or role).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-012",
-            "VOCAB-N5-034"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L3-14",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'This is an umbrella, isn't it?'",
-          "target_sentence_ja": "これは傘ですね。",
-          "target_sentence_kana": "これはかさですね。",
-          "target_sentence_romaji": "Kore wa kasa desu ne.",
-          "target_sentence_en": "This is an umbrella, isn't it?",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "これ"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "傘"
-            },
-            {
-              "id": "t4",
-              "text": "です"
-            },
-            {
-              "id": "t5",
-              "text": "ね"
-            },
-            {
-              "id": "t6",
-              "text": "この"
-            },
-            {
-              "id": "t7",
-              "text": "か"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "これは傘ですね",
-            "これ は 傘 です ね",
-            "これは傘ですね。",
-            "これ は 傘 です ね。"
-          ],
-          "grammar_explanation": "End with ね.",
-          "default_diagnostic": "End with ね.",
-          "hint": "End with ね.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-021",
-            "VOCAB-N5-032"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L3-15",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Pleased to meet you.'",
-          "target_sentence_ja": "どうぞよろしくお願いします。",
-          "target_sentence_kana": "どうぞよろしくおねがいします。",
-          "target_sentence_romaji": "Douzo yoroshiku onegaishimasu.",
-          "target_sentence_en": "Pleased to meet you.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "どうぞ"
-            },
-            {
-              "id": "t2",
-              "text": "よろしく"
-            },
-            {
-              "id": "t3",
-              "text": "お願いします"
-            },
-            {
-              "id": "t4",
-              "text": "はじめまして"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3"
-            ]
-          ],
-          "acceptable_answers": [
-            "どうぞよろしくお願いします",
-            "どうぞ よろしく お願いします",
-            "どうぞよろしくお願いします。",
-            "どうぞ よろしく お願いします。"
-          ],
-          "grammar_explanation": "Standard polite closing.",
-          "default_diagnostic": "Standard polite closing.",
-          "hint": "Standard polite closing.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
+          "kanji_variant_refs": [],
+          "grammar_explanation": "You see an item near Yuki on the desk and ask about it.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
+          "mistake_policy": {
+            "max_strikes_before_solution": 3,
+            "counts_toward_accuracy_after_solution": false
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-05-L4",
       "lesson_number": 4,
-      "title": "Lab Cloze: Batch 01 Particle Check",
-      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Whose Umbrella & Watch?",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-05-L4-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "は vs が: Identity vs Identifying in a Group",
-          "explanation": "Topic は vs Focus が! '田中さんは誰ですか。' asks about Mr. Tanaka's identity or role ('As for Mr. Tanaka, who is he?' — e.g. 'He's the new manager'). '誰が田中さんですか。' identifies him in a group ('Which person here is Mr. Tanaka?'). Question words like 誰 and どれ cannot take は, so Japanese forces が!",
-          "grammar_explanation": "Use が after question words (誰が/どれが) to identify someone/something in a group. Use topic は (田中さんは誰ですか) when asking about a known person's identity or role.",
-          "default_diagnostic": "Discriminate cleanly among は, が, か, and ね plus これ/この and 誰/どなた.",
-          "target_sentence_ja": "誰が田中さんですか。",
-          "target_sentence_kana": "だれがたなかさんですか。",
-          "target_sentence_romaji": "Dare ga Tanaka-san desu ka.",
-          "target_sentence_en": "Which person here is Mr. Tanaka? (identifying in a group)",
-          "hint": "Study the structure for 'Who is Mr. Tanaka?' (Dare ga Tanaka-san desu ka.).",
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Whose Umbrella & Watch?",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-05-04",
+            "topic": "Whose Umbrella & Watch?",
+            "scenario": "Lisa spots an umbrella and a watch left on a bench.",
+            "partner_name": "Lisa",
+            "partner_avatar": "L",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あの傘は時計ですか。",
+                    "kana": "あのかさはとけいですか。",
+                    "romaji": "anokasahatokeidesuka。",
+                    "translation": "Is that umbrella over there a watch?"
+                  },
+                  {
+                    "sender": "partner",
+                    "text": "あ、いいえ。この傘は田中さんですか。",
+                    "kana": "あ、いいえ。このかさはたなかさんですか。",
+                    "romaji": "a、iie。konokasahatanakasandesuka。",
+                    "translation": "Ah, no. Is this umbrella Tanaka?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Point to the umbrella right beside Lisa and ask who it is:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "その傘はスミスさんです。",
+                    "kana": "そのかさはすみすさんです。",
+                    "romaji": "sonokasahasumisusandesu。",
+                    "translation": "That umbrella is Mr. Smith (incorrect!).",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "That literally says 'That umbrella IS Mr. Smith.' Keep the noun clear: say it's an umbrella, not a person."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "その傘は時計ではありません。あれは時計です。",
+                    "kana": "そのかさはとけいではありません。あれはとけいです。",
+                    "romaji": "sonokasahatokeidehaarimasen。arehatokeidesu。",
+                    "translation": "That umbrella isn't a watch. That one over there is a watch.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_watch",
+                    "feedback": "Nice contrast between prenominal その傘 and distant あれ.",
+                    "branch_label": "Compare distance"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、それは傘です。時計はあれです。",
+                    "kana": "いいえ、それはかさです。とけいはあれです。",
+                    "romaji": "iie、sorehakasadesu。tokeihaaredesu。",
+                    "translation": "No, that's an umbrella. The watch is that one over there.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_topic",
+                    "feedback": "Putting 時計 as topic before は highlights which item is the watch.",
+                    "branch_label": "Topic 時計は"
+                  }
+                ]
+              },
+              "t2_watch": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。あの人は誰ですか。",
+                    "kana": "ああ、そうですか。あのひとはだれですか。",
+                    "romaji": "aa、soudesuka。anohitohadaredesuka。",
+                    "translation": "Oh, I see. As for that person over there, who are they?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer that the person over there is Professor Tanaka (polite):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "あの方は田中先生です。",
+                    "kana": "あのかたはたなかせんせいです。",
+                    "romaji": "anokatahatanakasenseidesu。",
+                    "translation": "That person (polite) is Professor Tanaka.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "方 (kata) is the polite equivalent of 人 when referring to teachers or strangers.",
+                    "branch_label": "Polite 方"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あの人は田中先生です。",
+                    "kana": "あのひとはたなかせんせいです。",
+                    "romaji": "anohitohatanakasenseidesu。",
+                    "translation": "That person is Professor Tanaka.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Neutral and clear — あの方は is even more polite for a teacher.",
+                    "branch_label": "Neutral 人"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "あの誰は田中先生です。",
+                    "kana": "あのだれはたなかせんせいです。",
+                    "romaji": "anodarehatanakasenseidesu。",
+                    "translation": "That who [wrong] is Professor Tanaka.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Don't combine あの with 誰. Use あの人 or あの方."
+                  }
+                ]
+              },
+              "t2_topic": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。誰が田中さんですか。",
+                    "kana": "ああ、そうですか。だれがたなかさんですか。",
+                    "romaji": "aa、soudesuka。daregatanakasandesuka。",
+                    "translation": "Oh, I see. Which person here is Tanaka?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Lisa is looking for Tanaka in a group. Point to him:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "あの方が田中さんです。",
+                    "kana": "あのかたがたなかさんです。",
+                    "romaji": "anokatagatanakasandesu。",
+                    "translation": "That person over there is Mr. Tanaka.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Using が mirrors Lisa's question and singles out Tanaka politely.",
+                    "branch_label": "Focus が"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あの方です。",
+                    "kana": "あのかたです。",
+                    "romaji": "anokatadesu。",
+                    "translation": "It's that person over there.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Short, natural, and polite reply to 誰が〜ですか.",
+                    "branch_label": "Concise"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "田中さんはあの方ではありません。",
+                    "kana": "たなかさんはあのかたではありません。",
+                    "romaji": "tanakasanhaanokatadehaarimasen。",
+                    "translation": "Mr. Tanaka is not that person.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "This denies who Tanaka is instead of identifying him."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。どうぞよろしくお願いします。",
+                    "kana": "ああ、そうですか。どうぞよろしくおねがいします。",
+                    "romaji": "aa、soudesuka。douzoyoroshikuonegaishimasu。",
+                    "translation": "Oh, I see. Pleased to meet you."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You handled この/その/あの and polite 方 vs 人 cleanly!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、そうですね。",
+                    "kana": "はい、そうですね。",
+                    "romaji": "hai、soudesune。",
+                    "translation": "Yes, that's right."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Nice grasp of who-is-who questions with は vs が!"
+              }
+            }
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Lisa spots an umbrella and a watch left on a bench.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-011",
-            "VOCAB-N5-032",
-            "VOCAB-N5-034"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-008-V1",
-            "KANJI-N5-009-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L4-02",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Topic particle:",
-          "sentence_with_blank": "私[___]学生です。",
-          "target_sentence_ja": "私は学生です。",
-          "target_sentence_kana": "わたしはがくせいです。",
-          "target_sentence_romaji": "Watashi wa gakusei desu.",
-          "target_sentence_en": "I am a student.",
-          "correct_answer": "は",
-          "options": [
-            "は",
-            "を",
-            "が",
-            "か"
-          ],
-          "distractor_notes": {
-            "が": "Focus, not topic.",
-            "を": "Object.",
-            "か": "Question."
-          },
-          "grammar_explanation": "Mark topic 私 with は.",
-          "default_diagnostic": "Mark topic 私 with は.",
-          "hint": "Mark topic 私 with は.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-002",
-            "VOCAB-N5-001"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-001-V1",
-            "KANJI-N5-002-V1",
-            "KANJI-N5-003-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L4-03",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Question particle:",
-          "sentence_with_blank": "スミスさんは先生です[___]。",
-          "target_sentence_ja": "スミスさんは先生ですか。",
-          "target_sentence_kana": "すみすさんはせんせいですか。",
-          "target_sentence_romaji": "Sumisu-san wa sensei desu ka.",
-          "target_sentence_en": "Is Smith a teacher?",
-          "correct_answer": "か",
-          "options": [
-            "は",
-            "か",
-            "が",
-            "ね"
-          ],
-          "distractor_notes": {
-            "ね": "Soft confirmation.",
-            "は": "Topic.",
-            "が": "Focus."
-          },
-          "grammar_explanation": "End questions with か.",
-          "default_diagnostic": "End questions with か.",
-          "hint": "End questions with か.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-003",
-            "VOCAB-N5-012"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-003-V1",
-            "KANJI-N5-004-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L4-04",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Ellipsis particle:",
-          "sentence_with_blank": "私は学生です。田中さん[___]？",
-          "target_sentence_ja": "私は学生です。田中さんは？",
-          "target_sentence_kana": "わたしはがくせいです。たなかさんは？",
-          "target_sentence_romaji": "Watashi wa gakusei desu. Tanaka-san wa?",
-          "target_sentence_en": "I am a student. And Tanaka?",
-          "correct_answer": "は",
-          "options": [
-            "が",
-            "を",
-            "は",
-            "か"
-          ],
-          "distractor_notes": {
-            "か": "Needs です.",
-            "を": "Object.",
-            "が": "Not used for ellipsis."
-          },
-          "grammar_explanation": "Shift topic with は？.",
-          "default_diagnostic": "Shift topic with は？.",
-          "hint": "Shift topic with は？.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-002",
-            "VOCAB-N5-001",
-            "VOCAB-N5-011",
-            "VOCAB-N5-032"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-001-V1",
-            "KANJI-N5-002-V1",
-            "KANJI-N5-003-V1",
-            "KANJI-N5-008-V1",
-            "KANJI-N5-009-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L4-05",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Agreement softener:",
-          "sentence_with_blank": "あれは時計です[___]。",
-          "target_sentence_ja": "あれは時計ですね。",
-          "target_sentence_kana": "あれはとけいですね。",
-          "target_sentence_romaji": "Are wa tokei desu ne.",
-          "target_sentence_en": "That over there is a clock, isn't it.",
-          "correct_answer": "ね",
-          "options": [
-            "を",
-            "か",
-            "は",
-            "ね"
-          ],
-          "distractor_notes": {
-            "か": "Open question.",
-            "は": "Topic.",
-            "を": "Object."
-          },
-          "grammar_explanation": "Soften with ね.",
-          "default_diagnostic": "Soften with ね.",
-          "hint": "Soften with ね.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-033",
-            "VOCAB-N5-023"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V1",
-            "KANJI-N5-011-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L4-06",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Looking at several items on the table — focus particle after どれ:",
-          "sentence_with_blank": "どれ[___]辞書ですか。",
-          "target_sentence_ja": "どれが辞書ですか。",
-          "target_sentence_kana": "どれがじしょですか。",
-          "target_sentence_romaji": "Dore ga jisho desu ka.",
-          "target_sentence_en": "Which one here is the dictionary? (identifying from a group)",
-          "correct_answer": "が",
-          "options": [
-            "か",
-            "は",
-            "を",
-            "が"
-          ],
-          "distractor_notes": {
-            "は": "Forbidden after どれ.",
-            "を": "Object.",
-            "か": "Ending."
-          },
-          "grammar_explanation": "Question words take が.",
-          "default_diagnostic": "Question words take が.",
-          "hint": "Question words take が.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-031",
-            "VOCAB-N5-024"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L4-07",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "In a room of students, asking which one is American (focus particle after 誰):",
-          "sentence_with_blank": "誰[___]アメリカ人ですか。",
-          "target_sentence_ja": "誰がアメリカ人ですか。",
-          "target_sentence_kana": "だれがあめりかじんですか。",
-          "target_sentence_romaji": "Dare ga amerikajin desu ka.",
-          "target_sentence_en": "Which person here is American? (identifying in a group)",
-          "correct_answer": "が",
-          "options": [
-            "を",
-            "に",
-            "は",
-            "が"
-          ],
-          "distractor_notes": {
-            "は": "Forbidden after 誰.",
-            "に": "Location.",
-            "を": "Object."
-          },
-          "grammar_explanation": "誰 takes が.",
-          "default_diagnostic": "誰 takes が.",
-          "hint": "Question word 誰 requires focus が to pick out the person from a group.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-005",
-            "VOCAB-N5-034"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-007-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L4-08",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Standalone pronoun near speaker:",
-          "sentence_with_blank": "[___]はペンです。",
-          "target_sentence_ja": "これはペンです。",
-          "target_sentence_kana": "これはぺんです。",
-          "target_sentence_romaji": "Kore wa pen desu.",
-          "target_sentence_en": "This is a pen.",
-          "correct_answer": "これ",
-          "options": [
-            "これ",
-            "その",
-            "この",
-            "あの"
-          ],
-          "distractor_notes": {
-            "この": "Needs a noun.",
-            "その": "Needs a noun.",
-            "あの": "Needs a noun."
-          },
-          "grammar_explanation": "Use これ before は.",
-          "default_diagnostic": "Use これ before は.",
-          "hint": "Use これ before は.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-021",
-            "VOCAB-N5-026"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L4-09",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Determiner before 傘:",
-          "sentence_with_blank": "[___]傘は本ではありません。",
-          "target_sentence_ja": "この傘は本ではありません。",
-          "target_sentence_kana": "このかさはほんではありません。",
-          "target_sentence_romaji": "Kono kasa wa hon dewa arimasen.",
-          "target_sentence_en": "This umbrella is not a book.",
-          "correct_answer": "この",
-          "options": [
-            "どれ",
-            "これ",
-            "それ",
-            "この"
-          ],
-          "distractor_notes": {
-            "これ": "Standalone only.",
-            "それ": "Standalone only.",
-            "どれ": "Question word."
-          },
-          "grammar_explanation": "Use この before a noun.",
-          "default_diagnostic": "Use この before a noun.",
-          "hint": "Use この before a noun.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-025",
-            "VOCAB-N5-032"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-006-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L4-10",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Question determiner before 時計:",
-          "sentence_with_blank": "[___]時計ですか。",
-          "target_sentence_ja": "どの時計ですか。",
-          "target_sentence_kana": "どのとけいですか。",
-          "target_sentence_romaji": "Dono tokei desu ka.",
-          "target_sentence_en": "Which clock is it?",
-          "correct_answer": "どの",
-          "options": [
-            "どれ",
-            "どの",
-            "この",
-            "その"
-          ],
-          "distractor_notes": {
-            "どれ": "Standalone only.",
-            "この": "Means 'this'.",
-            "その": "Means 'that'."
-          },
-          "grammar_explanation": "どの modifies a noun.",
-          "default_diagnostic": "どの modifies a noun.",
-          "hint": "どの modifies a noun.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-033"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V1",
-            "KANJI-N5-011-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L4-11",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Polite 'person':",
-          "sentence_with_blank": "あの[___]は田中さんです。",
-          "target_sentence_ja": "あの方は田中さんです。",
-          "target_sentence_kana": "あのかたはたなかさんです。",
-          "target_sentence_romaji": "Ano kata wa Tanaka-san desu.",
-          "target_sentence_en": "That person is Tanaka.",
-          "correct_answer": "方",
-          "options": [
-            "時計",
-            "本",
-            "傘",
-            "方"
-          ],
-          "distractor_notes": {
-            "本": "Book.",
-            "傘": "Umbrella.",
-            "時計": "Clock."
-          },
-          "grammar_explanation": "Polite person = 方.",
-          "default_diagnostic": "Polite person = 方.",
-          "hint": "Polite person = 方.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-011",
-            "VOCAB-N5-032",
-            "VOCAB-N5-035"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-008-V1",
-            "KANJI-N5-009-V1",
-            "KANJI-N5-012-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L4-12",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Asking about someone standing near you (polite 'who'):",
-          "sentence_with_blank": "この方は[___]ですか。",
-          "target_sentence_ja": "この方はどなたですか。",
-          "target_sentence_kana": "このかたはどなたですか。",
-          "target_sentence_romaji": "Kono kata wa donata desu ka.",
-          "target_sentence_en": "Who is this person (their identity/role)?",
-          "correct_answer": "どなた",
-          "options": [
-            "そう",
-            "どなた",
-            "どれ",
-            "はい"
-          ],
-          "distractor_notes": {
-            "どれ": "For things.",
-            "そう": "Not 'who'.",
-            "はい": "Yes."
-          },
-          "grammar_explanation": "Pair 方 with どなた.",
-          "default_diagnostic": "Pair 方 with どなた.",
-          "hint": "Pair 方 with どなた.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-035"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-012-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L4-13",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Aizuchi reaction:",
-          "sentence_with_blank": "ああ、[___]ですか。",
-          "target_sentence_ja": "ああ、そうですか。",
-          "target_sentence_kana": "ああ、そうですか。",
-          "target_sentence_romaji": "Aa, sou desu ka.",
-          "target_sentence_en": "Oh, is that so?",
-          "correct_answer": "そう",
-          "options": [
-            "どれ",
-            "いいえ",
-            "誰",
-            "そう"
-          ],
-          "distractor_notes": {
-            "どれ": "Which.",
-            "誰": "Who.",
-            "いいえ": "No."
-          },
-          "grammar_explanation": "ああ、そうですか.",
-          "default_diagnostic": "ああ、そうですか.",
-          "hint": "ああ、そうですか.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L4-14",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Negative copula inside では:",
-          "sentence_with_blank": "田中さんはアメリカ人で[___]ありません。",
-          "target_sentence_ja": "田中さんはアメリカ人ではありません。",
-          "target_sentence_kana": "たなかさんはあめりかじんではありません。",
-          "target_sentence_romaji": "Tanaka-san wa amerikajin dewa arimasen.",
-          "target_sentence_en": "Tanaka is not American.",
-          "correct_answer": "は",
-          "options": [
-            "わ",
-            "が",
-            "を",
-            "は"
-          ],
-          "distractor_notes": {
-            "わ": "Spelled は.",
-            "が": "Wrong particle.",
-            "を": "Wrong particle."
-          },
-          "grammar_explanation": "Spelled with は.",
-          "default_diagnostic": "Spelled with は.",
-          "hint": "Spelled with は.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-005",
-            "VOCAB-N5-011",
-            "VOCAB-N5-032"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-007-V1",
-            "KANJI-N5-008-V1",
-            "KANJI-N5-009-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L4-15",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Polite reply binary word:",
-          "sentence_with_blank": "[___]、そうではありません。",
-          "target_sentence_ja": "いいえ、そうではありません。",
-          "target_sentence_kana": "いいえ、そうではありません。",
-          "target_sentence_romaji": "Iie, sou dewa arimasen.",
-          "target_sentence_en": "No, that is not right.",
-          "correct_answer": "いいえ",
-          "options": [
-            "ああ",
-            "どうぞ",
-            "はい",
-            "いいえ"
-          ],
-          "distractor_notes": {
-            "はい": "Clashes with negative.",
-            "ああ": "Not 'no'.",
-            "どうぞ": "Not 'no'."
-          },
-          "grammar_explanation": "Negations start with いいえ.",
-          "default_diagnostic": "Negations start with いいえ.",
-          "hint": "Negations start with いいえ.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-014",
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": []
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-05-L5",
       "lesson_number": 5,
-      "title": "5 Multi-Turn Roleplay Dialogues",
-      "modality": "CAPSTONE_ROLEPLAY_DIALOGUE",
-      "xp_reward": 42,
-      "total_screens": 15,
+      "title": "Who Is That Teacher?",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-05-L5-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Milestone Lab 1: 5 Real-World Dialogues",
-          "explanation": "Complete multi-turn exchanges synthesizing Nodes 01–04 with natural aizuchi.",
-          "grammar_explanation": "Complete multi-turn exchanges synthesizing Nodes 01–04 with natural aizuchi.",
-          "default_diagnostic": "Complete multi-turn exchanges synthesizing Nodes 01–04 with natural aizuchi.",
-          "target_sentence_ja": "ああ、そうですか。どうぞよろしくお願いします。",
-          "target_sentence_kana": "ああ、そうですか。どうぞよろしくおねがいします。",
-          "target_sentence_romaji": "Aa, sou desu ka. Douzo yoroshiku onegaishimasu.",
-          "target_sentence_en": "Oh, is that so? Pleased to meet you.",
-          "hint": "Study the structure for 'Oh, is that so? Pleased to meet you.' (Aa, sou desu ka. Douzo yoroshiku onegaishimasu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L5-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match real-world expressions (Conversation Lab: Introductions & Belongings):",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "ああ、そうですか",
-              "romaji": "aa, sou desu ka",
-              "english": "oh, is that so?"
-            },
-            {
-              "id": "p2",
-              "japanese": "どうぞよろしくお願いします",
-              "romaji": "douzo yoroshiku onegaishimasu",
-              "english": "pleased to meet you"
-            },
-            {
-              "id": "p3",
-              "japanese": "あの方はどなたですか",
-              "romaji": "ano kata wa donata desu ka",
-              "english": "who is that person?"
-            },
-            {
-              "id": "p4",
-              "japanese": "どの傘ですか",
-              "romaji": "dono kasa desu ka",
-              "english": "which umbrella?"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Who Is That Teacher?",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-05-05",
+            "topic": "Who Is That Teacher?",
+            "scenario": "Emma messages you across the hall asking who is standing near the desk.",
+            "partner_name": "Emma",
+            "partner_avatar": "E",
+            "partner_role": "New classmate",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "あの方はどなたですか。",
+                    "kana": "あのかたはどなたですか。",
+                    "romaji": "anokatahadonatadesuka。",
+                    "translation": "Who is that person over there? (polite)"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Emma that they are Professor Smith:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "あの方はスミス先生です。",
+                    "kana": "あのかたはすみすせんせいです。",
+                    "romaji": "anokatahasumisusenseidesu。",
+                    "translation": "That person is Professor Smith.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_nat",
+                    "feedback": "Matches Emma's polite register with あの方.",
+                    "branch_label": "Polite"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "スミス先生です。",
+                    "kana": "すみすせんせいです。",
+                    "romaji": "sumisusenseidesu。",
+                    "translation": "It's Professor Smith.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_short",
+                    "feedback": "Omitting the repeated topic sounds very natural in texting.",
+                    "branch_label": "Concise"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "あの方をスミス先生です。",
+                    "kana": "あのかたをすみすせんせいです。",
+                    "romaji": "anokataosumisusenseidesu。",
+                    "translation": "That person [wrong particle] is Professor Smith.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use topic particle は, not を, before a noun + です."
+                  }
+                ]
+              },
+              "t2_nat": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "スミス先生は日本人ですか。",
+                    "kana": "すみすせんせいはにほんじんですか。",
+                    "romaji": "sumisusenseihanihonjindesuka。",
+                    "translation": "Is Professor Smith Japanese?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reply that Professor Smith is American:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、アメリカ人です。",
+                    "kana": "いいえ、あめりかじんです。",
+                    "romaji": "iie、amerikajindesu。",
+                    "translation": "No, he/she is American.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean correction without repeating the whole sentence.",
+                    "branch_label": "Short reply"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、日本人ではありません。アメリカ人です。",
+                    "kana": "いいえ、にほんじんではありません。あめりかじんです。",
+                    "romaji": "iie、nihonjindehaarimasen。amerikajindesu。",
+                    "translation": "No, not Japanese. American.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Explicitly denies 日本人 before stating アメリカ人.",
+                    "branch_label": "Full contrast"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、アメリカ人です。",
+                    "kana": "はい、あめりかじんです。",
+                    "romaji": "hai、amerikajindesu。",
+                    "translation": "Yes, American.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Emma asked if Smith is Japanese — start with いいえ since that's false."
+                  }
+                ]
+              },
+              "t2_short": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。どれがスミス先生の辞書ですか。",
+                    "kana": "ああ、そうですか。どれがすみすせんせいのじしょですか。",
+                    "romaji": "aa、soudesuka。doregasumisusenseinojishodesuka。",
+                    "translation": "Oh, I see. Wait — which dictionary is Smith's?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Point to the dictionary far from both of you:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "あれが辞書です。",
+                    "kana": "あれがじしょです。",
+                    "romaji": "aregajishodesu。",
+                    "translation": "That one over there is the dictionary.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Answers どれが cleanly using distant pronoun あれ.",
+                    "branch_label": "Focus が"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あの辞書です。",
+                    "kana": "あのじしょです。",
+                    "romaji": "anojishodesu。",
+                    "translation": "That dictionary over there.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Concise reply using prenominal あの before 辞書.",
+                    "branch_label": "Determiner あの"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "この辞書です。",
+                    "kana": "このじしょです。",
+                    "romaji": "konojishodesu。",
+                    "translation": "This dictionary (right here by me).",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "The dictionary is far from both of you, so use あれ or あの."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。",
+                    "kana": "ああ、そうですか。",
+                    "romaji": "aa、soudesuka。",
+                    "translation": "Oh, is that so?"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Great work mixing polite titles, denials, and deixis!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい、そうですね。どうぞよろしくお願いします。",
+                    "kana": "はい、そうですね。どうぞよろしくおねがいします。",
+                    "romaji": "hai、soudesune。douzoyoroshikuonegaishimasu。",
+                    "translation": "Yes, indeed. Pleased to meet you."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You finished all identity & demonstrative patterns in Batch 01!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Emma messages you across the hall asking who is standing near the desk.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-015",
-            "VOCAB-N5-032",
-            "VOCAB-N5-035"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-012-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L5-03",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Greet back, acknowledge with ああ、そうですか, and introduce yourself as Smith, an American student:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 1/5 — First Meeting (Turn 1)",
-            "partner_name": "田中",
-            "partner_speech_surface": "はじめまして。わたしはたなかです。せんせいです。",
-            "partner_speech_kanji": "はじめまして。私は田中です。先生です。",
-            "partner_translation": "Nice to meet you. I am Tanaka. I am a teacher.",
-            "user_role_prompt": "Greet back, acknowledge with ああ、そうですか, and introduce yourself as Smith, an American student:"
-          },
-          "target_sentence_ja": "ああ、そうですか。はじめまして。私はスミスです。アメリカ人です。",
-          "target_sentence_kana": "ああ、そうですか。はじめまして。わたしはすみすです。あめりかじんです。",
-          "target_sentence_romaji": "Aa, sou desu ka. Hajimemashite. Watashi wa Sumisu desu. Amerikajin desu.",
-          "target_sentence_en": "Oh, is that so? Nice to meet you. I am Smith. I am American.",
-          "correct_answer": "ああ、そうですか。はじめまして。私はスミスです。アメリカ人です。",
-          "options": [
-            "いいえ、田中ではありません。",
-            "私は先生ではありません。",
-            "ああ、そうですか。はじめまして。私はスミスです。アメリカ人です。",
-            "どれが先生ですか。"
-          ],
-          "distractor_notes": {
-            "いいえ、田中ではありません。": "Rude & irrelevant.",
-            "どれが先生ですか。": "Wrong context.",
-            "私は先生ではありません。": "Doesn't introduce your name."
-          },
-          "grammar_explanation": "React with ああ、そうですか, then はじめまして and your intro.",
-          "default_diagnostic": "React with ああ、そうですか, then はじめまして and your intro.",
-          "hint": "React with ああ、そうですか, then はじめまして and your intro.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-005",
-            "VOCAB-N5-001",
-            "VOCAB-N5-012",
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-001-V1",
-            "KANJI-N5-007-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L5-04",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Confirm and close the introduction politely:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 1/5 — First Meeting (Turn 2)",
-            "partner_name": "田中",
-            "partner_speech_surface": "すみすさんはがくせいですね。",
-            "partner_speech_kanji": "スミスさんは学生ですね。",
-            "partner_translation": "You are a student, aren't you, Mr. Smith?",
-            "user_role_prompt": "Confirm and close the introduction politely:"
-          },
-          "target_sentence_ja": "はい、そうです。どうぞよろしくお願いします。",
-          "target_sentence_kana": "はい、そうです。どうぞよろしくおねがいします。",
-          "target_sentence_romaji": "Hai, sou desu. Douzo yoroshiku onegaishimasu.",
-          "target_sentence_en": "Yes, that is right. Pleased to meet you.",
-          "correct_answer": "はい、そうです。どうぞよろしくお願いします。",
-          "options": [
-            "いいえ、そうです。",
-            "あの方はどなたですか。",
-            "はい、そうです。どうぞよろしくお願いします。",
-            "これは本です。"
-          ],
-          "distractor_notes": {
-            "いいえ、そうです。": "Polarity clash.",
-            "あの方はどなたですか。": "Sudden unrelated question.",
-            "これは本です。": "Random statement."
-          },
-          "grammar_explanation": "Confirm with はい、そうです。 and close with どうぞよろしくお願いします。",
-          "default_diagnostic": "Confirm with はい、そうです。 and close with どうぞよろしくお願いします。",
-          "hint": "Confirm with はい、そうです。 and close with どうぞよろしくお願いします。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-013",
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L5-05",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Deny politely and correct her:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 2/5 — Nationality Mix-Up (Turn 1)",
-            "partner_name": "ユキ",
-            "partner_speech_surface": "すみすさんはにほんじんですか。",
-            "partner_speech_kanji": "スミスさんは日本人ですか。",
-            "partner_translation": "Are you Japanese, Mr. Smith?",
-            "user_role_prompt": "Deny politely and correct her:"
-          },
-          "target_sentence_ja": "いいえ、そうではありません。私はアメリカ人です。",
-          "target_sentence_kana": "いいえ、そうではありません。わたしはあめりかじんです。",
-          "target_sentence_romaji": "Iie, sou dewa arimasen. Watashi wa amerikajin desu.",
-          "target_sentence_en": "No, that is not right. I am American.",
-          "correct_answer": "いいえ、そうではありません。私はアメリカ人です。",
-          "options": [
-            "いいえ、アメリカ人ではありません。",
-            "いいえ、そうではありません。私はアメリカ人です。",
-            "私は先生です。",
-            "はい、そうです。"
-          ],
-          "distractor_notes": {
-            "はい、そうです。": "Agrees incorrectly.",
-            "いいえ、アメリカ人ではありません。": "Denies being American.",
-            "私は先生です。": "Doesn't answer about nationality."
-          },
-          "grammar_explanation": "Use いいえ、そうではありません。 + 私はアメリカ人です。",
-          "default_diagnostic": "Use いいえ、そうではありません。 + 私はアメリカ人です。",
-          "hint": "Use いいえ、そうではありません。 + 私はアメリカ人です。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-005",
-            "VOCAB-N5-001",
-            "VOCAB-N5-014",
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-001-V1",
-            "KANJI-N5-007-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L5-06",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Respond naturally with aizuchi and a polite softener:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 2/5 — Nationality Mix-Up (Turn 2)",
-            "partner_name": "ユキ",
-            "partner_speech_surface": "ああ、そうですか。わたしはにほんじんです。",
-            "partner_speech_kanji": "ああ、そうですか。私は日本人です。",
-            "partner_translation": "Oh, is that so? I am Japanese.",
-            "user_role_prompt": "Respond naturally with aizuchi and a polite softener:"
-          },
-          "target_sentence_ja": "ああ、そうですか。ユキさんは学生ですね。",
-          "target_sentence_kana": "ああ、そうですか。ゆきさんはがくせいですね。",
-          "target_sentence_romaji": "Aa, sou desu ka. Yuki-san wa gakusei desu ne.",
-          "target_sentence_en": "Oh, is that so? You are a student, aren't you, Yuki?",
-          "correct_answer": "ああ、そうですか。ユキさんは学生ですね。",
-          "options": [
-            "いいえ、日本人ではありません。",
-            "どれがユキさんですか。",
-            "ああ、そうですか。ユキさんは学生ですね。",
-            "この辞書です。"
-          ],
-          "distractor_notes": {
-            "いいえ、日本人ではありません。": "Contradicts Yuki.",
-            "どれがユキさんですか。": "Uses どれ for a person.",
-            "この辞書です。": "Unrelated."
-          },
-          "grammar_explanation": "Acknowledge with ああ、そうですか。 then use ね.",
-          "default_diagnostic": "Acknowledge with ああ、そうですか。 then use ね.",
-          "hint": "Acknowledge with ああ、そうですか。 then use ね.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-002",
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-002-V1",
-            "KANJI-N5-003-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L5-07",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Reply from across the desk (it's a book):",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 3/5 — Desk Belongings (Turn 1)",
-            "partner_name": "ケン",
-            "partner_speech_surface": "これはじしょですか。",
-            "partner_speech_kanji": "これは辞書ですか。",
-            "partner_translation": "Is this a dictionary?",
-            "user_role_prompt": "Reply from across the desk (it's a book):"
-          },
-          "target_sentence_ja": "いいえ、それは辞書ではありません。本です。",
-          "target_sentence_kana": "いいえ、それはじしょではありません。ほんです。",
-          "target_sentence_romaji": "Iie, sore wa jisho dewa arimasen. Hon desu.",
-          "target_sentence_en": "No, that is not a dictionary. It is a book.",
-          "correct_answer": "いいえ、それは辞書ではありません。本です。",
-          "options": [
-            "いいえ、それは辞書ではありません。本です。",
-            "あれは時計です。",
-            "いいえ、これは辞書ではありません。",
-            "はい、本です。"
-          ],
-          "distractor_notes": {
-            "いいえ、これは辞書ではありません。": "Keep それ for Ken's item.",
-            "はい、本です。": "Polarity clash.",
-            "あれは時計です。": "Wrong distance & item."
-          },
-          "grammar_explanation": "Shift Ken's これ to それ.",
-          "default_diagnostic": "Shift Ken's これ to それ.",
-          "hint": "Shift Ken's これ to それ.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-014",
-            "VOCAB-N5-031",
-            "VOCAB-N5-022",
-            "VOCAB-N5-025"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-006-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L5-08",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Point to the pen right in front of you:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 3/5 — Desk Belongings (Turn 2)",
-            "partner_name": "ケン",
-            "partner_speech_surface": "どれがぺんですか。",
-            "partner_speech_kanji": "どれがペンですか。",
-            "partner_translation": "Which one is the pen?",
-            "user_role_prompt": "Point to the pen right in front of you:"
-          },
-          "target_sentence_ja": "これです。",
-          "target_sentence_kana": "これです。",
-          "target_sentence_romaji": "Kore desu.",
-          "target_sentence_en": "It is this one.",
-          "correct_answer": "これです。",
-          "options": [
-            "はい、ペンです。",
-            "これです。",
-            "どれです。",
-            "このペンです。いいえ。"
-          ],
-          "distractor_notes": {
-            "どれです。": "Repeats question word.",
-            "はい、ペンです。": "Doesn't say which one.",
-            "このペンです。いいえ。": "Unnatural trailing denial."
-          },
-          "grammar_explanation": "Answer どれが〜 with これです.",
-          "default_diagnostic": "Answer どれが〜 with これです.",
-          "hint": "Answer どれが〜 with これです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-021"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L5-09",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Identify the distant umbrella across the room:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 4/5 — Checking Items (Turn 1)",
-            "partner_name": "マリア",
-            "partner_speech_surface": "どのかさですか。",
-            "partner_speech_kanji": "どの傘ですか。",
-            "partner_translation": "Which umbrella is it?",
-            "user_role_prompt": "Identify the distant umbrella across the room:"
-          },
-          "target_sentence_ja": "あの傘です。",
-          "target_sentence_kana": "あのかさです。",
-          "target_sentence_romaji": "Ano kasa desu.",
-          "target_sentence_en": "It is that umbrella over there.",
-          "correct_answer": "あの傘です。",
-          "options": [
-            "あの傘です。",
-            "どの傘です。",
-            "この傘です。",
-            "あれ傘です。"
-          ],
-          "distractor_notes": {
-            "あれ傘です。": "あれ cannot precede 傘.",
-            "この傘です。": "Near speaker, not distant.",
-            "どの傘です。": "Repeats question word."
-          },
-          "grammar_explanation": "Use あの + 傘 + です.",
-          "default_diagnostic": "Use あの + 傘 + です.",
-          "hint": "Use あの + 傘 + です.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-032"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L5-10",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Confirm cheerfully about the watch you are holding:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 4/5 — Checking Items (Turn 2)",
-            "partner_name": "マリア",
-            "partner_speech_surface": "ああ、そうですか。それはとけいですか。",
-            "partner_speech_kanji": "ああ、そうですか。それは時計ですか。",
-            "partner_translation": "Oh, I see. Is that a watch?",
-            "user_role_prompt": "Confirm cheerfully about the watch you are holding:"
-          },
-          "target_sentence_ja": "はい、これは時計です。",
-          "target_sentence_kana": "はい、これはとけいです。",
-          "target_sentence_romaji": "Hai, kore wa tokei desu.",
-          "target_sentence_en": "Yes, this is a watch.",
-          "correct_answer": "はい、これは時計です。",
-          "options": [
-            "あれは辞書です。",
-            "はい、これは時計です。",
-            "いいえ、時計です。",
-            "はい、それは時計です。"
-          ],
-          "distractor_notes": {
-            "はい、それは時計です。": "Shift それ to これ.",
-            "いいえ、時計です。": "Polarity clash.",
-            "あれは辞書です。": "Off topic."
-          },
-          "grammar_explanation": "Maria's それ -> your これ.",
-          "default_diagnostic": "Maria's それ -> your これ.",
-          "hint": "Maria's それ -> your これ.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-033",
-            "VOCAB-N5-013",
-            "VOCAB-N5-021"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V1",
-            "KANJI-N5-011-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L5-11",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Answer politely that it is Mr. Tanaka, a Japanese teacher:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 5/5 — Identifying People (Turn 1)",
-            "partner_name": "アンナ",
-            "partner_speech_surface": "あのかたはどなたですか。",
-            "partner_speech_kanji": "あの方はどなたですか。",
-            "partner_translation": "Who is that person over there?",
-            "user_role_prompt": "Answer politely that it is Mr. Tanaka, a Japanese teacher:"
-          },
-          "target_sentence_ja": "あの方は田中先生です。日本人です。",
-          "target_sentence_kana": "あのかたはたなかせんせいです。にほんじんです。",
-          "target_sentence_romaji": "Ano kata wa Tanaka sensei desu. Nihonjin desu.",
-          "target_sentence_en": "That person is Professor Tanaka. He is Japanese.",
-          "correct_answer": "あの方は田中先生です。日本人です。",
-          "options": [
-            "あの方は学生です。",
-            "田中さんはスミスさんです。",
-            "あれは田中です。",
-            "あの方は田中先生です。日本人です。"
-          ],
-          "distractor_notes": {
-            "あれは田中です。": "Too blunt for a person.",
-            "あの方は学生です。": "Wrong role.",
-            "田中さんはスミスさんです。": "Nonsense."
-          },
-          "grammar_explanation": "Keep polite あの方.",
-          "default_diagnostic": "Keep polite あの方.",
-          "hint": "Keep polite あの方.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-004",
-            "VOCAB-N5-003",
-            "VOCAB-N5-011",
-            "VOCAB-N5-025",
-            "VOCAB-N5-035"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-003-V1",
-            "KANJI-N5-004-V1",
-            "KANJI-N5-005-V1",
-            "KANJI-N5-006-V1",
-            "KANJI-N5-007-V1",
-            "KANJI-N5-008-V1",
-            "KANJI-N5-009-V1",
-            "KANJI-N5-012-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L5-12",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Clarify that Smith is not a teacher, he is an American student:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 5/5 — Identifying People (Turn 2)",
-            "partner_name": "アンナ",
-            "partner_speech_surface": "ああ、そうですか。すみすさんは？",
-            "partner_speech_kanji": "ああ、そうですか。スミスさんは？",
-            "partner_translation": "Oh, I see. And Mr. Smith?",
-            "user_role_prompt": "Clarify that Smith is not a teacher, he is an American student:"
-          },
-          "target_sentence_ja": "スミスさんは先生ではありません。アメリカ人です。",
-          "target_sentence_kana": "すみすさんはせんせいではありません。あめりかじんです。",
-          "target_sentence_romaji": "Sumisu-san wa sensei dewa arimasen. Amerikajin desu.",
-          "target_sentence_en": "Mr. Smith is not a teacher. He is American.",
-          "correct_answer": "スミスさんは先生ではありません。アメリカ人です。",
-          "options": [
-            "スミスさんは先生です。",
-            "はい、アメリカ人ではありません。",
-            "どれがスミスさんですか。",
-            "スミスさんは先生ではありません。アメリカ人です。"
-          ],
-          "distractor_notes": {
-            "スミスさんは先生です。": "Wrong role.",
-            "はい、アメリカ人ではありません。": "Polarity clash.",
-            "どれがスミスさんですか。": "Uses どれ for a person."
-          },
-          "grammar_explanation": "Answer the elliptical スミスさんは？ cleanly.",
-          "default_diagnostic": "Answer the elliptical スミスさんは？ cleanly.",
-          "hint": "Answer the elliptical スミスさんは？ cleanly.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-005",
-            "VOCAB-N5-003",
-            "VOCAB-N5-012"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-003-V1",
-            "KANJI-N5-004-V1",
-            "KANJI-N5-007-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L5-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which response correctly uses aizuchi to acknowledge new info?",
-          "target_sentence_ja": "ああ、そうですか。",
-          "target_sentence_kana": "ああ、そうですか。",
-          "target_sentence_romaji": "Aa, sou desu ka.",
-          "target_sentence_en": "Oh, is that so?",
-          "correct_answer": "ああ、そうですか。",
-          "options": [
-            "このそうです。",
-            "ああ、そうですか。",
-            "いいえ、そうです。",
-            "誰がそうか。"
-          ],
-          "distractor_notes": {
-            "いいえ、そうです。": "Polarity clash.",
-            "誰がそうか。": "Ungrammatical.",
-            "このそうです。": "この requires a noun."
-          },
-          "grammar_explanation": "Natural Japanese reaction: ああ、そうですか。",
-          "default_diagnostic": "Natural Japanese reaction: ああ、そうですか。",
-          "hint": "Natural Japanese reaction: ああ、そうですか。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-015"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-05-L5-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the correct pairing of demonstrative + grammar:",
-          "target_sentence_ja": "どの本ですか。",
-          "target_sentence_kana": "どのほんですか。",
-          "target_sentence_romaji": "Dono hon desu ka.",
-          "target_sentence_en": "Which book is it?",
-          "correct_answer": "どの本ですか。",
-          "options": [
-            "どれは本ですか。",
-            "このは本ですか。",
-            "どれ本ですか。",
-            "どの本ですか。"
-          ],
-          "distractor_notes": {
-            "どれ本ですか。": "どれ cannot modify a noun.",
-            "どれは本ですか。": "どれ takes が, not は.",
-            "このは本ですか。": "この cannot precede は."
-          },
-          "grammar_explanation": "Determiners go right before nouns.",
-          "default_diagnostic": "Determiners go right before nouns.",
-          "hint": "Determiners go right before nouns.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-025"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-006-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-05-L5-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Select the sentence with correct polite register for people:",
-          "target_sentence_ja": "あの方はどなたですか。",
-          "target_sentence_kana": "あのかたはどなたですか。",
-          "target_sentence_romaji": "Ano kata wa donata desu ka.",
-          "target_sentence_en": "Who is that person over there?",
-          "correct_answer": "あの方はどなたですか。",
-          "options": [
-            "あの方はどれですか。",
-            "あの方はどなたですか。",
-            "あの傘はどなたですか。",
-            "あれは誰ですか。"
-          ],
-          "distractor_notes": {
-            "あれは誰ですか。": "Blunt/rude for people.",
-            "あの方はどれですか。": "どれ is for objects.",
-            "あの傘はどなたですか。": "Umbrellas aren't people."
-          },
-          "grammar_explanation": "Pair あの方 with どなた.",
-          "default_diagnostic": "Pair あの方 with どなた.",
-          "hint": "Pair あの方 with どなた.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-035"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-012-V1"
-          ]
+          }
         }
       ]
     }

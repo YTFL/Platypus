@@ -37,7 +37,7 @@ void main() {
 
     final japanese = catalog.firstWhere((c) => c.courseId == 'japanese');
     expect(japanese.isAvailable, isTrue);
-    expect(japanese.courseVersion, '1.0.2');
+    expect(japanese.courseVersion, '2.0.0');
     expect(japanese.totalNodes, 75);
 
     final comingSoon = catalog.where((c) => !c.isAvailable).toList();
@@ -48,7 +48,7 @@ void main() {
     expect(LanguageRegistry.adapterFor('japanese').isRtl, isFalse);
   });
 
-  test('Parses Japanese course.json v1.0.0, all 75 N5 nodes, 5,625 screens, writing pack, and 6 exams', () {
+  test('Parses Japanese course.json v2.0.0, 60 grammar nodes (4,500 screens), 15 branching Conversation Labs (75 chats), writing pack, and 6 exams', () {
     final manifestFile = File('courses/japanese/course.json');
     expect(manifestFile.existsSync(), isTrue);
 
@@ -57,7 +57,7 @@ void main() {
     final manifest = CourseManifest.fromJson(manifestJson);
 
     expect(manifest.schemaVersion, '3.0.0-hive');
-    expect(manifest.courseVersion, '1.0.2');
+    expect(manifest.courseVersion, '2.0.0');
     expect(manifest.writingScripts.map((s) => s.scriptId), ['hiragana', 'katakana', 'kanji']);
     for (final ws in manifest.writingScripts) {
       expect(File('courses/japanese/${ws.file}').existsSync(), isTrue);
@@ -84,12 +84,7 @@ void main() {
     final seenKanjiVariantIds = <String>{};
 
     for (final entry in manifest.levels.first.nodes) {
-      final expectedVer = (entry.displayOrder == 3 ||
-              entry.displayOrder == 4 ||
-              entry.displayOrder == 5)
-          ? '1.0.2'
-          : (entry.displayOrder % 5 == 0 ? '1.0.1' : '1.0.0');
-      expect(entry.contentVersion, expectedVer);
+      expect(entry.contentVersion, '2.0.0');
       final nodeFile = File('courses/japanese/${entry.file}');
       expect(nodeFile.existsSync(), isTrue, reason: 'Missing ${entry.file}');
 
@@ -118,13 +113,23 @@ void main() {
       totalVocab += node.coreVocabulary.length;
       totalKanjiVariants += node.unlockedKanjiVariants.length;
       for (final lesson in node.lessons) {
-        expect(lesson.screens, hasLength(15));
-        totalScreens += lesson.screens.length;
+        if (node.isConversationMilestoneLab) {
+          expect(lesson.isConversationChat, isTrue);
+          expect(lesson.screens, hasLength(1));
+          final chat = lesson.conversationChat!;
+          expect(chat.turns, isNotEmpty);
+          expect(chat.turns.containsKey(chat.startTurnId), isTrue);
+          expect(chat.totalEndings, greaterThanOrEqualTo(2));
+          totalScreens += lesson.screens.length;
+        } else {
+          expect(lesson.screens, hasLength(15));
+          totalScreens += lesson.screens.length;
+        }
       }
     }
 
     expect(totalLabs, 15);
-    expect(totalScreens, 5625);
+    expect(totalScreens, 4500 + 75);
     expect(totalVocab, greaterThan(280));
     expect(totalKanjiVariants, greaterThan(150));
 

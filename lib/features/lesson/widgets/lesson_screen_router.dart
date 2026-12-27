@@ -6,6 +6,7 @@ import '../../../core/languages/language_adapter.dart';
 import '../../../core/theme/platypus_theme.dart';
 import '../../../core/widgets/tactile_widgets.dart';
 import '../../../models/course_node.dart';
+import '../../../services/native_tts_service.dart';
 
 /// Dispatches rendering across all 7 Platypus curriculum screen types.
 class LessonScreenRouter extends StatelessWidget {
@@ -66,10 +67,22 @@ class LessonScreenRouter extends StatelessWidget {
           locked: locked,
           selectedOption: selectedOption,
           onOptionSelected: (option) {
-            onSpeakText(option, slow: false);
+            if (NativeTtsService.shouldSpeakForLocale(
+              option,
+              node.ttsEngineConfig.locale,
+            )) {
+              onSpeakText(option, slow: false);
+            }
             onOptionSelected(option);
           },
-          onSpeakOption: (option) => onSpeakText(option, slow: false),
+          onSpeakOption: (option) {
+            if (NativeTtsService.shouldSpeakForLocale(
+              option,
+              node.ttsEngineConfig.locale,
+            )) {
+              onSpeakText(option, slow: false);
+            }
+          },
         );
       case 'EXERCISE_CLOZE':
         return _ClozeExerciseView(
@@ -535,6 +548,10 @@ class _ChoiceExerciseViewState extends State<_ChoiceExerciseView> {
           Builder(
             builder: (context) {
               final isSelected = widget.selectedOption == option;
+              final canSpeak = NativeTtsService.shouldSpeakForLocale(
+                option,
+                widget.node.ttsEngineConfig.locale,
+              );
               return Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: TactileCard(
@@ -569,19 +586,21 @@ class _ChoiceExerciseViewState extends State<_ChoiceExerciseView> {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      IconButton(
-                        visualDensity: VisualDensity.compact,
-                        tooltip: 'Listen',
-                        icon: Icon(
-                          Icons.volume_up_rounded,
-                          size: 20,
-                          color: isSelected
-                              ? PlatypusTheme.brandTeal
-                              : PlatypusTheme.textSecondary,
+                      if (canSpeak) ...[
+                        const SizedBox(width: 8),
+                        IconButton(
+                          visualDensity: VisualDensity.compact,
+                          tooltip: 'Listen',
+                          icon: Icon(
+                            Icons.volume_up_rounded,
+                            size: 20,
+                            color: isSelected
+                                ? PlatypusTheme.brandTeal
+                                : PlatypusTheme.textSecondary,
+                          ),
+                          onPressed: () => widget.onSpeakOption(option),
                         ),
-                        onPressed: () => widget.onSpeakOption(option),
-                      ),
+                      ],
                     ],
                   ),
                 ),

@@ -143,6 +143,25 @@ void main() {
                 );
                 engine.continueAfterEvaluation(res);
                 break;
+              case 'CONVERSATION_CHAT':
+                final chat = screen.conversationChat!;
+                var turnId = chat.startTurnId;
+                var hops = 0;
+                while (hops < 20) {
+                  hops++;
+                  final turn = chat.turns[turnId];
+                  expect(turn, isNotNull, reason: 'Missing turn $turnId in ${chat.chatId}');
+                  if (turn!.isEnd) break;
+                  final correctOpts = turn.options.where((o) => o.isCorrect).toList();
+                  expect(correctOpts, isNotEmpty, reason: 'No correct opt in ${chat.chatId}.$turnId');
+                  expect(turn.options.where((o) => !o.isCorrect), isNotEmpty,
+                      reason: 'No wrong opt in ${chat.chatId}.$turnId');
+                  turnId = correctOpts.first.nextTurnId!;
+                }
+                expect(chat.turns[turnId]!.isEnd, isTrue,
+                    reason: 'Chat ${chat.chatId} did not reach end');
+                engine.advancePassive();
+                break;
               default:
                 fail('Unexpected screenType ${screen.screenType} on $courseId ${screen.screenId}');
             }

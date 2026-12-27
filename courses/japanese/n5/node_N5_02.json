@@ -20,7 +20,8 @@
   "latin_subtext_config": {
     "supports_romaji_ruby_overlay": true,
     "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
-    "default_enabled": true
+    "default_enabled": true,
+    "romanizer_file": "romanizer.json"
   },
   "prerequisites": [
     "N5-NODE-01"
@@ -2904,15 +2905,15 @@
         {
           "screen_id": "SCR-N5-02-L5-01",
           "screen_type": "SYNTAX_FORMULA",
-          "headline": "Natural Q&A Exchange",
-          "explanation": "Combine ですか, はい、そうです / いいえ、そうではありません, elliptical [Name] は？, and ね.",
-          "grammar_explanation": "Combine ですか, はい、そうです / いいえ、そうではありません, elliptical [Name] は？, and ね.",
-          "default_diagnostic": "Combine ですか, はい、そうです / いいえ、そうではありません, elliptical [Name] は？, and ね.",
-          "target_sentence_ja": "スミスさんは学生ですか。はい、そうです。",
-          "target_sentence_kana": "すみすさんはがくせいですか。はい、そうです。",
-          "target_sentence_romaji": "Sumisu-san wa gakusei desu ka. Hai, sou desu.",
-          "target_sentence_en": "Is Smith a student? Yes, that's right.",
-          "hint": "Study the structure for 'Is Smith a student? Yes, that's right.' (Sumisu-san wa gakusei desu ka. Hai, sou desu.).",
+          "headline": "Natural Q&A & Aizuchi",
+          "explanation": "Combine ですか, はい、そうです / いいえ、そうではありません, elliptical [Name] は？, softener ね, and listening reaction (aizuchi) ああ、そうですか ('Oh, is that so?').",
+          "grammar_explanation": "Combine ですか, はい、そうです / いいえ、そうではありません, elliptical [Name] は？, softener ね, and listening reaction (aizuchi) ああ、そうですか ('Oh, is that so?').",
+          "default_diagnostic": "Combine ですか, はい、そうです / いいえ、そうではありません, elliptical [Name] は？, softener ね, and listening reaction (aizuchi) ああ、そうですか ('Oh, is that so?').",
+          "target_sentence_ja": "ああ、そうですか。スミスさんは学生ですか。",
+          "target_sentence_kana": "ああ、そうですか。すみすさんはがくせいですか。",
+          "target_sentence_romaji": "Aa, sou desu ka. Sumisu-san wa gakusei desu ka.",
+          "target_sentence_en": "Oh, is that so? Are you a student, Smith?",
+          "hint": "Study the structure for 'Oh, is that so? Are you a student, Smith?' (Aa, sou desu ka. Sumisu-san wa gakusei desu ka.).",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
@@ -2920,7 +2921,6 @@
           "vocab_refs": [
             "VOCAB-N5-002",
             "VOCAB-N5-012",
-            "VOCAB-N5-013",
             "VOCAB-N5-015"
           ],
           "kanji_variant_refs": [
@@ -2953,6 +2953,12 @@
             },
             {
               "id": "p4",
+              "japanese": "ああ、そうですか",
+              "romaji": "aa, sou desu ka",
+              "english": "oh, is that so?"
+            },
+            {
+              "id": "p5",
               "japanese": "〜ですね",
               "romaji": "~desu ne",
               "english": "~, isn't it?"
@@ -3405,32 +3411,31 @@
         {
           "screen_id": "SCR-N5-02-L5-14",
           "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "What does 'はい、そうです。' literally mean?",
-          "target_sentence_ja": "はい、そうです。",
-          "target_sentence_kana": "はい、そうです。",
-          "target_sentence_romaji": "Hai, sou desu.",
-          "target_sentence_en": "Yes, that is so.",
-          "correct_answer": "Yes, that is so.",
+          "prompt": "What does the natural listening reaction (aizuchi) ああ、そうですか express?",
+          "target_sentence_ja": "ああ、そうですか。",
+          "target_sentence_kana": "ああ、そうですか。",
+          "target_sentence_romaji": "Aa, sou desu ka.",
+          "target_sentence_en": "Oh, is that so?",
+          "correct_answer": "Oh, is that so? (acknowledging new info)",
           "options": [
-            "Yes, who are you?",
-            "And how about you?",
-            "No, that is not so.",
-            "Yes, that is so."
+            "Please repeat that",
+            "Goodbye",
+            "Strong disagreement",
+            "Oh, is that so? (acknowledging new info)"
           ],
           "distractor_notes": {
-            "No, that is not so.": "Opposite.",
-            "Yes, who are you?": "Not a question.",
-            "And how about you?": "That is 〜さんは？."
+            "Strong disagreement": "Use いいえ、そうではありません.",
+            "Please repeat that": "That is not what そうですか means.",
+            "Goodbye": "Not a farewell."
           },
-          "grammar_explanation": "そう = so / that way.",
-          "default_diagnostic": "そう = so / that way.",
-          "hint": "そう = so / that way.",
+          "grammar_explanation": "Use ああ、そうですか with falling intonation to acknowledge news.",
+          "default_diagnostic": "Use ああ、そうですか with falling intonation to acknowledge news.",
+          "hint": "Use ああ、そうですか with falling intonation to acknowledge news.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [
-            "VOCAB-N5-013",
             "VOCAB-N5-015"
           ],
           "kanji_variant_refs": []

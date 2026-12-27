@@ -16,6 +16,7 @@ import 'package:platypus/models/user_progress.dart';
 import 'package:platypus/models/writing_stroke.dart';
 import 'package:platypus/providers/app_providers.dart';
 import 'package:platypus/services/course_pack_service.dart';
+import 'package:platypus/services/native_tts_service.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -135,7 +136,7 @@ void main() {
     expect(tapEval.accepted, isFalse);
   });
 
-  test('WritingExerciseGenerator builds 15 varied exercises with recognition-only scoring', () {
+  test('WritingExerciseGenerator builds 15 writing-first exercises (1 intro, 5 recognition, 9 writing)', () {
     final decoded = jsonDecode(
       File('courses/japanese/writing_hiragana.json').readAsStringSync(),
     ) as Map<String, dynamic>;
@@ -161,16 +162,26 @@ void main() {
         .where((e) => e.kind == WritingExerciseKind.multipleChoice)
         .toList();
 
-    expect(traceItems, hasLength(1));
-    expect(recallItems, hasLength(1));
-    expect(matchItems, hasLength(2));
-    expect(mcItems, hasLength(10));
+    expect(traceItems, hasLength(4));
+    expect(recallItems, hasLength(5));
+    expect(traceItems.length + recallItems.length, 9);
+    expect(matchItems, hasLength(1));
+    expect(mcItems, hasLength(4));
 
     // Writing neatness must NEVER count toward recognition accuracy.
     expect(lesson.first.countsTowardRecognition, isFalse);
-    expect(traceItems.single.countsTowardRecognition, isFalse);
-    expect(recallItems.single.countsTowardRecognition, isFalse);
-    expect(lesson.where((e) => e.countsTowardRecognition), hasLength(12));
+    for (final w in [...traceItems, ...recallItems]) {
+      expect(w.countsTowardRecognition, isFalse);
+    }
+    expect(lesson.where((e) => e.countsTowardRecognition), hasLength(5));
+
+    // Verify TTS guard blocks English words & single Latin letters on non-Latin locales.
+    expect(NativeTtsService.shouldSpeakForLocale('あ', 'ja-JP'), isTrue);
+    expect(NativeTtsService.shouldSpeakForLocale('あさ', 'ja-JP'), isTrue);
+    expect(NativeTtsService.shouldSpeakForLocale('a', 'ja-JP'), isFalse);
+    expect(NativeTtsService.shouldSpeakForLocale('father', 'ja-JP'), isFalse);
+    expect(NativeTtsService.shouldSpeakForLocale('Like "a" in "father"', 'ja-JP'), isFalse);
+    expect(NativeTtsService.shouldSpeakForLocale('hola', 'es-ES'), isTrue);
 
     // Verify dynamic progress reflects recognition accuracy, not flat 100%.
     const highAcc = WritingProgress(

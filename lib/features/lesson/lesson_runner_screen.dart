@@ -9,6 +9,7 @@ import '../../models/course_node.dart';
 import '../../providers/app_providers.dart';
 import '../../services/fsrs_service.dart';
 import '../../services/native_tts_service.dart';
+import 'chat_conversation_screen.dart';
 import 'lesson_evaluator.dart';
 import 'widgets/lesson_screen_router.dart';
 
@@ -220,6 +221,14 @@ class _LessonRunnerScreenState extends ConsumerState<LessonRunnerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.lesson.isConversationChat) {
+      return ChatConversationScreen(
+        node: widget.node,
+        lesson: widget.lesson,
+        isFsrsReview: widget.isFsrsReview,
+        onGateTestCompleted: widget.onGateTestCompleted,
+      );
+    }
     final state = ref.watch(platypusProvider);
     final adapter = state.activeAdapter;
     if (adapter == null) {

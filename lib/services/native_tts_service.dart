@@ -74,6 +74,22 @@ class NativeTtsService {
     }
   }
 
+  static final RegExp _nonAsciiScript = RegExp(r'[^\x00-\x7F]');
+  static final RegExp _latinLocale = RegExp(
+    r'^(en|es|de|fr|it|pt|nl|eo|pl|tr|sv|no|da|fi|id|ms)\b',
+    caseSensitive: false,
+  );
+
+  /// Returns true when [text] contains script appropriate for [locale].
+  /// For non-Latin courses (Japanese, Korean, Chinese, Hindi, Arabic, etc.),
+  /// pure ASCII / English words, letters, and romaji are never spoken via TTS.
+  static bool shouldSpeakForLocale(String text, String locale) {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return false;
+    if (_latinLocale.hasMatch(locale)) return true;
+    return _nonAsciiScript.hasMatch(trimmed);
+  }
+
   Future<TtsVoiceStatus> speak(
     String text, {
     required String locale,
@@ -82,7 +98,7 @@ class NativeTtsService {
   }) async {
     if (!_isAndroid) return TtsVoiceStatus.unsupported;
     ensureListening();
-    if (text.trim().isEmpty) return TtsVoiceStatus.available;
+    if (!shouldSpeakForLocale(text, locale)) return TtsVoiceStatus.available;
     try {
       final res = await _channel.invokeMethod<String>('speak', {
         'text': text,

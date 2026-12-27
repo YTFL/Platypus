@@ -20,18 +20,16 @@
   "latin_subtext_config": {
     "supports_romaji_ruby_overlay": true,
     "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
-    "default_enabled": true
+    "default_enabled": true,
+    "romanizer_file": "romanizer.json"
   },
   "prerequisites": [
-    "N5-NODE-21",
-    "N5-NODE-22",
-    "N5-NODE-23",
     "N5-NODE-24"
   ],
   "pacing": {
-    "pedagogical_focus": "Milestone Lab synthesizing Nodes 21–24 (0 new words): commuting routes, walking vs transit, meeting friends/family, and airport directions.",
+    "pedagogical_focus": "5 branching chats synthesizing Nodes 01-24: motion vectors へ/に, transit で, 歩いて, accompaniment と, and から〜まで.",
     "estimated_completion_minutes": 20,
-    "base_xp_reward": 180,
+    "base_xp_reward": 200,
     "mastery_threshold_reps": 15,
     "review_intervals_hours": [
       4,
@@ -43,10 +41,10 @@
   },
   "grammar_summary": {
     "rule_id": "GR-N5-25",
-    "name": "Batch 05 Integration Lab (へ・に・で・と・から・まで)",
-    "syntax_pattern": "[Start] から [End] まで [Person と] [Vehicle で / 歩いて] [Motion Verb]",
-    "explanation": "Zero new words or kanji. This lab weaves together motion vectors (へ・に), transit (〜で vs zero-particle 歩いて), accompaniment (と vs 一人で vs 会います+に), and route bounds (から〜まで + どのくらいかかりますか).",
-    "particle_mechanics": "Keep every exception razor sharp: 歩いて drops で; 一人で drops と; 会います takes に (never を); duration takes no に before かかります."
+    "name": "Conversation Lab: Commuting & Getting Around",
+    "syntax_pattern": "[Vehicle] で / 歩いて [Dest] へ/に [行きます/来ます/帰ります] / [A] から [B] まで",
+    "explanation": "Zero new vocabulary or kanji. 5 branching chats strictly limited to Nodes 01-24.",
+    "particle_mechanics": "Contrasts transit で (omitted with 歩いて), companion と (一人で for alone), and に会います."
   },
   "core_vocabulary": [],
   "unlocked_kanji_variants": [],
@@ -62,3692 +60,1015 @@
     {
       "lesson_id": "LES-N5-25-L1",
       "lesson_number": 1,
-      "title": "Warm-Up Synthesis: Motion & Routes",
-      "modality": "INTRO_RAW_SYNTAX",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "How Do You Get to School?",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-25-L1-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Complete Route Formula (Nodes 21–24)",
-          "explanation": "Combine origin, terminus, companion, transport, and motion verb accurately.",
-          "grammar_explanation": "Combine origin, terminus, companion, transport, and motion verb accurately.",
-          "default_diagnostic": "Combine origin, terminus, companion, transport, and motion verb accurately.",
-          "target_sentence_ja": "家族と家から空港までバスで行きます。",
-          "target_sentence_kana": "かぞくといえからくうこうまでばすでいきます。",
-          "target_sentence_romaji": "kazoku to ie kara kuukou made basu de ikimasu.",
-          "target_sentence_en": "I go from home to the airport by bus with my family.",
-          "hint": "Study the structure for 'I go from home to the airport by bus with my family.' (kazoku to ie kara kuukou made basu de ikimasu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-233",
-            "VOCAB-N5-202",
-            "VOCAB-N5-221",
-            "VOCAB-N5-204",
-            "VOCAB-N5-212",
-            "VOCAB-N5-231",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-057-V1",
-            "KANJI-N5-064-V1",
-            "KANJI-N5-065-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L1-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match key items for Conversation Lab: Commuting & Getting Around:",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "家へ帰ります",
-              "romaji": "ie e kaerimasu",
-              "english": "return home"
-            },
-            {
-              "id": "p2",
-              "japanese": "歩いて行きます",
-              "romaji": "aruite ikimasu",
-              "english": "go on foot (no で)"
-            },
-            {
-              "id": "p3",
-              "japanese": "友達に会います",
-              "romaji": "tomodachi ni aimasu",
-              "english": "meet a friend (takes に)"
-            },
-            {
-              "id": "p4",
-              "japanese": "一人で来ます",
-              "romaji": "hitori de kimasu",
-              "english": "come alone"
-            },
-            {
-              "id": "p5",
-              "japanese": "どのくらいかかりますか",
-              "romaji": "donokurai kakarimasu ka",
-              "english": "How long does it take?"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "How Do You Get to School?",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-25-01",
+            "topic": "How Do You Get to School?",
+            "scenario": "Maria asks how you commute to university.",
+            "partner_name": "Maria",
+            "partner_avatar": "M",
+            "partner_role": "Classmate",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "何で大学へ行きますか。",
+                    "kana": "なんでだいがくへいきますか。",
+                    "romaji": "nandedaigakuheikimasuka。",
+                    "translation": "How do you go to the university?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Maria you go by train (or walk):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "電車で行きます。",
+                    "kana": "でんしゃでいきます。",
+                    "romaji": "denshadeikimasu。",
+                    "translation": "I go by train.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_train",
+                    "feedback": "Vehicles take means particle で before 行きます.",
+                    "branch_label": "By train"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "歩いて行きます。",
+                    "kana": "あるいていきます。",
+                    "romaji": "aruiteikimasu。",
+                    "translation": "I walk (go on foot).",
+                    "quality": "correct",
+                    "next_turn_id": "t2_walk",
+                    "feedback": "Nice exception! 歩いて NEVER takes で.",
+                    "branch_label": "On foot"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "歩いてで行きます。",
+                    "kana": "あるいてでいきます。",
+                    "romaji": "aruitedeikimasu。",
+                    "translation": "Double で error.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "歩いて already expresses the means — never add で after 歩いて."
+                  }
+                ]
+              },
+              "t2_train": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "家から駅までどのくらいですか。",
+                    "kana": "いえからえきまでどのくらいですか。",
+                    "romaji": "iekaraekimadedonokuraidesuka。",
+                    "translation": "How far/long is it from home to the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer that it's 10 minutes on foot from home to the station:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "家から駅まで歩いて十分です。",
+                    "kana": "いえからえきまであるいてじゅうぶんです。",
+                    "romaji": "iekaraekimadearuitejuubundesu。",
+                    "translation": "It's 10 minutes on foot from home to the station.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Exact use of から (origin), まで (terminus), and 歩いて.",
+                    "branch_label": "Origin から〜まで"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "歩いて十分です。",
+                    "kana": "あるいてじゅうぶんです。",
+                    "romaji": "aruitejuubundesu。",
+                    "translation": "Ten minutes on foot.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean, natural commuting reply.",
+                    "branch_label": "Concise"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "家まで駅から十分です。",
+                    "kana": "いえまでえきからじゅうぶんです。",
+                    "romaji": "iemadeekikarajuubundesu。",
+                    "translation": "Swapped origin and terminus.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 家から (from home) and 駅まで (to the station)."
+                  }
+                ]
+              },
+              "t2_walk": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！家から大学まで近いですか。",
+                    "kana": "いいですね！いえからだいがくまでちかいですか。",
+                    "romaji": "iidesune！iekaradaigakumadechikaidesuka。",
+                    "translation": "Nice! Is university close from home?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Yes — you come with your older brother too:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、兄と来ます。",
+                    "kana": "はい、あにときます。",
+                    "romaji": "hai、anitokimasu。",
+                    "translation": "Yes, I come with my older brother.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "と marks the companion you travel with.",
+                    "branch_label": "Accompaniment と"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、母と歩いて来ます。",
+                    "kana": "はい、ははとあるいてきます。",
+                    "romaji": "hai、hahatoaruitekimasu。",
+                    "translation": "Yes, I walk here with my mother.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Combines companion と and 歩いて cleanly.",
+                    "branch_label": "With mom"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、兄に歩きます。",
+                    "kana": "はい、あににあるきます。",
+                    "romaji": "hai、aniniarukimasu。",
+                    "translation": "Uses に instead of と.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Travel companions always take と, not に."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。私も電車で行きます。",
+                    "kana": "ああ、そうですか。わたしもでんしゃでいきます。",
+                    "romaji": "aa、soudesuka。watashimodenshadeikimasu。",
+                    "translation": "Oh, I see. I go by train too."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You handled transit で, the 歩いて exception, and から〜まで!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Clear commuting conversation!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-235",
-            "VOCAB-N5-201",
-            "VOCAB-N5-203",
-            "VOCAB-N5-226",
-            "VOCAB-N5-202",
-            "VOCAB-N5-215",
-            "VOCAB-N5-204"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-055-V1",
-            "KANJI-N5-056-V1",
-            "KANJI-N5-057-V1",
-            "KANJI-N5-059-V1",
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L1-03",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the error-free commute sentence.",
-          "target_sentence_ja": "家から駅まで歩いて行きます。",
-          "target_sentence_kana": "いえからえきまであるいていきます。",
-          "target_sentence_romaji": "ie kara eki made aruite ikimasu.",
-          "target_sentence_en": "I walk from home to the station.",
-          "correct_answer": "家から駅まで歩いて行きます。",
-          "options": [
-            "家まで駅へ歩いて行きます。",
-            "家から駅まで歩いてで行きます。",
-            "家から駅まで歩いて行きます。"
-          ],
-          "distractor_notes": {
-            "家から駅まで歩いてで行きます。": "Extra で after 歩いて.",
-            "家まで駅へ歩いて行きます。": "Wrong bounds."
-          },
-          "grammar_explanation": "歩いて never takes で!",
-          "default_diagnostic": "歩いて never takes で!",
-          "hint": "歩いて never takes で!",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-215",
-            "VOCAB-N5-202",
-            "VOCAB-N5-204",
-            "VOCAB-N5-231",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-057-V1",
-            "KANJI-N5-059-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L1-04",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which particle pairs with 会います (meet)?",
-          "target_sentence_ja": "駅で兄に会います。",
-          "target_sentence_kana": "えきであににあいます。",
-          "target_sentence_romaji": "eki de ani ni aimasu.",
-          "target_sentence_en": "I meet my older brother at the station.",
-          "correct_answer": "に",
-          "options": [
-            "と",
-            "を",
-            "に"
-          ],
-          "distractor_notes": {
-            "を": "会います NEVER takes を.",
-            "と": "Standard N5 target marker is に."
-          },
-          "grammar_explanation": "Place で + person に + 会います.",
-          "default_diagnostic": "Place で + person に + 会います.",
-          "hint": "Place で + person に + 会います.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-226",
-            "VOCAB-N5-224"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-062-V1",
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L1-05",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Translate: '家族と空港からホテルまでタクシーで行きます。'",
-          "target_sentence_ja": "家族と空港からホテルまでタクシーで行きます。",
-          "target_sentence_kana": "かぞくとくうこうからほてるまでたくしーでいきます。",
-          "target_sentence_romaji": "kazoku to kuukou kara hoteru made takushii de ikimasu.",
-          "target_sentence_en": "I go with my family from the airport to the hotel by taxi.",
-          "correct_answer": "I go with my family from the airport to the hotel by taxi.",
-          "options": [
-            "I go alone by bus.",
-            "I go with my family from the airport to the hotel by taxi.",
-            "I meet my family at the airport."
-          ],
-          "distractor_notes": {
-            "I meet my family at the airport.": "行きます = go.",
-            "I go alone by bus.": "家族と = with family, タクシー = taxi."
-          },
-          "grammar_explanation": "Check every role: と, から, まで, で.",
-          "default_diagnostic": "Check every role: と, から, まで, で.",
-          "hint": "Check every role: と, から, まで, で.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-213",
-            "VOCAB-N5-233",
-            "VOCAB-N5-202",
-            "VOCAB-N5-221",
-            "VOCAB-N5-234",
-            "VOCAB-N5-231",
-            "VOCAB-N5-232",
-            "VOCAB-N5-204"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-057-V1",
-            "KANJI-N5-064-V1",
-            "KANJI-N5-065-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L1-06",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which sentence correctly says 'I am not going anywhere'?",
-          "target_sentence_ja": "どこへも行きません。",
-          "target_sentence_kana": "どこへもいきません。",
-          "target_sentence_romaji": "doko e mo ikimasen.",
-          "target_sentence_en": "I am not going anywhere.",
-          "correct_answer": "どこへも行きません。",
-          "options": [
-            "何も行きません。",
-            "どこへも行きません。",
-            "どこへ行きます。"
-          ],
-          "distractor_notes": {
-            "どこへ行きます。": "Affirmative.",
-            "何も行きません。": "Use どこ for places."
-          },
-          "grammar_explanation": "どこへも + 行きません.",
-          "default_diagnostic": "どこへも + 行きません.",
-          "hint": "どこへも + 行きません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L1-07",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the natural question for travel duration.",
-          "target_sentence_ja": "ホテルから空港までどのくらいかかりますか。",
-          "target_sentence_kana": "ほてるからくうこうまでどのくらいかかりますか。",
-          "target_sentence_romaji": "hoteru kara kuukou made donokurai kakarimasu ka.",
-          "target_sentence_en": "How long does it take from the hotel to the airport?",
-          "correct_answer": "ホテルから空港までどのくらいかかりますか。",
-          "options": [
-            "ホテルから空港まで何で行きますか。",
-            "ホテルから空港までどのくらいかかりますか。",
-            "ホテルから空港まで誰と行きますか。"
-          ],
-          "distractor_notes": {
-            "ホテルから空港まで何で行きますか。": "Asks transport, not time.",
-            "ホテルから空港まで誰と行きますか。": "Asks companion."
-          },
-          "grammar_explanation": "どのくらいかかりますか = how long?",
-          "default_diagnostic": "どのくらいかかりますか = how long?",
-          "hint": "どのくらいかかりますか = how long?",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Maria asks how you commute to university.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-235",
-            "VOCAB-N5-233",
-            "VOCAB-N5-234",
-            "VOCAB-N5-231",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-064-V1",
-            "KANJI-N5-065-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L1-08",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Translate: '父と母は国へ帰ります。'",
-          "target_sentence_ja": "父と母は国へ帰ります。",
-          "target_sentence_kana": "ちちとはははくにへかえります。",
-          "target_sentence_romaji": "chichi to haha wa kuni e kaerimasu.",
-          "target_sentence_en": "My father and mother return to our home country.",
-          "correct_answer": "My father and mother return to our home country.",
-          "options": [
-            "My parents live here.",
-            "My father and mother return to our home country.",
-            "My brother and sister come to Japan."
-          ],
-          "distractor_notes": {
-            "My brother and sister come to Japan.": "父/母 = parents.",
-            "My parents live here.": "帰ります = return."
-          },
-          "grammar_explanation": "国へ帰ります = return to home country.",
-          "default_diagnostic": "国へ帰ります = return to home country.",
-          "hint": "国へ帰ります = return to home country.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-203",
-            "VOCAB-N5-205",
-            "VOCAB-N5-222",
-            "VOCAB-N5-223"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-056-V1",
-            "KANJI-N5-058-V1",
-            "KANJI-N5-060-V1",
-            "KANJI-N5-061-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L1-09",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose 'I go to school by bicycle.'",
-          "target_sentence_ja": "自転車で学校へ行きます。",
-          "target_sentence_kana": "じてんしゃでがっこうへいきます。",
-          "target_sentence_romaji": "jitensha de gakkou e ikimasu.",
-          "target_sentence_en": "I go to school by bicycle.",
-          "correct_answer": "自転車で学校へ行きます。",
-          "options": [
-            "自転車に学校へ行きます。",
-            "電車で学校へ行きます。",
-            "自転車で学校へ行きます。"
-          ],
-          "distractor_notes": {
-            "自転車に学校へ行きます。": "Vehicle takes で.",
-            "電車で学校へ行きます。": "電車 is train."
-          },
-          "grammar_explanation": "自転車で = by bicycle.",
-          "default_diagnostic": "自転車で = by bicycle.",
-          "hint": "自転車で = by bicycle.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-214",
-            "VOCAB-N5-201",
-            "VOCAB-N5-202"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-014-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L1-10",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "What does '一人で京都へ行きます。' mean?",
-          "target_sentence_ja": "一人で京都へ行きます。",
-          "target_sentence_kana": "ひとりできょうとへいきます。",
-          "target_sentence_romaji": "hitori de kyouto e ikimasu.",
-          "target_sentence_en": "I am going to Kyoto alone.",
-          "correct_answer": "I am going to Kyoto alone.",
-          "options": [
-            "I am going to Kyoto alone.",
-            "I am going to Kyoto with a friend.",
-            "I am coming from Kyoto."
-          ],
-          "distractor_notes": {
-            "I am going to Kyoto with a friend.": "一人で = alone.",
-            "I am coming from Kyoto.": "へ = to."
-          },
-          "grammar_explanation": "一人で takes no と.",
-          "default_diagnostic": "一人で takes no と.",
-          "hint": "一人で takes no と.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-202"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L1-11",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the right verb for returning home.",
-          "target_sentence_ja": "電車で家へ帰ります。",
-          "target_sentence_kana": "でんしゃでいえへかえります。",
-          "target_sentence_romaji": "densha de ie e kaerimasu.",
-          "target_sentence_en": "I return home by train.",
-          "correct_answer": "帰ります",
-          "options": [
-            "来ます",
-            "帰ります",
-            "会います"
-          ],
-          "distractor_notes": {
-            "来ます": "Come toward speaker.",
-            "会います": "Meet."
-          },
-          "grammar_explanation": "家 + 帰ります.",
-          "default_diagnostic": "家 + 帰ります.",
-          "hint": "家 + 帰ります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-203",
-            "VOCAB-N5-211",
-            "VOCAB-N5-204"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-056-V1",
-            "KANJI-N5-057-V1",
-            "KANJI-N5-014-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L1-12",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which sentence accurately contrasts motion and action?",
-          "target_sentence_ja": "駅へ行きます。駅で姉に会います。",
-          "target_sentence_kana": "えきへいきます。えきであねにあいます。",
-          "target_sentence_romaji": "eki e ikimasu. eki de ane ni aimasu.",
-          "target_sentence_en": "I go to the station. I meet my older sister at the station.",
-          "correct_answer": "駅へ行きます。駅で姉に会います。",
-          "options": [
-            "駅で行きます。駅に姉を会います。",
-            "駅へ行きます。駅に姉に会います。",
-            "駅へ行きます。駅で姉に会います。"
-          ],
-          "distractor_notes": {
-            "駅で行きます。駅に姉を会います。": "All particles wrong.",
-            "駅へ行きます。駅に姉に会います。": "Meeting site takes で."
-          },
-          "grammar_explanation": "へ (go), で (site of meeting), に (person met).",
-          "default_diagnostic": "へ (go), で (site of meeting), に (person met).",
-          "hint": "へ (go), で (site of meeting), に (person met).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-226",
-            "VOCAB-N5-202",
-            "VOCAB-N5-225"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-063-V1",
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L1-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Translate: '東京から大阪まで電車で二時間かかります。'",
-          "target_sentence_ja": "東京から大阪まで電車で二時間かかります。",
-          "target_sentence_kana": "とうきょうからおおさかまででんしゃでにじかんかかります。",
-          "target_sentence_romaji": "toukyou kara oosaka made densha de nijikan kakarimasu.",
-          "target_sentence_en": "It takes two hours by train from Tokyo to Osaka.",
-          "correct_answer": "It takes two hours by train from Tokyo to Osaka.",
-          "options": [
-            "From Osaka to Tokyo.",
-            "It takes 20 minutes.",
-            "It takes two hours by train from Tokyo to Osaka."
-          ],
-          "distractor_notes": {
-            "It takes 20 minutes.": "二時間 = 2 hours.",
-            "From Osaka to Tokyo.": "Reversed."
-          },
-          "grammar_explanation": "二時間 = 2 hours.",
-          "default_diagnostic": "二時間 = 2 hours.",
-          "hint": "二時間 = 2 hours.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-211",
-            "VOCAB-N5-231",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-014-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L1-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the kanji pair using V2 readings from Batch 05.",
-          "target_sentence_ja": "行きます・電車・会います",
-          "target_sentence_kana": "いきます・でんしゃ・あいます",
-          "target_sentence_romaji": "ikimasu, densha, aimasu",
-          "target_sentence_en": "go, train, meet",
-          "correct_answer": "行・車・会",
-          "options": [
-            "来・歩・空",
-            "行・車・会",
-            "父・母・港"
-          ],
-          "distractor_notes": {
-            "来・歩・空": "All V1.",
-            "父・母・港": "All V1."
-          },
-          "grammar_explanation": "行 (い V2), 車 (しゃ V2), 会 (あ V2).",
-          "default_diagnostic": "行 (い V2), 車 (しゃ V2), 会 (あ V2).",
-          "hint": "行 (い V2), 車 (しゃ V2), 会 (あ V2).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-211",
-            "VOCAB-N5-226",
-            "VOCAB-N5-202"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-014-V2",
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L1-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the correct romaji for '空港' (no macrons!).",
-          "target_sentence_ja": "空港",
-          "target_sentence_kana": "くうこう",
-          "target_sentence_romaji": "kuukou",
-          "target_sentence_en": "airport",
-          "correct_answer": "kuukou",
-          "options": [
-            "kuuko",
-            "kuko",
-            "kuukou"
-          ],
-          "distractor_notes": {
-            "kuuko": "Missing final long vowel 'u'.",
-            "kuko": "Keep long vowels uu and ou."
-          },
-          "grammar_explanation": "Base ASCII Hepburn: kuukou.",
-          "default_diagnostic": "Base ASCII Hepburn: kuukou.",
-          "hint": "Base ASCII Hepburn: kuukou.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-233"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-064-V1",
-            "KANJI-N5-065-V1"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-25-L2",
       "lesson_number": 2,
-      "title": "Negative & Contrastive Transit Drills",
-      "modality": "POLARITY_VARIATION",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Airport Transfer",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-25-L2-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Polarity & Exception Contrast Review",
-          "explanation": "Contrast every major rule: 歩いて (no で), 一人で (no と), 会います (takes に), and どこへも / 誰にも.",
-          "grammar_explanation": "Contrast every major rule: 歩いて (no で), 一人で (no と), 会います (takes に), and どこへも / 誰にも.",
-          "default_diagnostic": "Contrast every major rule: 歩いて (no で), 一人で (no と), 会います (takes に), and どこへも / 誰にも.",
-          "target_sentence_ja": "バスで行きません。歩いて行きます。",
-          "target_sentence_kana": "ばすでいきません。あるいていきます。",
-          "target_sentence_romaji": "basu de ikimasen. aruite ikimasu.",
-          "target_sentence_en": "I don't go by bus. I go on foot.",
-          "hint": "Study the structure for 'I don't go by bus. I go on foot.' (basu de ikimasen. aruite ikimasu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-215",
-            "VOCAB-N5-202",
-            "VOCAB-N5-212"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-059-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L2-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match positive and negative forms (Conversation Lab: Commuting & Getting Around):",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "どこへも行きません",
-              "romaji": "doko e mo ikimasen",
-              "english": "go nowhere"
-            },
-            {
-              "id": "p2",
-              "japanese": "誰にも会いません",
-              "romaji": "dare ni mo aimasen",
-              "english": "meet nobody"
-            },
-            {
-              "id": "p3",
-              "japanese": "誰とも行きません",
-              "romaji": "dare to mo ikimasen",
-              "english": "go with nobody"
-            },
-            {
-              "id": "p4",
-              "japanese": "一時間かかりません",
-              "romaji": "ichijikan kakarimasen",
-              "english": "takes less than 1 hour"
-            },
-            {
-              "id": "p5",
-              "japanese": "歩いて帰りません",
-              "romaji": "aruite kaerimasen",
-              "english": "do not walk home"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Airport Transfer",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-25-02",
+            "topic": "Airport Transfer",
+            "scenario": "Ken is heading to the airport and asks for route advice.",
+            "partner_name": "Ken",
+            "partner_avatar": "K",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ホテルから空港まで何で行きますか。",
+                    "kana": "ほてるからくうこうまでなんでいきますか。",
+                    "romaji": "hoterukarakuukoumadenandeikimasuka。",
+                    "translation": "How should I go from the hotel to the airport?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Recommend going by bus or taxi:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "バスで行きます。",
+                    "kana": "ばすでいきます。",
+                    "romaji": "basudeikimasu。",
+                    "translation": "Go by bus.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_bus",
+                    "feedback": "Simple and clear vehicle particle で.",
+                    "branch_label": "Bus"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "タクシーで空港へ行きます。",
+                    "kana": "たくしーでくうこうへいきます。",
+                    "romaji": "takushiーdekuukouheikimasu。",
+                    "translation": "Go to the airport by taxi.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_taxi",
+                    "feedback": "Pairs transit で with directional へ.",
+                    "branch_label": "Taxi + へ"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "バスを空港へ行きます。",
+                    "kana": "ばすをくうこうへいきます。",
+                    "romaji": "basuokuukouheikimasu。",
+                    "translation": "Uses を instead of で.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Mark the vehicle with で, never を."
+                  }
+                ]
+              },
+              "t2_bus": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "誰と空港へ行きますか。",
+                    "kana": "だれとくうこうへいきますか。",
+                    "romaji": "daretokuukouheikimasuka。",
+                    "translation": "Who are you going to the airport with?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you are going with your family:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "家族と行きます。",
+                    "kana": "かぞくといきます。",
+                    "romaji": "kazokutoikimasu。",
+                    "translation": "I'm going with my family.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Uses accompaniment particle と.",
+                    "branch_label": "With 家族と"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "父と母と行きます。",
+                    "kana": "ちちとははといきます。",
+                    "romaji": "chichitohahatoikimasu。",
+                    "translation": "I'm going with my father and mother.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural way to list companions with と.",
+                    "branch_label": "Specify parents"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "家族に空港へ行きます。",
+                    "kana": "かぞくにくうこうへいきます。",
+                    "romaji": "kazokunikuukouheikimasu。",
+                    "translation": "Uses に instead of と.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Companions always take と (use に for 会います)."
+                  }
+                ]
+              },
+              "t2_taxi": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "どのくらいですか。",
+                    "kana": "どのくらいですか。",
+                    "romaji": "donokuraidesuka。",
+                    "translation": "How far/long is it?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say it's 30 minutes from the hotel to the airport:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ホテルから空港まで三十分です。",
+                    "kana": "ほてるからくうこうまでさんじゅうぶんです。",
+                    "romaji": "hoterukarakuukoumadesanjuubundesu。",
+                    "translation": "It's 30 minutes from the hotel to the airport.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Exact から〜まで bounds!",
+                    "branch_label": "Full range"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "三十分です。",
+                    "kana": "さんじゅうぶんです。",
+                    "romaji": "sanjuubundesu。",
+                    "translation": "Thirty minutes.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Short, natural reply.",
+                    "branch_label": "Concise"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ホテルまで空港から三十分です。",
+                    "kana": "ほてるまでくうこうからさんじゅうぶんです。",
+                    "romaji": "hoterumadekuukoukarasanjuubundesu。",
+                    "translation": "Reversed origin/terminus.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Put から on the starting point (ホテル) and まで on the destination (空港)."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thank you!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You nailed airport routes with から〜まで and と!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。ありがとうございます。",
+                    "kana": "わかりました。ありがとうございます。",
+                    "romaji": "wakarimashita。arigatougozaimasu。",
+                    "translation": "Got it. Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Smooth travel advice exchange!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-215"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-056-V1",
-            "KANJI-N5-059-V1",
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L2-03",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Negate '家族とホテルへ行きます。'",
-          "target_sentence_ja": "家族とホテルへ行きません。",
-          "target_sentence_kana": "かぞくとほてるへいきません。",
-          "target_sentence_romaji": "kazoku to hoteru e ikimasen.",
-          "target_sentence_en": "I do not go to the hotel with my family.",
-          "correct_answer": "家族とホテルへ行きません。",
-          "options": [
-            "家族にホテルへ行きません。",
-            "家族とホテルへ行きません。",
-            "家族とホテルへ行きます。"
-          ],
-          "distractor_notes": {
-            "家族にホテルへ行きません。": "Keep と.",
-            "家族とホテルへ行きます。": "Affirmative."
-          },
-          "grammar_explanation": "行きます → 行きません.",
-          "default_diagnostic": "行きます → 行きません.",
-          "hint": "行きます → 行きません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-221",
-            "VOCAB-N5-234",
-            "VOCAB-N5-204"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-057-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L2-04",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Negate '駅で友達に会います。'",
-          "target_sentence_ja": "駅で友達に会いません。",
-          "target_sentence_kana": "えきでともだちにあいません。",
-          "target_sentence_romaji": "eki de tomodachi ni aimasen.",
-          "target_sentence_en": "I do not meet my friend at the station.",
-          "correct_answer": "駅で友達に会いません。",
-          "options": [
-            "駅で友達を会いません。",
-            "駅で友達に会いません。",
-            "駅に友達に会いません。"
-          ],
-          "distractor_notes": {
-            "駅で友達を会いません。": "Keep に!",
-            "駅に友達に会いません。": "Keep で on 駅."
-          },
-          "grammar_explanation": "会います → 会いません.",
-          "default_diagnostic": "会います → 会いません.",
-          "hint": "会います → 会いません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L2-05",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose 'I do not walk to the airport; I go by train.'",
-          "target_sentence_ja": "空港まで歩いて行きません。電車で行きます。",
-          "target_sentence_kana": "くうこうまであるいていきません。でんしゃでいきます。",
-          "target_sentence_romaji": "kuukou made aruite ikimasen. densha de ikimasu.",
-          "target_sentence_en": "I don't walk to the airport. I go by train.",
-          "correct_answer": "空港まで歩いて行きません。電車で行きます。",
-          "options": [
-            "空港まで歩いて行きません。電車で行きます。",
-            "空港まで歩いて行きます。",
-            "空港まで歩いてで行きません。"
-          ],
-          "distractor_notes": {
-            "空港まで歩いてで行きません。": "No で after 歩いて.",
-            "空港まで歩いて行きます。": "Reversed."
-          },
-          "grammar_explanation": "No で after 歩いて!",
-          "default_diagnostic": "No で after 歩いて!",
-          "hint": "No で after 歩いて!",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Ken is heading to the airport and asks for route advice.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-211",
-            "VOCAB-N5-215",
-            "VOCAB-N5-233",
-            "VOCAB-N5-202",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-014-V2",
-            "KANJI-N5-059-V1",
-            "KANJI-N5-064-V1",
-            "KANJI-N5-065-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L2-06",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose 'I do not go with anyone; I go alone.'",
-          "target_sentence_ja": "誰とも行きません。一人で行きます。",
-          "target_sentence_kana": "だれともいきません。ひとりでいきます。",
-          "target_sentence_romaji": "dare to mo ikimasen. hitori de ikimasu.",
-          "target_sentence_en": "I don't go with anyone. I go alone.",
-          "correct_answer": "誰とも行きません。一人で行きます。",
-          "options": [
-            "誰にも行きません。",
-            "誰とも行きません。一人で行きます。",
-            "誰とも行きます。"
-          ],
-          "distractor_notes": {
-            "誰とも行きます。": "誰とも needs negative.",
-            "誰にも行きません。": "Use 誰とも with 行きます."
-          },
-          "grammar_explanation": "誰とも行きません vs 一人で行きます.",
-          "default_diagnostic": "誰とも行きません vs 一人で行きます.",
-          "hint": "誰とも行きません vs 一人で行きます.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-202"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L2-07",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Translate: '今日はどこへも行きません。誰にも会いません。'",
-          "target_sentence_ja": "今日はどこへも行きません。誰にも会いません。",
-          "target_sentence_kana": "きょうはどこへもいきません。だれにもあいません。",
-          "target_sentence_romaji": "kyou wa doko e mo ikimasen. dare ni mo aimasen.",
-          "target_sentence_en": "Today I'm not going anywhere and not meeting anyone.",
-          "correct_answer": "今日はどこへも行きません。誰にも会いません。",
-          "options": [
-            "今日はどこへも行きません。誰にも会いません。",
-            "I go alone.",
-            "I go somewhere to meet someone."
-          ],
-          "distractor_notes": {
-            "I go somewhere to meet someone.": "Both negative.",
-            "I go alone.": "Wrong meaning."
-          },
-          "grammar_explanation": "Double negative synthesis!",
-          "default_diagnostic": "Double negative synthesis!",
-          "hint": "Double negative synthesis!",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L2-08",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Negate '空港から家まで三十分かかります。'",
-          "target_sentence_ja": "空港から家まで三十分かかりません。",
-          "target_sentence_kana": "くうこうからいえまでさんじゅっぷんかかりません。",
-          "target_sentence_romaji": "kuukou kara ie made sanjuppun kakarimasen.",
-          "target_sentence_en": "It doesn't take 30 minutes from the airport to home.",
-          "correct_answer": "空港から家まで三十分かかりません。",
-          "options": [
-            "空港から家まで三十分かかります。",
-            "空港から家まで三十分かかりません。",
-            "空港まで家から三十分かかりません。"
-          ],
-          "distractor_notes": {
-            "空港まで家から三十分かかりません。": "Swapped.",
-            "空港から家まで三十分かかります。": "Affirmative."
-          },
-          "grammar_explanation": "かかります → かかりません.",
-          "default_diagnostic": "かかります → かかりません.",
-          "hint": "かかります → かかりません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-233",
-            "VOCAB-N5-204",
-            "VOCAB-N5-231",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-057-V1",
-            "KANJI-N5-064-V1",
-            "KANJI-N5-065-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L2-09",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick 'I don't go by taxi; I go by bus.'",
-          "target_sentence_ja": "タクシーで行きません。バスで行きます。",
-          "target_sentence_kana": "たくしーでいきません。ばすでいきます。",
-          "target_sentence_romaji": "takushii de ikimasen. basu de ikimasu.",
-          "target_sentence_en": "I don't go by taxi. I go by bus.",
-          "correct_answer": "タクシーで行きません。バスで行きます。",
-          "options": [
-            "タクシーで行きます。バスで行きません。",
-            "タクシーに行きません。",
-            "タクシーで行きません。バスで行きます。"
-          ],
-          "distractor_notes": {
-            "タクシーに行きません。": "Vehicle takes で.",
-            "タクシーで行きます。バスで行きません。": "Reversed."
-          },
-          "grammar_explanation": "Contrast タクシーで vs バスで.",
-          "default_diagnostic": "Contrast タクシーで vs バスで.",
-          "hint": "Contrast タクシーで vs バスで.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-213",
-            "VOCAB-N5-202",
-            "VOCAB-N5-212"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L2-10",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Negate '姉は国へ帰ります。'",
-          "target_sentence_ja": "姉は国へ帰りません。",
-          "target_sentence_kana": "あねはくにへかえりません。",
-          "target_sentence_romaji": "ane wa kuni e kaerimasen.",
-          "target_sentence_en": "My older sister does not return to our country.",
-          "correct_answer": "姉は国へ帰りません。",
-          "options": [
-            "姉は国へ帰りません。",
-            "姉は国へ来ません。",
-            "姉は国へ帰ります。"
-          ],
-          "distractor_notes": {
-            "姉は国へ帰ります。": "Affirmative.",
-            "姉は国へ来ません。": "Wrong verb."
-          },
-          "grammar_explanation": "帰ります → 帰りません.",
-          "default_diagnostic": "帰ります → 帰りません.",
-          "hint": "帰ります → 帰りません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-205",
-            "VOCAB-N5-225"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-056-V1",
-            "KANJI-N5-058-V1",
-            "KANJI-N5-063-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L2-11",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose 'My older brother does not come to Japan.'",
-          "target_sentence_ja": "兄は日本へ来ません。",
-          "target_sentence_kana": "あにはにほんへきません。",
-          "target_sentence_romaji": "ani wa nihon e kimasen.",
-          "target_sentence_en": "My older brother does not come to Japan.",
-          "correct_answer": "兄は日本へ来ません。",
-          "options": [
-            "兄は日本へ来ません。",
-            "姉は日本へ来ません。",
-            "兄は日本へ行きません。"
-          ],
-          "distractor_notes": {
-            "兄は日本へ行きません。": "Wrong verb.",
-            "姉は日本へ来ません。": "姉 is sister."
-          },
-          "grammar_explanation": "兄 + 来ません.",
-          "default_diagnostic": "兄 + 来ません.",
-          "hint": "兄 + 来ません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-224"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-055-V1",
-            "KANJI-N5-062-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L2-12",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Negate '自転車で会社へ行きます。'",
-          "target_sentence_ja": "自転車で会社へ行きません。",
-          "target_sentence_kana": "じてんしゃでかいしゃへいきません。",
-          "target_sentence_romaji": "jitensha de kaisha e ikimasen.",
-          "target_sentence_en": "I do not go to the company by bicycle.",
-          "correct_answer": "自転車で会社へ行きません。",
-          "options": [
-            "自転車に会社へ行きません。",
-            "自転車で会社へ行きません。",
-            "自転車で会社へ行きます。"
-          ],
-          "distractor_notes": {
-            "自転車に会社へ行きません。": "Keep で.",
-            "自転車で会社へ行きます。": "Affirmative."
-          },
-          "grammar_explanation": "行きません.",
-          "default_diagnostic": "行きません.",
-          "hint": "行きません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-214"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-014-V2",
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L2-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick 'It doesn't take 2 hours by train.'",
-          "target_sentence_ja": "電車で二時間かかりません。",
-          "target_sentence_kana": "でんしゃでにじかんかかりません。",
-          "target_sentence_romaji": "densha de nijikan kakarimasen.",
-          "target_sentence_en": "It does not take two hours by train.",
-          "correct_answer": "電車で二時間かかりません。",
-          "options": [
-            "電車で二時間かかります。",
-            "電車で二時間かかりません。",
-            "電車に二時間かかりません。"
-          ],
-          "distractor_notes": {
-            "電車に二時間かかりません。": "Keep で.",
-            "電車で二時間かかります。": "Affirmative."
-          },
-          "grammar_explanation": "二時間かかりません.",
-          "default_diagnostic": "二時間かかりません.",
-          "hint": "二時間かかりません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-211"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-014-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L2-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose 'I do not meet my father at the hotel.'",
-          "target_sentence_ja": "ホテルで父に会いません。",
-          "target_sentence_kana": "ほてるでちちにあいません。",
-          "target_sentence_romaji": "hoteru de chichi ni aimasen.",
-          "target_sentence_en": "I do not meet my father at the hotel.",
-          "correct_answer": "ホテルで父に会いません。",
-          "options": [
-            "ホテルで父を会いません。",
-            "ホテルで父に会いません。",
-            "ホテルに父に会いません。"
-          ],
-          "distractor_notes": {
-            "ホテルで父を会いません。": "Keep に!",
-            "ホテルに父に会いません。": "Keep で."
-          },
-          "grammar_explanation": "ホテルで + 父に + 会いません.",
-          "default_diagnostic": "ホテルで + 父に + 会いません.",
-          "hint": "ホテルで + 父に + 会いません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-234",
-            "VOCAB-N5-222"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-060-V1",
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L2-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Translate: '私は一人で帰りません。母と帰ります。'",
-          "target_sentence_ja": "私は一人で帰りません。母と帰ります。",
-          "target_sentence_kana": "わたしはひとりでかえりません。ははとかえります。",
-          "target_sentence_romaji": "watashi wa hitori de kaerimasen. haha to kaerimasu.",
-          "target_sentence_en": "I don't go home alone. I go home with my mother.",
-          "correct_answer": "私は一人で帰りません。母と帰ります。",
-          "options": [
-            "I go with my father.",
-            "I go home alone.",
-            "私は一人で帰りません。母と帰ります。"
-          ],
-          "distractor_notes": {
-            "I go home alone.": "First is negative.",
-            "I go with my father.": "母 = mother."
-          },
-          "grammar_explanation": "一人で帰りません vs 母と帰ります.",
-          "default_diagnostic": "一人で帰りません vs 母と帰ります.",
-          "hint": "一人で帰りません vs 母と帰ります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-203",
-            "VOCAB-N5-223"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-056-V1",
-            "KANJI-N5-061-V1"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-25-L3",
       "lesson_number": 3,
-      "title": "Full Commute Sentence Assembly",
-      "modality": "SYNTACTIC_ASSEMBLY",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Meeting a Friend",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-25-L3-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Full Travel Sentence Assembly",
-          "explanation": "Order [Companion と / 一人で] [Start から] [End まで] [Vehicle で / 歩いて] [Verb].",
-          "grammar_explanation": "Order [Companion と / 一人で] [Start から] [End まで] [Vehicle で / 歩いて] [Verb].",
-          "default_diagnostic": "Order [Companion と / 一人で] [Start から] [End まで] [Vehicle で / 歩いて] [Verb].",
-          "target_sentence_ja": "私は友達と電車で空港へ行きます。",
-          "target_sentence_kana": "わたしはともだちとでんしゃでくうこうへいきます。",
-          "target_sentence_romaji": "watashi wa tomodachi to densha de kuukou e ikimasu.",
-          "target_sentence_en": "I go to the airport by train with my friend.",
-          "hint": "Study the structure for 'I go to the airport by train with my friend.' (watashi wa tomodachi to densha de kuukou e ikimasu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-211",
-            "VOCAB-N5-233",
-            "VOCAB-N5-202"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-014-V2",
-            "KANJI-N5-064-V1",
-            "KANJI-N5-065-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L3-02",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I go to the airport by bus with my family.'",
-          "target_sentence_ja": "私は家族とバスで空港へ行きます。",
-          "target_sentence_kana": "わたしはかぞくとばすでくうこうへいきます。",
-          "target_sentence_romaji": "watashi wa kazoku to basu de kuukou e ikimasu.",
-          "target_sentence_en": "I go to the airport by bus with my family.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "家族"
-            },
-            {
-              "id": "t4",
-              "text": "と"
-            },
-            {
-              "id": "t5",
-              "text": "バス"
-            },
-            {
-              "id": "t6",
-              "text": "で"
-            },
-            {
-              "id": "t7",
-              "text": "空港"
-            },
-            {
-              "id": "t8",
-              "text": "へ"
-            },
-            {
-              "id": "t9",
-              "text": "行きます"
-            },
-            {
-              "id": "t10",
-              "text": "に"
-            },
-            {
-              "id": "t11",
-              "text": "歩いて"
-            },
-            {
-              "id": "t12",
-              "text": "僕"
-            },
-            {
-              "id": "t13",
-              "text": "俺"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Meeting a Friend",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-25-03",
+            "topic": "Meeting a Friend",
+            "scenario": "Lisa asks who you're meeting at the station.",
+            "partner_name": "Lisa",
+            "partner_avatar": "L",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "駅で誰に会いますか。",
+                    "kana": "えきでだれにあいますか。",
+                    "romaji": "ekidedareniaimasuka。",
+                    "translation": "Who are you meeting at the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Lisa you're meeting your older sister:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "姉に会います。",
+                    "kana": "あねにあいます。",
+                    "romaji": "aneniaimasu。",
+                    "translation": "I'm meeting my older sister.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_home",
+                    "feedback": "会います specifically takes に for the person met!",
+                    "branch_label": "Person に 会います"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "友達の田中さんに会います。",
+                    "kana": "ともだちのたなかさんにあいます。",
+                    "romaji": "tomodachinotanakasanniaimasu。",
+                    "translation": "I'm meeting my friend Tanaka.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_tanaka",
+                    "feedback": "Clean combination of possessive の + に会います.",
+                    "branch_label": "Meet Tanaka"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "姉を会います。",
+                    "kana": "あねをあいます。",
+                    "romaji": "aneoaimasu。",
+                    "translation": "Uses を instead of に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "会います takes target particle に, never を."
+                  }
+                ]
+              },
+              "t2_home": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "その後でどこへ帰りますか。",
+                    "kana": "そのあとでどこへかえりますか。",
+                    "romaji": "sonoatodedokohekaerimasuka。",
+                    "translation": "After that, where do you go back to?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you return home by bicycle:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "自転車で家へ帰ります。",
+                    "kana": "じてんしゃでいえへかえります。",
+                    "romaji": "jitenshadeiehekaerimasu。",
+                    "translation": "I return home by bicycle.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Combines transit で and motion verb 帰ります.",
+                    "branch_label": "Bicycle + へ"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "家へ帰ります。",
+                    "kana": "いえへかえります。",
+                    "romaji": "iehekaerimasu。",
+                    "translation": "I go back home.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Simple and natural.",
+                    "branch_label": "Direct"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "自転車で家を行きます。",
+                    "kana": "じてんしゃでいえをいきます。",
+                    "romaji": "jitenshadeieoikimasu。",
+                    "translation": "Uses を with 行きます.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use へ or に with 帰ります/行きます, never を."
+                  }
+                ]
+              },
+              "t2_tanaka": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "田中さんも国へ帰りますか。",
+                    "kana": "たなかさんもくにへかえりますか。",
+                    "romaji": "tanakasanmokunihekaerimasuka。",
+                    "translation": "Is Tanaka returning to their home country too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "No — Tanaka is not returning home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、帰りません。",
+                    "kana": "いいえ、かえりません。",
+                    "romaji": "iie、kaerimasen。",
+                    "translation": "No, they aren't returning.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean negative polite motion verb.",
+                    "branch_label": "Direct negative"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、国へは帰りません。",
+                    "kana": "いいえ、くにへはかえりません。",
+                    "romaji": "iie、kunihehakaerimasen。",
+                    "translation": "No, they aren't returning to their country.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Polite contrastive framing with へは.",
+                    "branch_label": "Contrast へは"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、国を帰りません。",
+                    "kana": "いいえ、くにをかえりません。",
+                    "romaji": "iie、kuniokaerimasen。",
+                    "translation": "Uses を with 帰ります.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Destination uses へ/に (or へは), never を."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか！ありがとうございます。",
+                    "kana": "ああ、そうですか！ありがとうございます。",
+                    "romaji": "aa、soudesuka！arigatougozaimasu。",
+                    "translation": "Oh, I see! Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You kept に会います distinct from action で and motion へ!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。",
+                    "kana": "わかりました。",
+                    "romaji": "wakarimashita。",
+                    "translation": "Got it."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Clean meeting & returning exchange!"
+              }
             }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ],
-            [
-              "t12",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ],
-            [
-              "t13",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は家族とバスで空港へ行きます",
-            "私 は 家族 と バス で 空港 へ 行きます",
-            "私は家族とバスで空港へ行きます。",
-            "私 は 家族 と バス で 空港 へ 行きます。",
-            "僕は家族とバスで空港へ行きます",
-            "僕 は 家族 と バス で 空港 へ 行きます",
-            "僕は家族とバスで空港へ行きます。",
-            "僕 は 家族 と バス で 空港 へ 行きます。",
-            "俺は家族とバスで空港へ行きます",
-            "俺 は 家族 と バス で 空港 へ 行きます",
-            "俺は家族とバスで空港へ行きます。",
-            "俺 は 家族 と バス で 空港 へ 行きます。"
-          ],
-          "grammar_explanation": "家族と + バスで + 空港へ.",
-          "default_diagnostic": "家族と + バスで + 空港へ.",
-          "hint": "家族と + バスで + 空港へ.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-233",
-            "VOCAB-N5-202",
-            "VOCAB-N5-221",
-            "VOCAB-N5-212",
-            "VOCAB-N5-204"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-057-V1",
-            "KANJI-N5-064-V1",
-            "KANJI-N5-065-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L3-03",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I walk from home to the station.'",
-          "target_sentence_ja": "私は家から駅まで歩きます。",
-          "target_sentence_kana": "わたしはいえからえきまであるきます。",
-          "target_sentence_romaji": "watashi wa ie kara eki made arukimasu.",
-          "target_sentence_en": "I walk from home to the station.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "家"
-            },
-            {
-              "id": "t4",
-              "text": "から"
-            },
-            {
-              "id": "t5",
-              "text": "駅"
-            },
-            {
-              "id": "t6",
-              "text": "まで"
-            },
-            {
-              "id": "t7",
-              "text": "歩きます"
-            },
-            {
-              "id": "t8",
-              "text": "で"
-            },
-            {
-              "id": "t9",
-              "text": "へ"
-            },
-            {
-              "id": "t10",
-              "text": "僕"
-            },
-            {
-              "id": "t11",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ],
-            [
-              "t10",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ],
-            [
-              "t11",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は家から駅まで歩きます",
-            "私 は 家 から 駅 まで 歩きます",
-            "私は家から駅まで歩きます。",
-            "私 は 家 から 駅 まで 歩きます。",
-            "僕は家から駅まで歩きます",
-            "僕 は 家 から 駅 まで 歩きます",
-            "僕は家から駅まで歩きます。",
-            "僕 は 家 から 駅 まで 歩きます。",
-            "俺は家から駅まで歩きます",
-            "俺 は 家 から 駅 まで 歩きます",
-            "俺は家から駅まで歩きます。",
-            "俺 は 家 から 駅 まで 歩きます。"
-          ],
-          "grammar_explanation": "家から駅まで + 歩きます.",
-          "default_diagnostic": "家から駅まで + 歩きます.",
-          "hint": "家から駅まで + 歩きます.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-202",
-            "VOCAB-N5-204",
-            "VOCAB-N5-231",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-057-V1",
-            "KANJI-N5-059-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L3-04",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I meet my friend at the hotel.'",
-          "target_sentence_ja": "私はホテルで友達に会います。",
-          "target_sentence_kana": "わたしはほてるでともだちにあいます。",
-          "target_sentence_romaji": "watashi wa hoteru de tomodachi ni aimasu.",
-          "target_sentence_en": "I meet my friend at the hotel.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "ホテル"
-            },
-            {
-              "id": "t4",
-              "text": "で"
-            },
-            {
-              "id": "t5",
-              "text": "友達"
-            },
-            {
-              "id": "t6",
-              "text": "に"
-            },
-            {
-              "id": "t7",
-              "text": "会います"
-            },
-            {
-              "id": "t8",
-              "text": "を"
-            },
-            {
-              "id": "t9",
-              "text": "と"
-            },
-            {
-              "id": "t10",
-              "text": "僕"
-            },
-            {
-              "id": "t11",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ],
-            [
-              "t10",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ],
-            [
-              "t11",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "私はホテルで友達に会います",
-            "私 は ホテル で 友達 に 会います",
-            "私はホテルで友達に会います。",
-            "私 は ホテル で 友達 に 会います。",
-            "僕はホテルで友達に会います",
-            "僕 は ホテル で 友達 に 会います",
-            "僕はホテルで友達に会います。",
-            "僕 は ホテル で 友達 に 会います。",
-            "俺はホテルで友達に会います",
-            "俺 は ホテル で 友達 に 会います",
-            "俺はホテルで友達に会います。",
-            "俺 は ホテル で 友達 に 会います。"
-          ],
-          "grammar_explanation": "ホテルで + 友達に会います.",
-          "default_diagnostic": "ホテルで + 友達に会います.",
-          "hint": "ホテルで + 友達に会います.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-226",
-            "VOCAB-N5-234"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L3-05",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'It takes 30 minutes from the airport to the hotel.'",
-          "target_sentence_ja": "空港からホテルまで三十分かかります。",
-          "target_sentence_kana": "くうこうからほてるまでさんじゅっぷんかかります。",
-          "target_sentence_romaji": "kuukou kara hoteru made sanjuppun kakarimasu.",
-          "target_sentence_en": "It takes 30 minutes from the airport to the hotel.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "空港"
-            },
-            {
-              "id": "t2",
-              "text": "から"
-            },
-            {
-              "id": "t3",
-              "text": "ホテル"
-            },
-            {
-              "id": "t4",
-              "text": "まで"
-            },
-            {
-              "id": "t5",
-              "text": "三十分"
-            },
-            {
-              "id": "t6",
-              "text": "かかります"
-            },
-            {
-              "id": "t7",
-              "text": "に"
-            },
-            {
-              "id": "t8",
-              "text": "へ"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "空港からホテルまで三十分かかります",
-            "空港 から ホテル まで 三十分 かかります",
-            "空港からホテルまで三十分かかります。",
-            "空港 から ホテル まで 三十分 かかります。"
-          ],
-          "grammar_explanation": "No に after 三十分.",
-          "default_diagnostic": "No に after 三十分.",
-          "hint": "No に after 三十分.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-233",
-            "VOCAB-N5-234",
-            "VOCAB-N5-231",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-064-V1",
-            "KANJI-N5-065-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L3-06",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I go alone to the library.'",
-          "target_sentence_ja": "私は一人で図書館へ行きます。",
-          "target_sentence_kana": "わたしはひとりでとしょかんへいきます。",
-          "target_sentence_romaji": "watashi wa hitori de toshokan e ikimasu.",
-          "target_sentence_en": "I go alone to the library.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "一人で"
-            },
-            {
-              "id": "t4",
-              "text": "図書館"
-            },
-            {
-              "id": "t5",
-              "text": "へ"
-            },
-            {
-              "id": "t6",
-              "text": "行きます"
-            },
-            {
-              "id": "t7",
-              "text": "と"
-            },
-            {
-              "id": "t8",
-              "text": "で"
-            },
-            {
-              "id": "t9",
-              "text": "僕"
-            },
-            {
-              "id": "t10",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ],
-            [
-              "t9",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ],
-            [
-              "t10",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は一人で図書館へ行きます",
-            "私 は 一人で 図書館 へ 行きます",
-            "私は一人で図書館へ行きます。",
-            "私 は 一人で 図書館 へ 行きます。",
-            "僕は一人で図書館へ行きます",
-            "僕 は 一人で 図書館 へ 行きます",
-            "僕は一人で図書館へ行きます。",
-            "僕 は 一人で 図書館 へ 行きます。",
-            "俺は一人で図書館へ行きます",
-            "俺 は 一人で 図書館 へ 行きます",
-            "俺は一人で図書館へ行きます。",
-            "俺 は 一人で 図書館 へ 行きます。"
-          ],
-          "grammar_explanation": "一人で drops と.",
-          "default_diagnostic": "一人で drops と.",
-          "hint": "一人で drops と.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-202"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L3-07",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I return to my country with my mother.'",
-          "target_sentence_ja": "私は母と国へ帰ります。",
-          "target_sentence_kana": "わたしはははとくにへかえります。",
-          "target_sentence_romaji": "watashi wa haha to kuni e kaerimasu.",
-          "target_sentence_en": "I return to my country with my mother.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "母"
-            },
-            {
-              "id": "t4",
-              "text": "と"
-            },
-            {
-              "id": "t5",
-              "text": "国"
-            },
-            {
-              "id": "t6",
-              "text": "へ"
-            },
-            {
-              "id": "t7",
-              "text": "帰ります"
-            },
-            {
-              "id": "t8",
-              "text": "に"
-            },
-            {
-              "id": "t9",
-              "text": "父"
-            },
-            {
-              "id": "t10",
-              "text": "僕"
-            },
-            {
-              "id": "t11",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ],
-            [
-              "t10",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ],
-            [
-              "t11",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は母と国へ帰ります",
-            "私 は 母 と 国 へ 帰ります",
-            "私は母と国へ帰ります。",
-            "私 は 母 と 国 へ 帰ります。",
-            "僕は母と国へ帰ります",
-            "僕 は 母 と 国 へ 帰ります",
-            "僕は母と国へ帰ります。",
-            "僕 は 母 と 国 へ 帰ります。",
-            "俺は母と国へ帰ります",
-            "俺 は 母 と 国 へ 帰ります",
-            "俺は母と国へ帰ります。",
-            "俺 は 母 と 国 へ 帰ります。"
-          ],
-          "grammar_explanation": "母と + 国へ帰ります.",
-          "default_diagnostic": "母と + 国へ帰ります.",
-          "hint": "母と + 国へ帰ります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-203",
-            "VOCAB-N5-205",
-            "VOCAB-N5-223"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-056-V1",
-            "KANJI-N5-058-V1",
-            "KANJI-N5-061-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L3-08",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I go on foot to the station.'",
-          "target_sentence_ja": "私は歩いて駅へ行きます。",
-          "target_sentence_kana": "わたしはあるいてえきへいきます。",
-          "target_sentence_romaji": "watashi wa aruite eki e ikimasu.",
-          "target_sentence_en": "I go on foot to the station.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "歩いて"
-            },
-            {
-              "id": "t4",
-              "text": "駅"
-            },
-            {
-              "id": "t5",
-              "text": "へ"
-            },
-            {
-              "id": "t6",
-              "text": "行きます"
-            },
-            {
-              "id": "t7",
-              "text": "で"
-            },
-            {
-              "id": "t8",
-              "text": "電車"
-            },
-            {
-              "id": "t9",
-              "text": "僕"
-            },
-            {
-              "id": "t10",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ],
-            [
-              "t9",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ],
-            [
-              "t10",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は歩いて駅へ行きます",
-            "私 は 歩いて 駅 へ 行きます",
-            "私は歩いて駅へ行きます。",
-            "私 は 歩いて 駅 へ 行きます。",
-            "僕は歩いて駅へ行きます",
-            "僕 は 歩いて 駅 へ 行きます",
-            "僕は歩いて駅へ行きます。",
-            "僕 は 歩いて 駅 へ 行きます。",
-            "俺は歩いて駅へ行きます",
-            "俺 は 歩いて 駅 へ 行きます",
-            "俺は歩いて駅へ行きます。",
-            "俺 は 歩いて 駅 へ 行きます。"
-          ],
-          "grammar_explanation": "No で after 歩いて!",
-          "default_diagnostic": "No で after 歩いて!",
-          "hint": "No で after 歩いて!",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-215",
-            "VOCAB-N5-202"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-059-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L3-09",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'How long does it take from here to the station?'",
-          "target_sentence_ja": "ここから駅までどのくらいかかりますか。",
-          "target_sentence_kana": "ここからえきまでどのくらいかかりますか。",
-          "target_sentence_romaji": "koko kara eki made donokurai kakarimasu ka.",
-          "target_sentence_en": "How long does it take from here to the station?",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "ここ"
-            },
-            {
-              "id": "t2",
-              "text": "から"
-            },
-            {
-              "id": "t3",
-              "text": "駅"
-            },
-            {
-              "id": "t4",
-              "text": "まで"
-            },
-            {
-              "id": "t5",
-              "text": "どのくらい"
-            },
-            {
-              "id": "t6",
-              "text": "かかります"
-            },
-            {
-              "id": "t7",
-              "text": "か"
-            },
-            {
-              "id": "t8",
-              "text": "どこ"
-            },
-            {
-              "id": "t9",
-              "text": "に"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "ここから駅までどのくらいかかりますか",
-            "ここ から 駅 まで どのくらい かかります か",
-            "ここから駅までどのくらいかかりますか。",
-            "ここ から 駅 まで どのくらい かかります か。"
-          ],
-          "grammar_explanation": "ここから駅まで + どのくらいかかりますか.",
-          "default_diagnostic": "ここから駅まで + どのくらいかかりますか.",
-          "hint": "ここから駅まで + どのくらいかかりますか.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-235",
-            "VOCAB-N5-231",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-25-L3-10",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I meet my older brother at the station.'",
-          "target_sentence_ja": "私は駅で兄に会います。",
-          "target_sentence_kana": "わたしはえきであににあいます。",
-          "target_sentence_romaji": "watashi wa eki de ani ni aimasu.",
-          "target_sentence_en": "I meet my older brother at the station.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "駅"
-            },
-            {
-              "id": "t4",
-              "text": "で"
-            },
-            {
-              "id": "t5",
-              "text": "兄"
-            },
-            {
-              "id": "t6",
-              "text": "に"
-            },
-            {
-              "id": "t7",
-              "text": "会います"
-            },
-            {
-              "id": "t8",
-              "text": "を"
-            },
-            {
-              "id": "t9",
-              "text": "姉"
-            },
-            {
-              "id": "t10",
-              "text": "僕"
-            },
-            {
-              "id": "t11",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ],
-            [
-              "t10",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ],
-            [
-              "t11",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は駅で兄に会います",
-            "私 は 駅 で 兄 に 会います",
-            "私は駅で兄に会います。",
-            "私 は 駅 で 兄 に 会います。",
-            "僕は駅で兄に会います",
-            "僕 は 駅 で 兄 に 会います",
-            "僕は駅で兄に会います。",
-            "僕 は 駅 で 兄 に 会います。",
-            "俺は駅で兄に会います",
-            "俺 は 駅 で 兄 に 会います",
-            "俺は駅で兄に会います。",
-            "俺 は 駅 で 兄 に 会います。"
-          ],
-          "grammar_explanation": "駅で + 兄に会います.",
-          "default_diagnostic": "駅で + 兄に会います.",
-          "hint": "駅で + 兄に会います.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-226",
-            "VOCAB-N5-224"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-062-V1",
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L3-11",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I do not go anywhere today.'",
-          "target_sentence_ja": "今日はどこへも行きません。",
-          "target_sentence_kana": "きょうはどこへもいきません。",
-          "target_sentence_romaji": "kyou wa doko e mo ikimasen.",
-          "target_sentence_en": "I do not go anywhere today.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "今日"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "どこへも"
-            },
-            {
-              "id": "t4",
-              "text": "行きません"
-            },
-            {
-              "id": "t5",
-              "text": "行きます"
-            },
-            {
-              "id": "t6",
-              "text": "何"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4"
-            ]
-          ],
-          "acceptable_answers": [
-            "今日はどこへも行きません",
-            "今日 は どこへも 行きません",
-            "今日はどこへも行きません。",
-            "今日 は どこへも 行きません。"
-          ],
-          "grammar_explanation": "どこへも + 行きません.",
-          "default_diagnostic": "どこへも + 行きません.",
-          "hint": "どこへも + 行きません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L3-12",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I go from the hotel to the restaurant by taxi.'",
-          "target_sentence_ja": "ホテルからレストランまでタクシーで行きます。",
-          "target_sentence_kana": "ほてるかられすとらんまでたくしーでいきます。",
-          "target_sentence_romaji": "hoteru kara resutoran made takushii de ikimasu.",
-          "target_sentence_en": "I go from the hotel to the restaurant by taxi.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "ホテル"
-            },
-            {
-              "id": "t2",
-              "text": "から"
-            },
-            {
-              "id": "t3",
-              "text": "レストラン"
-            },
-            {
-              "id": "t4",
-              "text": "まで"
-            },
-            {
-              "id": "t5",
-              "text": "タクシー"
-            },
-            {
-              "id": "t6",
-              "text": "で"
-            },
-            {
-              "id": "t7",
-              "text": "行きます"
-            },
-            {
-              "id": "t8",
-              "text": "に"
-            },
-            {
-              "id": "t9",
-              "text": "バス"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "ホテルからレストランまでタクシーで行きます",
-            "ホテル から レストラン まで タクシー で 行きます",
-            "ホテルからレストランまでタクシーで行きます。",
-            "ホテル から レストラン まで タクシー で 行きます。"
-          ],
-          "grammar_explanation": "ホテルからレストランまで + タクシーで.",
-          "default_diagnostic": "ホテルからレストランまで + タクシーで.",
-          "hint": "ホテルからレストランまで + タクシーで.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Lisa asks who you're meeting at the station.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-213",
-            "VOCAB-N5-202",
-            "VOCAB-N5-234",
-            "VOCAB-N5-231",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L3-13",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I return home by bicycle with my father.'",
-          "target_sentence_ja": "私は父と自転車で家へ帰ります。",
-          "target_sentence_kana": "わたしはちちとじてんしゃでいえへかえります。",
-          "target_sentence_romaji": "watashi wa chichi to jitensha de ie e kaerimasu.",
-          "target_sentence_en": "I return home by bicycle with my father.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "父"
-            },
-            {
-              "id": "t4",
-              "text": "と"
-            },
-            {
-              "id": "t5",
-              "text": "自転車"
-            },
-            {
-              "id": "t6",
-              "text": "で"
-            },
-            {
-              "id": "t7",
-              "text": "家"
-            },
-            {
-              "id": "t8",
-              "text": "へ"
-            },
-            {
-              "id": "t9",
-              "text": "帰ります"
-            },
-            {
-              "id": "t10",
-              "text": "に"
-            },
-            {
-              "id": "t11",
-              "text": "母"
-            },
-            {
-              "id": "t12",
-              "text": "僕"
-            },
-            {
-              "id": "t13",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ],
-            [
-              "t12",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ],
-            [
-              "t13",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は父と自転車で家へ帰ります",
-            "私 は 父 と 自転車 で 家 へ 帰ります",
-            "私は父と自転車で家へ帰ります。",
-            "私 は 父 と 自転車 で 家 へ 帰ります。",
-            "僕は父と自転車で家へ帰ります",
-            "僕 は 父 と 自転車 で 家 へ 帰ります",
-            "僕は父と自転車で家へ帰ります。",
-            "僕 は 父 と 自転車 で 家 へ 帰ります。",
-            "俺は父と自転車で家へ帰ります",
-            "俺 は 父 と 自転車 で 家 へ 帰ります",
-            "俺は父と自転車で家へ帰ります。",
-            "俺 は 父 と 自転車 で 家 へ 帰ります。"
-          ],
-          "grammar_explanation": "父と + 自転車で + 家へ帰ります.",
-          "default_diagnostic": "父と + 自転車で + 家へ帰ります.",
-          "hint": "父と + 自転車で + 家へ帰ります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-203",
-            "VOCAB-N5-214",
-            "VOCAB-N5-204",
-            "VOCAB-N5-222"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-056-V1",
-            "KANJI-N5-057-V1",
-            "KANJI-N5-014-V2",
-            "KANJI-N5-060-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L3-14",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I do not meet anyone.'",
-          "target_sentence_ja": "私は誰にも会いません。",
-          "target_sentence_kana": "わたしはだれにもあいません。",
-          "target_sentence_romaji": "watashi wa dare ni mo aimasen.",
-          "target_sentence_en": "I do not meet anyone.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "誰"
-            },
-            {
-              "id": "t4",
-              "text": "に"
-            },
-            {
-              "id": "t5",
-              "text": "も"
-            },
-            {
-              "id": "t6",
-              "text": "会いません"
-            },
-            {
-              "id": "t7",
-              "text": "会います"
-            },
-            {
-              "id": "t8",
-              "text": "を"
-            },
-            {
-              "id": "t9",
-              "text": "僕"
-            },
-            {
-              "id": "t10",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ],
-            [
-              "t9",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ],
-            [
-              "t10",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は誰にも会いません",
-            "私 は 誰 に も 会いません",
-            "私は誰にも会いません。",
-            "私 は 誰 に も 会いません。",
-            "僕は誰にも会いません",
-            "僕 は 誰 に も 会いません",
-            "僕は誰にも会いません。",
-            "僕 は 誰 に も 会いません。",
-            "俺は誰にも会いません",
-            "俺 は 誰 に も 会いません",
-            "俺は誰にも会いません。",
-            "俺 は 誰 に も 会いません。"
-          ],
-          "grammar_explanation": "誰にも会いません.",
-          "default_diagnostic": "誰にも会いません.",
-          "hint": "誰にも会いません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L3-15",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'It takes 10 minutes by bus.'",
-          "target_sentence_ja": "バスで十分かかります。",
-          "target_sentence_kana": "ばすでじゅっぷんかかります。",
-          "target_sentence_romaji": "basu de juppun kakarimasu.",
-          "target_sentence_en": "It takes 10 minutes by bus.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "バス"
-            },
-            {
-              "id": "t2",
-              "text": "で"
-            },
-            {
-              "id": "t3",
-              "text": "十分"
-            },
-            {
-              "id": "t4",
-              "text": "かかります"
-            },
-            {
-              "id": "t5",
-              "text": "に"
-            },
-            {
-              "id": "t6",
-              "text": "歩いて"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4"
-            ]
-          ],
-          "acceptable_answers": [
-            "バスで十分かかります",
-            "バス で 十分 かかります",
-            "バスで十分かかります。",
-            "バス で 十分 かかります。"
-          ],
-          "grammar_explanation": "バスで + 十分 + かかります.",
-          "default_diagnostic": "バスで + 十分 + かかります.",
-          "hint": "バスで + 十分 + かかります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-212"
-          ],
-          "kanji_variant_refs": []
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-25-L4",
       "lesson_number": 4,
-      "title": "Zero-Error Cloze Review (Nodes 21–24)",
-      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Going Home Alone",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-25-L4-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Batch 05 Particle Cloze Audit",
-          "explanation": "Check へ/に (motion), で (vehicle/site), と (companion), に (会います), から/まで (bounds).",
-          "grammar_explanation": "Check へ/に (motion), で (vehicle/site), と (companion), に (会います), から/まで (bounds).",
-          "default_diagnostic": "Check へ/に (motion), で (vehicle/site), と (companion), に (会います), から/まで (bounds).",
-          "target_sentence_ja": "駅からホテルまでタクシーで行きます。",
-          "target_sentence_kana": "えきからほてるまでたくしーでいきます。",
-          "target_sentence_romaji": "eki kara hoteru made takushii de ikimasu.",
-          "target_sentence_en": "I go from the station to the hotel by taxi.",
-          "hint": "Study the structure for 'I go from the station to the hotel by taxi.' (eki kara hoteru made takushii de ikimasu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-213",
-            "VOCAB-N5-202",
-            "VOCAB-N5-234",
-            "VOCAB-N5-231",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L4-02",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the motion particle:",
-          "sentence_with_blank": "私は国[___]帰ります。",
-          "target_sentence_ja": "私は国へ帰ります。",
-          "target_sentence_kana": "わたしはくにへかえります。",
-          "target_sentence_romaji": "watashi wa kuni e kaerimasu.",
-          "target_sentence_en": "I return to my country.",
-          "correct_answer": "へ",
-          "options": [
-            "を",
-            "で",
-            "へ"
-          ],
-          "distractor_notes": {
-            "で": "Motion takes へ/に.",
-            "を": "Wrong particle."
-          },
-          "grammar_explanation": "国へ帰ります.",
-          "default_diagnostic": "国へ帰ります.",
-          "hint": "国へ帰ります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-203",
-            "VOCAB-N5-205"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-056-V1",
-            "KANJI-N5-058-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L4-03",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the transit particle for 'by train':",
-          "sentence_with_blank": "私は電車[___]行きます。",
-          "target_sentence_ja": "私は電車で行きます。",
-          "target_sentence_kana": "わたしはでんしゃでいきます。",
-          "target_sentence_romaji": "watashi wa densha de ikimasu.",
-          "target_sentence_en": "I go by train.",
-          "correct_answer": "で",
-          "options": [
-            "で",
-            "に",
-            "と"
-          ],
-          "distractor_notes": {
-            "に": "Vehicle takes で.",
-            "と": "Wrong particle."
-          },
-          "grammar_explanation": "電車で = by train.",
-          "default_diagnostic": "電車で = by train.",
-          "hint": "電車で = by train.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-211",
-            "VOCAB-N5-202"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-014-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L4-04",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the walking form (no で!):",
-          "sentence_with_blank": "駅まで[___]帰ります。",
-          "target_sentence_ja": "駅まで歩いて帰ります。",
-          "target_sentence_kana": "えきまであるいてかえります。",
-          "target_sentence_romaji": "eki made aruite kaerimasu.",
-          "target_sentence_en": "I walk back to the station.",
-          "correct_answer": "歩いて",
-          "options": [
-            "タクシー",
-            "歩いてで",
-            "歩いて"
-          ],
-          "distractor_notes": {
-            "歩いてで": "No で after 歩いて!",
-            "タクシー": "Missing で."
-          },
-          "grammar_explanation": "歩いて drops で.",
-          "default_diagnostic": "歩いて drops で.",
-          "hint": "歩いて drops で.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-203",
-            "VOCAB-N5-215",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-056-V1",
-            "KANJI-N5-059-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L4-05",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the 会います particle:",
-          "sentence_with_blank": "駅で姉[___]会います。",
-          "target_sentence_ja": "駅で姉に会います。",
-          "target_sentence_kana": "えきであねにあいます。",
-          "target_sentence_romaji": "eki de ane ni aimasu.",
-          "target_sentence_en": "I meet my older sister at the station.",
-          "correct_answer": "に",
-          "options": [
-            "に",
-            "で",
-            "を"
-          ],
-          "distractor_notes": {
-            "を": "会います takes に!",
-            "で": "駅 already has で."
-          },
-          "grammar_explanation": "姉に会います.",
-          "default_diagnostic": "姉に会います.",
-          "hint": "姉に会います.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-226",
-            "VOCAB-N5-225"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-063-V1",
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L4-06",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the companion particle:",
-          "sentence_with_blank": "私は家族[___]旅行します。",
-          "target_sentence_ja": "私は家族と旅行します。",
-          "target_sentence_kana": "わたしはかぞくとりょこうします。",
-          "target_sentence_romaji": "watashi wa kazoku to ryokou shimasu.",
-          "target_sentence_en": "I travel with my family.",
-          "correct_answer": "と",
-          "options": [
-            "と",
-            "に",
-            "で"
-          ],
-          "distractor_notes": {
-            "に": "Companion takes と.",
-            "で": "Wrong particle."
-          },
-          "grammar_explanation": "家族と = with family.",
-          "default_diagnostic": "家族と = with family.",
-          "hint": "家族と = with family.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-221",
-            "VOCAB-N5-204"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-057-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L4-07",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the origin particle:",
-          "sentence_with_blank": "空港[___]ホテルまでバスです。",
-          "target_sentence_ja": "空港からホテルまでバスです。",
-          "target_sentence_kana": "くうこうからほてるまでばすです。",
-          "target_sentence_romaji": "kuukou kara hoteru made basu desu.",
-          "target_sentence_en": "It's by bus from the airport to the hotel.",
-          "correct_answer": "から",
-          "options": [
-            "から",
-            "で",
-            "まで"
-          ],
-          "distractor_notes": {
-            "まで": "ホテル has まで.",
-            "で": "Wrong particle."
-          },
-          "grammar_explanation": "Origin = から.",
-          "default_diagnostic": "Origin = から.",
-          "hint": "Origin = から.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-233",
-            "VOCAB-N5-234",
-            "VOCAB-N5-212",
-            "VOCAB-N5-231",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-064-V1",
-            "KANJI-N5-065-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L4-08",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the endpoint particle:",
-          "sentence_with_blank": "家から大学[___]二十分かかります。",
-          "target_sentence_ja": "家から大学まで二十分かかります。",
-          "target_sentence_kana": "いえからだいがくまでにじゅっぷんかかります。",
-          "target_sentence_romaji": "ie kara daigaku made nijuppun kakarimasu.",
-          "target_sentence_en": "It takes 20 minutes from home to university.",
-          "correct_answer": "まで",
-          "options": [
-            "まで",
-            "に",
-            "から"
-          ],
-          "distractor_notes": {
-            "から": "家 has から.",
-            "に": "Paired with から → まで."
-          },
-          "grammar_explanation": "Endpoint = まで.",
-          "default_diagnostic": "Endpoint = まで.",
-          "hint": "Endpoint = まで.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-204",
-            "VOCAB-N5-231",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-057-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L4-09",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the solo particle:",
-          "sentence_with_blank": "今日は一人[___]行きます。",
-          "target_sentence_ja": "今日は一人で行きます。",
-          "target_sentence_kana": "きょうはひとりでいきます。",
-          "target_sentence_romaji": "kyou wa hitori de ikimasu.",
-          "target_sentence_en": "Today I go alone.",
-          "correct_answer": "で",
-          "options": [
-            "に",
-            "で",
-            "と"
-          ],
-          "distractor_notes": {
-            "と": "一人で drops と.",
-            "に": "Wrong particle."
-          },
-          "grammar_explanation": "一人で = alone.",
-          "default_diagnostic": "一人で = alone.",
-          "hint": "一人で = alone.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-202"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L4-10",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the negative helper for 'not anywhere':",
-          "sentence_with_blank": "私はどこへ[___]行きません。",
-          "target_sentence_ja": "私はどこへも行きません。",
-          "target_sentence_kana": "わたしはどこへもいきません。",
-          "target_sentence_romaji": "watashi wa doko e mo ikimasen.",
-          "target_sentence_en": "I am not going anywhere.",
-          "correct_answer": "も",
-          "options": [
-            "も",
-            "は",
-            "に"
-          ],
-          "distractor_notes": {
-            "は": "どこへも + negative.",
-            "に": "Already have へ."
-          },
-          "grammar_explanation": "どこへも行きません.",
-          "default_diagnostic": "どこへも行きません.",
-          "hint": "どこへも行きません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Going Home Alone",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-25-04",
+            "topic": "Going Home Alone",
+            "scenario": "Tanaka asks if you're heading home with friends.",
+            "partner_name": "Tanaka",
+            "partner_avatar": "T",
+            "partner_role": "Classmate",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "友達と家へ帰りますか。",
+                    "kana": "ともだちといえへかえりますか。",
+                    "romaji": "tomodachitoiehekaerimasuka。",
+                    "translation": "Are you going home with a friend?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "No — say you go home alone by train:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、一人で電車で帰ります。",
+                    "kana": "いいえ、ひとりででんしゃでかえります。",
+                    "romaji": "iie、hitoridedenshadekaerimasu。",
+                    "translation": "No, I go home alone by train.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_alone",
+                    "feedback": "一人で naturally expresses doing something alone (no と!).",
+                    "branch_label": "Alone 一人で"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、一人で帰ります。",
+                    "kana": "いいえ、ひとりでかえります。",
+                    "romaji": "iie、hitoridekaerimasu。",
+                    "translation": "No, I go home alone.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_short",
+                    "feedback": "Clear and natural.",
+                    "branch_label": "Concise"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、一人と帰ります。",
+                    "kana": "いいえ、ひとりとかえります。",
+                    "romaji": "iie、hitoritokaerimasu。",
+                    "translation": "Uses と with 一人.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never say 一人と — use 一人で ('alone')."
+                  }
+                ]
+              },
+              "t2_alone": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "大学から家までバスで行きますか。",
+                    "kana": "だいがくからいえまでばすでいきますか。",
+                    "romaji": "daigakukaraiemadebasudeikimasuka。",
+                    "translation": "Do you go from university to home by bus?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "No — not by bus; you walk from the station to home:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、駅まで電車です。家まで歩きます。",
+                    "kana": "いいえ、えきまででんしゃです。いえまであるきます。",
+                    "romaji": "iie、ekimadedenshadesu。iemadearukimasu。",
+                    "translation": "No, train to the station. Then I walk home.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Natural multi-leg route using まで!",
+                    "branch_label": "Two legs"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、電車で行きます。",
+                    "kana": "いいえ、でんしゃでいきます。",
+                    "romaji": "iie、denshadeikimasu。",
+                    "translation": "No, I go by train.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clear vehicle switch.",
+                    "branch_label": "Direct"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、バスで行きます。",
+                    "kana": "いいえ、ばすでいきます。",
+                    "romaji": "iie、basudeikimasu。",
+                    "translation": "Contradicts いいえ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You denied the bus, so name a different way to travel."
+                  }
+                ]
+              },
+              "t2_short": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。国へ帰りますか。",
+                    "kana": "ああ、そうですか。くにへかえりますか。",
+                    "romaji": "aa、soudesuka。kunihekaerimasuka。",
+                    "translation": "Oh, I see. Are you going back to your country?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "No — you're not going back to your country; your sister is coming here:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、帰りません。姉が来ます。",
+                    "kana": "いいえ、かえりません。あねがきます。",
+                    "romaji": "iie、kaerimasen。anegakimasu。",
+                    "translation": "No, I'm not returning. My older sister is coming.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Great contrast between 帰ります and 来ます!",
+                    "branch_label": "Contrast 来ます"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、家へ帰ります。",
+                    "kana": "いいえ、いえへかえります。",
+                    "romaji": "iie、iehekaerimasu。",
+                    "translation": "No, I'm going home.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clear distinction between 家 and 国.",
+                    "branch_label": "Home vs country"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、姉が来ます。",
+                    "kana": "はい、あねがきます。",
+                    "romaji": "hai、anegakimasu。",
+                    "translation": "Uses はい when denying.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Begin with いいえ since you aren't returning to your home country."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか！",
+                    "kana": "ああ、そうですか！",
+                    "romaji": "aa、soudesuka！",
+                    "translation": "Oh, I see!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You nailed 一人で and motion vectors 行きます/来ます/帰ります!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。ありがとうございます。",
+                    "kana": "わかりました。ありがとうございます。",
+                    "romaji": "wakarimashita。arigatougozaimasu。",
+                    "translation": "Got it. Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Smooth commuting check-in!"
+              }
+            }
           },
           "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L4-11",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the meeting site particle:",
-          "sentence_with_blank": "カフェ[___]スミスさんに会います。",
-          "target_sentence_ja": "カフェでスミスさんに会います。",
-          "target_sentence_kana": "かふぇですみすさんにあいます。",
-          "target_sentence_romaji": "kafe de sumisu-san ni aimasu.",
-          "target_sentence_en": "I meet Mr./Ms. Smith at the cafe.",
-          "correct_answer": "で",
-          "options": [
-            "で",
-            "に",
-            "を"
-          ],
-          "distractor_notes": {
-            "に": "スミスさん has に; site takes で.",
-            "を": "Wrong particle."
-          },
-          "grammar_explanation": "Action site → で.",
-          "default_diagnostic": "Action site → で.",
-          "hint": "Action site → で.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Tanaka asks if you're heading home with friends.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-226"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L4-12",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the duration question:",
-          "sentence_with_blank": "空港まで[___]かかりますか。",
-          "target_sentence_ja": "空港までどのくらいかかりますか。",
-          "target_sentence_kana": "くうこうまでどのくらいかかりますか。",
-          "target_sentence_romaji": "kuukou made donokurai kakarimasu ka.",
-          "target_sentence_en": "How long does it take to the airport?",
-          "correct_answer": "どのくらい",
-          "options": [
-            "どこ",
-            "どのくらい",
-            "誰"
-          ],
-          "distractor_notes": {
-            "どこ": "Where.",
-            "誰": "Who."
-          },
-          "grammar_explanation": "どのくらい = how long.",
-          "default_diagnostic": "どのくらい = how long.",
-          "hint": "どのくらい = how long.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-235",
-            "VOCAB-N5-233",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-064-V1",
-            "KANJI-N5-065-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L4-13",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the transit particle for 'by taxi':",
-          "sentence_with_blank": "ホテルからタクシー[___]帰ります。",
-          "target_sentence_ja": "ホテルからタクシーで帰ります。",
-          "target_sentence_kana": "ほてるからたくしーでかえります。",
-          "target_sentence_romaji": "hoteru kara takushii de kaerimasu.",
-          "target_sentence_en": "I return from the hotel by taxi.",
-          "correct_answer": "で",
-          "options": [
-            "で",
-            "に",
-            "を"
-          ],
-          "distractor_notes": {
-            "に": "Vehicles take で.",
-            "を": "Wrong particle."
-          },
-          "grammar_explanation": "タクシーで.",
-          "default_diagnostic": "タクシーで.",
-          "hint": "タクシーで.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-203",
-            "VOCAB-N5-213",
-            "VOCAB-N5-234",
-            "VOCAB-N5-231"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-056-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L4-14",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the negative helper for 'not anyone':",
-          "sentence_with_blank": "私は誰に[___]会いません。",
-          "target_sentence_ja": "私は誰にも会いません。",
-          "target_sentence_kana": "わたしはだれにもあいません。",
-          "target_sentence_romaji": "watashi wa dare ni mo aimasen.",
-          "target_sentence_en": "I do not meet anyone.",
-          "correct_answer": "も",
-          "options": [
-            "も",
-            "と",
-            "は"
-          ],
-          "distractor_notes": {
-            "は": "誰にも + negative.",
-            "と": "Wrong particle."
-          },
-          "grammar_explanation": "誰にも会いません.",
-          "default_diagnostic": "誰にも会いません.",
-          "hint": "誰にも会いません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L4-15",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the destination particle:",
-          "sentence_with_blank": "友達が日本[___]来ます。",
-          "target_sentence_ja": "友達が日本に来ます。",
-          "target_sentence_kana": "ともだちがにほんにきます。",
-          "target_sentence_romaji": "tomodachi ga nihon ni kimasu.",
-          "target_sentence_en": "My friend comes to Japan.",
-          "correct_answer": "に",
-          "options": [
-            "を",
-            "で",
-            "に"
-          ],
-          "distractor_notes": {
-            "で": "Motion verb takes に/へ.",
-            "を": "Wrong particle."
-          },
-          "grammar_explanation": "日本に来ます.",
-          "default_diagnostic": "日本に来ます.",
-          "hint": "日本に来ます.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-202"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-055-V1"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-25-L5",
       "lesson_number": 5,
-      "title": "Capstone Roleplays: Commuting & Getting Around",
-      "modality": "CAPSTONE_ROLEPLAY_DIALOGUE",
-      "xp_reward": 42,
-      "total_screens": 15,
+      "title": "Weekend Family Visit",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-25-L5-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "5 Multi-Turn Commuting & Transit Roleplays",
-          "explanation": "Handle routes, walking exceptions, meeting friends/family, and airport directions naturally.",
-          "grammar_explanation": "Handle routes, walking exceptions, meeting friends/family, and airport directions naturally.",
-          "default_diagnostic": "Handle routes, walking exceptions, meeting friends/family, and airport directions naturally.",
-          "target_sentence_ja": "駅で兄に会います。それからバスで行きます。",
-          "target_sentence_kana": "えきであににあいます。それからばすでいきます。",
-          "target_sentence_romaji": "eki de ani ni aimasu. sorekara basu de ikimasu.",
-          "target_sentence_en": "I meet my older brother at the station. Then we go by bus.",
-          "hint": "Study the structure for 'I meet my older brother at the station. Then we go by bus.' (eki de ani ni aimasu. sorekara basu de ikimasu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-226",
-            "VOCAB-N5-202",
-            "VOCAB-N5-212",
-            "VOCAB-N5-224",
-            "VOCAB-N5-231"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-062-V1",
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L5-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match real-world expressions (Conversation Lab: Commuting & Getting Around):",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "歩いて行きます",
-              "romaji": "aruite ikimasu",
-              "english": "go on foot"
-            },
-            {
-              "id": "p2",
-              "japanese": "友達に会います",
-              "romaji": "tomodachi ni aimasu",
-              "english": "meet a friend"
-            },
-            {
-              "id": "p3",
-              "japanese": "空港からホテルまで",
-              "romaji": "kuukou kara hoteru made",
-              "english": "from airport to hotel"
-            },
-            {
-              "id": "p4",
-              "japanese": "どのくらいかかりますか",
-              "romaji": "donokurai kakarimasu ka",
-              "english": "How long does it take?"
-            },
-            {
-              "id": "p5",
-              "japanese": "どこへも行きません",
-              "romaji": "doko e mo ikimasen",
-              "english": "go nowhere"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Weekend Family Visit",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-25-05",
+            "topic": "Weekend Family Visit",
+            "scenario": "Emma asks where you and your family are heading.",
+            "partner_name": "Emma",
+            "partner_avatar": "E",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "どこへ行きますか。",
+                    "kana": "どこへいきますか。",
+                    "romaji": "dokoheikimasuka。",
+                    "translation": "Where are you going?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you are going to Tokyo or Kyoto with your family:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "家族と東京へ行きます。",
+                    "kana": "かぞくととうきょうへいきます。",
+                    "romaji": "kazokutotoukyouheikimasu。",
+                    "translation": "I'm going to Tokyo with my family.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_tokyo",
+                    "feedback": "Pairs companion と and directional へ.",
+                    "branch_label": "Tokyo + と"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "父と母と公園に行きます。",
+                    "kana": "ちちとははとこうえんにいきます。",
+                    "romaji": "chichitohahatokouenniikimasu。",
+                    "translation": "I'm going to the park with my parents.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_park",
+                    "feedback": "Uses destination に cleanly with 行きます.",
+                    "branch_label": "Destination に"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "家族で東京を行きます。",
+                    "kana": "かぞくでとうきょうをいきます。",
+                    "romaji": "kazokudetoukyouoikimasu。",
+                    "translation": "Uses を instead of へ/に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Destinations always take へ or に, never を."
+                  }
+                ]
+              },
+              "t2_tokyo": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "東京でどこへ行きますか。",
+                    "kana": "とうきょうでどこへいきますか。",
+                    "romaji": "toukyoudedokoheikimasuka。",
+                    "translation": "Where in Tokyo will you go?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you'll go to a hotel near the station:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "駅の近くのホテルへ行きます。",
+                    "kana": "えきのちかくのほてるへいきます。",
+                    "romaji": "ekinochikakunohoteruheikimasu。",
+                    "translation": "I'll go to a hotel near the station.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Great layering of の近く + へ.",
+                    "branch_label": "Full phrase"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "東京駅へ行きます。",
+                    "kana": "とうきょうえきへいきます。",
+                    "romaji": "toukyouekiheikimasu。",
+                    "translation": "I'll go to Tokyo Station.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean, direct destination.",
+                    "branch_label": "Station"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "ホテルで東京へ行きます。",
+                    "kana": "ほてるでとうきょうへいきます。",
+                    "romaji": "hoterudetoukyouheikimasu。",
+                    "translation": "Marks hotel as a vehicle.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use ホテルへ (destination), not ホテルで."
+                  }
+                ]
+              },
+              "t2_park": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "何で行きますか。",
+                    "kana": "なんでいきますか。",
+                    "romaji": "nandeikimasuka。",
+                    "translation": "How are you going?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you'll go by car or on foot:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "車で行きます。",
+                    "kana": "くるまでいきます。",
+                    "romaji": "kurumadeikimasu。",
+                    "translation": "We'll go by car.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Transit means particle で.",
+                    "branch_label": "By car"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "歩いて行きます。",
+                    "kana": "あるいていきます。",
+                    "romaji": "aruiteikimasu。",
+                    "translation": "We'll walk.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Remember: zero で after 歩いて!",
+                    "branch_label": "On foot"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "歩いてで行きます。",
+                    "kana": "あるいてでいきます。",
+                    "romaji": "aruitedeikimasu。",
+                    "translation": "Double particle error.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop で after 歩いて."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、いいですね！",
+                    "kana": "ああ、いいですね！",
+                    "romaji": "aa、iidesune！",
+                    "translation": "Oh, sounds great!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You combined family, destinations, and transport naturally!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Batch 05 motion & commuting mastered!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-235",
-            "VOCAB-N5-201",
-            "VOCAB-N5-226",
-            "VOCAB-N5-202",
-            "VOCAB-N5-215",
-            "VOCAB-N5-234",
-            "VOCAB-N5-231",
-            "VOCAB-N5-232",
-            "VOCAB-N5-233"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-059-V1",
-            "KANJI-N5-017-V2",
-            "KANJI-N5-064-V1",
-            "KANJI-N5-065-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L5-03",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say you go by train and it takes 30 minutes.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 1: Commute Route",
-            "partner_name": "田中",
-            "partner_speech_surface": "まいにち、なんでかいしゃへいきますか。",
-            "partner_speech_kanji": "毎日、何で会社へ行きますか。",
-            "partner_translation": "How do you go to work every day?",
-            "user_role_prompt": "Say you go by train and it takes 30 minutes."
-          },
-          "target_sentence_ja": "電車で行きます。三十分かかります。",
-          "target_sentence_kana": "でんしゃでいきます。さんじゅっぷんかかります。",
-          "target_sentence_romaji": "densha de ikimasu. sanjuppun kakarimasu.",
-          "target_sentence_en": "I go by train. It takes 30 minutes.",
-          "correct_answer": "電車で行きます。三十分かかります。",
-          "options": [
-            "電車に行きます。三十分にかかります。",
-            "電車で行きます。三十分かかります。",
-            "歩いてで行きます。"
-          ],
-          "distractor_notes": {
-            "電車に行きます。三十分にかかります。": "Wrong particles.",
-            "歩いてで行きます。": "Extra で."
-          },
-          "grammar_explanation": "電車で行きます + 三十分かかります.",
-          "default_diagnostic": "電車で行きます + 三十分かかります.",
-          "hint": "電車で行きます + 三十分かかります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-211",
-            "VOCAB-N5-202"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-014-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L5-04",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say no, you walk to the station.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 1: Commute Route",
-            "partner_name": "田中",
-            "partner_speech_surface": "いえからえきまでばすですか。",
-            "partner_speech_kanji": "家から駅までバスですか。",
-            "partner_translation": "Do you take a bus from home to the station?",
-            "user_role_prompt": "Say no, you walk to the station."
-          },
-          "target_sentence_ja": "いいえ、駅まで歩いて行きます。",
-          "target_sentence_kana": "いいえ、えきまであるいていきます。",
-          "target_sentence_romaji": "iie, eki made aruite ikimasu.",
-          "target_sentence_en": "No, I walk to the station.",
-          "correct_answer": "いいえ、駅まで歩いて行きます。",
-          "options": [
-            "いいえ、駅までバスで行きます。",
-            "いいえ、駅まで歩いて行きます。",
-            "いいえ、駅まで歩いてで行きます。"
-          ],
-          "distractor_notes": {
-            "いいえ、駅まで歩いてで行きます。": "No で after 歩いて!",
-            "いいえ、駅までバスで行きます。": "Contradictory."
-          },
-          "grammar_explanation": "歩いて drops で.",
-          "default_diagnostic": "歩いて drops で.",
-          "hint": "歩いて drops で.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-215",
-            "VOCAB-N5-202",
-            "VOCAB-N5-204",
-            "VOCAB-N5-232"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-059-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L5-05",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say it takes 10 minutes.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 1: Commute Route",
-            "partner_name": "田中",
-            "partner_speech_surface": "どのくらいかかりますか。",
-            "partner_speech_kanji": "どのくらいかかりますか。",
-            "partner_translation": "How long does it take?",
-            "user_role_prompt": "Say it takes 10 minutes."
-          },
-          "target_sentence_ja": "十分かかります。",
-          "target_sentence_kana": "じゅっぷんかかります。",
-          "target_sentence_romaji": "juppun kakarimasu.",
-          "target_sentence_en": "It takes 10 minutes.",
-          "correct_answer": "十分かかります。",
-          "options": [
-            "十分かかります。",
-            "十分かかりません。",
-            "十分にかかります。"
-          ],
-          "distractor_notes": {
-            "十分にかかります。": "No に after duration.",
-            "十分かかりません。": "That says it doesn't take 10 min."
-          },
-          "grammar_explanation": "十分かかります。",
-          "default_diagnostic": "十分かかります。",
-          "hint": "十分かかります。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-25-L5-06",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say you are meeting your older sister.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 2: Meeting Friends",
-            "partner_name": "マリア",
-            "partner_speech_surface": "きょう、だれにあいますか。",
-            "partner_speech_kanji": "今日、誰に会いますか。",
-            "partner_translation": "Who are you meeting today?",
-            "user_role_prompt": "Say you are meeting your older sister."
-          },
-          "target_sentence_ja": "姉に会います。",
-          "target_sentence_kana": "あねにあいます。",
-          "target_sentence_romaji": "ane ni aimasu.",
-          "target_sentence_en": "I am meeting my older sister.",
-          "correct_answer": "姉に会います。",
-          "options": [
-            "兄に会います。",
-            "姉に会います。",
-            "姉を会います。"
-          ],
-          "distractor_notes": {
-            "姉を会います。": "会います takes に!",
-            "兄に会います。": "兄 is older brother."
-          },
-          "grammar_explanation": "姉に会います。",
-          "default_diagnostic": "姉に会います。",
-          "hint": "姉に会います。",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Emma asks where you and your family are heading.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-226",
-            "VOCAB-N5-225"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-063-V1",
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L5-07",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say at the cafe near the station.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 2: Meeting Friends",
-            "partner_name": "マリア",
-            "partner_speech_surface": "どこであいますか。",
-            "partner_speech_kanji": "どこで会いますか。",
-            "partner_translation": "Where are you meeting?",
-            "user_role_prompt": "Say at the cafe near the station."
-          },
-          "target_sentence_ja": "駅の近くのカフェで会います。",
-          "target_sentence_kana": "えきのちかくのかふぇであいます。",
-          "target_sentence_romaji": "eki no chikaku no kafe de aimasu.",
-          "target_sentence_en": "At the cafe near the station.",
-          "correct_answer": "駅の近くのカフェで会います。",
-          "options": [
-            "駅の近くのカフェに会います。",
-            "駅の近くのカフェを会います。",
-            "駅の近くのカフェで会います。"
-          ],
-          "distractor_notes": {
-            "駅の近くのカフェに会います。": "Meeting place takes で.",
-            "駅の近くのカフェを会います。": "Wrong particle."
-          },
-          "grammar_explanation": "カフェで会います。",
-          "default_diagnostic": "カフェで会います。",
-          "hint": "カフェで会います。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-226"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L5-08",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say yes, you are going alone by bicycle.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 2: Meeting Friends",
-            "partner_name": "マリア",
-            "partner_speech_surface": "ひとりでいきますか。",
-            "partner_speech_kanji": "一人で行きますか。",
-            "partner_translation": "Are you going alone?",
-            "user_role_prompt": "Say yes, you are going alone by bicycle."
-          },
-          "target_sentence_ja": "はい、一人で自転車で行きます。",
-          "target_sentence_kana": "はい、ひとりでじてんしゃでいきます。",
-          "target_sentence_romaji": "hai, hitori de jitensha de ikimasu.",
-          "target_sentence_en": "Yes, I am going alone by bicycle.",
-          "correct_answer": "はい、一人で自転車で行きます。",
-          "options": [
-            "はい、一人でと自転車で行きます。",
-            "はい、一人で自転車で行きます。",
-            "はい、一人で自転車に行きます。"
-          ],
-          "distractor_notes": {
-            "はい、一人でと自転車で行きます。": "No と after 一人で.",
-            "はい、一人で自転車に行きます。": "Use で for vehicle."
-          },
-          "grammar_explanation": "一人で + 自転車で + 行きます.",
-          "default_diagnostic": "一人で + 自転車で + 行きます.",
-          "hint": "一人で + 自転車で + 行きます.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-214",
-            "VOCAB-N5-201",
-            "VOCAB-N5-202"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2",
-            "KANJI-N5-014-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L5-09",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say by bus.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 3: Airport Directions",
-            "partner_name": "スミス",
-            "partner_speech_surface": "くうこうからほてるまでなんでいきますか。",
-            "partner_speech_kanji": "空港からホテルまで何で行きますか。",
-            "partner_translation": "How do you go from the airport to the hotel?",
-            "user_role_prompt": "Say by bus."
-          },
-          "target_sentence_ja": "バスで行きます。",
-          "target_sentence_kana": "ばすでいきます。",
-          "target_sentence_romaji": "basu de ikimasu.",
-          "target_sentence_en": "I go by bus.",
-          "correct_answer": "バスで行きます。",
-          "options": [
-            "バスから行きます。",
-            "バスで行きます。",
-            "バスに行きます。"
-          ],
-          "distractor_notes": {
-            "バスに行きます。": "Use で.",
-            "バスから行きます。": "Wrong particle."
-          },
-          "grammar_explanation": "バスで行きます。",
-          "default_diagnostic": "バスで行きます。",
-          "hint": "バスで行きます。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-201",
-            "VOCAB-N5-202",
-            "VOCAB-N5-212"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L5-10",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say no, it does not take one hour; it takes 20 minutes.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 3: Airport Directions",
-            "partner_name": "スミス",
-            "partner_speech_surface": "たくしーでいちじかんかかりますか。",
-            "partner_speech_kanji": "タクシーで一時間かかりますか。",
-            "partner_translation": "Does it take one hour by taxi?",
-            "user_role_prompt": "Say no, it does not take one hour; it takes 20 minutes."
-          },
-          "target_sentence_ja": "いいえ、一時間かかりません。二十分かかります。",
-          "target_sentence_kana": "いいえ、いちじかんかかりません。にじゅっぷんかかります。",
-          "target_sentence_romaji": "iie, ichijikan kakarimasen. nijuppun kakarimasu.",
-          "target_sentence_en": "No, it doesn't take an hour. It takes 20 minutes.",
-          "correct_answer": "いいえ、一時間かかりません。二十分かかります。",
-          "options": [
-            "いいえ、一時間かかります。",
-            "はい、二十分かかります。",
-            "いいえ、一時間かかりません。二十分かかります。"
-          ],
-          "distractor_notes": {
-            "いいえ、一時間かかります。": "Contradictory.",
-            "はい、二十分かかります。": "Doesn't match yes/no."
-          },
-          "grammar_explanation": "Contrast 一時間かかりません vs 二十分かかります.",
-          "default_diagnostic": "Contrast 一時間かかりません vs 二十分かかります.",
-          "hint": "Contrast 一時間かかりません vs 二十分かかります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-204"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-25-L5-11",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say you are returning with your family.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 4: Family Trip",
-            "partner_name": "友達",
-            "partner_speech_surface": "だれとくにへかえりますか。",
-            "partner_speech_kanji": "誰と国へ帰りますか。",
-            "partner_translation": "With whom are you returning to your country?",
-            "user_role_prompt": "Say you are returning with your family."
-          },
-          "target_sentence_ja": "家族と帰ります。",
-          "target_sentence_kana": "かぞくとかえります。",
-          "target_sentence_romaji": "kazoku to kaerimasu.",
-          "target_sentence_en": "I am returning with my family.",
-          "correct_answer": "家族と帰ります。",
-          "options": [
-            "家族に帰ります。",
-            "一人で帰ります。",
-            "家族と帰ります。"
-          ],
-          "distractor_notes": {
-            "家族に帰ります。": "Companion takes と.",
-            "一人で帰ります。": "That means alone."
-          },
-          "grammar_explanation": "家族と帰ります。",
-          "default_diagnostic": "家族と帰ります。",
-          "hint": "家族と帰ります。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-203",
-            "VOCAB-N5-221",
-            "VOCAB-N5-204"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-056-V1",
-            "KANJI-N5-057-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L5-12",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Confirm using humble 父 and 母.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 4: Family Trip",
-            "partner_name": "友達",
-            "partner_speech_surface": "おとうさんとおかあさんもくうこうへきますか。",
-            "partner_speech_kanji": "お父さんとお母さんも空港へ来ますか。",
-            "partner_translation": "Are your father and mother coming to the airport too?",
-            "user_role_prompt": "Confirm using humble 父 and 母."
-          },
-          "target_sentence_ja": "はい、父と母も来ます。",
-          "target_sentence_kana": "はい、ちちとははもきます。",
-          "target_sentence_romaji": "hai, chichi to haha mo kimasu.",
-          "target_sentence_en": "Yes, my father and mother are coming too.",
-          "correct_answer": "はい、父と母も来ます。",
-          "options": [
-            "はい、父と母も来ます。",
-            "はい、兄と姉も来ます。",
-            "いいえ、父と母も来ます。"
-          ],
-          "distractor_notes": {
-            "はい、兄と姉も来ます。": "Those are siblings.",
-            "いいえ、父と母も来ます。": "Contradictory."
-          },
-          "grammar_explanation": "父と母も来ます。",
-          "default_diagnostic": "父と母も来ます。",
-          "hint": "父と母も来ます。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-202",
-            "VOCAB-N5-222",
-            "VOCAB-N5-223"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-055-V1",
-            "KANJI-N5-060-V1",
-            "KANJI-N5-061-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L5-13",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say you are not going anywhere.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 5: Day Off",
-            "partner_name": "母",
-            "partner_speech_surface": "きょう、どこへいきますか。",
-            "partner_speech_kanji": "今日、どこへ行きますか。",
-            "partner_translation": "Where are you going today?",
-            "user_role_prompt": "Say you are not going anywhere."
-          },
-          "target_sentence_ja": "今日はどこへも行きません。",
-          "target_sentence_kana": "きょうはどこへもいきません。",
-          "target_sentence_romaji": "kyou wa doko e mo ikimasen.",
-          "target_sentence_en": "Today I am not going anywhere.",
-          "correct_answer": "今日はどこへも行きません。",
-          "options": [
-            "今日はどこへも行きません。",
-            "今日は何も行きません。",
-            "今日はどこへ行きます。"
-          ],
-          "distractor_notes": {
-            "今日はどこへ行きます。": "Affirmative.",
-            "今日は何も行きません。": "Use どこへも."
-          },
-          "grammar_explanation": "どこへも + 行きません。",
-          "default_diagnostic": "どこへも + 行きません。",
-          "hint": "どこへも + 行きません。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-019-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L5-14",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Confirm that you aren't meeting anyone.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 5: Day Off",
-            "partner_name": "母",
-            "partner_speech_surface": "だれにもあいませんか。",
-            "partner_speech_kanji": "誰にも会いませんか。",
-            "partner_translation": "Aren't you meeting anyone?",
-            "user_role_prompt": "Confirm that you aren't meeting anyone."
-          },
-          "target_sentence_ja": "はい、誰にも会いません。",
-          "target_sentence_kana": "はい、だれにもあいません。",
-          "target_sentence_romaji": "hai, dare ni mo aimasen.",
-          "target_sentence_en": "That's right, I'm not meeting anyone.",
-          "correct_answer": "はい、誰にも会いません。",
-          "options": [
-            "いいえ、誰にも会いません。",
-            "はい、誰をも会いません。",
-            "はい、誰にも会いません。"
-          ],
-          "distractor_notes": {
-            "はい、誰をも会いません。": "Keep に!",
-            "いいえ、誰にも会いません。": "Confirming a negative question in Japanese uses はい."
-          },
-          "grammar_explanation": "誰にも会いません。",
-          "default_diagnostic": "誰にも会いません。",
-          "hint": "誰にも会いません。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-017-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-25-L5-15",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say yes, you'll rest and read books at home.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 5: Day Off",
-            "partner_name": "母",
-            "partner_speech_surface": "じゃ、いえでゆっくりやすみますね。",
-            "partner_speech_kanji": "じゃ、家でゆっくり休みますね。",
-            "partner_translation": "Well then, you'll rest at home.",
-            "user_role_prompt": "Say yes, you'll rest and read books at home."
-          },
-          "target_sentence_ja": "はい、家で本を読みます。",
-          "target_sentence_kana": "はい、いえでほんをよみます。",
-          "target_sentence_romaji": "hai, ie de hon o yomimasu.",
-          "target_sentence_en": "Yes, I will read books at home.",
-          "correct_answer": "はい、家で本を読みます。",
-          "options": [
-            "はい、家に本を読みます。",
-            "はい、家で本を読みます。",
-            "はい、家で本を見ます。"
-          ],
-          "distractor_notes": {
-            "はい、家に本を読みます。": "Action site takes で.",
-            "はい、家で本を見ます。": "Books are read."
-          },
-          "grammar_explanation": "家で + 本を読みます。",
-          "default_diagnostic": "家で + 本を読みます。",
-          "hint": "家で + 本を読みます。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-204"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-057-V1"
-          ]
+          }
         }
       ]
     }

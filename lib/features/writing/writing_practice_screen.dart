@@ -139,6 +139,7 @@ class _WritingPracticeScreenState extends ConsumerState<WritingPracticeScreen>
   }
 
   Future<void> _speak(String text, {bool slow = false}) async {
+    if (!NativeTtsService.shouldSpeakForLocale(text, widget.locale)) return;
     final profile = ref.read(platypusProvider).profile;
     final rate =
         widget.speechRate * profile.ttsSpeedMultiplier * (slow ? 0.65 : 1.0);
@@ -725,7 +726,11 @@ class _WritingPracticeScreenState extends ConsumerState<WritingPracticeScreen>
                     ),
                   ),
                 ],
-                if (item.speakText != null) ...[
+                if (item.speakText != null &&
+                    NativeTtsService.shouldSpeakForLocale(
+                      item.speakText!,
+                      widget.locale,
+                    )) ...[
                   const SizedBox(height: 12),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -758,7 +763,10 @@ class _WritingPracticeScreenState extends ConsumerState<WritingPracticeScreen>
                 ? null
                 : () {
                     setState(() => _selectedOption = opt);
-                    if (opt.length <= 4) {
+                    if (NativeTtsService.shouldSpeakForLocale(
+                      opt,
+                      widget.locale,
+                    )) {
                       _speak(opt, slow: false);
                     }
                   },

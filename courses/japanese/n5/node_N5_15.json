@@ -20,18 +20,16 @@
   "latin_subtext_config": {
     "supports_romaji_ruby_overlay": true,
     "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
-    "default_enabled": true
+    "default_enabled": true,
+    "romanizer_file": "romanizer.json"
   },
   "prerequisites": [
-    "N5-NODE-11",
-    "N5-NODE-12",
-    "N5-NODE-13",
     "N5-NODE-14"
   ],
   "pacing": {
-    "pedagogical_focus": "Synthesize Nodes 11–14 (plus Gateway Exam 01 readiness across Nodes 01–15) in 5 multi-turn dialogues: apartment layout, pet search, lost keys, campus tour, and landmark directions.",
+    "pedagogical_focus": "5 branching chats synthesizing Nodes 01-14: inanimate あります vs animate います, spatial positions, and neighborhood directions.",
     "estimated_completion_minutes": 20,
-    "base_xp_reward": 180,
+    "base_xp_reward": 200,
     "mastery_threshold_reps": 15,
     "review_intervals_hours": [
       4,
@@ -43,10 +41,10 @@
   },
   "grammar_summary": {
     "rule_id": "GR-N5-15",
-    "name": "Milestone Lab 3: Describing Rooms & Neighborhoods",
-    "syntax_pattern": "[Place] に [N] が あります/います / [Ref] の [Position] に / [A] と [B] の間 に",
-    "explanation": "Zero new vocabulary or kanji. Combine inanimate あります, animate います, core positions (上・下・中・前・後ろ), and adjacency/proximity (右・左・間・隣・近く・外) across connected real-world dialogues.",
-    "particle_mechanics": "Reviews に (existence site), が (existing subject), の (spatial link), と (landmark pairing for 間), and は (negative/topic)."
+    "name": "Conversation Lab: Describing Rooms & Neighborhoods",
+    "syntax_pattern": "[Place] に [N] が あります/います / [Ref] の [上/下/中/前/後ろ/右/左/隣/近く/間] に",
+    "explanation": "Zero new vocabulary or kanji. 5 branching chats strictly limited to Nodes 01-14.",
+    "particle_mechanics": "Contrasts static location に vs contrast には and animate います vs inanimate あります."
   },
   "core_vocabulary": [],
   "unlocked_kanji_variants": [],
@@ -62,3615 +60,1015 @@
     {
       "lesson_id": "LES-N5-15-L1",
       "lesson_number": 1,
-      "title": "Lab Review: Rooms, Pets & Positions",
-      "modality": "INTRO_RAW_SYNTAX",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Where Are the Keys?",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-15-L1-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Synthesis: Nodes 11–14 (Gateway 01 Readiness)",
-          "explanation": "Describe rooms and neighborhoods accurately using あります vs います and full spatial anchors.",
-          "grammar_explanation": "Describe rooms and neighborhoods accurately using あります vs います and full spatial anchors.",
-          "default_diagnostic": "Describe rooms and neighborhoods accurately using あります vs います and full spatial anchors.",
-          "target_sentence_ja": "机の上に本があります。椅子の下に猫がいます。",
-          "target_sentence_kana": "つくえのうえにほんがあります。いすのしたにねこがいます。",
-          "target_sentence_romaji": "Tsukue no ue ni hon ga arimasu. Isu no shita ni neko ga imasu.",
-          "target_sentence_en": "There is a book on the desk. There is a cat under the chair.",
-          "hint": "Study the structure for 'There is a book on the desk. There is a cat under the chair.' (Tsukue no ue ni hon ga arimasu. Isu no shita ni neko ga imasu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-102",
-            "VOCAB-N5-111",
-            "VOCAB-N5-025",
-            "VOCAB-N5-103",
-            "VOCAB-N5-113",
-            "VOCAB-N5-121",
-            "VOCAB-N5-122"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-006-V2",
-            "KANJI-N5-021-V1",
-            "KANJI-N5-025-V1",
-            "KANJI-N5-028-V1",
-            "KANJI-N5-029-V1",
-            "KANJI-N5-030-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L1-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match key items for Conversation Lab: Describing Rooms & Neighborhoods:",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "あります / います",
-              "romaji": "arimasu / imasu",
-              "english": "exist (inanimate / animate)"
-            },
-            {
-              "id": "p2",
-              "japanese": "上 / 下 / 中",
-              "romaji": "ue / shita / naka",
-              "english": "on / under / inside"
-            },
-            {
-              "id": "p3",
-              "japanese": "前 / 後ろ",
-              "romaji": "mae / ushiro",
-              "english": "front / behind"
-            },
-            {
-              "id": "p4",
-              "japanese": "右 / 左 / 隣",
-              "romaji": "migi / hidari / tonari",
-              "english": "right / left / next to"
-            },
-            {
-              "id": "p5",
-              "japanese": "A と B の間",
-              "romaji": "A to B no aida",
-              "english": "between A and B"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Where Are the Keys?",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-15-01",
+            "topic": "Where Are the Keys?",
+            "scenario": "You're helping your roommate Ken find his missing keys in the room.",
+            "partner_name": "Ken",
+            "partner_avatar": "K",
+            "partner_role": "Roommate",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "すみません。鍵は部屋にありますか。",
+                    "kana": "すみません。かぎはへやにありますか。",
+                    "romaji": "sumimasen。kagihaheyaniarimasuka。",
+                    "translation": "Excuse me. Are the keys in the room?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Yes — the keys are ON TOP of the desk:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、机の上にあります。",
+                    "kana": "はい、つくえのうえにあります。",
+                    "romaji": "hai、tsukuenoueniarimasu。",
+                    "translation": "Yes, they are on top of the desk.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_found",
+                    "feedback": "Uses に for location and あります for inanimate objects (keys).",
+                    "branch_label": "Exact spot"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、あります。机の上です。",
+                    "kana": "はい、あります。つくえのうえです。",
+                    "romaji": "hai、arimasu。tsukuenouedesu。",
+                    "translation": "Yes, they are here. On the desk.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_split",
+                    "feedback": "Splitting existence + location sounds natural in texting.",
+                    "branch_label": "Two beats"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、机の上にいます。",
+                    "kana": "はい、つくえのうえにいます。",
+                    "romaji": "hai、tsukuenoueniimasu。",
+                    "translation": "Yes, they [animate!] are on the desk.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keys are inanimate — always use あります, never います."
+                  }
+                ]
+              },
+              "t2_found": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "机の上ですか。ありません。",
+                    "kana": "つくえのうえですか。ありません。",
+                    "romaji": "tsukuenouedesuka。arimasen。",
+                    "translation": "On the desk? They aren't there."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Oh! Suggest looking UNDER the chair:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "椅子の下にありますか。",
+                    "kana": "いすのしたにありますか。",
+                    "romaji": "isunoshitaniarimasuka。",
+                    "translation": "Are they under the chair?",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean spatial phrase [Ref] の 下 に ありますか.",
+                    "branch_label": "Ask position"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "椅子の下です。",
+                    "kana": "いすのしたです。",
+                    "romaji": "isunoshitadesu。",
+                    "translation": "Under the chair.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Quick and clear pointer while texting.",
+                    "branch_label": "Direct"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "椅子の上でありません。",
+                    "kana": "いすのうえでありません。",
+                    "romaji": "isunouedearimasen。",
+                    "translation": "Wrong particle and position.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 下 (under), の, and ありません for inanimate existence."
+                  }
+                ]
+              },
+              "t2_split": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！本もありますか。",
+                    "kana": "ありがとうございます！ほんもありますか。",
+                    "romaji": "arigatougozaimasu！honmoarimasuka。",
+                    "translation": "Thanks! Is the book there too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "No, the book isn't on the desk — it's inside the desk:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、机の中にあります。",
+                    "kana": "いいえ、つくえのなかにあります。",
+                    "romaji": "iie、tsukuenonakaniarimasu。",
+                    "translation": "No, it's inside the desk.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "中 marks 'inside' with [Ref] の 中 に.",
+                    "branch_label": "Inside 中"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "机の上にはありません。中にあります。",
+                    "kana": "つくえのうえにはありません。なかにあります。",
+                    "romaji": "tsukuenouenihaarimasen。nakaniarimasu。",
+                    "translation": "It's not on the desk. It's inside.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Great contrast particle には!",
+                    "branch_label": "Contrast には"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "机の中であります。",
+                    "kana": "つくえのなかであります。",
+                    "romaji": "tsukuenonakadearimasu。",
+                    "translation": "Uses で instead of に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Static existence always uses に, never で."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありました！ありがとうございます。",
+                    "kana": "ありました！ありがとうございます。",
+                    "romaji": "arimashita！arigatougozaimasu。",
+                    "translation": "Found them! Thank you!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You guided Ken straight to the keys using spatial に + あります!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、ここです！ありがとうございます。",
+                    "kana": "ああ、ここです！ありがとうございます。",
+                    "romaji": "aa、kokodesu！arigatougozaimasu。",
+                    "translation": "Oh, right here! Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Clean room navigation with 上・下・中!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "You're helping your roommate Ken find his missing keys in the room.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-111",
-            "VOCAB-N5-125",
-            "VOCAB-N5-121",
-            "VOCAB-N5-122",
-            "VOCAB-N5-123",
-            "VOCAB-N5-124",
-            "VOCAB-N5-131",
-            "VOCAB-N5-132",
-            "VOCAB-N5-133",
-            "VOCAB-N5-134"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-009-V2",
-            "KANJI-N5-020-V2",
-            "KANJI-N5-029-V1",
-            "KANJI-N5-030-V1",
-            "KANJI-N5-031-V1",
-            "KANJI-N5-032-V1",
-            "KANJI-N5-033-V1",
-            "KANJI-N5-034-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L1-03",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which verb is for furniture, keys, and buildings?",
-          "target_sentence_ja": "部屋に机があります。",
-          "target_sentence_kana": "へやにつくえがあります。",
-          "target_sentence_romaji": "Heya ni tsukue ga arimasu.",
-          "target_sentence_en": "There is a desk in the room.",
-          "correct_answer": "あります",
-          "options": [
-            "あります",
-            "ちがいます",
-            "いません",
-            "います"
-          ],
-          "distractor_notes": {
-            "います": "For people/animals.",
-            "いません": "Animate negative.",
-            "ちがいます": "Means wrong."
-          },
-          "grammar_explanation": "Inanimate = あります.",
-          "default_diagnostic": "Inanimate = あります.",
-          "hint": "Inanimate = あります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-102",
-            "VOCAB-N5-104"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-021-V1",
-            "KANJI-N5-022-V1",
-            "KANJI-N5-023-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L1-04",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which verb is for people, dogs, and cats?",
-          "target_sentence_ja": "部屋に猫がいます。",
-          "target_sentence_kana": "へやにねこがいます。",
-          "target_sentence_romaji": "Heya ni neko ga imasu.",
-          "target_sentence_en": "There is a cat in the room.",
-          "correct_answer": "います",
-          "options": [
-            "います",
-            "じゃありません",
-            "ありません",
-            "あります"
-          ],
-          "distractor_notes": {
-            "あります": "For objects.",
-            "ありません": "Inanimate negative.",
-            "じゃありません": "Noun copula."
-          },
-          "grammar_explanation": "Animate = います.",
-          "default_diagnostic": "Animate = います.",
-          "hint": "Animate = います.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-111",
-            "VOCAB-N5-104",
-            "VOCAB-N5-113"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-022-V1",
-            "KANJI-N5-023-V1",
-            "KANJI-N5-025-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L1-05",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "What does '何もありません' mean?",
-          "target_sentence_ja": "ここに何もありません。",
-          "target_sentence_kana": "ここになにもありません。",
-          "target_sentence_romaji": "Koko ni nani mo arimasen.",
-          "target_sentence_en": "There is nothing here.",
-          "correct_answer": "There is nothing",
-          "options": [
-            "There is no one",
-            "What is here?",
-            "There is everything",
-            "There is nothing"
-          ],
-          "distractor_notes": {
-            "There is no one": "誰もいません.",
-            "What is here?": "何がありますか.",
-            "There is everything": "Wrong."
-          },
-          "grammar_explanation": "何 + も + ありません.",
-          "default_diagnostic": "何 + も + ありません.",
-          "hint": "何 + も + ありません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-061",
-            "VOCAB-N5-071"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-15-L1-06",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "What does '誰もいません' mean?",
-          "target_sentence_ja": "教室に誰もいません。",
-          "target_sentence_kana": "きょうしつにだれもいません。",
-          "target_sentence_romaji": "Kyoushitsu ni dare mo imasen.",
-          "target_sentence_en": "There is no one in the classroom.",
-          "correct_answer": "There is no one",
-          "options": [
-            "There is nothing",
-            "Who is here?",
-            "There is no one",
-            "Everyone is here"
-          ],
-          "distractor_notes": {
-            "There is nothing": "何もありません.",
-            "Who is here?": "誰がいますか.",
-            "Everyone is here": "Wrong."
-          },
-          "grammar_explanation": "誰 + も + いません.",
-          "default_diagnostic": "誰 + も + いません.",
-          "hint": "誰 + も + いません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-065",
-            "VOCAB-N5-034",
-            "VOCAB-N5-071"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-15-L1-07",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the reading of 部屋:",
-          "target_sentence_ja": "私の部屋はここです。",
-          "target_sentence_kana": "わたしのへやはここです。",
-          "target_sentence_romaji": "Watashi no heya wa koko desu.",
-          "target_sentence_en": "My room is here.",
-          "correct_answer": "へや",
-          "options": [
-            "ぶや",
-            "いす",
-            "つくえ",
-            "へや"
-          ],
-          "distractor_notes": {
-            "ぶや": "Special reading is へや.",
-            "つくえ": "Desk.",
-            "いす": "Chair."
-          },
-          "grammar_explanation": "部屋 = へや.",
-          "default_diagnostic": "部屋 = へや.",
-          "hint": "部屋 = へや.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-054",
-            "VOCAB-N5-001",
-            "VOCAB-N5-061",
-            "VOCAB-N5-104"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-001-V1",
-            "KANJI-N5-022-V1",
-            "KANJI-N5-023-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L1-08",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the reading of 後ろ:",
-          "target_sentence_ja": "椅子の後ろにあります。",
-          "target_sentence_kana": "いすのうしろにあります。",
-          "target_sentence_romaji": "Isu no ushiro ni arimasu.",
-          "target_sentence_en": "It is behind the chair.",
-          "correct_answer": "うしろ",
-          "options": [
-            "うえ",
-            "あと",
-            "まえ",
-            "うしろ"
-          ],
-          "distractor_notes": {
-            "まえ": "Front.",
-            "あと": "After.",
-            "うえ": "Above."
-          },
-          "grammar_explanation": "後ろ = うしろ.",
-          "default_diagnostic": "後ろ = うしろ.",
-          "hint": "後ろ = うしろ.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-125",
-            "VOCAB-N5-103"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-028-V1",
-            "KANJI-N5-032-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L1-09",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the reading of 間 in 'AとBの間':",
-          "target_sentence_ja": "机と椅子の間にあります。",
-          "target_sentence_kana": "つくえといすのあいだにあります。",
-          "target_sentence_romaji": "Tsukue to isu no aida ni arimasu.",
-          "target_sentence_en": "It is between the desk and chair.",
-          "correct_answer": "あいだ",
-          "options": [
-            "かん",
-            "あいだ",
-            "ま",
-            "となり"
-          ],
-          "distractor_notes": {
-            "ま": "Used in 間違い.",
-            "かん": "Used in 時間.",
-            "となり": "隣."
-          },
-          "grammar_explanation": "Spatial 間 = あいだ.",
-          "default_diagnostic": "Spatial 間 = あいだ.",
-          "hint": "Spatial 間 = あいだ.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-102",
-            "VOCAB-N5-133",
-            "VOCAB-N5-103"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-020-V2",
-            "KANJI-N5-021-V1",
-            "KANJI-N5-028-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L1-10",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the reading of 近く:",
-          "target_sentence_ja": "学校の近くにあります。",
-          "target_sentence_kana": "がっこうのちかくにあります。",
-          "target_sentence_romaji": "Gakkou no chikaku ni arimasu.",
-          "target_sentence_en": "It is near the school.",
-          "correct_answer": "ちかく",
-          "options": [
-            "そと",
-            "ちかく",
-            "なか",
-            "となり"
-          ],
-          "distractor_notes": {
-            "そと": "Outside.",
-            "となり": "Next to.",
-            "なか": "Inside."
-          },
-          "grammar_explanation": "近く = ちかく.",
-          "default_diagnostic": "近く = ちかく.",
-          "hint": "近く = ちかく.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-135"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-002-V2",
-            "KANJI-N5-016-V1",
-            "KANJI-N5-035-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L1-11",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which particle connects A and B in 'A [___] B の間'?",
-          "target_sentence_ja": "教室と図書館の間にあります。",
-          "target_sentence_kana": "きょうしつととしょかんのあいだにあります。",
-          "target_sentence_romaji": "Kyoushitsu to toshokan no aida ni arimasu.",
-          "target_sentence_en": "It is between the classroom and library.",
-          "correct_answer": "と",
-          "options": [
-            "の",
-            "と",
-            "は",
-            "に"
-          ],
-          "distractor_notes": {
-            "の": "Use と between A and B.",
-            "に": "Goes after 間.",
-            "は": "Wrong."
-          },
-          "grammar_explanation": "[A] と [B] の間.",
-          "default_diagnostic": "[A] と [B] の間.",
-          "hint": "[A] と [B] の間.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-065",
-            "VOCAB-N5-066",
-            "VOCAB-N5-101",
-            "VOCAB-N5-133"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-020-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L1-12",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which word means 'girl'?",
-          "target_sentence_ja": "あそこに女の子がいます。",
-          "target_sentence_kana": "あそこにおんなのこがいます。",
-          "target_sentence_romaji": "Asoko ni onna no ko ga imasu.",
-          "target_sentence_en": "There is a girl over there.",
-          "correct_answer": "女の子",
-          "options": [
-            "男の人",
-            "女の人",
-            "男の子",
-            "女の子"
-          ],
-          "distractor_notes": {
-            "男の子": "Boy.",
-            "女の人": "Woman.",
-            "男の人": "Man."
-          },
-          "grammar_explanation": "女 + の + 子.",
-          "default_diagnostic": "女 + の + 子.",
-          "hint": "女 + の + 子.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-063",
-            "VOCAB-N5-111",
-            "VOCAB-N5-115",
-            "VOCAB-N5-062"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-027-V1",
-            "KANJI-N5-028-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L1-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which word means 'outside'?",
-          "target_sentence_ja": "部屋の外に犬がいます。",
-          "target_sentence_kana": "へやのそとにいぬがいます。",
-          "target_sentence_romaji": "Heya no soto ni inu ga imasu.",
-          "target_sentence_en": "There is a dog outside the room.",
-          "correct_answer": "外",
-          "options": [
-            "下",
-            "外",
-            "中",
-            "隣"
-          ],
-          "distractor_notes": {
-            "中": "Inside.",
-            "隣": "Next to.",
-            "下": "Under."
-          },
-          "grammar_explanation": "外 = outside.",
-          "default_diagnostic": "外 = outside.",
-          "hint": "外 = outside.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-111",
-            "VOCAB-N5-104",
-            "VOCAB-N5-112",
-            "VOCAB-N5-136"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-022-V1",
-            "KANJI-N5-023-V1",
-            "KANJI-N5-024-V1",
-            "KANJI-N5-036-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L1-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which sentence is grammatically sound?",
-          "target_sentence_ja": "机の上に鍵があります。",
-          "target_sentence_kana": "つくえのうえにかぎがあります。",
-          "target_sentence_romaji": "Tsukue no ue ni kagi ga arimasu.",
-          "target_sentence_en": "There is a key on the desk.",
-          "correct_answer": "机の上に鍵があります。",
-          "options": [
-            "机の上に鍵があります。",
-            "机上に鍵がいます。",
-            "机の上で鍵があります。",
-            "机の上に鍵をあります。"
-          ],
-          "distractor_notes": {
-            "机の上で鍵があります。": "Use に.",
-            "机の上に鍵をあります。": "Use が.",
-            "机上に鍵がいます。": "Missing の & wrong verb."
-          },
-          "grammar_explanation": "[Ref] の [Pos] に [N] が あります.",
-          "default_diagnostic": "[Ref] の [Pos] に [N] が あります.",
-          "hint": "[Ref] の [Pos] に [N] が あります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-102",
-            "VOCAB-N5-105",
-            "VOCAB-N5-121"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-021-V1",
-            "KANJI-N5-029-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L1-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which particle marks the static location in existence sentences?",
-          "target_sentence_ja": "図書館に先生がいます。",
-          "target_sentence_kana": "としょかんにせんせいがいます。",
-          "target_sentence_romaji": "Toshokan ni sensei ga imasu.",
-          "target_sentence_en": "There is a teacher in the library.",
-          "correct_answer": "に",
-          "options": [
-            "を",
-            "で",
-            "に",
-            "へ"
-          ],
-          "distractor_notes": {
-            "で": "Action site.",
-            "を": "Object.",
-            "へ": "Direction."
-          },
-          "grammar_explanation": "Static existence takes に.",
-          "default_diagnostic": "Static existence takes に.",
-          "hint": "Static existence takes に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-066",
-            "VOCAB-N5-003",
-            "VOCAB-N5-111"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-003-V1",
-            "KANJI-N5-004-V1"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-15-L2",
       "lesson_number": 2,
-      "title": "Lab Drills: Negative Existence & Contrast",
-      "modality": "POLARITY_VARIATION",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Searching for the Cat",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-15-L2-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Review: Negative Existence & Spatial Corrections",
-          "explanation": "Align いいえ with ありません/いません and contrast true vs false locations cleanly.",
-          "grammar_explanation": "Align いいえ with ありません/いません and contrast true vs false locations cleanly.",
-          "default_diagnostic": "Align いいえ with ありません/いません and contrast true vs false locations cleanly.",
-          "target_sentence_ja": "いいえ、机の上にありません。下にあります。",
-          "target_sentence_kana": "いいえ、つくえのうえにありません。したにあります。",
-          "target_sentence_romaji": "Iie, tsukue no ue ni arimasen. Shita ni arimasu.",
-          "target_sentence_en": "No, it is not on the desk. It is under it.",
-          "hint": "Study the structure for 'No, it is not on the desk. It is under it.' (Iie, tsukue no ue ni arimasen. Shita ni arimasu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-014",
-            "VOCAB-N5-102",
-            "VOCAB-N5-121",
-            "VOCAB-N5-122"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-021-V1",
-            "KANJI-N5-029-V1",
-            "KANJI-N5-030-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L2-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match positive and negative forms (Conversation Lab: Describing Rooms & Neighborhoods):",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "何もありません",
-              "romaji": "nani mo arimasen",
-              "english": "there is nothing"
-            },
-            {
-              "id": "p2",
-              "japanese": "誰もいません",
-              "romaji": "dare mo imasen",
-              "english": "there is no one"
-            },
-            {
-              "id": "p3",
-              "japanese": "右にありません",
-              "romaji": "migi ni arimasen",
-              "english": "not on the right"
-            },
-            {
-              "id": "p4",
-              "japanese": "外にいません",
-              "romaji": "soto ni imasen",
-              "english": "not outside"
-            },
-            {
-              "id": "p5",
-              "japanese": "隣にありません",
-              "romaji": "tonari ni arimasen",
-              "english": "not next to it"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Searching for the Cat",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-15-02",
+            "topic": "Searching for the Cat",
+            "scenario": "Anna texts you asking where her cat is.",
+            "partner_name": "Anna",
+            "partner_avatar": "A",
+            "partner_role": "Neighbor",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "猫は部屋にいますか。",
+                    "kana": "ねこはへやにいますか。",
+                    "romaji": "nekohaheyaniimasuka。",
+                    "translation": "Is the cat in the room?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "No, the cat isn't in the room — it's outside:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、いません。外にいます。",
+                    "kana": "いいえ、いません。そとにいます。",
+                    "romaji": "iie、imasen。sotoniimasu。",
+                    "translation": "No, it isn't. It's outside.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_dog",
+                    "feedback": "Uses います / いません properly for living creatures like cats.",
+                    "branch_label": "Animate います"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、部屋にはいません。外です。",
+                    "kana": "いいえ、へやにはいません。そとです。",
+                    "romaji": "iie、heyanihaimasen。sotodesu。",
+                    "translation": "No, not in the room. Outside.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_check",
+                    "feedback": "Natural contrast pointing straight outside.",
+                    "branch_label": "Contrast には"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、ありません。外にあります。",
+                    "kana": "いいえ、ありません。そとにあります。",
+                    "romaji": "iie、arimasen。sotoniarimasu。",
+                    "translation": "Uses inanimate あります for a cat.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Cats are animate — use います / いません, never あります."
+                  }
+                ]
+              },
+              "t2_dog": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "犬も外にいますか。",
+                    "kana": "いぬもそとにいますか。",
+                    "romaji": "inumosotoniimasuka。",
+                    "translation": "Is the dog outside too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Yes, the dog is outside behind the car:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、車の後ろにいます。",
+                    "kana": "はい、くるまのうしろにいます。",
+                    "romaji": "hai、kurumanoushironiimasu。",
+                    "translation": "Yes, it's behind the car.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Exact placement: 車の後ろにいます.",
+                    "branch_label": "Behind 後ろ"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、犬もいます。車の後ろです。",
+                    "kana": "はい、いぬもいます。くるまのうしろです。",
+                    "romaji": "hai、inumoimasu。kurumanoushirodesu。",
+                    "translation": "Yes, the dog is there too. Behind the car.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Includes the dog cleanly with も.",
+                    "branch_label": "With も"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、車の後ろにあります。",
+                    "kana": "はい、くるまのうしろにあります。",
+                    "romaji": "hai、kurumanoushironiarimasu。",
+                    "translation": "Uses inanimate あります for a dog.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use います for dogs and other living beings."
+                  }
+                ]
+              },
+              "t2_check": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "どこにいますか。",
+                    "kana": "どこにいますか。",
+                    "romaji": "dokoniimasuka。",
+                    "translation": "Where is it?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say it is between the dog and the chair:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "犬と椅子の間にいます。",
+                    "kana": "いぬといすのあいだにいます。",
+                    "romaji": "inutoisunoaidaniimasu。",
+                    "translation": "It's between the dog and the chair.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Exact pattern: A と B の 間 に います.",
+                    "branch_label": "[A]と[B]の間"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "椅子の右にいます。",
+                    "kana": "いすのみぎにいます。",
+                    "romaji": "isunomiginiimasu。",
+                    "translation": "It's to the right of the chair.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clear directional anchor using 右.",
+                    "branch_label": "Right 右"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "犬や椅子の間にいます。",
+                    "kana": "いぬやいすのあいだにいます。",
+                    "romaji": "inuyaisunoaidaniimasu。",
+                    "translation": "Uses や instead of と.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Between two exact objects always requires と: A と B の間."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いました！ありがとうございます！",
+                    "kana": "いました！ありがとうございます！",
+                    "romaji": "imashita！arigatougozaimasu！",
+                    "translation": "There it is! Thank you!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You kept animate います vs inanimate あります crystal clear!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、外ですね。ありがとうございます。",
+                    "kana": "ああ、そとですね。ありがとうございます。",
+                    "romaji": "aa、sotodesune。arigatougozaimasu。",
+                    "translation": "Oh, outside! Thanks."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Great spatial anchoring with 後ろ, 右, and 間!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Anna texts you asking where her cat is.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-034",
-            "VOCAB-N5-071",
-            "VOCAB-N5-131",
-            "VOCAB-N5-134",
-            "VOCAB-N5-136"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-033-V1",
-            "KANJI-N5-036-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L2-03",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Correct '鍵は机の上にありますか。' (it's under the desk):",
-          "target_sentence_ja": "いいえ、上にありません。下にあります。",
-          "target_sentence_kana": "いいえ、うえにありません。したにあります。",
-          "target_sentence_romaji": "Iie, ue ni arimasen. Shita ni arimasu.",
-          "target_sentence_en": "No, it is not on top. It is under it.",
-          "correct_answer": "いいえ、上にありません。下にあります。",
-          "options": [
-            "いいえ、下にありません。",
-            "いいえ、上にいません。",
-            "いいえ、上にありません。下にあります。",
-            "はい、下にあります。"
-          ],
-          "distractor_notes": {
-            "いいえ、上にいません。": "Inanimate.",
-            "はい、下にあります。": "Polarity clash.",
-            "いいえ、下にありません。": "Denies true spot."
-          },
-          "grammar_explanation": "Deny 上, affirm 下.",
-          "default_diagnostic": "Deny 上, affirm 下.",
-          "hint": "Deny 上, affirm 下.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-014",
-            "VOCAB-N5-121",
-            "VOCAB-N5-122"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-029-V1",
-            "KANJI-N5-030-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L2-04",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Correct '猫は部屋の中にいますか。' (it's outside):",
-          "target_sentence_ja": "いいえ、中にいません。外にいます。",
-          "target_sentence_kana": "いいえ、なかにいません。そとにいます。",
-          "target_sentence_romaji": "Iie, naka ni imasen. Soto ni imasu.",
-          "target_sentence_en": "No, it is not inside. It is outside.",
-          "correct_answer": "いいえ、中にいません。外にいます。",
-          "options": [
-            "はい、外にいます。",
-            "いいえ、中にありません。",
-            "いいえ、中にいません。外にいます。",
-            "いいえ、外にいません。"
-          ],
-          "distractor_notes": {
-            "いいえ、中にありません。": "Animate.",
-            "はい、外にいます。": "Polarity clash.",
-            "いいえ、外にいません。": "Denies outside."
-          },
-          "grammar_explanation": "Deny 中, affirm 外.",
-          "default_diagnostic": "Deny 中, affirm 外.",
-          "hint": "Deny 中, affirm 外.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-014",
-            "VOCAB-N5-111",
-            "VOCAB-N5-123",
-            "VOCAB-N5-136"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-009-V2",
-            "KANJI-N5-036-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L2-05",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Say 'There is no one in front of the school':",
-          "target_sentence_ja": "学校の前に誰もいません。",
-          "target_sentence_kana": "がっこうのまえにだれもいません。",
-          "target_sentence_romaji": "Gakkou no mae ni dare mo imasen.",
-          "target_sentence_en": "There is no one in front of the school.",
-          "correct_answer": "学校の前に誰もいません。",
-          "options": [
-            "学校の前に誰もいません。",
-            "学校の前に誰もありません。",
-            "学校の前に誰もいます。",
-            "学校の前に何もいません。"
-          ],
-          "distractor_notes": {
-            "学校の前に何もいません。": "Use 誰 for people.",
-            "学校の前に誰もいます。": "Must be negative.",
-            "学校の前に誰もありません。": "People take いません."
-          },
-          "grammar_explanation": "誰 + も + いません.",
-          "default_diagnostic": "誰 + も + いません.",
-          "hint": "誰 + も + いません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-034",
-            "VOCAB-N5-124",
-            "VOCAB-N5-071"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-002-V2",
-            "KANJI-N5-016-V1",
-            "KANJI-N5-031-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L2-06",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Say 'There is nothing between the desk and the chair':",
-          "target_sentence_ja": "机と椅子の間に何もありません。",
-          "target_sentence_kana": "つくえといすのあいだになにもありません。",
-          "target_sentence_romaji": "Tsukue to isu no aida ni nani mo arimasen.",
-          "target_sentence_en": "There is nothing between the desk and the chair.",
-          "correct_answer": "机と椅子の間に何もありません。",
-          "options": [
-            "机と椅子の間に何もありません。",
-            "机と椅子の間に何もあります。",
-            "机と椅子の間に誰もありません。",
-            "机の椅子の間に何もありません。"
-          ],
-          "distractor_notes": {
-            "机と椅子の間に誰もありません。": "Wrong word & verb.",
-            "机の椅子の間に何もありません。": "Use と.",
-            "机と椅子の間に何もあります。": "Must be negative."
-          },
-          "grammar_explanation": "間に + 何もありません.",
-          "default_diagnostic": "間に + 何もありません.",
-          "hint": "間に + 何もありません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-102",
-            "VOCAB-N5-133",
-            "VOCAB-N5-103",
-            "VOCAB-N5-071"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-020-V2",
-            "KANJI-N5-021-V1",
-            "KANJI-N5-028-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L2-07",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Say 'There is no university near here':",
-          "target_sentence_ja": "この近くに大学はありません。",
-          "target_sentence_kana": "このちかくにだいがくはありません。",
-          "target_sentence_romaji": "Kono chikaku ni daigaku wa arimasen.",
-          "target_sentence_en": "There is no university near here.",
-          "correct_answer": "この近くに大学はありません。",
-          "options": [
-            "この外に大学はありません。",
-            "この近くに大学はありません。",
-            "この近くに大学はあります。",
-            "この近くに大学はいます。"
-          ],
-          "distractor_notes": {
-            "この近くに大学はいます。": "Inanimate.",
-            "この近くに大学はあります。": "Affirmative.",
-            "この外に大学はありません。": "Outside."
-          },
-          "grammar_explanation": "この近くに + ありません.",
-          "default_diagnostic": "この近くに + ありません.",
-          "hint": "この近くに + ありません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-051",
-            "VOCAB-N5-135"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-002-V2",
-            "KANJI-N5-013-V1",
-            "KANJI-N5-035-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L2-08",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Say 'Mr. Tanaka is not next to Mr. Smith':",
-          "target_sentence_ja": "田中さんはスミスさんの隣にいません。",
-          "target_sentence_kana": "たなかさんはすみすさんのとなりにいません。",
-          "target_sentence_romaji": "Tanaka-san wa Sumisu-san no tonari ni imasen.",
-          "target_sentence_en": "Tanaka is not next to Smith.",
-          "correct_answer": "田中さんはスミスさんの隣にいません。",
-          "options": [
-            "田中さんはスミスさんの後ろにいません。",
-            "田中さんはスミスさんの隣にありません。",
-            "田中さんはスミスさんの隣にいません。",
-            "田中さんはスミスさんの隣にいます。"
-          ],
-          "distractor_notes": {
-            "田中さんはスミスさんの隣にありません。": "People take いません.",
-            "田中さんはスミスさんの隣にいます。": "Affirmative.",
-            "田中さんはスミスさんの後ろにいません。": "Behind."
-          },
-          "grammar_explanation": "隣に + いません.",
-          "default_diagnostic": "隣に + いません.",
-          "hint": "隣に + いません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-011",
-            "VOCAB-N5-012",
-            "VOCAB-N5-134",
-            "VOCAB-N5-032",
-            "VOCAB-N5-123"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-008-V1",
-            "KANJI-N5-009-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L2-09",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Say 'The library is not on the left; it is on the right':",
-          "target_sentence_ja": "図書館は左にありません。右にあります。",
-          "target_sentence_kana": "としょかんはひだりにありません。みぎにあります。",
-          "target_sentence_romaji": "Toshokan wa hidari ni arimasen. Migi ni arimasu.",
-          "target_sentence_en": "The library is not on the left. It is on the right.",
-          "correct_answer": "図書館は左にありません。右にあります。",
-          "options": [
-            "図書館は左にいません。",
-            "はい、右にあります。",
-            "図書館は左にありません。右にあります。",
-            "図書館は右にありません。左にあります。"
-          ],
-          "distractor_notes": {
-            "図書館は右にありません。左にあります。": "Swapped.",
-            "図書館は左にいません。": "Inanimate.",
-            "はい、右にあります。": "Polarity clash."
-          },
-          "grammar_explanation": "Deny 左, affirm 右.",
-          "default_diagnostic": "Deny 左, affirm 右.",
-          "hint": "Deny 左, affirm 右.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-066",
-            "VOCAB-N5-101",
-            "VOCAB-N5-132",
-            "VOCAB-N5-131"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-033-V1",
-            "KANJI-N5-034-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L2-10",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Say 'No dog is behind the car':",
-          "target_sentence_ja": "車の後ろに犬はいません。",
-          "target_sentence_kana": "くるまのうしろにいぬはいません。",
-          "target_sentence_romaji": "Kuruma no ushiro ni inu wa imasen.",
-          "target_sentence_en": "There is no dog behind the car.",
-          "correct_answer": "車の後ろに犬はいません。",
-          "options": [
-            "車の後ろに犬はいます。",
-            "車の後ろに犬はありません。",
-            "車の前に犬はいません。",
-            "車の後ろに犬はいません。"
-          ],
-          "distractor_notes": {
-            "車の後ろに犬はありません。": "Animate.",
-            "車の前に犬はいません。": "In front.",
-            "車の後ろに犬はいます。": "Affirmative."
-          },
-          "grammar_explanation": "後ろに + いません.",
-          "default_diagnostic": "後ろに + いません.",
-          "hint": "後ろに + いません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-052",
-            "VOCAB-N5-125",
-            "VOCAB-N5-013",
-            "VOCAB-N5-112"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-014-V1",
-            "KANJI-N5-024-V1",
-            "KANJI-N5-032-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L2-11",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Say 'There is no chair in my room either':",
-          "target_sentence_ja": "私の部屋にも椅子はありません。",
-          "target_sentence_kana": "わたしのへやにもいすはありません。",
-          "target_sentence_romaji": "Watashi no heya ni mo isu wa arimasen.",
-          "target_sentence_en": "There is no chair in my room either.",
-          "correct_answer": "私の部屋にも椅子はありません。",
-          "options": [
-            "私の部屋にも椅子はいません。",
-            "私の部屋にも椅子はありません。",
-            "私の部屋もに椅子はありません。",
-            "私の部屋にも椅子はあります。"
-          ],
-          "distractor_notes": {
-            "私の部屋もに椅子はありません。": "Wrong order.",
-            "私の部屋にも椅子はあります。": "Affirmative.",
-            "私の部屋にも椅子はいません。": "Inanimate."
-          },
-          "grammar_explanation": "部屋 + に + も.",
-          "default_diagnostic": "部屋 + に + も.",
-          "hint": "部屋 + に + も.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-054",
-            "VOCAB-N5-001",
-            "VOCAB-N5-103",
-            "VOCAB-N5-104",
-            "VOCAB-N5-071"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-001-V1",
-            "KANJI-N5-022-V1",
-            "KANJI-N5-023-V1",
-            "KANJI-N5-028-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L2-12",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Ask 'Isn't there a dictionary inside the classroom?'",
-          "target_sentence_ja": "教室の中に辞書はありませんか。",
-          "target_sentence_kana": "きょうしつのなかにじしょはありませんか。",
-          "target_sentence_romaji": "Kyoushitsu no naka ni jisho wa arimasen ka.",
-          "target_sentence_en": "Isn't there a dictionary inside the classroom?",
-          "correct_answer": "教室の中に辞書はありませんか。",
-          "options": [
-            "教室の中に辞書はありません。",
-            "教室の中に辞書はありませんか。",
-            "教室の中に辞書はありますか。",
-            "教室の中に辞書はいませんか。"
-          ],
-          "distractor_notes": {
-            "教室の中に辞書はありますか。": "Affirmative.",
-            "教室の中に辞書はありません。": "Statement.",
-            "教室の中に辞書はいませんか。": "Inanimate."
-          },
-          "grammar_explanation": "ありません + か.",
-          "default_diagnostic": "ありません + か.",
-          "hint": "ありません + か.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-065",
-            "VOCAB-N5-031",
-            "VOCAB-N5-123"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-009-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L2-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Say 'There is no umbrella under the chair':",
-          "target_sentence_ja": "椅子の下に傘はありません。",
-          "target_sentence_kana": "いすのしたにかさはありません。",
-          "target_sentence_romaji": "Isu no shita ni kasa wa arimasen.",
-          "target_sentence_en": "There is no umbrella under the chair.",
-          "correct_answer": "椅子の下に傘はありません。",
-          "options": [
-            "椅子の下に傘はいません。",
-            "椅子の下に傘はありません。",
-            "椅子の上に傘はありません。",
-            "椅子の下に傘はあります。"
-          ],
-          "distractor_notes": {
-            "椅子の上に傘はありません。": "On top.",
-            "椅子の下に傘はあります。": "Affirmative.",
-            "椅子の下に傘はいません。": "Inanimate."
-          },
-          "grammar_explanation": "下に + ありません.",
-          "default_diagnostic": "下に + ありません.",
-          "hint": "下に + ありません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-032",
-            "VOCAB-N5-103",
-            "VOCAB-N5-122"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-028-V1",
-            "KANJI-N5-030-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L2-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the valid contrast between people and objects:",
-          "target_sentence_ja": "子供はいません。でも、机はあります。",
-          "target_sentence_kana": "こどもはいません。でも、つくえはあります。",
-          "target_sentence_romaji": "Kodomo wa imasen. Demo, tsukue wa arimasu.",
-          "target_sentence_en": "There are no children, but there is a desk.",
-          "correct_answer": "子供はいません。机はあります。",
-          "options": [
-            "子供はいません。机はいません。",
-            "子供はありません。机はいます。",
-            "子供はありません。机はあります。",
-            "子供はいません。机はあります。"
-          ],
-          "distractor_notes": {
-            "子供はありません。机はいます。": "Swapped.",
-            "子供はいません。机はいません。": "Desk takes あります.",
-            "子供はありません。机はあります。": "Child takes います."
-          },
-          "grammar_explanation": "Child -> いません; desk -> あります.",
-          "default_diagnostic": "Child -> いません; desk -> あります.",
-          "hint": "Child -> いません; desk -> あります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-102",
-            "VOCAB-N5-116",
-            "VOCAB-N5-013",
-            "VOCAB-N5-071"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-021-V1",
-            "KANJI-N5-028-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L2-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the sentence with NO errors:",
-          "target_sentence_ja": "部屋の後ろに誰もいません。",
-          "target_sentence_kana": "へやのうしろにだれもいません。",
-          "target_sentence_romaji": "Heya no ushiro ni dare mo imasen.",
-          "target_sentence_en": "There is no one behind the room.",
-          "correct_answer": "部屋の後ろに誰もいません。",
-          "options": [
-            "部屋の後ろに誰もいます。",
-            "部屋の後ろで誰もいません。",
-            "部屋の後ろに誰もいません。",
-            "部屋の後ろに何もいません。"
-          ],
-          "distractor_notes": {
-            "部屋の後ろに何もいません。": "Wrong word.",
-            "部屋の後ろに誰もいます。": "Must be negative.",
-            "部屋の後ろで誰もいません。": "Use に."
-          },
-          "grammar_explanation": "誰 + も + いません.",
-          "default_diagnostic": "誰 + も + いません.",
-          "hint": "誰 + も + いません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-125",
-            "VOCAB-N5-034",
-            "VOCAB-N5-104",
-            "VOCAB-N5-071"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-022-V1",
-            "KANJI-N5-023-V1",
-            "KANJI-N5-032-V1"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-15-L3",
       "lesson_number": 3,
-      "title": "Lab Assembly: Layout Descriptions",
-      "modality": "SYNTACTIC_ASSEMBLY",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Apartment Layout",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-15-L3-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Assemble Full Spatial Descriptions",
-          "explanation": "Construct clean Batch 03 room, pet, and landmark sentences from atomic tokens.",
-          "grammar_explanation": "Construct clean Batch 03 room, pet, and landmark sentences from atomic tokens.",
-          "default_diagnostic": "Construct clean Batch 03 room, pet, and landmark sentences from atomic tokens.",
-          "target_sentence_ja": "部屋の中に机と椅子があります。外に犬がいます。",
-          "target_sentence_kana": "へやのなかにつくえといすがあります。そとにいぬがいます。",
-          "target_sentence_romaji": "Heya no naka ni tsukue to isu ga arimasu. Soto ni inu ga imasu.",
-          "target_sentence_en": "There is a desk and a chair inside the room. Outside, there is a dog.",
-          "hint": "Study the structure for 'There is a desk and a chair inside the room. Outside, there is a dog.' (Heya no naka ni tsukue to isu ga arimasu. Soto ni inu ga imasu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-102",
-            "VOCAB-N5-111",
-            "VOCAB-N5-103",
-            "VOCAB-N5-104",
-            "VOCAB-N5-112",
-            "VOCAB-N5-123",
-            "VOCAB-N5-136"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-009-V2",
-            "KANJI-N5-021-V1",
-            "KANJI-N5-022-V1",
-            "KANJI-N5-023-V1",
-            "KANJI-N5-024-V1",
-            "KANJI-N5-028-V1",
-            "KANJI-N5-036-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L3-02",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'There is a desk and a chair in the room.'",
-          "target_sentence_ja": "部屋の中に机と椅子があります。",
-          "target_sentence_kana": "へやのなかにつくえといすがあります。",
-          "target_sentence_romaji": "Heya no naka ni tsukue to isu ga arimasu.",
-          "target_sentence_en": "There is a desk and a chair in the room.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "部屋"
-            },
-            {
-              "id": "t2",
-              "text": "の"
-            },
-            {
-              "id": "t3",
-              "text": "中"
-            },
-            {
-              "id": "t4",
-              "text": "に"
-            },
-            {
-              "id": "t5",
-              "text": "机"
-            },
-            {
-              "id": "t6",
-              "text": "と"
-            },
-            {
-              "id": "t7",
-              "text": "椅子"
-            },
-            {
-              "id": "t8",
-              "text": "が"
-            },
-            {
-              "id": "t9",
-              "text": "あります"
-            },
-            {
-              "id": "t10",
-              "text": "います"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Apartment Layout",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-15-03",
+            "topic": "Apartment Layout",
+            "scenario": "Emma is asking how your new room is arranged.",
+            "partner_name": "Emma",
+            "partner_avatar": "E",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "部屋に何がありますか。",
+                    "kana": "へやになにがありますか。",
+                    "romaji": "heyaninanigaarimasuka。",
+                    "translation": "What is in the room?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Emma there is a desk and a chair:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "机と椅子があります。",
+                    "kana": "つくえといすがあります。",
+                    "romaji": "tsukuetoisugaarimasu。",
+                    "translation": "There is a desk and a chair.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_where",
+                    "feedback": "Uses と to join both items and あります for existence.",
+                    "branch_label": "List with と"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "机があります。椅子もあります。",
+                    "kana": "つくえがあります。いすもあります。",
+                    "romaji": "tsukuegaarimasu。isumoarimasu。",
+                    "translation": "There is a desk. There is a chair too.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_also",
+                    "feedback": "Natural two-sentence listing using も.",
+                    "branch_label": "Add with も"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "机と椅子がいます。",
+                    "kana": "つくえといすがいます。",
+                    "romaji": "tsukuetoisugaimasu。",
+                    "translation": "Uses animate います for furniture.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Furniture is inanimate — use あります."
+                  }
+                ]
+              },
+              "t2_where": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "椅子は机の前ですか。",
+                    "kana": "いすはつくえのまえですか。",
+                    "romaji": "isuhatsukuenomaedesuka。",
+                    "translation": "Is the chair in front of the desk?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Yes — and there's a dictionary to the left of the desk:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、前です。左に辞書があります。",
+                    "kana": "はい、まえです。ひだりにじしょがあります。",
+                    "romaji": "hai、maedesu。hidarinijishogaarimasu。",
+                    "translation": "Yes, in front. To the left there is a dictionary.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Pairs 前 and 左 accurately.",
+                    "branch_label": "Compact"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、机の前にあります。机の左に辞書もあります。",
+                    "kana": "はい、つくえのまえにあります。つくえのひだりにじしょもあります。",
+                    "romaji": "hai、tsukuenomaeniarimasu。tsukuenohidarinijishomoarimasu。",
+                    "translation": "Yes, in front of the desk. There's also a dictionary to its left.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Full spatial precision using の前 and の左.",
+                    "branch_label": "Detailed"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、机の前をあります。",
+                    "kana": "はい、つくえのまえをあります。",
+                    "romaji": "hai、tsukuenomaeoarimasu。",
+                    "translation": "Uses を instead of に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Location of existence takes に, not を."
+                  }
+                ]
+              },
+              "t2_also": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "子供も部屋にいますか。",
+                    "kana": "こどももへやにいますか。",
+                    "romaji": "kodomomoheyaniimasuka。",
+                    "translation": "Are the children in the room too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "No — the boy and girl are outside next to the library:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、男の子と女の子は外にいます。",
+                    "kana": "いいえ、おとこのことおんなのこはそとにいます。",
+                    "romaji": "iie、otokonokotoonnanokohasotoniimasu。",
+                    "translation": "No, the boy and girl are outside.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Great shift to います for children!",
+                    "branch_label": "Animate います"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、いません。図書館の隣です。",
+                    "kana": "いいえ、いません。としょかんのとなりです。",
+                    "romaji": "iie、imasen。toshokannotonaridesu。",
+                    "translation": "No, they aren't. Next to the library.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Uses 隣 (next to) cleanly.",
+                    "branch_label": "Next to 隣"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、ありません。",
+                    "kana": "いいえ、ありません。",
+                    "romaji": "iie、arimasen。",
+                    "translation": "Uses inanimate ありません for children.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use いません for people!"
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。いい部屋ですね。",
+                    "kana": "ああ、そうですか。いいへやですね。",
+                    "romaji": "aa、soudesuka。iiheyadesune。",
+                    "translation": "Oh, I see. Nice room!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You described a room cleanly with 前, 左, and 外."
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Clean control of あります/います and spatial nouns!"
+              }
             }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ]
-          ],
-          "acceptable_answers": [
-            "部屋の中に机と椅子があります",
-            "部屋 の 中 に 机 と 椅子 が あります",
-            "部屋の中に机と椅子があります。",
-            "部屋 の 中 に 机 と 椅子 が あります。"
-          ],
-          "grammar_explanation": "中 + に + 机 + と + 椅子 + が + あります.",
-          "default_diagnostic": "中 + に + 机 + と + 椅子 + が + あります.",
-          "hint": "中 + に + 机 + と + 椅子 + が + あります.",
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Emma is asking how your new room is arranged.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-102",
-            "VOCAB-N5-103",
-            "VOCAB-N5-104",
-            "VOCAB-N5-123"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-009-V2",
-            "KANJI-N5-021-V1",
-            "KANJI-N5-022-V1",
-            "KANJI-N5-023-V1",
-            "KANJI-N5-028-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L3-03",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'There is a key on the desk.'",
-          "target_sentence_ja": "机の上に鍵があります。",
-          "target_sentence_kana": "つくえのうえにかぎがあります。",
-          "target_sentence_romaji": "Tsukue no ue ni kagi ga arimasu.",
-          "target_sentence_en": "There is a key on the desk.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "机"
-            },
-            {
-              "id": "t2",
-              "text": "の"
-            },
-            {
-              "id": "t3",
-              "text": "上"
-            },
-            {
-              "id": "t4",
-              "text": "に"
-            },
-            {
-              "id": "t5",
-              "text": "鍵"
-            },
-            {
-              "id": "t6",
-              "text": "が"
-            },
-            {
-              "id": "t7",
-              "text": "あります"
-            },
-            {
-              "id": "t8",
-              "text": "下"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "机の上に鍵があります",
-            "机 の 上 に 鍵 が あります",
-            "机の上に鍵があります。",
-            "机 の 上 に 鍵 が あります。"
-          ],
-          "grammar_explanation": "机 + の + 上 + に.",
-          "default_diagnostic": "机 + の + 上 + に.",
-          "hint": "机 + の + 上 + に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-102",
-            "VOCAB-N5-105",
-            "VOCAB-N5-121"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-021-V1",
-            "KANJI-N5-029-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L3-04",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'There is a cat under the chair.'",
-          "target_sentence_ja": "椅子の下に猫がいます。",
-          "target_sentence_kana": "いすのしたにねこがいます。",
-          "target_sentence_romaji": "Isu no shita ni neko ga imasu.",
-          "target_sentence_en": "There is a cat under the chair.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "椅子"
-            },
-            {
-              "id": "t2",
-              "text": "の"
-            },
-            {
-              "id": "t3",
-              "text": "下"
-            },
-            {
-              "id": "t4",
-              "text": "に"
-            },
-            {
-              "id": "t5",
-              "text": "猫"
-            },
-            {
-              "id": "t6",
-              "text": "が"
-            },
-            {
-              "id": "t7",
-              "text": "います"
-            },
-            {
-              "id": "t8",
-              "text": "あります"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "椅子の下に猫がいます",
-            "椅子 の 下 に 猫 が います",
-            "椅子の下に猫がいます。",
-            "椅子 の 下 に 猫 が います。"
-          ],
-          "grammar_explanation": "椅子 + の + 下 + に.",
-          "default_diagnostic": "椅子 + の + 下 + に.",
-          "hint": "椅子 + の + 下 + に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-111",
-            "VOCAB-N5-103",
-            "VOCAB-N5-113",
-            "VOCAB-N5-122"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-025-V1",
-            "KANJI-N5-028-V1",
-            "KANJI-N5-030-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L3-05",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'There is a dog outside the room.'",
-          "target_sentence_ja": "部屋の外に犬がいます。",
-          "target_sentence_kana": "へやのそとにいぬがいます。",
-          "target_sentence_romaji": "Heya no soto ni inu ga imasu.",
-          "target_sentence_en": "There is a dog outside the room.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "部屋"
-            },
-            {
-              "id": "t2",
-              "text": "の"
-            },
-            {
-              "id": "t3",
-              "text": "外"
-            },
-            {
-              "id": "t4",
-              "text": "に"
-            },
-            {
-              "id": "t5",
-              "text": "犬"
-            },
-            {
-              "id": "t6",
-              "text": "が"
-            },
-            {
-              "id": "t7",
-              "text": "います"
-            },
-            {
-              "id": "t8",
-              "text": "中"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "部屋の外に犬がいます",
-            "部屋 の 外 に 犬 が います",
-            "部屋の外に犬がいます。",
-            "部屋 の 外 に 犬 が います。"
-          ],
-          "grammar_explanation": "部屋 + の + 外 + に.",
-          "default_diagnostic": "部屋 + の + 外 + に.",
-          "hint": "部屋 + の + 外 + に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-111",
-            "VOCAB-N5-104",
-            "VOCAB-N5-112",
-            "VOCAB-N5-136"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-022-V1",
-            "KANJI-N5-023-V1",
-            "KANJI-N5-024-V1",
-            "KANJI-N5-036-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L3-06",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'The library is next to the classroom.'",
-          "target_sentence_ja": "図書館は教室の隣にあります。",
-          "target_sentence_kana": "としょかんはきょうしつのとなりにあります。",
-          "target_sentence_romaji": "Toshokan wa kyoushitsu no tonari ni arimasu.",
-          "target_sentence_en": "The library is next to the classroom.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "図書館"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "教室"
-            },
-            {
-              "id": "t4",
-              "text": "の"
-            },
-            {
-              "id": "t5",
-              "text": "隣"
-            },
-            {
-              "id": "t6",
-              "text": "に"
-            },
-            {
-              "id": "t7",
-              "text": "あります"
-            },
-            {
-              "id": "t8",
-              "text": "います"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "図書館は教室の隣にあります",
-            "図書館 は 教室 の 隣 に あります",
-            "図書館は教室の隣にあります。",
-            "図書館 は 教室 の 隣 に あります。"
-          ],
-          "grammar_explanation": "教室 + の + 隣 + に.",
-          "default_diagnostic": "教室 + の + 隣 + に.",
-          "hint": "教室 + の + 隣 + に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-065",
-            "VOCAB-N5-066",
-            "VOCAB-N5-101",
-            "VOCAB-N5-134"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-15-L3-07",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'There is a car between the school and the library.'",
-          "target_sentence_ja": "学校と図書館の間に車があります。",
-          "target_sentence_kana": "がっこうととしょかんのあいだにくるまがあります。",
-          "target_sentence_romaji": "Gakkou to toshokan no aida ni kuruma ga arimasu.",
-          "target_sentence_en": "There is a car between the school and library.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "学校"
-            },
-            {
-              "id": "t2",
-              "text": "と"
-            },
-            {
-              "id": "t3",
-              "text": "図書館"
-            },
-            {
-              "id": "t4",
-              "text": "の"
-            },
-            {
-              "id": "t5",
-              "text": "間"
-            },
-            {
-              "id": "t6",
-              "text": "に"
-            },
-            {
-              "id": "t7",
-              "text": "車"
-            },
-            {
-              "id": "t8",
-              "text": "が"
-            },
-            {
-              "id": "t9",
-              "text": "あります"
-            },
-            {
-              "id": "t10",
-              "text": "隣"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ]
-          ],
-          "acceptable_answers": [
-            "学校と図書館の間に車があります",
-            "学校 と 図書館 の 間 に 車 が あります",
-            "学校と図書館の間に車があります。",
-            "学校 と 図書館 の 間 に 車 が あります。"
-          ],
-          "grammar_explanation": "学校 + と + 図書館 + の + 間 + に.",
-          "default_diagnostic": "学校 + と + 図書館 + の + 間 + に.",
-          "hint": "学校 + と + 図書館 + の + 間 + に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-066",
-            "VOCAB-N5-101",
-            "VOCAB-N5-052",
-            "VOCAB-N5-133"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-002-V2",
-            "KANJI-N5-014-V1",
-            "KANJI-N5-016-V1",
-            "KANJI-N5-020-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L3-08",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'There is a boy in front of the car.'",
-          "target_sentence_ja": "車の前に男の子がいます。",
-          "target_sentence_kana": "くるまのまえにおとこのこがいます。",
-          "target_sentence_romaji": "Kuruma no mae ni otoko no ko ga imasu.",
-          "target_sentence_en": "There is a boy in front of the car.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "車"
-            },
-            {
-              "id": "t2",
-              "text": "の"
-            },
-            {
-              "id": "t3",
-              "text": "前"
-            },
-            {
-              "id": "t4",
-              "text": "に"
-            },
-            {
-              "id": "t5",
-              "text": "男"
-            },
-            {
-              "id": "t6",
-              "text": "の"
-            },
-            {
-              "id": "t7",
-              "text": "子"
-            },
-            {
-              "id": "t8",
-              "text": "が"
-            },
-            {
-              "id": "t9",
-              "text": "います"
-            },
-            {
-              "id": "t10",
-              "text": "後ろ"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ]
-          ],
-          "acceptable_answers": [
-            "車の前に男の子がいます",
-            "車 の 前 に 男 の 子 が います",
-            "車の前に男の子がいます。",
-            "車 の 前 に 男 の 子 が います。"
-          ],
-          "grammar_explanation": "車 + の + 前 + に + 男 + の + 子.",
-          "default_diagnostic": "車 + の + 前 + に + 男 + の + 子.",
-          "hint": "車 + の + 前 + に + 男 + の + 子.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-052",
-            "VOCAB-N5-111",
-            "VOCAB-N5-114",
-            "VOCAB-N5-124"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-014-V1",
-            "KANJI-N5-026-V1",
-            "KANJI-N5-028-V1",
-            "KANJI-N5-031-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L3-09",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'There is a girl behind the chair.'",
-          "target_sentence_ja": "椅子の後ろに女の子がいます。",
-          "target_sentence_kana": "いすのうしろにおんなのこがいます。",
-          "target_sentence_romaji": "Isu no ushiro ni onna no ko ga imasu.",
-          "target_sentence_en": "There is a girl behind the chair.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "椅子"
-            },
-            {
-              "id": "t2",
-              "text": "の"
-            },
-            {
-              "id": "t3",
-              "text": "後ろ"
-            },
-            {
-              "id": "t4",
-              "text": "に"
-            },
-            {
-              "id": "t5",
-              "text": "女"
-            },
-            {
-              "id": "t6",
-              "text": "の"
-            },
-            {
-              "id": "t7",
-              "text": "子"
-            },
-            {
-              "id": "t8",
-              "text": "が"
-            },
-            {
-              "id": "t9",
-              "text": "います"
-            },
-            {
-              "id": "t10",
-              "text": "前"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ]
-          ],
-          "acceptable_answers": [
-            "椅子の後ろに女の子がいます",
-            "椅子 の 後ろ に 女 の 子 が います",
-            "椅子の後ろに女の子がいます。",
-            "椅子 の 後ろ に 女 の 子 が います。"
-          ],
-          "grammar_explanation": "椅子 + の + 後ろ + に + 女 + の + 子.",
-          "default_diagnostic": "椅子 + の + 後ろ + に + 女 + の + 子.",
-          "hint": "椅子 + の + 後ろ + に + 女 + の + 子.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-111",
-            "VOCAB-N5-115",
-            "VOCAB-N5-125",
-            "VOCAB-N5-103"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-027-V1",
-            "KANJI-N5-028-V1",
-            "KANJI-N5-032-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L3-10",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'There is a pen to the right of the book.'",
-          "target_sentence_ja": "本の右にペンがあります。",
-          "target_sentence_kana": "ほんのみぎにぺんがあります。",
-          "target_sentence_romaji": "Hon no migi ni pen ga arimasu.",
-          "target_sentence_en": "There is a pen to the right of the book.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "本"
-            },
-            {
-              "id": "t2",
-              "text": "の"
-            },
-            {
-              "id": "t3",
-              "text": "右"
-            },
-            {
-              "id": "t4",
-              "text": "に"
-            },
-            {
-              "id": "t5",
-              "text": "ペン"
-            },
-            {
-              "id": "t6",
-              "text": "が"
-            },
-            {
-              "id": "t7",
-              "text": "あります"
-            },
-            {
-              "id": "t8",
-              "text": "左"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "本の右にペンがあります",
-            "本 の 右 に ペン が あります",
-            "本の右にペンがあります。",
-            "本 の 右 に ペン が あります。"
-          ],
-          "grammar_explanation": "本 + の + 右 + に.",
-          "default_diagnostic": "本 + の + 右 + に.",
-          "hint": "本 + の + 右 + に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-025",
-            "VOCAB-N5-026",
-            "VOCAB-N5-131"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-006-V2",
-            "KANJI-N5-033-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L3-11",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'There is a watch to the left of the dictionary.'",
-          "target_sentence_ja": "辞書の左に時計があります。",
-          "target_sentence_kana": "じしょのひだりにとけいがあります。",
-          "target_sentence_romaji": "Jisho no hidari ni tokei ga arimasu.",
-          "target_sentence_en": "There is a watch to the left of the dictionary.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "辞書"
-            },
-            {
-              "id": "t2",
-              "text": "の"
-            },
-            {
-              "id": "t3",
-              "text": "左"
-            },
-            {
-              "id": "t4",
-              "text": "に"
-            },
-            {
-              "id": "t5",
-              "text": "時計"
-            },
-            {
-              "id": "t6",
-              "text": "が"
-            },
-            {
-              "id": "t7",
-              "text": "あります"
-            },
-            {
-              "id": "t8",
-              "text": "右"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "辞書の左に時計があります",
-            "辞書 の 左 に 時計 が あります",
-            "辞書の左に時計があります。",
-            "辞書 の 左 に 時計 が あります。"
-          ],
-          "grammar_explanation": "辞書 + の + 左 + に.",
-          "default_diagnostic": "辞書 + の + 左 + に.",
-          "hint": "辞書 + の + 左 + に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-031",
-            "VOCAB-N5-033",
-            "VOCAB-N5-132"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V1",
-            "KANJI-N5-011-V1",
-            "KANJI-N5-034-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L3-12",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'There is no one in the classroom.'",
-          "target_sentence_ja": "教室に誰もいません。",
-          "target_sentence_kana": "きょうしつにだれもいません。",
-          "target_sentence_romaji": "Kyoushitsu ni dare mo imasen.",
-          "target_sentence_en": "There is no one in the classroom.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "教室"
-            },
-            {
-              "id": "t2",
-              "text": "に"
-            },
-            {
-              "id": "t3",
-              "text": "誰"
-            },
-            {
-              "id": "t4",
-              "text": "も"
-            },
-            {
-              "id": "t5",
-              "text": "いません"
-            },
-            {
-              "id": "t6",
-              "text": "何"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "教室に誰もいません",
-            "教室 に 誰 も いません",
-            "教室に誰もいません。",
-            "教室 に 誰 も いません。"
-          ],
-          "grammar_explanation": "誰 + も + いません.",
-          "default_diagnostic": "誰 + も + いません.",
-          "hint": "誰 + も + いません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-065",
-            "VOCAB-N5-034",
-            "VOCAB-N5-071"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-15-L3-13",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'There is nothing under the desk.'",
-          "target_sentence_ja": "机の下に何もありません。",
-          "target_sentence_kana": "つくえのしたになにもありません。",
-          "target_sentence_romaji": "Tsukue no shita ni nani mo arimasen.",
-          "target_sentence_en": "There is nothing under the desk.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "机"
-            },
-            {
-              "id": "t2",
-              "text": "の"
-            },
-            {
-              "id": "t3",
-              "text": "下"
-            },
-            {
-              "id": "t4",
-              "text": "に"
-            },
-            {
-              "id": "t5",
-              "text": "何"
-            },
-            {
-              "id": "t6",
-              "text": "も"
-            },
-            {
-              "id": "t7",
-              "text": "ありません"
-            },
-            {
-              "id": "t8",
-              "text": "誰"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "机の下に何もありません",
-            "机 の 下 に 何 も ありません",
-            "机の下に何もありません。",
-            "机 の 下 に 何 も ありません。"
-          ],
-          "grammar_explanation": "何 + も + ありません.",
-          "default_diagnostic": "何 + も + ありません.",
-          "hint": "何 + も + ありません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-102",
-            "VOCAB-N5-122",
-            "VOCAB-N5-071"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-021-V1",
-            "KANJI-N5-030-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L3-14",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Is there a university near here?'",
-          "target_sentence_ja": "この近くに大学がありますか。",
-          "target_sentence_kana": "このちかくにだいがくがありますか。",
-          "target_sentence_romaji": "Kono chikaku ni daigaku ga arimasu ka.",
-          "target_sentence_en": "Is there a university near here?",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "この"
-            },
-            {
-              "id": "t2",
-              "text": "近く"
-            },
-            {
-              "id": "t3",
-              "text": "に"
-            },
-            {
-              "id": "t4",
-              "text": "大学"
-            },
-            {
-              "id": "t5",
-              "text": "が"
-            },
-            {
-              "id": "t6",
-              "text": "あります"
-            },
-            {
-              "id": "t7",
-              "text": "か"
-            },
-            {
-              "id": "t8",
-              "text": "これ"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "この近くに大学がありますか",
-            "この 近く に 大学 が あります か",
-            "この近くに大学がありますか。",
-            "この 近く に 大学 が あります か。"
-          ],
-          "grammar_explanation": "この + 近く + に.",
-          "default_diagnostic": "この + 近く + に.",
-          "hint": "この + 近く + に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-051",
-            "VOCAB-N5-101",
-            "VOCAB-N5-135"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-002-V2",
-            "KANJI-N5-013-V1",
-            "KANJI-N5-035-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L3-15",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Where is Mr. Tanaka?'",
-          "target_sentence_ja": "田中さんはどこにいますか。",
-          "target_sentence_kana": "たなかさんはどこにいますか。",
-          "target_sentence_romaji": "Tanaka-san wa doko ni imasu ka.",
-          "target_sentence_en": "Where is Mr. Tanaka?",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "田中"
-            },
-            {
-              "id": "t2",
-              "text": "さん"
-            },
-            {
-              "id": "t3",
-              "text": "は"
-            },
-            {
-              "id": "t4",
-              "text": "どこ"
-            },
-            {
-              "id": "t5",
-              "text": "に"
-            },
-            {
-              "id": "t6",
-              "text": "います"
-            },
-            {
-              "id": "t7",
-              "text": "か"
-            },
-            {
-              "id": "t8",
-              "text": "あります"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "田中さんはどこにいますか",
-            "田中 さん は どこ に います か",
-            "田中さんはどこにいますか。",
-            "田中 さん は どこ に います か。"
-          ],
-          "grammar_explanation": "田中 + さん + は + どこ + に + います + か.",
-          "default_diagnostic": "田中 + さん + は + どこ + に + います + か.",
-          "hint": "田中 + さん + は + どこ + に + います + か.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-011",
-            "VOCAB-N5-111",
-            "VOCAB-N5-032",
-            "VOCAB-N5-064",
-            "VOCAB-N5-123"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-008-V1",
-            "KANJI-N5-009-V1"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-15-L4",
       "lesson_number": 4,
-      "title": "Lab Cloze: Batch 03 Particle Check",
-      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Meeting Near the Station",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-15-L4-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Batch 03 Particle & Verb Cloze Gauntlet",
-          "explanation": "Discriminate accurately between に/が/の/と/も and あります/います.",
-          "grammar_explanation": "Discriminate accurately between に/が/の/と/も and あります/います.",
-          "default_diagnostic": "Discriminate accurately between に/が/の/と/も and あります/います.",
-          "target_sentence_ja": "図書館と教室の間に猫がいます。",
-          "target_sentence_kana": "としょかんときょうしつのあいだにねこがいます。",
-          "target_sentence_romaji": "Toshokan to kyoushitsu no aida ni neko ga imasu.",
-          "target_sentence_en": "There is a cat between the library and the classroom.",
-          "hint": "Study the structure for 'There is a cat between the library and the classroom.' (Toshokan to kyoushitsu no aida ni neko ga imasu.).",
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Meeting Near the Station",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-15-04",
+            "topic": "Meeting Near the Station",
+            "scenario": "Smith texts you looking for the bank near the station.",
+            "partner_name": "Smith",
+            "partner_avatar": "S",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "すみません。駅の近くに銀行がありますか。",
+                    "kana": "すみません。えきのちかくにぎんこうがありますか。",
+                    "romaji": "sumimasen。ekinochikakuniginkougaarimasuka。",
+                    "translation": "Excuse me. Is there a bank near the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Yes, there is a bank next to the library:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、図書館の隣に銀行があります。",
+                    "kana": "はい、としょかんのとなりにぎんこうがあります。",
+                    "romaji": "hai、toshokannotonariniginkougaarimasu。",
+                    "translation": "Yes, there is a bank next to the library.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_loc",
+                    "feedback": "Natural landmark anchor with 隣.",
+                    "branch_label": "Next to 隣"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、あります。駅の右です。",
+                    "kana": "はい、あります。えきのみぎです。",
+                    "romaji": "hai、arimasu。ekinomigidesu。",
+                    "translation": "Yes, there is. To the right of the station.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_right",
+                    "feedback": "Short landmark direction using 右.",
+                    "branch_label": "Directional"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、銀行が駅の近くであります。",
+                    "kana": "はい、ぎんこうがえきのちかくであります。",
+                    "romaji": "hai、ginkougaekinochikakudearimasu。",
+                    "translation": "Uses で instead of に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Existence verbs (あります/います) take に for location, never で."
+                  }
+                ]
+              },
+              "t2_loc": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "スミスさんはどこにいますか。",
+                    "kana": "すみすさんはどこにいますか。",
+                    "romaji": "sumisusanhadokoniimasuka。",
+                    "translation": "Where are you right now?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you are right in front of the bank:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "銀行の前にいます。",
+                    "kana": "ぎんこうのまえにいます。",
+                    "romaji": "ginkounomaeniimasu。",
+                    "translation": "I am in front of the bank.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Exact spot with います (because you're a person!).",
+                    "branch_label": "In front 前"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "銀行の前です。",
+                    "kana": "ぎんこうのまえです。",
+                    "romaji": "ginkounomaedesu。",
+                    "translation": "In front of the bank.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Quick and natural texting reply.",
+                    "branch_label": "Short"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "銀行の前にあります。",
+                    "kana": "ぎんこうのまえにあります。",
+                    "romaji": "ginkounomaeniarimasu。",
+                    "translation": "Uses inanimate あります for yourself.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "You are animate — always use います!"
+                  }
+                ]
+              },
+              "t2_right": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "駅の左ですか。",
+                    "kana": "えきのひだりですか。",
+                    "romaji": "ekinohidaridesuka。",
+                    "translation": "To the left of the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Correct gently — no, to the right:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、左ではありません。右です。",
+                    "kana": "いいえ、ひだりではありません。みぎです。",
+                    "romaji": "iie、hidaridehaarimasen。migidesu。",
+                    "translation": "No, not the left. The right.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Direct left/right correction.",
+                    "branch_label": "Clear contrast"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、違います。駅の右にあります。",
+                    "kana": "いいえ、ちがいます。えきのみぎにあります。",
+                    "romaji": "iie、chigaimasu。ekinomiginiarimasu。",
+                    "translation": "No, that's wrong. It's to the right of the station.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Combines 違います with spatial にあります.",
+                    "branch_label": "Full sentence"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、右です。",
+                    "kana": "はい、みぎです。",
+                    "romaji": "hai、migidesu。",
+                    "translation": "Yes, the right.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Since Smith guessed left, start with いいえ."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thank you!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You gave crisp landmark directions near the station."
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。ありがとうございます。",
+                    "kana": "わかりました。ありがとうございます。",
+                    "romaji": "wakarimashita。arigatougozaimasu。",
+                    "translation": "Got it. Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Great job combining proximity nouns with あります/います!"
+              }
+            }
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Smith texts you looking for the bank near the station.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-065",
-            "VOCAB-N5-066",
-            "VOCAB-N5-111",
-            "VOCAB-N5-133",
-            "VOCAB-N5-113"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-020-V2",
-            "KANJI-N5-025-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L4-02",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Static location:",
-          "sentence_with_blank": "部屋[___]椅子があります。",
-          "target_sentence_ja": "部屋に椅子があります。",
-          "target_sentence_kana": "へやにいすがあります。",
-          "target_sentence_romaji": "Heya ni isu ga arimasu.",
-          "target_sentence_en": "There is a chair in the room.",
-          "correct_answer": "に",
-          "options": [
-            "を",
-            "に",
-            "へ",
-            "で"
-          ],
-          "distractor_notes": {
-            "で": "Action location.",
-            "を": "Object.",
-            "へ": "Direction."
-          },
-          "grammar_explanation": "Existence takes に.",
-          "default_diagnostic": "Existence takes に.",
-          "hint": "Existence takes に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-103",
-            "VOCAB-N5-104"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-022-V1",
-            "KANJI-N5-023-V1",
-            "KANJI-N5-028-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L4-03",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Subject of existence:",
-          "sentence_with_blank": "机の上に鍵[___]あります。",
-          "target_sentence_ja": "机の上に鍵があります。",
-          "target_sentence_kana": "つくえのうえにかぎがあります。",
-          "target_sentence_romaji": "Tsukue no ue ni kagi ga arimasu.",
-          "target_sentence_en": "There is a key on the desk.",
-          "correct_answer": "が",
-          "options": [
-            "で",
-            "に",
-            "を",
-            "が"
-          ],
-          "distractor_notes": {
-            "を": "Wrong.",
-            "に": "Location.",
-            "で": "Wrong."
-          },
-          "grammar_explanation": "Use が before あります/います.",
-          "default_diagnostic": "Use が before あります/います.",
-          "hint": "Use が before あります/います.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-102",
-            "VOCAB-N5-105",
-            "VOCAB-N5-121"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-021-V1",
-            "KANJI-N5-029-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L4-04",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Animate verb:",
-          "sentence_with_blank": "外に犬が[___]。",
-          "target_sentence_ja": "外に犬がいます。",
-          "target_sentence_kana": "そとにいぬがいます。",
-          "target_sentence_romaji": "Soto ni inu ga imasu.",
-          "target_sentence_en": "There is a dog outside.",
-          "correct_answer": "います",
-          "options": [
-            "います",
-            "です",
-            "あります",
-            "いません"
-          ],
-          "distractor_notes": {
-            "あります": "Inanimate.",
-            "です": "Copula.",
-            "いません": "Negative."
-          },
-          "grammar_explanation": "Dogs take います.",
-          "default_diagnostic": "Dogs take います.",
-          "hint": "Dogs take います.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-111",
-            "VOCAB-N5-112",
-            "VOCAB-N5-136"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-024-V1",
-            "KANJI-N5-036-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L4-05",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Inanimate verb:",
-          "sentence_with_blank": "部屋の中に机が[___]。",
-          "target_sentence_ja": "部屋の中に机があります。",
-          "target_sentence_kana": "へやのなかにつくえがあります。",
-          "target_sentence_romaji": "Heya no naka ni tsukue ga arimasu.",
-          "target_sentence_en": "There is a desk inside the room.",
-          "correct_answer": "あります",
-          "options": [
-            "です",
-            "あります",
-            "います",
-            "ありません"
-          ],
-          "distractor_notes": {
-            "います": "Animate.",
-            "です": "Copula.",
-            "ありません": "Negative."
-          },
-          "grammar_explanation": "Desks take あります.",
-          "default_diagnostic": "Desks take あります.",
-          "hint": "Desks take あります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-102",
-            "VOCAB-N5-104",
-            "VOCAB-N5-123"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-009-V2",
-            "KANJI-N5-021-V1",
-            "KANJI-N5-022-V1",
-            "KANJI-N5-023-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L4-06",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "No one:",
-          "sentence_with_blank": "図書館に[___]もいません。",
-          "target_sentence_ja": "図書館に誰もいません。",
-          "target_sentence_kana": "としょかんにだれもいません。",
-          "target_sentence_romaji": "Toshokan ni dare mo imasen.",
-          "target_sentence_en": "There is no one in the library.",
-          "correct_answer": "誰",
-          "options": [
-            "どれ",
-            "どこ",
-            "誰",
-            "何"
-          ],
-          "distractor_notes": {
-            "何": "Inanimate.",
-            "どこ": "Where.",
-            "どれ": "Which."
-          },
-          "grammar_explanation": "誰もいません = no one.",
-          "default_diagnostic": "誰もいません = no one.",
-          "hint": "誰もいません = no one.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-066",
-            "VOCAB-N5-034",
-            "VOCAB-N5-071"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-15-L4-07",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Nothing:",
-          "sentence_with_blank": "車の中に[___]もありません。",
-          "target_sentence_ja": "車の中に何もありません。",
-          "target_sentence_kana": "くるまのなかになにもありません。",
-          "target_sentence_romaji": "Kuruma no naka ni nani mo arimasen.",
-          "target_sentence_en": "There is nothing inside the car.",
-          "correct_answer": "何",
-          "options": [
-            "何",
-            "誰",
-            "どこ",
-            "どれ"
-          ],
-          "distractor_notes": {
-            "誰": "Animate.",
-            "どこ": "Where.",
-            "どれ": "Which."
-          },
-          "grammar_explanation": "何もありません = nothing.",
-          "default_diagnostic": "何もありません = nothing.",
-          "hint": "何もありません = nothing.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-052",
-            "VOCAB-N5-123",
-            "VOCAB-N5-071"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-009-V2",
-            "KANJI-N5-014-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L4-08",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Two-landmark connector:",
-          "sentence_with_blank": "机[___]椅子の間に猫がいます。",
-          "target_sentence_ja": "机と椅子の間に猫がいます。",
-          "target_sentence_kana": "つくえといすのあいだにねこがいます。",
-          "target_sentence_romaji": "Tsukue to isu no aida ni neko ga imasu.",
-          "target_sentence_en": "There is a cat between the desk and chair.",
-          "correct_answer": "と",
-          "options": [
-            "に",
-            "と",
-            "は",
-            "の"
-          ],
-          "distractor_notes": {
-            "の": "Use と between A and B.",
-            "に": "Goes after 間.",
-            "は": "Wrong."
-          },
-          "grammar_explanation": "[A] と [B] の間.",
-          "default_diagnostic": "[A] と [B] の間.",
-          "hint": "[A] と [B] の間.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-102",
-            "VOCAB-N5-111",
-            "VOCAB-N5-133",
-            "VOCAB-N5-103",
-            "VOCAB-N5-113"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-020-V2",
-            "KANJI-N5-021-V1",
-            "KANJI-N5-025-V1",
-            "KANJI-N5-028-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L4-09",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Spatial genitive:",
-          "sentence_with_blank": "椅子[___]下に傘があります。",
-          "target_sentence_ja": "椅子の下に傘があります。",
-          "target_sentence_kana": "いすのしたにかさがあります。",
-          "target_sentence_romaji": "Isu no shita ni kasa ga arimasu.",
-          "target_sentence_en": "There is an umbrella under the chair.",
-          "correct_answer": "の",
-          "options": [
-            "と",
-            "の",
-            "は",
-            "に"
-          ],
-          "distractor_notes": {
-            "と": "Single landmark.",
-            "に": "After 下.",
-            "は": "Wrong."
-          },
-          "grammar_explanation": "椅子の下.",
-          "default_diagnostic": "椅子の下.",
-          "hint": "椅子の下.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-032",
-            "VOCAB-N5-103",
-            "VOCAB-N5-122"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-028-V1",
-            "KANJI-N5-030-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L4-10",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Position 'behind':",
-          "sentence_with_blank": "車の[___]に男の子がいます。",
-          "target_sentence_ja": "車の後ろに男の子がいます。",
-          "target_sentence_kana": "くるまのうしろにおとこのこがいます。",
-          "target_sentence_romaji": "Kuruma no ushiro ni otoko no ko ga imasu.",
-          "target_sentence_en": "There is a boy behind the car.",
-          "correct_answer": "後ろ",
-          "options": [
-            "上",
-            "前",
-            "中",
-            "後ろ"
-          ],
-          "distractor_notes": {
-            "前": "Front.",
-            "上": "Top.",
-            "中": "Inside."
-          },
-          "grammar_explanation": "後ろ = behind.",
-          "default_diagnostic": "後ろ = behind.",
-          "hint": "後ろ = behind.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-052",
-            "VOCAB-N5-111",
-            "VOCAB-N5-114",
-            "VOCAB-N5-125"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-014-V1",
-            "KANJI-N5-026-V1",
-            "KANJI-N5-028-V1",
-            "KANJI-N5-032-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L4-11",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Position 'next to':",
-          "sentence_with_blank": "教室の[___]に図書館があります。",
-          "target_sentence_ja": "教室の隣に図書館があります。",
-          "target_sentence_kana": "きょうしつのとなりにとしょかんがあります。",
-          "target_sentence_romaji": "Kyoushitsu no tonari ni toshokan ga arimasu.",
-          "target_sentence_en": "There is a library next to the classroom.",
-          "correct_answer": "隣",
-          "options": [
-            "中",
-            "下",
-            "外",
-            "隣"
-          ],
-          "distractor_notes": {
-            "外": "Outside.",
-            "下": "Under.",
-            "中": "Inside."
-          },
-          "grammar_explanation": "隣 = next to.",
-          "default_diagnostic": "隣 = next to.",
-          "hint": "隣 = next to.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-065",
-            "VOCAB-N5-066",
-            "VOCAB-N5-101",
-            "VOCAB-N5-134"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-15-L4-12",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Position 'near':",
-          "sentence_with_blank": "学校の[___]に車があります。",
-          "target_sentence_ja": "学校の近くに車があります。",
-          "target_sentence_kana": "がっこうのちかくにくるまがあります。",
-          "target_sentence_romaji": "Gakkou no chikaku ni kuruma ga arimasu.",
-          "target_sentence_en": "There is a car near the school.",
-          "correct_answer": "近く",
-          "options": [
-            "左",
-            "近く",
-            "右",
-            "間"
-          ],
-          "distractor_notes": {
-            "間": "Between.",
-            "右": "Right.",
-            "左": "Left."
-          },
-          "grammar_explanation": "近く = near.",
-          "default_diagnostic": "近く = near.",
-          "hint": "近く = near.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-052",
-            "VOCAB-N5-135"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-002-V2",
-            "KANJI-N5-014-V1",
-            "KANJI-N5-016-V1",
-            "KANJI-N5-035-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L4-13",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Position 'left':",
-          "sentence_with_blank": "本の[___]に時計があります。",
-          "target_sentence_ja": "本の左に時計があります。",
-          "target_sentence_kana": "ほんのひだりにとけいがあります。",
-          "target_sentence_romaji": "Hon no hidari ni tokei ga arimasu.",
-          "target_sentence_en": "There is a watch to the left of the book.",
-          "correct_answer": "左",
-          "options": [
-            "左",
-            "下",
-            "上",
-            "右"
-          ],
-          "distractor_notes": {
-            "右": "Right.",
-            "上": "On top.",
-            "下": "Under."
-          },
-          "grammar_explanation": "左 = left.",
-          "default_diagnostic": "左 = left.",
-          "hint": "左 = left.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-033",
-            "VOCAB-N5-132",
-            "VOCAB-N5-025"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-006-V2",
-            "KANJI-N5-010-V1",
-            "KANJI-N5-011-V1",
-            "KANJI-N5-034-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L4-14",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Negative animate:",
-          "sentence_with_blank": "田中さんはここに[___]。",
-          "target_sentence_ja": "田中さんはここにいません。",
-          "target_sentence_kana": "たなかさんはここにいません。",
-          "target_sentence_romaji": "Tanaka-san wa koko ni imasen.",
-          "target_sentence_en": "Tanaka is not here.",
-          "correct_answer": "いません",
-          "options": [
-            "ありません",
-            "じゃありません",
-            "いません",
-            "います"
-          ],
-          "distractor_notes": {
-            "ありません": "Inanimate.",
-            "います": "Affirmative.",
-            "じゃありません": "Noun copula."
-          },
-          "grammar_explanation": "People take いません.",
-          "default_diagnostic": "People take いません.",
-          "hint": "People take いません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-011",
-            "VOCAB-N5-032",
-            "VOCAB-N5-061",
-            "VOCAB-N5-123"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-008-V1",
-            "KANJI-N5-009-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L4-15",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Topic particle:",
-          "sentence_with_blank": "鍵[___]どこにありますか。",
-          "target_sentence_ja": "鍵はどこにありますか。",
-          "target_sentence_kana": "かぎはどこにありますか。",
-          "target_sentence_romaji": "Kagi wa doko ni arimasu ka.",
-          "target_sentence_en": "Where is the key?",
-          "correct_answer": "は",
-          "options": [
-            "に",
-            "は",
-            "で",
-            "を"
-          ],
-          "distractor_notes": {
-            "を": "Wrong.",
-            "に": "After どこ.",
-            "で": "Wrong."
-          },
-          "grammar_explanation": "Mark known item with は.",
-          "default_diagnostic": "Mark known item with は.",
-          "hint": "Mark known item with は.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-064",
-            "VOCAB-N5-105"
-          ],
-          "kanji_variant_refs": []
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-15-L5",
       "lesson_number": 5,
-      "title": "5 Multi-Turn Roleplay Dialogues",
-      "modality": "CAPSTONE_ROLEPLAY_DIALOGUE",
-      "xp_reward": 42,
-      "total_screens": 15,
+      "title": "Who Is in the Room?",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-15-L5-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Milestone Lab 3: 5 Real-World Dialogues",
-          "explanation": "Complete 5 multi-turn dialogues synthesizing Nodes 01–14 before taking Gateway Exam 01.",
-          "grammar_explanation": "Complete 5 multi-turn dialogues synthesizing Nodes 01–14 before taking Gateway Exam 01.",
-          "default_diagnostic": "Complete 5 multi-turn dialogues synthesizing Nodes 01–14 before taking Gateway Exam 01.",
-          "target_sentence_ja": "机の上に鍵があります。隣に本もあります。",
-          "target_sentence_kana": "つくえのうえにかぎがあります。となりにほんもあります。",
-          "target_sentence_romaji": "Tsukue no ue ni kagi ga arimasu. Tonari ni hon mo arimasu.",
-          "target_sentence_en": "There is a key on the desk. There is also a book next to it.",
-          "hint": "Study the structure for 'There is a key on the desk. There is also a book next to it.' (Tsukue no ue ni kagi ga arimasu. Tonari ni hon mo arimasu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-102",
-            "VOCAB-N5-134",
-            "VOCAB-N5-025",
-            "VOCAB-N5-105",
-            "VOCAB-N5-121",
-            "VOCAB-N5-071"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-006-V2",
-            "KANJI-N5-021-V1",
-            "KANJI-N5-029-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L5-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match real-world expressions (Conversation Lab: Describing Rooms & Neighborhoods):",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "机の上にあります",
-              "romaji": "tsukue no ue ni arimasu",
-              "english": "on the desk"
-            },
-            {
-              "id": "p2",
-              "japanese": "椅子の下にいます",
-              "romaji": "isu no shita ni imasu",
-              "english": "under the chair"
-            },
-            {
-              "id": "p3",
-              "japanese": "学校と図書館の間",
-              "romaji": "gakkou to toshokan no aida",
-              "english": "between school & library"
-            },
-            {
-              "id": "p4",
-              "japanese": "この近くに",
-              "romaji": "kono chikaku ni",
-              "english": "near here"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Who Is in the Room?",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-15-05",
+            "topic": "Who Is in the Room?",
+            "scenario": "Maria texts asking who is inside the classroom right now.",
+            "partner_name": "Maria",
+            "partner_avatar": "M",
+            "partner_role": "Classmate",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "教室に誰がいますか。",
+                    "kana": "きょうしつにだれがいますか。",
+                    "romaji": "kyoushitsunidaregaimasuka。",
+                    "translation": "Who is in the classroom?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Maria there is a man and a woman:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "男の人と女の人がいます。",
+                    "kana": "おとこのひととおんなのひとがいます。",
+                    "romaji": "otokonohitotoonnanohitogaimasu。",
+                    "translation": "There is a man and a woman.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_who",
+                    "feedback": "Exact use of 男の人, 女の人, and animate います.",
+                    "branch_label": "People with がいます"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "男の人と女の子がいます。",
+                    "kana": "おとこのひととおんなのこがいます。",
+                    "romaji": "otokonohitotoonnanokogaimasu。",
+                    "translation": "There is a man and a girl.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_kid",
+                    "feedback": "Natural pairing with animate います.",
+                    "branch_label": "Man + girl"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "男の人と女の人がありません。",
+                    "kana": "おとこのひととおんなのひとがありません。",
+                    "romaji": "otokonohitotoonnanohitogaarimasen。",
+                    "translation": "Negative inanimate verb.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use affirmative います for people present."
+                  }
+                ]
+              },
+              "t2_who": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "先生もいますか。",
+                    "kana": "せんせいもいますか。",
+                    "romaji": "senseimoimasuka。",
+                    "translation": "Is the teacher there too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "No, the teacher isn't in the classroom:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、先生はいません。",
+                    "kana": "いいえ、せんせいはいません。",
+                    "romaji": "iie、senseihaimasen。",
+                    "translation": "No, the teacher isn't here.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Exact negative animate verb.",
+                    "branch_label": "Negative いません"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、教室にはいません。図書館です。",
+                    "kana": "いいえ、きょうしつにはいません。としょかんです。",
+                    "romaji": "iie、kyoushitsunihaimasen。toshokandesu。",
+                    "translation": "No, not in the classroom. In the library.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural follow-up giving where the teacher actually is.",
+                    "branch_label": "Contrast + alt"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、先生はありません。",
+                    "kana": "いいえ、せんせいはありません。",
+                    "romaji": "iie、senseihaarimasen。",
+                    "translation": "Uses inanimate ありません.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always use いません for a person."
+                  }
+                ]
+              },
+              "t2_kid": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "女の子はどこにいますか。",
+                    "kana": "おんなのこはどこにいますか。",
+                    "romaji": "onnanokohadokoniimasuka。",
+                    "translation": "Where is the girl?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say she is between the desk and the chair:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "机と椅子の間にいます。",
+                    "kana": "つくえといすのあいだにいます。",
+                    "romaji": "tsukuetoisunoaidaniimasu。",
+                    "translation": "She is between the desk and the chair.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean A と B の 間 に います.",
+                    "branch_label": "Between 間"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "机の後ろにいます。",
+                    "kana": "つくえのうしろにいます。",
+                    "romaji": "tsukuenoushironiimasu。",
+                    "translation": "She is behind the desk.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Accurate spatial position.",
+                    "branch_label": "Behind 後ろ"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "机の間です。",
+                    "kana": "つくえのあいだです。",
+                    "romaji": "tsukuenoaidadesu。",
+                    "translation": "Missing the second reference object.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "間 needs two items joined by と, like 机と椅子の間."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。ありがとうございます。",
+                    "kana": "ああ、そうですか。ありがとうございます。",
+                    "romaji": "aa、soudesuka。arigatougozaimasu。",
+                    "translation": "Oh, I see. Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You mastered animate existence and relative positions!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました！ありがとうございます。",
+                    "kana": "わかりました！ありがとうございます。",
+                    "romaji": "wakarimashita！arigatougozaimasu。",
+                    "translation": "Got it! Thank you!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Ready for Gateway Exam 01 — Batch 01–03 mastered!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Maria texts asking who is inside the classroom right now.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-066",
-            "VOCAB-N5-111",
-            "VOCAB-N5-103",
-            "VOCAB-N5-135",
-            "VOCAB-N5-102",
-            "VOCAB-N5-121",
-            "VOCAB-N5-122",
-            "VOCAB-N5-133"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-002-V2",
-            "KANJI-N5-016-V1",
-            "KANJI-N5-020-V2",
-            "KANJI-N5-021-V1",
-            "KANJI-N5-028-V1",
-            "KANJI-N5-029-V1",
-            "KANJI-N5-030-V1",
-            "KANJI-N5-035-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L5-03",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Describe a desk and a chair inside your room:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 1/5 — Apartment Layout (Turn 1)",
-            "partner_name": "ユキ",
-            "partner_speech_surface": "ゆきさんのへやになにがありますか。",
-            "partner_speech_kanji": "ユキさんの部屋に何がありますか。",
-            "partner_translation": "What is in your room?",
-            "user_role_prompt": "Describe a desk and a chair inside your room:"
-          },
-          "target_sentence_ja": "部屋の中に机と椅子があります。",
-          "target_sentence_kana": "へやのなかにつくえといすがあります。",
-          "target_sentence_romaji": "Heya no naka ni tsukue to isu ga arimasu.",
-          "target_sentence_en": "There is a desk and a chair inside the room.",
-          "correct_answer": "部屋の中に机と椅子があります。",
-          "options": [
-            "部屋の中に机と椅子があります。",
-            "部屋の中に机と椅子がいます。",
-            "何もありません。",
-            "部屋の外に机と椅子があります。"
-          ],
-          "distractor_notes": {
-            "部屋の中に机と椅子がいます。": "Inanimate -> あります.",
-            "部屋の外に机と椅子があります。": "Outside.",
-            "何もありません。": "Wrong meaning."
-          },
-          "grammar_explanation": "部屋の中に + 机と椅子 + があります.",
-          "default_diagnostic": "部屋の中に + 机と椅子 + があります.",
-          "hint": "部屋の中に + 机と椅子 + があります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-102",
-            "VOCAB-N5-103",
-            "VOCAB-N5-104",
-            "VOCAB-N5-123"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-009-V2",
-            "KANJI-N5-021-V1",
-            "KANJI-N5-022-V1",
-            "KANJI-N5-023-V1",
-            "KANJI-N5-028-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L5-04",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say it is on top of the desk, to the right of the book:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 1/5 — Apartment Layout (Turn 2)",
-            "partner_name": "ユキ",
-            "partner_speech_surface": "とけいはどこにありますか。",
-            "partner_speech_kanji": "時計はどこにありますか。",
-            "partner_translation": "Where is the clock?",
-            "user_role_prompt": "Say it is on top of the desk, to the right of the book:"
-          },
-          "target_sentence_ja": "机の上にあります。本の右です。",
-          "target_sentence_kana": "つくえのうえにあります。ほんのみぎです。",
-          "target_sentence_romaji": "Tsukue no ue ni arimasu. Hon no migi desu.",
-          "target_sentence_en": "It is on the desk. To the right of the book.",
-          "correct_answer": "机の上にあります。本の右です。",
-          "options": [
-            "机の下にあります。",
-            "机の上にあります。本の右です。",
-            "本の左です。",
-            "机の上にいます。"
-          ],
-          "distractor_notes": {
-            "机の下にあります。": "Under.",
-            "机の上にいます。": "Inanimate.",
-            "本の左です。": "Left."
-          },
-          "grammar_explanation": "机の上にあります + 本の右です.",
-          "default_diagnostic": "机の上にあります + 本の右です.",
-          "hint": "机の上にあります + 本の右です.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-102",
-            "VOCAB-N5-025",
-            "VOCAB-N5-121",
-            "VOCAB-N5-131"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-006-V2",
-            "KANJI-N5-021-V1",
-            "KANJI-N5-029-V1",
-            "KANJI-N5-033-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L5-05",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say no, it is under the desk:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 2/5 — Pet Search (Turn 1)",
-            "partner_name": "ケン",
-            "partner_speech_surface": "ねこはいすのうえにいますか。",
-            "partner_speech_kanji": "猫は椅子の上にいますか。",
-            "partner_translation": "Is the cat on the chair?",
-            "user_role_prompt": "Say no, it is under the desk:"
-          },
-          "target_sentence_ja": "いいえ、上にいません。机の下にいます。",
-          "target_sentence_kana": "いいえ、うえにいません。つくえのしたにいます。",
-          "target_sentence_romaji": "Iie, ue ni imasen. Tsukue no shita ni imasu.",
-          "target_sentence_en": "No, it is not on top. It is under the desk.",
-          "correct_answer": "いいえ、上にいません。机の下にいます。",
-          "options": [
-            "いいえ、上にいません。机の下にいます。",
-            "いいえ、机の下にあります。",
-            "はい、机の下にいます。",
-            "いいえ、机の上にいます。"
-          ],
-          "distractor_notes": {
-            "いいえ、机の下にあります。": "Cats take います.",
-            "はい、机の下にいます。": "Polarity clash.",
-            "いいえ、机の上にいます。": "On top."
-          },
-          "grammar_explanation": "Deny 上, affirm 机の下にいます.",
-          "default_diagnostic": "Deny 上, affirm 机の下にいます.",
-          "hint": "Deny 上, affirm 机の下にいます.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-014",
-            "VOCAB-N5-102",
-            "VOCAB-N5-111",
-            "VOCAB-N5-121",
-            "VOCAB-N5-122"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-021-V1",
-            "KANJI-N5-029-V1",
-            "KANJI-N5-030-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L5-06",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say no, the dog is outside:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 2/5 — Pet Search (Turn 2)",
-            "partner_name": "ケン",
-            "partner_speech_surface": "いぬもなかにいますか。",
-            "partner_speech_kanji": "犬も中にいますか。",
-            "partner_translation": "Is the dog inside too?",
-            "user_role_prompt": "Say no, the dog is outside:"
-          },
-          "target_sentence_ja": "いいえ、犬は中にいません。外にいます。",
-          "target_sentence_kana": "いいえ、いぬはなかにいません。そとにいます。",
-          "target_sentence_romaji": "Iie, inu wa naka ni imasen. Soto ni imasu.",
-          "target_sentence_en": "No, the dog is not inside. It is outside.",
-          "correct_answer": "いいえ、犬は中にいません。外にいます。",
-          "options": [
-            "はい、外にいます。",
-            "いいえ、犬は中にいません。外にいます。",
-            "いいえ、外にいません。",
-            "いいえ、外にありません。"
-          ],
-          "distractor_notes": {
-            "いいえ、外にありません。": "Dogs take いません/います.",
-            "はい、外にいます。": "Polarity clash.",
-            "いいえ、外にいません。": "Denies outside."
-          },
-          "grammar_explanation": "中にいません + 外にいます.",
-          "default_diagnostic": "中にいません + 外にいます.",
-          "hint": "中にいません + 外にいます.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-014",
-            "VOCAB-N5-111",
-            "VOCAB-N5-112",
-            "VOCAB-N5-123",
-            "VOCAB-N5-136"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-009-V2",
-            "KANJI-N5-024-V1",
-            "KANJI-N5-036-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L5-07",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Tell him it is between the dictionary and the pen:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 3/5 — Lost Key (Turn 1)",
-            "partner_name": "田中",
-            "partner_speech_surface": "すみません。くるまのかぎはどこにありますか。",
-            "partner_speech_kanji": "すみません。車の鍵はどこにありますか。",
-            "partner_translation": "Excuse me. Where is the car key?",
-            "user_role_prompt": "Tell him it is between the dictionary and the pen:"
-          },
-          "target_sentence_ja": "辞書とペンの間にあります。",
-          "target_sentence_kana": "じしょとぺんのあいだにあります。",
-          "target_sentence_romaji": "Jisho to pen no aida ni arimasu.",
-          "target_sentence_en": "It is between the dictionary and the pen.",
-          "correct_answer": "辞書とペンの間にあります。",
-          "options": [
-            "辞書とペンの間にいます。",
-            "辞書とペンの間にあります。",
-            "辞書のペンの間にあります。",
-            "辞書とペンの隣にあります。"
-          ],
-          "distractor_notes": {
-            "辞書のペンの間にあります。": "Use と between A and B.",
-            "辞書とペンの隣にあります。": "Wrong spatial noun.",
-            "辞書とペンの間にいます。": "Inanimate."
-          },
-          "grammar_explanation": "辞書 + と + ペン + の間にあります.",
-          "default_diagnostic": "辞書 + と + ペン + の間にあります.",
-          "hint": "辞書 + と + ペン + の間にあります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-101",
-            "VOCAB-N5-031",
-            "VOCAB-N5-133",
-            "VOCAB-N5-026"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-020-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L5-08",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Reply politely that it is no problem:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 3/5 — Lost Key (Turn 2)",
-            "partner_name": "田中",
-            "partner_speech_surface": "ああ、あります！ありがとうございます。",
-            "partner_speech_kanji": "ああ、あります！ありがとうございます。",
-            "partner_translation": "Oh, it's here! Thank you very much.",
-            "user_role_prompt": "Reply politely that it is no problem:"
-          },
-          "target_sentence_ja": "いいえ、大丈夫です。",
-          "target_sentence_kana": "いいえ、だいじょうぶです。",
-          "target_sentence_romaji": "Iie, daijoubu desu.",
-          "target_sentence_en": "No problem / You're welcome.",
-          "correct_answer": "いいえ、大丈夫です。",
-          "options": [
-            "鍵はありません。",
-            "誰の鍵ですか。",
-            "はい、間違いです。",
-            "いいえ、大丈夫です。"
-          ],
-          "distractor_notes": {
-            "はい、間違いです。": "Rude & wrong.",
-            "鍵はありません。": "Contradicts Tanaka.",
-            "誰の鍵ですか。": "Off topic."
-          },
-          "grammar_explanation": "Polite reassurance.",
-          "default_diagnostic": "Polite reassurance.",
-          "hint": "Polite reassurance.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-014"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-013-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L5-09",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say yes, it is next to the classroom:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 4/5 — Campus Directions (Turn 1)",
-            "partner_name": "スミス",
-            "partner_speech_surface": "すみません。このちかくにとしょかんはありますか。",
-            "partner_speech_kanji": "すみません。この近くに図書館はありますか。",
-            "partner_translation": "Excuse me. Is there a library near here?",
-            "user_role_prompt": "Say yes, it is next to the classroom:"
-          },
-          "target_sentence_ja": "はい、あります。教室の隣にあります。",
-          "target_sentence_kana": "はい、あります。きょうしつのとなりにあります。",
-          "target_sentence_romaji": "Hai, arimasu. Kyoushitsu no tonari ni arimasu.",
-          "target_sentence_en": "Yes, there is. It is next to the classroom.",
-          "correct_answer": "はい、あります。教室の隣にあります。",
-          "options": [
-            "はい、教室の外にいます。",
-            "はい、います。",
-            "はい、あります。教室の隣にあります。",
-            "いいえ、隣にあります。"
-          ],
-          "distractor_notes": {
-            "はい、います。": "Inanimate.",
-            "いいえ、隣にあります。": "Polarity clash.",
-            "はい、教室の外にいます。": "Wrong verb & nuance."
-          },
-          "grammar_explanation": "はい、あります + 教室の隣にあります.",
-          "default_diagnostic": "はい、あります + 教室の隣にあります.",
-          "hint": "はい、あります + 教室の隣にあります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-065",
-            "VOCAB-N5-101",
-            "VOCAB-N5-134",
-            "VOCAB-N5-013"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-15-L5-10",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say no, no one is in the library — the teacher is in front of the school:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 4/5 — Campus Directions (Turn 2)",
-            "partner_name": "スミス",
-            "partner_speech_surface": "せんせいはいま、としょかんにいますか。",
-            "partner_speech_kanji": "先生は今、図書館にいますか。",
-            "partner_translation": "Is the teacher in the library?",
-            "user_role_prompt": "Say no, no one is in the library — the teacher is in front of the school:"
-          },
-          "target_sentence_ja": "いいえ、誰もいません。先生は学校の前にいます。",
-          "target_sentence_kana": "いいえ、だれもいません。せんせいはがっこうのまえにいます。",
-          "target_sentence_romaji": "Iie, dare mo imasen. Sensei wa gakkou no mae ni imasu.",
-          "target_sentence_en": "No, no one is there. The teacher is in front of the school.",
-          "correct_answer": "いいえ、誰もいません。先生は学校の前にいます。",
-          "options": [
-            "いいえ、学校の前にありません。",
-            "はい、学校の前にいます。",
-            "いいえ、何もありません。",
-            "いいえ、誰もいません。先生は学校の前にいます。"
-          ],
-          "distractor_notes": {
-            "いいえ、何もありません。": "Nothing, not nobody.",
-            "はい、学校の前にいます。": "Polarity clash.",
-            "いいえ、学校の前にありません。": "Wrong verb."
-          },
-          "grammar_explanation": "誰もいません + 学校の前にいます.",
-          "default_diagnostic": "誰もいません + 学校の前にいます.",
-          "hint": "誰もいません + 学校の前にいます.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-003",
-            "VOCAB-N5-014",
-            "VOCAB-N5-111",
-            "VOCAB-N5-034",
-            "VOCAB-N5-124",
-            "VOCAB-N5-071"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-002-V2",
-            "KANJI-N5-003-V1",
-            "KANJI-N5-004-V1",
-            "KANJI-N5-016-V1",
-            "KANJI-N5-031-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L5-11",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say it is behind the university, on the left:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 5/5 — Landmark Directions (Turn 1)",
-            "partner_name": "マリア",
-            "partner_speech_surface": "すみません。ともだちのくるまはどこにありますか。",
-            "partner_speech_kanji": "すみません。友達の車はどこにありますか。",
-            "partner_translation": "Excuse me. Where is my friend's car?",
-            "user_role_prompt": "Say it is behind the university, on the left:"
-          },
-          "target_sentence_ja": "大学の後ろにあります。左です。",
-          "target_sentence_kana": "だいがくのうしろにあります。ひだりです。",
-          "target_sentence_romaji": "Daigaku no ushiro ni arimasu. Hidari desu.",
-          "target_sentence_en": "It is behind the university. On the left.",
-          "correct_answer": "大学の後ろにあります。左です。",
-          "options": [
-            "大学の前です。",
-            "大学の後ろにいます。",
-            "右です。",
-            "大学の後ろにあります。左です。"
-          ],
-          "distractor_notes": {
-            "大学の前です。": "In front.",
-            "大学の後ろにいます。": "Inanimate.",
-            "右です。": "Right."
-          },
-          "grammar_explanation": "大学の後ろにあります + 左です.",
-          "default_diagnostic": "大学の後ろにあります + 左です.",
-          "hint": "大学の後ろにあります + 左です.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-051",
-            "VOCAB-N5-101",
-            "VOCAB-N5-125",
-            "VOCAB-N5-132"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-002-V2",
-            "KANJI-N5-013-V1",
-            "KANJI-N5-032-V1",
-            "KANJI-N5-034-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L5-12",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Agree warmly with Maria:",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 5/5 — Landmark Directions (Turn 2)",
-            "partner_name": "マリア",
-            "partner_speech_surface": "あそこにおとこのことおんなのこもいますね。",
-            "partner_speech_kanji": "あそこに男の子と女の子もいますね。",
-            "partner_translation": "There is also a boy and a girl over there, right?",
-            "user_role_prompt": "Agree warmly with Maria:"
-          },
-          "target_sentence_ja": "はい、いますね。ありがとうございます。",
-          "target_sentence_kana": "はい、いますね。ありがとうございます。",
-          "target_sentence_romaji": "Hai, imasu ne. Arigatou gozaimasu.",
-          "target_sentence_en": "Yes, there are. Thank you very much.",
-          "correct_answer": "はい、いますね。ありがとうございます。",
-          "options": [
-            "はい、いますね。ありがとうございます。",
-            "誰もいません。",
-            "はい、ありますね。",
-            "いいえ、いません。"
-          ],
-          "distractor_notes": {
-            "はい、ありますね。": "People take います.",
-            "いいえ、いません。": "Contradicts prompt.",
-            "誰もいません。": "Contradicts prompt."
-          },
-          "grammar_explanation": "はい、いますね + polite thanks.",
-          "default_diagnostic": "はい、いますね + polite thanks.",
-          "hint": "はい、いますね + polite thanks.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-111",
-            "VOCAB-N5-013"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-15-L5-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Gateway Check: Choose the sentence with ALL particles and verbs correct:",
-          "target_sentence_ja": "机と椅子の間に猫がいます。",
-          "target_sentence_kana": "つくえといすのあいだにねこがいます。",
-          "target_sentence_romaji": "Tsukue to isu no aida ni neko ga imasu.",
-          "target_sentence_en": "There is a cat between the desk and the chair.",
-          "correct_answer": "机と椅子の間に猫がいます。",
-          "options": [
-            "机と椅子の間が猫にいます。",
-            "机の椅子の間に猫があります。",
-            "机と椅子の間で猫をいます。",
-            "机と椅子の間に猫がいます。"
-          ],
-          "distractor_notes": {
-            "机の椅子の間に猫があります。": "Missing と & wrong verb.",
-            "机と椅子の間で猫をいます。": "Wrong particles で/を.",
-            "机と椅子の間が猫にいます。": "Swapped が/に."
-          },
-          "grammar_explanation": "[A] と [B] の間に [Animate] がいます.",
-          "default_diagnostic": "[A] と [B] の間に [Animate] がいます.",
-          "hint": "[A] と [B] の間に [Animate] がいます.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-102",
-            "VOCAB-N5-111",
-            "VOCAB-N5-133",
-            "VOCAB-N5-103",
-            "VOCAB-N5-113"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-020-V2",
-            "KANJI-N5-021-V1",
-            "KANJI-N5-025-V1",
-            "KANJI-N5-028-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L5-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Gateway Check: Contrast 'no one' vs 'nothing':",
-          "target_sentence_ja": "部屋に誰もいません。何もありません。",
-          "target_sentence_kana": "へやにだれもいません。なにもありません。",
-          "target_sentence_romaji": "Heya ni dare mo imasen. Nani mo arimasen.",
-          "target_sentence_en": "There is no one in the room. There is nothing.",
-          "correct_answer": "誰もいません / 何もありません",
-          "options": [
-            "何もいません / 誰もありません",
-            "誰もいません / 何もありません",
-            "誰もいます / 何もあります",
-            "誰もありません / 何もいません"
-          ],
-          "distractor_notes": {
-            "何もいません / 誰もありません": "Swapped.",
-            "誰もいます / 何もあります": "Missing negative.",
-            "誰もありません / 何もいません": "Wrong verbs."
-          },
-          "grammar_explanation": "誰+いません; 何+ありません.",
-          "default_diagnostic": "誰+いません; 何+ありません.",
-          "hint": "誰+いません; 何+ありません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-034",
-            "VOCAB-N5-104",
-            "VOCAB-N5-071"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-022-V1",
-            "KANJI-N5-023-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-15-L5-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Gateway Check: Choose the right spatial pair for 'behind / next to / outside':",
-          "target_sentence_ja": "後ろ / 隣 / 外",
-          "target_sentence_kana": "うしろ / となり / そと",
-          "target_sentence_romaji": "ushiro / tonari / soto",
-          "target_sentence_en": "behind / next to / outside",
-          "correct_answer": "後ろ / 隣 / 外",
-          "options": [
-            "上 / 下 / 右",
-            "後ろ / 隣 / 外",
-            "左 / 間 / 上",
-            "前 / 近く / 中"
-          ],
-          "distractor_notes": {
-            "前 / 近く / 中": "front / near / inside.",
-            "上 / 下 / 右": "top / bottom / right.",
-            "左 / 間 / 上": "left / between / top."
-          },
-          "grammar_explanation": "後ろ=behind, 隣=next to, 外=outside.",
-          "default_diagnostic": "後ろ=behind, 隣=next to, 外=outside.",
-          "hint": "後ろ=behind, 隣=next to, 外=outside.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-125",
-            "VOCAB-N5-134",
-            "VOCAB-N5-136"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-032-V1",
-            "KANJI-N5-036-V1"
-          ]
+          }
         }
       ]
     }

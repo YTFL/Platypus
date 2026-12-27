@@ -33,10 +33,13 @@ JP_DIR = os.path.join(COURSES_DIR, "japanese")
 N5_DIR = os.path.join(JP_DIR, "n5")
 EXAMS_DIR = os.path.join(JP_DIR, "exams")
 
-COURSE_VERSION = "1.0.0"
+COURSE_VERSION = "2.0.0"
 CHANGELOG = (
-    "Complete JLPT N5 75-node curriculum (15 batches, 375 lessons, 5,625 screens) "
-    "plus 5 Gateway Checkpoint Exams and 1 Full 91-item JLPT N5 Mock Exam."
+    "Rebuilt all 15 Conversation Labs from scratch as branching text-message "
+    "conversations (75 topical chats with multiple correct replies, branching "
+    "paths, and wrong-reply diagnostics), strictly scoped to prior taught nodes. "
+    "Moved ああ、そうですか aizuchi instruction into Node 02 and preserved all "
+    "は vs が question-word context clarifications."
 )
 
 
@@ -48,6 +51,20 @@ def main() -> None:
     os.makedirs(N5_DIR, exist_ok=True)
     os.makedirs(EXAMS_DIR, exist_ok=True)
 
+    # Load rebuilt branching Conversation Lab builders (15 labs, 75 chats)
+    lab_builders = {}
+    for mod_name in ("conversation_labs_01_05", "conversation_labs_06_10", "conversation_labs_11_15"):
+        lmod = importlib.import_module(mod_name)
+        for attr in dir(lmod):
+            if attr.startswith("build_lab_"):
+                num = int(attr.split("_")[-1])
+                lab_builders[num] = getattr(lmod, attr)
+    assert len(lab_builders) == 15, f"Expected 15 lab builders, got {len(lab_builders)}"
+
+    # Load は vs が context clarifications for grammar nodes (Nodes 03, 04)
+    patch_mod = importlib.import_module("patch_question_contexts")
+    context_updates = getattr(patch_mod, "UPDATES", {})
+
     all_nodes: Dict[str, Dict[str, Any]] = {}
     for batch_num in range(1, 16):
         mod_name = f"generate_batch_{batch_num:02d}_v3"
@@ -57,6 +74,15 @@ def main() -> None:
         batch_docs = builder()
         assert len(batch_docs) == 5, f"{mod_name} produced {len(batch_docs)} nodes (expected 5)"
         for filename, node_doc in sorted(batch_docs.items()):
+            order = node_doc["display_order"]
+            if order in lab_builders:
+                node_doc = lab_builders[order]()
+            else:
+                for lesson in node_doc["lessons"]:
+                    for screen in lesson["screens"]:
+                        patch = context_updates.get(screen["screen_id"])
+                        if patch:
+                            screen.update(patch)
             validate_node_payload(filename, node_doc)
             out_path = os.path.join(N5_DIR, filename)
             with open(out_path, "w", encoding="utf-8") as f:

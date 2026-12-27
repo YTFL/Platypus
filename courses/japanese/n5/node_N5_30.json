@@ -20,18 +20,16 @@
   "latin_subtext_config": {
     "supports_romaji_ruby_overlay": true,
     "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
-    "default_enabled": true
+    "default_enabled": true,
+    "romanizer_file": "romanizer.json"
   },
   "prerequisites": [
-    "N5-NODE-26",
-    "N5-NODE-27",
-    "N5-NODE-28",
     "N5-NODE-29"
   ],
   "pacing": {
-    "pedagogical_focus": "Milestone Lab synthesizing Nodes 26–29 (0 new words): scheduling meetings, store opening hours, weekly routines, and contrasting clock-time に vs relative-time Ø.",
+    "pedagogical_focus": "5 branching chats synthesizing Nodes 01-29: clock time に, relative time (no に), 午前/午後, から〜まで, and weekdays.",
     "estimated_completion_minutes": 20,
-    "base_xp_reward": 180,
+    "base_xp_reward": 200,
     "mastery_threshold_reps": 15,
     "review_intervals_hours": [
       4,
@@ -43,10 +41,10 @@
   },
   "grammar_summary": {
     "rule_id": "GR-N5-30",
-    "name": "Batch 06 Integration Lab (Clock Time, Relative Time & Weekdays)",
-    "syntax_pattern": "[Week/Relative Ø] [Weekday に] [AM/PM Time に / から〜まで] [Action]",
-    "explanation": "Zero new words or kanji. This lab combines clock-time に + exceptions (4/7/9時, 1/6/8/10分), zero-に relative time (今日/明日/昨日/毎日/毎週/今週/来週), AM/PM spans (午前/午後 から〜まで), and all 7 weekdays.",
-    "particle_mechanics": "Final Gateway Exam 02 audit: put に on clock times & specific weekdays; drop に on 今日/明日/昨日/毎日/毎朝/今年/今週/来週/先週/毎週; put 午前/午後 before the hour."
+    "name": "Conversation Lab: Daily Schedules & Appointments",
+    "syntax_pattern": "[Clock/Day] に [Verb] / 今日・明日・毎日 (zero に) / [T1] から [T2] まで",
+    "explanation": "Zero new vocabulary or kanji. 5 branching chats strictly limited to Nodes 01-29.",
+    "particle_mechanics": "Reinforces when に is required (specific times & days) vs forbidden (今日, 明日, 昨日, 毎日, 今週)."
   },
   "core_vocabulary": [],
   "unlocked_kanji_variants": [],
@@ -62,3622 +60,1015 @@
     {
       "lesson_id": "LES-N5-30-L1",
       "lesson_number": 1,
-      "title": "Warm-Up Synthesis: Time & Calendar",
-      "modality": "INTRO_RAW_SYNTAX",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Morning Routine",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-30-L1-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Complete Time Blueprint (Nodes 26–29)",
-          "explanation": "Stack relative time (Ø), weekday (に), AM/PM + clock time (に), and action smoothly.",
-          "grammar_explanation": "Stack relative time (Ø), weekday (に), AM/PM + clock time (に), and action smoothly.",
-          "default_diagnostic": "Stack relative time (Ø), weekday (に), AM/PM + clock time (に), and action smoothly.",
-          "target_sentence_ja": "毎週、土曜日の午前十時に図書館へ行きます。",
-          "target_sentence_kana": "まいしゅう、どようびのごぜんじゅうじにとしょかんへいきます。",
-          "target_sentence_romaji": "maishuu, doyoubi no gozen juuji ni toshokan e ikimasu.",
-          "target_sentence_en": "Every week, I go to the library at 10 A.M. on Saturday.",
-          "hint": "Study the structure for 'Every week, I go to the library at 10 A.M. on Saturday.' (maishuu, doyoubi no gozen juuji ni toshokan e ikimasu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-286",
-            "VOCAB-N5-271",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-073-V1",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-031-V2",
-            "KANJI-N5-084-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L1-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match key items for Conversation Lab: Daily Schedules & Appointments:",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "今何時ですか",
-              "romaji": "ima nanji desu ka",
-              "english": "What time is it now?"
-            },
-            {
-              "id": "p2",
-              "japanese": "何曜日ですか",
-              "romaji": "nanyoubi desu ka",
-              "english": "What day of the week is it?"
-            },
-            {
-              "id": "p3",
-              "japanese": "毎朝七時に",
-              "romaji": "maiasa shichiji ni",
-              "english": "every morning at 7"
-            },
-            {
-              "id": "p4",
-              "japanese": "午前九時から",
-              "romaji": "gozen kuji kara",
-              "english": "from 9 A.M."
-            },
-            {
-              "id": "p5",
-              "japanese": "毎週日曜日",
-              "romaji": "maishuu nichiyoubi",
-              "english": "every Sunday"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Morning Routine",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-30-01",
+            "topic": "Morning Routine",
+            "scenario": "Ken asks what time you wake up and leave home.",
+            "partner_name": "Ken",
+            "partner_avatar": "K",
+            "partner_role": "Classmate",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "毎日何時に起きますか。",
+                    "kana": "まいにちなんじにおきますか。",
+                    "romaji": "mainichinanjiniokimasuka。",
+                    "translation": "What time do you wake up every day?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Ken you wake up at 7:00 or 6:30:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "七時に起きます。",
+                    "kana": "しちじにおきます。",
+                    "romaji": "shichijiniokimasu。",
+                    "translation": "I wake up at 7:00.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_seven",
+                    "feedback": "Specific clock time takes に before 起きます.",
+                    "branch_label": "7:00"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "六時半に起きます。",
+                    "kana": "ろくじはんにおきます。",
+                    "romaji": "rokujihanniokimasu。",
+                    "translation": "I wake up at 6:30.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_half",
+                    "feedback": "半 means 'half past' (30 minutes).",
+                    "branch_label": "With 半"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "毎日七時で起きます。",
+                    "kana": "まいにちしちじでおきます。",
+                    "romaji": "mainichishichijideokimasu。",
+                    "translation": "Uses で instead of に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Specific clock times take に, never で."
+                  }
+                ]
+              },
+              "t2_seven": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！何時に寝ますか。",
+                    "kana": "いいですね！なんじにねますか。",
+                    "romaji": "iidesune！nanjininemasuka。",
+                    "translation": "Nice! What time do you go to sleep?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer that you go to sleep at 11:00 PM:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後十一時に寝ます。",
+                    "kana": "ごごじゅういちじにねます。",
+                    "romaji": "gogojuuichijininemasu。",
+                    "translation": "I go to sleep at 11:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "午後 clearly marks PM before the time.",
+                    "branch_label": "With 午後"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "夜の十一時に寝ます。",
+                    "kana": "よるのじゅういちじにねます。",
+                    "romaji": "yorunojuuichijininemasu。",
+                    "translation": "I go to sleep at 11 at night.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "夜の十一時 sounds very natural in everyday speech.",
+                    "branch_label": "With 夜"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午前十一時に寝ます。",
+                    "kana": "ごぜんじゅういちじにねます。",
+                    "romaji": "gozenjuuichijininemasu。",
+                    "translation": "Says 11:00 AM.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "午前 means AM; use 午後 or 夜 for PM."
+                  }
+                ]
+              },
+              "t2_half": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "朝、いいですね！朝ごはんは食べますか。",
+                    "kana": "あさ、いいですね！あさごはんはたべますか。",
+                    "romaji": "asa、iidesune！asagohanhatabemasuka。",
+                    "translation": "Morning, nice! Do you eat breakfast?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you eat bread and coffee at 7:00:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、七時にパンを食べます。",
+                    "kana": "はい、しちじにぱんをたべます。",
+                    "romaji": "hai、shichijinipanotabemasu。",
+                    "translation": "Yes, I eat bread at 7:00.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clock time 七時に + object を.",
+                    "branch_label": "Clock に"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、毎朝コーヒーを飲みます。",
+                    "kana": "はい、まいあさこーひーをのみます。",
+                    "romaji": "hai、maiasakoーhiーonomimasu。",
+                    "translation": "Yes, I drink coffee every morning.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Notice 毎朝 takes NO に!",
+                    "branch_label": "Relative 毎朝"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、毎朝にコーヒーを飲みます。",
+                    "kana": "はい、まいあさにこーひーをのみます。",
+                    "romaji": "hai、maiasanikoーhiーonomimasu。",
+                    "translation": "Adds に after 毎朝.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Relative time words like 毎朝・毎日 never take に."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。ありがとうございます！",
+                    "kana": "ああ、そうですか。ありがとうございます！",
+                    "romaji": "aa、soudesuka。arigatougozaimasu！",
+                    "translation": "Oh, I see. Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You kept specific clock に distinct from relative time words!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！",
+                    "kana": "いいですね！",
+                    "romaji": "iidesune！",
+                    "translation": "Nice!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Natural morning routine check-in!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Ken asks what time you wake up and leave home.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-287",
-            "VOCAB-N5-265",
-            "VOCAB-N5-271",
-            "VOCAB-N5-251",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-066-V1",
-            "KANJI-N5-010-V2",
-            "KANJI-N5-073-V1",
-            "KANJI-N5-074-V1",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-031-V2",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L1-03",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which sentence handles BOTH zero-に and clock-time に right?",
-          "target_sentence_ja": "毎朝、七時半に起きます。",
-          "target_sentence_kana": "まいあさ、しちじはんにおきます。",
-          "target_sentence_romaji": "maiasa, shichijihan ni okimasu.",
-          "target_sentence_en": "I wake up at 7:30 every morning.",
-          "correct_answer": "毎朝、七時半に起きます。",
-          "options": [
-            "毎朝、七時半に起きます。",
-            "毎朝、七時半起きます。",
-            "毎朝に七時半に起きます。"
-          ],
-          "distractor_notes": {
-            "毎朝に七時半に起きます。": "Drop に on 毎朝!",
-            "毎朝、七時半起きます。": "Keep に on 七時半!"
-          },
-          "grammar_explanation": "毎朝 (Ø) + 七時半 (に).",
-          "default_diagnostic": "毎朝 (Ø) + 七時半 (に).",
-          "hint": "毎朝 (Ø) + 七時半 (に).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-255",
-            "VOCAB-N5-265",
-            "VOCAB-N5-254",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-068-V1",
-            "KANJI-N5-069-V1",
-            "KANJI-N5-073-V1",
-            "KANJI-N5-074-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L1-04",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Translate: '店は午前十時から午後九時までです。'",
-          "target_sentence_ja": "店は午前十時から午後九時までです。",
-          "target_sentence_kana": "みせはごぜんじゅうじからごごくじまでです。",
-          "target_sentence_romaji": "mise wa gozen juuji kara gogo kuji made desu.",
-          "target_sentence_en": "The shop is open from 10 A.M. to 9 P.M.",
-          "correct_answer": "The shop is open from 10 A.M. to 9 P.M.",
-          "options": [
-            "The shop is open from 10 A.M. to 9 P.M.",
-            "From 10 P.M. to 9 A.M.",
-            "The shop closes on Monday."
-          ],
-          "distractor_notes": {
-            "From 10 P.M. to 9 A.M.": "AM/PM reversed.",
-            "The shop closes on Monday.": "States hours."
-          },
-          "grammar_explanation": "午前 = A.M., 午後 = P.M.",
-          "default_diagnostic": "午前 = A.M., 午後 = P.M.",
-          "hint": "午前 = A.M., 午後 = P.M.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-271",
-            "VOCAB-N5-272",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-031-V2",
-            "KANJI-N5-032-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L1-05",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the accurate exception reading set.",
-          "target_sentence_ja": "四時・七時・九時・十分",
-          "target_sentence_kana": "よじ・しちじ・くじ・じゅっぷん",
-          "target_sentence_romaji": "yoji, shichiji, kuji, juppun",
-          "target_sentence_en": "4, 7, 9 o'clock & 10 min",
-          "correct_answer": "よじ・しちじ・くじ・じゅっぷん",
-          "options": [
-            "よんじ・ななじ・きゅうじ・じゅうふん",
-            "しじ・しちじ・くじ・じゅっぷん",
-            "よじ・しちじ・くじ・じゅっぷん"
-          ],
-          "distractor_notes": {
-            "よんじ・ななじ・きゅうじ・じゅうふん": "Misses all 4 exceptions.",
-            "しじ・しちじ・くじ・じゅっぷん": "4 is よじ."
-          },
-          "grammar_explanation": "Master all four before Gateway Exam 02!",
-          "default_diagnostic": "Master all four before Gateway Exam 02!",
-          "hint": "Master all four before Gateway Exam 02!",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-252",
-            "VOCAB-N5-253"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-067-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L1-06",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which sentence correctly schedules a meeting next week?",
-          "target_sentence_ja": "来週の水曜日に会います。",
-          "target_sentence_kana": "らいしゅうのすいようびにあいます。",
-          "target_sentence_romaji": "raishuu no suiyoubi ni aimasu.",
-          "target_sentence_en": "We meet next Wednesday.",
-          "correct_answer": "来週の水曜日に会います。",
-          "options": [
-            "来週の水曜日で会います。",
-            "来週に水曜日に会います。",
-            "来週の水曜日に会います。"
-          ],
-          "distractor_notes": {
-            "来週に水曜日に会います。": "Use の, not に after 来週.",
-            "来週の水曜日で会います。": "Weekday takes に."
-          },
-          "grammar_explanation": "来週の + 水曜日に.",
-          "default_diagnostic": "来週の + 水曜日に.",
-          "hint": "来週の + 水曜日に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-283",
-            "VOCAB-N5-251"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-081-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L1-07",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Translate: '月曜日から金曜日まで働きます。'",
-          "target_sentence_ja": "月曜日から金曜日まで働きます。",
-          "target_sentence_kana": "げつようびからきんようびまではたらきます。",
-          "target_sentence_romaji": "getsuyoubi kara kinyoubi made hatarakimasu.",
-          "target_sentence_en": "I work from Monday to Friday.",
-          "correct_answer": "I work from Monday to Friday.",
-          "options": [
-            "I rest Monday through Friday.",
-            "I work from Monday to Friday.",
-            "I work on Monday and Friday only."
-          ],
-          "distractor_notes": {
-            "I work on Monday and Friday only.": "から〜まで = through.",
-            "I rest Monday through Friday.": "働きます = work."
-          },
-          "grammar_explanation": "から〜まで works for days and times.",
-          "default_diagnostic": "から〜まで works for days and times.",
-          "hint": "から〜まで works for days and times.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-281",
-            "VOCAB-N5-285"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-079-V1",
-            "KANJI-N5-083-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L1-08",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the reading of '午前・午後'.",
-          "target_sentence_ja": "午前・午後",
-          "target_sentence_kana": "ごぜん・ごご",
-          "target_sentence_romaji": "gozen, gogo",
-          "target_sentence_en": "A.M., P.M.",
-          "correct_answer": "ごぜん・ごご",
-          "options": [
-            "あさ・ひる",
-            "ごまえ・ごうしろ",
-            "ごぜん・ごご"
-          ],
-          "distractor_notes": {
-            "ごまえ・ごうしろ": "Use V2 onyomi readings.",
-            "あさ・ひる": "Different words."
-          },
-          "grammar_explanation": "前 V2 = ぜん; 後 V2 = ご.",
-          "default_diagnostic": "前 V2 = ぜん; 後 V2 = ご.",
-          "hint": "前 V2 = ぜん; 後 V2 = ご.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-271",
-            "VOCAB-N5-272"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-075-V1",
-            "KANJI-N5-031-V2",
-            "KANJI-N5-032-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L1-09",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the sentence using zero-に properly.",
-          "target_sentence_ja": "明日、友達に会います。",
-          "target_sentence_kana": "あした、ともだちにあいます。",
-          "target_sentence_romaji": "ashita, tomodachi ni aimasu.",
-          "target_sentence_en": "I meet my friend tomorrow.",
-          "correct_answer": "明日、友達に会います。",
-          "options": [
-            "明日に友達に会います。",
-            "明日、友達に会います。",
-            "明日、友達を会います。"
-          ],
-          "distractor_notes": {
-            "明日に友達に会います。": "明日 drops に!",
-            "明日、友達を会います。": "会います takes に!"
-          },
-          "grammar_explanation": "明日 (Ø) + 友達に会います.",
-          "default_diagnostic": "明日 (Ø) + 友達に会います.",
-          "hint": "明日 (Ø) + 友達に会います.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-262",
-            "VOCAB-N5-251"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-071-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L1-10",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "What does '昼休みは十二時から一時までです。' mean?",
-          "target_sentence_ja": "昼休みは十二時から一時までです。",
-          "target_sentence_kana": "ひるやすみはじゅうにじからいちじまでです。",
-          "target_sentence_romaji": "hiruyasumi wa juuniji kara ichiji made desu.",
-          "target_sentence_en": "Lunch break is from 12 to 1.",
-          "correct_answer": "Lunch break is from 12 to 1.",
-          "options": [
-            "I wake up at 1.",
-            "Work starts at 12.",
-            "Lunch break is from 12 to 1."
-          ],
-          "distractor_notes": {
-            "Work starts at 12.": "昼休み = lunch break.",
-            "I wake up at 1.": "Wrong meaning."
-          },
-          "grammar_explanation": "昼休み = lunch break.",
-          "default_diagnostic": "昼休み = lunch break.",
-          "hint": "昼休み = lunch break.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-275",
-            "VOCAB-N5-273",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-076-V1",
-            "KANJI-N5-078-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L1-11",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick 'What time do you go to bed every night?'",
-          "target_sentence_ja": "毎晩、何時に寝ますか。",
-          "target_sentence_kana": "まいばん、なんじにねますか。",
-          "target_sentence_romaji": "maiban, nanji ni nemasu ka.",
-          "target_sentence_en": "What time do you go to bed every night?",
-          "correct_answer": "毎晩、何時に寝ますか。",
-          "options": [
-            "毎晩、何時に起きますか。",
-            "毎晩に何時に寝ますか。",
-            "毎晩、何時に寝ますか。"
-          ],
-          "distractor_notes": {
-            "毎晩に何時に寝ますか。": "Drop に on 毎晩.",
-            "毎晩、何時に起きますか。": "起きます = wake up."
-          },
-          "grammar_explanation": "毎晩 (Ø) + 何時に + 寝ますか.",
-          "default_diagnostic": "毎晩 (Ø) + 何時に + 寝ますか.",
-          "hint": "毎晩 (Ø) + 何時に + 寝ますか.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-256",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-070-V1",
-            "KANJI-N5-073-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L1-12",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which kanji stands for 'Thursday'?",
-          "target_sentence_ja": "木曜日",
-          "target_sentence_kana": "もくようび",
-          "target_sentence_romaji": "mokuyoubi",
-          "target_sentence_en": "Thursday",
-          "correct_answer": "木曜日",
-          "options": [
-            "水曜日",
-            "金曜日",
-            "木曜日"
-          ],
-          "distractor_notes": {
-            "水曜日": "Wednesday.",
-            "金曜日": "Friday."
-          },
-          "grammar_explanation": "木 (wood/tree) = Thursday.",
-          "default_diagnostic": "木 (wood/tree) = Thursday.",
-          "hint": "木 (wood/tree) = Thursday.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-284"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-082-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L1-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Translate: '夜十一時ごろ寝ます。'",
-          "target_sentence_ja": "夜十一時ごろ寝ます。",
-          "target_sentence_kana": "よるじゅういちじごろねます。",
-          "target_sentence_romaji": "yoru juuichiji goro nemasu.",
-          "target_sentence_en": "I go to bed around 11 at night.",
-          "correct_answer": "I go to bed around 11 at night.",
-          "options": [
-            "I wake up at 11 A.M.",
-            "I go to bed around 11 at night.",
-            "I sleep for 11 hours."
-          ],
-          "distractor_notes": {
-            "I sleep for 11 hours.": "ごろ = around.",
-            "I wake up at 11 A.M.": "夜 = night, 寝ます = sleep."
-          },
-          "grammar_explanation": "ごろ = approximately.",
-          "default_diagnostic": "ごろ = approximately.",
-          "hint": "ごろ = approximately.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-256",
-            "VOCAB-N5-274",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-070-V1",
-            "KANJI-N5-077-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L1-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the day word that MUST pair with past tense.",
-          "target_sentence_ja": "昨日",
-          "target_sentence_kana": "きのう",
-          "target_sentence_romaji": "kinou",
-          "target_sentence_en": "yesterday",
-          "correct_answer": "昨日",
-          "options": [
-            "明日",
-            "今日",
-            "昨日"
-          ],
-          "distractor_notes": {
-            "今日": "Today.",
-            "明日": "Tomorrow."
-          },
-          "grammar_explanation": "昨日 = yesterday.",
-          "default_diagnostic": "昨日 = yesterday.",
-          "hint": "昨日 = yesterday.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-263"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-072-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L1-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the right romaji for '月曜日'.",
-          "target_sentence_ja": "月曜日",
-          "target_sentence_kana": "げつようび",
-          "target_sentence_romaji": "getsuyoubi",
-          "target_sentence_en": "Monday",
-          "correct_answer": "getsuyoubi",
-          "options": [
-            "getsuyoubi",
-            "getsuyoobi",
-            "getsuyobi"
-          ],
-          "distractor_notes": {
-            "getsuyoobi": "Standard Hepburn uses ou, not oo for よう.",
-            "getsuyobi": "Keep long vowel 'ou'."
-          },
-          "grammar_explanation": "Base ASCII Hepburn: getsuyoubi.",
-          "default_diagnostic": "Base ASCII Hepburn: getsuyoubi.",
-          "hint": "Base ASCII Hepburn: getsuyoubi.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-281"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-079-V1",
-            "KANJI-N5-085-V1"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-30-L2",
       "lesson_number": 2,
-      "title": "Negative & Closed-Day Drills",
-      "modality": "POLARITY_VARIATION",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Setting Up a Study Meeting",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-30-L2-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Negative Schedules & Closed Days Review",
-          "explanation": "Contrast open vs closed hours, working vs off days, and zero-に negative sentences.",
-          "grammar_explanation": "Contrast open vs closed hours, working vs off days, and zero-に negative sentences.",
-          "default_diagnostic": "Contrast open vs closed hours, working vs off days, and zero-に negative sentences.",
-          "target_sentence_ja": "日曜日は休みです。会社へ行きません。",
-          "target_sentence_kana": "にちようびはやすみです。かいしゃへいきません。",
-          "target_sentence_romaji": "nichiyoubi wa yasumi desu. kaisha e ikimasen.",
-          "target_sentence_en": "Sunday is a day off. I do not go to the company.",
-          "hint": "Study the structure for 'Sunday is a day off. I do not go to the company.' (nichiyoubi wa yasumi desu. kaisha e ikimasen.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-287",
-            "VOCAB-N5-275"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-078-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L2-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match positive and negative forms (Conversation Lab: Daily Schedules & Appointments):",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "起きません",
-              "romaji": "okimasen",
-              "english": "do not wake up"
-            },
-            {
-              "id": "p2",
-              "japanese": "寝ません",
-              "romaji": "nemasen",
-              "english": "do not sleep"
-            },
-            {
-              "id": "p3",
-              "japanese": "休みではありません",
-              "romaji": "yasumi dewa arimasen",
-              "english": "is not a day off"
-            },
-            {
-              "id": "p4",
-              "japanese": "三時ではありません",
-              "romaji": "sanji dewa arimasen",
-              "english": "is not 3 o'clock"
-            },
-            {
-              "id": "p5",
-              "japanese": "毎週行きません",
-              "romaji": "maishuu ikimasen",
-              "english": "do not go every week"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Setting Up a Study Meeting",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-30-02",
+            "topic": "Setting Up a Study Meeting",
+            "scenario": "Maria wants to study together tomorrow afternoon.",
+            "partner_name": "Maria",
+            "partner_avatar": "M",
+            "partner_role": "Study partner",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "明日、図書館で勉強しますか。",
+                    "kana": "あした、としょかんでべんきょうしますか。",
+                    "romaji": "ashita、toshokandebenkyoushimasuka。",
+                    "translation": "Will you study at the library tomorrow?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Agree and suggest meeting at 2:00 PM:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい。午後二時に会います。",
+                    "kana": "はい。ごごにじにあいます。",
+                    "romaji": "hai。gogonijiniaimasu。",
+                    "translation": "Yes. Let's meet at 2:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_two",
+                    "feedback": "Notice 明日 takes no に, while 二時 takes に.",
+                    "branch_label": "Exact time"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、明日の午後に会います。",
+                    "kana": "はい、あしたのごごにあいます。",
+                    "romaji": "hai、ashitanogogoniaimasu。",
+                    "translation": "Yes, let's meet tomorrow afternoon.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_pm",
+                    "feedback": "Natural pairing of 明日の午後.",
+                    "branch_label": "Afternoon"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、明日に二時で会います。",
+                    "kana": "はい、あかにちににじであいます。",
+                    "romaji": "hai、akanichininijideaimasu。",
+                    "translation": "Wrong particles on both time words.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 明日 and use に (not で) after 二時."
+                  }
+                ]
+              },
+              "t2_two": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "二時から何時まで勉強しますか。",
+                    "kana": "にじからなんじまでべんきょうしますか。",
+                    "romaji": "nijikarananjimadebenkyoushimasuka。",
+                    "translation": "From 2:00 until what time will we study?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say from 2:00 until 5:00:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "二時から五時までです。",
+                    "kana": "にじからごじまでです。",
+                    "romaji": "nijikaragojimadedesu。",
+                    "translation": "From 2:00 until 5:00.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean から〜まで schedule window.",
+                    "branch_label": "Time range"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "五時まで勉強します。",
+                    "kana": "ごじまでべんきょうします。",
+                    "romaji": "gojimadebenkyoushimasu。",
+                    "translation": "We'll study until 5:00.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Omitting the repeated starting time sounds natural.",
+                    "branch_label": "Concise"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "二時まで五時から勉強します。",
+                    "kana": "にじまでごじからべんきょうします。",
+                    "romaji": "nijimadegojikarabenkyoushimasu。",
+                    "translation": "Swapped から and まで.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use から on the start time and まで on the end time."
+                  }
+                ]
+              },
+              "t2_pm": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今日は何時ですか。",
+                    "kana": "きょうはなんじですか。",
+                    "romaji": "kyouhananjidesuka。",
+                    "translation": "What time is it right now? / Today?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Check the time and say it's 4:15:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "今、四時十五分です。",
+                    "kana": "いま、よじじゅうごふんです。",
+                    "romaji": "ima、yojijuugofundesu。",
+                    "translation": "It's 4:15 now.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Accurate clock reading with 今.",
+                    "branch_label": "四時 (yo-ji)"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "四時十五分です。",
+                    "kana": "よじじゅうごふんです。",
+                    "romaji": "yojijuugofundesu。",
+                    "translation": "It's 4:15.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean and concise clock reply.",
+                    "branch_label": "Direct"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "今に四時十五分です。",
+                    "kana": "いまによじじゅうごふんです。",
+                    "romaji": "imaniyojijuugofundesu。",
+                    "translation": "Adds に after 今.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "今 (now) is a relative time word — never add に."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。明日会います！",
+                    "kana": "わかりました。あしたあいます！",
+                    "romaji": "wakarimashita。ashitaaimasu！",
+                    "translation": "Got it. See you tomorrow!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You scheduled a meeting using から〜まで and time に cleanly!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Crisp appointment texting!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Maria wants to study together tomorrow afternoon.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-275",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-069-V1",
-            "KANJI-N5-070-V1",
-            "KANJI-N5-073-V1",
-            "KANJI-N5-078-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L2-03",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Negate '毎朝、六時に起きます。'",
-          "target_sentence_ja": "毎朝、六時に起きません。",
-          "target_sentence_kana": "まいあさ、ろくじにおきません。",
-          "target_sentence_romaji": "maiasa, rokuji ni okimasen.",
-          "target_sentence_en": "I do not wake up at 6 every morning.",
-          "correct_answer": "毎朝、六時に起きません。",
-          "options": [
-            "毎朝、六時に起きません。",
-            "毎朝、六時に起きます。",
-            "毎朝に六時に起きません。"
-          ],
-          "distractor_notes": {
-            "毎朝に六時に起きません。": "Drop に on 毎朝.",
-            "毎朝、六時に起きます。": "Affirmative."
-          },
-          "grammar_explanation": "毎朝 (Ø) + 六時に + 起きません.",
-          "default_diagnostic": "毎朝 (Ø) + 六時に + 起きません.",
-          "hint": "毎朝 (Ø) + 六時に + 起きません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-265",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-069-V1",
-            "KANJI-N5-073-V1",
-            "KANJI-N5-074-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L2-04",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose 'Saturday is not a day off.'",
-          "target_sentence_ja": "土曜日は休みではありません。",
-          "target_sentence_kana": "どようびはやすみではありません。",
-          "target_sentence_romaji": "doyoubi wa yasumi dewa arimasen.",
-          "target_sentence_en": "Saturday is not a day off.",
-          "correct_answer": "土曜日は休みではありません。",
-          "options": [
-            "土曜日は休みです。",
-            "土曜日に休みではありません。",
-            "土曜日は休みではありません。"
-          ],
-          "distractor_notes": {
-            "土曜日に休みではありません。": "Use は.",
-            "土曜日は休みです。": "Affirmative."
-          },
-          "grammar_explanation": "休みではありません.",
-          "default_diagnostic": "休みではありません.",
-          "hint": "休みではありません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-286",
-            "VOCAB-N5-275"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-078-V1",
-            "KANJI-N5-084-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L2-05",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Negate '午前九時から働きます。'",
-          "target_sentence_ja": "午前九時から働きません。",
-          "target_sentence_kana": "ごぜんくじからはたらきません。",
-          "target_sentence_romaji": "gozen kuji kara hatarakimasen.",
-          "target_sentence_en": "I do not work from 9 A.M.",
-          "correct_answer": "午前九時から働きません。",
-          "options": [
-            "午前九時から働きません。",
-            "午前九時まで働きません。",
-            "午後九時から働きません。"
-          ],
-          "distractor_notes": {
-            "午後九時から働きません。": "午後 is P.M.",
-            "午前九時まで働きません。": "まで = until."
-          },
-          "grammar_explanation": "働きません.",
-          "default_diagnostic": "働きません.",
-          "hint": "働きません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-271",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-031-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L2-06",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose 'I do not go to Kyoto next week.'",
-          "target_sentence_ja": "来週、京都へ行きません。",
-          "target_sentence_kana": "らいしゅう、きょうとへいきません。",
-          "target_sentence_romaji": "raishuu, kyouto e ikimasen.",
-          "target_sentence_en": "I am not going to Kyoto next week.",
-          "correct_answer": "来週、京都へ行きません。",
-          "options": [
-            "来週、京都へ行きません。",
-            "来週、京都へ行きます。",
-            "来週に京都へ行きません。"
-          ],
-          "distractor_notes": {
-            "来週に京都へ行きません。": "Drop に on 来週.",
-            "来週、京都へ行きます。": "Affirmative."
-          },
-          "grammar_explanation": "来週 (Ø) + 行きません.",
-          "default_diagnostic": "来週 (Ø) + 行きません.",
-          "hint": "来週 (Ø) + 行きません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-261"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-30-L2-07",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Translate: '今、八時ではありません。八時半です。'",
-          "target_sentence_ja": "今、八時ではありません。八時半です。",
-          "target_sentence_kana": "いま、はちじではありません。はちじはんです。",
-          "target_sentence_romaji": "ima, hachiji dewa arimasen. hachijihan desu.",
-          "target_sentence_en": "It is not 8 o'clock now. It is 8:30.",
-          "correct_answer": "今、八時ではありません。八時半です。",
-          "options": [
-            "I wake up at 8:30.",
-            "It is 8 o'clock, not 8:30.",
-            "今、八時ではありません。八時半です。"
-          ],
-          "distractor_notes": {
-            "It is 8 o'clock, not 8:30.": "Reversed.",
-            "I wake up at 8:30.": "Copula sentence."
-          },
-          "grammar_explanation": "ではありません vs です.",
-          "default_diagnostic": "ではありません vs です.",
-          "hint": "ではありません vs です.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-251",
-            "VOCAB-N5-254",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-066-V1",
-            "KANJI-N5-010-V2",
-            "KANJI-N5-068-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L2-08",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Negate '金曜日に友達に会います。'",
-          "target_sentence_ja": "金曜日に友達に会いません。",
-          "target_sentence_kana": "きんようびにともだちにあいません。",
-          "target_sentence_romaji": "kinyoubi ni tomodachi ni aimasen.",
-          "target_sentence_en": "I will not meet my friend on Friday.",
-          "correct_answer": "金曜日に友達に会いません。",
-          "options": [
-            "金曜日で友達に会いません。",
-            "金曜日に友達を会いません。",
-            "金曜日に友達に会いません。"
-          ],
-          "distractor_notes": {
-            "金曜日に友達を会いません。": "Keep に!",
-            "金曜日で友達に会いません。": "Keep に."
-          },
-          "grammar_explanation": "会いません.",
-          "default_diagnostic": "会いません.",
-          "hint": "会いません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-285",
-            "VOCAB-N5-251"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-083-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L2-09",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose 'I do not go to bed at 10 P.M.'",
-          "target_sentence_ja": "午後十時に寝ません。",
-          "target_sentence_kana": "ごごじゅうじにねません。",
-          "target_sentence_romaji": "gogo juuji ni nemasen.",
-          "target_sentence_en": "I do not go to bed at 10 P.M.",
-          "correct_answer": "午後十時に寝ません。",
-          "options": [
-            "午前十時に寝ません。",
-            "午後十時に寝ません。",
-            "午後十時で寝ません。"
-          ],
-          "distractor_notes": {
-            "午前十時に寝ません。": "午前 = A.M.",
-            "午後十時で寝ません。": "Keep に."
-          },
-          "grammar_explanation": "午後十時に + 寝ません.",
-          "default_diagnostic": "午後十時に + 寝ません.",
-          "hint": "午後十時に + 寝ません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-272",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-070-V1",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-032-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L2-10",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Negate '毎週、図書館で勉強します。'",
-          "target_sentence_ja": "毎週、図書館で勉強しません。",
-          "target_sentence_kana": "まいしゅう、としょかんでべんきょうしません。",
-          "target_sentence_romaji": "maishuu, toshokan de benkyoushimasen.",
-          "target_sentence_en": "I do not study at the library every week.",
-          "correct_answer": "毎週、図書館で勉強しません。",
-          "options": [
-            "毎週に図書館で勉強しません。",
-            "毎週、図書館で勉強しません。",
-            "毎週、図書館に勉強しません。"
-          ],
-          "distractor_notes": {
-            "毎週に図書館で勉強しません。": "Drop に on 毎週.",
-            "毎週、図書館に勉強しません。": "Action site takes で."
-          },
-          "grammar_explanation": "毎週 (Ø) + 図書館で + 勉強しません.",
-          "default_diagnostic": "毎週 (Ø) + 図書館で + 勉強しません.",
-          "hint": "毎週 (Ø) + 図書館で + 勉強しません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-261"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-073-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L2-11",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose 'Today I do not go anywhere.'",
-          "target_sentence_ja": "今日はどこへも行きません。",
-          "target_sentence_kana": "きょうはどこへもいきません。",
-          "target_sentence_romaji": "kyou wa doko e mo ikimasen.",
-          "target_sentence_en": "Today I do not go anywhere.",
-          "correct_answer": "今日はどこへも行きません。",
-          "options": [
-            "今日はどこへ行きます。",
-            "今日にはどこへも行きません。",
-            "今日はどこへも行きません。"
-          ],
-          "distractor_notes": {
-            "今日にはどこへも行きません。": "No に on 今日!",
-            "今日はどこへ行きます。": "Affirmative."
-          },
-          "grammar_explanation": "どこへも行きません.",
-          "default_diagnostic": "どこへも行きません.",
-          "hint": "どこへも行きません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-261",
-            "VOCAB-N5-251"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-066-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L2-12",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Negate '火曜日の夜、食べます。'",
-          "target_sentence_ja": "火曜日の夜、食べません。",
-          "target_sentence_kana": "かようびのよる、たべません。",
-          "target_sentence_romaji": "kayoubi no yoru, tabemasen.",
-          "target_sentence_en": "I do not eat on Tuesday night.",
-          "correct_answer": "火曜日の夜、食べません。",
-          "options": [
-            "火曜日の夜、食べません。",
-            "火曜日の夜、食べます。",
-            "火曜日の昼、食べません。"
-          ],
-          "distractor_notes": {
-            "火曜日の昼、食べません。": "昼 = noon.",
-            "火曜日の夜、食べます。": "Affirmative."
-          },
-          "grammar_explanation": "食べません.",
-          "default_diagnostic": "食べません.",
-          "hint": "食べません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-282",
-            "VOCAB-N5-274"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-077-V1",
-            "KANJI-N5-080-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L2-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose 'I do not work on Wednesday.'",
-          "target_sentence_ja": "水曜日に働きません。",
-          "target_sentence_kana": "すいようびにはたらきません。",
-          "target_sentence_romaji": "suiyoubi ni hatarakimasen.",
-          "target_sentence_en": "I do not work on Wednesday.",
-          "correct_answer": "水曜日に働きません。",
-          "options": [
-            "木曜日に働きません。",
-            "水曜日に働きません。",
-            "水曜日で働きません。"
-          ],
-          "distractor_notes": {
-            "木曜日に働きません。": "木曜日 = Thursday.",
-            "水曜日で働きません。": "Keep に."
-          },
-          "grammar_explanation": "水曜日に + 働きません.",
-          "default_diagnostic": "水曜日に + 働きません.",
-          "hint": "水曜日に + 働きません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-283"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-081-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L2-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Translate: '明日は学校へ行きません。休みです。'",
-          "target_sentence_ja": "明日は学校へ行きません。休みです。",
-          "target_sentence_kana": "あしたはがっこうへいきません。やすみです。",
-          "target_sentence_romaji": "ashita wa gakkou e ikimasen. yasumi desu.",
-          "target_sentence_en": "Tomorrow I'm not going to school. It's a day off.",
-          "correct_answer": "明日は学校へ行きません。休みです。",
-          "options": [
-            "明日は学校へ行きません。休みです。",
-            "Today I go to school.",
-            "Yesterday was a holiday."
-          ],
-          "distractor_notes": {
-            "Today I go to school.": "明日 + negative.",
-            "Yesterday was a holiday.": "明日 = tomorrow."
-          },
-          "grammar_explanation": "明日 + 行きません + 休みです.",
-          "default_diagnostic": "明日 + 行きません + 休みです.",
-          "hint": "明日 + 行きません + 休みです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-262",
-            "VOCAB-N5-275"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-071-V1",
-            "KANJI-N5-078-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L2-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Negate '今年、国へ帰ります。'",
-          "target_sentence_ja": "今年、国へ帰りません。",
-          "target_sentence_kana": "ことし、くにへかえりません。",
-          "target_sentence_romaji": "kotoshi, kuni e kaerimasen.",
-          "target_sentence_en": "I will not return to my country this year.",
-          "correct_answer": "今年、国へ帰りません。",
-          "options": [
-            "今年に国へ帰りません。",
-            "今年、国へ帰ります。",
-            "今年、国へ帰りません。"
-          ],
-          "distractor_notes": {
-            "今年に国へ帰りません。": "Drop に on 今年.",
-            "今年、国へ帰ります。": "Affirmative."
-          },
-          "grammar_explanation": "今年 (Ø) + 帰りません.",
-          "default_diagnostic": "今年 (Ø) + 帰りません.",
-          "hint": "今年 (Ø) + 帰りません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-251"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-066-V1"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-30-L3",
       "lesson_number": 3,
-      "title": "Full Schedule Sentence Assembly",
-      "modality": "SYNTACTIC_ASSEMBLY",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Shop Opening Hours",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-30-L3-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Full Schedule Assembly (Nodes 26–29)",
-          "explanation": "Order [Relative/Week Ø] [Weekday に] [AM/PM Hour に / から〜まで] [Place] [Verb].",
-          "grammar_explanation": "Order [Relative/Week Ø] [Weekday に] [AM/PM Hour に / から〜まで] [Place] [Verb].",
-          "default_diagnostic": "Order [Relative/Week Ø] [Weekday に] [AM/PM Hour に / から〜まで] [Place] [Verb].",
-          "target_sentence_ja": "私は毎朝午前七時に起きます。",
-          "target_sentence_kana": "わたしはまいあさごぜんしちじにおきます。",
-          "target_sentence_romaji": "watashi wa maiasa gozen shichiji ni okimasu.",
-          "target_sentence_en": "I wake up at 7 A.M. every morning.",
-          "hint": "Study the structure for 'I wake up at 7 A.M. every morning.' (watashi wa maiasa gozen shichiji ni okimasu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-255",
-            "VOCAB-N5-265",
-            "VOCAB-N5-271",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-069-V1",
-            "KANJI-N5-073-V1",
-            "KANJI-N5-074-V1",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-031-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L3-02",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Every morning I wake up at 7:30.'",
-          "target_sentence_ja": "私は毎朝七時半に起きます。",
-          "target_sentence_kana": "わたしはまいあさしちじはんにおきます。",
-          "target_sentence_romaji": "watashi wa maiasa shichijihan ni okimasu.",
-          "target_sentence_en": "I wake up at 7:30 every morning.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "毎朝"
-            },
-            {
-              "id": "t4",
-              "text": "七時半"
-            },
-            {
-              "id": "t5",
-              "text": "に"
-            },
-            {
-              "id": "t6",
-              "text": "起きます"
-            },
-            {
-              "id": "t7",
-              "text": "で"
-            },
-            {
-              "id": "t8",
-              "text": "寝ます"
-            },
-            {
-              "id": "t9",
-              "text": "僕"
-            },
-            {
-              "id": "t10",
-              "text": "俺"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Shop Opening Hours",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-30-03",
+            "topic": "Shop Opening Hours",
+            "scenario": "Tom asks what days the shop is closed and when it opens.",
+            "partner_name": "Tom",
+            "partner_avatar": "T",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "その店は何曜日が休みですか。",
+                    "kana": "そのみせはなんようびがやすみですか。",
+                    "romaji": "sonomisehananyoubigayasumidesuka。",
+                    "translation": "What day of the week is that shop closed?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Tom it is closed on Mondays (or Wednesdays):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "月曜日が休みです。",
+                    "kana": "げつようびがやすみです。",
+                    "romaji": "getsuyoubigayasumidesu。",
+                    "translation": "It is closed on Monday.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_mon",
+                    "feedback": "Focus が naturally answers 何曜日が〜.",
+                    "branch_label": "Monday"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "休みは水曜日です。",
+                    "kana": "やすみはすいようにちです。",
+                    "romaji": "yasumihasuiyounichidesu。",
+                    "translation": "Its day off is Wednesday.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_wed",
+                    "feedback": "Sets 休み as topic before naming 水曜日.",
+                    "branch_label": "Topic 休みは"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "月曜に休みです。",
+                    "kana": "げつようにやすみです。",
+                    "romaji": "getsuyouniyasumidesu。",
+                    "translation": "Drops 日 from 月曜日.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep the full day name 月曜日."
+                  }
+                ]
+              },
+              "t2_mon": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "午前は何時からですか。",
+                    "kana": "ごまえはなんじからですか。",
+                    "romaji": "gomaehananjikaradesuka。",
+                    "translation": "What time does it open in the morning?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say it opens from 9:00 AM to 6:00 PM:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午前九時から午後六時までです。",
+                    "kana": "ごぜんくじからごごろくじまでです。",
+                    "romaji": "gozenkujikaragogorokujimadedesu。",
+                    "translation": "From 9:00 AM to 6:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Complete AM/PM span with から〜まで.",
+                    "branch_label": "Full hours"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "九時から六時までです。",
+                    "kana": "くじからろくじまでです。",
+                    "romaji": "kujikararokujimadedesu。",
+                    "translation": "From 9 to 6.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Short, practical reply.",
+                    "branch_label": "Concise"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "午前九時に午後六時です。",
+                    "kana": "ごぜんくじにごごろくじです。",
+                    "romaji": "gozenkujinigogorokujidesu。",
+                    "translation": "Missing から and まで.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use から〜まで for opening hour spans."
+                  }
+                ]
+              },
+              "t2_wed": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "土曜日も行きますか。",
+                    "kana": "どようびもいきますか。",
+                    "romaji": "doyoubimoikimasuka。",
+                    "translation": "Will you go on Saturday too?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say yes, you go on Saturdays:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、土曜日に行きます。",
+                    "kana": "はい、どようびにいきます。",
+                    "romaji": "hai、doyoubiniikimasu。",
+                    "translation": "Yes, I go on Saturday.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Specific days of the week take に before verbs.",
+                    "branch_label": "Specific day に"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、日曜日に友達と行きます。",
+                    "kana": "はい、にちようびにともだちといきます。",
+                    "romaji": "hai、nichiyoubinitomodachitoikimasu。",
+                    "translation": "Yes, I go with a friend on Sunday.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Combines day に and companion と.",
+                    "branch_label": "Sunday + friend"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、毎日に行きます。",
+                    "kana": "はい、まいにちにいきます。",
+                    "romaji": "hai、mainichiniikimasu。",
+                    "translation": "Adds に after 毎日.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never add に after 毎日."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You handled days of the week and opening hours cleanly!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。ありがとうございます。",
+                    "kana": "ああ、そうですか。ありがとうございます。",
+                    "romaji": "aa、soudesuka。arigatougozaimasu。",
+                    "translation": "Oh, I see. Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Great schedule check!"
+              }
             }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ],
-            [
-              "t9",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ],
-            [
-              "t10",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は毎朝七時半に起きます",
-            "私 は 毎朝 七時半 に 起きます",
-            "私は毎朝七時半に起きます。",
-            "私 は 毎朝 七時半 に 起きます。",
-            "僕は毎朝七時半に起きます",
-            "僕 は 毎朝 七時半 に 起きます",
-            "僕は毎朝七時半に起きます。",
-            "僕 は 毎朝 七時半 に 起きます。",
-            "俺は毎朝七時半に起きます",
-            "俺 は 毎朝 七時半 に 起きます",
-            "俺は毎朝七時半に起きます。",
-            "俺 は 毎朝 七時半 に 起きます。"
-          ],
-          "grammar_explanation": "毎朝 (Ø) + 七時半 (に).",
-          "default_diagnostic": "毎朝 (Ø) + 七時半 (に).",
-          "hint": "毎朝 (Ø) + 七時半 (に).",
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Tom asks what days the shop is closed and when it opens.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-255",
-            "VOCAB-N5-265",
-            "VOCAB-N5-254",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-068-V1",
-            "KANJI-N5-069-V1",
-            "KANJI-N5-073-V1",
-            "KANJI-N5-074-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L3-03",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'The shop is open from 9 A.M. to 6 P.M.'",
-          "target_sentence_ja": "店は午前九時から午後六時までです。",
-          "target_sentence_kana": "みせはごぜんくじからごごろくじまでです。",
-          "target_sentence_romaji": "mise wa gozen kuji kara gogo rokuji made desu.",
-          "target_sentence_en": "The shop is open from 9 A.M. to 6 P.M.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "店"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "午前"
-            },
-            {
-              "id": "t4",
-              "text": "九時"
-            },
-            {
-              "id": "t5",
-              "text": "から"
-            },
-            {
-              "id": "t6",
-              "text": "午後"
-            },
-            {
-              "id": "t7",
-              "text": "六時"
-            },
-            {
-              "id": "t8",
-              "text": "まで"
-            },
-            {
-              "id": "t9",
-              "text": "です"
-            },
-            {
-              "id": "t10",
-              "text": "に"
-            },
-            {
-              "id": "t11",
-              "text": "へ"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ]
-          ],
-          "acceptable_answers": [
-            "店は午前九時から午後六時までです",
-            "店 は 午前 九時 から 午後 六時 まで です",
-            "店は午前九時から午後六時までです。",
-            "店 は 午前 九時 から 午後 六時 まで です。"
-          ],
-          "grammar_explanation": "午前九時から午後六時までです.",
-          "default_diagnostic": "午前九時から午後六時までです.",
-          "hint": "午前九時から午後六時までです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-271",
-            "VOCAB-N5-272",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-031-V2",
-            "KANJI-N5-032-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L3-04",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Next week I meet my friend on Saturday.'",
-          "target_sentence_ja": "私は来週の土曜日に友達に会います。",
-          "target_sentence_kana": "わたしはらいしゅうのどようびにともだちにあいます。",
-          "target_sentence_romaji": "watashi wa raishuu no doyoubi ni tomodachi ni aimasu.",
-          "target_sentence_en": "Next week I meet my friend on Saturday.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "来週"
-            },
-            {
-              "id": "t4",
-              "text": "の"
-            },
-            {
-              "id": "t5",
-              "text": "土曜日"
-            },
-            {
-              "id": "t6",
-              "text": "に"
-            },
-            {
-              "id": "t7",
-              "text": "友達"
-            },
-            {
-              "id": "t8",
-              "text": "に"
-            },
-            {
-              "id": "t9",
-              "text": "会います"
-            },
-            {
-              "id": "t10",
-              "text": "を"
-            },
-            {
-              "id": "t11",
-              "text": "で"
-            },
-            {
-              "id": "t12",
-              "text": "僕"
-            },
-            {
-              "id": "t13",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ],
-            [
-              "t12",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ],
-            [
-              "t13",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は来週の土曜日に友達に会います",
-            "私 は 来週 の 土曜日 に 友達 に 会います",
-            "私は来週の土曜日に友達に会います。",
-            "私 は 来週 の 土曜日 に 友達 に 会います。",
-            "僕は来週の土曜日に友達に会います",
-            "僕 は 来週 の 土曜日 に 友達 に 会います",
-            "僕は来週の土曜日に友達に会います。",
-            "僕 は 来週 の 土曜日 に 友達 に 会います。",
-            "俺は来週の土曜日に友達に会います",
-            "俺 は 来週 の 土曜日 に 友達 に 会います",
-            "俺は来週の土曜日に友達に会います。",
-            "俺 は 来週 の 土曜日 に 友達 に 会います。"
-          ],
-          "grammar_explanation": "来週の土曜日に + 友達に会います.",
-          "default_diagnostic": "来週の土曜日に + 友達に会います.",
-          "hint": "来週の土曜日に + 友達に会います.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-286",
-            "VOCAB-N5-251"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-084-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L3-05",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I work from Monday to Friday.'",
-          "target_sentence_ja": "私は月曜日から金曜日まで働きます。",
-          "target_sentence_kana": "わたしはげつようびからきんようびまではたらきます。",
-          "target_sentence_romaji": "watashi wa getsuyoubi kara kinyoubi made hatarakimasu.",
-          "target_sentence_en": "I work from Monday to Friday.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "月曜日"
-            },
-            {
-              "id": "t4",
-              "text": "から"
-            },
-            {
-              "id": "t5",
-              "text": "金曜日"
-            },
-            {
-              "id": "t6",
-              "text": "まで"
-            },
-            {
-              "id": "t7",
-              "text": "働きます"
-            },
-            {
-              "id": "t8",
-              "text": "に"
-            },
-            {
-              "id": "t9",
-              "text": "日曜日"
-            },
-            {
-              "id": "t10",
-              "text": "僕"
-            },
-            {
-              "id": "t11",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ],
-            [
-              "t10",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ],
-            [
-              "t11",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は月曜日から金曜日まで働きます",
-            "私 は 月曜日 から 金曜日 まで 働きます",
-            "私は月曜日から金曜日まで働きます。",
-            "私 は 月曜日 から 金曜日 まで 働きます。",
-            "僕は月曜日から金曜日まで働きます",
-            "僕 は 月曜日 から 金曜日 まで 働きます",
-            "僕は月曜日から金曜日まで働きます。",
-            "僕 は 月曜日 から 金曜日 まで 働きます。",
-            "俺は月曜日から金曜日まで働きます",
-            "俺 は 月曜日 から 金曜日 まで 働きます",
-            "俺は月曜日から金曜日まで働きます。",
-            "俺 は 月曜日 から 金曜日 まで 働きます。"
-          ],
-          "grammar_explanation": "月曜日から金曜日まで.",
-          "default_diagnostic": "月曜日から金曜日まで.",
-          "hint": "月曜日から金曜日まで.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-281",
-            "VOCAB-N5-285"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-079-V1",
-            "KANJI-N5-083-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L3-06",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Tomorrow is Friday.'",
-          "target_sentence_ja": "明日は金曜日です。",
-          "target_sentence_kana": "あしたはきんようにちです。",
-          "target_sentence_romaji": "ashita wa kinyoubi desu.",
-          "target_sentence_en": "Tomorrow is Friday.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "明日"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "金曜日"
-            },
-            {
-              "id": "t4",
-              "text": "です"
-            },
-            {
-              "id": "t5",
-              "text": "に"
-            },
-            {
-              "id": "t6",
-              "text": "木曜日"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4"
-            ]
-          ],
-          "acceptable_answers": [
-            "明日は金曜日です",
-            "明日 は 金曜日 です",
-            "明日は金曜日です。",
-            "明日 は 金曜日 です。"
-          ],
-          "grammar_explanation": "明日は金曜日です.",
-          "default_diagnostic": "明日は金曜日です.",
-          "hint": "明日は金曜日です.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-262",
-            "VOCAB-N5-285"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-071-V1",
-            "KANJI-N5-083-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L3-07",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Every week I go to the library on Wednesday.'",
-          "target_sentence_ja": "私は毎週水曜日に図書館へ行きます。",
-          "target_sentence_kana": "わたしはまいしゅうすいようびにとしょかんへいきます。",
-          "target_sentence_romaji": "watashi wa maishuu suiyoubi ni toshokan e ikimasu.",
-          "target_sentence_en": "Every week I go to the library on Wednesday.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "毎週"
-            },
-            {
-              "id": "t4",
-              "text": "水曜日"
-            },
-            {
-              "id": "t5",
-              "text": "に"
-            },
-            {
-              "id": "t6",
-              "text": "図書館"
-            },
-            {
-              "id": "t7",
-              "text": "へ"
-            },
-            {
-              "id": "t8",
-              "text": "行きます"
-            },
-            {
-              "id": "t9",
-              "text": "で"
-            },
-            {
-              "id": "t10",
-              "text": "火曜日"
-            },
-            {
-              "id": "t11",
-              "text": "僕"
-            },
-            {
-              "id": "t12",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8"
-            ],
-            [
-              "t11",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8"
-            ],
-            [
-              "t12",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は毎週水曜日に図書館へ行きます",
-            "私 は 毎週 水曜日 に 図書館 へ 行きます",
-            "私は毎週水曜日に図書館へ行きます。",
-            "私 は 毎週 水曜日 に 図書館 へ 行きます。",
-            "僕は毎週水曜日に図書館へ行きます",
-            "僕 は 毎週 水曜日 に 図書館 へ 行きます",
-            "僕は毎週水曜日に図書館へ行きます。",
-            "僕 は 毎週 水曜日 に 図書館 へ 行きます。",
-            "俺は毎週水曜日に図書館へ行きます",
-            "俺 は 毎週 水曜日 に 図書館 へ 行きます",
-            "俺は毎週水曜日に図書館へ行きます。",
-            "俺 は 毎週 水曜日 に 図書館 へ 行きます。"
-          ],
-          "grammar_explanation": "毎週 (Ø) + 水曜日 (に).",
-          "default_diagnostic": "毎週 (Ø) + 水曜日 (に).",
-          "hint": "毎週 (Ø) + 水曜日 (に).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-283"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-073-V1",
-            "KANJI-N5-081-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L3-08",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I go to bed around 11:30 at night.'",
-          "target_sentence_ja": "私は夜十一時半ごろ寝ます。",
-          "target_sentence_kana": "わたしはよるじゅういちじはんごろねます。",
-          "target_sentence_romaji": "watashi wa yoru juuichijihan goro nemasu.",
-          "target_sentence_en": "I go to bed around 11:30 at night.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "夜"
-            },
-            {
-              "id": "t4",
-              "text": "十一時半"
-            },
-            {
-              "id": "t5",
-              "text": "ごろ"
-            },
-            {
-              "id": "t6",
-              "text": "寝ます"
-            },
-            {
-              "id": "t7",
-              "text": "昼"
-            },
-            {
-              "id": "t8",
-              "text": "起きます"
-            },
-            {
-              "id": "t9",
-              "text": "僕"
-            },
-            {
-              "id": "t10",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ],
-            [
-              "t9",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ],
-            [
-              "t10",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は夜十一時半ごろ寝ます",
-            "私 は 夜 十一時半 ごろ 寝ます",
-            "私は夜十一時半ごろ寝ます。",
-            "私 は 夜 十一時半 ごろ 寝ます。",
-            "僕は夜十一時半ごろ寝ます",
-            "僕 は 夜 十一時半 ごろ 寝ます",
-            "僕は夜十一時半ごろ寝ます。",
-            "僕 は 夜 十一時半 ごろ 寝ます。",
-            "俺は夜十一時半ごろ寝ます",
-            "俺 は 夜 十一時半 ごろ 寝ます",
-            "俺は夜十一時半ごろ寝ます。",
-            "俺 は 夜 十一時半 ごろ 寝ます。"
-          ],
-          "grammar_explanation": "夜十一時半ごろ + 寝ます.",
-          "default_diagnostic": "夜十一時半ごろ + 寝ます.",
-          "hint": "夜十一時半ごろ + 寝ます.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-256",
-            "VOCAB-N5-254",
-            "VOCAB-N5-274",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-068-V1",
-            "KANJI-N5-070-V1",
-            "KANJI-N5-077-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L3-09",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Lunch break is from 12 to 1.'",
-          "target_sentence_ja": "昼休みは十二時から一時までです。",
-          "target_sentence_kana": "ひるやすみはじゅうにじからいちじまでです。",
-          "target_sentence_romaji": "hiruyasumi wa juuniji kara ichiji made desu.",
-          "target_sentence_en": "Lunch break is from 12 to 1.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "昼休み"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "十二時"
-            },
-            {
-              "id": "t4",
-              "text": "から"
-            },
-            {
-              "id": "t5",
-              "text": "一時"
-            },
-            {
-              "id": "t6",
-              "text": "まで"
-            },
-            {
-              "id": "t7",
-              "text": "です"
-            },
-            {
-              "id": "t8",
-              "text": "に"
-            },
-            {
-              "id": "t9",
-              "text": "夜"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "昼休みは十二時から一時までです",
-            "昼休み は 十二時 から 一時 まで です",
-            "昼休みは十二時から一時までです。",
-            "昼休み は 十二時 から 一時 まで です。"
-          ],
-          "grammar_explanation": "昼休みは十二時から一時までです.",
-          "default_diagnostic": "昼休みは十二時から一時までです.",
-          "hint": "昼休みは十二時から一時までです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-275",
-            "VOCAB-N5-273",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-076-V1",
-            "KANJI-N5-078-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L3-10",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'It is 4:15 P.M. now.'",
-          "target_sentence_ja": "今は午後四時十五分です。",
-          "target_sentence_kana": "いまはごごよじじゅうごふんです。",
-          "target_sentence_romaji": "ima wa gogo yoji juugofun desu.",
-          "target_sentence_en": "It is 4:15 P.M. now.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "今"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "午後"
-            },
-            {
-              "id": "t4",
-              "text": "四時十五分"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            },
-            {
-              "id": "t6",
-              "text": "午前"
-            },
-            {
-              "id": "t7",
-              "text": "に"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "今は午後四時十五分です",
-            "今 は 午後 四時十五分 です",
-            "今は午後四時十五分です。",
-            "今 は 午後 四時十五分 です。"
-          ],
-          "grammar_explanation": "No に before です!",
-          "default_diagnostic": "No に before です!",
-          "hint": "No に before です!",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-251",
-            "VOCAB-N5-253",
-            "VOCAB-N5-272",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-066-V1",
-            "KANJI-N5-010-V2",
-            "KANJI-N5-067-V1",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-032-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L3-11",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Sunday is a day off.'",
-          "target_sentence_ja": "日曜日は休みです。",
-          "target_sentence_kana": "にちようびはやすみです。",
-          "target_sentence_romaji": "nichiyoubi wa yasumi desu.",
-          "target_sentence_en": "Sunday is a day off.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "日曜日"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "休み"
-            },
-            {
-              "id": "t4",
-              "text": "です"
-            },
-            {
-              "id": "t5",
-              "text": "に"
-            },
-            {
-              "id": "t6",
-              "text": "月曜日"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4"
-            ]
-          ],
-          "acceptable_answers": [
-            "日曜日は休みです",
-            "日曜日 は 休み です",
-            "日曜日は休みです。",
-            "日曜日 は 休み です。"
-          ],
-          "grammar_explanation": "日曜日は休みです.",
-          "default_diagnostic": "日曜日は休みです.",
-          "hint": "日曜日は休みです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-287",
-            "VOCAB-N5-275"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-078-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L3-12",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'This week I am not going anywhere.'",
-          "target_sentence_ja": "私は今週どこへも行きません。",
-          "target_sentence_kana": "わたしはこんしゅうどこへもいきません。",
-          "target_sentence_romaji": "watashi wa konshuu doko e mo ikimasen.",
-          "target_sentence_en": "This week I am not going anywhere.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "今週"
-            },
-            {
-              "id": "t4",
-              "text": "どこへも"
-            },
-            {
-              "id": "t5",
-              "text": "行きません"
-            },
-            {
-              "id": "t6",
-              "text": "に"
-            },
-            {
-              "id": "t7",
-              "text": "行きます"
-            },
-            {
-              "id": "t8",
-              "text": "僕"
-            },
-            {
-              "id": "t9",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ],
-            [
-              "t8",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ],
-            [
-              "t9",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は今週どこへも行きません",
-            "私 は 今週 どこへも 行きません",
-            "私は今週どこへも行きません。",
-            "私 は 今週 どこへも 行きません。",
-            "僕は今週どこへも行きません",
-            "僕 は 今週 どこへも 行きません",
-            "僕は今週どこへも行きません。",
-            "僕 は 今週 どこへも 行きません。",
-            "俺は今週どこへも行きません",
-            "俺 は 今週 どこへも 行きません",
-            "俺は今週どこへも行きません。",
-            "俺 は 今週 どこへも 行きません。"
-          ],
-          "grammar_explanation": "今週 drops に!",
-          "default_diagnostic": "今週 drops に!",
-          "hint": "今週 drops に!",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-251"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-066-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L3-13",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I study at home in the afternoon.'",
-          "target_sentence_ja": "私は午後家で勉強します。",
-          "target_sentence_kana": "わたしはごごいえでべんきょうします。",
-          "target_sentence_romaji": "watashi wa gogo ie de benkyoushimasu.",
-          "target_sentence_en": "I study at home in the afternoon.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "午後"
-            },
-            {
-              "id": "t4",
-              "text": "家"
-            },
-            {
-              "id": "t5",
-              "text": "で"
-            },
-            {
-              "id": "t6",
-              "text": "勉強します"
-            },
-            {
-              "id": "t7",
-              "text": "午前"
-            },
-            {
-              "id": "t8",
-              "text": "に"
-            },
-            {
-              "id": "t9",
-              "text": "僕"
-            },
-            {
-              "id": "t10",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ],
-            [
-              "t9",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ],
-            [
-              "t10",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は午後家で勉強します",
-            "私 は 午後 家 で 勉強します",
-            "私は午後家で勉強します。",
-            "私 は 午後 家 で 勉強します。",
-            "僕は午後家で勉強します",
-            "僕 は 午後 家 で 勉強します",
-            "僕は午後家で勉強します。",
-            "僕 は 午後 家 で 勉強します。",
-            "俺は午後家で勉強します",
-            "俺 は 午後 家 で 勉強します",
-            "俺は午後家で勉強します。",
-            "俺 は 午後 家 で 勉強します。"
-          ],
-          "grammar_explanation": "午後 (Ø) + 家で勉強します.",
-          "default_diagnostic": "午後 (Ø) + 家で勉強します.",
-          "hint": "午後 (Ø) + 家で勉強します.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-261",
-            "VOCAB-N5-272"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-075-V1",
-            "KANJI-N5-032-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L3-14",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'What time do you wake up every day?'",
-          "target_sentence_ja": "毎日何時に起きますか。",
-          "target_sentence_kana": "まいにちなんじにおきますか。",
-          "target_sentence_romaji": "mainichi nanji ni okimasu ka.",
-          "target_sentence_en": "What time do you wake up every day?",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "毎日"
-            },
-            {
-              "id": "t2",
-              "text": "何時"
-            },
-            {
-              "id": "t3",
-              "text": "に"
-            },
-            {
-              "id": "t4",
-              "text": "起きます"
-            },
-            {
-              "id": "t5",
-              "text": "か"
-            },
-            {
-              "id": "t6",
-              "text": "で"
-            },
-            {
-              "id": "t7",
-              "text": "寝ます"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "毎日何時に起きますか",
-            "毎日 何時 に 起きます か",
-            "毎日何時に起きますか。",
-            "毎日 何時 に 起きます か。"
-          ],
-          "grammar_explanation": "毎日 (Ø) + 何時に.",
-          "default_diagnostic": "毎日 (Ø) + 何時に.",
-          "hint": "毎日 (Ø) + 何時に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-255",
-            "VOCAB-N5-264",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-069-V1",
-            "KANJI-N5-073-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L3-15",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Today is not a day off.'",
-          "target_sentence_ja": "今日は休みではありません。",
-          "target_sentence_kana": "きょうはやすみではありません。",
-          "target_sentence_romaji": "kyou wa yasumi dewa arimasen.",
-          "target_sentence_en": "Today is not a day off.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "今日"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "休み"
-            },
-            {
-              "id": "t4",
-              "text": "ではありません"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            },
-            {
-              "id": "t6",
-              "text": "に"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4"
-            ]
-          ],
-          "acceptable_answers": [
-            "今日は休みではありません",
-            "今日 は 休み ではありません",
-            "今日は休みではありません。",
-            "今日 は 休み ではありません。"
-          ],
-          "grammar_explanation": "今日は休みではありません.",
-          "default_diagnostic": "今日は休みではありません.",
-          "hint": "今日は休みではありません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-261",
-            "VOCAB-N5-275",
-            "VOCAB-N5-251"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-066-V1",
-            "KANJI-N5-078-V1"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-30-L4",
       "lesson_number": 4,
-      "title": "Zero-Error Cloze Review (Nodes 26–29)",
-      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Yesterday vs Tomorrow",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-30-L4-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Batch 06 Cloze Audit (Gateway Exam 02 Prep)",
-          "explanation": "Master the exact boundary between に-required and zero-に time expressions.",
-          "grammar_explanation": "Master the exact boundary between に-required and zero-に time expressions.",
-          "default_diagnostic": "Master the exact boundary between に-required and zero-に time expressions.",
-          "target_sentence_ja": "毎日、午後三時に勉強します。",
-          "target_sentence_kana": "まいにち、ごごさんじにべんきょうします。",
-          "target_sentence_romaji": "mainichi, gogo sanji ni benkyoushimasu.",
-          "target_sentence_en": "Every day, I study at 3 P.M.",
-          "hint": "Study the structure for 'Every day, I study at 3 P.M.' (mainichi, gogo sanji ni benkyoushimasu.).",
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Yesterday vs Tomorrow",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-30-04",
+            "topic": "Yesterday vs Tomorrow",
+            "scenario": "Yuki mixes up the day of the week and texts you.",
+            "partner_name": "Yuki",
+            "partner_avatar": "Y",
+            "partner_role": "Classmate",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今日は木曜日ですか。",
+                    "kana": "きょうはもくようにちですか。",
+                    "romaji": "kyouhamokuyounichidesuka。",
+                    "translation": "Is today Thursday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Correct Yuki — today is Friday (so tomorrow is Saturday):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、今日は金曜日です。",
+                    "kana": "いいえ、きょうはきんようにちです。",
+                    "romaji": "iie、kyouhakinyounichidesu。",
+                    "translation": "No, today is Friday.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_fri",
+                    "feedback": "Zero に after 今日, clear weekday 金曜日.",
+                    "branch_label": "Direct fix"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、違います。金曜日です。明日は土曜日です。",
+                    "kana": "いいえ、ちがいます。きんようにちです。あしたはどようびです。",
+                    "romaji": "iie、chigaimasu。kinyounichidesu。ashitahadoyoubidesu。",
+                    "translation": "No, that's wrong. It's Friday. Tomorrow is Saturday.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_sat",
+                    "feedback": "Connects 今日, 明日, and weekdays naturally.",
+                    "branch_label": "Add tomorrow"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、今日に金曜日です。",
+                    "kana": "いいえ、きょうにきんようにちです。",
+                    "romaji": "iie、kyounikinyounichidesu。",
+                    "translation": "Adds に after 今日.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never put に after relative time word 今日."
+                  }
+                ]
+              },
+              "t2_fri": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "昨日は水曜日でしたね。",
+                    "kana": "きのうはすいようびでしたね。",
+                    "romaji": "kinouhasuiyoubideshitane。",
+                    "translation": "Yesterday was Wednesday, right?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "No — yesterday was Thursday:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、木曜日です。",
+                    "kana": "いいえ、もくようにちです。",
+                    "romaji": "iie、mokuyounichidesu。",
+                    "translation": "No, Thursday.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean correction.",
+                    "branch_label": "Concise"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、昨日は木曜日です。",
+                    "kana": "いいえ、きのうはもくようにちです。",
+                    "romaji": "iie、kinouhamokuyounichidesu。",
+                    "translation": "No, yesterday was Thursday.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Uses 昨日 without に.",
+                    "branch_label": "Full sentence"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、木曜日です。",
+                    "kana": "はい、もくようにちです。",
+                    "romaji": "hai、mokuyounichidesu。",
+                    "translation": "Uses はい while correcting.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with いいえ when correcting a wrong day."
+                  }
+                ]
+              },
+              "t2_sat": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "土曜日は休みですか。",
+                    "kana": "どようびはやすみですか。",
+                    "romaji": "doyoubihayasumidesuka。",
+                    "translation": "Is Saturday a day off?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm that Saturday and Sunday are days off:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、土曜日と日曜日は休みです。",
+                    "kana": "はい、どようびとにちようびはやすみです。",
+                    "romaji": "hai、doyoubitonichiyoubihayasumidesu。",
+                    "translation": "Yes, Saturday and Sunday are days off.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Exact pairing with と.",
+                    "branch_label": "Weekend"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、休みです。",
+                    "kana": "はい、やすみです。",
+                    "romaji": "hai、yasumidesu。",
+                    "translation": "Yes, it's a day off.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural confirmation.",
+                    "branch_label": "Short"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、休みではありません。",
+                    "kana": "はい、やすみではありません。",
+                    "romaji": "hai、yasumidehaarimasen。",
+                    "translation": "Contradicts はい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use affirmative です to confirm it's a day off."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。ありがとうございます！",
+                    "kana": "ああ、そうですか。ありがとうございます！",
+                    "romaji": "aa、soudesuka。arigatougozaimasu！",
+                    "translation": "Oh, I see. Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You kept all 7 weekdays and relative time rules straight!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。",
+                    "kana": "わかりました。",
+                    "romaji": "wakarimashita。",
+                    "translation": "Got it."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Clean calendar check!"
+              }
+            }
+          },
+          "vocab_refs": [],
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Yuki mixes up the day of the week and texts you.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-264",
-            "VOCAB-N5-261",
-            "VOCAB-N5-272",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-073-V1",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-032-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L4-02",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the clock-time particle:",
-          "sentence_with_blank": "毎朝、七時[___]起きます。",
-          "target_sentence_ja": "毎朝、七時に起きます。",
-          "target_sentence_kana": "まいあさ、しちじにおきます。",
-          "target_sentence_romaji": "maiasa, shichiji ni okimasu.",
-          "target_sentence_en": "I wake up at 7 every morning.",
-          "correct_answer": "に",
-          "options": [
-            "を",
-            "で",
-            "に"
-          ],
-          "distractor_notes": {
-            "で": "Clock time takes に.",
-            "を": "Wrong particle."
-          },
-          "grammar_explanation": "七時に.",
-          "default_diagnostic": "七時に.",
-          "hint": "七時に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-255",
-            "VOCAB-N5-265",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-069-V1",
-            "KANJI-N5-073-V1",
-            "KANJI-N5-074-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L4-03",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the zero-に relative time:",
-          "sentence_with_blank": "[___]学校へ行きます。",
-          "target_sentence_ja": "明日学校へ行きます。",
-          "target_sentence_kana": "あしたがっこうへいきます。",
-          "target_sentence_romaji": "ashita gakkou e ikimasu.",
-          "target_sentence_en": "Tomorrow I go to school.",
-          "correct_answer": "明日",
-          "options": [
-            "昨日",
-            "明日",
-            "明日に"
-          ],
-          "distractor_notes": {
-            "明日に": "明日 drops に!",
-            "昨日": "Needs past tense."
-          },
-          "grammar_explanation": "明日 (Ø).",
-          "default_diagnostic": "明日 (Ø).",
-          "hint": "明日 (Ø).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-262"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-071-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L4-04",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the zero-に habit word:",
-          "sentence_with_blank": "[___]コーヒーを飲みます。",
-          "target_sentence_ja": "毎朝コーヒーを飲みます。",
-          "target_sentence_kana": "まいあさこーひーをのみます。",
-          "target_sentence_romaji": "maiasa koohii o nomimasu.",
-          "target_sentence_en": "I drink coffee every morning.",
-          "correct_answer": "毎朝",
-          "options": [
-            "昨日",
-            "毎朝に",
-            "毎朝"
-          ],
-          "distractor_notes": {
-            "毎朝に": "毎朝 drops に!",
-            "昨日": "Needs past tense."
-          },
-          "grammar_explanation": "毎朝 (Ø).",
-          "default_diagnostic": "毎朝 (Ø).",
-          "hint": "毎朝 (Ø).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-265"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-073-V1",
-            "KANJI-N5-074-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L4-05",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the weekday particle:",
-          "sentence_with_blank": "土曜日[___]映画を見ます。",
-          "target_sentence_ja": "土曜日に映画を見ます。",
-          "target_sentence_kana": "どようびにえいがをみます。",
-          "target_sentence_romaji": "doyoubi ni eiga o mimasu.",
-          "target_sentence_en": "I watch a movie on Saturday.",
-          "correct_answer": "に",
-          "options": [
-            "を",
-            "に",
-            "で"
-          ],
-          "distractor_notes": {
-            "で": "Weekday takes に.",
-            "を": "Wrong particle."
-          },
-          "grammar_explanation": "土曜日に.",
-          "default_diagnostic": "土曜日に.",
-          "hint": "土曜日に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-286"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-084-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L4-06",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the span start particle:",
-          "sentence_with_blank": "午前九時[___]午後五時までです。",
-          "target_sentence_ja": "午前九時から午後五時までです。",
-          "target_sentence_kana": "ごぜんくじからごごごじまでです。",
-          "target_sentence_romaji": "gozen kuji kara gogo goji made desu.",
-          "target_sentence_en": "From 9 A.M. to 5 P.M.",
-          "correct_answer": "から",
-          "options": [
-            "まで",
-            "に",
-            "から"
-          ],
-          "distractor_notes": {
-            "まで": "Already have まで.",
-            "に": "Paired with まで → から."
-          },
-          "grammar_explanation": "から〜まで.",
-          "default_diagnostic": "から〜まで.",
-          "hint": "から〜まで.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-271",
-            "VOCAB-N5-272",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-031-V2",
-            "KANJI-N5-032-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L4-07",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the span end particle:",
-          "sentence_with_blank": "月曜日から金曜日[___]働きます。",
-          "target_sentence_ja": "月曜日から金曜日まで働きます。",
-          "target_sentence_kana": "げつようびからきんようびまではたらきます。",
-          "target_sentence_romaji": "getsuyoubi kara kinyoubi made hatarakimasu.",
-          "target_sentence_en": "I work from Monday to Friday.",
-          "correct_answer": "まで",
-          "options": [
-            "へ",
-            "から",
-            "まで"
-          ],
-          "distractor_notes": {
-            "から": "Already have から.",
-            "へ": "Wrong particle."
-          },
-          "grammar_explanation": "から〜まで.",
-          "default_diagnostic": "から〜まで.",
-          "hint": "から〜まで.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-281",
-            "VOCAB-N5-285"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-079-V1",
-            "KANJI-N5-083-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L4-08",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in 'A.M.':",
-          "sentence_with_blank": "[___]八時に家を出ます。",
-          "target_sentence_ja": "午前八時に家を出ます。",
-          "target_sentence_kana": "ごぜんはちじにいえをでます。",
-          "target_sentence_romaji": "gozen hachiji ni ie o demasu.",
-          "target_sentence_en": "I leave home at 8 A.M.",
-          "correct_answer": "午前",
-          "options": [
-            "夜",
-            "午後",
-            "午前"
-          ],
-          "distractor_notes": {
-            "午後": "午後 is P.M.",
-            "夜": "夜 is night."
-          },
-          "grammar_explanation": "午前 = A.M.",
-          "default_diagnostic": "午前 = A.M.",
-          "hint": "午前 = A.M.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-271",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-031-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L4-09",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in 'P.M.':",
-          "sentence_with_blank": "[___]二時に会います。",
-          "target_sentence_ja": "午後二時に会います。",
-          "target_sentence_kana": "ごごにじにあいます。",
-          "target_sentence_romaji": "gogo niji ni aimasu.",
-          "target_sentence_en": "We meet at 2 P.M.",
-          "correct_answer": "午後",
-          "options": [
-            "午前",
-            "午後",
-            "朝"
-          ],
-          "distractor_notes": {
-            "午前": "午前 is A.M.",
-            "朝": "朝 is morning."
-          },
-          "grammar_explanation": "午後 = P.M.",
-          "default_diagnostic": "午後 = P.M.",
-          "hint": "午後 = P.M.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-251",
-            "VOCAB-N5-272",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-032-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L4-10",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in 'around':",
-          "sentence_with_blank": "十時[___]寝ます。",
-          "target_sentence_ja": "十時ごろ寝ます。",
-          "target_sentence_kana": "じゅうじごろねます。",
-          "target_sentence_romaji": "juuji goro nemasu.",
-          "target_sentence_en": "I go to bed around 10.",
-          "correct_answer": "ごろ",
-          "options": [
-            "ごろ",
-            "まで",
-            "から"
-          ],
-          "distractor_notes": {
-            "から": "No endpoint.",
-            "まで": "Until 10."
-          },
-          "grammar_explanation": "ごろ = around.",
-          "default_diagnostic": "ごろ = around.",
-          "hint": "ごろ = around.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-256",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-070-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L4-11",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in 'every week' (no に!):",
-          "sentence_with_blank": "[___]金曜日に会います。",
-          "target_sentence_ja": "毎週金曜日に会います。",
-          "target_sentence_kana": "まいしゅうきんようびにあいます。",
-          "target_sentence_romaji": "maishuu kinyoubi ni aimasu.",
-          "target_sentence_en": "Every week we meet on Friday.",
-          "correct_answer": "毎週",
-          "options": [
-            "毎週",
-            "毎週に",
-            "先週"
-          ],
-          "distractor_notes": {
-            "毎週に": "毎週 drops に!",
-            "先週": "Needs past tense."
-          },
-          "grammar_explanation": "毎週 (Ø) + 金曜日に.",
-          "default_diagnostic": "毎週 (Ø) + 金曜日に.",
-          "hint": "毎週 (Ø) + 金曜日に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-285",
-            "VOCAB-N5-251"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-073-V1",
-            "KANJI-N5-083-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L4-12",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the linking particle:",
-          "sentence_with_blank": "来週[___]火曜日にテストがあります。",
-          "target_sentence_ja": "来週の火曜日にテストがあります。",
-          "target_sentence_kana": "らいしゅうのかようびにてすとがあります。",
-          "target_sentence_romaji": "raishuu no kayoubi ni tesuto ga arimasu.",
-          "target_sentence_en": "There is a test next Tuesday.",
-          "correct_answer": "の",
-          "options": [
-            "に",
-            "の",
-            "で"
-          ],
-          "distractor_notes": {
-            "に": "Connect 来週 + 火曜日 with の.",
-            "で": "Wrong particle."
-          },
-          "grammar_explanation": "来週の火曜日.",
-          "default_diagnostic": "来週の火曜日.",
-          "hint": "来週の火曜日.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-282"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-080-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L4-13",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the copula (NO に!):",
-          "sentence_with_blank": "今は三時半[___]。",
-          "target_sentence_ja": "今は三時半です。",
-          "target_sentence_kana": "いまはさんじはんです。",
-          "target_sentence_romaji": "ima wa sanjihan desu.",
-          "target_sentence_en": "It is 3:30 now.",
-          "correct_answer": "です",
-          "options": [
-            "にです",
-            "ます",
-            "です"
-          ],
-          "distractor_notes": {
-            "にです": "No に before です!",
-            "ます": "Nouns take です."
-          },
-          "grammar_explanation": "三時半です.",
-          "default_diagnostic": "三時半です.",
-          "hint": "三時半です.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-251",
-            "VOCAB-N5-254",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-066-V1",
-            "KANJI-N5-010-V2",
-            "KANJI-N5-068-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L4-14",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the day-off word:",
-          "sentence_with_blank": "水曜日は[___]です。",
-          "target_sentence_ja": "水曜日は休みです。",
-          "target_sentence_kana": "すいようびはやすみです。",
-          "target_sentence_romaji": "suiyoubi wa yasumi desu.",
-          "target_sentence_en": "Wednesday is a day off.",
-          "correct_answer": "休み",
-          "options": [
-            "夜",
-            "休み",
-            "昼"
-          ],
-          "distractor_notes": {
-            "昼": "Noon.",
-            "夜": "Night."
-          },
-          "grammar_explanation": "休み = closed / day off.",
-          "default_diagnostic": "休み = closed / day off.",
-          "hint": "休み = closed / day off.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-283",
-            "VOCAB-N5-275"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-078-V1",
-            "KANJI-N5-081-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L4-15",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in the question word:",
-          "sentence_with_blank": "今日は[___]ですか。",
-          "target_sentence_ja": "今日は何曜日ですか。",
-          "target_sentence_kana": "きょうはなんようびですか。",
-          "target_sentence_romaji": "kyou wa nanyoubi desu ka.",
-          "target_sentence_en": "What day of the week is today?",
-          "correct_answer": "何曜日",
-          "options": [
-            "何曜日",
-            "何時",
-            "誰"
-          ],
-          "distractor_notes": {
-            "何時": "What time.",
-            "誰": "Who."
-          },
-          "grammar_explanation": "何曜日ですか。",
-          "default_diagnostic": "何曜日ですか。",
-          "hint": "何曜日ですか。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-261",
-            "VOCAB-N5-251"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-066-V1",
-            "KANJI-N5-085-V1"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-30-L5",
       "lesson_number": 5,
-      "title": "Capstone Roleplays: Schedules & Appointments",
-      "modality": "CAPSTONE_ROLEPLAY_DIALOGUE",
-      "xp_reward": 42,
-      "total_screens": 15,
+      "title": "This Week's Plans",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-30-L5-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "5 Multi-Turn Schedule & Appointment Roleplays",
-          "explanation": "Synthesize clock times, AM/PM spans, weekdays, and zero-に relative times seamlessly.",
-          "grammar_explanation": "Synthesize clock times, AM/PM spans, weekdays, and zero-に relative times seamlessly.",
-          "default_diagnostic": "Synthesize clock times, AM/PM spans, weekdays, and zero-に relative times seamlessly.",
-          "target_sentence_ja": "来週の月曜日、午前十時に会いましょう。",
-          "target_sentence_kana": "らいしゅうのげつようび、ごぜんじゅうじにあいましょう。",
-          "target_sentence_romaji": "raishuu no getsuyoubi, gozen juuji ni aimashou.",
-          "target_sentence_en": "Let's meet next Monday at 10 A.M.",
-          "hint": "Study the structure for 'Let's meet next Monday at 10 A.M.' (raishuu no getsuyoubi, gozen juuji ni aimashou.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-281",
-            "VOCAB-N5-271",
-            "VOCAB-N5-251",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-031-V2",
-            "KANJI-N5-079-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L5-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match real-world expressions (Conversation Lab: Daily Schedules & Appointments):",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "今、何時ですか",
-              "romaji": "ima, nanji desu ka",
-              "english": "What time is it now?"
-            },
-            {
-              "id": "p2",
-              "japanese": "今日は何曜日ですか",
-              "romaji": "kyou wa nanyoubi desu ka",
-              "english": "What day is today?"
-            },
-            {
-              "id": "p3",
-              "japanese": "午前九時から",
-              "romaji": "gozen kuji kara",
-              "english": "from 9 A.M."
-            },
-            {
-              "id": "p4",
-              "japanese": "毎朝七時に",
-              "romaji": "maiasa shichiji ni",
-              "english": "every morning at 7"
-            },
-            {
-              "id": "p5",
-              "japanese": "来週の土曜日",
-              "romaji": "raishuu no doyoubi",
-              "english": "next Saturday"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "This Week's Plans",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-30-05",
+            "topic": "This Week's Plans",
+            "scenario": "Lisa asks about your week and next week's class day.",
+            "partner_name": "Lisa",
+            "partner_avatar": "L",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今週、何曜日に大学へ行きますか。",
+                    "kana": "こんしゅう、なんようびにだいがくへいきますか。",
+                    "romaji": "konshuu、nanyoubinidaigakuheikimasuka。",
+                    "translation": "What day this week are you going to university?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Lisa you go on Tuesday and Thursday:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "火曜日と木曜日に行きます。",
+                    "kana": "かようびともくようびにいきます。",
+                    "romaji": "kayoubitomokuyoubiniikimasu。",
+                    "translation": "I go on Tuesday and Thursday.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_tue",
+                    "feedback": "Specific weekdays take に before 行きます.",
+                    "branch_label": "Two days に"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "火曜日に行きます。木曜日も行きます。",
+                    "kana": "かようびにいきます。もくようびもいきます。",
+                    "romaji": "kayoubiniikimasu。mokuyoubimoikimasu。",
+                    "translation": "I go on Tuesday. I go on Thursday too.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_mo",
+                    "feedback": "も cleanly replaces に/は when adding a second day.",
+                    "branch_label": "With も"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "今週に火曜日で行きます。",
+                    "kana": "こんしゅうにかようびでいきます。",
+                    "romaji": "konshuunikayoubideikimasu。",
+                    "translation": "Adds に to 今週 and で to day.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop に after 今週 and use に after 火曜日."
+                  }
+                ]
+              },
+              "t2_tue": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "昼休みは何時からですか。",
+                    "kana": "ひるやすみはなんじからですか。",
+                    "romaji": "hiruyasumihananjikaradesuka。",
+                    "translation": "What time does lunch break start?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say lunch break is from 12:00 to 1:00:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "十二時から一時までです。",
+                    "kana": "じゅうにじからいちじまでです。",
+                    "romaji": "juunijikaraichijimadedesu。",
+                    "translation": "From 12:00 to 1:00.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean から〜まで schedule.",
+                    "branch_label": "Span"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "昼の十二時からです。",
+                    "kana": "ひるのじゅうにじからです。",
+                    "romaji": "hirunojuunijikaradesu。",
+                    "translation": "From 12:00 noon.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Uses 昼 naturally.",
+                    "branch_label": "Start time"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "十二時まで一時からです。",
+                    "kana": "じゅうにじまでいちじからです。",
+                    "romaji": "juunijimadeichijikaradesu。",
+                    "translation": "Reversed から and まで.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Start with 十二時から and end with 一時まで."
+                  }
+                ]
+              },
+              "t2_mo": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "来週の月曜日に会いますか。",
+                    "kana": "らいしゅうのげつようびにあいますか。",
+                    "romaji": "raishuunogetsuyoubiniaimasuka。",
+                    "translation": "Shall we meet next Monday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm meeting at 10:00 AM:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、午前十時に会います。",
+                    "kana": "はい、ごぜんじゅうじにあいます。",
+                    "romaji": "hai、gozenjuujiniaimasu。",
+                    "translation": "Yes, let's meet at 10:00 AM.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Specific time takes に.",
+                    "branch_label": "AM time"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、月曜日の十時に会います。",
+                    "kana": "はい、げつようびのじゅうじにあいます。",
+                    "romaji": "hai、getsuyoubinojuujiniaimasu。",
+                    "translation": "Yes, Monday at 10:00.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural の connector between day and time.",
+                    "branch_label": "Day + time"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、午前十時で会います。",
+                    "kana": "はい、ごぜんじゅうじであいます。",
+                    "romaji": "hai、gozenjuujideaimasu。",
+                    "translation": "Uses で instead of に.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always use に with clock times."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "All Batch 06 time & calendar rules mastered — ready for Gateway Exam 02!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました。来週会います。",
+                    "kana": "わかりました。らいしゅうあいます。",
+                    "romaji": "wakarimashita。raishuuaimasu。",
+                    "translation": "Got it. See you next week!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Great weekly scheduling chat!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-286",
-            "VOCAB-N5-261",
-            "VOCAB-N5-265",
-            "VOCAB-N5-271",
-            "VOCAB-N5-251",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-066-V1",
-            "KANJI-N5-010-V2",
-            "KANJI-N5-073-V1",
-            "KANJI-N5-074-V1",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-031-V2",
-            "KANJI-N5-084-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L5-03",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Suggest next Wednesday at 2 P.M.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 1: Scheduling a Meeting",
-            "partner_name": "田中",
-            "partner_speech_surface": "らいしゅう、いつあいますか。",
-            "partner_speech_kanji": "来週、いつ会いますか。",
-            "partner_translation": "When shall we meet next week?",
-            "user_role_prompt": "Suggest next Wednesday at 2 P.M."
-          },
-          "target_sentence_ja": "来週の水曜日、午後二時に会いましょう。",
-          "target_sentence_kana": "らいしゅうのすいようび、ごごにじにあいましょう。",
-          "target_sentence_romaji": "raishuu no suiyoubi, gogo niji ni aimashou.",
-          "target_sentence_en": "Let's meet next Wednesday at 2 P.M.",
-          "correct_answer": "来週の水曜日、午後二時に会いましょう。",
-          "options": [
-            "先週の水曜日に会いましょう。",
-            "来週に水曜日、二時午後に会いましょう。",
-            "来週の水曜日、午後二時に会いましょう。"
-          ],
-          "distractor_notes": {
-            "来週に水曜日、二時午後に会いましょう。": "Use の and put 午後 first!",
-            "先週の水曜日に会いましょう。": "先週 is last week."
-          },
-          "grammar_explanation": "来週の水曜日 + 午後二時に.",
-          "default_diagnostic": "来週の水曜日 + 午後二時に.",
-          "hint": "来週の水曜日 + 午後二時に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-283",
-            "VOCAB-N5-251",
-            "VOCAB-N5-272",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-032-V2",
-            "KANJI-N5-081-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L5-04",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say at the cafe near the station.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 1: Scheduling a Meeting",
-            "partner_name": "田中",
-            "partner_speech_surface": "すいようびのごごにじですね。どこであいますか。",
-            "partner_speech_kanji": "水曜日の午後二時ですね。どこで会いますか。",
-            "partner_translation": "Wednesday at 2 P.M., got it. Where shall we meet?",
-            "user_role_prompt": "Say at the cafe near the station."
-          },
-          "target_sentence_ja": "駅の近くのカフェで会いましょう。",
-          "target_sentence_kana": "えきのちかくのかふぇであいましょう。",
-          "target_sentence_romaji": "eki no chikaku no kafe de aimashou.",
-          "target_sentence_en": "Let's meet at the cafe near the station.",
-          "correct_answer": "駅の近くのカフェで会いましょう。",
-          "options": [
-            "駅の近くのカフェで会いましょう。",
-            "駅の近くのカフェに会いましょう。",
-            "駅の近くのカフェを会いましょう。"
-          ],
-          "distractor_notes": {
-            "駅の近くのカフェに会いましょう。": "Meeting place takes で.",
-            "駅の近くのカフェを会いましょう。": "Wrong particle."
-          },
-          "grammar_explanation": "カフェで会いましょう。",
-          "default_diagnostic": "カフェで会いましょう。",
-          "hint": "カフェで会いましょう。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-251"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-30-L5-05",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Confirm politely.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 1: Scheduling a Meeting",
-            "partner_name": "田中",
-            "partner_speech_surface": "じゃあ、すいようびにえきであいますね。",
-            "partner_speech_kanji": "じゃあ、水曜日に駅で会いますね。",
-            "partner_translation": "Then we'll meet at the station on Wednesday.",
-            "user_role_prompt": "Confirm politely."
-          },
-          "target_sentence_ja": "はい、お願いします。",
-          "target_sentence_kana": "はい、おねがいします。",
-          "target_sentence_romaji": "hai, onegaishimasu.",
-          "target_sentence_en": "Yes, please / sounds good.",
-          "correct_answer": "はい、お願いします。",
-          "options": [
-            "いいえ、水曜日に会います。",
-            "はい、お願いします。",
-            "はい、わかりませんでした。"
-          ],
-          "distractor_notes": {
-            "はい、わかりませんでした。": "Past negative.",
-            "いいえ、水曜日に会います。": "Contradictory."
-          },
-          "grammar_explanation": "Polite agreement: はい、お願いします。",
-          "default_diagnostic": "Polite agreement: はい、お願いします。",
-          "hint": "Polite agreement: はい、お願いします。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-30-L5-06",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say from 10 A.M. to 8 P.M.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 2: Opening Hours",
-            "partner_name": "客",
-            "partner_speech_surface": "すみません、みせはなんじからなんじまでですか。",
-            "partner_speech_kanji": "すみません、店は何時から何時までですか。",
-            "partner_translation": "Excuse me, what are the shop's hours?",
-            "user_role_prompt": "Say from 10 A.M. to 8 P.M."
-          },
-          "target_sentence_ja": "午前十時から午後八時までです。",
-          "target_sentence_kana": "ごぜんじゅうじからごごはちじまでです。",
-          "target_sentence_romaji": "gozen juuji kara gogo hachiji made desu.",
-          "target_sentence_en": "From 10 A.M. to 8 P.M.",
-          "correct_answer": "午前十時から午後八時までです。",
-          "options": [
-            "午後十時から午前八時までです。",
-            "十時午前から八時午後までです。",
-            "午前十時から午後八時までです。"
-          ],
-          "distractor_notes": {
-            "十時午前から八時午後までです。": "AM/PM go before hours!",
-            "午後十時から午前八時までです。": "Reversed AM/PM."
-          },
-          "grammar_explanation": "午前十時から午後八時までです。",
-          "default_diagnostic": "午前十時から午後八時までです。",
-          "hint": "午前十時から午後八時までです。",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Lisa asks about your week and next week's class day.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-271",
-            "VOCAB-N5-272",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-031-V2",
-            "KANJI-N5-032-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L5-07",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say yes, from 12 to 1.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 2: Opening Hours",
-            "partner_name": "客",
-            "partner_speech_surface": "ひるやすみはありますか。",
-            "partner_speech_kanji": "昼休みはありますか。",
-            "partner_translation": "Do you have a lunch break?",
-            "user_role_prompt": "Say yes, from 12 to 1."
-          },
-          "target_sentence_ja": "はい、十二時から一時までです。",
-          "target_sentence_kana": "はい、じゅうにじからいちじまでです。",
-          "target_sentence_romaji": "hai, juuniji kara ichiji made desu.",
-          "target_sentence_en": "Yes, from 12 to 1.",
-          "correct_answer": "はい、十二時から一時までです。",
-          "options": [
-            "はい、十二時から一時までです。",
-            "はい、十二時まで一時からですか。",
-            "いいえ、十二時から一時までです。"
-          ],
-          "distractor_notes": {
-            "はい、十二時まで一時からですか。": "Swapped から/まで.",
-            "いいえ、十二時から一時までです。": "Contradictory."
-          },
-          "grammar_explanation": "はい + 十二時から一時までです。",
-          "default_diagnostic": "はい + 十二時から一時までです。",
-          "hint": "はい + 十二時から一時までです。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L5-08",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say Monday is closed.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 2: Opening Hours",
-            "partner_name": "客",
-            "partner_speech_surface": "やすみのひはなんようびですか。",
-            "partner_speech_kanji": "休みの日は何曜日ですか。",
-            "partner_translation": "What day is the shop closed?",
-            "user_role_prompt": "Say Monday is closed."
-          },
-          "target_sentence_ja": "月曜日が休みです。",
-          "target_sentence_kana": "げつようびがやすみです。",
-          "target_sentence_romaji": "getsuyoubi ga yasumi desu.",
-          "target_sentence_en": "It is closed on Monday.",
-          "correct_answer": "月曜日が休みです。",
-          "options": [
-            "月曜日が休みです。",
-            "日曜日が休みです。",
-            "月曜日に休みです。"
-          ],
-          "distractor_notes": {
-            "月曜日に休みです。": "Use が before 休みです.",
-            "日曜日が休みです。": "日曜日 = Sunday."
-          },
-          "grammar_explanation": "月曜日が休みです。",
-          "default_diagnostic": "月曜日が休みです。",
-          "hint": "月曜日が休みです。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-281",
-            "VOCAB-N5-275"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-078-V1",
-            "KANJI-N5-079-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L5-09",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say you wake up at 6:30 every morning.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 3: Weekly Routine",
-            "partner_name": "マリア",
-            "partner_speech_surface": "まいにち、なんじにおきますか。",
-            "partner_speech_kanji": "毎日、何時に起きますか。",
-            "partner_translation": "What time do you wake up every day?",
-            "user_role_prompt": "Say you wake up at 6:30 every morning."
-          },
-          "target_sentence_ja": "毎朝、六時半に起きます。",
-          "target_sentence_kana": "まいあさ、ろくじはんにおきます。",
-          "target_sentence_romaji": "maiasa, rokujihan ni okimasu.",
-          "target_sentence_en": "I wake up at 6:30 every morning.",
-          "correct_answer": "毎朝、六時半に起きます。",
-          "options": [
-            "毎朝、六時半に起きます。",
-            "毎朝に六時半に起きます。",
-            "毎朝、六時半起きます。"
-          ],
-          "distractor_notes": {
-            "毎朝に六時半に起きます。": "Drop に on 毎朝!",
-            "毎朝、六時半起きます。": "Keep に on 六時半!"
-          },
-          "grammar_explanation": "毎朝 (Ø) + 六時半 (に).",
-          "default_diagnostic": "毎朝 (Ø) + 六時半 (に).",
-          "hint": "毎朝 (Ø) + 六時半 (に).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-255",
-            "VOCAB-N5-265",
-            "VOCAB-N5-254",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-068-V1",
-            "KANJI-N5-069-V1",
-            "KANJI-N5-073-V1",
-            "KANJI-N5-074-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L5-10",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say around 11 o'clock.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 3: Weekly Routine",
-            "partner_name": "マリア",
-            "partner_speech_surface": "よる、なんじごろねますか。",
-            "partner_speech_kanji": "夜、何時ごろ寝ますか。",
-            "partner_translation": "Around what time do you sleep at night?",
-            "user_role_prompt": "Say around 11 o'clock."
-          },
-          "target_sentence_ja": "夜十一時ごろ寝ます。",
-          "target_sentence_kana": "よるじゅういちじごろねます。",
-          "target_sentence_romaji": "yoru juuichiji goro nemasu.",
-          "target_sentence_en": "I go to bed around 11 at night.",
-          "correct_answer": "夜十一時ごろ寝ます。",
-          "options": [
-            "夜十一時ごろ起きます。",
-            "昼十一時ごろ寝ます。",
-            "夜十一時ごろ寝ます。"
-          ],
-          "distractor_notes": {
-            "昼十一時ごろ寝ます。": "昼 is noon.",
-            "夜十一時ごろ起きます。": "Wrong verb."
-          },
-          "grammar_explanation": "夜十一時ごろ寝ます。",
-          "default_diagnostic": "夜十一時ごろ寝ます。",
-          "hint": "夜十一時ごろ寝ます。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-256",
-            "VOCAB-N5-274",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-070-V1",
-            "KANJI-N5-077-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L5-11",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say no, you work Monday through Friday.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 3: Weekly Routine",
-            "partner_name": "マリア",
-            "partner_speech_surface": "どようびとにちようびもはたらきますか。",
-            "partner_speech_kanji": "土曜日と日曜日も働きますか。",
-            "partner_translation": "Do you work on Saturday and Sunday too?",
-            "user_role_prompt": "Say no, you work Monday through Friday."
-          },
-          "target_sentence_ja": "いいえ、月曜日から金曜日まで働きます。",
-          "target_sentence_kana": "いいえ、げつようびからきんようびまではたらきます。",
-          "target_sentence_romaji": "iie, getsuyoubi kara kinyoubi made hatarakimasu.",
-          "target_sentence_en": "No, I work from Monday to Friday.",
-          "correct_answer": "いいえ、月曜日から金曜日まで働きます。",
-          "options": [
-            "いいえ、月曜日まで金曜日から働きます。",
-            "いいえ、月曜日から金曜日まで働きます。",
-            "はい、月曜日から金曜日まで働きます。"
-          ],
-          "distractor_notes": {
-            "いいえ、月曜日まで金曜日から働きます。": "Swapped から/まで.",
-            "はい、月曜日から金曜日まで働きます。": "Contradictory."
-          },
-          "grammar_explanation": "いいえ + 月曜日から金曜日まで働きます。",
-          "default_diagnostic": "いいえ + 月曜日から金曜日まで働きます。",
-          "hint": "いいえ + 月曜日から金曜日まで働きます。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-281",
-            "VOCAB-N5-285"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-079-V1",
-            "KANJI-N5-083-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L5-12",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say it is 4:10 P.M.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 4: Time & Day Check",
-            "partner_name": "スミス",
-            "partner_speech_surface": "いま、なんじですか。",
-            "partner_speech_kanji": "今、何時ですか。",
-            "partner_translation": "What time is it now?",
-            "user_role_prompt": "Say it is 4:10 P.M."
-          },
-          "target_sentence_ja": "午後四時十分です。",
-          "target_sentence_kana": "ごごよじじゅうぶんです。",
-          "target_sentence_romaji": "gogo yoji juppun desu.",
-          "target_sentence_en": "It is 4:10 P.M.",
-          "correct_answer": "午後四時十分です。",
-          "options": [
-            "午後四時十分にです。",
-            "午前四時十分です。",
-            "午後四時十分です。"
-          ],
-          "distractor_notes": {
-            "午後四時十分にです。": "No に before です!",
-            "午前四時十分です。": "午前 is A.M."
-          },
-          "grammar_explanation": "午後四時十分です。",
-          "default_diagnostic": "午後四時十分です。",
-          "hint": "午後四時十分です。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-272",
-            "VOCAB-N5-252",
-            "VOCAB-N5-253"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-067-V1",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-032-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L5-13",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say today is Friday.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 4: Time & Day Check",
-            "partner_name": "スミス",
-            "partner_speech_surface": "きょうはなんようびですか。",
-            "partner_speech_kanji": "今日は何曜日ですか。",
-            "partner_translation": "What day of the week is today?",
-            "user_role_prompt": "Say today is Friday."
-          },
-          "target_sentence_ja": "金曜日です。",
-          "target_sentence_kana": "きんようにちです。",
-          "target_sentence_romaji": "kinyoubi desu.",
-          "target_sentence_en": "It is Friday.",
-          "correct_answer": "金曜日です。",
-          "options": [
-            "金曜日にです。",
-            "金曜日です。",
-            "木曜日です。"
-          ],
-          "distractor_notes": {
-            "木曜日です。": "Thursday.",
-            "金曜日にです。": "No に before です."
-          },
-          "grammar_explanation": "金曜日です。",
-          "default_diagnostic": "金曜日です。",
-          "hint": "金曜日です。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-285"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-083-V1",
-            "KANJI-N5-085-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L5-14",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say tomorrow at 7:30 A.M.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 5: Tomorrow's Trip",
-            "partner_name": "母",
-            "partner_speech_surface": "あした、なんじにいえをでますか。",
-            "partner_speech_kanji": "明日、何時に家を出ますか。",
-            "partner_translation": "What time are you leaving home tomorrow?",
-            "user_role_prompt": "Say tomorrow at 7:30 A.M."
-          },
-          "target_sentence_ja": "明日、午前七時半に出ます。",
-          "target_sentence_kana": "あした、ごぜんしちじはんにでます。",
-          "target_sentence_romaji": "ashita, gozen shichijihan ni demasu.",
-          "target_sentence_en": "Tomorrow I leave at 7:30 A.M.",
-          "correct_answer": "明日、午前七時半に出ます。",
-          "options": [
-            "明日、午後七時半に出ます。",
-            "明日、午前七時半に出ます。",
-            "明日に午前七時半に出ます。"
-          ],
-          "distractor_notes": {
-            "明日に午前七時半に出ます。": "Drop に on 明日!",
-            "明日、午後七時半に出ます。": "午後 is P.M."
-          },
-          "grammar_explanation": "明日 (Ø) + 午前七時半 (に).",
-          "default_diagnostic": "明日 (Ø) + 午前七時半 (に).",
-          "hint": "明日 (Ø) + 午前七時半 (に).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-262",
-            "VOCAB-N5-271",
-            "VOCAB-N5-254",
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2",
-            "KANJI-N5-068-V1",
-            "KANJI-N5-071-V1",
-            "KANJI-N5-075-V1",
-            "KANJI-N5-031-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-30-L5-15",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say it takes one hour by bus.",
-          "conversational_dialogue": {
-            "scenario": "Dialogue 5: Tomorrow's Trip",
-            "partner_name": "母",
-            "partner_speech_surface": "くうこうまでどのくらいかかりますか。",
-            "partner_speech_kanji": "空港までどのくらいかかりますか。",
-            "partner_translation": "How long does it take to the airport?",
-            "user_role_prompt": "Say it takes one hour by bus."
-          },
-          "target_sentence_ja": "バスで一時間かかります。",
-          "target_sentence_kana": "ばすでいちじかんかかります。",
-          "target_sentence_romaji": "basu de ichijikan kakarimasu.",
-          "target_sentence_en": "It takes one hour by bus.",
-          "correct_answer": "バスで一時間かかります。",
-          "options": [
-            "バスで一時間かかりません。",
-            "バスに一時間にかかります。",
-            "バスで一時間かかります。"
-          ],
-          "distractor_notes": {
-            "バスに一時間にかかります。": "Wrong particles.",
-            "バスで一時間かかりません。": "Negative."
-          },
-          "grammar_explanation": "バスで + 一時間 + かかります。",
-          "default_diagnostic": "バスで + 一時間 + かかります。",
-          "hint": "バスで + 一時間 + かかります。",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-252"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-010-V2"
-          ]
+          }
         }
       ]
     }

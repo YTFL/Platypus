@@ -68,6 +68,7 @@ VALID_SCREEN_TYPES = {
     "EXERCISE_WORD_BANK",
     "EXERCISE_CLOZE",
     "EXERCISE_CONVERSATIONAL_TURN",
+    "CONVERSATION_CHAT",
 }
 
 REQUIRED_GRAMMAR_SUMMARY_KEYS = {
@@ -120,6 +121,13 @@ _RAW_KANJI_TO_KANA: Dict[str, str] = {
     "京都": "きょうと",
     "富士山": "ふじさん",
     "日本": "にほん",
+    "撮": "と",
+    "賑や": "にぎや",
+    "新幹線": "しんかんせん",
+    "無理": "むり",
+    "週末": "しゅうまつ",
+    "駐車禁止": "ちゅうしゃきんし",
+    "止めて": "とめて",
     "田中先生": "たなかせんせい",
     "山田先生": "やまだせんせい",
     "鈴木先生": "すずきせんせい",
@@ -2967,7 +2975,38 @@ def validate_node_payload(filename: str, node_doc: Dict[str, Any]) -> None:
     lessons = node_doc.get("lessons", [])
     assert len(lessons) == 5, f"[QA FAIL] {filename} has {len(lessons)} lessons (expected 5)"
 
-    seen_screen_ids: Set[str] = set()
+    is_chat_lab = bool(node_doc.get("is_conversation_milestone_lab")) and all(
+        l.get("modality") == "CONVERSATION_CHAT" for l in lessons
+    )
+    if is_chat_lab:
+        seen_chat_ids: Set[str] = set()
+        seen_screen_ids: Set[str] = set()
+        for lesson in lessons:
+            lnum = lesson["lesson_number"]
+            assert "lesson_type" not in lesson, f"[QA FAIL] Forbidden 'lesson_type' in {filename} L{lnum}"
+            assert REQUIRED_LESSON_KEYS.issubset(lesson.keys()), (
+                f"[QA FAIL] Missing lesson keys in {filename} L{lnum}: {REQUIRED_LESSON_KEYS - set(lesson.keys())}"
+            )
+            screens = lesson["screens"]
+            assert len(screens) == 1 and lesson["total_screens"] == 1, (
+                f"[QA FAIL] Chat Lab {filename} L{lnum} must have exactly 1 CONVERSATION_CHAT screen"
+            )
+            s = screens[0]
+            sid = s["screen_id"]
+            assert sid not in seen_screen_ids, f"[QA FAIL] Duplicate screen_id {sid} in {filename}"
+            seen_screen_ids.add(sid)
+            assert s["screen_type"] == "CONVERSATION_CHAT", (
+                f"[QA FAIL] Chat Lab {filename} L{lnum} must use CONVERSATION_CHAT"
+            )
+            chat = s.get("conversation_chat")
+            assert chat is not None, f"[QA FAIL] Missing conversation_chat in {filename} {sid}"
+            cid = chat.get("chat_id", "")
+            assert cid and cid not in seen_chat_ids, f"[QA FAIL] Bad/dup chat_id '{cid}' in {filename}"
+            seen_chat_ids.add(cid)
+            validate_conversation_chat(filename, sid, chat)
+        return
+
+    seen_screen_ids = set()
     for lesson in lessons:
         lnum = lesson["lesson_number"]
         assert "lesson_type" not in lesson, f"[QA FAIL] Forbidden 'lesson_type' in {filename} L{lnum}"
@@ -3123,6 +3162,260 @@ def validate_node_payload(filename: str, node_doc: Dict[str, Any]) -> None:
                 assert s.get("mistake_policy", {}).get("max_strikes_before_solution") == 3, (
                     f"[QA FAIL] Bad mistake_policy in {filename} {sid}"
                 )
+
+
+def _validate_chat_line(filename: str, ctx: str, text: str, kana: str, romaji: str, translation: str) -> None:
+    assert text and text.strip(), f"[CHAT QA FAIL] Empty text in {filename} {ctx}"
+    assert kana and kana.strip(), f"[CHAT QA FAIL] Empty kana in {filename} {ctx}"
+    assert not ASCII_LETTER_RE.search(kana), f"[CHAT QA FAIL] ASCII in kana {filename} {ctx}: '{kana}'"
+    assert not KANJI_OR_KATAKANA_RE.search(kana), (
+        f"[CHAT QA FAIL] Kanji/Katakana in kana {filename} {ctx}: '{kana}' (from '{text}')"
+    )
+    assert romaji and romaji.strip(), f"[CHAT QA FAIL] Empty romaji in {filename} {ctx}"
+    assert not MACRON_RE.search(romaji), f"[CHAT QA FAIL] Macron in romaji {filename} {ctx}: '{romaji}'"
+    assert translation and translation.strip(), f"[CHAT QA FAIL] Empty translation in {filename} {ctx}"
+    for bad in ("TODO", "FIXME", "TBD", "PLACEHOLDER", "???"):
+        assert bad not in text and bad not in translation, f"[CHAT QA FAIL] Placeholder in {filename} {ctx}"
+
+
+def validate_conversation_chat(filename: str, sid: str, chat: Dict[str, Any]) -> None:
+    for k in ("chat_id", "topic", "scenario", "partner_name", "start_turn_id", "turns"):
+        assert chat.get(k), f"[CHAT QA FAIL] Missing '{k}' in {filename} {sid}"
+    turns = chat["turns"]
+    assert isinstance(turns, dict) and len(turns) >= 3, (
+        f"[CHAT QA FAIL] {filename} {sid} must have >=3 turns"
+    )
+    start = chat["start_turn_id"]
+    assert start in turns, f"[CHAT QA FAIL] start_turn_id '{start}' missing in {filename} {sid}"
+
+    # Reachability check
+    visited: Set[str] = set()
+    stack = [start]
+    while stack:
+        tid = stack.pop()
+        if tid in visited:
+            continue
+        visited.add(tid)
+        t = turns[tid]
+        for opt in t.get("options", []):
+            nxt = opt.get("next_turn_id")
+            if nxt is not None:
+                assert nxt in turns, f"[CHAT QA FAIL] Dead next_turn_id '{nxt}' in {filename} {sid}.{tid}"
+                stack.append(nxt)
+    unreachable = set(turns.keys()) - visited
+    assert not unreachable, f"[CHAT QA FAIL] Unreachable turns {unreachable} in {filename} {sid}"
+
+    end_count = 0
+    has_branch = False
+    for tid, t in turns.items():
+        msgs = t.get("messages", [])
+        assert msgs, f"[CHAT QA FAIL] Empty messages in {filename} {sid}.{tid}"
+        for mi, m in enumerate(msgs):
+            assert m.get("sender") in ("partner", "user"), f"[CHAT QA FAIL] Bad sender in {filename} {sid}.{tid}"
+            _validate_chat_line(
+                filename,
+                f"{sid}.{tid}.m{mi}",
+                m.get("text", ""),
+                m.get("kana", ""),
+                m.get("romaji", ""),
+                m.get("translation", ""),
+            )
+        if t.get("is_end"):
+            end_count += 1
+            assert t.get("end_summary"), f"[CHAT QA FAIL] Missing end_summary in {filename} {sid}.{tid}"
+            assert not t.get("options"), f"[CHAT QA FAIL] End turn should have no options in {filename} {sid}.{tid}"
+        else:
+            opts = t.get("options", [])
+            assert len(opts) >= 3, f"[CHAT QA FAIL] Turn {tid} in {filename} {sid} needs >=3 options"
+            assert t.get("prompt"), f"[CHAT QA FAIL] Missing prompt in {filename} {sid}.{tid}"
+            opt_ids: Set[str] = set()
+            opt_texts: Set[str] = set()
+            correct_opts = []
+            wrong_opts = []
+            for opt in opts:
+                oid = opt.get("id", "")
+                assert oid and oid not in opt_ids, f"[CHAT QA FAIL] Dup/empty opt id in {filename} {sid}.{tid}"
+                opt_ids.add(oid)
+                txt = opt.get("text", "")
+                assert txt not in opt_texts, f"[CHAT QA FAIL] Dup opt text '{txt}' in {filename} {sid}.{tid}"
+                opt_texts.add(txt)
+                _validate_chat_line(
+                    filename,
+                    f"{sid}.{tid}.{oid}",
+                    txt,
+                    opt.get("kana", ""),
+                    opt.get("romaji", ""),
+                    opt.get("translation", ""),
+                )
+                q = opt.get("quality")
+                assert q in ("correct", "wrong"), f"[CHAT QA FAIL] Bad quality '{q}' in {filename} {sid}.{tid}.{oid}"
+                if q == "correct":
+                    correct_opts.append(opt)
+                    assert opt.get("next_turn_id") in turns, (
+                        f"[CHAT QA FAIL] Correct opt missing next_turn_id in {filename} {sid}.{tid}.{oid}"
+                    )
+                else:
+                    wrong_opts.append(opt)
+                    assert opt.get("next_turn_id") is None, (
+                        f"[CHAT QA FAIL] Wrong opt must have next_turn_id=None in {filename} {sid}.{tid}.{oid}"
+                    )
+                    assert opt.get("feedback"), (
+                        f"[CHAT QA FAIL] Wrong opt missing feedback in {filename} {sid}.{tid}.{oid}"
+                    )
+            assert correct_opts, f"[CHAT QA FAIL] No correct option in {filename} {sid}.{tid}"
+            assert wrong_opts, f"[CHAT QA FAIL] No wrong option in {filename} {sid}.{tid}"
+            if len(correct_opts) >= 2:
+                nexts = {o["next_turn_id"] for o in correct_opts}
+                if len(nexts) >= 2:
+                    has_branch = True
+
+    assert end_count >= 1, f"[CHAT QA FAIL] No end turn in {filename} {sid}"
+    assert has_branch, f"[CHAT QA FAIL] Chat {filename} {sid} must have >=1 multi-correct branching turn"
+
+    # Acyclicity check (DAG ensures every path terminates)
+    color: Dict[str, int] = {}
+
+    def dfs(u: str) -> None:
+        color[u] = 1
+        for opt in turns[u].get("options", []):
+            nxt = opt.get("next_turn_id")
+            if nxt is None:
+                continue
+            assert color.get(nxt, 0) != 1, f"[CHAT QA FAIL] Cycle at {u}->{nxt} in {filename} {sid}"
+            if color.get(nxt, 0) == 0:
+                dfs(nxt)
+        color[u] = 2
+
+    dfs(start)
+
+
+def chat_msg(
+    text: str,
+    translation: str,
+    *,
+    romaji: Optional[str] = None,
+    sender: str = "partner",
+) -> Dict[str, Any]:
+    kana = ja_to_kana(text)
+    rom = romaji if romaji is not None else _kana_to_basic_romaji(kana)
+    validate_romaji(rom, context=f"chat_msg({text})")
+    return {
+        "sender": sender,
+        "text": text,
+        "kana": kana,
+        "romaji": rom,
+        "translation": translation,
+    }
+
+
+def chat_opt(
+    opt_id: str,
+    text: str,
+    translation: str,
+    quality: str,
+    next_turn_id: Optional[str] = None,
+    *,
+    feedback: Optional[str] = None,
+    branch_label: Optional[str] = None,
+    romaji: Optional[str] = None,
+) -> Dict[str, Any]:
+    kana = ja_to_kana(text)
+    rom = romaji if romaji is not None else _kana_to_basic_romaji(kana)
+    validate_romaji(rom, context=f"chat_opt({text})")
+    obj: Dict[str, Any] = {
+        "id": opt_id,
+        "text": text,
+        "kana": kana,
+        "romaji": rom,
+        "translation": translation,
+        "quality": quality,
+        "next_turn_id": next_turn_id,
+    }
+    if feedback:
+        obj["feedback"] = feedback
+    if branch_label:
+        obj["branch_label"] = branch_label
+    return obj
+
+
+def chat_turn(
+    messages: List[Dict[str, Any]],
+    *,
+    prompt: Optional[str] = None,
+    options: Optional[List[Dict[str, Any]]] = None,
+    is_end: bool = False,
+    end_summary: Optional[str] = None,
+) -> Dict[str, Any]:
+    obj: Dict[str, Any] = {
+        "messages": messages,
+        "is_end": is_end,
+    }
+    if prompt:
+        obj["prompt"] = prompt
+    if options:
+        obj["options"] = options
+    if end_summary:
+        obj["end_summary"] = end_summary
+    return obj
+
+
+def build_conversation_lab_node(
+    *,
+    node_id: str,
+    batch_number: int,
+    slug: str,
+    title: str,
+    display_order: int,
+    prerequisites: List[str],
+    pedagogical_focus: str,
+    grammar_summary: Dict[str, str],
+    chats: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Assemble a 5-topic branching text-message Conversation Lab node."""
+    assert len(chats) == 5, f"{node_id} must contain exactly 5 branching chats"
+    nnum = node_id.split("-")[-1]
+    lessons: List[Dict[str, Any]] = []
+    for idx, chat in enumerate(chats, start=1):
+        sid = f"SCR-N5-{nnum}-L{idx}-01"
+        screen = {
+            "screen_id": sid,
+            "screen_type": "CONVERSATION_CHAT",
+            "prompt": chat["topic"],
+            "conversation_chat": chat,
+            "vocab_refs": [],
+            "kanji_variant_refs": [],
+            "grammar_explanation": chat["scenario"],
+            "default_diagnostic": "Read the partner message and pick a natural reply.",
+            "hint": "Check the particle, tense, and social context of the message.",
+            "mistake_policy": dict(MISTAKE_POLICY),
+        }
+        lessons.append(
+            make_lesson(
+                node_id,
+                idx,
+                chat["topic"],
+                "CONVERSATION_CHAT",
+                40,
+                [screen],
+            )
+        )
+
+    return wrap_node_v3(
+        node_id=node_id,
+        batch_number=batch_number,
+        slug=slug,
+        title=title,
+        display_order=display_order,
+        is_lab=True,
+        prerequisites=prerequisites,
+        pedagogical_focus=pedagogical_focus,
+        est_minutes=20,
+        base_xp=200,
+        grammar_summary=grammar_summary,
+        core_vocabulary=[],
+        unlocked_kanji_variants=[],
+        lessons=lessons,
+    )
 
 
 def validate_exam_payload(filename: str, exam_doc: Dict[str, Any]) -> None:

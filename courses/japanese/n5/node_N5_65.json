@@ -20,18 +20,16 @@
   "latin_subtext_config": {
     "supports_romaji_ruby_overlay": true,
     "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
-    "default_enabled": true
+    "default_enabled": true,
+    "romanizer_file": "romanizer.json"
   },
   "prerequisites": [
-    "N5-NODE-61",
-    "N5-NODE-62",
-    "N5-NODE-63",
     "N5-NODE-64"
   ],
   "pacing": {
-    "pedagogical_focus": "Synthesize plain negatives, 〜ないでください, 〜なければなりません, 〜なくてもいいです, and 〜から/ので/が across realistic dialogues.",
+    "pedagogical_focus": "5 branching chats synthesizing Nodes 01-64: ない-form, 〜ないでください, 〜なければなりません vs 〜なくてもいい, and から/ので/が.",
     "estimated_completion_minutes": 20,
-    "base_xp_reward": 180,
+    "base_xp_reward": 200,
     "mastery_threshold_reps": 15,
     "review_intervals_hours": [
       4,
@@ -42,11 +40,11 @@
     ]
   },
   "grammar_summary": {
-    "rule_id": "N5-GR-65",
-    "name": "Milestone Lab 13: Health, Rules & Making Excuses",
-    "syntax_pattern": "[V-ない] + でください / なければなりません / なくてもいいです + から/ので/が",
-    "explanation": "Synthesizes Batch 13 (Nodes 61–64): plain negative verb forms (including ある->ない, する->しない, 来る->こない), polite negative requests, obligations vs exemptions, and explaining reasons/excuses naturally.",
-    "particle_mechanics": "No new vocabulary or kanji are introduced. Practice fluent turn-taking across clinic visits, deadline reminders, and late arrivals."
+    "rule_id": "GR-N5-65",
+    "name": "Conversation Lab: Health, Rules & Making Excuses",
+    "syntax_pattern": "[V-ない] でください / [V-なく] てもいい・なければなりません / [Clause] から・ので・が",
+    "explanation": "Zero new vocabulary or kanji. 5 branching chats strictly limited to Nodes 01-64.",
+    "particle_mechanics": "Tests irregular ある→ない, する→しない, 来る→こない, and polite contrast が."
   },
   "core_vocabulary": [],
   "unlocked_kanji_variants": [],
@@ -62,3060 +60,1015 @@
     {
       "lesson_id": "LES-N5-65-L1",
       "lesson_number": 1,
-      "title": "Lab Warm-up: Negative & Reason Review",
-      "modality": "INTRO_RAW_SYNTAX",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Clinic Check-In",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-65-L1-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Synthesis: Batch 13 Toolkit",
-          "explanation": "Combine ない-form, 〜ないでください, 〜なければなりません, 〜なくてもいいです, and 〜から/ので/が.",
-          "grammar_explanation": "Combine ない-form, 〜ないでください, 〜なければなりません, 〜なくてもいいです, and 〜から/ので/が.",
-          "default_diagnostic": "Combine ない-form, 〜ないでください, 〜なければなりません, 〜なくてもいいです, and 〜から/ので/が.",
-          "target_sentence_ja": "病気なので、薬を飲まなければなりません。",
-          "target_sentence_kana": "びょうきなので、くすりをのまなければなりません。",
-          "target_sentence_romaji": "byouki nanode, kusuri wo nomanakereba narimasen.",
-          "target_sentence_en": "Since I am sick, I must take medicine.",
-          "hint": "Study the structure for 'Since I am sick, I must take medicine.' (byouki nanode, kusuri wo nomanakereba narimasen.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-624",
-            "VOCAB-N5-623"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-183-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L1-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match key items for Conversation Lab: Health, Rules & Making Excuses:",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "忘れないでください",
-              "romaji": "wasurenaide kudasai",
-              "english": "please don't forget"
-            },
-            {
-              "id": "p2",
-              "japanese": "飲まなければなりません",
-              "romaji": "nomanakereba narimasen",
-              "english": "must take medicine"
-            },
-            {
-              "id": "p3",
-              "japanese": "払わなくてもいいです",
-              "romaji": "harawanakutemo ii desu",
-              "english": "don't have to pay"
-            },
-            {
-              "id": "p4",
-              "japanese": "頭が痛いです",
-              "romaji": "atama ga itai desu",
-              "english": "my head hurts"
-            },
-            {
-              "id": "p5",
-              "japanese": "電車が遅れました",
-              "romaji": "densha ga okuremashita",
-              "english": "the train was late"
-            },
-            {
-              "id": "p6",
-              "japanese": "心配しないでください",
-              "romaji": "shinpaishinaide kudasai",
-              "english": "please don't worry"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Clinic Check-In",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-65-01",
+            "topic": "Clinic Check-In",
+            "scenario": "You're messaging the clinic because you have a headache.",
+            "partner_name": "Nurse",
+            "partner_avatar": "看",
+            "partner_role": "Clinic",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "どうしましたか。",
+                    "kana": "どうしましたか。",
+                    "romaji": "doushimashitaka。",
+                    "translation": "What's wrong?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Explain that you have a headache (use ので or から):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "頭が痛いので、薬が欲しいです。",
+                    "kana": "あたまがいたいので、くすりがほしいです。",
+                    "romaji": "atamagaitainode、kusurigahoshiidesu。",
+                    "translation": "Because my head hurts, I want medicine.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_pain",
+                    "feedback": "ので gives a polite, objective reason!",
+                    "branch_label": "Reason ので"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "頭が痛いですから、今日は休みます。",
+                    "kana": "あたまがいたいですから、きょうはやすみます。",
+                    "romaji": "atamagaitaidesukara、kyouhayasumimasu。",
+                    "translation": "Because my head hurts, I'm resting today.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_rest",
+                    "feedback": "から clearly connects cause and result.",
+                    "branch_label": "Reason から"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "頭を痛いです。",
+                    "kana": "あたまをいたいです。",
+                    "romaji": "atamaoitaidesu。",
+                    "translation": "Uses を instead of が.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Sensations like 痛い take が: 頭が痛いです."
+                  }
+                ]
+              },
+              "t2_pain": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "この薬を飲んでください。今日は出かけてはいけません。",
+                    "kana": "このくすりをのんでください。きょうはでかけてはいけません。",
+                    "romaji": "konokusurionondekudasai。kyouhadekaketehaikemasen。",
+                    "translation": "Please take this medicine. Don't go out today."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Acknowledge gently and confirm whether you must take off your shoes:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、分かりました。薬を飲まなくてもいいです。",
+                    "kana": "はい、わかりました。くすりをのまなくてもいいです。",
+                    "romaji": "hai、wakarimashita。kusurionomanakutemoiidesu。",
+                    "translation": "Yes, got it. I don't have to take the medicine (wrong!).",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "The nurse asked you to take it — 〜なくてもいい means 'don't have to'. Reassure them you won't forget it!"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、ありがとうございます。薬を忘れません。",
+                    "kana": "はい、ありがとうございます。くすりをぼうれません。",
+                    "romaji": "hai、arigatougozaimasu。kusuriobouremasen。",
+                    "translation": "Yes, thank you. I won't forget the medicine.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Natural polite close.",
+                    "branch_label": "Reassure"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、ありがとうございます。心配しないでください。",
+                    "kana": "はい、ありがとうございます。しんぱいしないでください。",
+                    "romaji": "hai、arigatougozaimasu。shinpaishinaidekudasai。",
+                    "translation": "Yes, thank you. Please don't worry.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean negative request with 〜ないでください!",
+                    "branch_label": "〜ないでください"
+                  }
+                ]
+              },
+              "t2_rest": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "明日は病院に来なければなりませんか。",
+                    "kana": "あしたはびょういんにこなければなりませんか。",
+                    "romaji": "ashitahabyouinnikonakerebanarimasenka。",
+                    "translation": "Do I have to come to the hospital tomorrow?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell the patient they DON'T have to come tomorrow (〜なくてもいいです):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、来なくてもいいです。",
+                    "kana": "いいえ、こなくてもいいです。",
+                    "romaji": "iie、konakutemoiidesu。",
+                    "translation": "No, you don't have to come.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "来る → こない → こなくてもいいです (irregular!).",
+                    "branch_label": "Non-obligation"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、来なければなりません。",
+                    "kana": "はい、こなければなりません。",
+                    "romaji": "hai、konakerebanarimasen。",
+                    "translation": "Yes, you must come.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Exact obligation form 〜なければなりません.",
+                    "branch_label": "Obligation"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、きなくてもいいです。",
+                    "kana": "いいえ、きなくてもいいです。",
+                    "romaji": "iie、kinakutemoiidesu。",
+                    "translation": "Wrong stem for 来る.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "来る's ない-form is こない → こなくてもいいです."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "お大事にしてください。",
+                    "kana": "おだいじにしてください。",
+                    "romaji": "odaijinishitekudasai。",
+                    "translation": "Take care!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You handled health symptoms, reasons, and irregular 来る!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Clean clinic check-in!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-635",
-            "VOCAB-N5-634"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-175-V1",
-            "KANJI-N5-179-V1",
-            "KANJI-N5-180-V1",
-            "KANJI-N5-182-V1",
-            "KANJI-N5-186-V1",
-            "KANJI-N5-187-V1",
-            "KANJI-N5-188-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L1-03",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Recall the plain negative of ある:",
-          "target_sentence_ja": "今日は時間がない。",
-          "target_sentence_kana": "きょうはじかんがない。",
-          "target_sentence_romaji": "kyou wa jikan ga nai.",
-          "target_sentence_en": "I have no time today.",
-          "correct_answer": "ない",
-          "options": [
-            "いない",
-            "ない",
-            "ありない",
-            "あらない"
-          ],
-          "distractor_notes": {
-            "あらない": "Invalid.",
-            "ありない": "Invalid.",
-            "いない": "For animate nouns."
-          },
-          "grammar_explanation": "ある -> ない.",
-          "default_diagnostic": "ある -> ない.",
-          "hint": "ある -> ない.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L1-04",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Recall the plain negative of する:",
-          "target_sentence_ja": "今日は残業しない。",
-          "target_sentence_kana": "きょうはざんぎょうしない。",
-          "target_sentence_romaji": "kyou wa zangyou shinai.",
-          "target_sentence_en": "I will not work overtime today.",
-          "correct_answer": "しない",
-          "options": [
-            "さない",
-            "すない",
-            "すらない",
-            "しない"
-          ],
-          "distractor_notes": {
-            "すない": "Invalid.",
-            "さない": "Invalid.",
-            "すらない": "Invalid."
-          },
-          "grammar_explanation": "する -> しない.",
-          "default_diagnostic": "する -> しない.",
-          "hint": "する -> しない.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "You're messaging the clinic because you have a headache.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L1-05",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Recall the plain negative of 来る:",
-          "target_sentence_ja": "ケンさんはまだ来ない。",
-          "target_sentence_kana": "けんさんはまだこない。",
-          "target_sentence_romaji": "ken-san wa mada konai.",
-          "target_sentence_en": "Ken is not coming yet.",
-          "correct_answer": "こない",
-          "options": [
-            "こないで",
-            "こない",
-            "くらない",
-            "きない"
-          ],
-          "distractor_notes": {
-            "きない": "Means don't wear.",
-            "くらない": "Invalid.",
-            "こないで": "Request form."
-          },
-          "grammar_explanation": "来る -> こない.",
-          "default_diagnostic": "来る -> こない.",
-          "hint": "来る -> こない.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L1-06",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the polite negative request:",
-          "target_sentence_ja": "ここで写真を撮らないでください。",
-          "target_sentence_kana": "ここでしゃしんをとらないでください。",
-          "target_sentence_romaji": "koko de shashin wo toranaide kudasai.",
-          "target_sentence_en": "Please do not take photos here.",
-          "correct_answer": "撮らないでください",
-          "options": [
-            "撮らないください",
-            "撮らないでください",
-            "撮りないでください",
-            "撮ってはいけません"
-          ],
-          "distractor_notes": {
-            "撮ってはいけません": "Strict rule.",
-            "撮らないください": "Missing で.",
-            "撮りないでください": "Shift る -> ら."
-          },
-          "grammar_explanation": "〜ないでください.",
-          "default_diagnostic": "〜ないでください.",
-          "hint": "〜ないでください.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L1-07",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the obligation form:",
-          "target_sentence_ja": "今日家賃を払わなければなりません。",
-          "target_sentence_kana": "きょうやちんをはらわなければなりません。",
-          "target_sentence_romaji": "kyou yachin wo harawanakereba narimasen.",
-          "target_sentence_en": "I must pay rent today.",
-          "correct_answer": "払わなければなりません",
-          "options": [
-            "払わなければなりません",
-            "払ってはいけません",
-            "払あなければなりません",
-            "払わなくてもいいです"
-          ],
-          "distractor_notes": {
-            "払わなくてもいいです": "Exemption.",
-            "払ってはいけません": "Prohibition.",
-            "払あなければなりません": "う -> わ."
-          },
-          "grammar_explanation": "〜なければなりません.",
-          "default_diagnostic": "〜なければなりません.",
-          "hint": "〜なければなりません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-182-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L1-08",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the exemption form:",
-          "target_sentence_ja": "明日は出かけなくてもいいです。",
-          "target_sentence_kana": "あしたはでかけなくてもいいです。",
-          "target_sentence_romaji": "ashita wa dekakenakutemo ii desu.",
-          "target_sentence_en": "You do not have to go out tomorrow.",
-          "correct_answer": "出かけなくてもいいです",
-          "options": [
-            "出かけないでください",
-            "出かけてはいけません",
-            "出かけなければなりません",
-            "出かけなくてもいいです"
-          ],
-          "distractor_notes": {
-            "出かけなければなりません": "Must go out.",
-            "出かけてはいけません": "Must not go out.",
-            "出かけないでください": "Negative request."
-          },
-          "grammar_explanation": "〜なくてもいいです.",
-          "default_diagnostic": "〜なくてもいいです.",
-          "hint": "〜なくてもいいです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L1-09",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the correct reason form with noun 病気:",
-          "target_sentence_ja": "病気なので、今日は休みます。",
-          "target_sentence_kana": "びょうきなので、きょうはやすみます。",
-          "target_sentence_romaji": "byouki nanode, kyou wa yasumimasu.",
-          "target_sentence_en": "Since I am sick, I am off today.",
-          "correct_answer": "病気なので",
-          "options": [
-            "病気ので",
-            "病気だので",
-            "病気なから",
-            "病気なので"
-          ],
-          "distractor_notes": {
-            "病気ので": "Missing な.",
-            "病気だので": "Never だので.",
-            "病気なから": "Wrong pair."
-          },
-          "grammar_explanation": "Noun + なので.",
-          "default_diagnostic": "Noun + なので.",
-          "hint": "Noun + なので.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-624"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-183-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L1-10",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the polite contrast connector:",
-          "target_sentence_ja": "薬は苦いですが、飲みます。",
-          "target_sentence_kana": "くすりはにがいですが、のみます。",
-          "target_sentence_romaji": "kusuri wa nigai desu ga, nomimasu.",
-          "target_sentence_en": "The medicine is bitter, but I will take it.",
-          "correct_answer": "が",
-          "options": [
-            "より",
-            "から",
-            "ので",
-            "が"
-          ],
-          "distractor_notes": {
-            "から": "Reason.",
-            "ので": "Reason.",
-            "より": "Comparison."
-          },
-          "grammar_explanation": "Use が for contrast.",
-          "default_diagnostic": "Use が for contrast.",
-          "hint": "Use が for contrast.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-623"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L1-11",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Recall the meaning of パスポートをなくさないでください:",
-          "target_sentence_ja": "旅行中はパスポートをなくさないでください。",
-          "target_sentence_kana": "りょこうちゅうはぱすぽーとをなくさないでください。",
-          "target_sentence_romaji": "ryokouchuu wa pasupooto wo nakusanaide kudasai.",
-          "target_sentence_en": "During the trip, please do not lose your passport.",
-          "correct_answer": "Please do not lose your passport.",
-          "options": [
-            "Please show your passport.",
-            "Please do not lose your passport.",
-            "Please forget your passport.",
-            "Please buy a passport."
-          ],
-          "distractor_notes": {
-            "Please show your passport.": "見せてください.",
-            "Please buy a passport.": "買ってください.",
-            "Please forget your passport.": "Opposite."
-          },
-          "grammar_explanation": "なくす = lose.",
-          "default_diagnostic": "なくす = lose.",
-          "hint": "なくす = lose.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-614"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L1-12",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Recall the meaning of 返します:",
-          "target_sentence_ja": "明日までに辞書を返します。",
-          "target_sentence_kana": "あしたまでにじしょをかえします。",
-          "target_sentence_romaji": "ashita made ni jisho wo kaeshimasu.",
-          "target_sentence_en": "I will return the dictionary by tomorrow.",
-          "correct_answer": "to return (an item)",
-          "options": [
-            "to buy",
-            "to borrow",
-            "to return (an item)",
-            "to forget"
-          ],
-          "distractor_notes": {
-            "to borrow": "借ります.",
-            "to buy": "買います.",
-            "to forget": "忘れます."
-          },
-          "grammar_explanation": "返します = return an item.",
-          "default_diagnostic": "返します = return an item.",
-          "hint": "返します = return an item.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-603"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-176-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L1-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Recall the meaning of 頭が痛いです:",
-          "target_sentence_ja": "朝から頭が痛いです。",
-          "target_sentence_kana": "あさからあたまがいたいです。",
-          "target_sentence_romaji": "asa kara atama ga itai desu.",
-          "target_sentence_en": "My head has hurt since morning.",
-          "correct_answer": "My head hurts.",
-          "options": [
-            "I am late.",
-            "My feet hurt.",
-            "I have a cold.",
-            "My head hurts."
-          ],
-          "distractor_notes": {
-            "My feet hurt.": "足.",
-            "I have a cold.": "風邪.",
-            "I am late.": "遅れる."
-          },
-          "grammar_explanation": "頭 = head; 痛い = hurts.",
-          "default_diagnostic": "頭 = head; 痛い = hurts.",
-          "hint": "頭 = head; 痛い = hurts.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-634",
-            "VOCAB-N5-635"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-186-V1",
-            "KANJI-N5-187-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L1-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Recall the question word for 'why':",
-          "target_sentence_ja": "どうして病院へ行きますか？",
-          "target_sentence_kana": "どうしてびょういんへいきますか？",
-          "target_sentence_romaji": "doushite byouin e ikimasu ka?",
-          "target_sentence_en": "Why are you going to the hospital?",
-          "correct_answer": "どうして",
-          "options": [
-            "どこ",
-            "いつ",
-            "どうして",
-            "いくら"
-          ],
-          "distractor_notes": {
-            "いくら": "How much.",
-            "どこ": "Where.",
-            "いつ": "When."
-          },
-          "grammar_explanation": "どうして / なぜ = why.",
-          "default_diagnostic": "どうして / なぜ = why.",
-          "hint": "どうして / なぜ = why.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-632"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-183-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L1-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the correct polite apology for being late:",
-          "target_sentence_ja": "電車が遅れたので、すみません。",
-          "target_sentence_kana": "でんしゃがおそれたので、すみません。",
-          "target_sentence_romaji": "densha ga okureta node, sumimasen.",
-          "target_sentence_en": "Sorry, since the train was delayed.",
-          "correct_answer": "遅れたので",
-          "options": [
-            "遅れたが",
-            "遅りたので",
-            "遅れたので",
-            "遅れたなので"
-          ],
-          "distractor_notes": {
-            "遅れたなので": "No な after verb.",
-            "遅れたが": "Contrast.",
-            "遅りたので": "Wrong stem."
-          },
-          "grammar_explanation": "Verb plain + ので.",
-          "default_diagnostic": "Verb plain + ので.",
-          "hint": "Verb plain + ので.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-188-V1"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-65-L2",
       "lesson_number": 2,
-      "title": "Lab Drill: Obligation vs Request vs Rule",
-      "modality": "POLARITY_VARIATION",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Passport & Shoe Reminders",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-65-L2-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Contrast Matrix: 4 Key Endings",
-          "explanation": "〜ないでください (please don't) | 〜てはいけません (must not) | 〜なければなりません (must) | 〜なくてもいいです (don't have to).",
-          "grammar_explanation": "〜ないでください (please don't) | 〜てはいけません (must not) | 〜なければなりません (must) | 〜なくてもいいです (don't have to).",
-          "default_diagnostic": "〜ないでください (please don't) | 〜てはいけません (must not) | 〜なければなりません (must) | 〜なくてもいいです (don't have to).",
-          "target_sentence_ja": "危ないから、急がないでください。",
-          "target_sentence_kana": "あぶないから、いそがないでください。",
-          "target_sentence_romaji": "abunai kara, isoganaide kudasai.",
-          "target_sentence_en": "Because it is dangerous, please do not hurry.",
-          "hint": "Study the structure for 'Because it is dangerous, please do not hurry.' (abunai kara, isoganaide kudasai.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-605"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-177-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L2-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match positive and negative forms (Conversation Lab: Health, Rules & Making Excuses):",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "急がないでください",
-              "romaji": "isoganaide kudasai",
-              "english": "please don't hurry"
-            },
-            {
-              "id": "p2",
-              "japanese": "急がなくてもいいです",
-              "romaji": "isoganakutemo ii desu",
-              "english": "don't have to hurry"
-            },
-            {
-              "id": "p3",
-              "japanese": "返さなければなりません",
-              "romaji": "kaesanakereba narimasen",
-              "english": "must return"
-            },
-            {
-              "id": "p4",
-              "japanese": "返さなくてもいいです",
-              "romaji": "kaesanakutemo ii desu",
-              "english": "don't have to return"
-            },
-            {
-              "id": "p5",
-              "japanese": "言ってはいけません",
-              "romaji": "itte wa ikemasen",
-              "english": "must not say"
-            },
-            {
-              "id": "p6",
-              "japanese": "言わないでください",
-              "romaji": "iwanaide kudasai",
-              "english": "please don't say"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Passport & Shoe Reminders",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-65-02",
+            "topic": "Passport & Shoe Reminders",
+            "scenario": "Emma reminds you not to forget important items before your trip.",
+            "partner_name": "Emma",
+            "partner_avatar": "E",
+            "partner_role": "Travel partner",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "パスポートを忘れないでください。",
+                    "kana": "ぱすぽーとをわすれないでください。",
+                    "romaji": "pasupoーtoowasurenaidekudasai。",
+                    "translation": "Please don't forget your passport."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reassure Emma you won't forget it (and add a reminder back!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、忘れません。靴も忘れないでください。",
+                    "kana": "はい、ぼうれません。くつもわすれないでください。",
+                    "romaji": "hai、bouremasen。kutsumowasurenaidekudasai。",
+                    "translation": "Yes, I won't forget. Don't forget shoes either.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_ok",
+                    "feedback": "Clean negative request back!",
+                    "branch_label": "Echo 〜ないで"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "心配しないでください。持っています。",
+                    "kana": "しんぱいしないでください。もっています。",
+                    "romaji": "shinpaishinaidekudasai。motteimasu。",
+                    "translation": "Please don't worry. I have it.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_have",
+                    "feedback": "Natural use of 心配しないでください + 持っています.",
+                    "branch_label": "Reassure"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、忘れらないでください。",
+                    "kana": "はい、ぼうれらないでください。",
+                    "romaji": "hai、boureranaidekudasai。",
+                    "translation": "Wrong conjugation of 忘れる.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "忘れる is Ichidan → 忘れないでください."
+                  }
+                ]
+              },
+              "t2_ok": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい！ホテルでお金を払わなければなりませんか。",
+                    "kana": "はい！ほてるでおかねをはらわなければなりませんか。",
+                    "romaji": "hai！hoterudeokaneoharawanakerebanarimasenka。",
+                    "translation": "Yes! Do we have to pay money at the hotel?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Confirm yes, you must pay (〜なければなりません):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、払わなければなりません。",
+                    "kana": "はい、はらわなければなりません。",
+                    "romaji": "hai、harawanakerebanarimasen。",
+                    "translation": "Yes, we must pay.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Notice Godan う → わない: 払わない → 払わなければ!",
+                    "branch_label": "払う→払わ-"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、払わなくてもいいです。",
+                    "kana": "いいえ、はらわなくてもいいです。",
+                    "romaji": "iie、harawanakutemoiidesu。",
+                    "translation": "No, we don't have to pay.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Exact non-obligation form.",
+                    "branch_label": "Exemption"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、払あなければなりません。",
+                    "kana": "はい、はらあなければなりません。",
+                    "romaji": "hai、haraanakerebanarimasen。",
+                    "translation": "Wrong vowel shift for う.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Verbs ending in う become わ- (not あ-): 払わなければ."
+                  }
+                ]
+              },
+              "t2_have": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、よかったです。急がなくてもいいですか。",
+                    "kana": "ああ、よかったです。いそがなくてもいいですか。",
+                    "romaji": "aa、yokattadesu。isoganakutemoiidesuka。",
+                    "translation": "Oh, good. Do we not need to rush?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say no, no need to rush — we have time:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、急がなくてもいいです。",
+                    "kana": "はい、いそがなくてもいいです。",
+                    "romaji": "hai、isoganakutemoiidesu。",
+                    "translation": "Yes, no need to hurry.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Exact 〜なくてもいいです!",
+                    "branch_label": "No rush"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "時間があるので、急がなくてもいいです。",
+                    "kana": "じかんがあるので、いそがなくてもいいです。",
+                    "romaji": "jikangaarunode、isoganakutemoiidesu。",
+                    "translation": "Because we have time, we don't have to rush.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Smooth combo of reason ので + exemption.",
+                    "branch_label": "With ので"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、急がないであります。",
+                    "kana": "はい、いそがないであります。",
+                    "romaji": "hai、isoganaidearimasu。",
+                    "translation": "Broken pattern.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 急がなくてもいいです."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You nailed 〜ないでください and う→わ- ない-form!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました！",
+                    "kana": "わかりました！",
+                    "romaji": "wakarimashita！",
+                    "translation": "Got it!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Great trip prep chat!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-176-V1",
-            "KANJI-N5-178-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L2-03",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Doctor says 'No need to take medicine today':",
-          "target_sentence_ja": "今日は薬を飲まなくてもいいです。",
-          "target_sentence_kana": "きょうはくすりをのまなくてもいいです。",
-          "target_sentence_romaji": "kyou wa kusuri wo nomanakutemo ii desu.",
-          "target_sentence_en": "You do not have to take medicine today.",
-          "correct_answer": "飲まなくてもいいです",
-          "options": [
-            "飲まなければなりません",
-            "飲んではいけません",
-            "飲まないでください",
-            "飲まなくてもいいです"
-          ],
-          "distractor_notes": {
-            "飲まなければなりません": "Must take.",
-            "飲んではいけません": "Must not take.",
-            "飲まないでください": "Please don't take."
-          },
-          "grammar_explanation": "〜なくてもいいです.",
-          "default_diagnostic": "〜なくてもいいです.",
-          "hint": "〜なくてもいいです.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Emma reminds you not to forget important items before your trip.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-623"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L2-04",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Teacher says 'You must submit homework today':",
-          "target_sentence_ja": "今日宿題を出さなければなりません。",
-          "target_sentence_kana": "きょうしゅくだいをださなければなりません。",
-          "target_sentence_romaji": "kyou shukudai wo dasanakereba narimasen.",
-          "target_sentence_en": "You must submit homework today.",
-          "correct_answer": "出さなければなりません",
-          "options": [
-            "出さなければなりません",
-            "出してはいけません",
-            "出さないでください",
-            "出さなくてもいいです"
-          ],
-          "distractor_notes": {
-            "出さなくてもいいです": "Don't have to.",
-            "出してはいけません": "Must not.",
-            "出さないでください": "Please don't."
-          },
-          "grammar_explanation": "〜なければなりません.",
-          "default_diagnostic": "〜なければなりません.",
-          "hint": "〜なければなりません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-625"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-184-V1",
-            "KANJI-N5-185-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L2-05",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Guard says 'Do not touch the painting':",
-          "target_sentence_ja": "絵に触らないでください。",
-          "target_sentence_kana": "えにさわらないでください。",
-          "target_sentence_romaji": "e ni sawaranaide kudasai.",
-          "target_sentence_en": "Please do not touch the painting.",
-          "correct_answer": "触らないでください",
-          "options": [
-            "触ってください",
-            "触らないでください",
-            "触らなくてもいいです",
-            "触らなければなりません"
-          ],
-          "distractor_notes": {
-            "触らなくてもいいです": "Don't have to.",
-            "触らなければなりません": "Must touch.",
-            "触ってください": "Please touch."
-          },
-          "grammar_explanation": "〜ないでください.",
-          "default_diagnostic": "〜ないでください.",
-          "hint": "〜ないでください.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-611"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L2-06",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Sign says 'You must not enter with shoes':",
-          "target_sentence_ja": "靴で入ってはいけません。",
-          "target_sentence_kana": "くつではいってはいけません。",
-          "target_sentence_romaji": "kutsu de haitte wa ikemasen.",
-          "target_sentence_en": "You must not enter in shoes.",
-          "correct_answer": "入ってはいけません",
-          "options": [
-            "入らなければなりません",
-            "入ってはいけません",
-            "入ってください",
-            "入らなくてもいいです"
-          ],
-          "distractor_notes": {
-            "入らなくてもいいです": "Don't have to.",
-            "入らなければなりません": "Must enter.",
-            "入ってください": "Please enter."
-          },
-          "grammar_explanation": "〜てはいけません.",
-          "default_diagnostic": "〜てはいけません.",
-          "hint": "〜てはいけません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-615"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-181-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L2-07",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the natural contrast:",
-          "target_sentence_ja": "この薬は高いですが、よく効きます。",
-          "target_sentence_kana": "このくすりはたかいですが、よくききます。",
-          "target_sentence_romaji": "kono kusuri wa takai desu ga, yoku kikimasu.",
-          "target_sentence_en": "This medicine is expensive, but works well.",
-          "correct_answer": "高いですが",
-          "options": [
-            "高くては",
-            "高いから",
-            "高いので",
-            "高いですが"
-          ],
-          "distractor_notes": {
-            "高いから": "Cause.",
-            "高いので": "Cause.",
-            "高くては": "Wrong form."
-          },
-          "grammar_explanation": "Contrast = が.",
-          "default_diagnostic": "Contrast = が.",
-          "hint": "Contrast = が.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-623"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L2-08",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the natural excuse:",
-          "target_sentence_ja": "風邪なので、今日は出かけません。",
-          "target_sentence_kana": "かぜなので、きょうはでかけません。",
-          "target_sentence_romaji": "kaze nanode, kyou wa dekakemasen.",
-          "target_sentence_en": "Since I have a cold, I will not go out today.",
-          "correct_answer": "風邪なので",
-          "options": [
-            "風邪なので",
-            "風邪だので",
-            "風邪ですが",
-            "風邪ので"
-          ],
-          "distractor_notes": {
-            "風邪だので": "Never だので.",
-            "風邪ので": "Missing な.",
-            "風邪ですが": "Contrast."
-          },
-          "grammar_explanation": "Noun + なので.",
-          "default_diagnostic": "Noun + なので.",
-          "hint": "Noun + なので.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L2-09",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the casual negative of 返します:",
-          "target_sentence_ja": "今日はまだ返さない。",
-          "target_sentence_kana": "きょうはまだかえさない。",
-          "target_sentence_romaji": "kyou wa mada kaesanai.",
-          "target_sentence_en": "I will not return it today yet.",
-          "correct_answer": "返さない",
-          "options": [
-            "帰らない",
-            "返さない",
-            "返しない",
-            "返せない"
-          ],
-          "distractor_notes": {
-            "返しない": "Shift す -> さ.",
-            "帰らない": "Go home.",
-            "返せない": "Cannot return."
-          },
-          "grammar_explanation": "返す -> 返さない.",
-          "default_diagnostic": "返す -> 返さない.",
-          "hint": "返す -> 返さない.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-176-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L2-10",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the casual negative of 急ぎます:",
-          "target_sentence_ja": "朝はまだ早いから急がない。",
-          "target_sentence_kana": "あさはまだはやいからいそがない。",
-          "target_sentence_romaji": "asa wa mada hayai kara isoganai.",
-          "target_sentence_en": "Morning is still early so I don't hurry.",
-          "correct_answer": "急がない",
-          "options": [
-            "急ぎない",
-            "急がない",
-            "急かない",
-            "急ぐない"
-          ],
-          "distractor_notes": {
-            "急ぎない": "Shift ぐ -> が.",
-            "急かない": "Missing dakuten.",
-            "急ぐない": "Invalid."
-          },
-          "grammar_explanation": "急ぐ -> 急がない.",
-          "default_diagnostic": "急ぐ -> 急がない.",
-          "hint": "急ぐ -> 急がない.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L2-11",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the polite request NOT to tell:",
-          "target_sentence_ja": "誰にも言わないでください。",
-          "target_sentence_kana": "だれにもいわないでください。",
-          "target_sentence_romaji": "dare ni mo iwanaide kudasai.",
-          "target_sentence_en": "Please do not tell anyone.",
-          "correct_answer": "言わないでください",
-          "options": [
-            "言いないでください",
-            "言あないでください",
-            "言ってください",
-            "言わないでください"
-          ],
-          "distractor_notes": {
-            "言あないでください": "う -> わ.",
-            "言いないでください": "Wrong stem.",
-            "言ってください": "Opposite."
-          },
-          "grammar_explanation": "言う -> 言わないでください.",
-          "default_diagnostic": "言う -> 言わないでください.",
-          "hint": "言う -> 言わないでください.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-178-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L2-12",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the exemption for 払います:",
-          "target_sentence_ja": "学生は払わなくてもいいです。",
-          "target_sentence_kana": "がくせいははらわなくてもいいです。",
-          "target_sentence_romaji": "gakusei wa harawanakutemo ii desu.",
-          "target_sentence_en": "Students do not have to pay.",
-          "correct_answer": "払わなくてもいいです",
-          "options": [
-            "払あなくてもいいです",
-            "払ってはいけません",
-            "払わなくてもいいです",
-            "払わなければなりません"
-          ],
-          "distractor_notes": {
-            "払わなければなりません": "Must pay.",
-            "払ってはいけません": "Must not pay.",
-            "払あなくてもいいです": "う -> わ."
-          },
-          "grammar_explanation": "払う -> 払わなくてもいいです.",
-          "default_diagnostic": "払う -> 払わなくてもいいです.",
-          "hint": "払う -> 払わなくてもいいです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-182-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L2-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the obligation for 出かけます:",
-          "target_sentence_ja": "八時に出かけなければなりません。",
-          "target_sentence_kana": "はちじにでかけなければなりません。",
-          "target_sentence_romaji": "hachiji ni dekakenakereba narimasen.",
-          "target_sentence_en": "I must go out at eight.",
-          "correct_answer": "出かけなければなりません",
-          "options": [
-            "出かけなくてもいいです",
-            "出かけらなければなりません",
-            "出かけてはいけません",
-            "出かけなければなりません"
-          ],
-          "distractor_notes": {
-            "出かけなくてもいいです": "Don't have to.",
-            "出かけてはいけません": "Must not.",
-            "出かけらなければなりません": "Ichidan."
-          },
-          "grammar_explanation": "出かける -> 出かけなければなりません.",
-          "default_diagnostic": "出かける -> 出かけなければなりません.",
-          "hint": "出かける -> 出かけなければなりません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L2-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the polite negative request of 忘れます:",
-          "target_sentence_ja": "鍵を忘れないでください。",
-          "target_sentence_kana": "かぎをわすれないでください。",
-          "target_sentence_romaji": "kagi wo wasurenaide kudasai.",
-          "target_sentence_en": "Please do not forget the key.",
-          "correct_answer": "忘れないでください",
-          "options": [
-            "忘れないでください",
-            "忘らないでください",
-            "忘れてください",
-            "忘れないください"
-          ],
-          "distractor_notes": {
-            "忘らないでください": "Ichidan.",
-            "忘れてください": "Opposite.",
-            "忘れないください": "Keep で."
-          },
-          "grammar_explanation": "忘れる -> 忘れないでください.",
-          "default_diagnostic": "忘れる -> 忘れないでください.",
-          "hint": "忘れる -> 忘れないでください.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-175-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L2-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the correct 'why' explanation:",
-          "target_sentence_ja": "危ないから、走らないでください。",
-          "target_sentence_kana": "あぶないから、はしらないでください。",
-          "target_sentence_romaji": "abunai kara, hashiranaide kudasai.",
-          "target_sentence_en": "Because it is dangerous, please do not run.",
-          "correct_answer": "危ないから",
-          "options": [
-            "危ないから",
-            "危ないが",
-            "危なから",
-            "危ないなので"
-          ],
-          "distractor_notes": {
-            "危ないが": "Contrast.",
-            "危なから": "Keep い.",
-            "危ないなので": "No な after い-adj."
-          },
-          "grammar_explanation": "い-adj + から.",
-          "default_diagnostic": "い-adj + から.",
-          "hint": "い-adj + から.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-605"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-177-V1"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-65-L3",
       "lesson_number": 3,
-      "title": "Lab Assembly: Excuses & Clinic Phrases",
-      "modality": "SYNTACTIC_ASSEMBLY",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Explaining Being Late",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-65-L3-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Lab Assembly: Integrated Sentences",
-          "explanation": "Combine reasons (から/ので) with requests, obligations, or exemptions.",
-          "grammar_explanation": "Combine reasons (から/ので) with requests, obligations, or exemptions.",
-          "default_diagnostic": "Combine reasons (から/ので) with requests, obligations, or exemptions.",
-          "target_sentence_ja": "病気なので、薬を飲まなければなりません。",
-          "target_sentence_kana": "びょうきなので、くすりをのまなければなりません。",
-          "target_sentence_romaji": "byouki nanode, kusuri wo nomanakereba narimasen.",
-          "target_sentence_en": "Since I am sick, I must take medicine.",
-          "hint": "Study the structure for 'Since I am sick, I must take medicine.' (byouki nanode, kusuri wo nomanakereba narimasen.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-624",
-            "VOCAB-N5-623"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-183-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L3-02",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Please do not forget your passport.'",
-          "target_sentence_ja": "パスポートを忘れないでください。",
-          "target_sentence_kana": "ぱすぽーとをわすれないでください。",
-          "target_sentence_romaji": "pasupooto wo wasurenaide kudasai.",
-          "target_sentence_en": "Please do not forget your passport.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "パスポート"
-            },
-            {
-              "id": "t2",
-              "text": "を"
-            },
-            {
-              "id": "t3",
-              "text": "忘れない"
-            },
-            {
-              "id": "t4",
-              "text": "で"
-            },
-            {
-              "id": "t5",
-              "text": "ください"
-            },
-            {
-              "id": "t6",
-              "text": "忘らない"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Explaining Being Late",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-65-03",
+            "topic": "Explaining Being Late",
+            "scenario": "You're running late and texting your classmate.",
+            "partner_name": "Ken",
+            "partner_avatar": "K",
+            "partner_role": "Classmate",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "どうして遅れましたか。",
+                    "kana": "どうしておくれましたか。",
+                    "romaji": "doushiteokuremashitaka。",
+                    "translation": "Why were you late?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Give a reason using から or ので:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "バスが来ますので、遅れます。",
+                    "kana": "ばすがきますので、おくれます。",
+                    "romaji": "basugakimasunode、okuremasu。",
+                    "translation": "Because the bus is coming, I'll be late (contradicts excuse!).",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use negative こない before ので to explain being late: バスが来ないので."
+                  },
+                  {
+                    "id": "o2",
+                    "text": "バスが来ないので、遅れます。",
+                    "kana": "ばすがこないので、おくれます。",
+                    "romaji": "basugakonainode、okuremasu。",
+                    "translation": "Because the bus isn't coming, I'll be late.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_bus",
+                    "feedback": "Uses irregular 来る → こない cleanly before ので!",
+                    "branch_label": "Reason ので"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "病気ですから、今日は休みます。",
+                    "kana": "びょうきですから、きょうはやすみます。",
+                    "romaji": "byoukidesukara、kyouhayasumimasu。",
+                    "translation": "Because I'm sick, I'm resting today.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_sick",
+                    "feedback": "Polite reason clause with から.",
+                    "branch_label": "With から"
+                  }
+                ]
+              },
+              "t2_bus": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか。宿題は今日出さなければなりませんか。",
+                    "kana": "そうですか。しゅくだいはきょうださなければなりませんか。",
+                    "romaji": "soudesuka。shukudaihakyoudasanakerebanarimasenka。",
+                    "translation": "I see. Must we turn in homework today?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say no, tomorrow is fine (no need today):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、今日出さなくてもいいです。",
+                    "kana": "いいえ、きょうださなくてもいいです。",
+                    "romaji": "iie、kyoudasanakutemoiidesu。",
+                    "translation": "No, we don't have to turn it in today.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Exact 〜なくてもいいです!",
+                    "branch_label": "Exemption"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、明日出してください。",
+                    "kana": "いいえ、あしただしてください。",
+                    "romaji": "iie、ashitadashitekudasai。",
+                    "translation": "No, please turn it in tomorrow.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clear polite instruction.",
+                    "branch_label": "Tomorrow"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、出さなければなりません。",
+                    "kana": "いいえ、ださなければなりません。",
+                    "romaji": "iie、dasanakerebanarimasen。",
+                    "translation": "Contradicts いいえ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 出さなくてもいいです to exempt today."
+                  }
+                ]
+              },
+              "t2_sick": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "心配しないでください。明日来てください。",
+                    "kana": "しんぱいしないでください。あしたきてください。",
+                    "romaji": "shinpaishinaidekudasai。ashitakitekudasai。",
+                    "translation": "Please don't worry. Come tomorrow."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Thank Ken politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ありがとうございます。明日行きます。",
+                    "kana": "ありがとうございます。あしたいきます。",
+                    "romaji": "arigatougozaimasu。ashitaikimasu。",
+                    "translation": "Thank you. I'll go tomorrow.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Polite and appreciative.",
+                    "branch_label": "Warm"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、すみません。ありがとうございます。",
+                    "kana": "はい、すみません。ありがとうございます。",
+                    "romaji": "hai、sumimasen。arigatougozaimasu。",
+                    "translation": "Yes, sorry. Thank you.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural polite Japanese tone.",
+                    "branch_label": "Apologetic"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、明日来ますません。",
+                    "kana": "はい、あしたきますません。",
+                    "romaji": "hai、ashitakimasumasen。",
+                    "translation": "Invalid verb ending.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 行きます / 行きません."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました！",
+                    "kana": "わかりました！",
+                    "romaji": "wakarimashita！",
+                    "translation": "Got it!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You gave smooth excuses with から/ので and irregular こない!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Polite excuse & deadline check!"
+              }
             }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "パスポートを忘れないでください",
-            "パスポート を 忘れない で ください",
-            "パスポートを忘れないでください。",
-            "パスポート を 忘れない で ください。"
-          ],
-          "grammar_explanation": "忘れないでください.",
-          "default_diagnostic": "忘れないでください.",
-          "hint": "忘れないでください.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-614"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-175-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L3-03",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Because my head hurts, I must rest.'",
-          "target_sentence_ja": "頭が痛いので、休まなければなりません。",
-          "target_sentence_kana": "あたまがいたいので、やすみまなければなりません。",
-          "target_sentence_romaji": "atama ga itai node, yasumanakereba narimasen.",
-          "target_sentence_en": "Since my head hurts, I must rest.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "頭"
-            },
-            {
-              "id": "t2",
-              "text": "が"
-            },
-            {
-              "id": "t3",
-              "text": "痛い"
-            },
-            {
-              "id": "t4",
-              "text": "ので"
-            },
-            {
-              "id": "t5",
-              "text": "休まなければ"
-            },
-            {
-              "id": "t6",
-              "text": "なりません"
-            },
-            {
-              "id": "t7",
-              "text": "を"
-            },
-            {
-              "id": "t8",
-              "text": "いいです"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "頭が痛いので休まなければなりません",
-            "頭 が 痛い ので 休まなければ なりません",
-            "頭が痛いので休まなければなりません。",
-            "頭 が 痛い ので 休まなければ なりません。"
-          ],
-          "grammar_explanation": "頭が痛いので.",
-          "default_diagnostic": "頭が痛いので.",
-          "hint": "頭が痛いので.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-634",
-            "VOCAB-N5-635"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-186-V1",
-            "KANJI-N5-187-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L3-04",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Because you are well, no need for medicine.'",
-          "target_sentence_ja": "元気なので、薬を飲まなくてもいいです。",
-          "target_sentence_kana": "げんきなので、くすりをのまなくてもいいです。",
-          "target_sentence_romaji": "genki nanode, kusuri wo nomanakutemo ii desu.",
-          "target_sentence_en": "Since you are well, you don't have to take medicine.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "元気"
-            },
-            {
-              "id": "t2",
-              "text": "な"
-            },
-            {
-              "id": "t3",
-              "text": "ので"
-            },
-            {
-              "id": "t4",
-              "text": "薬"
-            },
-            {
-              "id": "t5",
-              "text": "を"
-            },
-            {
-              "id": "t6",
-              "text": "飲まなくても"
-            },
-            {
-              "id": "t7",
-              "text": "いい"
-            },
-            {
-              "id": "t8",
-              "text": "です"
-            },
-            {
-              "id": "t9",
-              "text": "だ"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8"
-            ]
-          ],
-          "acceptable_answers": [
-            "元気なので薬を飲まなくてもいいです",
-            "元気 な ので 薬 を 飲まなくても いい です",
-            "元気なので薬を飲まなくてもいいです。",
-            "元気 な ので 薬 を 飲まなくても いい です。"
-          ],
-          "grammar_explanation": "元気 + な + ので.",
-          "default_diagnostic": "元気 + な + ので.",
-          "hint": "元気 + な + ので.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-623"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L3-05",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Please do not worry about the homework.'",
-          "target_sentence_ja": "宿題を心配しないでください。",
-          "target_sentence_kana": "しゅくだいをしんぱいしないでください。",
-          "target_sentence_romaji": "shukudai wo shinpaishinaide kudasai.",
-          "target_sentence_en": "Please do not worry about the homework.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "宿題"
-            },
-            {
-              "id": "t2",
-              "text": "を"
-            },
-            {
-              "id": "t3",
-              "text": "心配"
-            },
-            {
-              "id": "t4",
-              "text": "しない"
-            },
-            {
-              "id": "t5",
-              "text": "で"
-            },
-            {
-              "id": "t6",
-              "text": "ください"
-            },
-            {
-              "id": "t7",
-              "text": "すない"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "宿題を心配しないでください",
-            "宿題 を 心配 しない で ください",
-            "宿題を心配しないでください。",
-            "宿題 を 心配 しない で ください。"
-          ],
-          "grammar_explanation": "心配しないでください.",
-          "default_diagnostic": "心配しないでください.",
-          "hint": "心配しないでください.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-625"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-179-V1",
-            "KANJI-N5-180-V1",
-            "KANJI-N5-184-V1",
-            "KANJI-N5-185-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L3-06",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Because it is dangerous, please do not touch.'",
-          "target_sentence_ja": "危ないから、触らないでください。",
-          "target_sentence_kana": "あぶないから、さわらないでください。",
-          "target_sentence_romaji": "abunai kara, sawaranaide kudasai.",
-          "target_sentence_en": "Because it is dangerous, please do not touch.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "危ない"
-            },
-            {
-              "id": "t2",
-              "text": "から"
-            },
-            {
-              "id": "t3",
-              "text": "触らない"
-            },
-            {
-              "id": "t4",
-              "text": "で"
-            },
-            {
-              "id": "t5",
-              "text": "ください"
-            },
-            {
-              "id": "t6",
-              "text": "触りない"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "危ないから触らないでください",
-            "危ない から 触らない で ください",
-            "危ないから触らないでください。",
-            "危ない から 触らない で ください。"
-          ],
-          "grammar_explanation": "危ないから.",
-          "default_diagnostic": "危ないから.",
-          "hint": "危ないから.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-611",
-            "VOCAB-N5-605"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-177-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L3-07",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Since the train was late, I was late.'",
-          "target_sentence_ja": "電車が遅れたので、遅れました。",
-          "target_sentence_kana": "でんしゃがおそれたので、おくれました。",
-          "target_sentence_romaji": "densha ga okureta node, okuremashita.",
-          "target_sentence_en": "Since the train was late, I was late.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "電車"
-            },
-            {
-              "id": "t2",
-              "text": "が"
-            },
-            {
-              "id": "t3",
-              "text": "遅れた"
-            },
-            {
-              "id": "t4",
-              "text": "ので"
-            },
-            {
-              "id": "t5",
-              "text": "遅れました"
-            },
-            {
-              "id": "t6",
-              "text": "な"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "電車が遅れたので遅れました",
-            "電車 が 遅れた ので 遅れました",
-            "電車が遅れたので遅れました。",
-            "電車 が 遅れた ので 遅れました。"
-          ],
-          "grammar_explanation": "遅れたので.",
-          "default_diagnostic": "遅れたので.",
-          "hint": "遅れたので.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-188-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L3-08",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'It is expensive, but I must buy it.'",
-          "target_sentence_ja": "高いですが、買わなければなりません。",
-          "target_sentence_kana": "たかいですが、かわなければなりません。",
-          "target_sentence_romaji": "takai desu ga, kawanakereba narimasen.",
-          "target_sentence_en": "It is expensive, but I must buy it.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "高い"
-            },
-            {
-              "id": "t2",
-              "text": "です"
-            },
-            {
-              "id": "t3",
-              "text": "が"
-            },
-            {
-              "id": "t4",
-              "text": "買わなければ"
-            },
-            {
-              "id": "t5",
-              "text": "なりません"
-            },
-            {
-              "id": "t6",
-              "text": "買あなければ"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "高いですが買わなければなりません",
-            "高い です が 買わなければ なりません",
-            "高いですが買わなければなりません。",
-            "高い です が 買わなければ なりません。"
-          ],
-          "grammar_explanation": "高いですが.",
-          "default_diagnostic": "高いですが.",
-          "hint": "高いですが.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "You're running late and texting your classmate.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L3-09",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Please do not enter wearing shoes.'",
-          "target_sentence_ja": "靴で入らないでください。",
-          "target_sentence_kana": "くつではいらないでください。",
-          "target_sentence_romaji": "kutsu de hairanaide kudasai.",
-          "target_sentence_en": "Please do not enter wearing shoes.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "靴"
-            },
-            {
-              "id": "t2",
-              "text": "で"
-            },
-            {
-              "id": "t3",
-              "text": "入らない"
-            },
-            {
-              "id": "t4",
-              "text": "で"
-            },
-            {
-              "id": "t5",
-              "text": "ください"
-            },
-            {
-              "id": "t6",
-              "text": "を"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "靴で入らないでください",
-            "靴 で 入らない で ください",
-            "靴で入らないでください。",
-            "靴 で 入らない で ください。"
-          ],
-          "grammar_explanation": "靴で入らないで.",
-          "default_diagnostic": "靴で入らないで.",
-          "hint": "靴で入らないで.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-615"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-181-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L3-10",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'You do not have to pay today.'",
-          "target_sentence_ja": "今日は払わなくてもいいです。",
-          "target_sentence_kana": "きょうははらわなくてもいいです。",
-          "target_sentence_romaji": "kyou wa harawanakutemo ii desu.",
-          "target_sentence_en": "You do not have to pay today.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "今日"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "払わなくても"
-            },
-            {
-              "id": "t4",
-              "text": "いい"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            },
-            {
-              "id": "t6",
-              "text": "なりません"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "今日は払わなくてもいいです",
-            "今日 は 払わなくても いい です",
-            "今日は払わなくてもいいです。",
-            "今日 は 払わなくても いい です。"
-          ],
-          "grammar_explanation": "払わなくてもいいです.",
-          "default_diagnostic": "払わなくてもいいです.",
-          "hint": "払わなくてもいいです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-182-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L3-11",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Please do not tell anyone.'",
-          "target_sentence_ja": "誰にも言わないでください。",
-          "target_sentence_kana": "だれにもいわないでください。",
-          "target_sentence_romaji": "dare ni mo iwanaide kudasai.",
-          "target_sentence_en": "Please do not tell anyone.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "誰"
-            },
-            {
-              "id": "t2",
-              "text": "に"
-            },
-            {
-              "id": "t3",
-              "text": "も"
-            },
-            {
-              "id": "t4",
-              "text": "言わない"
-            },
-            {
-              "id": "t5",
-              "text": "で"
-            },
-            {
-              "id": "t6",
-              "text": "ください"
-            },
-            {
-              "id": "t7",
-              "text": "言あない"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "誰にも言わないでください",
-            "誰 に も 言わない で ください",
-            "誰にも言わないでください。",
-            "誰 に も 言わない で ください。"
-          ],
-          "grammar_explanation": "誰にも言わないで.",
-          "default_diagnostic": "誰にも言わないで.",
-          "hint": "誰にも言わないで.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-178-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L3-12",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I must return the book today.'",
-          "target_sentence_ja": "今日、本を返さなければなりません。",
-          "target_sentence_kana": "きょう、ほんをかえさなければなりません。",
-          "target_sentence_romaji": "kyou, hon wo kaesanakereba narimasen.",
-          "target_sentence_en": "Today I must return the book.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "今日"
-            },
-            {
-              "id": "t2",
-              "text": "本"
-            },
-            {
-              "id": "t3",
-              "text": "を"
-            },
-            {
-              "id": "t4",
-              "text": "返さなければ"
-            },
-            {
-              "id": "t5",
-              "text": "なりません"
-            },
-            {
-              "id": "t6",
-              "text": "返しなければ"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "今日本を返さなければなりません",
-            "今日 本 を 返さなければ なりません",
-            "今日本を返さなければなりません。",
-            "今日 本 を 返さなければ なりません。"
-          ],
-          "grammar_explanation": "返さなければなりません.",
-          "default_diagnostic": "返さなければなりません.",
-          "hint": "返さなければなりません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-176-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L3-13",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'There is no time, so I do not go out.'",
-          "target_sentence_ja": "時間がないので、出かけません。",
-          "target_sentence_kana": "じかんがないので、でかけません。",
-          "target_sentence_romaji": "jikan ga nai node, dekakemasen.",
-          "target_sentence_en": "Since there is no time, I do not go out.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "時間"
-            },
-            {
-              "id": "t2",
-              "text": "が"
-            },
-            {
-              "id": "t3",
-              "text": "ない"
-            },
-            {
-              "id": "t4",
-              "text": "ので"
-            },
-            {
-              "id": "t5",
-              "text": "出かけません"
-            },
-            {
-              "id": "t6",
-              "text": "あらない"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "時間がないので出かけません",
-            "時間 が ない ので 出かけません",
-            "時間がないので出かけません。",
-            "時間 が ない ので 出かけません。"
-          ],
-          "grammar_explanation": "時間がないので.",
-          "default_diagnostic": "時間がないので.",
-          "hint": "時間がないので.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L3-14",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Why did you not come yesterday?'",
-          "target_sentence_ja": "どうして昨日来ませんでしたか？",
-          "target_sentence_kana": "どうしてきのうきませんでしたか？",
-          "target_sentence_romaji": "doushite kinou kimasendeshita ka?",
-          "target_sentence_en": "Why did you not come yesterday?",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "どうして"
-            },
-            {
-              "id": "t2",
-              "text": "昨日"
-            },
-            {
-              "id": "t3",
-              "text": "来ませんでした"
-            },
-            {
-              "id": "t4",
-              "text": "か"
-            },
-            {
-              "id": "t5",
-              "text": "から"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4"
-            ]
-          ],
-          "acceptable_answers": [
-            "どうして昨日来ませんでしたか",
-            "どうして 昨日 来ませんでした か",
-            "どうして昨日来ませんでしたか？",
-            "どうして 昨日 来ませんでした か？"
-          ],
-          "grammar_explanation": "どうして + past negative.",
-          "default_diagnostic": "どうして + past negative.",
-          "hint": "どうして + past negative.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-632"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L3-15",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Please do not lose your key.'",
-          "target_sentence_ja": "鍵をなくさないでください。",
-          "target_sentence_kana": "かぎをなくさないでください。",
-          "target_sentence_romaji": "kagi wo nakusanaide kudasai.",
-          "target_sentence_en": "Please do not lose your key.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "鍵"
-            },
-            {
-              "id": "t2",
-              "text": "を"
-            },
-            {
-              "id": "t3",
-              "text": "なくさない"
-            },
-            {
-              "id": "t4",
-              "text": "で"
-            },
-            {
-              "id": "t5",
-              "text": "ください"
-            },
-            {
-              "id": "t6",
-              "text": "なくしない"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "鍵をなくさないでください",
-            "鍵 を なくさない で ください",
-            "鍵をなくさないでください。",
-            "鍵 を なくさない で ください。"
-          ],
-          "grammar_explanation": "なくさないでください.",
-          "default_diagnostic": "なくさないでください.",
-          "hint": "なくさないでください.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-65-L4",
       "lesson_number": 4,
-      "title": "Lab Cloze: Batch 13 Connector Check",
-      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Deadline Reminders",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-65-L4-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Lab Cloze: Complete the Right Grammar Piece",
-          "explanation": "Choose the exact ending, particle, or connector matching the full dialogue context.",
-          "grammar_explanation": "Choose the exact ending, particle, or connector matching the full dialogue context.",
-          "default_diagnostic": "Choose the exact ending, particle, or connector matching the full dialogue context.",
-          "target_sentence_ja": "風邪なので、出かけないでください。",
-          "target_sentence_kana": "かぜなので、でかけないでください。",
-          "target_sentence_romaji": "kaze nanode, dekakenaide kudasai.",
-          "target_sentence_en": "Since you have a cold, please do not go out.",
-          "hint": "Study the structure for 'Since you have a cold, please do not go out.' (kaze nanode, dekakenaide kudasai.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Deadline Reminders",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-65-04",
+            "topic": "Deadline Reminders",
+            "scenario": "Yuki asks if she has to return the library book today.",
+            "partner_name": "Yuki",
+            "partner_avatar": "Y",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今日、本を返さなければなりませんか。",
+                    "kana": "きょう、ほんをかえさなければなりませんか。",
+                    "romaji": "kyou、honokaesanakerebanarimasenka。",
+                    "translation": "Must I return the book today?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer either yes (must) or no (don't have to):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、返さなければなりません。",
+                    "kana": "はい、かえさなければなりません。",
+                    "romaji": "hai、kaesanakerebanarimasen。",
+                    "translation": "Yes, you must return it.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_must",
+                    "feedback": "Exact obligation form 返す → 返さない → 返さなければ!",
+                    "branch_label": "Must return"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、返さなくてもいいです。",
+                    "kana": "いいえ、かえさなくてもいいです。",
+                    "romaji": "iie、kaesanakutemoiidesu。",
+                    "translation": "No, you don't have to return it.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_opt",
+                    "feedback": "Exact non-obligation form 〜なくてもいいです.",
+                    "branch_label": "Not required"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、返してはいけません。",
+                    "kana": "はい、かえしてはいけません。",
+                    "romaji": "hai、kaeshitehaikemasen。",
+                    "translation": "Means 'must NOT return'!",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "〜てはいけません forbids returning; use 〜なければなりません."
+                  }
+                ]
+              },
+              "t2_must": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。忘れません。",
+                    "kana": "ああ、そうですか。ぼうれません。",
+                    "romaji": "aa、soudesuka。bouremasen。",
+                    "translation": "Oh, I see. I won't forget."
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Remind Yuki not to lose it:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、なくさないでください。",
+                    "kana": "はい、なくさないでください。",
+                    "romaji": "hai、nakusanaidekudasai。",
+                    "translation": "Yes, please don't lose it.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean negative request.",
+                    "branch_label": "なくす→なくさない"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "忘れないでください。",
+                    "kana": "わすれないでください。",
+                    "romaji": "wasurenaidekudasai。",
+                    "translation": "Please don't forget.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Warm reminder with 〜ないでください.",
+                    "branch_label": "忘れる→忘れない"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "なくしてもいいです。",
+                    "kana": "なくしてもいいです。",
+                    "romaji": "nakushitemoiidesu。",
+                    "translation": "Says 'it's okay to lose it.'",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use なくさないでください!"
+                  }
+                ]
+              },
+              "t2_opt": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかった！でも、お金はかかりますか。",
+                    "kana": "よかった！でも、おかねはかかりますか。",
+                    "romaji": "yokatta！demo、okanehakakarimasuka。",
+                    "translation": "Great! Wait — does it cost money?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say no, it doesn't cost money because it's a library:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "図書館ですから、かかりません。",
+                    "kana": "としょかんですから、かかりません。",
+                    "romaji": "toshokandesukara、kakarimasen。",
+                    "translation": "Because it's a library, it doesn't cost anything.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean reason clause.",
+                    "branch_label": "With から"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、払わなくてもいいです。",
+                    "kana": "いいえ、はらわなくてもいいです。",
+                    "romaji": "iie、harawanakutemoiidesu。",
+                    "translation": "No, you don't have to pay.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural non-obligation reply.",
+                    "branch_label": "No pay needed"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、払わなければなりません。",
+                    "kana": "はい、はらわなければなりません。",
+                    "romaji": "hai、harawanakerebanarimasen。",
+                    "translation": "Contradicts 'no cost'.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 払わなくてもいいです."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You contrasted must / must not / don't have to cleanly!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました！",
+                    "kana": "わかりました！",
+                    "romaji": "wakarimashita！",
+                    "translation": "Got it!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Crisp deadline reminder chat!"
+              }
+            }
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L4-02",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Irregular negative of ある:",
-          "sentence_with_blank": "財布にお金が[___]。",
-          "target_sentence_ja": "財布にお金がない。",
-          "target_sentence_kana": "さいふにおかねがない。",
-          "target_sentence_romaji": "saifu ni okane ga nai.",
-          "target_sentence_en": "There is no money in my wallet.",
-          "correct_answer": "ない",
-          "options": [
-            "いない",
-            "ない",
-            "あらない",
-            "ありない"
-          ],
-          "distractor_notes": {
-            "あらない": "Invalid.",
-            "ありない": "Invalid.",
-            "いない": "Animate only."
-          },
-          "grammar_explanation": "ある -> ない.",
-          "default_diagnostic": "ある -> ない.",
-          "hint": "ある -> ない.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Yuki asks if she has to return the library book today.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L4-03",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Irregular negative of 来る:",
-          "sentence_with_blank": "今日は誰も[___]。",
-          "target_sentence_ja": "今日は誰も来ない。",
-          "target_sentence_kana": "きょうはだれもこない。",
-          "target_sentence_romaji": "kyou wa dare mo konai.",
-          "target_sentence_en": "Nobody is coming today.",
-          "correct_answer": "来ない",
-          "options": [
-            "来ない",
-            "くらない",
-            "来きない",
-            "ない"
-          ],
-          "distractor_notes": {
-            "来きない": "Wrong reading.",
-            "くらない": "Invalid.",
-            "ない": "Wrong verb."
-          },
-          "grammar_explanation": "来る -> 来ない (こない).",
-          "default_diagnostic": "来る -> 来ない (こない).",
-          "hint": "来る -> 来ない (こない).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L4-04",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Negative request linker:",
-          "sentence_with_blank": "ここに座らない[___]ください。",
-          "target_sentence_ja": "ここに座らないでください。",
-          "target_sentence_kana": "ここにすわらないでください。",
-          "target_sentence_romaji": "koko ni suwaranaide kudasai.",
-          "target_sentence_en": "Please do not sit here.",
-          "correct_answer": "で",
-          "options": [
-            "て",
-            "を",
-            "に",
-            "で"
-          ],
-          "distractor_notes": {
-            "て": "Negative uses で.",
-            "に": "Wrong.",
-            "を": "Wrong."
-          },
-          "grammar_explanation": "〜ないでください.",
-          "default_diagnostic": "〜ないでください.",
-          "hint": "〜ないでください.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L4-05",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Obligation verb ending:",
-          "sentence_with_blank": "毎日薬を飲まなければ[___]。",
-          "target_sentence_ja": "毎日薬を飲まなければなりません。",
-          "target_sentence_kana": "まいにちくすりをのまなければなりません。",
-          "target_sentence_romaji": "mainichi kusuri wo nomanakereba narimasen.",
-          "target_sentence_en": "I must take medicine every day.",
-          "correct_answer": "なりません",
-          "options": [
-            "なりません",
-            "いいです",
-            "ください",
-            "いけません"
-          ],
-          "distractor_notes": {
-            "いいです": "For なくても.",
-            "ください": "For て/ないで.",
-            "いけません": "For なくては/ては."
-          },
-          "grammar_explanation": "〜なければなりません.",
-          "default_diagnostic": "〜なければなりません.",
-          "hint": "〜なければなりません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-623"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L4-06",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Exemption verb ending:",
-          "sentence_with_blank": "明日は払わなくても[___]。",
-          "target_sentence_ja": "明日は払わなくてもいいです。",
-          "target_sentence_kana": "あしたははらわなくてもいいです。",
-          "target_sentence_romaji": "ashita wa harawanakutemo ii desu.",
-          "target_sentence_en": "You do not have to pay tomorrow.",
-          "correct_answer": "いいです",
-          "options": [
-            "ありません",
-            "なりません",
-            "いけません",
-            "いいです"
-          ],
-          "distractor_notes": {
-            "なりません": "For なければ.",
-            "いけません": "For なくては.",
-            "ありません": "Wrong."
-          },
-          "grammar_explanation": "〜なくてもいいです.",
-          "default_diagnostic": "〜なくてもいいです.",
-          "hint": "〜なくてもいいです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-182-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L4-07",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Noun + ので link:",
-          "sentence_with_blank": "病気[___]ので、病院へ行きます。",
-          "target_sentence_ja": "病気なので、病院へ行きます。",
-          "target_sentence_kana": "びょうきなので、びょういんへいきます。",
-          "target_sentence_romaji": "byouki nanode, byouin e ikimasu.",
-          "target_sentence_en": "Since I am sick, I go to the hospital.",
-          "correct_answer": "な",
-          "options": [
-            "だ",
-            "な",
-            "の",
-            "が"
-          ],
-          "distractor_notes": {
-            "だ": "Never だので.",
-            "の": "Wrong.",
-            "が": "Wrong."
-          },
-          "grammar_explanation": "Noun + な + ので.",
-          "default_diagnostic": "Noun + な + ので.",
-          "hint": "Noun + な + ので.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-624"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-183-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L4-08",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Contrast connector:",
-          "sentence_with_blank": "頭は痛い[___]、仕事へ行きます。",
-          "target_sentence_ja": "頭は痛いですが、仕事へ行きます。",
-          "target_sentence_kana": "あたまはいたいですが、しごとへいきます。",
-          "target_sentence_romaji": "atama wa itai desu ga, shigoto e ikimasu.",
-          "target_sentence_en": "My head hurts, but I will go to work.",
-          "correct_answer": "ですが",
-          "options": [
-            "ですから",
-            "で",
-            "なので",
-            "ですが"
-          ],
-          "distractor_notes": {
-            "ですから": "Reason.",
-            "なので": "Wrong.",
-            "で": "Missing が."
-          },
-          "grammar_explanation": "Polite contrast.",
-          "default_diagnostic": "Polite contrast.",
-          "hint": "Polite contrast.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-634",
-            "VOCAB-N5-635"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-186-V1",
-            "KANJI-N5-187-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L4-09",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Direct reason connector:",
-          "sentence_with_blank": "危ない[___]、急がないでください。",
-          "target_sentence_ja": "危ないから、急がないでください。",
-          "target_sentence_kana": "あぶないから、いそがないでください。",
-          "target_sentence_romaji": "abunai kara, isoganaide kudasai.",
-          "target_sentence_en": "Because it is dangerous, please do not hurry.",
-          "correct_answer": "から",
-          "options": [
-            "が",
-            "まで",
-            "から",
-            "より"
-          ],
-          "distractor_notes": {
-            "が": "Contrast.",
-            "より": "Comparison.",
-            "まで": "Until."
-          },
-          "grammar_explanation": "Reason = から.",
-          "default_diagnostic": "Reason = から.",
-          "hint": "Reason = から.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-605"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-177-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L4-10",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Negative request of 心配する:",
-          "sentence_with_blank": "テストは[___]ください。",
-          "target_sentence_ja": "テストは心配しないでください。",
-          "target_sentence_kana": "てすとはしんぱいしないでください。",
-          "target_sentence_romaji": "tesuto wa shinpaishinaide kudasai.",
-          "target_sentence_en": "Please do not worry about the test.",
-          "correct_answer": "心配しないで",
-          "options": [
-            "心配しなくて",
-            "心配しないで",
-            "心配して",
-            "心配すないで"
-          ],
-          "distractor_notes": {
-            "心配すないで": "する -> しない.",
-            "心配して": "Opposite.",
-            "心配しなくて": "Wrong pair."
-          },
-          "grammar_explanation": "心配しないで.",
-          "default_diagnostic": "心配しないで.",
-          "hint": "心配しないで.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-179-V1",
-            "KANJI-N5-180-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L4-11",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Obligation form of する:",
-          "sentence_with_blank": "今夜宿題を[___]なりません。",
-          "target_sentence_ja": "今夜宿題をしなければなりません。",
-          "target_sentence_kana": "こんやしゅくだいをしなければなりません。",
-          "target_sentence_romaji": "konya shukudai wo shinakereba narimasen.",
-          "target_sentence_en": "I must do homework tonight.",
-          "correct_answer": "しなければ",
-          "options": [
-            "すなければ",
-            "しなくても",
-            "して",
-            "しなければ"
-          ],
-          "distractor_notes": {
-            "すなければ": "する -> しない.",
-            "しなくても": "For いいです.",
-            "して": "Wrong."
-          },
-          "grammar_explanation": "しなければ.",
-          "default_diagnostic": "しなければ.",
-          "hint": "しなければ.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-625"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-184-V1",
-            "KANJI-N5-185-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L4-12",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Exemption form of 急ぐ:",
-          "sentence_with_blank": "まだ早いので、[___]いいです。",
-          "target_sentence_ja": "まだ早いので、急がなくてもいいです。",
-          "target_sentence_kana": "まだはやいので、いそがなくてもいいです。",
-          "target_sentence_romaji": "mada hayai node, isoganakutemo ii desu.",
-          "target_sentence_en": "Since it is still early, you don't have to hurry.",
-          "correct_answer": "急がなくても",
-          "options": [
-            "急ぎなくても",
-            "急がなくても",
-            "急がないで",
-            "急がなければ"
-          ],
-          "distractor_notes": {
-            "急ぎなくても": "ぐ -> が.",
-            "急がなければ": "For なりません.",
-            "急がないで": "For ください."
-          },
-          "grammar_explanation": "急がなくても.",
-          "default_diagnostic": "急がなくても.",
-          "hint": "急がなくても.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L4-13",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Subject particle with 痛い:",
-          "sentence_with_blank": "昨日から足[___]痛いです。",
-          "target_sentence_ja": "昨日から足が痛いです。",
-          "target_sentence_kana": "きのうからあしがいたいです。",
-          "target_sentence_romaji": "kinou kara ashi ga itai desu.",
-          "target_sentence_en": "My leg has hurt since yesterday.",
-          "correct_answer": "が",
-          "options": [
-            "が",
-            "に",
-            "で",
-            "を"
-          ],
-          "distractor_notes": {
-            "を": "Adjective takes が.",
-            "に": "Wrong.",
-            "で": "Wrong."
-          },
-          "grammar_explanation": "足が痛い.",
-          "default_diagnostic": "足が痛い.",
-          "hint": "足が痛い.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-635"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-187-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L4-14",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Why question word:",
-          "sentence_with_blank": "[___]電車が遅れましたか？",
-          "target_sentence_ja": "どうして電車が遅れましたか？",
-          "target_sentence_kana": "どうしてでんしゃがおくれましたか？",
-          "target_sentence_romaji": "doushite densha ga okuremashita ka?",
-          "target_sentence_en": "Why was the train late?",
-          "correct_answer": "どうして",
-          "options": [
-            "どうして",
-            "どこ",
-            "だれ",
-            "いくら"
-          ],
-          "distractor_notes": {
-            "いくら": "How much.",
-            "どこ": "Where.",
-            "だれ": "Who."
-          },
-          "grammar_explanation": "どうして = why.",
-          "default_diagnostic": "どうして = why.",
-          "hint": "どうして = why.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-632"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-188-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L4-15",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Wearing shoes particle:",
-          "sentence_with_blank": "靴[___]部屋に入らないでください。",
-          "target_sentence_ja": "靴で部屋に入らないでください。",
-          "target_sentence_kana": "くつでへやにはいらないでください。",
-          "target_sentence_romaji": "kutsu de heya ni hairanaide kudasai.",
-          "target_sentence_en": "Please do not enter the room in shoes.",
-          "correct_answer": "で",
-          "options": [
-            "が",
-            "で",
-            "へ",
-            "を"
-          ],
-          "distractor_notes": {
-            "を": "Object marker.",
-            "が": "Subject marker.",
-            "へ": "Direction."
-          },
-          "grammar_explanation": "靴で = in shoes.",
-          "default_diagnostic": "靴で = in shoes.",
-          "hint": "靴で = in shoes.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-615"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-181-V1"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-65-L5",
       "lesson_number": 5,
-      "title": "Capstone Roleplay: Health, Rules & Excuses",
-      "modality": "CAPSTONE_ROLEPLAY_DIALOGUE",
-      "xp_reward": 42,
-      "total_screens": 15,
+      "title": "Polite Contrast with が",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-65-L5-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Capstone Roleplay: Health, Rules & Excuses",
-          "explanation": "Respond naturally across clinic visits, deadline reminders, museum rules, and explaining late arrivals.",
-          "grammar_explanation": "Respond naturally across clinic visits, deadline reminders, museum rules, and explaining late arrivals.",
-          "default_diagnostic": "Respond naturally across clinic visits, deadline reminders, museum rules, and explaining late arrivals.",
-          "target_sentence_ja": "熱が下がったので、もう心配しないでください。",
-          "target_sentence_kana": "ねつがさがったので、もうしんぱいしないでください。",
-          "target_sentence_romaji": "netsu ga sagatta node, mou shinpaishinaide kudasai.",
-          "target_sentence_en": "Since my fever went down, please do not worry anymore.",
-          "hint": "Study the structure for 'Since my fever went down, please do not worry anymore.' (netsu ga sagatta node, mou shinpaishinaide kudasai.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-179-V1",
-            "KANJI-N5-180-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L5-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match real-world expressions (Conversation Lab: Health, Rules & Making Excuses):",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "お大事に",
-              "romaji": "odaijini",
-              "english": "take care / get well soon"
-            },
-            {
-              "id": "p2",
-              "japanese": "遅れてすみません",
-              "romaji": "okurete sumimasen",
-              "english": "sorry for being late"
-            },
-            {
-              "id": "p3",
-              "japanese": "心配しないでください",
-              "romaji": "shinpaishinaide kudasai",
-              "english": "please don't worry"
-            },
-            {
-              "id": "p4",
-              "japanese": "払わなくてもいいです",
-              "romaji": "harawanakutemo ii desu",
-              "english": "no need to pay"
-            },
-            {
-              "id": "p5",
-              "japanese": "返さなければなりません",
-              "romaji": "kaesanakereba narimasen",
-              "english": "must return"
-            },
-            {
-              "id": "p6",
-              "japanese": "病気なので",
-              "romaji": "byouki nanode",
-              "english": "since I am sick"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Polite Contrast with が",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-65-05",
+            "topic": "Polite Contrast with が",
+            "scenario": "Tom invites you to dinner, and you explain politely with が.",
+            "partner_name": "Tom",
+            "partner_avatar": "T",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今日、レストランへ行きますか。",
+                    "kana": "きょう、れすとらんへいきますか。",
+                    "romaji": "kyou、resutoranheikimasuka。",
+                    "translation": "Will you go to the restaurant today?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Accept politely, or give a gentle contrast using が:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "行きたいですが、今日は仕事があります。",
+                    "kana": "いきたいですが、きょうはしごとがあります。",
+                    "romaji": "ikitaidesuga、kyouhashigotogaarimasu。",
+                    "translation": "I want to go, but I have work today.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_busy",
+                    "feedback": "Polite clause connector が softens declining!",
+                    "branch_label": "Contrast が"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "すみません、宿題があるので、行きません。",
+                    "kana": "すみません、しゅくだいがあるので、いきません。",
+                    "romaji": "sumimasen、shukudaigaarunode、ikimasen。",
+                    "translation": "Sorry, I have homework so I won't go (uses ので without softening).",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Here try using polite contrast が: 行きたいですが、仕事があります / 忙しいですが、行きます."
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、少し忙しいですが、行きます。",
+                    "kana": "はい、すこしいそがしいですが、いきます。",
+                    "romaji": "hai、sukoshiisogashiidesuga、ikimasu。",
+                    "translation": "Yes, I'm a bit busy, but I'll go.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_go",
+                    "feedback": "Nice natural contrast with が.",
+                    "branch_label": "Busy but yes"
+                  }
+                ]
+              },
+              "t2_busy": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか。明日は？",
+                    "kana": "ああ、そうですか。あしたは？",
+                    "romaji": "aa、soudesuka。ashitaha？",
+                    "translation": "Oh, I see. What about tomorrow?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Accept tomorrow:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、明日は大丈夫です。",
+                    "kana": "はい、あしたはだいじょうぶです。",
+                    "romaji": "hai、ashitahadaijoubudesu。",
+                    "translation": "Yes, tomorrow is fine.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Natural, polite reply.",
+                    "branch_label": "Accept"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、明日は急がなくてもいいですから、行きます。",
+                    "kana": "はい、あしたはいそがなくてもいいですから、いきます。",
+                    "romaji": "hai、ashitahaisoganakutemoiidesukara、ikimasu。",
+                    "translation": "Yes, tomorrow I don't have to rush, so I'll go.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural reason + acceptance.",
+                    "branch_label": "With から"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、明日は行きません。",
+                    "kana": "はい、あしたはいきません。",
+                    "romaji": "hai、ashitahaikimasen。",
+                    "translation": "Contradicts accepting.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use affirmative 行きます / 大丈夫です."
+                  }
+                ]
+              },
+              "t2_go": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかった！何時に会いますか。",
+                    "kana": "よかった！なんじにあいますか。",
+                    "romaji": "yokatta！nanjiniaimasuka。",
+                    "translation": "Great! What time shall we meet?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest 7:00 PM:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後七時に会います。",
+                    "kana": "ごごしちじにあいます。",
+                    "romaji": "gogoshichijiniaimasu。",
+                    "translation": "Let's meet at 7:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean clock time に.",
+                    "branch_label": "7:00 PM"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "七時で大丈夫です。",
+                    "kana": "しちじでだいじょうぶです。",
+                    "romaji": "shichijidedaijoubudesu。",
+                    "translation": "7:00 works for me.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural casual-polite scheduling.",
+                    "branch_label": "Flexible"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "七時に会いません。",
+                    "kana": "しちじにあいません。",
+                    "romaji": "shichijiniaimasen。",
+                    "translation": "Says you won't meet.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use affirmative 会います."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You nailed polite excuses using が, から, and ので!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！",
+                    "kana": "いいですね！",
+                    "romaji": "iidesune！",
+                    "translation": "Nice!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Batch 13 complete — plain negative, obligation & reasons mastered!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-624"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-176-V1",
-            "KANJI-N5-179-V1",
-            "KANJI-N5-180-V1",
-            "KANJI-N5-182-V1",
-            "KANJI-N5-183-V1",
-            "KANJI-N5-188-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L5-03",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say: 'My head hurts since yesterday.'",
-          "conversational_dialogue": {
-            "scenario": "Clinic visit (1/3)",
-            "partner_name": "医者",
-            "partner_speech_surface": "きょうはどうしましたか？",
-            "partner_speech_kanji": "今日はどうしましたか？",
-            "partner_translation": "What brings you in today?",
-            "user_role_prompt": "Say: 'My head hurts since yesterday.'"
-          },
-          "target_sentence_ja": "昨日から頭が痛いです。",
-          "target_sentence_kana": "きのうからあたまがいたいです。",
-          "target_sentence_romaji": "kinou kara atama ga itai desu.",
-          "target_sentence_en": "My head has hurt since yesterday.",
-          "correct_answer": "昨日から頭が痛いです。",
-          "options": [
-            "昨日から足が遅いです。",
-            "昨日から頭を痛いです。",
-            "昨日から頭が痛いです。",
-            "昨日まで頭が痛いです。"
-          ],
-          "distractor_notes": {
-            "昨日から頭を痛いです。": "Use が.",
-            "昨日まで頭が痛いです。": "Use から for 'since'.",
-            "昨日から足が遅いです。": "Wrong meaning."
-          },
-          "grammar_explanation": "昨日から + 頭が痛いです.",
-          "default_diagnostic": "昨日から + 頭が痛いです.",
-          "hint": "昨日から + 頭が痛いです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-634",
-            "VOCAB-N5-635"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-186-V1",
-            "KANJI-N5-187-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L5-04",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Ask: 'Must I take it every day?'",
-          "conversational_dialogue": {
-            "scenario": "Clinic visit (2/3)",
-            "partner_name": "医者",
-            "partner_speech_surface": "かぜですね。このくすりをのんでください。",
-            "partner_speech_kanji": "風邪ですね。この薬を飲んでください。",
-            "partner_translation": "It is a cold. Please take this medicine.",
-            "user_role_prompt": "Ask: 'Must I take it every day?'"
-          },
-          "target_sentence_ja": "毎日飲まなければなりませんか？",
-          "target_sentence_kana": "まいにちのまなければなりませんか？",
-          "target_sentence_romaji": "mainichi nomanakereba narimasen ka?",
-          "target_sentence_en": "Must I take it every day?",
-          "correct_answer": "毎日飲まなければなりませんか？",
-          "options": [
-            "毎日飲まなければなりませんか？",
-            "毎日飲みなければなりませんか？",
-            "毎日飲んではいけませんか？",
-            "毎日飲まなくてもいいですか？"
-          ],
-          "distractor_notes": {
-            "毎日飲まなくてもいいですか？": "Asks if NOT needed.",
-            "毎日飲みなければなりませんか？": "む -> ま.",
-            "毎日飲んではいけませんか？": "Asks if forbidden."
-          },
-          "grammar_explanation": "飲まなければなりませんか？",
-          "default_diagnostic": "飲まなければなりませんか？",
-          "hint": "飲まなければなりませんか？",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L5-05",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Reply politely: 'Thank you. I won't go out today.'",
-          "conversational_dialogue": {
-            "scenario": "Clinic visit (3/3)",
-            "partner_name": "医者",
-            "partner_speech_surface": "はい、みっかかんのんでください。おだいじに。",
-            "partner_speech_kanji": "はい、三日間飲んでください。お大事に。",
-            "partner_translation": "Yes, for three days. Take care.",
-            "user_role_prompt": "Reply politely: 'Thank you. I won't go out today.'"
-          },
-          "target_sentence_ja": "ありがとうございます。今日は出かけません。",
-          "target_sentence_kana": "ありがとうございます。きょうはでかけません。",
-          "target_sentence_romaji": "arigatou gozaimasu. kyou wa dekakemasen.",
-          "target_sentence_en": "Thank you. I will not go out today.",
-          "correct_answer": "ありがとうございます。今日は出かけません。",
-          "options": [
-            "ありがとうございます。今日は出かけます。",
-            "ありがとうございます。今日は払いません。",
-            "ありがとうございます。今日は返しません。",
-            "ありがとうございます。今日は出かけません。"
-          ],
-          "distractor_notes": {
-            "ありがとうございます。今日は出かけます。": "Opposite.",
-            "ありがとうございます。今日は返しません。": "Wrong verb.",
-            "ありがとうございます。今日は払いません。": "Wrong verb."
-          },
-          "grammar_explanation": "Polite thanks + 出かけません.",
-          "default_diagnostic": "Polite thanks + 出かけません.",
-          "hint": "Polite thanks + 出かけません.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Tom invites you to dinner, and you explain politely with が.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L5-06",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Explain politely: 'Sorry, the train was delayed.'",
-          "conversational_dialogue": {
-            "scenario": "Late to a meeting (1/2)",
-            "partner_name": "上司",
-            "partner_speech_surface": "どうしておくれましたか？",
-            "partner_speech_kanji": "どうして遅れましたか？",
-            "partner_translation": "Why were you late?",
-            "user_role_prompt": "Explain politely: 'Sorry, the train was delayed.'"
-          },
-          "target_sentence_ja": "すみません、電車が遅れたので。",
-          "target_sentence_kana": "すみません、でんしゃがおそれたので。",
-          "target_sentence_romaji": "sumimasen, densha ga okureta node.",
-          "target_sentence_en": "Sorry, since the train was delayed.",
-          "correct_answer": "すみません、電車が遅れたので。",
-          "options": [
-            "すみません、電車が遅れなので。",
-            "すみません、電車が遅れたので。",
-            "すみません、電車が危ないので。",
-            "すみません、電車が遅れたが。"
-          ],
-          "distractor_notes": {
-            "すみません、電車が遅れたが。": "Contrast, not reason.",
-            "すみません、電車が遅れなので。": "Incorrect link.",
-            "すみません、電車が危ないので。": "Wrong reason."
-          },
-          "grammar_explanation": "遅れたので.",
-          "default_diagnostic": "遅れたので.",
-          "hint": "遅れたので.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-188-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L5-07",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Reply: 'Yes, I will not be late next time.'",
-          "conversational_dialogue": {
-            "scenario": "Late to a meeting (2/2)",
-            "partner_name": "上司",
-            "partner_speech_surface": "わかりました。つぎはきをつけてください。",
-            "partner_speech_kanji": "わかりました。次は気をつけてください。",
-            "partner_translation": "Understood. Please be careful next time.",
-            "user_role_prompt": "Reply: 'Yes, I will not be late next time.'"
-          },
-          "target_sentence_ja": "はい、次は遅れません。",
-          "target_sentence_kana": "はい、つぎはおそれません。",
-          "target_sentence_romaji": "hai, tsugi wa okuremasen.",
-          "target_sentence_en": "Yes, I will not be late next time.",
-          "correct_answer": "はい、次は遅れません。",
-          "options": [
-            "はい、次は遅れません。",
-            "はい、次は急ぎません。",
-            "はい、次は遅れます。",
-            "はい、次は忘れます。"
-          ],
-          "distractor_notes": {
-            "はい、次は遅れます。": "Opposite.",
-            "はい、次は忘れます。": "Wrong verb.",
-            "はい、次は急ぎません。": "Wrong verb."
-          },
-          "grammar_explanation": "遅れません.",
-          "default_diagnostic": "遅れません.",
-          "hint": "遅れません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-188-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L5-08",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Confirm: 'So I must return it tomorrow, right?'",
-          "conversational_dialogue": {
-            "scenario": "Library deadline (1/2)",
-            "partner_name": "係員",
-            "partner_speech_surface": "そのほんはあしたまでですよ。",
-            "partner_speech_kanji": "その本は明日までですよ。",
-            "partner_translation": "That book is due tomorrow.",
-            "user_role_prompt": "Confirm: 'So I must return it tomorrow, right?'"
-          },
-          "target_sentence_ja": "じゃあ、明日返さなければなりませんね。",
-          "target_sentence_kana": "じゃあ、あしたかえさなければなりませんね。",
-          "target_sentence_romaji": "jaa, ashita kaesanakereba narimasen ne.",
-          "target_sentence_en": "Then I must return it tomorrow, right?",
-          "correct_answer": "じゃあ、明日返さなければなりませんね。",
-          "options": [
-            "じゃあ、明日返してはいけませんね。",
-            "じゃあ、明日返さなくてもいいですね。",
-            "じゃあ、明日帰らなければなりませんね。",
-            "じゃあ、明日返さなければなりませんね。"
-          ],
-          "distractor_notes": {
-            "じゃあ、明日返さなくてもいいですね。": "Means no need.",
-            "じゃあ、明日帰らなければなりませんね。": "帰る means go home.",
-            "じゃあ、明日返してはいけませんね。": "Means must not."
-          },
-          "grammar_explanation": "返さなければなりません.",
-          "default_diagnostic": "返さなければなりません.",
-          "hint": "返さなければなりません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-176-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L5-09",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Respond: 'That's good. I don't have to pay.'",
-          "conversational_dialogue": {
-            "scenario": "Library deadline (2/2)",
-            "partner_name": "係員",
-            "partner_speech_surface": "はい。おかねはかかりませんよ。",
-            "partner_speech_kanji": "はい。お金はかかりませんよ。",
-            "partner_translation": "Yes. There is no fee.",
-            "user_role_prompt": "Respond: 'That's good. I don't have to pay.'"
-          },
-          "target_sentence_ja": "よかったです。払わなくてもいいんですね。",
-          "target_sentence_kana": "よかったです。はらわなくてもいいんですね。",
-          "target_sentence_romaji": "yokatta desu. harawanakutemo ii n desu ne.",
-          "target_sentence_en": "That's great. I do not have to pay.",
-          "correct_answer": "よかったです。払わなくてもいいんですね。",
-          "options": [
-            "よかったです。払わなくてもいいんですね。",
-            "よかったです。払ってはいけませんね。",
-            "よかったです。払あなくてもいいですね。",
-            "よかったです。払わなければなりませんね。"
-          ],
-          "distractor_notes": {
-            "よかったです。払わなければなりませんね。": "Opposite.",
-            "よかったです。払ってはいけませんね。": "Too strict.",
-            "よかったです。払あなくてもいいですね。": "う -> わ."
-          },
-          "grammar_explanation": "払わなくてもいいです.",
-          "default_diagnostic": "払わなくてもいいです.",
-          "hint": "払わなくてもいいです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-182-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L5-10",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Warn gently: 'Please do not lose your passport.'",
-          "conversational_dialogue": {
-            "scenario": "Airport reminder (1/2)",
-            "partner_name": "友達",
-            "partner_speech_surface": "くうこうでなににきをつけますか？",
-            "partner_speech_kanji": "空港で何に気をつけますか？",
-            "partner_translation": "What should I watch out for at the airport?",
-            "user_role_prompt": "Warn gently: 'Please do not lose your passport.'"
-          },
-          "target_sentence_ja": "パスポートをなくさないでください。",
-          "target_sentence_kana": "ぱすぽーとをなくさないでください。",
-          "target_sentence_romaji": "pasupooto wo nakusanaide kudasai.",
-          "target_sentence_en": "Please do not lose your passport.",
-          "correct_answer": "パスポートをなくさないでください。",
-          "options": [
-            "パスポートをなくしないでください。",
-            "パスポートを忘れます。",
-            "パスポートをなくしてください。",
-            "パスポートをなくさないでください。"
-          ],
-          "distractor_notes": {
-            "パスポートをなくしないでください。": "なくす is Godan.",
-            "パスポートを忘れます。": "Not a request.",
-            "パスポートをなくしてください。": "Opposite!"
-          },
-          "grammar_explanation": "なくさないでください.",
-          "default_diagnostic": "なくさないでください.",
-          "hint": "なくさないでください.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-614"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L5-11",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Add kindly: 'There is still time, so please don't hurry.'",
-          "conversational_dialogue": {
-            "scenario": "Airport reminder (2/2)",
-            "partner_name": "友達",
-            "partner_speech_surface": "だいじょうぶ、かばんにいれました。",
-            "partner_speech_kanji": "大丈夫、鞄に入れました。",
-            "partner_translation": "It's fine, I put it in my bag.",
-            "user_role_prompt": "Add kindly: 'There is still time, so please don't hurry.'"
-          },
-          "target_sentence_ja": "まだ時間があるので、急がないでください。",
-          "target_sentence_kana": "まだじかんがあるので、いそがないでください。",
-          "target_sentence_romaji": "mada jikan ga aru node, isoganaide kudasai.",
-          "target_sentence_en": "Since there is still time, please do not hurry.",
-          "correct_answer": "まだ時間があるので、急がないでください。",
-          "options": [
-            "まだ時間があるので、急ぎないでください。",
-            "まだ時間があるが、急がないでください。",
-            "まだ時間がないので、急がないでください。",
-            "まだ時間があるので、急がないでください。"
-          ],
-          "distractor_notes": {
-            "まだ時間があるが、急がないでください。": "Reason needs ので/から.",
-            "まだ時間がないので、急がないでください。": "Opposite meaning.",
-            "まだ時間があるので、急ぎないでください。": "ぐ -> が."
-          },
-          "grammar_explanation": "あるので + 急がないでください.",
-          "default_diagnostic": "あるので + 急がないでください.",
-          "hint": "あるので + 急がないでください.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L5-12",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Ask politely: 'May I take photos here?'",
-          "conversational_dialogue": {
-            "scenario": "Museum visit (1/2)",
-            "partner_name": "案内人",
-            "partner_speech_surface": "ようこそ。どうぞはいってください。",
-            "partner_speech_kanji": "ようこそ。どうぞ入ってください。",
-            "partner_translation": "Welcome. Please come in.",
-            "user_role_prompt": "Ask politely: 'May I take photos here?'"
-          },
-          "target_sentence_ja": "ここで写真を撮ってもいいですか？",
-          "target_sentence_kana": "ここでしゃしんをとってもいいですか？",
-          "target_sentence_romaji": "koko de shashin wo totte mo ii desu ka?",
-          "target_sentence_en": "May I take photos here?",
-          "correct_answer": "ここで写真を撮ってもいいですか？",
-          "options": [
-            "ここで写真を撮ってはいけません。",
-            "ここで写真を撮らなければなりません。",
-            "ここで写真を撮らないでください。",
-            "ここで写真を撮ってもいいですか？"
-          ],
-          "distractor_notes": {
-            "ここで写真を撮ってはいけません。": "Statement, not question.",
-            "ここで写真を撮らないでください。": "Negative request.",
-            "ここで写真を撮らなければなりません。": "Obligation."
-          },
-          "grammar_explanation": "〜てもいいですか？",
-          "default_diagnostic": "〜てもいいですか？",
-          "hint": "〜てもいいですか？",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L5-13",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Acknowledge politely: 'Understood. I will not touch them.'",
-          "conversational_dialogue": {
-            "scenario": "Museum visit (2/2)",
-            "partner_name": "案内人",
-            "partner_speech_surface": "しゃしんはだいじょうぶですが、えにさわらないでください。",
-            "partner_speech_kanji": "写真は大丈夫ですが、絵に触らないでください。",
-            "partner_translation": "Photos are fine, but please do not touch the paintings.",
-            "user_role_prompt": "Acknowledge politely: 'Understood. I will not touch them.'"
-          },
-          "target_sentence_ja": "わかりました。触りません。",
-          "target_sentence_kana": "わかりました。さわりません。",
-          "target_sentence_romaji": "wakarimashita. sawarimasen.",
-          "target_sentence_en": "Understood. I will not touch them.",
-          "correct_answer": "わかりました。触りません。",
-          "options": [
-            "わかりました。脱ぎません。",
-            "わかりました。触りません。",
-            "わかりました。言いません。",
-            "わかりました。触ります。"
-          ],
-          "distractor_notes": {
-            "わかりました。触ります。": "Opposite.",
-            "わかりました。脱ぎません。": "Wrong verb.",
-            "わかりました。言いません。": "Wrong verb."
-          },
-          "grammar_explanation": "Polite negative confirmation.",
-          "default_diagnostic": "Polite negative confirmation.",
-          "hint": "Polite negative confirmation.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-65-L5-14",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Ask: 'Do I have to take off my shoes here?'",
-          "conversational_dialogue": {
-            "scenario": "House rules",
-            "partner_name": "ホスト",
-            "partner_speech_surface": "へやはここです。",
-            "partner_speech_kanji": "部屋はここです。",
-            "partner_translation": "Your room is here.",
-            "user_role_prompt": "Ask: 'Do I have to take off my shoes here?'"
-          },
-          "target_sentence_ja": "ここで靴を脱がなければなりませんか？",
-          "target_sentence_kana": "ここでくつをぬがなければなりませんか？",
-          "target_sentence_romaji": "koko de kutsu wo nuganakereba narimasen ka?",
-          "target_sentence_en": "Must I take off my shoes here?",
-          "correct_answer": "ここで靴を脱がなければなりませんか？",
-          "options": [
-            "ここで靴を脱いではいけませんか？",
-            "ここで靴を脱がなくてもいいですか？",
-            "ここで靴を脱がなければなりませんか？",
-            "ここで靴を脱ぎなければなりませんか？"
-          ],
-          "distractor_notes": {
-            "ここで靴を脱ぎなければなりませんか？": "ぐ -> が.",
-            "ここで靴を脱がなくてもいいですか？": "Asks if NOT needed.",
-            "ここで靴を脱いではいけませんか？": "Asks if forbidden."
-          },
-          "grammar_explanation": "脱がなければなりませんか？",
-          "default_diagnostic": "脱がなければなりませんか？",
-          "hint": "脱がなければなりませんか？",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-615"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-181-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-65-L5-15",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say: 'Please do not tell anyone yet.'",
-          "conversational_dialogue": {
-            "scenario": "Secret plan",
-            "partner_name": "ケン",
-            "partner_speech_surface": "たんじょうびぱーてぃーのことをいいますか？",
-            "partner_speech_kanji": "誕生日パーティーのことを言いますか？",
-            "partner_translation": "Should I mention the birthday party?",
-            "user_role_prompt": "Say: 'Please do not tell anyone yet.'"
-          },
-          "target_sentence_ja": "まだ誰にも言わないでください。",
-          "target_sentence_kana": "まだだれにもいわないでください。",
-          "target_sentence_romaji": "mada dare ni mo iwanaide kudasai.",
-          "target_sentence_en": "Please do not tell anyone yet.",
-          "correct_answer": "まだ誰にも言わないでください。",
-          "options": [
-            "まだ誰にも言あないでください。",
-            "まだ誰にも言ってください。",
-            "まだ誰にも言わないでください。",
-            "まだ誰にも言いないでください。"
-          ],
-          "distractor_notes": {
-            "まだ誰にも言あないでください。": "う -> わ.",
-            "まだ誰にも言ってください。": "Opposite.",
-            "まだ誰にも言いないでください。": "Wrong stem."
-          },
-          "grammar_explanation": "誰にも言わないでください.",
-          "default_diagnostic": "誰にも言わないでください.",
-          "hint": "誰にも言わないでください.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-178-V1"
-          ]
+          }
         }
       ]
     }

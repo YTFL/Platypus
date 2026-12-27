@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.6.0] - 2026-12-27
+
+### Added
+- **Branching Text-Message Conversation Labs (Course `v2.0.0`)**:
+  - Added language-agnostic `ConversationChat`, `ChatTurn`, `ChatMessage`, and `ChatOption` models (`CourseNode` / `ScreenItem.conversationChat`, `screen_type: "CONVERSATION_CHAT"`) reusable across any future language pack.
+  - Built a messenger-style **Conversation Lab UI** (`ChatConversationScreen` + `ConversationLabSheet`): partner header with avatar/role and typing indicator, left/right chat bubbles with inline TTS & per-bubble **Translate** toggle, Romaji toggle, multiple correct replies with **real dialogue branching** and nuance labels, wrong-reply diagnostic feedback without locking progress, end-of-chat summary with first-try accuracy, **Next Conversation**, and **Try Another Branch** replay.
+  - Rebuilt all **15 Conversation Labs** (`N5-NODE-05`–`N5-NODE-75`) from scratch with **5 topical branching chats each** (**75 chats**, **377 interactive turns**, **152 distinct endings**).
+- **Strict Prior-Knowledge Boundary Validation**:
+  - Added graph & knowledge-boundary checks to `common.py` and `audit_course.py` verifying zero untaught kanji and zero untaught katakana inside every Conversation Lab (and moved `ああ、そうですか` aizuchi instruction out of Lab 01 into `N5-NODE-02`).
+
+### Changed
+- **Writing-First Studio Rebalance**:
+  - Rebalanced the 15-exercise character lesson in `WritingExerciseGenerator` from `12 recognition + 2 writing` to **`1 intro + 5 character recognition + 9 writing`** (**4× Guided Trace** + **5× Write from Memory**), keeping recognition drills strictly focused on recognizing that character while leaving stroke neatness ungraded.
+  - Updated `buildReviewDeck` to include 2 memory writes alongside ear and reading checks per character.
+- **No TTS on English Words & Latin Characters**:
+  - Added `NativeTtsService.shouldSpeakForLocale(text, locale)` so non-Latin courses (Japanese, Korean, Chinese, Hindi, Arabic, etc.) never speak English words, translations, romaji, sound clues, or single Latin letters via TTS, while Latin-script courses continue speaking normally.
+  - Hid speaker buttons on English/ASCII multiple-choice options in `LessonScreenRouter` and removed the `opt.length <= 4` TTS trigger in `WritingPracticeScreen`.
+
+### Fixed
+- Wrapped `completeLesson` Hive persistence writes in `Zone.root.run(...)` (`app_providers.dart`) to eliminate `FakeAsync`/Hive deadlocks in tests.
+- Added missing `romanizer.json` overrides (`駐車禁止`, `新幹線`, `週末`, `止めて`, `賑やか`, `賑や`, `撮`, `無理`) for clean ruby annotations (`487` total overrides).
+
+---
+
 ## [0.5.0] - 2026-12-27
 
 ### Added

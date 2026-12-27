@@ -20,18 +20,16 @@
   "latin_subtext_config": {
     "supports_romaji_ruby_overlay": true,
     "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
-    "default_enabled": true
+    "default_enabled": true,
+    "romanizer_file": "romanizer.json"
   },
   "prerequisites": [
-    "N5-NODE-41",
-    "N5-NODE-42",
-    "N5-NODE-43",
     "N5-NODE-44"
   ],
   "pacing": {
-    "pedagogical_focus": "Milestone Lab 9 synthesizing Nodes 41–44 (zero new vocabulary or kanji): the complete 4-cell い-adjective matrix, direct noun modification (no の/な), irregular いい (よくない/よかった/よくなかった), あまり + negative, and spatial/weather/price reviews.",
+    "pedagogical_focus": "5 branching chats synthesizing Nodes 01-44: full 4-cell い-adjective matrix, irregular いい, あまり+neg, and noun modification.",
     "estimated_completion_minutes": 20,
-    "base_xp_reward": 180,
+    "base_xp_reward": 200,
     "mastery_threshold_reps": 15,
     "review_intervals_hours": [
       4,
@@ -42,11 +40,11 @@
     ]
   },
   "grammar_summary": {
-    "rule_id": "N5-GR-45",
-    "name": "Lab 9 Synthesis: Reviews, Weather & Prices",
-    "syntax_pattern": "[〜い] / [〜くない] / [〜かった] / [〜くなかった]  (いい: よ-stem)",
-    "explanation": "This Milestone Lab prepares you for Gateway Exam 03 by integrating all four cells of the い-adjective matrix across real-world restaurant reviews, hotel comparisons, weather small talk, and exam/price recaps — with zero new words or kanji.",
-    "particle_mechanics": "Direct noun modification uses zero の/な (安いホテル). Use から for distance references (駅から近い), とても with affirmatives, and あまり strictly with negatives."
+    "rule_id": "GR-N5-45",
+    "name": "Conversation Lab: Reviews, Weather & Prices",
+    "syntax_pattern": "[〜い] です / [〜くない] です / [〜かった] です / [〜くなかった] です",
+    "explanation": "Zero new vocabulary or kanji. 5 branching chats strictly limited to Nodes 01-44.",
+    "particle_mechanics": "Tests irregular いい → よくない/よかった/よくなかった and mandatory あまり + negative pairing."
   },
   "core_vocabulary": [],
   "unlocked_kanji_variants": [],
@@ -62,3155 +60,1015 @@
     {
       "lesson_id": "LES-N5-45-L1",
       "lesson_number": 1,
-      "title": "Lab Review: 4-Cell Matrix & Antonyms",
-      "modality": "INTRO_RAW_SYNTAX",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Restaurant Review",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-45-L1-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Synthesis: Full 4-Cell い-Adjective Matrix",
-          "explanation": "Review every ending: 〜いです (present), 〜くないです (present neg), 〜かったです (past), 〜くなかったです (past neg). Irregular いい -> よくない / よかった / よくなかった.",
-          "grammar_explanation": "Review every ending: 〜いです (present), 〜くないです (present neg), 〜かったです (past), 〜くなかったです (past neg). Irregular いい -> よくない / よかった / よくなかった.",
-          "default_diagnostic": "Review every ending: 〜いです (present), 〜くないです (present neg), 〜かったです (past), 〜くなかったです (past neg). Irregular いい -> よくない / よかった / よくなかった.",
-          "target_sentence_ja": "そのホテルは安かったですが、あまり広くなかったです。",
-          "target_sentence_kana": "そのほてるはやすかったですが、あまりひろくなかったです。",
-          "target_sentence_romaji": "sono hoteru wa yasukatta desu ga, amari hirokunakatta desu.",
-          "target_sentence_en": "That hotel was cheap, but it wasn't very spacious.",
-          "hint": "Study the structure for 'That hotel was cheap, but it wasn't very spacious.' (sono hoteru wa yasukatta desu ga, amari hirokunakatta desu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-124-V1",
-            "KANJI-N5-130-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L1-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match key items for Conversation Lab: Reviews, Weather & Prices:",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "大きいです",
-              "romaji": "ookii desu",
-              "english": "is big"
-            },
-            {
-              "id": "p2",
-              "japanese": "よくないです",
-              "romaji": "yokunai desu",
-              "english": "is not good"
-            },
-            {
-              "id": "p3",
-              "japanese": "美味しかったです",
-              "romaji": "oishikatta desu",
-              "english": "was delicious"
-            },
-            {
-              "id": "p4",
-              "japanese": "遠くなかったです",
-              "romaji": "tookunakatta desu",
-              "english": "was not far"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Restaurant Review",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-45-01",
+            "topic": "Restaurant Review",
+            "scenario": "Maria asks how the new restaurant was last night.",
+            "partner_name": "Maria",
+            "partner_avatar": "M",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "新しいレストランはどうでしたか。",
+                    "kana": "あたらしいれすとらんはどうでしたか。",
+                    "romaji": "atarashiiresutoranhadoudeshitaka。",
+                    "translation": "How was the new restaurant?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say it was delicious and cheap (or not very expensive):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "美味しかったです。安かったです。",
+                    "kana": "おいしかったです。やすかったです。",
+                    "romaji": "oishikattadesu。yasukattadesu。",
+                    "translation": "It was delicious. It was cheap.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_good",
+                    "feedback": "Drops い and adds かったです for past い-adjectives!",
+                    "branch_label": "Past かった"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "あまり高くなかったです。",
+                    "kana": "あまりたかくなかったです。",
+                    "romaji": "amaritakakunakattadesu。",
+                    "translation": "It wasn't very expensive.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_neg",
+                    "feedback": "あまり pairs cleanly with past negative 〜くなかったです.",
+                    "branch_label": "あまり + neg"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "美味しいでした。",
+                    "kana": "おいしいでした。",
+                    "romaji": "oishiideshita。",
+                    "translation": "Invalid い-adj past form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never say 美味しいでした — conjugate to 美味しかったです!"
+                  }
+                ]
+              },
+              "t2_good": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかったですね！店は広かったですか。",
+                    "kana": "よかったですね！みせはひろかったですか。",
+                    "romaji": "yokattadesune！misehahirokattadesuka。",
+                    "translation": "Nice! Was the shop spacious?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "No — it wasn't spacious, it was small:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、広くなかったです。小さかったです。",
+                    "kana": "いいえ、ひろくなかったです。ちいさかったです。",
+                    "romaji": "iie、hirokunakattadesu。chiisakattadesu。",
+                    "translation": "No, it wasn't spacious. It was small.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Both past-negative and past-affirmative い-adj forms accurate.",
+                    "branch_label": "Full contrast"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、あまり広くなかったです。",
+                    "kana": "いいえ、あまりひろくなかったです。",
+                    "romaji": "iie、amarihirokunakattadesu。",
+                    "translation": "No, it wasn't very spacious.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural polite softening using あまり.",
+                    "branch_label": "Soft negative"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、広くないでした。",
+                    "kana": "いいえ、ひろくないでした。",
+                    "romaji": "iie、hirokunaideshita。",
+                    "translation": "Invalid form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 広くなかったです (drop い → くなかったです)."
+                  }
+                ]
+              },
+              "t2_neg": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "肉は美味しかったですか。",
+                    "kana": "にくはおいしかったですか。",
+                    "romaji": "nikuhaoishikattadesuka。",
+                    "translation": "Was the meat delicious?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Yes — it was very good (use irregular いい → よかったです!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、とてもよかったです。",
+                    "kana": "はい、とてもよかったです。",
+                    "romaji": "hai、totemoyokattadesu。",
+                    "translation": "Yes, it was very good.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "いい always conjugates from the よ- stem: よかったです!",
+                    "branch_label": "Irregular よかった"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、美味しかったです。",
+                    "kana": "はい、おいしかったです。",
+                    "romaji": "hai、oishikattadesu。",
+                    "translation": "Yes, it was delicious.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean past い-adjective.",
+                    "branch_label": "Direct"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、いかったです。",
+                    "kana": "はい、いかったです。",
+                    "romaji": "hai、ikattadesu。",
+                    "translation": "Wrong conjugation of いい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "いい is irregular — always say よかったです, never いかったです."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、いいですね！私も行きます。",
+                    "kana": "ああ、いいですね！わたしもいきます。",
+                    "romaji": "aa、iidesune！watashimoikimasu。",
+                    "translation": "Oh, nice! I'll go too."
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You nailed all 4 forms of い-adjectives + irregular いい!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Natural restaurant review!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-401"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-013-V2",
-            "KANJI-N5-132-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L1-03",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the past affirmative of いい:",
-          "target_sentence_ja": "旅行はとてもよかったです。",
-          "target_sentence_kana": "りょこうはとてもよかったです。",
-          "target_sentence_romaji": "ryokou wa totemo yokatta desu.",
-          "target_sentence_en": "The trip was very good.",
-          "correct_answer": "よかったです",
-          "options": [
-            "いかったです",
-            "よかったです",
-            "よくないです",
-            "いいでした"
-          ],
-          "distractor_notes": {
-            "いかったです": "Wrong stem.",
-            "いいでした": "Invalid.",
-            "よくないです": "Non-past neg."
-          },
-          "grammar_explanation": "いい -> よかったです.",
-          "default_diagnostic": "いい -> よかったです.",
-          "hint": "いい -> よかったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L1-04",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the past negative of いい:",
-          "target_sentence_ja": "天気はあまりよくなかったです。",
-          "target_sentence_kana": "てんきはあまりよくなかったです。",
-          "target_sentence_romaji": "tenki wa amari yokunakatta desu.",
-          "target_sentence_en": "The weather was not very good.",
-          "correct_answer": "よくなかったです",
-          "options": [
-            "いくなかったです",
-            "よくないです",
-            "よくなかったです",
-            "よかったです"
-          ],
-          "distractor_notes": {
-            "いくなかったです": "Wrong stem.",
-            "よかったです": "Affirmative.",
-            "よくないです": "Non-past."
-          },
-          "grammar_explanation": "いい -> よくなかったです.",
-          "default_diagnostic": "いい -> よくなかったです.",
-          "hint": "いい -> よくなかったです.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Maria asks how the new restaurant was last night.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L1-05",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the natural phrase for 'a cheap hotel':",
-          "target_sentence_ja": "安いホテルに泊まりました。",
-          "target_sentence_kana": "やすいほてるにとまりました。",
-          "target_sentence_romaji": "yasui hoteru ni tomarimashita.",
-          "target_sentence_en": "I stayed at a cheap hotel.",
-          "correct_answer": "安いホテル",
-          "options": [
-            "安いのホテル",
-            "安いなホテル",
-            "安いホテル",
-            "高いホテル"
-          ],
-          "distractor_notes": {
-            "安いのホテル": "No の.",
-            "安いなホテル": "No な.",
-            "高いホテル": "Expensive."
-          },
-          "grammar_explanation": "No の/な after い-adjectives.",
-          "default_diagnostic": "No の/な after い-adjectives.",
-          "hint": "No の/な after い-adjectives.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-406"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-124-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L1-06",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the negative of 忙しい:",
-          "target_sentence_ja": "今日は忙しくないです。",
-          "target_sentence_kana": "きょうはいそがしくないです。",
-          "target_sentence_romaji": "kyou wa isogashikunai desu.",
-          "target_sentence_en": "I am not busy today.",
-          "correct_answer": "忙しくないです",
-          "options": [
-            "忙しいです",
-            "忙しくなかった",
-            "忙しいではありません",
-            "忙しくないです"
-          ],
-          "distractor_notes": {
-            "忙しいではありません": "Wrong rule.",
-            "忙しくなかった": "Past.",
-            "忙しいです": "Affirmative."
-          },
-          "grammar_explanation": "Drop い + くないです.",
-          "default_diagnostic": "Drop い + くないです.",
-          "hint": "Drop い + くないです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-126-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L1-07",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the past of 美味しい:",
-          "target_sentence_ja": "昨日のラーメンは美味しかったです。",
-          "target_sentence_kana": "きのうのらーめんはおいしかったです。",
-          "target_sentence_romaji": "kinou no raamen wa oishikatta desu.",
-          "target_sentence_en": "Yesterday's ramen was delicious.",
-          "correct_answer": "美味しかったです",
-          "options": [
-            "美味しくなかった",
-            "美味しいです",
-            "美味しかったです",
-            "美味しいでした"
-          ],
-          "distractor_notes": {
-            "美味しいでした": "Invalid.",
-            "美味しくなかった": "Past neg.",
-            "美味しいです": "Non-past."
-          },
-          "grammar_explanation": "Drop い + かったです.",
-          "default_diagnostic": "Drop い + かったです.",
-          "hint": "Drop い + かったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L1-08",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the past negative of 広い:",
-          "target_sentence_ja": "部屋は広くなかったです。",
-          "target_sentence_kana": "へやはひろくなかったです。",
-          "target_sentence_romaji": "heya wa hirokunakatta desu.",
-          "target_sentence_en": "The room was not spacious.",
-          "correct_answer": "広くなかったです",
-          "options": [
-            "広かったです",
-            "広くないです",
-            "広いではありませんでした",
-            "広くなかったです"
-          ],
-          "distractor_notes": {
-            "広かったです": "Affirmative.",
-            "広くないです": "Non-past.",
-            "広いではありませんでした": "Invalid."
-          },
-          "grammar_explanation": "Drop い + くなかったです.",
-          "default_diagnostic": "Drop い + くなかったです.",
-          "hint": "Drop い + くなかったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-130-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L1-09",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the antonym of 広い:",
-          "target_sentence_ja": "この道は狭いです。",
-          "target_sentence_kana": "このみちはせまいです。",
-          "target_sentence_romaji": "kono michi wa semai desu.",
-          "target_sentence_en": "This road is narrow.",
-          "correct_answer": "狭い",
-          "options": [
-            "遠い",
-            "狭い",
-            "長い",
-            "短い"
-          ],
-          "distractor_notes": {
-            "長い": "Long.",
-            "遠い": "Far.",
-            "短い": "Short."
-          },
-          "grammar_explanation": "広い <-> 狭い.",
-          "default_diagnostic": "広い <-> 狭い.",
-          "hint": "広い <-> 狭い.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-432"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L1-10",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the antonym of 遠い:",
-          "target_sentence_ja": "駅はここから近いです。",
-          "target_sentence_kana": "えきはここからちかいです。",
-          "target_sentence_romaji": "eki wa koko kara chikai desu.",
-          "target_sentence_en": "The station is close from here.",
-          "correct_answer": "近い",
-          "options": [
-            "狭い",
-            "安い",
-            "長い",
-            "近い"
-          ],
-          "distractor_notes": {
-            "狭い": "Narrow.",
-            "長い": "Long.",
-            "安い": "Cheap."
-          },
-          "grammar_explanation": "遠い <-> 近い.",
-          "default_diagnostic": "遠い <-> 近い.",
-          "hint": "遠い <-> 近い.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-436"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-035-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L1-11",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the antonym of 長い:",
-          "target_sentence_ja": "会議は短かったです。",
-          "target_sentence_kana": "かいぎはみじかかったです。",
-          "target_sentence_romaji": "kaigi wa mijikakatta desu.",
-          "target_sentence_en": "The meeting was short.",
-          "correct_answer": "短い",
-          "options": [
-            "古い",
-            "短い",
-            "狭い",
-            "安い"
-          ],
-          "distractor_notes": {
-            "狭い": "Narrow.",
-            "安い": "Cheap.",
-            "古い": "Old."
-          },
-          "grammar_explanation": "長い <-> 短い.",
-          "default_diagnostic": "長い <-> 短い.",
-          "hint": "長い <-> 短い.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L1-12",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the antonym of 新しい:",
-          "target_sentence_ja": "これは古い辞書です。",
-          "target_sentence_kana": "これはふるいじしょです。",
-          "target_sentence_romaji": "kore wa furui jisho desu.",
-          "target_sentence_en": "This is an old dictionary.",
-          "correct_answer": "古い",
-          "options": [
-            "悪い",
-            "小さい",
-            "高い",
-            "古い"
-          ],
-          "distractor_notes": {
-            "高い": "Expensive.",
-            "小さい": "Small.",
-            "悪い": "Bad."
-          },
-          "grammar_explanation": "新しい <-> 古い.",
-          "default_diagnostic": "新しい <-> 古い.",
-          "hint": "新しい <-> 古い.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-404"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-122-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L1-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which adverb goes with negative predicates?",
-          "target_sentence_ja": "あまり高くなかったです。",
-          "target_sentence_kana": "あまりたかくなかったです。",
-          "target_sentence_romaji": "amari takakunakatta desu.",
-          "target_sentence_en": "It was not very expensive.",
-          "correct_answer": "あまり",
-          "options": [
-            "あまり",
-            "とても",
-            "全部",
-            "少し"
-          ],
-          "distractor_notes": {
-            "とても": "Affirmative only.",
-            "少し": "Less natural here.",
-            "全部": "All."
-          },
-          "grammar_explanation": "あまり + negative.",
-          "default_diagnostic": "あまり + negative.",
-          "hint": "あまり + negative.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-123-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L1-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "What does '優しい' mean?",
-          "target_sentence_ja": "先生は優しかったです。",
-          "target_sentence_kana": "せんせいはやさしかったです。",
-          "target_sentence_romaji": "sensei wa yasashikatta desu.",
-          "target_sentence_en": "The teacher was kind.",
-          "correct_answer": "kind / gentle",
-          "options": [
-            "busy",
-            "delicious",
-            "kind / gentle",
-            "difficult"
-          ],
-          "distractor_notes": {
-            "difficult": "難しい.",
-            "delicious": "美味しい.",
-            "busy": "忙しい."
-          },
-          "grammar_explanation": "優しい = kind / gentle.",
-          "default_diagnostic": "優しい = kind / gentle.",
-          "hint": "優しい = kind / gentle.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L1-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which kanji reading is 楽 in 楽しい?",
-          "target_sentence_ja": "毎日楽しいです。",
-          "target_sentence_kana": "まいにちたのしいです。",
-          "target_sentence_romaji": "mainichi tanoshii desu.",
-          "target_sentence_en": "Every day is fun.",
-          "correct_answer": "たのしい",
-          "options": [
-            "たのしい",
-            "らくしい",
-            "おんしい",
-            "がくしい"
-          ],
-          "distractor_notes": {
-            "がくしい": "がく is for 音楽.",
-            "らくしい": "Incorrect.",
-            "おんしい": "Incorrect."
-          },
-          "grammar_explanation": "楽 V2 = たの.しい.",
-          "default_diagnostic": "楽 V2 = たの.しい.",
-          "hint": "楽 V2 = たの.しい.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-414"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-108-V2"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-45-L2",
       "lesson_number": 2,
-      "title": "Lab Traps: いい, *〜いでした, *あまり+pos & *の/な",
-      "modality": "POLARITY_VARIATION",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Weather Small Talk",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-45-L2-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Lab 9 Error-Spotting Across All 4 Cells",
-          "explanation": "Eliminate every single Batch 09 error before Gateway Exam 03: *いくない/*いかった, *〜いでした, *〜いの/な + N, and *あまり + pos.",
-          "grammar_explanation": "Eliminate every single Batch 09 error before Gateway Exam 03: *いくない/*いかった, *〜いでした, *〜いの/な + N, and *あまり + pos.",
-          "default_diagnostic": "Eliminate every single Batch 09 error before Gateway Exam 03: *いくない/*いかった, *〜いでした, *〜いの/な + N, and *あまり + pos.",
-          "target_sentence_ja": "昨日は寒くなかったですが、雨でした。",
-          "target_sentence_kana": "きのうはさむくなかったですが、あめでした。",
-          "target_sentence_romaji": "kinou wa samukunakatta desu ga, ame deshita.",
-          "target_sentence_en": "Yesterday wasn't cold, but it was rainy.",
-          "hint": "Study the structure for 'Yesterday wasn't cold, but it was rainy.' (kinou wa samukunakatta desu ga, ame deshita.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-128-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L2-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match positive and negative forms (Conversation Lab: Reviews, Weather & Prices):",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "高かった",
-              "romaji": "takakatta",
-              "english": "was expensive"
-            },
-            {
-              "id": "p2",
-              "japanese": "高くなかった",
-              "romaji": "takakunakatta",
-              "english": "was not expensive"
-            },
-            {
-              "id": "p3",
-              "japanese": "雨でした",
-              "romaji": "ame deshita",
-              "english": "was rainy (noun)"
-            },
-            {
-              "id": "p4",
-              "japanese": "寒かったです",
-              "romaji": "samukatta desu",
-              "english": "was cold (い-adj)"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Weather Small Talk",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-45-02",
+            "topic": "Weather Small Talk",
+            "scenario": "Ken asks about today's weather and yesterday's weather.",
+            "partner_name": "Ken",
+            "partner_avatar": "K",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今日は暑いですか。",
+                    "kana": "きょうはあついですか。",
+                    "romaji": "kyouhaatsuidesuka。",
+                    "translation": "Is it hot today?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "No — today isn't hot; it's cold:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、暑くないです。寒いです。",
+                    "kana": "いいえ、あつくないです。さむいです。",
+                    "romaji": "iie、atsukunaidesu。samuidesu。",
+                    "translation": "No, it's not hot. It's cold.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_cold",
+                    "feedback": "Clean 〜くないです negation.",
+                    "branch_label": "Negative + adj"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、あまり暑くないです。",
+                    "kana": "いいえ、あまりあつくないです。",
+                    "romaji": "iie、amariatsukunaidesu。",
+                    "translation": "No, it's not very hot.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_yest",
+                    "feedback": "Natural pairing of あまり + negative.",
+                    "branch_label": "With あまり"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、暑かったではない。",
+                    "kana": "いいえ、あつかったではない。",
+                    "romaji": "iie、atsukattadehanai。",
+                    "translation": "Wrong form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Present negative of 暑い is 暑くないです."
+                  }
+                ]
+              },
+              "t2_cold": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "昨日の天気はよかったですか。",
+                    "kana": "きのうのてんきはよかったですか。",
+                    "romaji": "kinounotenkihayokattadesuka。",
+                    "translation": "Was yesterday's weather good?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "No — yesterday's weather wasn't good (irregular よくなかったです!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、よくなかったです。",
+                    "kana": "いいえ、よくなかったです。",
+                    "romaji": "iie、yokunakattadesu。",
+                    "translation": "No, it wasn't good.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Past negative of いい is always よくなかったです!",
+                    "branch_label": "Irregular よくなかった"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、悪かったです。",
+                    "kana": "いいえ、わるかったです。",
+                    "romaji": "iie、warukattadesu。",
+                    "translation": "No, it was bad.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural opposite adjective in past tense.",
+                    "branch_label": "Use 悪かった"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、いくなかったです。",
+                    "kana": "いいえ、いくなかったです。",
+                    "romaji": "iie、ikunakattadesu。",
+                    "translation": "Wrong stem for いい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Never use い- — always say よくなかったです."
+                  }
+                ]
+              },
+              "t2_yest": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "昨日は寒かったですか。",
+                    "kana": "きのうはさむかったですか。",
+                    "romaji": "kinouhasamukattadesuka。",
+                    "translation": "Was it cold yesterday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Yes, it was very cold:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、とても寒かったです。",
+                    "kana": "はい、とてもさむかったです。",
+                    "romaji": "hai、totemosamukattadesu。",
+                    "translation": "Yes, it was very cold.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "とても amplifies affirmative adjectives.",
+                    "branch_label": "Degree とても"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、寒かったです。",
+                    "kana": "はい、さむかったです。",
+                    "romaji": "hai、samukattadesu。",
+                    "translation": "Yes, it was cold.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean past い-adjective.",
+                    "branch_label": "Direct"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、あまり寒かったです。",
+                    "kana": "はい、あまりさむかったです。",
+                    "romaji": "hai、amarisamukattadesu。",
+                    "translation": "あまり needs negative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use とても (not あまり) with affirmative adjectives."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか！",
+                    "kana": "ああ、そうですか！",
+                    "romaji": "aa、soudesuka！",
+                    "translation": "Oh, I see!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Irregular いい (よくない / よかった / よくなかった) mastered!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Smooth weather chat!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-123-V1",
-            "KANJI-N5-128-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L2-03",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Spot the extra-の error:",
-          "target_sentence_ja": "この時計は安いの時計です。",
-          "target_sentence_kana": "このとけいはやすいのとけいです。",
-          "target_sentence_romaji": "kono tokei wa yasui no tokei desu.",
-          "target_sentence_en": "Extra の.",
-          "correct_answer": "Remove の",
-          "options": [
-            "Change 安い to 高い",
-            "Remove の",
-            "Change です to ます",
-            "Remove は"
-          ],
-          "distractor_notes": {
-            "Change 安い to 高い": "Not the error.",
-            "Remove は": "Topic needs は.",
-            "Change です to ます": "Adjectives take です."
-          },
-          "grammar_explanation": "Never add の after い-adjectives.",
-          "default_diagnostic": "Never add の after い-adjectives.",
-          "hint": "Never add の after い-adjectives.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Ken asks about today's weather and yesterday's weather.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-406"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-124-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L2-04",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Spot the past-copula error:",
-          "target_sentence_ja": "昨日のテストは難しいでした。",
-          "target_sentence_kana": "きのうのてすとはむずかしいでした。",
-          "target_sentence_romaji": "kinou no tesuto wa muzukashii deshita.",
-          "target_sentence_en": "Invalid past form.",
-          "correct_answer": "難しいでした -> 難しかったです",
-          "options": [
-            "テスト -> 試験",
-            "昨日 -> 明日",
-            "難しいでした -> 難しかったです",
-            "は -> を"
-          ],
-          "distractor_notes": {
-            "昨日 -> 明日": "Past cue is fine.",
-            "は -> を": "Topic uses は.",
-            "テスト -> 試験": "Synonym."
-          },
-          "grammar_explanation": "い-adj past uses かったです.",
-          "default_diagnostic": "い-adj past uses かったです.",
-          "hint": "い-adj past uses かったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-424"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-129-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L2-05",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Spot the irregular-いい error:",
-          "target_sentence_ja": "昨日の天気はいかったです。",
-          "target_sentence_kana": "きのうのてんきはいかったです。",
-          "target_sentence_romaji": "kinou no tenki wa ikatta desu.",
-          "target_sentence_en": "Wrong stem for いい.",
-          "correct_answer": "いかった -> よかった",
-          "options": [
-            "いかった -> よかった",
-            "は -> が",
-            "昨日 -> 今日",
-            "天気 -> 電気"
-          ],
-          "distractor_notes": {
-            "昨日 -> 今日": "Past is fine.",
-            "天気 -> 電気": "Weather is 天気.",
-            "は -> が": "Fine."
-          },
-          "grammar_explanation": "いい -> よかった.",
-          "default_diagnostic": "いい -> よかった.",
-          "hint": "いい -> よかった.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L2-06",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Spot the あまり polarity error:",
-          "target_sentence_ja": "このラーメンはあまり美味しいです。",
-          "target_sentence_kana": "このらーめんはあまりおいしいです。",
-          "target_sentence_romaji": "kono raamen wa amari oishii desu.",
-          "target_sentence_en": "あまり + affirmative.",
-          "correct_answer": "あまり美味しいです -> あまり美味しくないです",
-          "options": [
-            "です -> でした",
-            "は -> を",
-            "あまり美味しいです -> あまり美味しくないです",
-            "この -> これ"
-          ],
-          "distractor_notes": {
-            "この -> これ": "Determiner この is right.",
-            "は -> を": "Topic uses は.",
-            "です -> でした": "Still affirmative."
-          },
-          "grammar_explanation": "あまり must pair with negative.",
-          "default_diagnostic": "あまり must pair with negative.",
-          "hint": "あまり must pair with negative.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-423",
-            "VOCAB-N5-415"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L2-07",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Spot the extra-な error:",
-          "target_sentence_ja": "大きいな家に住んでいます。",
-          "target_sentence_kana": "おおきいないえにすんでいます。",
-          "target_sentence_romaji": "ookii na ie ni sunde imasu.",
-          "target_sentence_en": "Extra な.",
-          "correct_answer": "Remove な",
-          "options": [
-            "Change に to を",
-            "Remove な",
-            "Remove い",
-            "Add の"
-          ],
-          "distractor_notes": {
-            "Add の": "No の either.",
-            "Change に to を": "住む takes に.",
-            "Remove い": "Keep 大きい."
-          },
-          "grammar_explanation": "Never add な after い-adjectives.",
-          "default_diagnostic": "Never add な after い-adjectives.",
-          "hint": "Never add な after い-adjectives.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-401"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-013-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L2-08",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Spot the semantic error (古い + person):",
-          "target_sentence_ja": "田中さんは古いです。",
-          "target_sentence_kana": "たなかさんはふるいです。",
-          "target_sentence_romaji": "tanaka san wa furui desu.",
-          "target_sentence_en": "古い is for things only.",
-          "correct_answer": "古老/古い cannot describe people's age",
-          "options": [
-            "Use 安いです",
-            "古老/古い cannot describe people's age",
-            "Use 狭いです",
-            "Add の"
-          ],
-          "distractor_notes": {
-            "Add の": "Still wrong.",
-            "Use 狭いです": "Narrow.",
-            "Use 安いです": "Cheap."
-          },
-          "grammar_explanation": "古い is only for objects.",
-          "default_diagnostic": "古い is only for objects.",
-          "hint": "古い is only for objects.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-404"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-122-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L2-09",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Contrast noun past vs い-adj past:",
-          "target_sentence_ja": "昨日は雨でした。暑くなかったです。",
-          "target_sentence_kana": "きのうはあめでした。あつくなかったです。",
-          "target_sentence_romaji": "kinou wa ame deshita. atsukunakatta desu.",
-          "target_sentence_en": "Yesterday was rainy. It wasn't hot.",
-          "correct_answer": "雨でした / 暑くなかったです",
-          "options": [
-            "雨でした / 暑くないでした",
-            "雨かったです / 暑いでした",
-            "雨くなかった / 暑いでした",
-            "雨でした / 暑くなかったです"
-          ],
-          "distractor_notes": {
-            "雨くなかった / 暑いでした": "Both reversed.",
-            "雨でした / 暑くないでした": "Unnatural.",
-            "雨かったです / 暑いでした": "Both wrong."
-          },
-          "grammar_explanation": "Nouns -> でした; い-adj -> かったです/くなかったです.",
-          "default_diagnostic": "Nouns -> でした; い-adj -> かったです/くなかったです.",
-          "hint": "Nouns -> でした; い-adj -> かったです/くなかったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-127-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L2-10",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Negate 'Yesterday's exam was difficult.'",
-          "target_sentence_ja": "昨日の試験は難しくなかったです。",
-          "target_sentence_kana": "きのうのしけんはむずかしくなかったです。",
-          "target_sentence_romaji": "kinou no shiken wa muzukashikunakatta desu.",
-          "target_sentence_en": "Yesterday's exam was not difficult.",
-          "correct_answer": "難しくなかったです",
-          "options": [
-            "難しいではありませんでした",
-            "難しくないです",
-            "難しくなかったです",
-            "難しかったです"
-          ],
-          "distractor_notes": {
-            "難しかったです": "Affirmative.",
-            "難しくないです": "Non-past.",
-            "難しいではありませんでした": "Invalid."
-          },
-          "grammar_explanation": "Past negative = 〜くなかったです.",
-          "default_diagnostic": "Past negative = 〜くなかったです.",
-          "hint": "Past negative = 〜くなかったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-129-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L2-11",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Negate 'This store is cheap.'",
-          "target_sentence_ja": "この店は安くないです。",
-          "target_sentence_kana": "このみせはやすくないです。",
-          "target_sentence_romaji": "kono mise wa yasukunai desu.",
-          "target_sentence_en": "This store is not cheap.",
-          "correct_answer": "安くないです",
-          "options": [
-            "安いではありません",
-            "安くないです",
-            "安いです",
-            "安くなかった"
-          ],
-          "distractor_notes": {
-            "安くなかった": "Past.",
-            "安いではありません": "Invalid.",
-            "安いです": "Affirmative."
-          },
-          "grammar_explanation": "Non-past negative = 〜くないです.",
-          "default_diagnostic": "Non-past negative = 〜くないです.",
-          "hint": "Non-past negative = 〜くないです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-124-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L2-12",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the wrong kanji reading:",
-          "target_sentence_ja": "近くて広い公園です。",
-          "target_sentence_kana": "ちかくてひろいこうえんです。",
-          "target_sentence_romaji": "chikakute hiroi kouen desu.",
-          "target_sentence_en": "A nearby, spacious park.",
-          "correct_answer": "とおい (for 近い)",
-          "options": [
-            "ながい (for 長い)",
-            "とおい (for 近い)",
-            "ひろい (for 広い)",
-            "ちかい (for 近い)"
-          ],
-          "distractor_notes": {
-            "ちかい (for 近い)": "Correct.",
-            "ひろい (for 広い)": "Correct.",
-            "ながい (for 長い)": "Correct."
-          },
-          "grammar_explanation": "近い = ちかい; 遠い = とおい.",
-          "default_diagnostic": "近い = ちかい; 遠い = とおい.",
-          "hint": "近い = ちかい; 遠い = とおい.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-431"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-130-V1",
-            "KANJI-N5-035-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L2-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the wrong irregular form:",
-          "target_sentence_ja": "昨日はよくなかったです。",
-          "target_sentence_kana": "きのうはよくなかったです。",
-          "target_sentence_romaji": "kinou wa yokunakatta desu.",
-          "target_sentence_en": "Yesterday was not good.",
-          "correct_answer": "いくなかった",
-          "options": [
-            "いくなかった",
-            "よくない",
-            "よくなかった",
-            "よかった"
-          ],
-          "distractor_notes": {
-            "よくない": "Correct.",
-            "よかった": "Correct.",
-            "よくなかった": "Correct."
-          },
-          "grammar_explanation": "All inflected forms of いい use よ-.",
-          "default_diagnostic": "All inflected forms of いい use よ-.",
-          "hint": "All inflected forms of いい use よ-.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L2-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which sentence is tense-MISMATCHED?",
-          "target_sentence_ja": "昨日とても寒いです。",
-          "target_sentence_kana": "きのうとてもさむいです。",
-          "target_sentence_romaji": "kinou totemo samui desu.",
-          "target_sentence_en": "Past time + non-past adjective.",
-          "correct_answer": "昨日とても寒いです。",
-          "options": [
-            "今日とても寒いです。",
-            "昨日とても寒かったです。",
-            "去年とても寒かったです。",
-            "昨日とても寒いです。"
-          ],
-          "distractor_notes": {
-            "昨日とても寒かったです。": "Correct.",
-            "今日とても寒いです。": "Correct.",
-            "去年とても寒かったです。": "Correct."
-          },
-          "grammar_explanation": "昨日 requires 〜かったです/〜くなかったです.",
-          "default_diagnostic": "昨日 requires 〜かったです/〜くなかったです.",
-          "hint": "昨日 requires 〜かったです/〜くなかったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-422"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-128-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L2-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Pick the right particle for distance:",
-          "target_sentence_ja": "空港はホテルから遠いです。",
-          "target_sentence_kana": "くうこうはほてるからとおいです。",
-          "target_sentence_romaji": "kuukou wa hoteru kara tooi desu.",
-          "target_sentence_en": "The airport is far from the hotel.",
-          "correct_answer": "から",
-          "options": [
-            "で",
-            "から",
-            "を",
-            "に"
-          ],
-          "distractor_notes": {
-            "を": "Incorrect.",
-            "で": "Incorrect.",
-            "に": "Use から with 遠い/近い."
-          },
-          "grammar_explanation": "[Ref] から 遠い/近い.",
-          "default_diagnostic": "[Ref] から 遠い/近い.",
-          "hint": "[Ref] から 遠い/近い.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-435"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-132-V1"
-          ]
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-45-L3",
       "lesson_number": 3,
-      "title": "Lab Assembly: Multi-Adjective Reviews",
-      "modality": "SYNTACTIC_ASSEMBLY",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Comparing Hotels",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-45-L3-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Lab Assembly: Rich Multi-Adjective Reviews",
-          "explanation": "Assemble natural reviews comparing price, size, taste, distance, and past weather cleanly.",
-          "grammar_explanation": "Assemble natural reviews comparing price, size, taste, distance, and past weather cleanly.",
-          "default_diagnostic": "Assemble natural reviews comparing price, size, taste, distance, and past weather cleanly.",
-          "target_sentence_ja": "新しい部屋は狭いですが、駅から近いです。",
-          "target_sentence_kana": "あたらしいへやはせまいですが、えきからちかいです。",
-          "target_sentence_romaji": "atarashii heya wa semai desu ga, eki kara chikai desu.",
-          "target_sentence_en": "The new room is narrow, but it is close to the station.",
-          "hint": "Study the structure for 'The new room is narrow, but it is close to the station.' (atarashii heya wa semai desu ga, eki kara chikai desu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-403",
-            "VOCAB-N5-432",
-            "VOCAB-N5-436"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-121-V1",
-            "KANJI-N5-035-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L3-02",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'The hotel was cheap, but not very spacious.'",
-          "target_sentence_ja": "ホテルは安かったですが、あまり広くなかったです。",
-          "target_sentence_kana": "ほてるはやすかったですが、あまりひろくなかったです。",
-          "target_sentence_romaji": "hoteru wa yasukatta desu ga, amari hirokunakatta desu.",
-          "target_sentence_en": "The hotel was cheap, but not very spacious.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "ホテル"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "安かった"
-            },
-            {
-              "id": "t4",
-              "text": "です"
-            },
-            {
-              "id": "t5",
-              "text": "が"
-            },
-            {
-              "id": "t6",
-              "text": "あまり"
-            },
-            {
-              "id": "t7",
-              "text": "広くなかった"
-            },
-            {
-              "id": "t8",
-              "text": "です"
-            },
-            {
-              "id": "t9",
-              "text": "安い"
-            },
-            {
-              "id": "t10",
-              "text": "広かった"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Comparing Hotels",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-45-03",
+            "topic": "Comparing Hotels",
+            "scenario": "Lisa asks about the hotel near the station vs the old hotel.",
+            "partner_name": "Lisa",
+            "partner_avatar": "L",
+            "partner_role": "Travel buddy",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "駅の近くのホテルはどうですか。",
+                    "kana": "えきのちかくのほてるはどうですか。",
+                    "romaji": "ekinochikakunohoteruhadoudesuka。",
+                    "translation": "How is the hotel near the station?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Describe it as new and close (or old and far):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "新しいホテルです。近いです。",
+                    "kana": "あたらしいほてるです。ちかいです。",
+                    "romaji": "atarashiihoterudesu。chikaidesu。",
+                    "translation": "It's a new hotel. It's close.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_new",
+                    "feedback": "い-adjectives modify nouns directly (no の!).",
+                    "branch_label": "Prenominal adj"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "古いですが、安いです。",
+                    "kana": "ふるいですが、やすいです。",
+                    "romaji": "furuidesuga、yasuidesu。",
+                    "translation": "It's old, but cheap.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_old",
+                    "feedback": "Natural direct description.",
+                    "branch_label": "Old & cheap"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "新しいのホテルです。",
+                    "kana": "あたらしいのほてるです。",
+                    "romaji": "atarashiinohoterudesu。",
+                    "translation": "Adds の after い-adj.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Drop の! い-adjectives attach directly before nouns: 新しいホテル."
+                  }
+                ]
+              },
+              "t2_new": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "部屋は広いですか。",
+                    "kana": "へやはひろいですか。",
+                    "romaji": "heyahahiroidesuka。",
+                    "translation": "Is the room spacious?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Yes, it's spacious and very good:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、広いです。とてもいいです。",
+                    "kana": "はい、ひろいです。とてもいいです。",
+                    "romaji": "hai、hiroidesu。totemoiidesu。",
+                    "translation": "Yes, it's spacious. Very good.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean pairing of い-adjectives.",
+                    "branch_label": "Affirmative"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、狭いですが、新しいです。",
+                    "kana": "いいえ、せまいですが、あたらしいです。",
+                    "romaji": "iie、semaidesuga、atarashiidesu。",
+                    "translation": "No, it's small, but it's new.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural contrast.",
+                    "branch_label": "Honest review"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、広くないです。",
+                    "kana": "はい、ひろくないです。",
+                    "romaji": "hai、hirokunaidesu。",
+                    "translation": "Contradicts はい.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Match はい with affirmative 広いです."
+                  }
+                ]
+              },
+              "t2_old": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "駅は遠かったですか。",
+                    "kana": "えきはとおかったですか。",
+                    "romaji": "ekihatookattadesuka。",
+                    "translation": "Was the station far?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "No — it wasn't far; it was close:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、遠くなかったです。近かったです。",
+                    "kana": "いいえ、とおくなかったです。ちかかったです。",
+                    "romaji": "iie、tookunakattadesu。chikakattadesu。",
+                    "translation": "No, it wasn't far. It was close.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean past-negative + past pair.",
+                    "branch_label": "Full contrast"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、近かったです。",
+                    "kana": "いいえ、ちかかったです。",
+                    "romaji": "iie、chikakattadesu。",
+                    "translation": "No, it was close.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Short, accurate past adjective.",
+                    "branch_label": "Concise"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、遠くないでした。",
+                    "kana": "いいえ、とおくないでした。",
+                    "romaji": "iie、tookunaideshita。",
+                    "translation": "Invalid form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use 遠くなかったです."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、いいですね！",
+                    "kana": "ああ、いいですね！",
+                    "romaji": "aa、iidesune！",
+                    "translation": "Oh, nice!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You used prenominal い-adjectives cleanly without の!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Clear hotel comparison!"
+              }
             }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8"
-            ]
-          ],
-          "acceptable_answers": [
-            "ホテルは安かったですがあまり広くなかったです",
-            "ホテル は 安かった です が あまり 広くなかった です",
-            "ホテルは安かったですがあまり広くなかったです。",
-            "ホテル は 安かった です が あまり 広くなかった です。"
-          ],
-          "grammar_explanation": "Keep both past!",
-          "default_diagnostic": "Keep both past!",
-          "hint": "Keep both past!",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-124-V1",
-            "KANJI-N5-130-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L3-03",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Yesterday's ramen was very delicious.'",
-          "target_sentence_ja": "昨日のラーメンはとても美味しかったです。",
-          "target_sentence_kana": "きのうのらーめんはとてもおいしかったです。",
-          "target_sentence_romaji": "kinou no raamen wa totemo oishikatta desu.",
-          "target_sentence_en": "Yesterday's ramen was very delicious.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "昨日"
-            },
-            {
-              "id": "t2",
-              "text": "の"
-            },
-            {
-              "id": "t3",
-              "text": "ラーメン"
-            },
-            {
-              "id": "t4",
-              "text": "は"
-            },
-            {
-              "id": "t5",
-              "text": "とても"
-            },
-            {
-              "id": "t6",
-              "text": "美味しかった"
-            },
-            {
-              "id": "t7",
-              "text": "です"
-            },
-            {
-              "id": "t8",
-              "text": "美味しい"
-            },
-            {
-              "id": "t9",
-              "text": "あまり"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "昨日のラーメンはとても美味しかったです",
-            "昨日 の ラーメン は とても 美味しかった です",
-            "昨日のラーメンはとても美味しかったです。",
-            "昨日 の ラーメン は とても 美味しかった です。"
-          ],
-          "grammar_explanation": "とても + 美味しかったです.",
-          "default_diagnostic": "とても + 美味しかったです.",
-          "hint": "とても + 美味しかったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L3-04",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Yesterday's weather was not very good.'",
-          "target_sentence_ja": "昨日の天気はあまりよくなかったです。",
-          "target_sentence_kana": "きのうのてんきはあまりよくなかったです。",
-          "target_sentence_romaji": "kinou no tenki wa amari yokunakatta desu.",
-          "target_sentence_en": "Yesterday's weather was not very good.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "昨日"
-            },
-            {
-              "id": "t2",
-              "text": "の"
-            },
-            {
-              "id": "t3",
-              "text": "天気"
-            },
-            {
-              "id": "t4",
-              "text": "は"
-            },
-            {
-              "id": "t5",
-              "text": "あまり"
-            },
-            {
-              "id": "t6",
-              "text": "よくなかった"
-            },
-            {
-              "id": "t7",
-              "text": "です"
-            },
-            {
-              "id": "t8",
-              "text": "よかった"
-            },
-            {
-              "id": "t9",
-              "text": "電気"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "昨日の天気はあまりよくなかったです",
-            "昨日 の 天気 は あまり よくなかった です",
-            "昨日の天気はあまりよくなかったです。",
-            "昨日 の 天気 は あまり よくなかった です。"
-          ],
-          "grammar_explanation": "あまり + よくなかった.",
-          "default_diagnostic": "あまり + よくなかった.",
-          "hint": "あまり + よくなかった.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Lisa asks about the hotel near the station vs the old hotel.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L3-05",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'The station was not far from the hotel.'",
-          "target_sentence_ja": "駅はホテルから遠くなかったです。",
-          "target_sentence_kana": "えきはほてるからとおくなかったです。",
-          "target_sentence_romaji": "eki wa hoteru kara tookunakatta desu.",
-          "target_sentence_en": "The station was not far from the hotel.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "駅"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "ホテル"
-            },
-            {
-              "id": "t4",
-              "text": "から"
-            },
-            {
-              "id": "t5",
-              "text": "遠くなかった"
-            },
-            {
-              "id": "t6",
-              "text": "です"
-            },
-            {
-              "id": "t7",
-              "text": "遠かった"
-            },
-            {
-              "id": "t8",
-              "text": "に"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "駅はホテルから遠くなかったです",
-            "駅 は ホテル から 遠くなかった です",
-            "駅はホテルから遠くなかったです。",
-            "駅 は ホテル から 遠くなかった です。"
-          ],
-          "grammar_explanation": "から + 遠くなかった.",
-          "default_diagnostic": "から + 遠くなかった.",
-          "hint": "から + 遠くなかった.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-132-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L3-06",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'I bought a new bag yesterday.'",
-          "target_sentence_ja": "昨日新しい鞄を買いました。",
-          "target_sentence_kana": "きのうあたらしいかばんをかいました。",
-          "target_sentence_romaji": "kinou atarashii kaban wo kaimashita.",
-          "target_sentence_en": "I bought a new bag yesterday.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "昨日"
-            },
-            {
-              "id": "t2",
-              "text": "新しい"
-            },
-            {
-              "id": "t3",
-              "text": "鞄"
-            },
-            {
-              "id": "t4",
-              "text": "を"
-            },
-            {
-              "id": "t5",
-              "text": "買いました"
-            },
-            {
-              "id": "t6",
-              "text": "の"
-            },
-            {
-              "id": "t7",
-              "text": "な"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "昨日新しい鞄を買いました",
-            "昨日 新しい 鞄 を 買いました",
-            "昨日新しい鞄を買いました。",
-            "昨日 新しい 鞄 を 買いました。"
-          ],
-          "grammar_explanation": "No の or な.",
-          "default_diagnostic": "No の or な.",
-          "hint": "No の or な.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-403"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-121-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L3-07",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'The exam was not very difficult.'",
-          "target_sentence_ja": "試験はあまり難しくなかったです。",
-          "target_sentence_kana": "しけんはあまりむずかしくなかったです。",
-          "target_sentence_romaji": "shiken wa amari muzukashikunakatta desu.",
-          "target_sentence_en": "The exam was not very difficult.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "試験"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "あまり"
-            },
-            {
-              "id": "t4",
-              "text": "難しくなかった"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            },
-            {
-              "id": "t6",
-              "text": "難しかった"
-            },
-            {
-              "id": "t7",
-              "text": "とても"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "試験はあまり難しくなかったです",
-            "試験 は あまり 難しくなかった です",
-            "試験はあまり難しくなかったです。",
-            "試験 は あまり 難しくなかった です。"
-          ],
-          "grammar_explanation": "あまり + 難しくなかった.",
-          "default_diagnostic": "あまり + 難しくなかった.",
-          "hint": "あまり + 難しくなかった.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-129-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L3-08",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Last winter was not cold.'",
-          "target_sentence_ja": "去年の冬は寒くなかったです。",
-          "target_sentence_kana": "きょねんのふゆはさむくなかったです。",
-          "target_sentence_romaji": "kyonen no fuyu wa samukunakatta desu.",
-          "target_sentence_en": "Last winter was not cold.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "去年"
-            },
-            {
-              "id": "t2",
-              "text": "の"
-            },
-            {
-              "id": "t3",
-              "text": "冬"
-            },
-            {
-              "id": "t4",
-              "text": "は"
-            },
-            {
-              "id": "t5",
-              "text": "寒くなかった"
-            },
-            {
-              "id": "t6",
-              "text": "です"
-            },
-            {
-              "id": "t7",
-              "text": "寒かった"
-            },
-            {
-              "id": "t8",
-              "text": "夏"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "去年の冬は寒くなかったです",
-            "去年 の 冬 は 寒くなかった です",
-            "去年の冬は寒くなかったです。",
-            "去年 の 冬 は 寒くなかった です。"
-          ],
-          "grammar_explanation": "去年の冬 + は + 寒くなかった.",
-          "default_diagnostic": "去年の冬 + は + 寒くなかった.",
-          "hint": "去年の冬 + は + 寒くなかった.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-128-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L3-09",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'This watch is very good, but a little expensive.'",
-          "target_sentence_ja": "この時計はとてもいいですが、少し高いです。",
-          "target_sentence_kana": "このとけいはとてもいいですが、すこしたかいです。",
-          "target_sentence_romaji": "kono tokei wa totemo ii desu ga, sukoshi takai desu.",
-          "target_sentence_en": "This watch is very good, but a little expensive.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "この"
-            },
-            {
-              "id": "t2",
-              "text": "時計"
-            },
-            {
-              "id": "t3",
-              "text": "は"
-            },
-            {
-              "id": "t4",
-              "text": "とても"
-            },
-            {
-              "id": "t5",
-              "text": "いい"
-            },
-            {
-              "id": "t6",
-              "text": "です"
-            },
-            {
-              "id": "t7",
-              "text": "が"
-            },
-            {
-              "id": "t8",
-              "text": "少し"
-            },
-            {
-              "id": "t9",
-              "text": "高い"
-            },
-            {
-              "id": "t10",
-              "text": "です"
-            },
-            {
-              "id": "t11",
-              "text": "あまり"
-            },
-            {
-              "id": "t12",
-              "text": "安い"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9",
-              "t10"
-            ]
-          ],
-          "acceptable_answers": [
-            "この時計はとてもいいですが少し高いです",
-            "この 時計 は とても いい です が 少し 高い です",
-            "この時計はとてもいいですが少し高いです。",
-            "この 時計 は とても いい です が 少し 高い です。"
-          ],
-          "grammar_explanation": "Contrast with 〜ですが.",
-          "default_diagnostic": "Contrast with 〜ですが.",
-          "hint": "Contrast with 〜ですが.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-405",
-            "VOCAB-N5-411"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-123-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L3-10",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'The meeting was not long.'",
-          "target_sentence_ja": "会議は長くなかったです。",
-          "target_sentence_kana": "かいぎはながくなかったです。",
-          "target_sentence_romaji": "kaigi wa nagakunakatta desu.",
-          "target_sentence_en": "The meeting was not long.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "会議"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "長くなかった"
-            },
-            {
-              "id": "t4",
-              "text": "です"
-            },
-            {
-              "id": "t5",
-              "text": "長かった"
-            },
-            {
-              "id": "t6",
-              "text": "短かった"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4"
-            ]
-          ],
-          "acceptable_answers": [
-            "会議は長くなかったです",
-            "会議 は 長くなかった です",
-            "会議は長くなかったです。",
-            "会議 は 長くなかった です。"
-          ],
-          "grammar_explanation": "長くなかった.",
-          "default_diagnostic": "長くなかった.",
-          "hint": "長くなかった.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-131-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L3-11",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'The teacher was very kind.'",
-          "target_sentence_ja": "先生はとても優しかったです。",
-          "target_sentence_kana": "せんせいはとてもやさしかったです。",
-          "target_sentence_romaji": "sensei wa totemo yasashikatta desu.",
-          "target_sentence_en": "The teacher was very kind.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "先生"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "とても"
-            },
-            {
-              "id": "t4",
-              "text": "優しかった"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            },
-            {
-              "id": "t6",
-              "text": "優しい"
-            },
-            {
-              "id": "t7",
-              "text": "でした"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "先生はとても優しかったです",
-            "先生 は とても 優しかった です",
-            "先生はとても優しかったです。",
-            "先生 は とても 優しかった です。"
-          ],
-          "grammar_explanation": "優しかった + です.",
-          "default_diagnostic": "優しかった + です.",
-          "hint": "優しかった + です.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L3-12",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'I am not very busy today.'",
-          "target_sentence_ja": "今日はあまり忙しくないです。",
-          "target_sentence_kana": "きょうはあまりいそがしくないです。",
-          "target_sentence_romaji": "kyou wa amari isogashikunai desu.",
-          "target_sentence_en": "I am not very busy today.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "今日"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "あまり"
-            },
-            {
-              "id": "t4",
-              "text": "忙しくない"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            },
-            {
-              "id": "t6",
-              "text": "忙しい"
-            },
-            {
-              "id": "t7",
-              "text": "とても"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "今日はあまり忙しくないです",
-            "今日 は あまり 忙しくない です",
-            "今日はあまり忙しくないです。",
-            "今日 は あまり 忙しくない です。"
-          ],
-          "grammar_explanation": "あまり + 忙しくない.",
-          "default_diagnostic": "あまり + 忙しくない.",
-          "hint": "あまり + 忙しくない.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-126-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L3-13",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'The weekend trip was very fun.'",
-          "target_sentence_ja": "週末の旅行はとても楽しかったです。",
-          "target_sentence_kana": "しゅうまつのりょこうはとてもたのしかったです。",
-          "target_sentence_romaji": "shuumatsu no ryokou wa totemo tanoshikatta desu.",
-          "target_sentence_en": "The weekend trip was very fun.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "週末"
-            },
-            {
-              "id": "t2",
-              "text": "の"
-            },
-            {
-              "id": "t3",
-              "text": "旅行"
-            },
-            {
-              "id": "t4",
-              "text": "は"
-            },
-            {
-              "id": "t5",
-              "text": "とても"
-            },
-            {
-              "id": "t6",
-              "text": "楽しかった"
-            },
-            {
-              "id": "t7",
-              "text": "です"
-            },
-            {
-              "id": "t8",
-              "text": "楽しい"
-            },
-            {
-              "id": "t9",
-              "text": "あまり"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "週末の旅行はとても楽しかったです",
-            "週末 の 旅行 は とても 楽しかった です",
-            "週末の旅行はとても楽しかったです。",
-            "週末 の 旅行 は とても 楽しかった です。"
-          ],
-          "grammar_explanation": "楽しかった + です.",
-          "default_diagnostic": "楽しかった + です.",
-          "hint": "楽しかった + です.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-108-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L3-14",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'My new house is close to the park.'",
-          "target_sentence_ja": "新しい家は公園から近いです。",
-          "target_sentence_kana": "あたらしいいえはこうえんからちかいです。",
-          "target_sentence_romaji": "atarashii ie wa kouen kara chikai desu.",
-          "target_sentence_en": "My new house is close to the park.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "新しい"
-            },
-            {
-              "id": "t2",
-              "text": "家"
-            },
-            {
-              "id": "t3",
-              "text": "は"
-            },
-            {
-              "id": "t4",
-              "text": "公園"
-            },
-            {
-              "id": "t5",
-              "text": "から"
-            },
-            {
-              "id": "t6",
-              "text": "近い"
-            },
-            {
-              "id": "t7",
-              "text": "です"
-            },
-            {
-              "id": "t8",
-              "text": "の"
-            },
-            {
-              "id": "t9",
-              "text": "遠い"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "新しい家は公園から近いです",
-            "新しい 家 は 公園 から 近い です",
-            "新しい家は公園から近いです。",
-            "新しい 家 は 公園 から 近い です。"
-          ],
-          "grammar_explanation": "新しい + 家; 公園から近い.",
-          "default_diagnostic": "新しい + 家; 公園から近い.",
-          "hint": "新しい + 家; 公園から近い.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-403",
-            "VOCAB-N5-436",
-            "VOCAB-N5-411"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-121-V1",
-            "KANJI-N5-035-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L3-15",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'The cake was not very delicious.'",
-          "target_sentence_ja": "ケーキはあまり美味しくなかったです。",
-          "target_sentence_kana": "けーきはあまりおいしくなかったです。",
-          "target_sentence_romaji": "keeki wa amari oishikunakatta desu.",
-          "target_sentence_en": "The cake was not very delicious.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "ケーキ"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "あまり"
-            },
-            {
-              "id": "t4",
-              "text": "美味しくなかった"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            },
-            {
-              "id": "t6",
-              "text": "美味しかった"
-            },
-            {
-              "id": "t7",
-              "text": "とても"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "ケーキはあまり美味しくなかったです",
-            "ケーキ は あまり 美味しくなかった です",
-            "ケーキはあまり美味しくなかったです。",
-            "ケーキ は あまり 美味しくなかった です。"
-          ],
-          "grammar_explanation": "あまり + 美味しくなかった.",
-          "default_diagnostic": "あまり + 美味しくなかった.",
-          "hint": "あまり + 美味しくなかった.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415"
-          ],
-          "kanji_variant_refs": []
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-45-L4",
       "lesson_number": 4,
-      "title": "Lab Cloze: Full Matrix Discrimination",
-      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "How Was the Class?",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-45-L4-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Lab Cloze: 4-Cell Matrix & Contrast",
-          "explanation": "Select the exact cell of the い-adjective matrix, adverb (とても / あまり), or particle (から / の / が).",
-          "grammar_explanation": "Select the exact cell of the い-adjective matrix, adverb (とても / あまり), or particle (から / の / が).",
-          "default_diagnostic": "Select the exact cell of the い-adjective matrix, adverb (とても / あまり), or particle (から / の / が).",
-          "target_sentence_ja": "昨日のホテルは[___]ですが、駅から近かったです。",
-          "target_sentence_kana": "きのうのほてるは[___]ですが、えきからちかかったです。",
-          "target_sentence_romaji": "kinou no hoteru wa semakatta desu ga, eki kara chikakatta desu.",
-          "target_sentence_en": "Yesterday's hotel was narrow, but close to the station.",
-          "hint": "Study the structure for 'Yesterday's hotel was narrow, but close to the station.' (kinou no hoteru wa semakatta desu ga, eki kara chikakatta desu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "How Was the Class?",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-45-04",
+            "topic": "How Was the Class?",
+            "scenario": "Tom asks if today's Japanese test/study was difficult.",
+            "partner_name": "Tom",
+            "partner_avatar": "T",
+            "partner_role": "Classmate",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今日のテストは難しかったですか。",
+                    "kana": "きょうのてすとはむずかしかったですか。",
+                    "romaji": "kyounotesutohamuzukashikattadesuka。",
+                    "translation": "Was today's test difficult?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say it wasn't very difficult — or it was very difficult:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、あまり難しくなかったです。",
+                    "kana": "いいえ、あまりむずかしくなかったです。",
+                    "romaji": "iie、amarimuzukashikunakattadesu。",
+                    "translation": "No, it wasn't very difficult.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_easy",
+                    "feedback": "Exact あまり + past negative 〜くなかったです.",
+                    "branch_label": "Not very hard"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、とても難しかったです。",
+                    "kana": "はい、とてもむずかしかったです。",
+                    "romaji": "hai、totemomuzukashikattadesu。",
+                    "translation": "Yes, it was very difficult.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_hard",
+                    "feedback": "Clean affirmative とても + 〜かったです.",
+                    "branch_label": "Very hard"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、あまり難しかったです。",
+                    "kana": "いいえ、あまりむずかしかったです。",
+                    "romaji": "iie、amarimuzukashikattadesu。",
+                    "translation": "あまり with affirmative.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "あまり always requires a negative ending."
+                  }
+                ]
+              },
+              "t2_easy": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "よかったですね！長かったですか。",
+                    "kana": "よかったですね！ながかったですか。",
+                    "romaji": "yokattadesune！nagakattadesuka。",
+                    "translation": "Nice! Was it long?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say no, it wasn't long — it was short:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、長くなかったです。短かったです。",
+                    "kana": "いいえ、ながくなかったです。みじかかったです。",
+                    "romaji": "iie、nagakunakattadesu。mijikakattadesu。",
+                    "translation": "No, it wasn't long. It was short.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Great pair of 長い → 長くなかった and 短い → 短かった!",
+                    "branch_label": "Contrast"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、短かったです。",
+                    "kana": "いいえ、みじかかったです。",
+                    "romaji": "iie、mijikakattadesu。",
+                    "translation": "No, it was short.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Short, accurate past adjective.",
+                    "branch_label": "Concise"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、短かったです。",
+                    "kana": "はい、みじかかったです。",
+                    "romaji": "hai、mijikakattadesu。",
+                    "translation": "はい contradicts 'long?'.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Begin with いいえ since it wasn't long."
+                  }
+                ]
+              },
+              "t2_hard": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "テストは楽しかったですか。",
+                    "kana": "てすとはたのしかったですか。",
+                    "romaji": "tesutohatanoshikattadesuka。",
+                    "translation": "Was the test fun?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say no, it wasn't fun:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、楽しくなかったです。",
+                    "kana": "いいえ、たのしくなかったです。",
+                    "romaji": "iie、tanoshikunakattadesu。",
+                    "translation": "No, it wasn't fun.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Exact conjugation of 楽しい.",
+                    "branch_label": "Past negative"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、あまり楽しくなかったです。",
+                    "kana": "いいえ、あまりたのしくなかったです。",
+                    "romaji": "iie、amaritanoshikunakattadesu。",
+                    "translation": "No, it wasn't very fun.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural polite tone with あまり.",
+                    "branch_label": "Softened"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、楽しくないです。",
+                    "kana": "いいえ、たのしくないです。",
+                    "romaji": "iie、tanoshikunaidesu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Keep past tense: 楽しくなかったです."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですか！",
+                    "kana": "ああ、そうですか！",
+                    "romaji": "aa、soudesuka！",
+                    "translation": "Oh, I see!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You switched cleanly across all 4 い-adjective tenses!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Great school review chat!"
+              }
+            }
           },
           "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-035-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L4-02",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in past of いい:",
-          "sentence_with_blank": "先週の旅行はとても[___]です。",
-          "target_sentence_ja": "先週の旅行はとてもよかったです。",
-          "target_sentence_kana": "せんしゅうのりょこうはとてもよかったです。",
-          "target_sentence_romaji": "senshuu no ryokou wa totemo yokatta desu.",
-          "target_sentence_en": "Last week's trip was very good.",
-          "correct_answer": "よかった",
-          "options": [
-            "よかった",
-            "よくなかった",
-            "いかった",
-            "いい"
-          ],
-          "distractor_notes": {
-            "いかった": "Wrong stem.",
-            "いい": "Past cue.",
-            "よくなかった": "Clashes with とても."
-          },
-          "grammar_explanation": "いい -> よかった.",
-          "default_diagnostic": "いい -> よかった.",
-          "hint": "いい -> よかった.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Tom asks if today's Japanese test/study was difficult.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L4-03",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in past negative of いい:",
-          "sentence_with_blank": "天気はあまり[___]です。",
-          "target_sentence_ja": "天気はあまりよくなかったです。",
-          "target_sentence_kana": "てんきはあまりよくなかったです。",
-          "target_sentence_romaji": "tenki wa amari yokunakatta desu.",
-          "target_sentence_en": "The weather was not very good.",
-          "correct_answer": "よくなかった",
-          "options": [
-            "よかった",
-            "よくなかった",
-            "いくなかった",
-            "いい"
-          ],
-          "distractor_notes": {
-            "いくなかった": "Wrong stem.",
-            "よかった": "Clashes with あまり.",
-            "いい": "Clashes with あまり."
-          },
-          "grammar_explanation": "いい -> よくなかった.",
-          "default_diagnostic": "いい -> よくなかった.",
-          "hint": "いい -> よくなかった.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L4-04",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in past of 美味しい:",
-          "sentence_with_blank": "あのラーメンは[___]です。",
-          "target_sentence_ja": "あのラーメンは美味しかったです。",
-          "target_sentence_kana": "あのらーめんはおいしかったです。",
-          "target_sentence_romaji": "ano raamen wa oishikatta desu.",
-          "target_sentence_en": "That ramen was delicious.",
-          "correct_answer": "美味しかった",
-          "options": [
-            "難しかった",
-            "寒かった",
-            "美味しかった",
-            "美味しい"
-          ],
-          "distractor_notes": {
-            "美味しい": "Use past.",
-            "難しかった": "Difficult.",
-            "寒かった": "Cold."
-          },
-          "grammar_explanation": "美味しかった.",
-          "default_diagnostic": "美味しかった.",
-          "hint": "美味しかった.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L4-05",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in past negative of 広い:",
-          "sentence_with_blank": "部屋は[___]です。",
-          "target_sentence_ja": "部屋は広くなかったです。",
-          "target_sentence_kana": "へやはひろくなかったです。",
-          "target_sentence_romaji": "heya wa hirokunakatta desu.",
-          "target_sentence_en": "The room was not spacious.",
-          "correct_answer": "広くなかった",
-          "options": [
-            "広かった",
-            "広くなかった",
-            "広い",
-            "広くない"
-          ],
-          "distractor_notes": {
-            "広かった": "Affirmative.",
-            "広くない": "Non-past.",
-            "広い": "Non-past."
-          },
-          "grammar_explanation": "広くなかった.",
-          "default_diagnostic": "広くなかった.",
-          "hint": "広くなかった.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-130-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L4-06",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in distance particle:",
-          "sentence_with_blank": "駅は家[___]近いです。",
-          "target_sentence_ja": "駅は家から近いです。",
-          "target_sentence_kana": "えきはいえからちかいです。",
-          "target_sentence_romaji": "eki wa ie kara chikai desu.",
-          "target_sentence_en": "The station is close to home.",
-          "correct_answer": "から",
-          "options": [
-            "で",
-            "から",
-            "まで",
-            "を"
-          ],
-          "distractor_notes": {
-            "まで": "Endpoint.",
-            "を": "Incorrect.",
-            "で": "Incorrect."
-          },
-          "grammar_explanation": "から + 近い/遠い.",
-          "default_diagnostic": "から + 近い/遠い.",
-          "hint": "から + 近い/遠い.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-436"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-035-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L4-07",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in negative adverb:",
-          "sentence_with_blank": "昨日は[___]暑くなかったです。",
-          "target_sentence_ja": "昨日はあまり暑くなかったです。",
-          "target_sentence_kana": "きのうはあまりあつくなかったです。",
-          "target_sentence_romaji": "kinou wa amari atsukunakatta desu.",
-          "target_sentence_en": "Yesterday was not very hot.",
-          "correct_answer": "あまり",
-          "options": [
-            "少し",
-            "あまり",
-            "全部",
-            "とても"
-          ],
-          "distractor_notes": {
-            "とても": "Affirmative only.",
-            "少し": "Less natural.",
-            "全部": "All."
-          },
-          "grammar_explanation": "あまり + negative.",
-          "default_diagnostic": "あまり + negative.",
-          "hint": "あまり + negative.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-127-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L4-08",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in affirmative adverb:",
-          "sentence_with_blank": "夏は[___]暑いです。",
-          "target_sentence_ja": "夏はとても暑いです。",
-          "target_sentence_kana": "なつはとてもあついです。",
-          "target_sentence_romaji": "natsu wa totemo atsui desu.",
-          "target_sentence_en": "Summer is very hot.",
-          "correct_answer": "とても",
-          "options": [
-            "とても",
-            "だれ",
-            "いくら",
-            "あまり"
-          ],
-          "distractor_notes": {
-            "あまり": "Needs negative.",
-            "だれ": "Who.",
-            "いくら": "Price."
-          },
-          "grammar_explanation": "とても + affirmative.",
-          "default_diagnostic": "とても + affirmative.",
-          "hint": "とても + affirmative.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-421"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-127-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L4-09",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in non-past negative of 忙しい:",
-          "sentence_with_blank": "今日は[___]ありません。",
-          "target_sentence_ja": "今日は忙しくありません。",
-          "target_sentence_kana": "きょうはいそがしくありません。",
-          "target_sentence_romaji": "kyou wa isogashikuarimasen.",
-          "target_sentence_en": "Today I am not busy.",
-          "correct_answer": "忙しく",
-          "options": [
-            "忙しじゃ",
-            "忙しく",
-            "忙しで",
-            "忙しい"
-          ],
-          "distractor_notes": {
-            "忙しい": "Must change い -> く.",
-            "忙しじゃ": "Invalid.",
-            "忙しで": "Invalid."
-          },
-          "grammar_explanation": "忙しく + ありません.",
-          "default_diagnostic": "忙しく + ありません.",
-          "hint": "忙しく + ありません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-126-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L4-10",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in formal past negative of 高い:",
-          "sentence_with_blank": "あの店は高く[___]。",
-          "target_sentence_ja": "あの店は高くありませんでした。",
-          "target_sentence_kana": "あのみせはたかくありませんでした。",
-          "target_sentence_romaji": "ano mise wa takakuarimasen deshita.",
-          "target_sentence_en": "That store was not expensive.",
-          "correct_answer": "ありませんでした",
-          "options": [
-            "ありませんでした",
-            "ありません",
-            "ではありませんでした",
-            "です"
-          ],
-          "distractor_notes": {
-            "ではありませんでした": "Noun ending.",
-            "ありません": "Non-past.",
-            "です": "Not negative."
-          },
-          "grammar_explanation": "〜く + ありませんでした.",
-          "default_diagnostic": "〜く + ありませんでした.",
-          "hint": "〜く + ありませんでした.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-123-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L4-11",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in noun past copula:",
-          "sentence_with_blank": "おとといは雨[___]。",
-          "target_sentence_ja": "おとといは雨でした。",
-          "target_sentence_kana": "おとといはあめでした。",
-          "target_sentence_romaji": "ototoi wa ame deshita.",
-          "target_sentence_en": "Two days ago was rainy.",
-          "correct_answer": "でした",
-          "options": [
-            "かったです",
-            "でした",
-            "ました",
-            "です"
-          ],
-          "distractor_notes": {
-            "かったです": "雨 is a noun.",
-            "です": "Non-past.",
-            "ました": "Verb."
-          },
-          "grammar_explanation": "Noun past = でした.",
-          "default_diagnostic": "Noun past = でした.",
-          "hint": "Noun past = でした.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L4-12",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in past of 優しい:",
-          "sentence_with_blank": "田中先生はとても[___]です。",
-          "target_sentence_ja": "田中先生はとても優しかったです。",
-          "target_sentence_kana": "たなかせんせいはとてもやさしかったです。",
-          "target_sentence_romaji": "tanaka sensei wa totemo yasashikatta desu.",
-          "target_sentence_en": "Mr. Tanaka was very kind.",
-          "correct_answer": "優しかった",
-          "options": [
-            "難しかった",
-            "美味しかった",
-            "優しかった",
-            "寒かった"
-          ],
-          "distractor_notes": {
-            "美味しかった": "Delicious.",
-            "難しかった": "Difficult.",
-            "寒かった": "Cold."
-          },
-          "grammar_explanation": "優しかった.",
-          "default_diagnostic": "優しかった.",
-          "hint": "優しかった.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L4-13",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in past negative of 長い:",
-          "sentence_with_blank": "会議は[___]です。",
-          "target_sentence_ja": "会議は長くなかったです。",
-          "target_sentence_kana": "かいぎはながくなかったです。",
-          "target_sentence_romaji": "kaigi wa nagakunakatta desu.",
-          "target_sentence_en": "The meeting was not long.",
-          "correct_answer": "長くなかった",
-          "options": [
-            "短くなかった",
-            "長くなかった",
-            "長かった",
-            "長くない"
-          ],
-          "distractor_notes": {
-            "長かった": "Affirmative.",
-            "長くない": "Non-past.",
-            "短くなかった": "Short."
-          },
-          "grammar_explanation": "長くなかった.",
-          "default_diagnostic": "長くなかった.",
-          "hint": "長くなかった.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-131-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L4-14",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in 'new':",
-          "sentence_with_blank": "昨日[___]靴を買いました。",
-          "target_sentence_ja": "昨日新しい靴を買いました。",
-          "target_sentence_kana": "きのうあたらしいくつをかいました。",
-          "target_sentence_romaji": "kinou atarashii kutsu wo kaimashita.",
-          "target_sentence_en": "I bought new shoes yesterday.",
-          "correct_answer": "新しい",
-          "options": [
-            "広い",
-            "古い",
-            "寒い",
-            "新しい"
-          ],
-          "distractor_notes": {
-            "古い": "Old.",
-            "広い": "Wide.",
-            "寒い": "Cold."
-          },
-          "grammar_explanation": "新しい靴.",
-          "default_diagnostic": "新しい靴.",
-          "hint": "新しい靴.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-403"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-121-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L4-15",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Fill in 'narrow':",
-          "sentence_with_blank": "その道は少し[___]です。",
-          "target_sentence_ja": "その道は少し狭いです。",
-          "target_sentence_kana": "そのみちはすこしせまいです。",
-          "target_sentence_romaji": "sono michi wa sukoshi semai desu.",
-          "target_sentence_en": "That road is a little narrow.",
-          "correct_answer": "狭い",
-          "options": [
-            "遠い",
-            "高い",
-            "狭い",
-            "広い"
-          ],
-          "distractor_notes": {
-            "広い": "Wide.",
-            "遠い": "Far.",
-            "高い": "Expensive."
-          },
-          "grammar_explanation": "狭い = narrow.",
-          "default_diagnostic": "狭い = narrow.",
-          "hint": "狭い = narrow.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-432"
-          ],
-          "kanji_variant_refs": []
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-45-L5",
       "lesson_number": 5,
-      "title": "Capstone Roleplays: Restaurant, Weather & Hotel",
-      "modality": "CAPSTONE_ROLEPLAY_DIALOGUE",
-      "xp_reward": 42,
-      "total_screens": 15,
+      "title": "Busy Week?",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-45-L5-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Capstone Roleplays: Reviews, Weather & Hotels",
-          "explanation": "Complete Gateway Exam 03 readiness with multi-turn dialogues covering restaurant reviews, weather small talk, and hotel comparisons.",
-          "grammar_explanation": "Complete Gateway Exam 03 readiness with multi-turn dialogues covering restaurant reviews, weather small talk, and hotel comparisons.",
-          "default_diagnostic": "Complete Gateway Exam 03 readiness with multi-turn dialogues covering restaurant reviews, weather small talk, and hotel comparisons.",
-          "target_sentence_ja": "そのレストランはどうでしたか。安くて美味しかったです。",
-          "target_sentence_kana": "そのれすとらんはどうでしたか。やすくておいしかったです。",
-          "target_sentence_romaji": "sono resutoran wa dou deshita ka. yasukute oishikatta desu.",
-          "target_sentence_en": "How was that restaurant? It was cheap and delicious.",
-          "hint": "Study the structure for 'How was that restaurant? It was cheap and delicious.' (sono resutoran wa dou deshita ka. yasukute oishikatta desu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-124-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L5-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match real-world expressions (Conversation Lab: Reviews, Weather & Prices):",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "安かったです",
-              "romaji": "yasukatta desu",
-              "english": "It was cheap."
-            },
-            {
-              "id": "p2",
-              "japanese": "あまり広くなかったです",
-              "romaji": "amari hirokunakatta desu",
-              "english": "It wasn't very spacious."
-            },
-            {
-              "id": "p3",
-              "japanese": "駅から近いです",
-              "romaji": "eki kara chikai desu",
-              "english": "It is close to the station."
-            },
-            {
-              "id": "p4",
-              "japanese": "とてもよかったです",
-              "romaji": "totemo yokatta desu",
-              "english": "It was very good."
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Busy Week?",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-45-05",
+            "topic": "Busy Week?",
+            "scenario": "Emma checks in asking if you were busy this week.",
+            "partner_name": "Emma",
+            "partner_avatar": "E",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "今週は忙しかったですか。",
+                    "kana": "こんしゅうはいそがしかったですか。",
+                    "romaji": "konshuuhaisogashikattadesuka。",
+                    "translation": "Were you busy this week?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Reply honestly (yes, very busy OR no, not very busy):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、とても忙しかったです。",
+                    "kana": "はい、とてもいそがしかったです。",
+                    "romaji": "hai、totemoisogashikattadesu。",
+                    "translation": "Yes, I was very busy.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_busy",
+                    "feedback": "Clear past affirmative い-adjective.",
+                    "branch_label": "Very busy"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、あまり忙しくなかったです。",
+                    "kana": "いいえ、あまりいそがしくなかったです。",
+                    "romaji": "iie、amariisogashikunakattadesu。",
+                    "translation": "No, I wasn't very busy.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_free",
+                    "feedback": "Natural あまり + negative.",
+                    "branch_label": "Not busy"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、忙しいです。",
+                    "kana": "はい、いそがしいです。",
+                    "romaji": "hai、isogashiidesu。",
+                    "translation": "Non-past tense.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Match the past question with 忙しかったです."
+                  }
+                ]
+              },
+              "t2_busy": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そうですか。明日は忙しいですか。",
+                    "kana": "そうですか。あしたはいそがしいですか。",
+                    "romaji": "soudesuka。ashitahaisogashiidesuka。",
+                    "translation": "I see. Are you busy tomorrow?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "No — tomorrow isn't busy:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいえ、明日は忙しくないです。",
+                    "kana": "いいえ、あしたはいそがしくないです。",
+                    "romaji": "iie、ashitahaisogashikunaidesu。",
+                    "translation": "No, tomorrow isn't busy.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Correct shift back to non-past 〜くないです for tomorrow!",
+                    "branch_label": "Present neg"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、明日は休みです。",
+                    "kana": "いいえ、あしたはやすみです。",
+                    "romaji": "iie、ashitahayasumidesu。",
+                    "translation": "No, tomorrow is a day off.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural alternative reply.",
+                    "branch_label": "Day off"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、明日は忙しくなかったです。",
+                    "kana": "いいえ、あしたはいそがしくなかったです。",
+                    "romaji": "iie、ashitahaisogashikunakattadesu。",
+                    "translation": "Past tense for tomorrow.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "For tomorrow, use non-past 忙しくないです."
+                  }
+                ]
+              },
+              "t2_free": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "映画を見ますか。楽しいですか。",
+                    "kana": "えいがをみますか。たのしいですか。",
+                    "romaji": "eigaomimasuka。tanoshiidesuka。",
+                    "translation": "Will you watch a movie? Is it fun?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Yes — it's very fun:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、とても楽しいです。",
+                    "kana": "はい、とてもたのしいです。",
+                    "romaji": "hai、totemotanoshiidesu。",
+                    "translation": "Yes, it's very fun.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean とても + い-adjective.",
+                    "branch_label": "Affirmative"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "はい、いい映画です。",
+                    "kana": "はい、いいえいがです。",
+                    "romaji": "hai、iieigadesu。",
+                    "translation": "Yes, it's a good movie.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Direct prenominal いい + noun.",
+                    "branch_label": "Noun mod"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、よく映画です。",
+                    "kana": "はい、よくえいがです。",
+                    "romaji": "hai、yokueigadesu。",
+                    "translation": "Wrong form of いい before noun.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Before a noun, always use いい (いい映画)."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、いいですね！",
+                    "kana": "ああ、いいですね！",
+                    "romaji": "aa、iidesune！",
+                    "translation": "Oh, nice!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Ready for Gateway Exam 03 — Batch 07–09 mastered!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Full 4-cell い-adjective matrix locked in!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415",
-            "VOCAB-N5-436"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-124-V1",
-            "KANJI-N5-130-V1",
-            "KANJI-N5-035-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L5-03",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say 'The ramen was very delicious.'",
-          "conversational_dialogue": {
-            "scenario": "Restaurant review — Turn 1",
-            "partner_name": "友達",
-            "partner_speech_surface": "きのうのれすとらんはどうでしたか。",
-            "partner_speech_kanji": "昨日のレストランはどうでしたか。",
-            "partner_translation": "How was yesterday's restaurant?",
-            "user_role_prompt": "Say 'The ramen was very delicious.'"
-          },
-          "target_sentence_ja": "ラーメンはとても美味しかったです。",
-          "target_sentence_kana": "らーめんはとてもおいしかったです。",
-          "target_sentence_romaji": "raamen wa totemo oishikatta desu.",
-          "target_sentence_en": "The ramen was very delicious.",
-          "correct_answer": "ラーメンはとても美味しかったです。",
-          "options": [
-            "ラーメンはとても美味しかったです。",
-            "ラーメンは美味しいでした。",
-            "ラーメンは美味しいです。",
-            "ラーメンはあまり美味しかったです。"
-          ],
-          "distractor_notes": {
-            "ラーメンは美味しいでした。": "Invalid.",
-            "ラーメンはあまり美味しかったです。": "あまり needs negative.",
-            "ラーメンは美味しいです。": "Non-past."
-          },
-          "grammar_explanation": "とても + 美味しかったです.",
-          "default_diagnostic": "とても + 美味しかったです.",
-          "hint": "とても + 美味しかったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L5-04",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say 'No, it wasn't expensive. It was cheap.'",
-          "conversational_dialogue": {
-            "scenario": "Restaurant review — Turn 2",
-            "partner_name": "友達",
-            "partner_speech_surface": "たかかったですか。",
-            "partner_speech_kanji": "高かったですか。",
-            "partner_translation": "Was it expensive?",
-            "user_role_prompt": "Say 'No, it wasn't expensive. It was cheap.'"
-          },
-          "target_sentence_ja": "いいえ、高くなかったです。安かったです。",
-          "target_sentence_kana": "いいえ、たかくなかったです。やすかったです。",
-          "target_sentence_romaji": "iie, takakunakatta desu. yasukatta desu.",
-          "target_sentence_en": "No, it wasn't expensive. It was cheap.",
-          "correct_answer": "いいえ、高くなかったです。安かったです。",
-          "options": [
-            "いいえ、高くないです。",
-            "はい、高くなかったです。",
-            "いいえ、高くなかったです。安かったです。",
-            "いいえ、高かったです。"
-          ],
-          "distractor_notes": {
-            "はい、高くなかったです。": "Use いいえ.",
-            "いいえ、高くないです。": "Non-past.",
-            "いいえ、高かったです。": "Contradicts いいえ."
-          },
-          "grammar_explanation": "Keep both in past tense.",
-          "default_diagnostic": "Keep both in past tense.",
-          "hint": "Keep both in past tense.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Emma checks in asking if you were busy this week.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-411"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-123-V1",
-            "KANJI-N5-124-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L5-05",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say 'No, it wasn't very spacious.'",
-          "conversational_dialogue": {
-            "scenario": "Restaurant review — Turn 3",
-            "partner_name": "友達",
-            "partner_speech_surface": "みせはひろかったですか。",
-            "partner_speech_kanji": "店は広かったですか。",
-            "partner_translation": "Was the shop spacious?",
-            "user_role_prompt": "Say 'No, it wasn't very spacious.'"
-          },
-          "target_sentence_ja": "いいえ、あまり広くなかったです。",
-          "target_sentence_kana": "いいえ、あまりひろくなかったです。",
-          "target_sentence_romaji": "iie, amari hirokunakatta desu.",
-          "target_sentence_en": "No, it wasn't very spacious.",
-          "correct_answer": "いいえ、あまり広くなかったです。",
-          "options": [
-            "はい、広くなかったです。",
-            "いいえ、あまり広くなかったです。",
-            "いいえ、あまり広かったです。",
-            "いいえ、広くないです。"
-          ],
-          "distractor_notes": {
-            "いいえ、あまり広かったです。": "あまり needs negative.",
-            "いいえ、広くないです。": "Non-past.",
-            "はい、広くなかったです。": "Use いいえ."
-          },
-          "grammar_explanation": "あまり + 広くなかったです.",
-          "default_diagnostic": "あまり + 広くなかったです.",
-          "hint": "あまり + 広くなかったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415",
-            "VOCAB-N5-411"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-130-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L5-06",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say 'It wasn't very good. It was rainy.'",
-          "conversational_dialogue": {
-            "scenario": "Weather small talk — Turn 1",
-            "partner_name": "田中",
-            "partner_speech_surface": "きのうのてんきはどうでしたか。",
-            "partner_speech_kanji": "昨日の天気はどうでしたか。",
-            "partner_translation": "How was yesterday's weather?",
-            "user_role_prompt": "Say 'It wasn't very good. It was rainy.'"
-          },
-          "target_sentence_ja": "あまりよくなかったです。雨でした。",
-          "target_sentence_kana": "あまりよくなかったです。あめでした。",
-          "target_sentence_romaji": "amari yokunakatta desu. ame deshita.",
-          "target_sentence_en": "It wasn't very good. It was rainy.",
-          "correct_answer": "あまりよくなかったです。雨でした。",
-          "options": [
-            "雨かったです。",
-            "あまりよくなかったです。雨でした。",
-            "あまりよかったです。",
-            "あまりいくなかったです。"
-          ],
-          "distractor_notes": {
-            "あまりいくなかったです。": "Wrong stem.",
-            "あまりよかったです。": "Clashes with あまり.",
-            "雨かったです。": "雨 is a noun."
-          },
-          "grammar_explanation": "よくなかったです + 雨でした.",
-          "default_diagnostic": "よくなかったです + 雨でした.",
-          "hint": "よくなかったです + 雨でした.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L5-07",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say 'No, it wasn't cold.'",
-          "conversational_dialogue": {
-            "scenario": "Weather small talk — Turn 2",
-            "partner_name": "田中",
-            "partner_speech_surface": "さむかったですか。",
-            "partner_speech_kanji": "寒かったですか。",
-            "partner_translation": "Was it cold?",
-            "user_role_prompt": "Say 'No, it wasn't cold.'"
-          },
-          "target_sentence_ja": "いいえ、寒くなかったです。",
-          "target_sentence_kana": "いいえ、さむくなかったです。",
-          "target_sentence_romaji": "iie, samukunakatta desu.",
-          "target_sentence_en": "No, it wasn't cold.",
-          "correct_answer": "いいえ、寒くなかったです。",
-          "options": [
-            "いいえ、寒くないです。",
-            "いいえ、寒くなかったです。",
-            "はい、寒くなかったです。",
-            "いいえ、寒いでした。"
-          ],
-          "distractor_notes": {
-            "いいえ、寒いでした。": "Invalid.",
-            "はい、寒くなかったです。": "Use いいえ.",
-            "いいえ、寒くないです。": "Non-past."
-          },
-          "grammar_explanation": "いいえ + 寒くなかったです.",
-          "default_diagnostic": "いいえ + 寒くなかったです.",
-          "hint": "いいえ + 寒くなかったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-411"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-128-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L5-08",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say 'It was very good!'",
-          "conversational_dialogue": {
-            "scenario": "Hotel comparison — Turn 1",
-            "partner_name": "兄",
-            "partner_speech_surface": "あたらしいほてるはどうでしたか。",
-            "partner_speech_kanji": "新しいホテルはどうでしたか。",
-            "partner_translation": "How was the new hotel?",
-            "user_role_prompt": "Say 'It was very good!'"
-          },
-          "target_sentence_ja": "とてもよかったです。",
-          "target_sentence_kana": "とてもよかったです。",
-          "target_sentence_romaji": "totemo yokatta desu.",
-          "target_sentence_en": "It was very good.",
-          "correct_answer": "とてもよかったです。",
-          "options": [
-            "あまりよかったです。",
-            "とてもいかったです。",
-            "とてもいいでした。",
-            "とてもよかったです。"
-          ],
-          "distractor_notes": {
-            "とてもいかったです。": "Wrong stem.",
-            "とてもいいでした。": "Invalid.",
-            "あまりよかったです。": "Clashes with あまり."
-          },
-          "grammar_explanation": "とても + よかったです.",
-          "default_diagnostic": "とても + よかったです.",
-          "hint": "とても + よかったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L5-09",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say 'No, it wasn't far. It was close.'",
-          "conversational_dialogue": {
-            "scenario": "Hotel comparison — Turn 2",
-            "partner_name": "兄",
-            "partner_speech_surface": "くうこうからとおかったですか。",
-            "partner_speech_kanji": "空港から遠かったですか。",
-            "partner_translation": "Was it far from the airport?",
-            "user_role_prompt": "Say 'No, it wasn't far. It was close.'"
-          },
-          "target_sentence_ja": "いいえ、遠くなかったです。近かったです。",
-          "target_sentence_kana": "いいえ、とおくなかったです。ちかかったです。",
-          "target_sentence_romaji": "iie, tookunakatta desu. chikakatta desu.",
-          "target_sentence_en": "No, it wasn't far. It was close.",
-          "correct_answer": "いいえ、遠くなかったです。近かったです。",
-          "options": [
-            "いいえ、遠くなかったです。近かったです。",
-            "はい、遠くなかったです。",
-            "いいえ、遠くないです。",
-            "いいえ、遠かったです。"
-          ],
-          "distractor_notes": {
-            "いいえ、遠かったです。": "Contradicts いいえ.",
-            "いいえ、遠くないです。": "Non-past.",
-            "はい、遠くなかったです。": "Use いいえ."
-          },
-          "grammar_explanation": "遠くなかったです + 近かったです.",
-          "default_diagnostic": "遠くなかったです + 近かったです.",
-          "hint": "遠くなかったです + 近かったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-411"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-132-V1",
-            "KANJI-N5-035-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L5-10",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say 'Yes, it was big and new.'",
-          "conversational_dialogue": {
-            "scenario": "Hotel comparison — Turn 3",
-            "partner_name": "兄",
-            "partner_speech_surface": "へやはひろかったですか。",
-            "partner_speech_kanji": "部屋は広かったですか。",
-            "partner_translation": "Was the room spacious?",
-            "user_role_prompt": "Say 'Yes, it was big and new.'"
-          },
-          "target_sentence_ja": "はい、大きかったです。新しかったです。",
-          "target_sentence_kana": "はい、おおきかったです。あたらしかったです。",
-          "target_sentence_romaji": "hai, ookikatta desu. atarashikatta desu.",
-          "target_sentence_en": "Yes, it was big and new.",
-          "correct_answer": "はい、大きかったです。新しかったです。",
-          "options": [
-            "はい、大きいでした。",
-            "いいえ、大きかったです。",
-            "はい、大きかったです。新しかったです。",
-            "はい、大きいです。新しいです。"
-          ],
-          "distractor_notes": {
-            "はい、大きいです。新しいです。": "Non-past.",
-            "いいえ、大きかったです。": "Use はい.",
-            "はい、大きいでした。": "Invalid."
-          },
-          "grammar_explanation": "大きかったです + 新しかったです.",
-          "default_diagnostic": "大きかったです + 新しかったです.",
-          "hint": "大きかったです + 新しかったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-013-V2",
-            "KANJI-N5-121-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L5-11",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say 'It was a little difficult, but not very long.'",
-          "conversational_dialogue": {
-            "scenario": "Exam debrief — Turn 1",
-            "partner_name": "スミス",
-            "partner_speech_surface": "せんしゅうのしけんはどうでしたか。",
-            "partner_speech_kanji": "先週の試験はどうでしたか。",
-            "partner_translation": "How was last week's exam?",
-            "user_role_prompt": "Say 'It was a little difficult, but not very long.'"
-          },
-          "target_sentence_ja": "少し難しかったですが、あまり長くなかったです。",
-          "target_sentence_kana": "すこしむずかしかったですが、あまりながくなかったです。",
-          "target_sentence_romaji": "sukoshi muzukashikatta desu ga, amari nagakunakatta desu.",
-          "target_sentence_en": "It was a little difficult, but not very long.",
-          "correct_answer": "少し難しかったですが、あまり長くなかったです。",
-          "options": [
-            "少し難しかったです。短くなかったです。",
-            "少し難しです。",
-            "少し難しいでしたが、あまり長かったです。",
-            "少し難しかったですが、あまり長くなかったです。"
-          ],
-          "distractor_notes": {
-            "少し難しいでしたが、あまり長かったです。": "Invalid and polarity error.",
-            "少し難しかったです。短くなかったです。": "Means 'wasn't short'.",
-            "少し難しです。": "Non-past."
-          },
-          "grammar_explanation": "難しかったですが + あまり長くなかったです.",
-          "default_diagnostic": "難しかったですが + あまり長くなかったです.",
-          "hint": "難しかったですが + あまり長くなかったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-129-V1",
-            "KANJI-N5-131-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L5-12",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say 'Yes, he is very kind.'",
-          "conversational_dialogue": {
-            "scenario": "Exam debrief — Turn 2",
-            "partner_name": "スミス",
-            "partner_speech_surface": "あたらしいせんせいはいいせんせいですか。",
-            "partner_speech_kanji": "新しい先生はいい先生ですか。",
-            "partner_translation": "Is the new teacher a good teacher?",
-            "user_role_prompt": "Say 'Yes, he is very kind.'"
-          },
-          "target_sentence_ja": "はい、とても優しい先生です。",
-          "target_sentence_kana": "はい、とてもやさしいせんせいです。",
-          "target_sentence_romaji": "hai, totemo yasashii sensei desu.",
-          "target_sentence_en": "Yes, he is a very kind teacher.",
-          "correct_answer": "はい、とても優しい先生です。",
-          "options": [
-            "はい、とても優しいの先生です。",
-            "はい、あまり優しい先生です。",
-            "はい、とても優しいな先生です。",
-            "はい、とても優しい先生です。"
-          ],
-          "distractor_notes": {
-            "はい、とても優しいな先生です。": "No な.",
-            "はい、とても優しいの先生です。": "No の.",
-            "はい、あまり優しい先生です。": "あまり needs negative."
-          },
-          "grammar_explanation": "とても + 優しい + 先生.",
-          "default_diagnostic": "とても + 優しい + 先生.",
-          "hint": "とても + 優しい + 先生.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-425"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-45-L5-13",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say 'It's not bad, and it wasn't expensive.'",
-          "conversational_dialogue": {
-            "scenario": "Shopping review",
-            "partner_name": "母",
-            "partner_speech_surface": "かったとけいはどうですか。",
-            "partner_speech_kanji": "買った時計はどうですか。",
-            "partner_translation": "How is the watch you bought?",
-            "user_role_prompt": "Say 'It's not bad, and it wasn't expensive.'"
-          },
-          "target_sentence_ja": "悪くないです。高くなかったです。",
-          "target_sentence_kana": "わるくないです。たかくなかったです。",
-          "target_sentence_romaji": "warukunai desu. takakunakatta desu.",
-          "target_sentence_en": "It's not bad. It wasn't expensive.",
-          "correct_answer": "悪くないです。高くなかったです。",
-          "options": [
-            "悪くなかったです。",
-            "悪いじゃありません。",
-            "よくないです。高かったです。",
-            "悪くないです。高くなかったです。"
-          ],
-          "distractor_notes": {
-            "悪くなかったです。": "Notice present 'isn't bad' + past 'wasn't expensive'.",
-            "よくないです。高かったです。": "Opposite.",
-            "悪いじゃありません。": "Invalid."
-          },
-          "grammar_explanation": "悪くないです (now) + 高くなかったです (when bought).",
-          "default_diagnostic": "悪くないです (now) + 高くなかったです (when bought).",
-          "hint": "悪くないです (now) + 高くなかったです (when bought).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-123-V1",
-            "KANJI-N5-125-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L5-14",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say 'Yes, it was very fun, but busy.'",
-          "conversational_dialogue": {
-            "scenario": "Weekend chat",
-            "partner_name": "友達",
-            "partner_speech_surface": "りょこうはたのしかったですか。",
-            "partner_speech_kanji": "旅行は楽しかったですか。",
-            "partner_translation": "Was the trip fun?",
-            "user_role_prompt": "Say 'Yes, it was very fun, but busy.'"
-          },
-          "target_sentence_ja": "はい、とても楽しかったですが、忙しかったです。",
-          "target_sentence_kana": "はい、とてもたのしかったですが、いそがしかったです。",
-          "target_sentence_romaji": "hai, totemo tanoshikatta desu ga, isogashikatta desu.",
-          "target_sentence_en": "Yes, it was very fun, but busy.",
-          "correct_answer": "はい、とても楽しかったですが、忙しかったです。",
-          "options": [
-            "はい、とても楽しかったですが、忙しかったです。",
-            "はい、あまり楽しかったです。",
-            "はい、とても楽しいでした。",
-            "いいえ、とても楽しかったです。"
-          ],
-          "distractor_notes": {
-            "はい、とても楽しいでした。": "Invalid.",
-            "いいえ、とても楽しかったです。": "Use はい.",
-            "はい、あまり楽しかったです。": "あまり needs negative."
-          },
-          "grammar_explanation": "Keep both adjectives in 〜かった.",
-          "default_diagnostic": "Keep both adjectives in 〜かった.",
-          "hint": "Keep both adjectives in 〜かった.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-126-V1",
-            "KANJI-N5-108-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-45-L5-15",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say 'No, it wasn't very cold.'",
-          "conversational_dialogue": {
-            "scenario": "Seasonal chat",
-            "partner_name": "先生",
-            "partner_speech_surface": "きょねんのふゆはさむかったですか。",
-            "partner_speech_kanji": "去年の冬は寒かったですか。",
-            "partner_translation": "Was last winter cold?",
-            "user_role_prompt": "Say 'No, it wasn't very cold.'"
-          },
-          "target_sentence_ja": "いいえ、あまり寒くなかったです。",
-          "target_sentence_kana": "いいえ、あまりさむくなかったです。",
-          "target_sentence_romaji": "iie, amari samukunakatta desu.",
-          "target_sentence_en": "No, it wasn't very cold.",
-          "correct_answer": "いいえ、あまり寒くなかったです。",
-          "options": [
-            "はい、寒くなかったです。",
-            "いいえ、寒くないです。",
-            "いいえ、あまり寒かったです。",
-            "いいえ、あまり寒くなかったです。"
-          ],
-          "distractor_notes": {
-            "いいえ、あまり寒かったです。": "あまり needs negative.",
-            "いいえ、寒くないです。": "Non-past.",
-            "はい、寒くなかったです。": "Use いいえ."
-          },
-          "grammar_explanation": "あまり + 寒くなかったです.",
-          "default_diagnostic": "あまり + 寒くなかったです.",
-          "hint": "あまり + 寒くなかったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-415",
-            "VOCAB-N5-411"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-128-V1"
-          ]
+          }
         }
       ]
     }

@@ -20,18 +20,16 @@
   "latin_subtext_config": {
     "supports_romaji_ruby_overlay": true,
     "alphabet_standard": "Hepburn_Base_ASCII_No_Macrons",
-    "default_enabled": true
+    "default_enabled": true,
+    "romanizer_file": "romanizer.json"
   },
   "prerequisites": [
-    "N5-NODE-71",
-    "N5-NODE-72",
-    "N5-NODE-73",
     "N5-NODE-74"
   ],
   "pacing": {
-    "pedagogical_focus": "Synthesize all JLPT N5 grammar (especially Batch 15 た-form, experience, comparisons, invitations, giving/receiving) in capstone dialogues.",
+    "pedagogical_focus": "Capstone: 5 branching chats synthesizing all of JLPT N5 (Nodes 01-74) including た-form, experience, 〜たり〜たり, comparisons, invitations, and giving/receiving.",
     "estimated_completion_minutes": 20,
-    "base_xp_reward": 180,
+    "base_xp_reward": 200,
     "mastery_threshold_reps": 15,
     "review_intervals_hours": [
       4,
@@ -42,11 +40,11 @@
     ]
   },
   "grammar_summary": {
-    "rule_id": "N5-GR-75",
+    "rule_id": "GR-N5-75",
     "name": "Conversation Lab: Full N5 Real-World Fluency",
-    "syntax_pattern": "Full JLPT N5 Synthesis (Nodes 01–74): Plain/Polite, Past/Negative, て/た/ない/dict, Comparisons, Giving/Receiving",
-    "explanation": "Final capstone milestone synthesizing the entire 75-node JLPT N5 curriculum! Navigate extended real-world dialogues across trip planning, restaurants & shopping, cultural exchange, clinics, and giving directions.",
-    "particle_mechanics": "No new vocabulary or kanji are introduced. Congratulations — completing this node prepares you for Gateway Exam 05 and the Full JLPT N5 Mock Exam!"
+    "syntax_pattern": "[V-た] ことがある / [V-た] り〜たり / より・一番 / 〜ませんか・ましょう / あげる・くれる・もらう",
+    "explanation": "Zero new vocabulary or kanji. 5 branching capstone chats strictly limited to Nodes 01-74.",
+    "particle_mechanics": "Full integration of all N5 particles, verb forms, adjective tenses, and polite discourse."
   },
   "core_vocabulary": [],
   "unlocked_kanji_variants": [],
@@ -62,3153 +60,1015 @@
     {
       "lesson_id": "LES-N5-75-L1",
       "lesson_number": 1,
-      "title": "Capstone Warm-up: Full N5 Grammar Review",
-      "modality": "INTRO_RAW_SYNTAX",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Travel Experiences",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-75-L1-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Capstone: Full JLPT N5 Toolkit",
-          "explanation": "Combine た-form, 〜たことがある, 〜たり〜たりする, 〜より/どちら/一番, 〜ませんか/ましょう/ましょうか, and あげる/くれる/もらう.",
-          "grammar_explanation": "Combine た-form, 〜たことがある, 〜たり〜たりする, 〜より/どちら/一番, 〜ませんか/ましょう/ましょうか, and あげる/くれる/もらう.",
-          "default_diagnostic": "Combine た-form, 〜たことがある, 〜たり〜たりする, 〜より/どちら/一番, 〜ませんか/ましょう/ましょうか, and あげる/くれる/もらう.",
-          "target_sentence_ja": "日本へ行ったことがあるし、来年も行くつもりです。",
-          "target_sentence_kana": "にほんへいったことがあるし、らいねんもいくつもりです。",
-          "target_sentence_romaji": "nihon e itta koto ga aru shi, rainen mo iku tsumori desu.",
-          "target_sentence_en": "I have been to Japan before, and I plan to go again next year.",
-          "hint": "Study the structure for 'I have been to Japan before, and I plan to go again next year.' (nihon e itta koto ga aru shi, rainen mo iku tsumori desu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-703"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L1-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match key items for Conversation Lab: Full N5 Real-World Fluency:",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "行ったことがある",
-              "romaji": "itta koto ga aru",
-              "english": "have been before"
-            },
-            {
-              "id": "p2",
-              "japanese": "掃除したり洗濯したり",
-              "romaji": "souji shitari sentaku shitari",
-              "english": "clean & do laundry, etc."
-            },
-            {
-              "id": "p3",
-              "japanese": "より / 一番",
-              "romaji": "yori / ichiban",
-              "english": "than / the most"
-            },
-            {
-              "id": "p4",
-              "japanese": "速い / 重い",
-              "romaji": "hayai / omoi",
-              "english": "fast / heavy"
-            },
-            {
-              "id": "p5",
-              "japanese": "あげます / くれます",
-              "romaji": "agemasu / kuremasu",
-              "english": "give out / give to me"
-            },
-            {
-              "id": "p6",
-              "japanese": "〜ましょうか",
-              "romaji": "mashou ka",
-              "english": "shall I help?"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Travel Experiences",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-75-01",
+            "topic": "Travel Experiences",
+            "scenario": "Maria asks if you've ever climbed Mt. Fuji or been to Japan.",
+            "partner_name": "Maria",
+            "partner_avatar": "M",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "富士山に登ったことがありますか。",
+                    "kana": "ふじさんにのぼったことがありますか。",
+                    "romaji": "fujisanninobottakotogaarimasuka。",
+                    "translation": "Have you ever climbed Mt. Fuji?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using 〜たことがあります / ことがありません:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、一度登ったことがあります。",
+                    "kana": "はい、いちどのぼったことがあります。",
+                    "romaji": "hai、ichidonobottakotogaarimasu。",
+                    "translation": "Yes, I've climbed it once.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_yes",
+                    "feedback": "Exact pattern [V-た] ことがあります!",
+                    "branch_label": "Experience た-form"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、ありません。でも、温泉に入ったことがあります。",
+                    "kana": "いいえ、ありません。でも、おんせんにはいったことがあります。",
+                    "romaji": "iie、arimasen。demo、onsennihaittakotogaarimasu。",
+                    "translation": "No, I haven't. But I've been to a hot spring.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_onsen",
+                    "feedback": "Natural pivot using ったことがある!",
+                    "branch_label": "Different exp"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、登るたことがあります。",
+                    "kana": "はい、のぼるたことがあります。",
+                    "romaji": "hai、noborutakotogaarimasu。",
+                    "translation": "Wrong た-form of 登る.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Godan る → った: 登ったことがあります."
+                  }
+                ]
+              },
+              "t2_yes": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "すごいですね！昨日は何をしましたか。",
+                    "kana": "すごいですね！きのうはなにをしましたか。",
+                    "romaji": "sugoidesune！kinouhananioshimashitaka。",
+                    "translation": "Awesome! What did you do yesterday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Use 〜たり〜たりします to list sample actions:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "掃除をしたり、洗濯をしたりしました。",
+                    "kana": "そうじをしたり、せんたくをしたりしました。",
+                    "romaji": "soujioshitari、sentakuoshitarishimashita。",
+                    "translation": "I did things like cleaning and laundry.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Exact tense goes on final しました!",
+                    "branch_label": "〜たり〜たり"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "本を読んだり、音楽を聞いたりしました。",
+                    "kana": "ほんをよんだり、おんがくをきいたりしました。",
+                    "romaji": "honoyondari、ongakuokiitarishimashita。",
+                    "translation": "I read books, listened to music, etc.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Nice voiced んだ / いた patterns!",
+                    "branch_label": "Relaxing day"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "掃除をしてり、洗濯をしてり。",
+                    "kana": "そうじをしてり、せんたくをしてり。",
+                    "romaji": "soujioshiteri、sentakuoshiteri。",
+                    "translation": "Uses てり instead of たり.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always build 〜たり from た-form: したり, 読んだり."
+                  }
+                ]
+              },
+              "t2_onsen": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！冬と夏とどちらが好きですか。",
+                    "kana": "いいですね！ふゆとなつとどちらがすきですか。",
+                    "romaji": "iidesune！fuyutonatsutodochiragasukidesuka。",
+                    "translation": "Nice! Which do you prefer, winter or summer?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Compare two seasons using 〜のほうが or 〜より:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "夏より冬の方が好きです。",
+                    "kana": "なつよりふゆのかたがすきです。",
+                    "romaji": "natsuyorifuyunokatagasukidesu。",
+                    "translation": "I like winter more than summer.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Exact A より B の方が pattern!",
+                    "branch_label": "Comparison より"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "どちらも好きです。",
+                    "kana": "どちらもすきです。",
+                    "romaji": "dochiramosukidesu。",
+                    "translation": "I like both.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural reply meaning 'both'!",
+                    "branch_label": "Both どちらも"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "冬のより夏が好き。",
+                    "kana": "ふゆのよりなつがすき。",
+                    "romaji": "fuyunoyorinatsugasuki。",
+                    "translation": "Unnatural particle cluster のより.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say 夏より冬の方が好きです."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、いいですね！",
+                    "kana": "ああ、いいですね！",
+                    "romaji": "aa、iidesune！",
+                    "translation": "Oh, wonderful!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You nailed た-form experience, 〜たり〜たり, and comparisons!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Natural N5 fluency in action!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-732",
-            "VOCAB-N5-733",
-            "VOCAB-N5-734",
-            "VOCAB-N5-703",
-            "VOCAB-N5-705",
-            "VOCAB-N5-714",
-            "VOCAB-N5-715",
-            "VOCAB-N5-721",
-            "VOCAB-N5-723",
-            "VOCAB-N5-724",
-            "VOCAB-N5-726"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-212-V1",
-            "KANJI-N5-213-V1",
-            "KANJI-N5-214-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L1-03",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the た-form of 行く:",
-          "target_sentence_ja": "昨日京都へ行った。",
-          "target_sentence_kana": "きのうきょうとへいった。",
-          "target_sentence_romaji": "kinou kyouto e itta.",
-          "target_sentence_en": "Yesterday I went to Kyoto.",
-          "correct_answer": "行った",
-          "options": [
-            "行ったの",
-            "行いた",
-            "行った",
-            "行きった"
-          ],
-          "distractor_notes": {
-            "行いた": "Irregular.",
-            "行きった": "Wrong.",
-            "行ったの": "Not needed."
-          },
-          "grammar_explanation": "行く -> 行った.",
-          "default_diagnostic": "行く -> 行った.",
-          "hint": "行く -> 行った.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-703"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L1-04",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the experience sentence:",
-          "target_sentence_ja": "富士山に登ったことがあります。",
-          "target_sentence_kana": "ふじさんにのぼったことがあります。",
-          "target_sentence_romaji": "fujisan ni nobotta koto ga arimasu.",
-          "target_sentence_en": "I have climbed Mt. Fuji.",
-          "correct_answer": "登ったことがあります",
-          "options": [
-            "登りたことがあります",
-            "登ったことをあります",
-            "登ったことがあります",
-            "登ることがあります"
-          ],
-          "distractor_notes": {
-            "登ることがあります": "Sometimes climb.",
-            "登ったことをあります": "Use が.",
-            "登りたことがあります": "Godan."
-          },
-          "grammar_explanation": "V-た + ことがあります.",
-          "default_diagnostic": "V-た + ことがあります.",
-          "hint": "V-た + ことがあります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-711",
-            "VOCAB-N5-712"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-206-V1",
-            "KANJI-N5-207-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L1-05",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the 〜たり closing verb:",
-          "target_sentence_ja": "買い物したり、料理したりします。",
-          "target_sentence_kana": "かいものしたり、りょうりしたりします。",
-          "target_sentence_romaji": "kaimono shitari, ryouri shitari shimasu.",
-          "target_sentence_en": "I shop and cook, etc.",
-          "correct_answer": "します",
-          "options": [
-            "します",
-            "います",
-            "あります",
-            "です"
-          ],
-          "distractor_notes": {
-            "です": "Never bare です.",
-            "あります": "Wrong.",
-            "います": "Wrong."
-          },
-          "grammar_explanation": "〜たり〜たりします.",
-          "default_diagnostic": "〜たり〜たりします.",
-          "hint": "〜たり〜たりします.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L1-06",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the 2-item comparison question:",
-          "target_sentence_ja": "電車とバスとどちらが速いですか？",
-          "target_sentence_kana": "でんしゃとばすとどちらがはやいですか？",
-          "target_sentence_romaji": "densha to basu to dochira ga hayai desu ka?",
-          "target_sentence_en": "Which is faster, train or bus?",
-          "correct_answer": "どちらが",
-          "options": [
-            "なにが",
-            "どちらが",
-            "どれが",
-            "だれが"
-          ],
-          "distractor_notes": {
-            "どれが": "For 3+.",
-            "なにが": "Wrong.",
-            "だれが": "Who."
-          },
-          "grammar_explanation": "2 items -> どちら.",
-          "default_diagnostic": "2 items -> どちら.",
-          "hint": "2 items -> どちら.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-722",
-            "VOCAB-N5-724"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-212-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L1-07",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the superlative marker:",
-          "target_sentence_ja": "果物の中でリンゴが一番好きです。",
-          "target_sentence_kana": "くだもののなかでりんごがいちばんすきです。",
-          "target_sentence_romaji": "kudamono no naka de ringo ga ichiban suki desu.",
-          "target_sentence_en": "I like apples best among fruits.",
-          "correct_answer": "一番",
-          "options": [
-            "とても",
-            "どちら",
-            "より",
-            "一番"
-          ],
-          "distractor_notes": {
-            "より": "2-way.",
-            "どちら": "2-way.",
-            "とても": "Very."
-          },
-          "grammar_explanation": "一番.",
-          "default_diagnostic": "一番.",
-          "hint": "一番.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-723"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-213-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L1-08",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the polite invitation:",
-          "target_sentence_ja": "一緒に晩ご飯を食べませんか？",
-          "target_sentence_kana": "いっしょにばんごはんをたべませんか？",
-          "target_sentence_romaji": "issho ni bangohan wo tabemasen ka?",
-          "target_sentence_en": "Won't you eat dinner together?",
-          "correct_answer": "食べませんか？",
-          "options": [
-            "食べません。",
-            "食べますか？",
-            "食べませんか？",
-            "食べましょうか？"
-          ],
-          "distractor_notes": {
-            "食べますか？": "Fact.",
-            "食べましょうか？": "Offer.",
-            "食べません。": "Refusal."
-          },
-          "grammar_explanation": "〜ませんか？",
-          "default_diagnostic": "〜ませんか？",
-          "hint": "〜ませんか？",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-731"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L1-09",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose the offer of help:",
-          "target_sentence_ja": "荷物をお持ちましょうか？",
-          "target_sentence_kana": "にもつをおもちましょうか？",
-          "target_sentence_romaji": "nimotsu wo o-mochimashou ka?",
-          "target_sentence_en": "Shall I carry your luggage?",
-          "correct_answer": "持ちましょうか？",
-          "options": [
-            "持ちます。",
-            "持ってください。",
-            "持ちましょうか？",
-            "持ちませんか？"
-          ],
-          "distractor_notes": {
-            "持ちませんか？": "Invite.",
-            "持ってください。": "Command.",
-            "持ちます。": "Statement."
-          },
-          "grammar_explanation": "〜ましょうか？",
-          "default_diagnostic": "〜ましょうか？",
-          "hint": "〜ましょうか？",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-732"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L1-10",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose 'my friend gave ME':",
-          "target_sentence_ja": "友達が私にプレゼントをくれました。",
-          "target_sentence_kana": "ともだちがわたしにぷれぜんとをくれました。",
-          "target_sentence_romaji": "tomodachi ga watashi ni purezento wo kuremashita.",
-          "target_sentence_en": "My friend gave me a present.",
-          "correct_answer": "くれました",
-          "options": [
-            "もらいました",
-            "あげました",
-            "かえしました",
-            "くれました"
-          ],
-          "distractor_notes": {
-            "あげました": "Wrong direction.",
-            "もらいました": "Wrong subject.",
-            "かえしました": "Returned."
-          },
-          "grammar_explanation": "Other -> ME = くれます.",
-          "default_diagnostic": "Other -> ME = くれます.",
-          "hint": "Other -> ME = くれます.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-736",
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L1-11",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Choose 'I received from my teacher':",
-          "target_sentence_ja": "私は先生に辞書をもらいました。",
-          "target_sentence_kana": "わたしはせんせいにじしょをもらいました。",
-          "target_sentence_romaji": "watashi wa sensei ni jisho wo moraimashita.",
-          "target_sentence_en": "I received a dictionary from my teacher.",
-          "correct_answer": "もらいました",
-          "options": [
-            "あげました",
-            "もらいました",
-            "かしました",
-            "くれました"
-          ],
-          "distractor_notes": {
-            "あげました": "Wrong.",
-            "くれました": "Wrong.",
-            "かしました": "Lent."
-          },
-          "grammar_explanation": "もらいました.",
-          "default_diagnostic": "もらいました.",
-          "hint": "もらいました.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L1-12",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Recall negative request:",
-          "target_sentence_ja": "パスポートを忘れないでください。",
-          "target_sentence_kana": "ぱすぽーとをわすれないでください。",
-          "target_sentence_romaji": "pasupooto wo wasurenaide kudasai.",
-          "target_sentence_en": "Please do not forget your passport.",
-          "correct_answer": "忘れないでください",
-          "options": [
-            "忘れてください",
-            "忘れないでください",
-            "忘らないでください",
-            "忘れないください"
-          ],
-          "distractor_notes": {
-            "忘らないでください": "Ichidan.",
-            "忘れてください": "Opposite.",
-            "忘れないください": "Keep で."
-          },
-          "grammar_explanation": "〜ないでください.",
-          "default_diagnostic": "〜ないでください.",
-          "hint": "〜ないでください.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L1-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Recall obligation:",
-          "target_sentence_ja": "薬を飲まなければなりません。",
-          "target_sentence_kana": "くすりをのまなければなりません。",
-          "target_sentence_romaji": "kusuri wo nomanakereba narimasen.",
-          "target_sentence_en": "I must take medicine.",
-          "correct_answer": "飲まなければなりません",
-          "options": [
-            "飲まなくてもいいです",
-            "飲んではいけません",
-            "飲みなければなりません",
-            "飲まなければなりません"
-          ],
-          "distractor_notes": {
-            "飲まなくてもいいです": "Don't have to.",
-            "飲んではいけません": "Must not.",
-            "飲みなければなりません": "む -> ま."
-          },
-          "grammar_explanation": "〜なければなりません.",
-          "default_diagnostic": "〜なければなりません.",
-          "hint": "〜なければなりません.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Maria asks if you've ever climbed Mt. Fuji or been to Japan.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L1-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Recall exemption:",
-          "target_sentence_ja": "明日は払わなくてもいいです。",
-          "target_sentence_kana": "あしたははらわなくてもいいです。",
-          "target_sentence_romaji": "ashita wa harawanakutemo ii desu.",
-          "target_sentence_en": "You don't have to pay tomorrow.",
-          "correct_answer": "払わなくてもいいです",
-          "options": [
-            "払ってはいけません",
-            "払わなければなりません",
-            "払わなくてもいいです",
-            "払あなくてもいいです"
-          ],
-          "distractor_notes": {
-            "払わなければなりません": "Must.",
-            "払ってはいけません": "Must not.",
-            "払あなくてもいいです": "う -> わ."
-          },
-          "grammar_explanation": "〜なくてもいいです.",
-          "default_diagnostic": "〜なくてもいいです.",
-          "hint": "〜なくてもいいです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L1-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Recall potential ability:",
-          "target_sentence_ja": "私は運転ができます。",
-          "target_sentence_kana": "わたしはうんてんができます。",
-          "target_sentence_romaji": "watashi wa unten ga dekimasu.",
-          "target_sentence_en": "I can drive.",
-          "correct_answer": "運転ができます",
-          "options": [
-            "運転ができます",
-            "運転がおります",
-            "運転がします",
-            "運転をできます"
-          ],
-          "distractor_notes": {
-            "運転をできます": "Use が.",
-            "運転がします": "Wrong.",
-            "運転がおります": "Wrong."
-          },
-          "grammar_explanation": "N ができます.",
-          "default_diagnostic": "N ができます.",
-          "hint": "N ができます.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-75-L2",
       "lesson_number": 2,
-      "title": "Capstone Contrast: Particles, Forms & Direction",
-      "modality": "POLARITY_VARIATION",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Invitations & Weekend Plans",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-75-L2-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Capstone Contrast: Choosing the Right Form",
-          "explanation": "Quick-fire contrast across obligation, permission, ability, experience, comparison, and direction of giving.",
-          "grammar_explanation": "Quick-fire contrast across obligation, permission, ability, experience, comparison, and direction of giving.",
-          "default_diagnostic": "Quick-fire contrast across obligation, permission, ability, experience, comparison, and direction of giving.",
-          "target_sentence_ja": "電車の方がバスより速いですが、バスの方が安いです。",
-          "target_sentence_kana": "でんしゃのほうがばすよりはやいですが、ばすのほうがやすいです。",
-          "target_sentence_romaji": "densha no hou ga basu yori hayai desu ga, basu no hou ga yasui desu.",
-          "target_sentence_en": "The train is faster than the bus, but the bus is cheaper.",
-          "hint": "Study the structure for 'The train is faster than the bus, but the bus is cheaper.' (densha no hou ga basu yori hayai desu ga, basu no hou ga yasui desu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-724",
-            "VOCAB-N5-721"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-212-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L2-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match positive and negative forms (Conversation Lab: Full N5 Real-World Fluency):",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "知っています / 知りません",
-              "romaji": "shitte imasu / shirimasen",
-              "english": "know / do not know"
-            },
-            {
-              "id": "p2",
-              "japanese": "飲まなければ / 飲まなくても",
-              "romaji": "nomanakereba / nomanakutemo",
-              "english": "must / don't have to"
-            },
-            {
-              "id": "p3",
-              "japanese": "行くこと / 行ったこと",
-              "romaji": "iku koto / itta koto",
-              "english": "sometimes / have been"
-            },
-            {
-              "id": "p4",
-              "japanese": "あげる / くれる",
-              "romaji": "ageru / kureru",
-              "english": "give out / give to me"
-            },
-            {
-              "id": "p5",
-              "japanese": "より / 一番",
-              "romaji": "yori / ichiban",
-              "english": "than / the most"
-            },
-            {
-              "id": "p6",
-              "japanese": "北 / 南",
-              "romaji": "kita / minami",
-              "english": "north / south"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Invitations & Weekend Plans",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-75-02",
+            "topic": "Invitations & Weekend Plans",
+            "scenario": "Ken invites you to see a movie together.",
+            "partner_name": "Ken",
+            "partner_avatar": "K",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "一緒に映画を見ませんか。",
+                    "kana": "いっしょにえいがをみませんか。",
+                    "romaji": "isshonieigaomimasenka。",
+                    "translation": "Won't you watch a movie together?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Accept enthusiastically with 〜ましょう or suggest an alternative:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "いいですね、見ましょう！",
+                    "kana": "いいですね、みましょう！",
+                    "romaji": "iidesune、mimashou！",
+                    "translation": "Sounds great, let's watch it!",
+                    "quality": "correct",
+                    "next_turn_id": "t2_yes",
+                    "feedback": "Warm polite acceptance with 〜ましょう!",
+                    "branch_label": "Accept ましょう"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "すみません、土曜日は忙しいですが、日曜日はどうですか。",
+                    "kana": "すみません、どようびはいそがしいですが、にちようびはどうですか。",
+                    "romaji": "sumimasen、doyoubihaisogashiidesuga、nichiyoubihadoudesuka。",
+                    "translation": "Sorry, Saturday is busy, how about Sunday?",
+                    "quality": "correct",
+                    "next_turn_id": "t2_sun",
+                    "feedback": "Very natural polite Japanese rescheduling with が!",
+                    "branch_label": "Reschedule"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、見ましょう。",
+                    "kana": "いいえ、みましょう。",
+                    "romaji": "iie、mimashou。",
+                    "translation": "Contradicts いいえ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Pair いいですね with 見ましょう."
+                  }
+                ]
+              },
+              "t2_yes": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "重いですか。持ちましょうか。",
+                    "kana": "おもいですか。もちましょうか。",
+                    "romaji": "omoidesuka。mochimashouka。",
+                    "translation": "Is it heavy? Shall I carry it for you?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Accept or decline the offer politely:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "ありがとうございます。お願いします。",
+                    "kana": "ありがとうございます。おねがいします。",
+                    "romaji": "arigatougozaimasu。onegaishimasu。",
+                    "translation": "Thank you. Yes, please.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Polite way to accept a 〜ましょうか offer.",
+                    "branch_label": "Accept help"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいえ、軽いですから、大丈夫です。",
+                    "kana": "いいえ、かるいですから、だいじょうぶです。",
+                    "romaji": "iie、karuidesukara、daijoubudesu。",
+                    "translation": "No, it's light, so I'm fine.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural reason using 軽い (light)!",
+                    "branch_label": "Decline politely"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、持ちません。",
+                    "kana": "はい、もちません。",
+                    "romaji": "hai、mochimasen。",
+                    "translation": "Awkward reply.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Accept with お願いします or decline politely with 大丈夫です."
+                  }
+                ]
+              },
+              "t2_sun": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "日曜日は大丈夫です！何時に会いますか。",
+                    "kana": "にちようびはだいじょうぶです！なんじにあいますか。",
+                    "romaji": "nichiyoubihadaijoubudesu！nanjiniaimasuka。",
+                    "translation": "Sunday works! What time shall we meet?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Suggest 2:00 PM at Tokyo Station:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "午後二時に東京駅で会いましょう。",
+                    "kana": "ごごにじにとうきょうえきであいましょう。",
+                    "romaji": "gogonijinitoukyouekideaimashou。",
+                    "translation": "Let's meet at Tokyo Station at 2:00 PM.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Combines time に, place で, and 〜ましょう!",
+                    "branch_label": "Let's meet"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "二時はどうですか。",
+                    "kana": "にじはどうですか。",
+                    "romaji": "nijihadoudesuka。",
+                    "translation": "How about 2:00?",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural suggestion.",
+                    "branch_label": "Soft ask"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "二時で会いましょうか。",
+                    "kana": "にじであいましょうか。",
+                    "romaji": "nijideaimashouka。",
+                    "translation": "Uses で on clock time.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always use に for clock time: 二時に."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You handled 〜ませんか, 〜ましょう, and 〜ましょうか naturally!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "わかりました！",
+                    "kana": "わかりました！",
+                    "romaji": "wakarimashita！",
+                    "translation": "Sounds good!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Smooth invitation & scheduling chat!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-703",
-            "VOCAB-N5-721",
-            "VOCAB-N5-723"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-204-V1",
-            "KANJI-N5-205-V1",
-            "KANJI-N5-213-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L2-03",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Negative of 知っています (know):",
-          "target_sentence_ja": "いいえ、知りません。",
-          "target_sentence_kana": "いいえ、しりません。",
-          "target_sentence_romaji": "iie, shirimasen.",
-          "target_sentence_en": "No, I do not know.",
-          "correct_answer": "知りません",
-          "options": [
-            "知らないです",
-            "知っていません",
-            "知りません",
-            "分かりません"
-          ],
-          "distractor_notes": {
-            "知っていません": "Classic trap! Never 知っていません.",
-            "知らないです": "Casual; polite is 知りません.",
-            "分かりません": "Means don't understand."
-          },
-          "grammar_explanation": "知っています ↔ 知りません.",
-          "default_diagnostic": "知っています ↔ 知りません.",
-          "hint": "知っています ↔ 知りません.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L2-04",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Not 'must', mean 'don't have to':",
-          "target_sentence_ja": "今日は掃除しなくてもいいです。",
-          "target_sentence_kana": "きょうはそうじしなくてもいいです。",
-          "target_sentence_romaji": "kyou wa souji shinakutemo ii desu.",
-          "target_sentence_en": "You do not have to clean today.",
-          "correct_answer": "しなくてもいいです",
-          "options": [
-            "しなければなりません",
-            "しなくてもいいです",
-            "しないでください",
-            "してはいけません"
-          ],
-          "distractor_notes": {
-            "しなければなりません": "Must.",
-            "してはいけません": "Must not.",
-            "しないでください": "Please don't."
-          },
-          "grammar_explanation": "〜なくてもいいです.",
-          "default_diagnostic": "〜なくてもいいです.",
-          "hint": "〜なくてもいいです.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Ken invites you to see a movie together.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-714"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L2-05",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Not 'going to', mean 'have been':",
-          "target_sentence_ja": "温泉に入ったことがあります。",
-          "target_sentence_kana": "おんせんにはいったことがあります。",
-          "target_sentence_romaji": "onsen ni haitta koto ga arimasu.",
-          "target_sentence_en": "I have been to a hot spring.",
-          "correct_answer": "入ったことがあります",
-          "options": [
-            "入ったことがあります",
-            "入ることができます",
-            "入ることがあります",
-            "入るつもりです"
-          ],
-          "distractor_notes": {
-            "入るつもりです": "Plan to.",
-            "入ることができます": "Can.",
-            "入ることがあります": "Sometimes."
-          },
-          "grammar_explanation": "V-た + ことがあります.",
-          "default_diagnostic": "V-た + ことがあります.",
-          "hint": "V-た + ことがあります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-711",
-            "VOCAB-N5-713",
-            "VOCAB-N5-703"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L2-06",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Not 'all', mean 'examples like':",
-          "target_sentence_ja": "映画を見たり、音楽を聞いたりします。",
-          "target_sentence_kana": "えいがをみたり、おんがくをきいたりします。",
-          "target_sentence_romaji": "eiga wo mitari, ongaku wo kiitari shimasu.",
-          "target_sentence_en": "I watch movies, listen to music, etc.",
-          "correct_answer": "見たり、音楽を聞いたり",
-          "options": [
-            "見て、聞いて",
-            "見ます、聞きます",
-            "見たり、音楽を聞いたり",
-            "見たり、聞いたりです"
-          ],
-          "distractor_notes": {
-            "見ます、聞きます": "Separate.",
-            "見て、聞いて": "Sequential.",
-            "見たり、聞いたりです": "Needs します."
-          },
-          "grammar_explanation": "〜たり〜たりします.",
-          "default_diagnostic": "〜たり〜たりします.",
-          "hint": "〜たり〜たりします.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-704"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L2-07",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Not 3+, mean 2 choices:",
-          "target_sentence_ja": "白い靴と黒い靴とどちらがいいですか？",
-          "target_sentence_kana": "しろいくつとくろいくつとどちらがいいですか？",
-          "target_sentence_romaji": "shiroi kutsu to kuroi kutsu to dochira ga ii desu ka?",
-          "target_sentence_en": "Which do you prefer, white or black shoes?",
-          "correct_answer": "どちらが",
-          "options": [
-            "どれが",
-            "なにが",
-            "一番",
-            "どちらが"
-          ],
-          "distractor_notes": {
-            "どれが": "For 3+.",
-            "なにが": "Wrong.",
-            "一番": "Superlative."
-          },
-          "grammar_explanation": "どちら for 2.",
-          "default_diagnostic": "どちら for 2.",
-          "hint": "どちら for 2.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-722"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-208-V1",
-            "KANJI-N5-209-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L2-08",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Not 'give out', mean 'give TO ME':",
-          "target_sentence_ja": "母が私にお土産をくれました。",
-          "target_sentence_kana": "ははがわたしにおみやげをくれました。",
-          "target_sentence_romaji": "haha ga watashi ni omiyage wo kuremashita.",
-          "target_sentence_en": "My mother gave me a souvenir.",
-          "correct_answer": "くれました",
-          "options": [
-            "くれました",
-            "もらいました",
-            "おくりました",
-            "あげました"
-          ],
-          "distractor_notes": {
-            "あげました": "Wrong.",
-            "もらいました": "Wrong subject.",
-            "おくりました": "Sent."
-          },
-          "grammar_explanation": "くれました.",
-          "default_diagnostic": "くれました.",
-          "hint": "くれました.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L2-09",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Noun + ので link:",
-          "target_sentence_ja": "病気なので、今日は休みます。",
-          "target_sentence_kana": "びょうきなので、きょうはやすみます。",
-          "target_sentence_romaji": "byouki nanode, kyou wa yasumimasu.",
-          "target_sentence_en": "Since I am sick, I take today off.",
-          "correct_answer": "病気なので",
-          "options": [
-            "病気なから",
-            "病気ので",
-            "病気だので",
-            "病気なので"
-          ],
-          "distractor_notes": {
-            "病気だので": "Never だので.",
-            "病気ので": "Missing な.",
-            "病気なから": "Wrong."
-          },
-          "grammar_explanation": "Noun + なので.",
-          "default_diagnostic": "Noun + なので.",
-          "hint": "Noun + なので.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-113-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L2-10",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Before eating (past main clause):",
-          "target_sentence_ja": "食べる前に手を洗いました。",
-          "target_sentence_kana": "たべるまえにてをあらいました。",
-          "target_sentence_romaji": "taberu mae ni te wo araimashita.",
-          "target_sentence_en": "I washed my hands before eating.",
-          "correct_answer": "食べる前に",
-          "options": [
-            "食べます前に",
-            "食べるの前に",
-            "食べる前に",
-            "食べた前に"
-          ],
-          "distractor_notes": {
-            "食べた前に": "Keep dict form.",
-            "食べるの前に": "No の.",
-            "食べます前に": "Plain form."
-          },
-          "grammar_explanation": "Always V-dict + 前に.",
-          "default_diagnostic": "Always V-dict + 前に.",
-          "hint": "Always V-dict + 前に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L2-11",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "い-adj state change:",
-          "target_sentence_ja": "春になると暖かくなります。",
-          "target_sentence_kana": "はるになるとあたたかくなります。",
-          "target_sentence_romaji": "haru ni naru to atatakaku narimasu.",
-          "target_sentence_en": "When spring comes it gets warm.",
-          "correct_answer": "暖かくなります",
-          "options": [
-            "暖かなります",
-            "暖かくになります",
-            "暖かくなります",
-            "暖かいになります"
-          ],
-          "distractor_notes": {
-            "暖かいになります": "Drop い + く.",
-            "暖かくになります": "No に.",
-            "暖かなります": "Wrong."
-          },
-          "grammar_explanation": "い-adj -> く.",
-          "default_diagnostic": "い-adj -> く.",
-          "hint": "い-adj -> く.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L2-12",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "きれい (な-adj) state change:",
-          "target_sentence_ja": "部屋がきれいになりました。",
-          "target_sentence_kana": "へやがきれいになりました。",
-          "target_sentence_romaji": "heya ga kirei ni narimashita.",
-          "target_sentence_en": "The room became clean.",
-          "correct_answer": "きれいになりました",
-          "options": [
-            "きれくなる",
-            "きれいになりました",
-            "きれくなりました",
-            "きれいなりました"
-          ],
-          "distractor_notes": {
-            "きれくなりました": "な-adj takes に.",
-            "きれいなりました": "Missing に.",
-            "きれくなる": "Wrong."
-          },
-          "grammar_explanation": "きれい + に.",
-          "default_diagnostic": "きれい + に.",
-          "hint": "きれい + に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L2-13",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Plain negative of 来る:",
-          "target_sentence_ja": "今日は雨が降って、彼は来ない。",
-          "target_sentence_kana": "きょうはあめがふって、かれはこない。",
-          "target_sentence_romaji": "kyou wa ame ga futte, kare wa konai.",
-          "target_sentence_en": "It is raining today, so he is not coming.",
-          "correct_answer": "来ない (こない)",
-          "options": [
-            "きない",
-            "来ない (こない)",
-            "くらない",
-            "こないで"
-          ],
-          "distractor_notes": {
-            "きない": "Means don't wear.",
-            "くらない": "Invalid.",
-            "こないで": "Request."
-          },
-          "grammar_explanation": "来る -> こない.",
-          "default_diagnostic": "来る -> こない.",
-          "hint": "来る -> こない.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L2-14",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Plain negative of ある:",
-          "target_sentence_ja": "今日は時間がない。",
-          "target_sentence_kana": "きょうはじかんがない。",
-          "target_sentence_romaji": "kyou wa jikan ga nai.",
-          "target_sentence_en": "I have no time today.",
-          "correct_answer": "ない",
-          "options": [
-            "ありない",
-            "いない",
-            "ない",
-            "あらない"
-          ],
-          "distractor_notes": {
-            "あらない": "Invalid.",
-            "いない": "Animate.",
-            "ありない": "Invalid."
-          },
-          "grammar_explanation": "ある -> ない.",
-          "default_diagnostic": "ある -> ない.",
-          "hint": "ある -> ない.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L2-15",
-          "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Comparison winner:",
-          "target_sentence_ja": "新幹線の方が飛行機より安いです。",
-          "target_sentence_kana": "しんかんせんのほうがひこうきよりやすいです。",
-          "target_sentence_romaji": "shinkansen no hou ga hikouki yori yasui desu.",
-          "target_sentence_en": "The bullet train is cheaper than the plane.",
-          "correct_answer": "の方が",
-          "options": [
-            "の方が",
-            "が一番",
-            "より",
-            "も"
-          ],
-          "distractor_notes": {
-            "より": "Wrong position.",
-            "が一番": "3+.",
-            "も": "Both."
-          },
-          "grammar_explanation": "の方が.",
-          "default_diagnostic": "の方が.",
-          "hint": "の方が.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-721"
-          ],
-          "kanji_variant_refs": []
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-75-L3",
       "lesson_number": 3,
-      "title": "Capstone Assembly: Real-World Expressions",
-      "modality": "SYNTACTIC_ASSEMBLY",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Giving & Receiving Gifts",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-75-L3-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Capstone Assembly: Fluent N5 Sentences",
-          "explanation": "Build natural, complex JLPT N5 sentences spanning all 15 batches.",
-          "grammar_explanation": "Build natural, complex JLPT N5 sentences spanning all 15 batches.",
-          "default_diagnostic": "Build natural, complex JLPT N5 sentences spanning all 15 batches.",
-          "target_sentence_ja": "来月友達と日本へ行くつもりです。",
-          "target_sentence_kana": "らいげつともだちとにほんへいくつもりです。",
-          "target_sentence_romaji": "raigetsu tomodachi to nihon e iku tsumori desu.",
-          "target_sentence_en": "Next month I plan to go to Japan with a friend.",
-          "hint": "Study the structure for 'Next month I plan to go to Japan with a friend.' (raigetsu tomodachi to nihon e iku tsumori desu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Giving & Receiving Gifts",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-75-03",
+            "topic": "Giving & Receiving Gifts",
+            "scenario": "Lisa asks who gave you that present.",
+            "partner_name": "Lisa",
+            "partner_avatar": "L",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "そのプレゼントはきれいですね。",
+                    "kana": "そのぷれぜんとはきれいですね。",
+                    "romaji": "sonopurezentohakireidesune。",
+                    "translation": "That present is pretty!"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Tell Lisa your friend gave it to you (use くれました or もらいました!):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "友達がくれました。",
+                    "kana": "ともだちがくれました。",
+                    "romaji": "tomodachigakuremashita。",
+                    "translation": "My friend gave it to me.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_gave",
+                    "feedback": "Use くれる when someone gives something TO YOU!",
+                    "branch_label": "くれる direction"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "友達にもらいました。",
+                    "kana": "ともだちにもらいました。",
+                    "romaji": "tomodachinimoraimashita。",
+                    "translation": "I received it from my friend.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_got",
+                    "feedback": "Use もらう with に/から when you receive from someone!",
+                    "branch_label": "もらう direction"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "友達が私にあげました。",
+                    "kana": "ともだちがわたしにあげました。",
+                    "romaji": "tomodachigawatashiniagemashita。",
+                    "translation": "Wrong giving direction.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "NEVER use あげる when YOU are the receiver — use くれる or もらう!"
+                  }
+                ]
+              },
+              "t2_gave": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "いいですね！何のプレゼントですか。",
+                    "kana": "いいですね！なんのぷれぜんとですか。",
+                    "romaji": "iidesune！nannopurezentodesuka。",
+                    "translation": "Nice! What kind of present is it?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say you gave flowers to your mother too:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "私は母に花をあげました。",
+                    "kana": "わたしはははにはなをあげました。",
+                    "romaji": "watashihahahanihanaoagemashita。",
+                    "translation": "I gave flowers to my mother.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Exact directionality: I give → someone = あげる!",
+                    "branch_label": "あげる direction"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "赤い花をもらいました。",
+                    "kana": "あかいはなをもらいました。",
+                    "romaji": "akaihanaomoraimashita。",
+                    "translation": "I received red flowers.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Color 赤い + もらいました.",
+                    "branch_label": "Red flowers"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "私は母に花をくれました。",
+                    "kana": "わたしはははにはなをくれました。",
+                    "romaji": "watashihahahanihanaokuremashita。",
+                    "translation": "Wrong direction for 'I gave mom'.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "When YOU give to someone else, always use あげる!"
+                  }
+                ]
+              },
+              "t2_got": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "青いシャツですね。昨日見た映画はどうでしたか。",
+                    "kana": "あおいしゃつですね。きのうみたえいがはどうでしたか。",
+                    "romaji": "aoishatsudesune。kinoumitaeigahadoudeshitaka。",
+                    "translation": "It's a blue shirt. How was the movie you saw yesterday?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer using plain past modifier + comparison:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "昨日見た映画は一番よかったです。",
+                    "kana": "きのうみたえいがはいちばんよかったです。",
+                    "romaji": "kinoumitaeigahaichibanyokattadesu。",
+                    "translation": "The movie I saw yesterday was the best.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "昨日見た映画 modifies 映画 cleanly + 一番よかった!",
+                    "branch_label": "Plain past mod"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "とても楽しかったです。",
+                    "kana": "とてもたのしかったです。",
+                    "romaji": "totemotanoshikattadesu。",
+                    "translation": "It was very fun.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Clean past い-adjective.",
+                    "branch_label": "Simple"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "昨日見ました映画はよかった。",
+                    "kana": "きのうみましたえいがはよかった。",
+                    "romaji": "kinoumimashitaeigahayokatta。",
+                    "translation": "Polite verb inside noun mod.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use plain past た-form before a noun: 見た映画."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、いいですね！",
+                    "kana": "ああ、いいですね！",
+                    "romaji": "aa、iidesune！",
+                    "translation": "Oh, wonderful!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You nailed あげる / くれる / もらう directionality!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Natural gift & movie conversation!"
+              }
+            }
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L3-02",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I have been to Japan.'",
-          "target_sentence_ja": "日本へ行ったことがあります。",
-          "target_sentence_kana": "にほんへいったことがあります。",
-          "target_sentence_romaji": "nihon e itta koto ga arimasu.",
-          "target_sentence_en": "I have been to Japan.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "日本"
-            },
-            {
-              "id": "t2",
-              "text": "へ"
-            },
-            {
-              "id": "t3",
-              "text": "行った"
-            },
-            {
-              "id": "t4",
-              "text": "こと"
-            },
-            {
-              "id": "t5",
-              "text": "が"
-            },
-            {
-              "id": "t6",
-              "text": "あります"
-            },
-            {
-              "id": "t7",
-              "text": "行いた"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "日本へ行ったことがあります",
-            "日本 へ 行った こと が あります",
-            "日本へ行ったことがあります。",
-            "日本 へ 行った こと が あります。"
-          ],
-          "grammar_explanation": "行ったことがあります.",
-          "default_diagnostic": "行ったことがあります.",
-          "hint": "行ったことがあります.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Lisa asks who gave you that present.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-711",
-            "VOCAB-N5-703"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L3-03",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I clean and do laundry on Sundays.'",
-          "target_sentence_ja": "日曜日は掃除したり洗濯したりします。",
-          "target_sentence_kana": "にちようびはそうじしたりせんたくしたりします。",
-          "target_sentence_romaji": "nichiyoubi wa souji shitari sentaku shitari shimasu.",
-          "target_sentence_en": "I clean and do laundry on Sundays.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "日曜日"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "掃除"
-            },
-            {
-              "id": "t4",
-              "text": "したり"
-            },
-            {
-              "id": "t5",
-              "text": "洗濯"
-            },
-            {
-              "id": "t6",
-              "text": "したり"
-            },
-            {
-              "id": "t7",
-              "text": "します"
-            },
-            {
-              "id": "t8",
-              "text": "です"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "日曜日は掃除したり洗濯したりします",
-            "日曜日 は 掃除 したり 洗濯 したり します",
-            "日曜日は掃除したり洗濯したりします。",
-            "日曜日 は 掃除 したり 洗濯 したり します。"
-          ],
-          "grammar_explanation": "〜たり〜たりします.",
-          "default_diagnostic": "〜たり〜たりします.",
-          "hint": "〜たり〜たりします.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-715",
-            "VOCAB-N5-714",
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L3-04",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Airplanes are faster than trains.'",
-          "target_sentence_ja": "飛行機は電車より速いです。",
-          "target_sentence_kana": "ひこうきはでんしゃよりはやいです。",
-          "target_sentence_romaji": "hikouki wa densha yori hayai desu.",
-          "target_sentence_en": "Airplanes are faster than trains.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "飛行機"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "電車"
-            },
-            {
-              "id": "t4",
-              "text": "より"
-            },
-            {
-              "id": "t5",
-              "text": "速い"
-            },
-            {
-              "id": "t6",
-              "text": "です"
-            },
-            {
-              "id": "t7",
-              "text": "遅い"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "飛行機は電車より速いです",
-            "飛行機 は 電車 より 速い です",
-            "飛行機は電車より速いです。",
-            "飛行機 は 電車 より 速い です。"
-          ],
-          "grammar_explanation": "より速い.",
-          "default_diagnostic": "より速い.",
-          "hint": "より速い.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-724",
-            "VOCAB-N5-721"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-212-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L3-05",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Among seasons, I like spring best.'",
-          "target_sentence_ja": "季節の中で春が一番好きです。",
-          "target_sentence_kana": "きせつのなかではるがいちばんすきです。",
-          "target_sentence_romaji": "kisetsu no naka de haru ga ichiban suki desu.",
-          "target_sentence_en": "Among seasons, I like spring best.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "季節"
-            },
-            {
-              "id": "t2",
-              "text": "の"
-            },
-            {
-              "id": "t3",
-              "text": "中"
-            },
-            {
-              "id": "t4",
-              "text": "で"
-            },
-            {
-              "id": "t5",
-              "text": "春"
-            },
-            {
-              "id": "t6",
-              "text": "が"
-            },
-            {
-              "id": "t7",
-              "text": "一番"
-            },
-            {
-              "id": "t8",
-              "text": "好き"
-            },
-            {
-              "id": "t9",
-              "text": "です"
-            },
-            {
-              "id": "t10",
-              "text": "に"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7",
-              "t8",
-              "t9"
-            ]
-          ],
-          "acceptable_answers": [
-            "季節の中で春が一番好きです",
-            "季節 の 中 で 春 が 一番 好き です",
-            "季節の中で春が一番好きです。",
-            "季節 の 中 で 春 が 一番 好き です。"
-          ],
-          "grammar_explanation": "一番好き.",
-          "default_diagnostic": "一番好き.",
-          "hint": "一番好き.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-723"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-213-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L3-06",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Won't you go together?'",
-          "target_sentence_ja": "一緒に行きませんか？",
-          "target_sentence_kana": "いっしょにいきませんか？",
-          "target_sentence_romaji": "issho ni ikimasen ka?",
-          "target_sentence_en": "Won't you go together?",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "一緒"
-            },
-            {
-              "id": "t2",
-              "text": "に"
-            },
-            {
-              "id": "t3",
-              "text": "行きませんか"
-            },
-            {
-              "id": "t4",
-              "text": "行きましょう"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3"
-            ]
-          ],
-          "acceptable_answers": [
-            "一緒に行きませんか",
-            "一緒 に 行きませんか",
-            "一緒に行きませんか？",
-            "一緒 に 行きませんか？"
-          ],
-          "grammar_explanation": "行きませんか？",
-          "default_diagnostic": "行きませんか？",
-          "hint": "行きませんか？",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-731"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L3-07",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Shall I carry your bag?'",
-          "target_sentence_ja": "鞄を持ちましょうか？",
-          "target_sentence_kana": "かばんをもちましょうか？",
-          "target_sentence_romaji": "kaban wo mochimashou ka?",
-          "target_sentence_en": "Shall I carry your bag?",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "鞄"
-            },
-            {
-              "id": "t2",
-              "text": "を"
-            },
-            {
-              "id": "t3",
-              "text": "持ちましょう"
-            },
-            {
-              "id": "t4",
-              "text": "か"
-            },
-            {
-              "id": "t5",
-              "text": "持ちませんか"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4"
-            ]
-          ],
-          "acceptable_answers": [
-            "鞄を持ちましょうか",
-            "鞄 を 持ちましょう か",
-            "鞄を持ちましょうか？",
-            "鞄 を 持ちましょう か？"
-          ],
-          "grammar_explanation": "持ちましょうか？",
-          "default_diagnostic": "持ちましょうか？",
-          "hint": "持ちましょうか？",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-732"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L3-08",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'My friend gave me a present.'",
-          "target_sentence_ja": "友達が私にプレゼントをくれました。",
-          "target_sentence_kana": "ともだちがわたしにぷれぜんとをくれました。",
-          "target_sentence_romaji": "tomodachi ga watashi ni purezento wo kuremashita.",
-          "target_sentence_en": "My friend gave me a present.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "友達"
-            },
-            {
-              "id": "t2",
-              "text": "が"
-            },
-            {
-              "id": "t3",
-              "text": "私"
-            },
-            {
-              "id": "t4",
-              "text": "に"
-            },
-            {
-              "id": "t5",
-              "text": "プレゼント"
-            },
-            {
-              "id": "t6",
-              "text": "を"
-            },
-            {
-              "id": "t7",
-              "text": "くれました"
-            },
-            {
-              "id": "t8",
-              "text": "あげました"
-            },
-            {
-              "id": "t9",
-              "text": "僕"
-            },
-            {
-              "id": "t10",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ],
-            [
-              "t1",
-              "t2",
-              "t9",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ],
-            [
-              "t1",
-              "t2",
-              "t10",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "友達が私にプレゼントをくれました",
-            "友達 が 私 に プレゼント を くれました",
-            "友達が私にプレゼントをくれました。",
-            "友達 が 私 に プレゼント を くれました。",
-            "友達が僕にプレゼントをくれました",
-            "友達 が 僕 に プレゼント を くれました",
-            "友達が僕にプレゼントをくれました。",
-            "友達 が 僕 に プレゼント を くれました。",
-            "友達が俺にプレゼントをくれました",
-            "友達 が 俺 に プレゼント を くれました",
-            "友達が俺にプレゼントをくれました。",
-            "友達 が 俺 に プレゼント を くれました。"
-          ],
-          "grammar_explanation": "くれました.",
-          "default_diagnostic": "くれました.",
-          "hint": "くれました.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-736",
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L3-09",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I received a book from my teacher.'",
-          "target_sentence_ja": "私は先生に本をもらいました。",
-          "target_sentence_kana": "わたしはせんせいにほんをもらいました。",
-          "target_sentence_romaji": "watashi wa sensei ni hon wo moraimashita.",
-          "target_sentence_en": "I received a book from my teacher.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "私"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "先生"
-            },
-            {
-              "id": "t4",
-              "text": "に"
-            },
-            {
-              "id": "t5",
-              "text": "本"
-            },
-            {
-              "id": "t6",
-              "text": "を"
-            },
-            {
-              "id": "t7",
-              "text": "もらいました"
-            },
-            {
-              "id": "t8",
-              "text": "あげました"
-            },
-            {
-              "id": "t9",
-              "text": "僕"
-            },
-            {
-              "id": "t10",
-              "text": "俺"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ],
-            [
-              "t9",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ],
-            [
-              "t10",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "私は先生に本をもらいました",
-            "私 は 先生 に 本 を もらいました",
-            "私は先生に本をもらいました。",
-            "私 は 先生 に 本 を もらいました。",
-            "僕は先生に本をもらいました",
-            "僕 は 先生 に 本 を もらいました",
-            "僕は先生に本をもらいました。",
-            "僕 は 先生 に 本 を もらいました。",
-            "俺は先生に本をもらいました",
-            "俺 は 先生 に 本 を もらいました",
-            "俺は先生に本をもらいました。",
-            "俺 は 先生 に 本 を もらいました。"
-          ],
-          "grammar_explanation": "もらいました.",
-          "default_diagnostic": "もらいました.",
-          "hint": "もらいました.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L3-10",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Since I am sick, I take medicine.'",
-          "target_sentence_ja": "病気なので、薬を飲みます。",
-          "target_sentence_kana": "びょうきなので、くすりをのみます。",
-          "target_sentence_romaji": "byouki nanode, kusuri wo nomimasu.",
-          "target_sentence_en": "Since I am sick, I take medicine.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "病気"
-            },
-            {
-              "id": "t2",
-              "text": "な"
-            },
-            {
-              "id": "t3",
-              "text": "ので"
-            },
-            {
-              "id": "t4",
-              "text": "薬"
-            },
-            {
-              "id": "t5",
-              "text": "を"
-            },
-            {
-              "id": "t6",
-              "text": "飲みます"
-            },
-            {
-              "id": "t7",
-              "text": "だ"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "病気なので薬を飲みます",
-            "病気 な ので 薬 を 飲みます",
-            "病気なので薬を飲みます。",
-            "病気 な ので 薬 を 飲みます。"
-          ],
-          "grammar_explanation": "病気なので.",
-          "default_diagnostic": "病気なので.",
-          "hint": "病気なので.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": [
-            "KANJI-N5-113-V2"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L3-11",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Please do not forget your passport.'",
-          "target_sentence_ja": "パスポートを忘れないでください。",
-          "target_sentence_kana": "ぱすぽーとをわすれないでください。",
-          "target_sentence_romaji": "pasupooto wo wasurenaide kudasai.",
-          "target_sentence_en": "Please do not forget your passport.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "パスポート"
-            },
-            {
-              "id": "t2",
-              "text": "を"
-            },
-            {
-              "id": "t3",
-              "text": "忘れない"
-            },
-            {
-              "id": "t4",
-              "text": "で"
-            },
-            {
-              "id": "t5",
-              "text": "ください"
-            },
-            {
-              "id": "t6",
-              "text": "忘らない"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "パスポートを忘れないでください",
-            "パスポート を 忘れない で ください",
-            "パスポートを忘れないでください。",
-            "パスポート を 忘れない で ください。"
-          ],
-          "grammar_explanation": "忘れないでください.",
-          "default_diagnostic": "忘れないでください.",
-          "hint": "忘れないでください.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L3-12",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'You do not have to pay today.'",
-          "target_sentence_ja": "今日は払わなくてもいいです。",
-          "target_sentence_kana": "きょうははらわなくてもいいです。",
-          "target_sentence_romaji": "kyou wa harawanakutemo ii desu.",
-          "target_sentence_en": "You do not have to pay today.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "今日"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "払わなくても"
-            },
-            {
-              "id": "t4",
-              "text": "いい"
-            },
-            {
-              "id": "t5",
-              "text": "です"
-            },
-            {
-              "id": "t6",
-              "text": "なりません"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "今日は払わなくてもいいです",
-            "今日 は 払わなくても いい です",
-            "今日は払わなくてもいいです。",
-            "今日 は 払わなくても いい です。"
-          ],
-          "grammar_explanation": "払わなくてもいいです.",
-          "default_diagnostic": "払わなくてもいいです.",
-          "hint": "払わなくてもいいです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L3-13",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'My hobby is taking photos.'",
-          "target_sentence_ja": "趣味は写真を撮ることです。",
-          "target_sentence_kana": "しゅみはしゃしんをとることです。",
-          "target_sentence_romaji": "shumi wa shashin wo toru koto desu.",
-          "target_sentence_en": "My hobby is taking photos.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "趣味"
-            },
-            {
-              "id": "t2",
-              "text": "は"
-            },
-            {
-              "id": "t3",
-              "text": "写真"
-            },
-            {
-              "id": "t4",
-              "text": "を"
-            },
-            {
-              "id": "t5",
-              "text": "撮る"
-            },
-            {
-              "id": "t6",
-              "text": "こと"
-            },
-            {
-              "id": "t7",
-              "text": "です"
-            },
-            {
-              "id": "t8",
-              "text": "撮りる"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6",
-              "t7"
-            ]
-          ],
-          "acceptable_answers": [
-            "趣味は写真を撮ることです",
-            "趣味 は 写真 を 撮る こと です",
-            "趣味は写真を撮ることです。",
-            "趣味 は 写真 を 撮る こと です。"
-          ],
-          "grammar_explanation": "撮ることです.",
-          "default_diagnostic": "撮ることです.",
-          "hint": "撮ることです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L3-14",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'I can play the guitar.'",
-          "target_sentence_ja": "ギターを弾くことができます。",
-          "target_sentence_kana": "ぎたーをひくことができます。",
-          "target_sentence_romaji": "gitaa wo hiku koto ga dekimasu.",
-          "target_sentence_en": "I can play the guitar.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "ギター"
-            },
-            {
-              "id": "t2",
-              "text": "を"
-            },
-            {
-              "id": "t3",
-              "text": "弾く"
-            },
-            {
-              "id": "t4",
-              "text": "こと"
-            },
-            {
-              "id": "t5",
-              "text": "が"
-            },
-            {
-              "id": "t6",
-              "text": "できます"
-            },
-            {
-              "id": "t7",
-              "text": "弾きる"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5",
-              "t6"
-            ]
-          ],
-          "acceptable_answers": [
-            "ギターを弾くことができます",
-            "ギター を 弾く こと が できます",
-            "ギターを弾くことができます。",
-            "ギター を 弾く こと が できます。"
-          ],
-          "grammar_explanation": "弾くことができます.",
-          "default_diagnostic": "弾くことができます.",
-          "hint": "弾くことができます.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L3-15",
-          "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Assemble: 'Before sleeping, I read a book.'",
-          "target_sentence_ja": "寝る前に本を読みます。",
-          "target_sentence_kana": "ねるまえにほんをよみます。",
-          "target_sentence_romaji": "neru mae ni hon wo yomimasu.",
-          "target_sentence_en": "Before sleeping, I read a book.",
-          "tokens": [
-            {
-              "id": "t1",
-              "text": "寝る"
-            },
-            {
-              "id": "t2",
-              "text": "前に"
-            },
-            {
-              "id": "t3",
-              "text": "本"
-            },
-            {
-              "id": "t4",
-              "text": "を"
-            },
-            {
-              "id": "t5",
-              "text": "読みます"
-            },
-            {
-              "id": "t6",
-              "text": "寝た"
-            }
-          ],
-          "acceptable_token_sequences": [
-            [
-              "t1",
-              "t2",
-              "t3",
-              "t4",
-              "t5"
-            ]
-          ],
-          "acceptable_answers": [
-            "寝る前に本を読みます",
-            "寝る 前に 本 を 読みます",
-            "寝る前に本を読みます。",
-            "寝る 前に 本 を 読みます。"
-          ],
-          "grammar_explanation": "寝る前に.",
-          "default_diagnostic": "寝る前に.",
-          "hint": "寝る前に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-75-L4",
       "lesson_number": 4,
-      "title": "Capstone Cloze: Final N5 Accuracy Check",
-      "modality": "PARTICLE_CLOZE_DISCRIMINATION",
-      "xp_reward": 36,
-      "total_screens": 15,
+      "title": "Comparing Things & Superlatives",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-75-L4-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Capstone Cloze: Final Particle & Form Audit",
-          "explanation": "Verify your mastery of N5 particles, verb forms, comparisons, and giving/receiving.",
-          "grammar_explanation": "Verify your mastery of N5 particles, verb forms, comparisons, and giving/receiving.",
-          "default_diagnostic": "Verify your mastery of N5 particles, verb forms, comparisons, and giving/receiving.",
-          "target_sentence_ja": "私は富士山に登ったことがあります。",
-          "target_sentence_kana": "わたしはふじさんにのぼったことがあります。",
-          "target_sentence_romaji": "watashi wa fujisan ni nobotta koto ga arimasu.",
-          "target_sentence_en": "I have climbed Mt. Fuji.",
-          "hint": "Study the structure for 'I have climbed Mt. Fuji.' (watashi wa fujisan ni nobotta koto ga arimasu.).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-711",
-            "VOCAB-N5-712"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-206-V1",
-            "KANJI-N5-207-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L4-02",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Plain past of 行く:",
-          "sentence_with_blank": "先週大阪へ[___]。",
-          "target_sentence_ja": "先週大阪へ行った。",
-          "target_sentence_kana": "せんしゅうおおさかへいった。",
-          "target_sentence_romaji": "senshuu oosaka e itta.",
-          "target_sentence_en": "Last week I went to Osaka.",
-          "correct_answer": "行った",
-          "options": [
-            "行ったの",
-            "行きった",
-            "行いた",
-            "行った"
-          ],
-          "distractor_notes": {
-            "行いた": "Irregular.",
-            "行きった": "Invalid.",
-            "行ったの": "Not needed."
-          },
-          "grammar_explanation": "行った.",
-          "default_diagnostic": "行った.",
-          "hint": "行った.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-703"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L4-03",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Experience particle:",
-          "sentence_with_blank": "日本料理を作ったこと[___]あります。",
-          "target_sentence_ja": "日本料理を作ったことがあります。",
-          "target_sentence_kana": "にほんりょうりをつくったことがあります。",
-          "target_sentence_romaji": "nihon ryouri wo tsukutta koto ga arimasu.",
-          "target_sentence_en": "I have made Japanese food.",
-          "correct_answer": "が",
-          "options": [
-            "に",
-            "が",
-            "で",
-            "を"
-          ],
-          "distractor_notes": {
-            "を": "Never を.",
-            "に": "Wrong.",
-            "で": "Wrong."
-          },
-          "grammar_explanation": "が.",
-          "default_diagnostic": "が.",
-          "hint": "が.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-711"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L4-04",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Closing verb of 〜たり:",
-          "sentence_with_blank": "掃除したり洗濯したり[___]。",
-          "target_sentence_ja": "掃除したり洗濯したりします。",
-          "target_sentence_kana": "そうじしたりせんたくしたりします。",
-          "target_sentence_romaji": "souji shitari sentaku shitari shimasu.",
-          "target_sentence_en": "I clean and do laundry, etc.",
-          "correct_answer": "します",
-          "options": [
-            "あります",
-            "います",
-            "します",
-            "です"
-          ],
-          "distractor_notes": {
-            "です": "Never bare です.",
-            "あります": "Wrong.",
-            "います": "Wrong."
-          },
-          "grammar_explanation": "します.",
-          "default_diagnostic": "します.",
-          "hint": "します.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-715",
-            "VOCAB-N5-714",
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L4-05",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Comparison particle:",
-          "sentence_with_blank": "夏は春[___]暑いです。",
-          "target_sentence_ja": "夏は春より暑いです。",
-          "target_sentence_kana": "なつははるよりあついです。",
-          "target_sentence_romaji": "natsu wa haru yori atsui desu.",
-          "target_sentence_en": "Summer is hotter than spring.",
-          "correct_answer": "より",
-          "options": [
-            "で",
-            "まで",
-            "から",
-            "より"
-          ],
-          "distractor_notes": {
-            "から": "From.",
-            "まで": "Until.",
-            "で": "Scope."
-          },
-          "grammar_explanation": "より.",
-          "default_diagnostic": "より.",
-          "hint": "より.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-721"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L4-06",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Two-choice question:",
-          "sentence_with_blank": "犬と猫と[___]が好きですか？",
-          "target_sentence_ja": "犬と猫とどちらが好きですか？",
-          "target_sentence_kana": "いぬとねことどちらがすきですか？",
-          "target_sentence_romaji": "inu to neko to dochira ga suki desu ka?",
-          "target_sentence_en": "Which do you like, dogs or cats?",
-          "correct_answer": "どちら",
-          "options": [
-            "なに",
-            "いつ",
-            "どちら",
-            "どれ"
-          ],
-          "distractor_notes": {
-            "どれ": "3+.",
-            "なに": "Wrong.",
-            "いつ": "When."
-          },
-          "grammar_explanation": "どちら.",
-          "default_diagnostic": "どちら.",
-          "hint": "どちら.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-722"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L4-07",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Superlative scope particle:",
-          "sentence_with_blank": "クラス[___]一番速いです。",
-          "target_sentence_ja": "クラスで一番速いです。",
-          "target_sentence_kana": "くらすでいちばんはやいです。",
-          "target_sentence_romaji": "kurasu de ichiban hayai desu.",
-          "target_sentence_en": "Fastest in the class.",
-          "correct_answer": "で",
-          "options": [
-            "へ",
-            "に",
-            "を",
-            "で"
-          ],
-          "distractor_notes": {
-            "に": "Use で.",
-            "を": "Wrong.",
-            "へ": "Wrong."
-          },
-          "grammar_explanation": "で.",
-          "default_diagnostic": "で.",
-          "hint": "で.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-723",
-            "VOCAB-N5-724"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-212-V1",
-            "KANJI-N5-213-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L4-08",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Polite invite:",
-          "sentence_with_blank": "一緒にお茶を飲み[___]？",
-          "target_sentence_ja": "一緒にお茶を飲みませんか？",
-          "target_sentence_kana": "いっしょにおちゃをのみませんか？",
-          "target_sentence_romaji": "issho ni ocha wo nomimasen ka?",
-          "target_sentence_en": "Won't you drink tea together?",
-          "correct_answer": "ませんか",
-          "options": [
-            "ましたか",
-            "ますか",
-            "ません",
-            "ませんか"
-          ],
-          "distractor_notes": {
-            "ますか": "Fact.",
-            "ましたか": "Past.",
-            "ません": "Refusal."
-          },
-          "grammar_explanation": "ませんか.",
-          "default_diagnostic": "ませんか.",
-          "hint": "ませんか.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-731"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L4-09",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Offer of help:",
-          "sentence_with_blank": "ドアを開け[___]？",
-          "target_sentence_ja": "ドアを開けましょうか？",
-          "target_sentence_kana": "どあをあけましょうか？",
-          "target_sentence_romaji": "doa wo akemashou ka?",
-          "target_sentence_en": "Shall I open the door?",
-          "correct_answer": "ましょうか",
-          "options": [
-            "ましょうか",
-            "ませんか",
-            "ません",
-            "ましたか"
-          ],
-          "distractor_notes": {
-            "ませんか": "Invite.",
-            "ましたか": "Past.",
-            "ません": "Refusal."
-          },
-          "grammar_explanation": "ましょうか.",
-          "default_diagnostic": "ましょうか.",
-          "hint": "ましょうか.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-732"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L4-10",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Other -> ME verb:",
-          "sentence_with_blank": "友達が私に花を[___]。",
-          "target_sentence_ja": "友達が私に花をくれました。",
-          "target_sentence_kana": "ともだちがわたしにはなをくれました。",
-          "target_sentence_romaji": "tomodachi ga watashi ni hana wo kuremashita.",
-          "target_sentence_en": "My friend gave me flowers.",
-          "correct_answer": "くれました",
-          "options": [
-            "くれました",
-            "あげました",
-            "もらいました",
-            "かえしました"
-          ],
-          "distractor_notes": {
-            "あげました": "Wrong direction.",
-            "もらいました": "Wrong subject.",
-            "かえしました": "Returned."
-          },
-          "grammar_explanation": "くれました.",
-          "default_diagnostic": "くれました.",
-          "hint": "くれました.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L4-11",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "I -> Other verb:",
-          "sentence_with_blank": "私は母に時計を[___]。",
-          "target_sentence_ja": "私は母に時計をあげました。",
-          "target_sentence_kana": "わたしはははにとけいをあげました。",
-          "target_sentence_romaji": "watashi wa haha ni tokei wo agemashita.",
-          "target_sentence_en": "I gave a watch to my mother.",
-          "correct_answer": "あげました",
-          "options": [
-            "くれました",
-            "かしました",
-            "あげました",
-            "もらいました"
-          ],
-          "distractor_notes": {
-            "くれました": "Wrong.",
-            "もらいました": "Wrong.",
-            "かしました": "Lent."
-          },
-          "grammar_explanation": "あげました.",
-          "default_diagnostic": "あげました.",
-          "hint": "あげました.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L4-12",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Negative request linker:",
-          "sentence_with_blank": "ここに座らない[___]ください。",
-          "target_sentence_ja": "ここに座らないでください。",
-          "target_sentence_kana": "ここにすわらないでください。",
-          "target_sentence_romaji": "koko ni suwaranaide kudasai.",
-          "target_sentence_en": "Please do not sit here.",
-          "correct_answer": "で",
-          "options": [
-            "を",
-            "て",
-            "で",
-            "に"
-          ],
-          "distractor_notes": {
-            "て": "Use で.",
-            "に": "Wrong.",
-            "を": "Wrong."
-          },
-          "grammar_explanation": "で.",
-          "default_diagnostic": "で.",
-          "hint": "で.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Comparing Things & Superlatives",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-75-04",
+            "topic": "Comparing Things & Superlatives",
+            "scenario": "Tom asks which season and transport you think are best.",
+            "partner_name": "Tom",
+            "partner_avatar": "T",
+            "partner_role": "Friend",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "季節の中で一番好きなのはどれですか。",
+                    "kana": "きせつのなかでいちばんすきなのはどれですか。",
+                    "romaji": "kisetsunonakadeichibansukinanohadoredesuka。",
+                    "translation": "Out of the seasons, which do you like best?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Answer with 〜で一番〜です:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "春が一番好きです。",
+                    "kana": "はるがいちばんすきです。",
+                    "romaji": "harugaichibansukidesu。",
+                    "translation": "I like spring the best.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_trans",
+                    "feedback": "Exact superlative marker 一番!",
+                    "branch_label": "Superlative"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "秋が一番好きです。",
+                    "kana": "あきがいちばんすきです。",
+                    "romaji": "akigaichibansukidesu。",
+                    "translation": "I like autumn the best.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_aut",
+                    "feedback": "Clean superlative reply.",
+                    "branch_label": "Autumn"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "春より一番好きです。",
+                    "kana": "はるよりいちばんすきです。",
+                    "romaji": "haruyoriichibansukidesu。",
+                    "translation": "Mixes より and 一番.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Use より for 2-item comparisons, 一番 for superlatives."
+                  }
+                ]
+              },
+              "t2_trans": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "新幹線とバスとどちらが速いですか。",
+                    "kana": "しんかんせんとばすとどちらがはやいですか。",
+                    "romaji": "shinkansentobasutodochiragahayaidesuka。",
+                    "translation": "Which is faster, bullet train or bus?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Say the train is faster than the bus (using より):",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "電車はバスより速いです。",
+                    "kana": "でんしゃはばすよりはやいです。",
+                    "romaji": "denshahabasuyorihayaidesu。",
+                    "translation": "The train is faster than the bus.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Exact comparison structure!",
+                    "branch_label": "A は B より"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "バスは電車より遅いです。",
+                    "kana": "ばすはでんしゃよりおそいです。",
+                    "romaji": "basuhadenshayoriosoidesu。",
+                    "translation": "The bus is slower than the train.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Accurate comparison using 遅い.",
+                    "branch_label": "Reverse より"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "電車よりバスが速い。",
+                    "kana": "でんしゃよりばすがはやい。",
+                    "romaji": "denshayoribasugahayai。",
+                    "translation": "Factually flipped.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Say 電車はバスより速いです."
+                  }
+                ]
+              },
+              "t2_aut": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "東と西とどちらへ行きますか。",
+                    "kana": "ひがしとにしとどちらへいきますか。",
+                    "romaji": "higashitonishitodochiraheikimasuka。",
+                    "translation": "Will you go east or west?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Choose one direction cleanly:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "西へ行きます。",
+                    "kana": "にしへいきます。",
+                    "romaji": "nishiheikimasu。",
+                    "translation": "I'll go west.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clear compass direction.",
+                    "branch_label": "West"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "南と北も行きます。",
+                    "kana": "みなみときたもいきます。",
+                    "romaji": "minamitokitamoikimasu。",
+                    "translation": "I'll go south and north too.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Combines compass kanji cleanly.",
+                    "branch_label": "Multi"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "東を行きます。",
+                    "kana": "ひがしをいきます。",
+                    "romaji": "higashioikimasu。",
+                    "translation": "Uses を instead of へ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Direction takes へ or に."
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ああ、そうですね！",
+                    "kana": "ああ、そうですね！",
+                    "romaji": "aa、soudesune！",
+                    "translation": "Oh, that's true!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "You nailed より comparisons and 一番 superlatives!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！",
+                    "kana": "ありがとうございます！",
+                    "romaji": "arigatougozaimasu！",
+                    "translation": "Thanks!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Clean comparison chat!"
+              }
+            }
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L4-13",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Obligation ending:",
-          "sentence_with_blank": "毎日勉強しなければ[___]。",
-          "target_sentence_ja": "毎日勉強しなければなりません。",
-          "target_sentence_kana": "まいにちべんきょうしなければなりません。",
-          "target_sentence_romaji": "mainichi benkyou shinakereba narimasen.",
-          "target_sentence_en": "I must study every day.",
-          "correct_answer": "なりません",
-          "options": [
-            "ください",
-            "いけません",
-            "なりません",
-            "いいです"
-          ],
-          "distractor_notes": {
-            "いいです": "For なくても.",
-            "いけません": "For ては/なくては.",
-            "ください": "For て/ないで."
-          },
-          "grammar_explanation": "なりません.",
-          "default_diagnostic": "なりません.",
-          "hint": "なりません.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Tom asks which season and transport you think are best.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L4-14",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Potential particle:",
-          "sentence_with_blank": "私は泳ぐこと[___]できます。",
-          "target_sentence_ja": "私は泳ぐことができます。",
-          "target_sentence_kana": "わたしはおよぐことができます。",
-          "target_sentence_romaji": "watashi wa oyogu koto ga dekimasu.",
-          "target_sentence_en": "I can swim.",
-          "correct_answer": "が",
-          "options": [
-            "で",
-            "を",
-            "に",
-            "が"
-          ],
-          "distractor_notes": {
-            "を": "Never を.",
-            "に": "Wrong.",
-            "で": "Wrong."
-          },
-          "grammar_explanation": "が.",
-          "default_diagnostic": "が.",
-          "hint": "が.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L4-15",
-          "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Before eating (dict form):",
-          "sentence_with_blank": "[___]前に手を洗います。",
-          "target_sentence_ja": "食べる前に手を洗います。",
-          "target_sentence_kana": "たべるまえにてをあらいます。",
-          "target_sentence_romaji": "taberu mae ni te wo araimasu.",
-          "target_sentence_en": "I wash my hands before eating.",
-          "correct_answer": "食べる",
-          "options": [
-            "食べた",
-            "食べる",
-            "食べます",
-            "食べて"
-          ],
-          "distractor_notes": {
-            "食べた": "Always dict form.",
-            "食べます": "Plain form.",
-            "食べて": "Not て-form."
-          },
-          "grammar_explanation": "食べる前に.",
-          "default_diagnostic": "食べる前に.",
-          "hint": "食べる前に.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
+          }
         }
       ]
     },
     {
       "lesson_id": "LES-N5-75-L5",
       "lesson_number": 5,
-      "title": "Capstone Roleplay: Full N5 Real-World Fluency",
-      "modality": "CAPSTONE_ROLEPLAY_DIALOGUE",
-      "xp_reward": 42,
-      "total_screens": 15,
+      "title": "Full N5 Wrap-Up",
+      "modality": "CONVERSATION_CHAT",
+      "xp_reward": 40,
+      "total_screens": 1,
       "new_vocabulary": [],
       "screens": [
         {
           "screen_id": "SCR-N5-75-L5-01",
-          "screen_type": "SYNTAX_FORMULA",
-          "headline": "Capstone Roleplay: Full JLPT N5 Real-World Fluency",
-          "explanation": "Complete 5 extended real-world scenarios: trip planning, restaurant/shopping, cultural exchange, clinic, and directions.",
-          "grammar_explanation": "Complete 5 extended real-world scenarios: trip planning, restaurant/shopping, cultural exchange, clinic, and directions.",
-          "default_diagnostic": "Complete 5 extended real-world scenarios: trip planning, restaurant/shopping, cultural exchange, clinic, and directions.",
-          "target_sentence_ja": "楽しい旅行になりましたね。また一緒に日本へ行きましょう！",
-          "target_sentence_kana": "たのしいりょこうになりましたね。またいっしょににほんへいきましょう！",
-          "target_sentence_romaji": "tanoshii ryokou ni narimashita ne. mata issho ni nihon e ikimashou!",
-          "target_sentence_en": "It turned out to be a fun trip! Let's go to Japan together again!",
-          "hint": "Study the structure for 'It turned out to be a fun trip! Let's go to Japan together again!' (tanoshii ryokou ni narimashita ne. mata issho ni nihon e ikimashou!).",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-732",
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L5-02",
-          "screen_type": "EXERCISE_MATCH_PAIRS",
-          "prompt": "Match real-world expressions (Conversation Lab: Full N5 Real-World Fluency):",
-          "pairs": [
-            {
-              "id": "p1",
-              "japanese": "お大事に",
-              "romaji": "odaijini",
-              "english": "get well soon"
-            },
-            {
-              "id": "p2",
-              "japanese": "一緒に行きませんか",
-              "romaji": "issho ni ikimasen ka",
-              "english": "won't you go together?"
-            },
-            {
-              "id": "p3",
-              "japanese": "東口 / 西口",
-              "romaji": "higashiguchi / nishiguchi",
-              "english": "east / west exit"
-            },
-            {
-              "id": "p4",
-              "japanese": "〜たことがあります",
-              "romaji": "ta koto ga arimasu",
-              "english": "have done before"
-            },
-            {
-              "id": "p5",
-              "japanese": "〜の方がいい",
-              "romaji": "no hou ga ii",
-              "english": "prefer (of two)"
-            },
-            {
-              "id": "p6",
-              "japanese": "ありがとうございました",
-              "romaji": "arigatou gozaimashita",
-              "english": "thank you very much (past)"
+          "screen_type": "CONVERSATION_CHAT",
+          "prompt": "Full N5 Wrap-Up",
+          "conversation_chat": {
+            "chat_id": "CHAT-N5-75-05",
+            "topic": "Full N5 Wrap-Up",
+            "scenario": "Emma celebrates finishing N5 with you and chats about future plans.",
+            "partner_name": "Emma",
+            "partner_avatar": "E",
+            "partner_role": "Study partner",
+            "start_turn_id": "t1",
+            "turns": {
+              "t1": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "日本語の勉強は楽しかったですか。",
+                    "kana": "にほんごのべんきょうはたのしかったですか。",
+                    "romaji": "nihongonobenkyouhatanoshikattadesuka。",
+                    "translation": "Was studying Japanese fun?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Share your reflection using past tense and future plans:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、とても楽しかったです。これからも勉強するつもりです。",
+                    "kana": "はい、とてもたのしかったです。これからもべんきょうするつもりです。",
+                    "romaji": "hai、totemotanoshikattadesu。korekaramobenkyousurutsumoridesu。",
+                    "translation": "Yes, it was very fun. I plan to keep studying.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_plan",
+                    "feedback": "Combines past い-adj and 〜つもりです seamlessly!",
+                    "branch_label": "Reflect + plan"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "少し難しかったですが、よかったです。",
+                    "kana": "すこしむずかしかったですが、よかったです。",
+                    "romaji": "sukoshimuzukashikattadesuga、yokattadesu。",
+                    "translation": "It was a little hard, but it was good.",
+                    "quality": "correct",
+                    "next_turn_id": "t2_hard",
+                    "feedback": "Natural contrast が + irregular よかった!",
+                    "branch_label": "Honest reflection"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "はい、楽しいでした。",
+                    "kana": "はい、たのしいでした。",
+                    "romaji": "hai、tanoshiideshita。",
+                    "translation": "Invalid い-adj past form.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always say 楽しかったです!"
+                  }
+                ]
+              },
+              "t2_plan": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "一緒に日本へ旅行しませんか。",
+                    "kana": "いっしょににほんへりょこうしませんか。",
+                    "romaji": "isshoninihonheryokoushimasenka。",
+                    "translation": "Won't you travel to Japan together?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Accept warmly with 〜ましょう:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "はい、行きましょう！温泉に入ったり、美味しい食べ物を食べたりしたいです。",
+                    "kana": "はい、いきましょう！おんせんにはいったり、おいしいたべものをたべたりしたいです。",
+                    "romaji": "hai、ikimashou！onsennihaittari、oishiitabemonootabetarishitaidesu。",
+                    "translation": "Yes, let's go! I want to go to hot springs and eat great food.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Amazing N5 capstone sentence combining ましょう + たり〜たり + たい!",
+                    "branch_label": "Full capstone"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "いいですね、ぜひ行きましょう！",
+                    "kana": "いいですね、ぜひいきましょう！",
+                    "romaji": "iidesune、zehiikimashou！",
+                    "translation": "Sounds great, let's definitely go!",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Natural invitation acceptance.",
+                    "branch_label": "Enthusiastic"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "いいえ、行きましょう。",
+                    "kana": "いいえ、いきましょう。",
+                    "romaji": "iie、ikimashou。",
+                    "translation": "Contradicts いいえ.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Accept with いいですね / はい."
+                  }
+                ]
+              },
+              "t2_hard": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "これからは何をしたいですか。",
+                    "kana": "これからはなにをしたいですか。",
+                    "romaji": "korekarahananioshitaidesuka。",
+                    "translation": "What do you want to do from here?"
+                  }
+                ],
+                "is_end": false,
+                "prompt": "Share a wish or experience goal:",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "日本へ行って、友達に会いたいです。",
+                    "kana": "にほんへいって、ともだちにあいたいです。",
+                    "romaji": "nihonheitte、tomodachiniaitaidesu。",
+                    "translation": "I want to go to Japan and meet friends.",
+                    "quality": "correct",
+                    "next_turn_id": "end_a",
+                    "feedback": "Clean て-form + に会いたい!",
+                    "branch_label": "て-chain + たい"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "日本の本をたくさん読むことができます。",
+                    "kana": "にほんのほんをたくさんよむことができます。",
+                    "romaji": "nihonnohonotakusanyomukotogadekimasu。",
+                    "translation": "I can read lots of Japanese books.",
+                    "quality": "correct",
+                    "next_turn_id": "end_b",
+                    "feedback": "Exact 〜ことができます.",
+                    "branch_label": "Potential"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "日本へ行いて、会いたいです。",
+                    "kana": "にほんへぎょういて、あいたいです。",
+                    "romaji": "nihonhegyouite、aitaidesu。",
+                    "translation": "Wrong て-form of 行く.",
+                    "quality": "wrong",
+                    "next_turn_id": null,
+                    "feedback": "Always use 行って!"
+                  }
+                ]
+              },
+              "end_a": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "ありがとうございます！どうぞよろしくお願いします。",
+                    "kana": "ありがとうございます！どうぞよろしくおねがいします。",
+                    "romaji": "arigatougozaimasu！douzoyoroshikuonegaishimasu。",
+                    "translation": "Thank you! Here's to our journey ahead!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Congratulations! You completed all 15 branching Conversation Labs across JLPT N5!"
+              },
+              "end_b": {
+                "messages": [
+                  {
+                    "sender": "partner",
+                    "text": "はい！",
+                    "kana": "はい！",
+                    "romaji": "hai！",
+                    "translation": "Yes!"
+                  }
+                ],
+                "is_end": true,
+                "end_summary": "Ready for Gateway Exam 05 & the Full JLPT N5 Mock Exam!"
+              }
             }
-          ],
-          "grammar_explanation": "Match each Japanese item accurately with its English meaning.",
-          "default_diagnostic": "Match each Japanese item accurately with its English meaning.",
-          "hint": "Pair each Japanese item on the left with its English meaning on the right.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-711",
-            "VOCAB-N5-731",
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-202-V1",
-            "KANJI-N5-203-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L5-03",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say: 'I plan to go to Hokkaido. Have you ever been?'",
-          "conversational_dialogue": {
-            "scenario": "Trip planning (1/3)",
-            "partner_name": "ケン",
-            "partner_speech_surface": "なつやすみにどこへいくつもりですか？",
-            "partner_speech_kanji": "夏休みにどこへ行くつもりですか？",
-            "partner_translation": "Where do you plan to go for summer vacation?",
-            "user_role_prompt": "Say: 'I plan to go to Hokkaido. Have you ever been?'"
-          },
-          "target_sentence_ja": "北海道へ行くつもりです。行ったことがありますか？",
-          "target_sentence_kana": "ほっかいどうへいくつもりです。いったことがありますか？",
-          "target_sentence_romaji": "hokkaidou e iku tsumori desu. itta koto ga arimasu ka?",
-          "target_sentence_en": "I plan to go to Hokkaido. Have you ever been?",
-          "correct_answer": "北海道へ行くつもりです。行ったことがありますか？",
-          "options": [
-            "北海道へ行きますつもりです。",
-            "北海道へ行くつもりです。行ったことがありますか？",
-            "北海道へ行ったつもりです。",
-            "北海道へ行くつもりです。行くことがありますか？"
-          ],
-          "distractor_notes": {
-            "北海道へ行くつもりです。行くことがありますか？": "Use た-form.",
-            "北海道へ行きますつもりです。": "Use plain form.",
-            "北海道へ行ったつもりです。": "Not past."
-          },
-          "grammar_explanation": "行くつもり + 行ったことがありますか？",
-          "default_diagnostic": "行くつもり + 行ったことがありますか？",
-          "hint": "行くつもり + 行ったことがありますか？",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-711",
-            "VOCAB-N5-703"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-205-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L5-04",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say: 'The plane is faster, so I will go by plane.'",
-          "conversational_dialogue": {
-            "scenario": "Trip planning (2/3)",
-            "partner_name": "ケン",
-            "partner_speech_surface": "はい、いちどあります。ひこうきとでんしゃとどちらでいきますか？",
-            "partner_speech_kanji": "はい、一度あります。飛行機と電車とどちらで行きますか？",
-            "partner_translation": "Yes, once. Will you go by plane or train?",
-            "user_role_prompt": "Say: 'The plane is faster, so I will go by plane.'"
-          },
-          "target_sentence_ja": "飛行機の方が速いので、飛行機で行きます。",
-          "target_sentence_kana": "ひこうきのほうがはやいので、ひこうきでいきます。",
-          "target_sentence_romaji": "hikouki no hou ga hayai node, hikouki de ikimasu.",
-          "target_sentence_en": "Since the plane is faster, I will go by plane.",
-          "correct_answer": "飛行機の方が速いので、飛行機で行きます。",
-          "options": [
-            "飛行機の方が遅いので。",
-            "飛行機の方が速いので、飛行機で行きます。",
-            "飛行機が一番速いので。",
-            "飛行機より速いので。"
-          ],
-          "distractor_notes": {
-            "飛行機が一番速いので。": "Use の方が for 2.",
-            "飛行機より速いので。": "Backwards.",
-            "飛行機の方が遅いので。": "遅い = slow."
-          },
-          "grammar_explanation": "飛行機の方が速いので.",
-          "default_diagnostic": "飛行機の方が速いので.",
-          "hint": "飛行機の方が速いので.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-724"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-212-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L5-05",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Reply warmly: 'Sure! Won't you go together next time?'",
-          "conversational_dialogue": {
-            "scenario": "Trip planning (3/3)",
-            "partner_name": "ケン",
-            "partner_speech_surface": "いいですね！おみやげをかってくださいね。",
-            "partner_speech_kanji": "いいですね！お土産を買ってくださいね。",
-            "partner_translation": "Nice! Please buy me a souvenir.",
-            "user_role_prompt": "Reply warmly: 'Sure! Won't you go together next time?'"
-          },
-          "target_sentence_ja": "はい！次は一緒に行きませんか？",
-          "target_sentence_kana": "はい！つぎはいっしょにいきませんか？",
-          "target_sentence_romaji": "hai! tsugi wa issho ni ikimasen ka?",
-          "target_sentence_en": "Yes! Won't you go together next time?",
-          "correct_answer": "はい！次は一緒に行きませんか？",
-          "options": [
-            "はい！次は一緒に行きましょうか？",
-            "はい！次は一緒に行きませんか？",
-            "はい！次は一緒に行くつもりです。",
-            "はい！次は一緒に行きません。"
-          ],
-          "distractor_notes": {
-            "はい！次は一緒に行きましょうか？": "Offer, not invite.",
-            "はい！次は一緒に行きません。": "Refusal.",
-            "はい！次は一緒に行くつもりです。": "Doesn't invite them."
-          },
-          "grammar_explanation": "一緒に行きませんか？",
-          "default_diagnostic": "一緒に行きませんか？",
-          "hint": "一緒に行きませんか？",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-731"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L5-06",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Ask politely: 'Can I pay by card?'",
-          "conversational_dialogue": {
-            "scenario": "Restaurant & shopping (1/3)",
-            "partner_name": "店員",
-            "partner_speech_surface": "いらっしゃいませ。なにになさいますか？",
-            "partner_speech_kanji": "いらっしゃいませ。何になさいますか？",
-            "partner_translation": "Welcome. What would you like?",
-            "user_role_prompt": "Ask politely: 'Can I pay by card?'"
-          },
-          "target_sentence_ja": "すみません、カードで払うことができますか？",
-          "target_sentence_kana": "すみません、かーどではらうことができますか？",
-          "target_sentence_romaji": "sumimasen, kaado de harau koto ga dekimasu ka?",
-          "target_sentence_en": "Excuse me, can I pay by card?",
-          "correct_answer": "すみません、カードで払うことができますか？",
-          "options": [
-            "すみません、カードで払うことをできますか？",
-            "すみません、カードで払ったことができますか？",
-            "すみません、カードで払うことができますか？",
-            "すみません、カードを払うことができますか？"
-          ],
-          "distractor_notes": {
-            "すみません、カードを払うことができますか？": "Use で.",
-            "すみません、カードで払うことをできますか？": "Use が.",
-            "すみません、カードで払ったことができますか？": "Wrong form."
-          },
-          "grammar_explanation": "カードで払うことができますか？",
-          "default_diagnostic": "カードで払うことができますか？",
-          "hint": "カードで払うことができますか？",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
           },
           "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L5-07",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say: 'The white one is lighter, so I prefer the white one.'",
-          "conversational_dialogue": {
-            "scenario": "Restaurant & shopping (2/3)",
-            "partner_name": "店員",
-            "partner_speech_surface": "はい、できますよ。しろいかばんとくろいかばんとどちらがいいですか？",
-            "partner_speech_kanji": "はい、できますよ。白い鞄と黒い鞄とどちらがいいですか？",
-            "partner_translation": "Yes, you can. Which do you prefer, white or black bag?",
-            "user_role_prompt": "Say: 'The white one is lighter, so I prefer the white one.'"
-          },
-          "target_sentence_ja": "白い方が軽いので、白い方がいいです。",
-          "target_sentence_kana": "しろいかたがかるいので、しろいかたがいいです。",
-          "target_sentence_romaji": "shiroi hou ga karui node, shiroi hou ga ii desu.",
-          "target_sentence_en": "Since the white one is lighter, I prefer the white one.",
-          "correct_answer": "白い方が軽いので、白い方がいいです。",
-          "options": [
-            "どちらも好きです。",
-            "白いより軽いです。",
-            "白い方が軽いので、白い方がいいです。",
-            "白い方が重いので。"
-          ],
-          "distractor_notes": {
-            "白い方が重いので。": "重い = heavy.",
-            "白いより軽いです。": "Wrong.",
-            "どちらも好きです。": "Doesn't choose white."
-          },
-          "grammar_explanation": "白い方 + 軽い.",
-          "default_diagnostic": "白い方 + 軽い.",
-          "hint": "白い方 + 軽い.",
+          "kanji_variant_refs": [],
+          "grammar_explanation": "Emma celebrates finishing N5 with you and chats about future plans.",
+          "default_diagnostic": "Read the partner message and pick a natural reply.",
+          "hint": "Check the particle, tense, and social context of the message.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-727"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-208-V1",
-            "KANJI-N5-215-V1"
-          ]
-        },
-        {
-          "screen_id": "SCR-N5-75-L5-08",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Decline politely: 'No, it's fine. Thank you.'",
-          "conversational_dialogue": {
-            "scenario": "Restaurant & shopping (3/3)",
-            "partner_name": "店員",
-            "partner_speech_surface": "かしこまりました。ふくろにいれましょうか？",
-            "partner_speech_kanji": "かしこまりました。袋に入れましょうか？",
-            "partner_translation": "Understood. Shall I put it in a bag?",
-            "user_role_prompt": "Decline politely: 'No, it's fine. Thank you.'"
-          },
-          "target_sentence_ja": "いいえ、大丈夫です。ありがとうございます。",
-          "target_sentence_kana": "いいえ、だいじょうぶです。ありがとうございます。",
-          "target_sentence_romaji": "iie, daijoubu desu. arigatou gozaimasu.",
-          "target_sentence_en": "No, that's fine. Thank you.",
-          "correct_answer": "いいえ、大丈夫です。ありがとうございます。",
-          "options": [
-            "いいえ、大丈夫です。ありがとうございます。",
-            "いいえ、入れてください。",
-            "いいえ、いりませんか。",
-            "はい、入れないでください。"
-          ],
-          "distractor_notes": {
-            "いいえ、いりませんか。": "Wrong question.",
-            "はい、入れないでください。": "Contradicts はい.",
-            "いいえ、入れてください。": "Contradicts いいえ."
-          },
-          "grammar_explanation": "いいえ、大丈夫です.",
-          "default_diagnostic": "いいえ、大丈夫です.",
-          "hint": "いいえ、大丈夫です.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L5-09",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say: 'My hobby is taking photos and playing guitar.'",
-          "conversational_dialogue": {
-            "scenario": "Cultural exchange (1/2)",
-            "partner_name": "ユキ",
-            "partner_speech_surface": "ごしゅみはなんですか？",
-            "partner_speech_kanji": "ご趣味は何ですか？",
-            "partner_translation": "What is your hobby?",
-            "user_role_prompt": "Say: 'My hobby is taking photos and playing guitar.'"
-          },
-          "target_sentence_ja": "写真を撮ったり、ギターを弾いたりすることです。",
-          "target_sentence_kana": "しゃしんをとったり、ぎたーをひいたりすることです。",
-          "target_sentence_romaji": "shashin wo tottari, gitaa wo hiitari suru koto desu.",
-          "target_sentence_en": "It is doing things like taking photos and playing guitar.",
-          "correct_answer": "写真を撮ったり、ギターを弾いたりすることです。",
-          "options": [
-            "写真を撮ったり、ギターを弾いたりすることです。",
-            "写真を撮って、ギターを弾いた。",
-            "写真を撮る、ギターを弾くです。",
-            "写真を撮ったり、ギターを弾いたりです。"
-          ],
-          "distractor_notes": {
-            "写真を撮る、ギターを弾くです。": "Missing こと.",
-            "写真を撮ったり、ギターを弾いたりです。": "Missing すること.",
-            "写真を撮って、ギターを弾いた。": "Wrong tense."
-          },
-          "grammar_explanation": "〜たり〜たりすることです.",
-          "default_diagnostic": "〜たり〜たりすることです.",
-          "hint": "〜たり〜たりすることです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L5-10",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Thank warmly: 'Thank you for giving me this present!'",
-          "conversational_dialogue": {
-            "scenario": "Cultural exchange (2/2)",
-            "partner_name": "ユキ",
-            "partner_speech_surface": "すてきですね！これはおみやげです。どうぞ。",
-            "partner_speech_kanji": "素敵ですね！これはお土産です。どうぞ。",
-            "partner_translation": "Wonderful! This is a souvenir for you. Here.",
-            "user_role_prompt": "Thank warmly: 'Thank you for giving me this present!'"
-          },
-          "target_sentence_ja": "ありがとうございます！プレゼントをくれて嬉しいです。",
-          "target_sentence_kana": "ありがとうございます！ぷれぜんとをくれてうれしいです。",
-          "target_sentence_romaji": "arigatou gozaimasu! purezento wo kurete ureshii desu.",
-          "target_sentence_en": "Thank you! I am happy you gave me a present.",
-          "correct_answer": "ありがとうございます！プレゼントをくれて嬉しいです。",
-          "options": [
-            "プレゼントを返して嬉しいです。",
-            "ありがとうございます！プレゼントをくれて嬉しいです。",
-            "プレゼントを貸して嬉しいです。",
-            "プレゼントをあげて嬉しいです。"
-          ],
-          "distractor_notes": {
-            "プレゼントをあげて嬉しいです。": "Wrong direction.",
-            "プレゼントを貸して嬉しいです。": "Means lent.",
-            "プレゼントを返して嬉しいです。": "Means returned."
-          },
-          "grammar_explanation": "くれて嬉しいです.",
-          "default_diagnostic": "くれて嬉しいです.",
-          "hint": "くれて嬉しいです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-736"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L5-11",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say: 'Since my head hurts, I came to the hospital.'",
-          "conversational_dialogue": {
-            "scenario": "Clinic visit (1/2)",
-            "partner_name": "医者",
-            "partner_speech_surface": "どうしましたか？",
-            "partner_speech_kanji": "どうしましたか？",
-            "partner_translation": "What is wrong?",
-            "user_role_prompt": "Say: 'Since my head hurts, I came to the hospital.'"
-          },
-          "target_sentence_ja": "頭が痛いので、病院へ来ました。",
-          "target_sentence_kana": "あたまがいたいので、びょういんへきました。",
-          "target_sentence_romaji": "atama ga itai node, byouin e kimashita.",
-          "target_sentence_en": "Since my head hurts, I came to the hospital.",
-          "correct_answer": "頭が痛いので、病院へ来ました。",
-          "options": [
-            "頭が痛いなので。",
-            "頭を痛いので。",
-            "頭が痛いが。",
-            "頭が痛いので、病院へ来ました。"
-          ],
-          "distractor_notes": {
-            "頭を痛いので。": "Use が.",
-            "頭が痛いが。": "Use ので.",
-            "頭が痛いなので。": "No な."
-          },
-          "grammar_explanation": "頭が痛いので.",
-          "default_diagnostic": "頭が痛いので.",
-          "hint": "頭が痛いので.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L5-12",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Confirm: 'Must I take it before eating?'",
-          "conversational_dialogue": {
-            "scenario": "Clinic visit (2/2)",
-            "partner_name": "医者",
-            "partner_speech_surface": "かぜですね。このくすりをのんでください。",
-            "partner_speech_kanji": "風邪ですね。この薬を飲んでください。",
-            "partner_translation": "It's a cold. Please take this medicine.",
-            "user_role_prompt": "Confirm: 'Must I take it before eating?'"
-          },
-          "target_sentence_ja": "食べる前に飲まなければなりませんか？",
-          "target_sentence_kana": "たべるまえにのまなければなりませんか？",
-          "target_sentence_romaji": "taberu mae ni nomanakereba narimasen ka?",
-          "target_sentence_en": "Must I take it before eating?",
-          "correct_answer": "食べる前に飲まなければなりませんか？",
-          "options": [
-            "食べた前に飲まなければなりませんか？",
-            "食べる前に飲まなくてもいいですか？",
-            "食べる前に飲んではいけませんか？",
-            "食べる前に飲まなければなりませんか？"
-          ],
-          "distractor_notes": {
-            "食べた前に飲まなければなりませんか？": "Keep dict form.",
-            "食べる前に飲まなくてもいいですか？": "Means don't have to.",
-            "食べる前に飲んではいけませんか？": "Means must not."
-          },
-          "grammar_explanation": "食べる前に + 飲まなければ.",
-          "default_diagnostic": "食べる前に + 飲まなければ.",
-          "hint": "食べる前に + 飲まなければ.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-731"
-          ],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L5-13",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Say politely: 'Go straight and it is on the right.'",
-          "conversational_dialogue": {
-            "scenario": "Station directions (1/2)",
-            "partner_name": "旅行者",
-            "partner_speech_surface": "すみませんが、ひがしぐちはどこですか？",
-            "partner_speech_kanji": "すみませんが、東口はどこですか？",
-            "partner_translation": "Excuse me, where is the east exit?",
-            "user_role_prompt": "Say politely: 'Go straight and it is on the right.'"
-          },
-          "target_sentence_ja": "まっすぐ行って、右にあります。",
-          "target_sentence_kana": "まっすぐいって、みぎにあります。",
-          "target_sentence_romaji": "massugu itte, migi ni arimasu.",
-          "target_sentence_en": "Go straight and it is on the right.",
-          "correct_answer": "まっすぐ行って、右にあります。",
-          "options": [
-            "まっすぐ行いて、右にあります。",
-            "まっすぐ行って、右にあります。",
-            "まっすぐ行って、左にあります。",
-            "まっすぐ行って、右であります。"
-          ],
-          "distractor_notes": {
-            "まっすぐ行いて、右にあります。": "行く -> 行って.",
-            "まっすぐ行って、右であります。": "Use に for existence.",
-            "まっすぐ行って、左にあります。": "左 = left."
-          },
-          "grammar_explanation": "行って + 右にあります.",
-          "default_diagnostic": "行って + 右にあります.",
-          "hint": "行って + 右にあります.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L5-14",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Reassure warmly: 'There is still time, so please don't hurry.'",
-          "conversational_dialogue": {
-            "scenario": "Station directions (2/2)",
-            "partner_name": "旅行者",
-            "partner_speech_surface": "わかりました。でんしゃにまにあいますか？",
-            "partner_speech_kanji": "わかりました。電車に間に合いますか？",
-            "partner_translation": "I see. Will I make the train?",
-            "user_role_prompt": "Reassure warmly: 'There is still time, so please don't hurry.'"
-          },
-          "target_sentence_ja": "まだ時間があるので、急がないでください。",
-          "target_sentence_kana": "まだじかんがあるので、いそがないでください。",
-          "target_sentence_romaji": "mada jikan ga aru node, isoganaide kudasai.",
-          "target_sentence_en": "Since there is still time, please do not hurry.",
-          "correct_answer": "まだ時間があるので、急がないでください。",
-          "options": [
-            "まだ時間があるので、急ぎないでください。",
-            "まだ時間がないので。",
-            "まだ時間があるが。",
-            "まだ時間があるので、急がないでください。"
-          ],
-          "distractor_notes": {
-            "まだ時間がないので。": "Opposite.",
-            "まだ時間があるが。": "Use ので.",
-            "まだ時間があるので、急ぎないでください。": "ぐ -> が."
-          },
-          "grammar_explanation": "あるので + 急がないでください.",
-          "default_diagnostic": "あるので + 急がないでください.",
-          "hint": "あるので + 急がないでください.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [],
-          "kanji_variant_refs": []
-        },
-        {
-          "screen_id": "SCR-N5-75-L5-15",
-          "screen_type": "EXERCISE_CONVERSATIONAL_TURN",
-          "prompt": "Reply warmly: 'Thank you very much! Studying Japanese was the most fun.'",
-          "conversational_dialogue": {
-            "scenario": "Graduation farewell",
-            "partner_name": "先生",
-            "partner_speech_surface": "にほんごのべんきょう、おつかれさまでした！",
-            "partner_speech_kanji": "日本語の勉強、お疲れさまでした！",
-            "partner_translation": "Great job on your Japanese studies!",
-            "user_role_prompt": "Reply warmly: 'Thank you very much! Studying Japanese was the most fun.'"
-          },
-          "target_sentence_ja": "ありがとうございました！日本語の勉強が一番楽しかったです。",
-          "target_sentence_kana": "ありがとうございました！にほんごのべんきょうがいちばんたのしかったです。",
-          "target_sentence_romaji": "arigatou gozaimashita! nihongo no benkyou ga ichiban tanoshikatta desu.",
-          "target_sentence_en": "Thank you very much! Studying Japanese was the most fun.",
-          "correct_answer": "ありがとうございました！日本語の勉強が一番楽しかったです。",
-          "options": [
-            "ありがとうございました！日本語の勉強が一番楽しかったです。",
-            "日本語の勉強が一番楽しいではありませんでした。",
-            "日本語の勉強がより楽しかったです。",
-            "日本語の勉強がどちらが楽しかったです。"
-          ],
-          "distractor_notes": {
-            "日本語の勉強がより楽しかったです。": "Use 一番.",
-            "日本語の勉強がどちらが楽しかったです。": "Wrong.",
-            "日本語の勉強が一番楽しいではありませんでした。": "Unnatural."
-          },
-          "grammar_explanation": "一番楽しかったです.",
-          "default_diagnostic": "一番楽しかったです.",
-          "hint": "一番楽しかったです.",
-          "mistake_policy": {
-            "max_strikes_before_solution": 3,
-            "counts_toward_accuracy_after_solution": false
-          },
-          "vocab_refs": [
-            "VOCAB-N5-723",
-            "VOCAB-N5-705"
-          ],
-          "kanji_variant_refs": [
-            "KANJI-N5-213-V1"
-          ]
+          }
         }
       ]
     }

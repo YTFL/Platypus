@@ -1,7 +1,7 @@
-# Platypus Version 0.5.0 Release Notes
+# Platypus Version 0.6.0 Release Notes
 
 **Release Date:** December 27, 2026  
-**Milestone:** v0.5.0 Pre-release  
+**Milestone:** v0.6.0 Pre-release  
 **Package ID:** `ytfl.platypus.app`  
 **License:** GNU General Public License v3.0 (GPL-3.0)  
 
@@ -9,29 +9,28 @@
 
 ## Overview
 
-Platypus **v0.5.0** rebuilds the **Writing Studio** from scratch into a **15-exercise character mastery experience** with English pronunciation cues, example words, and pure recognition-based progress (no writing neatness penalty), counts Writing Studio practice toward **Active Learning Days**, and **smartly resumes** right where you left off — either directly in **Writing Studio** or auto-scrolled to your **current node in the Skill Path**.
+Platypus **v0.6.0** completely rebuilds all **15 Conversation Labs** into interactive, **branching text-message conversations** (75 distinct chats strictly scoped to prior taught nodes), rebalances **Writing Studio** to be **writing-first** (9 writing exercises per character), and removes unwanted **TTS playback on English words and Latin characters**.
 
 ---
 
 ## Highlights
 
-### 1. Rebuilt 15-Exercise Writing Studio
-- **Character Introduction first**: large hero glyph, romaji/meaning, English pronunciation cue (e.g. `Like "a" in "father"`), animated stroke preview, normal/`0.6x` Android TTS, and tappable example words
-- **15 varied exercises per character**: intro, audio ear checks, glyph reading, English sound-clue matching, guided trace, word spotting, Sattolo-shuffled match pairs, confusable look-alikes, context reading, recognition checks, and memory recall writing
-- **All 243 Japanese characters enriched** (`104` Hiragana, `104` Katakana, `35` Kanji) via pack-driven JSON (`pronunciation_hint` + `example_words`)
+### 1. Branching Text-Message Conversation Labs (Japanese `v2.0.0`)
+- **Messenger UI (`ChatConversationScreen` & `ConversationLabSheet`)**: tap any Conversation Lab node to pick from **5 topical text-message chats** with partner avatar, typing indicator, inline audio replay, per-bubble **Translate** toggle, and live Romaji toggle
+- **Multiple Correct Replies & Real Branching**: replies support **correct vs wrong vs multiple valid options** that branch into different partner responses and endings (**75 chats**, **377 interactive turns**, **152 endings**)
+- **Diagnostic Feedback & Replay**: wrong replies show specific explanations without blocking progress; finish any chat to see turns, first-try accuracy %, XP, Active Learning Days credit, **Next Conversation**, or **Try Another Branch**
+- **Strict Prior-Knowledge Scope**: moved `ああ、そうですか` into **Node 02** and validated **0 untaught kanji and 0 untaught katakana** across every single Conversation Lab
 
-### 2. Pure Recognition Accuracy (Zero Neatness Penalty)
-- Stroke tracing and recall writing verify completion only — writing neatness **never** lowers your accuracy score
-- Dynamic per-character progress reflects true recognition accuracy (`9/10` = **90%**, `6/12` = **50%** until ≥ 70% mastered)
-- Wrong recognition answers requeue automatically for honest retry mastery
+### 2. Writing-First Studio Rebalance
+- Each 15-exercise character lesson is now **`1 intro + 5 character recognition + 9 writing`**:
+  - **1 Intro**: glyph, stroke preview, English pronunciation cue, example words
+  - **5 Character Recognition**: strictly focused on recognizing that character (ear check, reading, spot in a word, quick match, tricky look-alikes)
+  - **9 Hands-On Writing**: **4× Guided Trace** + **5× Write from Memory** (stroke neatness is still never penalized)
+- Overall Review decks now include **2 memory writes** per character
 
-### 3. Active Learning Days & Smart App Resume
-- Completing Writing Studio lessons now increments **Active Learning Days** (once per calendar day, non-punitive)
-- Re-opening Platypus automatically returns you to **Writing Studio** if you were last there, or straight into your active **Skill Path** auto-scrolled to your **current node**
-
-### 4. Curriculum Polish (`v1.0.2`)
-- Renamed all 15 lab titles from `Conversation Milestone Lab X: <name>` to **`Conversation Lab: <name>`**
-- Clarified English context on 26 `は` vs `が` question-word screens (`田中さんは誰ですか` = asking identity/role vs `誰が田中さんですか` = identifying someone in a group, and `どれが` vs topic `は`)
+### 3. Removed TTS on English Words & Characters
+- Added `NativeTtsService.shouldSpeakForLocale` so non-Latin courses never read English words, romaji, sound clues, or single Latin letters aloud
+- Speaker icons are now hidden on English/ASCII multiple-choice options in lessons, and Writing Studio never triggers TTS on English/romaji choices
 
 ---
 

@@ -346,6 +346,152 @@ class ConversationalDialogue {
   final String userRolePrompt;
 }
 
+/// A single text message bubble inside a branching [ConversationChat].
+class ChatMessage {
+  const ChatMessage({
+    required this.sender,
+    required this.text,
+    this.kana,
+    this.romaji,
+    this.translation,
+  });
+
+  factory ChatMessage.fromJson(Map<String, dynamic> json) {
+    return ChatMessage(
+      sender: json['sender'] as String? ?? 'partner',
+      text: json['text'] as String? ?? '',
+      kana: json['kana'] as String?,
+      romaji: json['romaji'] as String?,
+      translation: json['translation'] as String?,
+    );
+  }
+
+  final String sender;
+  final String text;
+  final String? kana;
+  final String? romaji;
+  final String? translation;
+
+  String get speechText => (kana != null && kana!.isNotEmpty) ? kana! : text;
+}
+
+/// A selectable user reply inside a [ChatTurn], supporting multiple correct replies
+/// and per-option dialogue branching via [nextTurnId].
+class ChatOption {
+  const ChatOption({
+    required this.id,
+    required this.text,
+    this.kana,
+    this.romaji,
+    this.translation,
+    required this.quality,
+    this.branchLabel,
+    this.feedback,
+    this.nextTurnId,
+  });
+
+  factory ChatOption.fromJson(Map<String, dynamic> json) {
+    return ChatOption(
+      id: json['id'] as String? ?? '',
+      text: json['text'] as String? ?? '',
+      kana: json['kana'] as String?,
+      romaji: json['romaji'] as String?,
+      translation: json['translation'] as String?,
+      quality: json['quality'] as String? ?? 'wrong',
+      branchLabel: json['branch_label'] as String?,
+      feedback: json['feedback'] as String?,
+      nextTurnId: json['next_turn_id'] as String?,
+    );
+  }
+
+  final String id;
+  final String text;
+  final String? kana;
+  final String? romaji;
+  final String? translation;
+  final String quality;
+  final String? branchLabel;
+  final String? feedback;
+  final String? nextTurnId;
+
+  bool get isCorrect => quality == 'correct';
+  String get speechText => (kana != null && kana!.isNotEmpty) ? kana! : text;
+}
+
+/// A single node in a branching [ConversationChat] state graph.
+class ChatTurn {
+  const ChatTurn({
+    required this.messages,
+    this.prompt,
+    this.options = const [],
+    this.isEnd = false,
+    this.endSummary,
+  });
+
+  factory ChatTurn.fromJson(Map<String, dynamic> json) {
+    final rawMsgs = json['messages'] as List<dynamic>? ?? const [];
+    final rawOpts = json['options'] as List<dynamic>? ?? const [];
+    return ChatTurn(
+      messages: rawMsgs
+          .map((e) => ChatMessage.fromJson(e as Map<String, dynamic>))
+          .toList(growable: false),
+      prompt: json['prompt'] as String?,
+      options: rawOpts
+          .map((e) => ChatOption.fromJson(e as Map<String, dynamic>))
+          .toList(growable: false),
+      isEnd: json['is_end'] as bool? ?? false,
+      endSummary: json['end_summary'] as String?,
+    );
+  }
+
+  final List<ChatMessage> messages;
+  final String? prompt;
+  final List<ChatOption> options;
+  final bool isEnd;
+  final String? endSummary;
+}
+
+/// Language-agnostic branching text-message conversation used inside Conversation Labs.
+class ConversationChat {
+  const ConversationChat({
+    required this.chatId,
+    required this.topic,
+    required this.scenario,
+    required this.partnerName,
+    this.partnerAvatar,
+    this.partnerRole,
+    required this.startTurnId,
+    required this.turns,
+  });
+
+  factory ConversationChat.fromJson(Map<String, dynamic> json) {
+    final rawTurns = json['turns'] as Map<String, dynamic>? ?? const {};
+    return ConversationChat(
+      chatId: json['chat_id'] as String? ?? '',
+      topic: json['topic'] as String? ?? '',
+      scenario: json['scenario'] as String? ?? '',
+      partnerName: json['partner_name'] as String? ?? '',
+      partnerAvatar: json['partner_avatar'] as String?,
+      partnerRole: json['partner_role'] as String?,
+      startTurnId: json['start_turn_id'] as String? ?? '',
+      turns: rawTurns.map(
+        (k, v) => MapEntry(k, ChatTurn.fromJson(v as Map<String, dynamic>)),
+      ),
+    );
+  }
+
+  final String chatId;
+  final String topic;
+  final String scenario;
+  final String partnerName;
+  final String? partnerAvatar;
+  final String? partnerRole;
+  final String startTurnId;
+  final Map<String, ChatTurn> turns;
+
+  int get totalEndings => turns.values.where((t) => t.isEnd).length;
+}
+
 /// Polymorphic screen item dispatched by `screenType`.
 class ScreenItem {
   const ScreenItem({
@@ -366,6 +512,7 @@ class ScreenItem {
     this.acceptableAnswers = const [],
     this.pairs = const [],
     this.conversationalDialogue,
+    this.conversationChat,
     this.targetSentenceJa,
     this.targetSentenceKana,
     this.targetSentenceRomaji,
@@ -387,6 +534,7 @@ class ScreenItem {
         json['acceptable_answers'] as List<dynamic>? ?? const [];
     final rawPairs = json['pairs'] as List<dynamic>? ?? const [];
     final rawDialogue = json['conversational_dialogue'] as Map<String, dynamic>?;
+    final rawChat = json['conversation_chat'] as Map<String, dynamic>?;
 
     return ScreenItem(
       screenId: json['screen_id'] as String,
@@ -415,6 +563,9 @@ class ScreenItem {
       conversationalDialogue: rawDialogue == null
           ? null
           : ConversationalDialogue.fromJson(rawDialogue),
+      conversationChat: rawChat == null
+          ? null
+          : ConversationChat.fromJson(rawChat),
       targetSentenceJa: json['target_sentence_ja'] as String?,
       targetSentenceKana: json['target_sentence_kana'] as String?,
       targetSentenceRomaji: json['target_sentence_romaji'] as String?,
@@ -449,6 +600,7 @@ class ScreenItem {
   final List<String> acceptableAnswers;
   final List<MatchPairItem> pairs;
   final ConversationalDialogue? conversationalDialogue;
+  final ConversationChat? conversationChat;
   final String? targetSentenceJa;
   final String? targetSentenceKana;
   final String? targetSentenceRomaji;
@@ -492,6 +644,12 @@ class CourseLesson {
   final int xpReward;
   final int totalScreens;
   final List<ScreenItem> screens;
+
+  bool get isConversationChat =>
+      screens.isNotEmpty && screens.first.conversationChat != null;
+
+  ConversationChat? get conversationChat =>
+      isConversationChat ? screens.first.conversationChat : null;
 }
 
 class CourseNode {

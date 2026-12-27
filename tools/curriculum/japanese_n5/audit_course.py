@@ -55,7 +55,14 @@ def main() -> None:
     total_screens = 0
     total_lessons = 0
     total_labs = 0
+    total_chats = 0
+    total_chat_turns = 0
+    total_chat_endings = 0
     screen_type_counts: Counter = Counter()
+    allowed_kanji_so_far: Set[str] = set()
+    allowed_kata_so_far: Set[str] = set()
+    kanji_char_re = re.compile(r"[\u4E00-\u9FFF\u3400-\u4DBF]")
+    kata_word_re = re.compile(r"[\u30A1-\u30FA\u30FC\u30FD-\u30FF]{2,}")
 
     for idx in range(1, 76):
         fn = f"node_N5_{idx:02d}.json"
@@ -95,6 +102,11 @@ def main() -> None:
             unlocked_vocab_so_far.add(vid)
             if v.get("kanji") and PURE_KATAKANA_RE.match(v["kanji"]):
                 errors.append(f"{fn}: Katakana in kanji field for {vid}")
+            if not doc["is_conversation_milestone_lab"]:
+                for kc in kanji_char_re.findall((v.get("kanji") or "") + (v.get("surface_text") or "")):
+                    allowed_kanji_so_far.add(kc)
+                for kw in kata_word_re.findall(v.get("surface_text") or ""):
+                    allowed_kata_so_far.add(kw)
 
         for kv in doc["unlocked_kanji_variants"]:
             kvid = kv["variant_id"]
@@ -103,6 +115,11 @@ def main() -> None:
             seen_kv_ids.add(kvid)
             unlocked_kv_so_far.add(kvid)
             unique_kanji_chars.add(kv["kanji_char"])
+            if not doc["is_conversation_milestone_lab"]:
+                allowed_kanji_so_far.add(kv["kanji_char"])
+                for cw in kv.get("unlocked_compound_words", []):
+                    for kc in kanji_char_re.findall(cw.get("kanji", "")):
+                        allowed_kanji_so_far.add(kc)
             if kv["reading_type"] not in VALID_READING_TYPES:
                 errors.append(f"{fn}: invalid reading_type {kv['reading_type']}")
 
@@ -120,6 +137,37 @@ def main() -> None:
                     errors.append(f"{fn}: duplicate global screen_id {sid}")
                 seen_screen_ids.add(sid)
                 screen_type_counts[s["screen_type"]] += 1
+
+                if s["screen_type"] == "CONVERSATION_CHAT":
+                    total_chats += 1
+                    chat = s["conversation_chat"]
+                    turns = chat["turns"]
+                    total_chat_turns += len(turns)
+                    total_chat_endings += sum(1 for t in turns.values() if t.get("is_end"))
+                    # Strict prior-knowledge boundary check!
+                    for tid, t in turns.items():
+                        texts_to_check = [m["text"] for m in t.get("messages", [])]
+                        texts_to_check += [o["text"] for o in t.get("options", [])]
+                        for txt in texts_to_check:
+                            for kc in kanji_char_re.findall(txt):
+                                if kc not in allowed_kanji_so_far:
+                                    errors.append(
+                                        f"{fn} {sid}.{tid}: untaught kanji '{kc}' in '{txt}'"
+                                    )
+                            for kw in kata_word_re.findall(txt):
+                                if kw not in allowed_kata_so_far:
+                                    errors.append(
+                                        f"{fn} {sid}.{tid}: untaught katakana '{kw}' in '{txt}'"
+                                    )
+                    continue
+
+                # Record taught kanji/katakana from grammar nodes strictly BEFORE labs
+                if not doc["is_conversation_milestone_lab"]:
+                    for t in (s.get("target_sentence_ja") or "", s.get("sentence_with_blank") or ""):
+                        for kc in kanji_char_re.findall(t):
+                            allowed_kanji_so_far.add(kc)
+                        for kw in kata_word_re.findall(t):
+                            allowed_kata_so_far.add(kw)
 
                 # Cross-node ref checks
                 for vr in s.get("vocab_refs", []):
@@ -179,6 +227,7 @@ def main() -> None:
 
     print("=== JLPT N5 DEEP AUDIT REPORT ===")
     print(f"Nodes: {len(nodes_list)} | Milestone Labs: {total_labs} | Lessons: {total_lessons} | Screens: {total_screens}")
+    print(f"Branching Chats: {total_chats} | Total Turns: {total_chat_turns} | Total Endings: {total_chat_endings}")
     print(f"Unique Core Vocab IDs: {len(seen_vocab_ids)}")
     print(f"Unique Kanji Variants: {len(seen_kv_ids)} across {len(unique_kanji_chars)} distinct kanji characters")
     print(f"Exam Questions Total: {total_exam_q}")

@@ -168,6 +168,13 @@ class JapaneseLanguageAdapter extends LanguageAdapter {
 
   @override
   String ttsSpeechText(ScreenItem screen) {
+    final chat = screen.conversationChat;
+    if (chat != null) {
+      final start = chat.turns[chat.startTurnId];
+      if (start != null && start.messages.isNotEmpty) {
+        return start.messages.first.speechText;
+      }
+    }
     final dialogue = screen.conversationalDialogue;
     if (dialogue != null && dialogue.partnerSpeechSurface.isNotEmpty) {
       return dialogue.partnerSpeechSurface;
@@ -228,6 +235,13 @@ class GenericLanguageAdapter extends LanguageAdapter {
 
   @override
   String ttsSpeechText(ScreenItem screen) {
+    final chat = screen.conversationChat;
+    if (chat != null) {
+      final start = chat.turns[chat.startTurnId];
+      if (start != null && start.messages.isNotEmpty) {
+        return start.messages.first.text;
+      }
+    }
     final dialogue = screen.conversationalDialogue;
     if (dialogue != null && dialogue.partnerSpeechSurface.isNotEmpty) {
       return dialogue.partnerSpeechSurface;
