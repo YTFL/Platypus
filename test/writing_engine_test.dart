@@ -7,9 +7,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:platypus/core/theme/platypus_theme.dart';
 import 'package:platypus/core/writing/stroke_evaluator.dart';
 import 'package:platypus/core/writing/svg_stroke_parser.dart';
+import 'package:platypus/core/storage/hive_boxes.dart';
+import 'package:platypus/features/home/main_shell_screen.dart';
 import 'package:platypus/features/writing/writing_exercise_generator.dart';
 import 'package:platypus/features/writing/writing_practice_screen.dart';
+import 'package:platypus/models/course_manifest.dart';
+import 'package:platypus/models/user_progress.dart';
 import 'package:platypus/models/writing_stroke.dart';
+import 'package:platypus/providers/app_providers.dart';
+import 'package:platypus/services/course_pack_service.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 void main() {
   test('Japanese split writing packs parse 104 Hiragana, 104 Katakana, and 35 Kanji', () {
@@ -222,5 +231,148 @@ void main() {
     await tester.pump();
     expect(find.text('2/15'), findsOneWidget);
     expect(find.text('LISTEN & SPOT'), findsOneWidget);
+  });
+
+  testWidgets('Writing Studio increments Active Learning Days once/day & app restores last view', (tester) async {
+    PackageInfo.setMockInitialValues(
+      appName: 'Platypus',
+      packageName: 'ytfl.platypus.app',
+      version: '0.5.0',
+      buildNumber: '5',
+      buildSignature: '',
+    );
+
+    late Directory tempDir;
+    late ProviderContainer container;
+    await tester.runAsync(() async {
+      tempDir = await Directory.systemTemp.createTemp('platypus_writing_days_');
+      await HiveBoxes.init('${tempDir.path}/hive');
+      await HiveBoxes.openCourseBoxes('japanese');
+
+      final manifestMap = jsonDecode(
+        File('courses/japanese/course.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final levelMap =
+          (manifestMap['levels'] as List).first as Map<String, dynamic>;
+      levelMap['nodes'] = [(levelMap['nodes'] as List).first];
+      final node01 = jsonDecode(
+        File('courses/japanese/n5/node_N5_01.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+
+      await HiveBoxes.courseNodesBox('japanese').put('N5-NODE-01', node01);
+      await HiveBoxes.installedCoursesBox.put(
+        'japanese',
+        InstalledCourseState(
+          courseId: 'japanese',
+          courseVersion: '1.0.2',
+          installedAtIso: '2026-12-27T00:00:00Z',
+          manifestJson: manifestMap,
+        ).toMap(),
+      );
+      await HiveBoxes.userProfileBox.put(
+        HiveBoxes.profileDocKey,
+        const UserProfile(
+          displayName: 'Studio Tester',
+          hasSetUsername: true,
+          activeCourseId: 'japanese',
+          lastActiveView: 'writing_studio',
+          lastActiveLevelId: 'N5',
+        ).toMap(),
+      );
+
+      final catalog = File('courses/catalog.json').readAsStringSync();
+      final client = MockClient((_) async => http.Response.bytes(
+            utf8.encode(catalog),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          ));
+      container = ProviderContainer(
+        overrides: [
+          coursePackServiceProvider.overrideWithValue(
+            CoursePackService(
+              client: client,
+              documentsDirProvider: () async =>
+                  Directory('${tempDir.path}/docs'),
+            ),
+          ),
+        ],
+      );
+      container.read(platypusProvider);
+      while (container.read(platypusProvider).isLoading) {
+        await Future<void>.delayed(const Duration(milliseconds: 25));
+      }
+
+      final day1 = DateTime(2026, 12, 27, 9, 0);
+      final day1Later = DateTime(2026, 12, 27, 21, 0);
+      final day2 = DateTime(2026, 12, 28, 10, 0);
+
+      await container.read(platypusProvider.notifier).recordWritingSession(
+            char: 'あ',
+            exercisesCompleted: 15,
+            totalExercises: 15,
+            recognitionCorrect: 11,
+            recognitionTotal: 12,
+            traceCompleted: true,
+            recallCompleted: true,
+            now: day1,
+          );
+      expect(container.read(platypusProvider).activeCourseState!.activeLearningDays, 1);
+
+      // Same day second writing session must NOT double-increment Active Days.
+      await container.read(platypusProvider.notifier).recordWritingSession(
+            char: 'い',
+            exercisesCompleted: 15,
+            totalExercises: 15,
+            recognitionCorrect: 10,
+            recognitionTotal: 12,
+            traceCompleted: true,
+            recallCompleted: true,
+            now: day1Later,
+          );
+      expect(container.read(platypusProvider).activeCourseState!.activeLearningDays, 1);
+
+      // Next day writing session increments Active Days to 2.
+      await container.read(platypusProvider.notifier).recordWritingSession(
+            char: 'う',
+            exercisesCompleted: 15,
+            totalExercises: 15,
+            recognitionCorrect: 12,
+            recognitionTotal: 12,
+            traceCompleted: true,
+            recallCompleted: true,
+            now: day2,
+          );
+      expect(container.read(platypusProvider).activeCourseState!.activeLearningDays, 2);
+      expect(container.read(platypusProvider).profile.totalActiveLearningDays, 2);
+
+      // Verify manifest loaded cleanly
+      expect(CourseManifest.fromJson(manifestMap).courseId, 'japanese');
+    });
+
+    try {
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            theme: PlatypusTheme.dark(),
+            home: const MainShellScreen(),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 250));
+
+      // Restored directly to Writing Studio because lastActiveView == 'writing_studio'
+      expect(find.text('Overall Review'), findsOneWidget);
+      expect(find.text('2'), findsWidgets);
+    } finally {
+      container.dispose();
+      await tester.runAsync(() async {
+        await HiveBoxes.resetForTesting();
+        if (await tempDir.exists()) {
+          await tempDir.delete(recursive: true);
+        }
+      });
+    }
   });
 }

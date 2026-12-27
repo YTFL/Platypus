@@ -22,6 +22,48 @@ class LanguageHubScreen extends ConsumerStatefulWidget {
 class _LanguageHubScreenState extends ConsumerState<LanguageHubScreen> {
   int _subTab = 0;
   LanguageLevelDefinition? _selectedLevel;
+  bool _restoredInitialView = false;
+
+  void _restoreViewIfNeeded(PlatypusState state, LanguageAdapter adapter) {
+    if (_restoredInitialView || state.activeNodes.isEmpty) return;
+    _restoredInitialView = true;
+
+    final lastView = state.profile.lastActiveView;
+    final lastLevelId = state.profile.lastActiveLevelId;
+    final hasStudio = adapter.hasScriptStudio(
+      state.activeManifest,
+      state.activeNodes,
+      writingPack: state.activeWritingPack,
+    );
+
+    if (lastView == 'writing_studio' && hasStudio) {
+      _subTab = 1;
+      return;
+    }
+
+    final hasNodeProgress = state.activeProgress.values.any(
+      (p) => p.completedLessons.isNotEmpty,
+    );
+    if (lastView == 'skill_path' || (lastView == null && hasNodeProgress)) {
+      _subTab = 0;
+      LanguageLevelDefinition? targetLevel;
+      if (lastLevelId != null) {
+        for (final lvl in adapter.majorLevels) {
+          if (lvl.levelId == lastLevelId) {
+            targetLevel = lvl;
+            break;
+          }
+        }
+      }
+      targetLevel ??= adapter.majorLevels.firstWhere(
+        (lvl) => state.activeNodes.any(
+          (n) => n.jlptLevel.toUpperCase() == lvl.levelId.toUpperCase(),
+        ),
+        orElse: () => adapter.majorLevels.first,
+      );
+      _selectedLevel = targetLevel;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +75,8 @@ class _LanguageHubScreenState extends ConsumerState<LanguageHubScreen> {
     if (adapter == null || courseState == null || manifest == null) {
       return const Center(child: CircularProgressIndicator());
     }
+
+    _restoreViewIfNeeded(state, adapter);
 
     final activeSelectedLevel = (_selectedLevel != null &&
             adapter.majorLevels
@@ -176,7 +220,16 @@ class _LanguageHubScreenState extends ConsumerState<LanguageHubScreen> {
                         label: 'Skill Path',
                         icon: Icons.route_rounded,
                         selected: _subTab == 0,
-                        onTap: () => setState(() => _subTab = 0),
+                        onTap: () {
+                          setState(() => _subTab = 0);
+                          ref.read(platypusProvider.notifier).setLastActiveView(
+                                view: activeSelectedLevel != null
+                                    ? 'skill_path'
+                                    : 'levels',
+                                levelId: activeSelectedLevel?.levelId,
+                                clearLevel: activeSelectedLevel == null,
+                              );
+                        },
                       ),
                     ),
                     const SizedBox(width: 4),
@@ -185,7 +238,13 @@ class _LanguageHubScreenState extends ConsumerState<LanguageHubScreen> {
                         label: adapter.scriptStudioTitle,
                         icon: Icons.auto_stories_rounded,
                         selected: _subTab == 1,
-                        onTap: () => setState(() => _subTab = 1),
+                        onTap: () {
+                          setState(() => _subTab = 1);
+                          ref.read(platypusProvider.notifier).setLastActiveView(
+                                view: 'writing_studio',
+                                levelId: activeSelectedLevel?.levelId,
+                              );
+                        },
                       ),
                     ),
                   ],
@@ -197,7 +256,13 @@ class _LanguageHubScreenState extends ConsumerState<LanguageHubScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
               child: InkWell(
-                onTap: () => setState(() => _selectedLevel = null),
+                onTap: () {
+                  setState(() => _selectedLevel = null);
+                  ref.read(platypusProvider.notifier).setLastActiveView(
+                        view: 'levels',
+                        clearLevel: true,
+                      );
+                },
                 borderRadius: BorderRadius.circular(10),
                 child: Container(
                   padding: const EdgeInsets.symmetric(
@@ -235,8 +300,13 @@ class _LanguageHubScreenState extends ConsumerState<LanguageHubScreen> {
             child: _subTab == 0
                 ? (activeSelectedLevel == null
                     ? LanguageLevelsView(
-                        onSelectLevel: (level) =>
-                            setState(() => _selectedLevel = level),
+                        onSelectLevel: (level) {
+                          setState(() => _selectedLevel = level);
+                          ref.read(platypusProvider.notifier).setLastActiveView(
+                                view: 'skill_path',
+                                levelId: level.levelId,
+                              );
+                        },
                       )
                     : SkillPathView(levelId: activeSelectedLevel.levelId))
                 : const ScriptStudioView(),

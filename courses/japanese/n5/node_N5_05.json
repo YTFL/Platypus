@@ -398,11 +398,11 @@
         {
           "screen_id": "SCR-N5-05-L1-10",
           "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "How do you ask politely 'Who is that person?'",
+          "prompt": "Politely asking about someone's identity/role across the room: 'As for that person, who are they?'",
           "target_sentence_ja": "あの方はどなたですか。",
           "target_sentence_kana": "あのかたはどなたですか。",
           "target_sentence_romaji": "Ano kata wa donata desu ka.",
-          "target_sentence_en": "Who is that person over there?",
+          "target_sentence_en": "Who is that person over there (their identity/role)?",
           "correct_answer": "あの方はどなたですか。",
           "options": [
             "あれは誰ですか。",
@@ -1549,11 +1549,11 @@
         {
           "screen_id": "SCR-N5-05-L3-07",
           "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Which one is the dictionary?'",
+          "prompt": "Build (picking from several items on the table): 'Which one here is the dictionary?'",
           "target_sentence_ja": "どれが辞書ですか。",
           "target_sentence_kana": "どれがじしょですか。",
           "target_sentence_romaji": "Dore ga jisho desu ka.",
-          "target_sentence_en": "Which one is the dictionary?",
+          "target_sentence_en": "Which one here is the dictionary? (identifying from a group)",
           "tokens": [
             {
               "id": "t1",
@@ -1601,7 +1601,7 @@
           ],
           "grammar_explanation": "どれ + が.",
           "default_diagnostic": "どれ + が.",
-          "hint": "どれ + が.",
+          "hint": "Use focus が after どれ to pick out which item is the dictionary (unlike topic は in 辞書はどれですか).",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
@@ -1805,11 +1805,11 @@
         {
           "screen_id": "SCR-N5-05-L3-11",
           "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Who is that person over there?' (polite)",
+          "prompt": "Build (asking someone's identity/role politely): 'As for that person over there, who are they?'",
           "target_sentence_ja": "あの方はどなたですか。",
           "target_sentence_kana": "あのかたはどなたですか。",
           "target_sentence_romaji": "Ano kata wa donata desu ka.",
-          "target_sentence_en": "Who is that person over there?",
+          "target_sentence_en": "Who is that person over there (their identity/role)?",
           "tokens": [
             {
               "id": "t1",
@@ -1939,11 +1939,11 @@
         {
           "screen_id": "SCR-N5-05-L3-13",
           "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Who is Mr. Smith?'",
+          "prompt": "Build (walking into a meeting looking for Mr. Smith): 'Which person here is Mr. Smith?'",
           "target_sentence_ja": "誰がスミスさんですか。",
           "target_sentence_kana": "だれがすみすさんですか。",
           "target_sentence_romaji": "Dare ga Sumisu-san desu ka.",
-          "target_sentence_en": "Who is Mr. Smith?",
+          "target_sentence_en": "Which person here is Mr. Smith? (identifying in a group)",
           "tokens": [
             {
               "id": "t1",
@@ -1990,9 +1990,9 @@
             "誰がスミスさんですか。",
             "誰 が スミス さん です か。"
           ],
-          "grammar_explanation": "誰 + が.",
+          "grammar_explanation": "誰がスミスさんですか uses focus が to find which person in a group is Mr. Smith. Compare with スミスさんは誰ですか (\"As for Mr. Smith, who is he?\" — asking about his role/identity).",
           "default_diagnostic": "誰 + が.",
-          "hint": "誰 + が.",
+          "hint": "Question word 誰 takes focus が when identifying someone in a group (スミスさんは誰ですか instead asks about his identity or role).",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
@@ -2132,14 +2132,14 @@
         {
           "screen_id": "SCR-N5-05-L4-01",
           "screen_type": "SYNTAX_FORMULA",
-          "headline": "Batch 01 Particle Cloze Gauntlet",
-          "explanation": "Discriminate cleanly among は, が, か, and ね plus これ/この and 誰/どなた.",
-          "grammar_explanation": "Discriminate cleanly among は, が, か, and ね plus これ/この and 誰/どなた.",
+          "headline": "は vs が: Identity vs Identifying in a Group",
+          "explanation": "Topic は vs Focus が! '田中さんは誰ですか。' asks about Mr. Tanaka's identity or role ('As for Mr. Tanaka, who is he?' — e.g. 'He's the new manager'). '誰が田中さんですか。' identifies him in a group ('Which person here is Mr. Tanaka?'). Question words like 誰 and どれ cannot take は, so Japanese forces が!",
+          "grammar_explanation": "Use が after question words (誰が/どれが) to identify someone/something in a group. Use topic は (田中さんは誰ですか) when asking about a known person's identity or role.",
           "default_diagnostic": "Discriminate cleanly among は, が, か, and ね plus これ/この and 誰/どなた.",
           "target_sentence_ja": "誰が田中さんですか。",
           "target_sentence_kana": "だれがたなかさんですか。",
           "target_sentence_romaji": "Dare ga Tanaka-san desu ka.",
-          "target_sentence_en": "Who is Mr. Tanaka?",
+          "target_sentence_en": "Which person here is Mr. Tanaka? (identifying in a group)",
           "hint": "Study the structure for 'Who is Mr. Tanaka?' (Dare ga Tanaka-san desu ka.).",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
@@ -2312,12 +2312,12 @@
         {
           "screen_id": "SCR-N5-05-L4-06",
           "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Focus particle after どれ:",
+          "prompt": "Looking at several items on the table — focus particle after どれ:",
           "sentence_with_blank": "どれ[___]辞書ですか。",
           "target_sentence_ja": "どれが辞書ですか。",
           "target_sentence_kana": "どれがじしょですか。",
           "target_sentence_romaji": "Dore ga jisho desu ka.",
-          "target_sentence_en": "Which one is the dictionary?",
+          "target_sentence_en": "Which one here is the dictionary? (identifying from a group)",
           "correct_answer": "が",
           "options": [
             "か",
@@ -2346,12 +2346,12 @@
         {
           "screen_id": "SCR-N5-05-L4-07",
           "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Focus particle after 誰:",
+          "prompt": "In a room of students, asking which one is American (focus particle after 誰):",
           "sentence_with_blank": "誰[___]アメリカ人ですか。",
           "target_sentence_ja": "誰がアメリカ人ですか。",
           "target_sentence_kana": "だれがあめりかじんですか。",
           "target_sentence_romaji": "Dare ga amerikajin desu ka.",
-          "target_sentence_en": "Who is American?",
+          "target_sentence_en": "Which person here is American? (identifying in a group)",
           "correct_answer": "が",
           "options": [
             "を",
@@ -2366,7 +2366,7 @@
           },
           "grammar_explanation": "誰 takes が.",
           "default_diagnostic": "誰 takes が.",
-          "hint": "誰 takes が.",
+          "hint": "Question word 誰 requires focus が to pick out the person from a group.",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
@@ -2527,12 +2527,12 @@
         {
           "screen_id": "SCR-N5-05-L4-12",
           "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Polite 'who':",
+          "prompt": "Asking about someone standing near you (polite 'who'):",
           "sentence_with_blank": "この方は[___]ですか。",
           "target_sentence_ja": "この方はどなたですか。",
           "target_sentence_kana": "このかたはどなたですか。",
           "target_sentence_romaji": "Kono kata wa donata desu ka.",
-          "target_sentence_en": "Who is this person?",
+          "target_sentence_en": "Who is this person (their identity/role)?",
           "correct_answer": "どなた",
           "options": [
             "そう",

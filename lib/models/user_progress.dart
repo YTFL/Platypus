@@ -12,6 +12,8 @@ class UserProfile {
     this.ttsSpeedMultiplier = 1.0,
     this.updateDeferredUntilIso,
     this.lastUpdateCheckAtIso,
+    this.lastActiveView,
+    this.lastActiveLevelId,
   });
 
   factory UserProfile.fromMap(Map<dynamic, dynamic> map) {
@@ -31,6 +33,8 @@ class UserProfile {
           (map['tts_speed_multiplier'] as num?)?.toDouble() ?? 1.0,
       updateDeferredUntilIso: map['update_deferred_until'] as String?,
       lastUpdateCheckAtIso: map['last_update_check_at'] as String?,
+      lastActiveView: map['last_active_view'] as String?,
+      lastActiveLevelId: map['last_active_level_id'] as String?,
     );
   }
 
@@ -45,6 +49,12 @@ class UserProfile {
   final double ttsSpeedMultiplier;
   final String? updateDeferredUntilIso;
   final String? lastUpdateCheckAtIso;
+
+  /// Persisted landing view: `'levels'`, `'skill_path'`, or `'writing_studio'`.
+  final String? lastActiveView;
+
+  /// Persisted level ID when restoring `'skill_path'` (e.g. `'N5'`).
+  final String? lastActiveLevelId;
 
   DateTime? get updateDeferredUntil => updateDeferredUntilIso == null
       ? null
@@ -66,6 +76,8 @@ class UserProfile {
         'tts_speed_multiplier': ttsSpeedMultiplier,
         'update_deferred_until': updateDeferredUntilIso,
         'last_update_check_at': lastUpdateCheckAtIso,
+        'last_active_view': lastActiveView,
+        'last_active_level_id': lastActiveLevelId,
       };
 
   UserProfile copyWith({
@@ -82,6 +94,9 @@ class UserProfile {
     String? updateDeferredUntilIso,
     bool clearUpdateDeferral = false,
     String? lastUpdateCheckAtIso,
+    String? lastActiveView,
+    String? lastActiveLevelId,
+    bool clearLastActiveLevel = false,
   }) {
     return UserProfile(
       displayName: displayName ?? this.displayName,
@@ -100,6 +115,10 @@ class UserProfile {
           ? null
           : (updateDeferredUntilIso ?? this.updateDeferredUntilIso),
       lastUpdateCheckAtIso: lastUpdateCheckAtIso ?? this.lastUpdateCheckAtIso,
+      lastActiveView: lastActiveView ?? this.lastActiveView,
+      lastActiveLevelId: clearLastActiveLevel
+          ? null
+          : (lastActiveLevelId ?? this.lastActiveLevelId),
     );
   }
 }

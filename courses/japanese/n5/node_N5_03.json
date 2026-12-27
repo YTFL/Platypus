@@ -509,11 +509,11 @@
         {
           "screen_id": "SCR-N5-03-L1-12",
           "screen_type": "EXERCISE_MULTIPLE_CHOICE",
-          "prompt": "Which particle correctly follows どれ in 'どれ[___]本ですか。'?",
+          "prompt": "Looking at several items, you want to know which one is the book: 'どれ[___]本ですか。'",
           "target_sentence_ja": "どれが本ですか。",
           "target_sentence_kana": "どれがほんですか。",
           "target_sentence_romaji": "Dore ga hon desu ka.",
-          "target_sentence_en": "Which one is the book?",
+          "target_sentence_en": "Which one here is the book? (identifying from a group)",
           "correct_answer": "が",
           "options": [
             "を",
@@ -528,7 +528,7 @@
           },
           "grammar_explanation": "Question-word subjects take focus particle が.",
           "default_diagnostic": "Question-word subjects take focus particle が.",
-          "hint": "Question-word subjects take focus particle が.",
+          "hint": "Question word どれ can never take は; use focus particle が to single out the book among items (本はどれですか asks about the book as topic).",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
@@ -1195,13 +1195,13 @@
           "screen_id": "SCR-N5-03-L3-01",
           "screen_type": "SYNTAX_FORMULA",
           "headline": "Assemble: これ/それ/あれ は [N] です & どれ が [N] ですか",
-          "explanation": "Remember to pair どれ with が (not は) when asking 'which one?'.",
+          "explanation": "Stand-alone demonstratives act as the topic before は. Use focus particle が with どれ when picking from a group (e.g. 'Which one here is the book?'), versus topic は in '本はどれですか。' ('As for the book, which one is it?').",
           "grammar_explanation": "Remember to pair どれ with が (not は) when asking 'which one?'.",
           "default_diagnostic": "Remember to pair どれ with が (not は) when asking 'which one?'.",
           "target_sentence_ja": "あれはペンです。どれが本ですか。",
           "target_sentence_kana": "あれはぺんです。どれがほんですか。",
           "target_sentence_romaji": "Are wa pen desu. Dore ga hon desu ka.",
-          "target_sentence_en": "That over there is a pen. Which one is the book?",
+          "target_sentence_en": "That over there is a pen. Which one here is the book?",
           "hint": "Study the structure for 'That over there is a pen. Which one is the book?' (Are wa pen desu. Dore ga hon desu ka.).",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
@@ -1407,11 +1407,11 @@
         {
           "screen_id": "SCR-N5-03-L3-05",
           "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Which one is the book?'",
+          "prompt": "Build (looking at a pile of items): 'Which one here is the book?'",
           "target_sentence_ja": "どれが本ですか。",
           "target_sentence_kana": "どれがほんですか。",
           "target_sentence_romaji": "Dore ga hon desu ka.",
-          "target_sentence_en": "Which one is the book?",
+          "target_sentence_en": "Which one here is the book? (identifying from a group)",
           "tokens": [
             {
               "id": "t1",
@@ -1459,7 +1459,7 @@
           ],
           "grammar_explanation": "Use が after どれ.",
           "default_diagnostic": "Use が after どれ.",
-          "hint": "Use が after どれ.",
+          "hint": "Use focus が after どれ when picking out which item is the book (unlike topic は in 本はどれですか).",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
@@ -1475,11 +1475,11 @@
         {
           "screen_id": "SCR-N5-03-L3-06",
           "screen_type": "EXERCISE_WORD_BANK",
-          "prompt": "Build: 'Which one is the pen?'",
+          "prompt": "Build (looking at items on a desk): 'Which one here is the pen?'",
           "target_sentence_ja": "どれがペンですか。",
           "target_sentence_kana": "どれがぺんですか。",
           "target_sentence_romaji": "Dore ga pen desu ka.",
-          "target_sentence_en": "Which one is the pen?",
+          "target_sentence_en": "Which one here is the pen? (identifying from a group)",
           "tokens": [
             {
               "id": "t1",
@@ -1527,7 +1527,7 @@
           ],
           "grammar_explanation": "どれ + が + ペン + です + か.",
           "default_diagnostic": "どれ + が + ペン + です + か.",
-          "hint": "どれ + が + ペン + です + か.",
+          "hint": "Use focus が after どれ when identifying which item is the pen (unlike topic は in ペンはどれですか).",
           "mistake_policy": {
             "max_strikes_before_solution": 3,
             "counts_toward_accuracy_after_solution": false
@@ -2257,12 +2257,12 @@
         {
           "screen_id": "SCR-N5-03-L4-05",
           "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Question word 'which one':",
+          "prompt": "Looking at several items — 'which one here' is the book?",
           "sentence_with_blank": "[___]が本ですか。",
           "target_sentence_ja": "どれが本ですか。",
           "target_sentence_kana": "どれがほんですか。",
           "target_sentence_romaji": "Dore ga hon desu ka.",
-          "target_sentence_en": "Which one is the book?",
+          "target_sentence_en": "Which one here is the book? (identifying from a group)",
           "correct_answer": "どれ",
           "options": [
             "それ",
@@ -2293,12 +2293,12 @@
         {
           "screen_id": "SCR-N5-03-L4-06",
           "screen_type": "EXERCISE_CLOZE",
-          "prompt": "Particle after どれ:",
+          "prompt": "Looking at items on a desk — focus particle after どれ:",
           "sentence_with_blank": "どれ[___]ペンですか。",
           "target_sentence_ja": "どれがペンですか。",
           "target_sentence_kana": "どれがぺんですか。",
           "target_sentence_romaji": "Dore ga pen desu ka.",
-          "target_sentence_en": "Which one is the pen?",
+          "target_sentence_en": "Which one here is the pen? (identifying from a group)",
           "correct_answer": "が",
           "options": [
             "は",
@@ -2905,7 +2905,7 @@
           "target_sentence_ja": "どれがペンですか。",
           "target_sentence_kana": "どれがぺんですか。",
           "target_sentence_romaji": "Dore ga pen desu ka.",
-          "target_sentence_en": "Which one is the pen?",
+          "target_sentence_en": "Which one here is the pen? (identifying from a group)",
           "correct_answer": "どれがペンですか。",
           "options": [
             "どれをペンですか。",
@@ -3077,7 +3077,7 @@
           "target_sentence_ja": "どれが本ですか。",
           "target_sentence_kana": "どれがほんですか。",
           "target_sentence_romaji": "Dore ga hon desu ka.",
-          "target_sentence_en": "Which one is the book?",
+          "target_sentence_en": "Which one here is the book? (identifying from a group)",
           "correct_answer": "It takes が instead of は",
           "options": [
             "It means 'this one'",

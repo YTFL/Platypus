@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.5.0] - 2026-12-27
+
+### Added
+- **Rebuilt 15-Exercise Writing Studio**:
+  - Replaced the 2-step Trace/Recall drill with a rich **15-exercise character mastery lesson** (`WritingExerciseGenerator` + rebuilt `WritingPracticeScreen`): character introduction with English pronunciation cues, animated stroke preview, normal/`0.6x` TTS, tappable example words, audio ear checks, confusable discrimination, word spotting, context reading, Sattolo-shuffled match pairs, guided trace, and memory recall writing.
+  - Enriched all **243 Japanese characters** (`104` Hiragana, `104` Katakana, `35` Kanji) with `pronunciation_hint` and `example_words`.
+- **Pure Recognition-Only Dynamic Progress**:
+  - Writing neatness is **never counted** toward accuracy or mastery — character progress dynamically reflects recognition accuracy (e.g. `9/10` = 90%, `6/12` = 50% until ≥ 70%).
+- **Active Learning Days for Writing Studio**:
+  - Completing Writing Studio sessions now increments **Active Learning Days** (non-punitive, once per calendar day) for both the active course and global profile.
+- **Smart App Resume & Auto-Scroll to Current Node**:
+  - Remembers the user's last active view (`lastActiveView` / `lastActiveLevelId`): reopens directly on **Writing Studio** if that was their last tab, or directly on their **Skill Path** auto-scrolled to their current active node!
+
+### Changed
+- Renamed all 15 lab titles to `Conversation Lab: <name>` (course pack `v1.0.1`) and updated unit-heading cleanup in `SkillPathView`.
+- Clarified English context on 26 ambiguous `は` vs `が` question-word screens (`誰が`/`誰ですか`/`どなたですか`/`どれが`, course pack `v1.0.2`) so learners know when a question asks about identity/role (topic `は`, e.g. `田中さんは誰ですか`) versus identifying someone/something in a group (focus `が`, e.g. `誰が田中さんですか`).
+
+---
+
 ## [0.4.0] - 2026-12-27
 
 ### Added

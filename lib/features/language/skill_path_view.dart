@@ -11,7 +11,8 @@ import '../../providers/app_providers.dart';
 import '../lesson/lesson_runner_screen.dart';
 
 /// Duolingo-style winding node skill path grouped into 5-node clusters.
-class SkillPathView extends ConsumerWidget {
+/// Automatically scrolls to the learner's current active node on open.
+class SkillPathView extends ConsumerStatefulWidget {
   const SkillPathView({
     super.key,
     this.levelId,
@@ -20,13 +21,92 @@ class SkillPathView extends ConsumerWidget {
   final String? levelId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SkillPathView> createState() => _SkillPathViewState();
+}
+
+class _SkillPathViewState extends ConsumerState<SkillPathView> {
+  final ScrollController _scrollController = ScrollController();
+  final GlobalKey _currentNodeKey = GlobalKey();
+  String? _autoScrolledForLevel;
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  CourseNode? _findCurrentNode(
+    List<CourseNode> nodes,
+    Map<String, NodeProgress> progressMap,
+  ) {
+    for (final node in nodes) {
+      if (progressMap[node.nodeId]?.status == NodeStatus.inProgress) {
+        return node;
+      }
+    }
+    for (final node in nodes) {
+      if (progressMap[node.nodeId]?.status == NodeStatus.available) {
+        return node;
+      }
+    }
+    return nodes.isNotEmpty ? nodes.first : null;
+  }
+
+  void _scheduleAutoScroll(
+    List<CourseNode> nodes,
+    CourseNode? currentNode,
+  ) {
+    final key = widget.levelId ?? '__all__';
+    if (_autoScrolledForLevel == key || currentNode == null) return;
+    final idx = nodes.indexOf(currentNode);
+    if (idx <= 0) {
+      _autoScrolledForLevel = key;
+      return;
+    }
+    _autoScrolledForLevel = key;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scrollController.hasClients) return;
+      final ctx = _currentNodeKey.currentContext;
+      if (ctx != null) {
+        Scrollable.ensureVisible(
+          ctx,
+          alignment: 0.35,
+          duration: const Duration(milliseconds: 280),
+          curve: Curves.easeOutCubic,
+        );
+        return;
+      }
+      // Approximate jump for off-screen lazy list clusters, then refine precisely.
+      final clusterIdx = idx ~/ 5;
+      final nodeInCluster = idx % 5;
+      final approxOffset = (clusterIdx * 790.0 + nodeInCluster * 135.0)
+          .clamp(0.0, _scrollController.position.maxScrollExtent);
+      _scrollController.jumpTo(approxOffset);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final refinedCtx = _currentNodeKey.currentContext;
+        if (refinedCtx != null) {
+          Scrollable.ensureVisible(
+            refinedCtx,
+            alignment: 0.35,
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+          );
+        }
+      });
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final state = ref.watch(platypusProvider);
     final allNodes = state.activeNodes;
-    final nodes = levelId == null
+    final nodes = widget.levelId == null
         ? allNodes
         : allNodes
-            .where((n) => n.jlptLevel.toUpperCase() == levelId!.toUpperCase())
+            .where((n) =>
+                n.jlptLevel.toUpperCase() == widget.levelId!.toUpperCase())
             .toList(growable: false);
     final progressMap = state.activeProgress;
 
@@ -37,9 +117,9 @@ class SkillPathView extends ConsumerWidget {
           child: TactileCard(
             padding: const EdgeInsets.all(18),
             child: Text(
-              levelId == null
+              widget.levelId == null
                   ? 'No nodes found in this course pack.'
-                  : '$levelId curriculum is coming soon in a future course update.',
+                  : '${widget.levelId} curriculum is coming soon in a future course update.',
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 14,
@@ -51,6 +131,9 @@ class SkillPathView extends ConsumerWidget {
       );
     }
 
+    final currentNode = _findCurrentNode(nodes, progressMap);
+    _scheduleAutoScroll(nodes, currentNode);
+
     // Group into units of 5 nodes.
     final clusters = <List<CourseNode>>[];
     for (var i = 0; i < nodes.length; i += 5) {
@@ -58,6 +141,7 @@ class SkillPathView extends ConsumerWidget {
     }
 
     return ListView.builder(
+      controller: _scrollController,
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 110),
       itemCount: clusters.length,
       itemBuilder: (context, clusterIndex) {
@@ -85,22 +169,27 @@ class SkillPathView extends ConsumerWidget {
             ),
             const SizedBox(height: 20),
             for (var i = 0; i < clusterNodes.length; i++) ...[
-              _WindingNodeRow(
-                node: clusterNodes[i],
-                progress: progressMap[clusterNodes[i].nodeId] ??
-                    NodeProgress(
-                      courseId: state.activeCourseId ?? '',
-                      nodeId: clusterNodes[i].nodeId,
-                    ),
-                positionInCluster: i,
-                onTap: () => _launchNodeLesson(
-                  context,
-                  clusterNodes[i],
-                  progressMap[clusterNodes[i].nodeId] ??
+              Container(
+                key: currentNode?.nodeId == clusterNodes[i].nodeId
+                    ? _currentNodeKey
+                    : null,
+                child: _WindingNodeRow(
+                  node: clusterNodes[i],
+                  progress: progressMap[clusterNodes[i].nodeId] ??
                       NodeProgress(
                         courseId: state.activeCourseId ?? '',
                         nodeId: clusterNodes[i].nodeId,
                       ),
+                  positionInCluster: i,
+                  onTap: () => _launchNodeLesson(
+                    context,
+                    clusterNodes[i],
+                    progressMap[clusterNodes[i].nodeId] ??
+                        NodeProgress(
+                          courseId: state.activeCourseId ?? '',
+                          nodeId: clusterNodes[i].nodeId,
+                        ),
+                  ),
                 ),
               ),
               const SizedBox(height: 18),

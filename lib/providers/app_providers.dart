@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -763,7 +764,27 @@ class PlatypusController extends StateNotifier<PlatypusState> {
     return pack;
   }
 
-  /// Persists character mastery from the 15-exercise recognition + writing studio.
+  /// Persists the learner's last active hub view (`levels`, `skill_path`, `writing_studio`).
+  Future<void> setLastActiveView({
+    required String view,
+    String? levelId,
+    bool clearLevel = false,
+  }) async {
+    final nextProfile = state.profile.copyWith(
+      lastActiveView: view,
+      lastActiveLevelId: levelId,
+      clearLastActiveLevel: clearLevel,
+    );
+    if (mounted) {
+      state = state.copyWith(profile: nextProfile);
+    }
+    try {
+      await _saveProfile(nextProfile);
+    } catch (_) {}
+  }
+
+  /// Persists character mastery from the 15-exercise recognition + writing studio
+  /// and increments Active Learning Days once per calendar day (non-punitive).
   ///
   /// Accuracy is computed purely from **recognition exercises** — writing neatness
   /// is never counted or penalized.
@@ -776,10 +797,13 @@ class PlatypusController extends StateNotifier<PlatypusState> {
     required bool traceCompleted,
     required bool recallCompleted,
     int xpEarned = 25,
+    DateTime? now,
   }) async {
     final course = state.activeCourseState;
     if (course == null) return;
     final courseId = course.courseId;
+    final clock = now ?? DateTime.now();
+    final todayYmd = FsrsService.formatYmd(clock);
 
     final existing = state.activeWritingProgress[char] ??
         WritingProgress(courseId: courseId, char: char);
@@ -799,7 +823,7 @@ class PlatypusController extends StateNotifier<PlatypusState> {
       recallCompleted: existing.recallCompleted || recallCompleted,
       bestAccuracy:
           sessionAcc > existing.bestAccuracy ? sessionAcc : existing.bestAccuracy,
-      lastPracticedEpoch: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      lastPracticedEpoch: clock.millisecondsSinceEpoch ~/ 1000,
     );
     await _packService.saveWritingProgress(courseId, updated);
 
@@ -807,9 +831,20 @@ class PlatypusController extends StateNotifier<PlatypusState> {
         Map<String, WritingProgress>.from(state.activeWritingProgress)
           ..[char] = updated;
 
-    final nextCourse = course.copyWith(courseXp: course.courseXp + xpEarned);
+    final courseDayIncrement = course.lastLearningDate == todayYmd ? 0 : 1;
+    final globalDayIncrement =
+        state.profile.lastGlobalLearningDate == todayYmd ? 0 : 1;
+
+    final nextCourse = course.copyWith(
+      courseXp: course.courseXp + xpEarned,
+      activeLearningDays: course.activeLearningDays + courseDayIncrement,
+      lastLearningDate: todayYmd,
+    );
     final nextProfile = state.profile.copyWith(
       totalXp: state.profile.totalXp + xpEarned,
+      totalActiveLearningDays:
+          state.profile.totalActiveLearningDays + globalDayIncrement,
+      lastGlobalLearningDate: todayYmd,
     );
     await HiveBoxes.installedCoursesBox.put(courseId, nextCourse.toMap());
     await _saveProfile(nextProfile);
@@ -833,10 +868,13 @@ class PlatypusController extends StateNotifier<PlatypusState> {
     required bool isRecallMode,
     required double accuracy,
     int xpEarned = 5,
+    DateTime? now,
   }) async {
     final course = state.activeCourseState;
     if (course == null) return;
     final courseId = course.courseId;
+    final clock = now ?? DateTime.now();
+    final todayYmd = FsrsService.formatYmd(clock);
 
     final existing = state.activeWritingProgress[char] ??
         WritingProgress(courseId: courseId, char: char);
@@ -845,7 +883,7 @@ class PlatypusController extends StateNotifier<PlatypusState> {
       traceCompleted: existing.traceCompleted || !isRecallMode,
       recallCompleted: existing.recallCompleted || isRecallMode,
       bestAccuracy: accuracy > existing.bestAccuracy ? accuracy : existing.bestAccuracy,
-      lastPracticedEpoch: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      lastPracticedEpoch: clock.millisecondsSinceEpoch ~/ 1000,
     );
     await _packService.saveWritingProgress(courseId, updated);
 
@@ -853,9 +891,20 @@ class PlatypusController extends StateNotifier<PlatypusState> {
         Map<String, WritingProgress>.from(state.activeWritingProgress)
           ..[char] = updated;
 
-    final nextCourse = course.copyWith(courseXp: course.courseXp + xpEarned);
+    final courseDayIncrement = course.lastLearningDate == todayYmd ? 0 : 1;
+    final globalDayIncrement =
+        state.profile.lastGlobalLearningDate == todayYmd ? 0 : 1;
+
+    final nextCourse = course.copyWith(
+      courseXp: course.courseXp + xpEarned,
+      activeLearningDays: course.activeLearningDays + courseDayIncrement,
+      lastLearningDate: todayYmd,
+    );
     final nextProfile = state.profile.copyWith(
       totalXp: state.profile.totalXp + xpEarned,
+      totalActiveLearningDays:
+          state.profile.totalActiveLearningDays + globalDayIncrement,
+      lastGlobalLearningDate: todayYmd,
     );
     await HiveBoxes.installedCoursesBox.put(courseId, nextCourse.toMap());
     await _saveProfile(nextProfile);
@@ -994,7 +1043,10 @@ class PlatypusController extends StateNotifier<PlatypusState> {
   }
 
   Future<void> _saveProfile(UserProfile profile) {
-    return HiveBoxes.userProfileBox.put(HiveBoxes.profileDocKey, profile.toMap());
+    final map = profile.toMap();
+    return Zone.root.run(
+      () => HiveBoxes.userProfileBox.put(HiveBoxes.profileDocKey, map),
+    );
   }
 
   Map<String, InstalledCourseState> _loadInstalledCourses() {
