@@ -95,6 +95,7 @@ class NativeTtsService {
     required String locale,
     double speechRate = 0.92,
     double pitch = 1.0,
+    bool queue = false,
   }) async {
     if (!_isAndroid) return TtsVoiceStatus.unsupported;
     ensureListening();
@@ -105,6 +106,7 @@ class NativeTtsService {
         'locale': locale,
         'speechRate': speechRate,
         'pitch': pitch,
+        'queue': queue,
       });
       if (res == 'speaking' || res == 'queued') {
         playbackState.value = TtsPlaybackState.speaking;

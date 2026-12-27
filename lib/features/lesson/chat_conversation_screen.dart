@@ -117,7 +117,7 @@ class _ChatConversationScreenState
         _finishConversation();
       } else {
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          _maybeAutoSpeakFirst(startTurn);
+          _maybeAutoSpeakTurn(startTurn, queueAfterCurrent: false);
         });
       }
     }
@@ -149,17 +149,31 @@ class _ChatConversationScreenState
       ..shuffle(math.Random());
   }
 
-  void _maybeAutoSpeakFirst(ChatTurn turn) {
+  Future<void> _maybeAutoSpeakTurn(
+    ChatTurn turn, {
+    bool queueAfterCurrent = false,
+  }) async {
     if (!mounted) return;
     final state = ref.read(platypusProvider);
     if (!state.profile.autoPlayTts || turn.messages.isEmpty) return;
-    final first = turn.messages.first;
-    if (first.sender == 'partner') {
-      _speak(first.speechText);
+
+    final partnerMessages = turn.messages
+        .where((m) => m.sender == 'partner' && m.speechText.trim().isNotEmpty)
+        .toList(growable: false);
+    for (var i = 0; i < partnerMessages.length; i++) {
+      if (!mounted) return;
+      await _speak(
+        partnerMessages[i].speechText,
+        queue: queueAfterCurrent || i > 0,
+      );
     }
   }
 
-  Future<void> _speak(String text, {bool slow = false}) async {
+  Future<void> _speak(
+    String text, {
+    bool slow = false,
+    bool queue = false,
+  }) async {
     if (text.trim().isEmpty) return;
     final state = ref.read(platypusProvider);
     final ttsConfig = widget.node.ttsEngineConfig;
@@ -171,6 +185,7 @@ class _ChatConversationScreenState
       locale: ttsConfig.locale,
       speechRate: rate,
       pitch: ttsConfig.pitch,
+      queue: queue,
     );
     if (mounted &&
         (status == TtsVoiceStatus.missingData ||
@@ -284,7 +299,7 @@ class _ChatConversationScreenState
           _prepareOptionsForTurn(nextTurn);
         }
       });
-      _maybeAutoSpeakFirst(nextTurn);
+      _maybeAutoSpeakTurn(nextTurn, queueAfterCurrent: true);
       _scrollToBottom();
       if (_isFinished) {
         _finishConversation();

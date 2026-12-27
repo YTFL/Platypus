@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.6.2] - 2026-12-27
+
+### Fixed
+- **Conversation Lab Multi-Message TTS Queueing**:
+  - Added `queue` (`TextToSpeech.QUEUE_ADD` vs `QUEUE_FLUSH`) and a `pendingSpeakQueue` list in Android `MainActivity.kt` and `NativeTtsService.speak(...)`.
+  - Updated `ChatConversationScreen` (`_maybeAutoSpeakTurn`) to speak **every** partner message in a turn sequentially (instead of only the first message) and to queue partner replies cleanly after the user's sent reply rather than cutting it off.
+
+---
+
 ## [0.6.1] - 2026-12-27
 
 ### Changed

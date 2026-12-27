@@ -30,7 +30,7 @@ class MainActivity : FlutterActivity() {
     private var ttsReady = false
     private var ttsInitFailed = false
     private var ttsEventSink: EventChannel.EventSink? = null
-    private var pendingSpeakRequest: PendingSpeak? = null
+    private val pendingSpeakQueue = mutableListOf<PendingSpeak>()
     private var configuredLocaleTag: String? = null
     private var configuredSpeechRate: Float? = null
     private var configuredPitch: Float? = null
@@ -40,6 +40,7 @@ class MainActivity : FlutterActivity() {
         val localeTag: String,
         val speechRate: Float,
         val pitch: Float,
+        val queue: Boolean,
     )
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -107,15 +108,16 @@ class MainActivity : FlutterActivity() {
                         val localeTag = call.argument<String>("locale") ?: "ja-JP"
                         val rate = (call.argument<Double>("speechRate") ?: 0.92).toFloat()
                         val pitch = (call.argument<Double>("pitch") ?: 1.0).toFloat()
+                        val queue = call.argument<Boolean>("queue") ?: false
                         if (text.isBlank()) {
                             result.success("empty")
                         } else {
-                            result.success(speakText(text, localeTag, rate, pitch))
+                            result.success(speakText(text, localeTag, rate, pitch, queue))
                         }
                     }
 
                     "stop" -> {
-                        pendingSpeakRequest = null
+                        pendingSpeakQueue.clear()
                         tts?.stop()
                         emitTtsEvent("idle", null)
                         result.success(true)
@@ -176,10 +178,10 @@ class MainActivity : FlutterActivity() {
                 })
                 // Pre-configure Japanese locale once so the first speak() does not clip its start.
                 configureTts("ja-JP", 0.92f, 1.0f)
-                val pending = pendingSpeakRequest
-                pendingSpeakRequest = null
-                if (pending != null) {
-                    speakText(pending.text, pending.localeTag, pending.speechRate, pending.pitch)
+                val queued = pendingSpeakQueue.toList()
+                pendingSpeakQueue.clear()
+                for (item in queued) {
+                    speakText(item.text, item.localeTag, item.speechRate, item.pitch, item.queue)
                 }
             } else {
                 ttsReady = false
@@ -250,11 +252,18 @@ class MainActivity : FlutterActivity() {
         return langStatus
     }
 
-    private fun speakText(text: String, localeTag: String, rate: Float, pitch: Float): String {
+    private fun speakText(
+        text: String,
+        localeTag: String,
+        rate: Float,
+        pitch: Float,
+        queue: Boolean = false,
+    ): String {
         if (ttsInitFailed) return "error"
         val engine = tts
         if (engine == null || !ttsReady) {
-            pendingSpeakRequest = PendingSpeak(text, localeTag, rate, pitch)
+            if (!queue) pendingSpeakQueue.clear()
+            pendingSpeakQueue.add(PendingSpeak(text, localeTag, rate, pitch, queue))
             initTtsEngine()
             return "queued"
         }
@@ -263,7 +272,8 @@ class MainActivity : FlutterActivity() {
             return status
         }
         val utteranceId = UUID.randomUUID().toString()
-        val res = engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
+        val queueMode = if (queue) TextToSpeech.QUEUE_ADD else TextToSpeech.QUEUE_FLUSH
+        val res = engine.speak(text, queueMode, null, utteranceId)
         return if (res == TextToSpeech.SUCCESS) "speaking" else "error"
     }
 
