@@ -13,6 +13,9 @@ Platypus **v0.6.1** fixes course update failures caused by concurrent background
 
 ---
 
+## Changes
+- **Script-scoped Overall Review**: moved the **Overall Review** card below the script tab switcher in **Writing Studio** so each tab reviews only mastered characters from that active script (generalized for any language pack, with no explicit script names in the card label)
+
 ## Bug Fixes
 - **Eliminated concurrent update race condition**: tapping **Update Pack** while a silent background course update is already running now cleanly joins the in-flight update instead of colliding on the shared `.staging` directory
 - **Unique staging directory per download** (`.staging_<micros>`) with guaranteed `finally` cleanup

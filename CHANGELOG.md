@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.6.1] - 2026-12-27
 
+### Changed
+- **Script-Scoped Overall Review in Writing Studio**:
+  - Moved the **Overall Review** card directly below the script tab switcher in `ScriptStudioView` and scoped review counts and sessions strictly to the currently selected script tab (generalized for any language pack without explicit script names).
+
 ### Fixed
 - **Course Update Race Condition & Staging Collisions**:
   - Deduplicated concurrent silent background updates and manual **Update Pack** taps per course via `_inFlightCourseUpdates` in `PlatypusController` (`app_providers.dart`).

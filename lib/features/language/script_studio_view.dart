@@ -94,8 +94,13 @@ class _ScriptStudioViewState extends ConsumerState<ScriptStudioView> {
             NodeStatus.locked)
           for (final kv in node.unlockedKanjiVariants) kv.kanjiChar,
     };
-    final masteredChars = allChars.where((c) {
-      if (c.script == 'kanji' && !unlockedKanjiSet.contains(c.char)) {
+    final masteredChars = (activeSection == null
+            ? allChars
+            : writingPack?.charactersForScript(activeSection.scriptId) ??
+                const <WritingCharacter>[])
+        .where((c) {
+      if (activeSection?.layout == 'kanji_grid' &&
+          !unlockedKanjiSet.contains(c.char)) {
         return false;
       }
       return writingProgress[c.char]?.isMastered ?? false;
@@ -104,7 +109,34 @@ class _ScriptStudioViewState extends ConsumerState<ScriptStudioView> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 110),
       children: [
-        // Overall Review Card (never locked behind "CAUGHT UP"; unlocks once >=1 char is finished)
+        // Dynamic multi-script tabs (generalized for any language pack)
+        if (sections.isNotEmpty) ...[
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: PlatypusTheme.surfaceCard,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: PlatypusTheme.borderCrisp),
+            ),
+            child: Row(
+              children: [
+                for (var i = 0; i < sections.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 4),
+                  Expanded(
+                    child: _ScriptTabPill(
+                      label: sections[i].title,
+                      selected: safeIdx == i,
+                      onTap: () => setState(() => _selectedScriptIdx = i),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+        ],
+
+        // Script-scoped Overall Review Card (positioned below the tab switcher)
         TactileCard(
           padding: const EdgeInsets.all(16),
           color: PlatypusTheme.surfaceCard,
@@ -204,33 +236,6 @@ class _ScriptStudioViewState extends ConsumerState<ScriptStudioView> {
           ),
         ),
         const SizedBox(height: 14),
-
-        // Dynamic multi-script tabs (e.g. Hiragana / Katakana / Kanji)
-        if (sections.isNotEmpty) ...[
-          Container(
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              color: PlatypusTheme.surfaceCard,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: PlatypusTheme.borderCrisp),
-            ),
-            child: Row(
-              children: [
-                for (var i = 0; i < sections.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 4),
-                  Expanded(
-                    child: _ScriptTabPill(
-                      label: sections[i].title,
-                      selected: safeIdx == i,
-                      onTap: () => setState(() => _selectedScriptIdx = i),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-        ],
 
         if (_isLoadingPack && writingPack == null)
           const Padding(
